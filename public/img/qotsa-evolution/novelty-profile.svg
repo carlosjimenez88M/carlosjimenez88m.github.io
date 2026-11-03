@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 654" role="img" aria-labelledby="title description">
+<title id="title">The loop closes at the end of the song</title>
+<desc id="description">Six panels, one per representation: median novelty by quarter of the song and period.</desc>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="654" fill="#fbfaf6"/>
+<text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">The loop closes at the end of the song</text>
+<text x="30.0" y="64.5" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">Novelty of each stanza: distance to the most similar earlier stanza, relative to the song’s mean distance. It falls as the lyric advances; on the</text>
+<text x="30.0" y="83.8" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">early albums it falls further, because the ending returns to material already sung.</text>
+<line x1="30.0" y1="99.1" x2="50.0" y2="99.1" stroke="#c25e22" stroke-width="2.5" stroke-linecap="butt"/>
+<circle cx="40.0" cy="99.1" r="3.5" fill="#c25e22" fill-opacity="1"/>
+<text x="56.0" y="103.1" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">1998–2002</text>
+<line x1="144.0" y1="99.1" x2="164.0" y2="99.1" stroke="#5b5bd0" stroke-width="2.5" stroke-linecap="butt"/>
+<circle cx="154.0" cy="99.1" r="3.5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="170.0" y="103.1" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">2005–2007</text>
+<line x1="258.0" y1="99.1" x2="278.0" y2="99.1" stroke="#008f83" stroke-width="2.5" stroke-linecap="butt"/>
+<circle cx="268.0" cy="99.1" r="3.5" fill="#008f83" fill-opacity="1"/>
+<text x="284.0" y="103.1" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">2013–2023</text>
+<text x="30.0" y="137.1" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">OpenAI small</text>
+<line x1="56.0" y1="289.4" x2="343.3" y2="289.4" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="293.4" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.50</text>
+<line x1="56.0" y1="244.9" x2="343.3" y2="244.9" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="248.9" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.75</text>
+<line x1="56.0" y1="200.5" x2="343.3" y2="200.5" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="204.5" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.00</text>
+<line x1="56.0" y1="156.0" x2="343.3" y2="156.0" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="160.0" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.25</text>
+<text x="64.0" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q1</text>
+<text x="154.4" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q2</text>
+<text x="244.9" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q3</text>
+<text x="335.3" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q4</text>
+<polyline points="64.0,173.4 154.4,205.4 244.9,250.8 335.3,283.2" fill="none" stroke="#c25e22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="173.4" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="154.4" cy="205.4" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="244.9" cy="250.8" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="335.3" cy="283.2" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<polyline points="64.0,181.4 154.4,221.9 244.9,230.7 335.3,259.7" fill="none" stroke="#5b5bd0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="181.4" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="154.4" cy="221.9" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="244.9" cy="230.7" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="335.3" cy="259.7" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<polyline points="64.0,198.0 154.4,206.6 244.9,240.9 335.3,261.7" fill="none" stroke="#008f83" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="198.0" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="154.4" cy="206.6" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="244.9" cy="240.9" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="335.3" cy="261.7" r="3.2" fill="#008f83" fill-opacity="1"/>
+<text x="343.3" y="337.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="end">late &gt; early: p = 0.005</text>
+<text x="383.3" y="137.1" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">OpenAI large</text>
+<line x1="409.3" y1="289.4" x2="696.7" y2="289.4" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="293.4" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.50</text>
+<line x1="409.3" y1="244.9" x2="696.7" y2="244.9" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="248.9" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.75</text>
+<line x1="409.3" y1="200.5" x2="696.7" y2="200.5" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="204.5" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.00</text>
+<line x1="409.3" y1="156.0" x2="696.7" y2="156.0" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="160.0" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.25</text>
+<text x="417.3" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q1</text>
+<text x="507.8" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q2</text>
+<text x="598.2" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q3</text>
+<text x="688.7" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q4</text>
+<polyline points="417.3,166.8 507.8,202.3 598.2,250.9 688.7,276.2" fill="none" stroke="#c25e22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417.3" cy="166.8" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="507.8" cy="202.3" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="598.2" cy="250.9" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="688.7" cy="276.2" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<polyline points="417.3,198.0 507.8,219.9 598.2,227.2 688.7,255.4" fill="none" stroke="#5b5bd0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417.3" cy="198.0" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="507.8" cy="219.9" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="598.2" cy="227.2" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="688.7" cy="255.4" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<polyline points="417.3,205.9 507.8,214.9 598.2,232.8 688.7,261.8" fill="none" stroke="#008f83" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417.3" cy="205.9" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="507.8" cy="214.9" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="598.2" cy="232.8" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="688.7" cy="261.8" r="3.2" fill="#008f83" fill-opacity="1"/>
+<text x="696.7" y="337.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="end">late &gt; early: p = 0.014</text>
+<text x="736.7" y="137.1" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">E5 large instruct</text>
+<line x1="762.7" y1="289.4" x2="1050.0" y2="289.4" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="293.4" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.50</text>
+<line x1="762.7" y1="244.9" x2="1050.0" y2="244.9" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="248.9" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.75</text>
+<line x1="762.7" y1="200.5" x2="1050.0" y2="200.5" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="204.5" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.00</text>
+<line x1="762.7" y1="156.0" x2="1050.0" y2="156.0" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="160.0" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.25</text>
+<text x="770.7" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q1</text>
+<text x="861.1" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q2</text>
+<text x="951.6" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q3</text>
+<text x="1042.0" y="321.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q4</text>
+<polyline points="770.7,158.2 861.1,196.0 951.6,258.3 1042.0,295.1" fill="none" stroke="#c25e22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770.7" cy="158.2" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="861.1" cy="196.0" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="951.6" cy="258.3" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="1042.0" cy="295.1" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<polyline points="770.7,188.2 861.1,222.4 951.6,239.1 1042.0,255.5" fill="none" stroke="#5b5bd0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770.7" cy="188.2" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="861.1" cy="222.4" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="951.6" cy="239.1" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="1042.0" cy="255.5" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<polyline points="770.7,194.4 861.1,214.9 951.6,238.9 1042.0,269.4" fill="none" stroke="#008f83" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770.7" cy="194.4" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="861.1" cy="214.9" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="951.6" cy="238.9" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="1042.0" cy="269.4" r="3.2" fill="#008f83" fill-opacity="1"/>
+<text x="1050.0" y="337.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="end">late &gt; early: p &lt; 0.001</text>
+<text x="30.0" y="361.1" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">E5 small</text>
+<line x1="56.0" y1="513.4" x2="343.3" y2="513.4" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="517.4" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.50</text>
+<line x1="56.0" y1="468.9" x2="343.3" y2="468.9" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="472.9" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.75</text>
+<line x1="56.0" y1="424.5" x2="343.3" y2="424.5" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="428.5" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.00</text>
+<line x1="56.0" y1="380.0" x2="343.3" y2="380.0" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="51.0" y="384.0" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.25</text>
+<text x="64.0" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q1</text>
+<text x="154.4" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q2</text>
+<text x="244.9" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q3</text>
+<text x="335.3" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q4</text>
+<polyline points="64.0,409.6 154.4,426.6 244.9,463.5 335.3,504.2" fill="none" stroke="#c25e22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="409.6" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="154.4" cy="426.6" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="244.9" cy="463.5" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="335.3" cy="504.2" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<polyline points="64.0,417.0 154.4,434.7 244.9,442.3 335.3,471.5" fill="none" stroke="#5b5bd0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="417.0" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="154.4" cy="434.7" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="244.9" cy="442.3" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="335.3" cy="471.5" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<polyline points="64.0,412.0 154.4,435.6 244.9,454.8 335.3,482.0" fill="none" stroke="#008f83" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="412.0" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="154.4" cy="435.6" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="244.9" cy="454.8" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="335.3" cy="482.0" r="3.2" fill="#008f83" fill-opacity="1"/>
+<text x="343.3" y="561.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="end">late &gt; early: p = 0.003</text>
+<text x="383.3" y="361.1" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">Multilingual MiniLM</text>
+<line x1="409.3" y1="513.4" x2="696.7" y2="513.4" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="517.4" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.50</text>
+<line x1="409.3" y1="468.9" x2="696.7" y2="468.9" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="472.9" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.75</text>
+<line x1="409.3" y1="424.5" x2="696.7" y2="424.5" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="428.5" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.00</text>
+<line x1="409.3" y1="380.0" x2="696.7" y2="380.0" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="404.3" y="384.0" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.25</text>
+<text x="417.3" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q1</text>
+<text x="507.8" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q2</text>
+<text x="598.2" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q3</text>
+<text x="688.7" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q4</text>
+<polyline points="417.3,390.9 507.8,428.4 598.2,463.9 688.7,519.4" fill="none" stroke="#c25e22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417.3" cy="390.9" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="507.8" cy="428.4" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="598.2" cy="463.9" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="688.7" cy="519.4" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<polyline points="417.3,412.8 507.8,442.0 598.2,459.9 688.7,489.0" fill="none" stroke="#5b5bd0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417.3" cy="412.8" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="507.8" cy="442.0" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="598.2" cy="459.9" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="688.7" cy="489.0" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<polyline points="417.3,412.3 507.8,432.7 598.2,474.9 688.7,493.4" fill="none" stroke="#008f83" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="417.3" cy="412.3" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="507.8" cy="432.7" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="598.2" cy="474.9" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="688.7" cy="493.4" r="3.2" fill="#008f83" fill-opacity="1"/>
+<text x="696.7" y="561.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="end">late &gt; early: p = 0.001</text>
+<text x="736.7" y="361.1" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">TF–IDF (lexical)</text>
+<line x1="762.7" y1="513.4" x2="1050.0" y2="513.4" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="517.4" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.50</text>
+<line x1="762.7" y1="468.9" x2="1050.0" y2="468.9" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="472.9" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">0.75</text>
+<line x1="762.7" y1="424.5" x2="1050.0" y2="424.5" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="428.5" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.00</text>
+<line x1="762.7" y1="380.0" x2="1050.0" y2="380.0" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="757.7" y="384.0" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">1.25</text>
+<text x="770.7" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q1</text>
+<text x="861.1" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q2</text>
+<text x="951.6" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q3</text>
+<text x="1042.0" y="545.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="middle">Q4</text>
+<polyline points="770.7,382.6 861.1,405.3 951.6,456.6 1042.0,523.9" fill="none" stroke="#c25e22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770.7" cy="382.6" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="861.1" cy="405.3" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="951.6" cy="456.6" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<circle cx="1042.0" cy="523.9" r="3.2" fill="#c25e22" fill-opacity="1"/>
+<polyline points="770.7,403.1 861.1,423.7 951.6,441.2 1042.0,487.5" fill="none" stroke="#5b5bd0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770.7" cy="403.1" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="861.1" cy="423.7" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="951.6" cy="441.2" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<circle cx="1042.0" cy="487.5" r="3.2" fill="#5b5bd0" fill-opacity="1"/>
+<polyline points="770.7,412.5 861.1,421.2 951.6,432.8 1042.0,478.7" fill="none" stroke="#008f83" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770.7" cy="412.5" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="861.1" cy="421.2" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="951.6" cy="432.8" r="3.2" fill="#008f83" fill-opacity="1"/>
+<circle cx="1042.0" cy="478.7" r="3.2" fill="#008f83" fill-opacity="1"/>
+<text x="1050.0" y="561.1" font-size="10" font-weight="400" fill="#52666e" text-anchor="end">late &gt; early: p = 0.014</text>
+<text x="30.0" y="576.1" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">Horizontal axis: quarter of the song in which the stanza falls.</text>
+<text x="30.0" y="602.3" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">Medians by period and quarter. Test: median of mean novelty per song, late versus early, permuting the period within thirds of stanza count. The correlation between</text>
+<text x="30.0" y="618.9" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">novelty and the share of repeated lines runs from −0.59 to −0.75 depending on the representation: what is measured is, to a large extent, the abandonment of the</text>
+<text x="30.0" y="635.4" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">refrain. Lower recurrence on the later albums in 5 of 6 representations (p &lt; 0.05).</text>
+</g>
+</svg>

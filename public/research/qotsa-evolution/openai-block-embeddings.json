@@ -1,0 +1,38 @@
+{
+ "schema": "qotsa-openai-block-embeddings-v1",
+ "utc": "2026-11-03T17:41:36.250453+00:00",
+ "credential_source": "project_env",
+ "embedding_models_available": [
+  "text-embedding-3-large",
+  "text-embedding-3-small"
+ ],
+ "models_run": [
+  {
+   "model": "text-embedding-3-large",
+   "native_dimensions": 3072,
+   "blocks": 513,
+   "prompt_tokens": 21822,
+   "cost_usd": 0.002837,
+   "matryoshka_prefixes": [
+    256,
+    512,
+    1024
+   ]
+  },
+  {
+   "model": "text-embedding-3-small",
+   "native_dimensions": 1536,
+   "blocks": 513,
+   "prompt_tokens": 21822,
+   "cost_usd": 0.000436,
+   "matryoshka_prefixes": [
+    256,
+    512,
+    1024
+   ]
+  }
+ ],
+ "models_without_known_price": [],
+ "dimension_method": "native request; prefixes = first d components then L2 normalization",
+ "study_total_usd_after": 3.61177
+}

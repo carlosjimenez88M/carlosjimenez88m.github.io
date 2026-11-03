@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 794" role="img" aria-labelledby="title description">
+<title id="title">The catalog drifts, but each model draws it differently</title>
+<desc id="description">Six panels with the path of album centers in the catalog PCA, one per representation.</desc>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="794" fill="#fbfaf6"/>
+<text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">The catalog drifts, but each model draws it differently</text>
+<text x="30.0" y="64.5" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">Center of each album’s stanzas on the first two principal components of the whole catalog. The line follows release order.</text>
+<text x="30.0" y="95.8" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">OpenAI small</text>
+<text x="30.0" y="110.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">plane: 7% · |ρ| year: 0.83</text>
+<rect x="30.0" y="117.8" width="316.0" height="246.5" rx="4" fill="#fdfcf9" stroke="#dfe5e2" fill-opacity="1"/>
+<path d="M301.8,210.5 L289.4,230.3 L204.2,236.5 L204.4,186.7 L252.5,281.7 L74.2,282.6 L196.2,257.4 L138.9,295.5" fill="none" stroke="#9fb0ab" stroke-width="1.6"/>
+<circle cx="301.8" cy="210.5" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="307.8" y="205.5" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">98</text>
+<circle cx="289.4" cy="230.3" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="295.4" y="225.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">00</text>
+<circle cx="204.2" cy="236.5" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="210.2" y="231.5" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">02</text>
+<circle cx="204.4" cy="186.7" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="210.4" y="181.7" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">05</text>
+<circle cx="252.5" cy="281.7" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="258.5" y="276.7" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">07</text>
+<circle cx="74.2" cy="282.6" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="80.2" y="277.6" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">13</text>
+<circle cx="196.2" cy="257.4" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="202.2" y="252.4" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">17</text>
+<circle cx="138.9" cy="295.5" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="144.9" y="290.5" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">23</text>
+<text x="382.0" y="95.8" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">OpenAI large</text>
+<text x="382.0" y="110.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">plane: 7% · |ρ| year: 0.76</text>
+<rect x="382.0" y="117.8" width="316.0" height="246.5" rx="4" fill="#fdfcf9" stroke="#dfe5e2" fill-opacity="1"/>
+<path d="M454.4,294.3 L426.2,296.3 L506.5,250.8 L540.0,306.7 L444.6,221.3 L653.8,182.0 L528.9,225.1 L530.8,175.4" fill="none" stroke="#9fb0ab" stroke-width="1.6"/>
+<circle cx="454.4" cy="294.3" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="460.4" y="289.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">98</text>
+<circle cx="426.2" cy="296.3" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="432.2" y="291.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">00</text>
+<circle cx="506.5" cy="250.8" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="512.5" y="245.8" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">02</text>
+<circle cx="540.0" cy="306.7" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="546.0" y="301.7" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">05</text>
+<circle cx="444.6" cy="221.3" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="450.6" y="216.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">07</text>
+<circle cx="653.8" cy="182.0" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="659.8" y="177.0" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">13</text>
+<circle cx="528.9" cy="225.1" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="534.9" y="220.1" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">17</text>
+<circle cx="530.8" cy="175.4" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="536.8" y="170.4" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">23</text>
+<text x="734.0" y="95.8" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">E5 large instruct</text>
+<text x="734.0" y="110.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">plane: 10% · |ρ| year: 0.43</text>
+<rect x="734.0" y="117.8" width="316.0" height="246.5" rx="4" fill="#fdfcf9" stroke="#dfe5e2" fill-opacity="1"/>
+<path d="M962.0,154.9 L920.2,193.2 L994.7,244.2 L986.0,269.9 L800.1,226.8 L902.8,327.2 L1005.8,206.9 L778.2,234.1" fill="none" stroke="#9fb0ab" stroke-width="1.6"/>
+<circle cx="962.0" cy="154.9" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="968.0" y="149.9" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">98</text>
+<circle cx="920.2" cy="193.2" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="926.2" y="188.2" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">00</text>
+<circle cx="994.7" cy="244.2" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="1000.7" y="239.2" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">02</text>
+<circle cx="986.0" cy="269.9" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="992.0" y="264.9" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">05</text>
+<circle cx="800.1" cy="226.8" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="806.1" y="221.8" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">07</text>
+<circle cx="902.8" cy="327.2" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="908.8" y="322.2" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">13</text>
+<circle cx="1005.8" cy="206.9" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="1011.8" y="201.9" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">17</text>
+<circle cx="778.2" cy="234.1" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="784.2" y="229.1" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">23</text>
+<text x="30.0" y="412.3" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">E5 small</text>
+<text x="30.0" y="427.3" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">plane: 6% · |ρ| year: 0.69</text>
+<rect x="30.0" y="434.3" width="316.0" height="246.5" rx="4" fill="#fdfcf9" stroke="#dfe5e2" fill-opacity="1"/>
+<path d="M127.5,607.9 L116.3,626.0 L74.2,594.1 L159.8,527.6 L101.3,548.3 L245.0,489.0 L207.2,579.3 L301.8,564.8" fill="none" stroke="#9fb0ab" stroke-width="1.6"/>
+<circle cx="127.5" cy="607.9" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="133.5" y="602.9" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">98</text>
+<circle cx="116.3" cy="626.0" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="122.3" y="621.0" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">00</text>
+<circle cx="74.2" cy="594.1" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="80.2" y="589.1" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">02</text>
+<circle cx="159.8" cy="527.6" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="165.8" y="522.6" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">05</text>
+<circle cx="101.3" cy="548.3" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="107.3" y="543.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">07</text>
+<circle cx="245.0" cy="489.0" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="251.0" y="484.0" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">13</text>
+<circle cx="207.2" cy="579.3" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="213.2" y="574.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">17</text>
+<circle cx="301.8" cy="564.8" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="307.8" y="559.8" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">23</text>
+<text x="382.0" y="412.3" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">Multilingual MiniLM</text>
+<text x="382.0" y="427.3" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">plane: 8% · |ρ| year: 0.74</text>
+<rect x="382.0" y="434.3" width="316.0" height="246.5" rx="4" fill="#fdfcf9" stroke="#dfe5e2" fill-opacity="1"/>
+<path d="M429.3,493.8 L479.9,557.7 L426.2,611.2 L541.9,602.0 L562.8,566.9 L653.8,621.3 L532.9,590.5 L618.5,538.9" fill="none" stroke="#9fb0ab" stroke-width="1.6"/>
+<circle cx="429.3" cy="493.8" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="435.3" y="488.8" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">98</text>
+<circle cx="479.9" cy="557.7" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="485.9" y="552.7" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">00</text>
+<circle cx="426.2" cy="611.2" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="432.2" y="606.2" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">02</text>
+<circle cx="541.9" cy="602.0" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="547.9" y="597.0" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">05</text>
+<circle cx="562.8" cy="566.9" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="568.8" y="561.9" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">07</text>
+<circle cx="653.8" cy="621.3" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="659.8" y="616.3" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">13</text>
+<circle cx="532.9" cy="590.5" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="538.9" y="585.5" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">17</text>
+<circle cx="618.5" cy="538.9" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="624.5" y="533.9" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">23</text>
+<text x="734.0" y="412.3" font-size="13.5" font-weight="700" fill="#24343a" text-anchor="start">TF–IDF (lexical)</text>
+<text x="734.0" y="427.3" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">plane: 2% · |ρ| year: 0.36</text>
+<rect x="734.0" y="434.3" width="316.0" height="246.5" rx="4" fill="#fdfcf9" stroke="#dfe5e2" fill-opacity="1"/>
+<path d="M1005.8,510.6 L837.3,607.0 L786.9,492.6 L933.4,551.0 L823.5,622.5 L778.2,523.7 L800.9,540.6 L838.1,520.8" fill="none" stroke="#9fb0ab" stroke-width="1.6"/>
+<circle cx="1005.8" cy="510.6" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="1011.8" y="505.6" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">98</text>
+<circle cx="837.3" cy="607.0" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="843.3" y="602.0" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">00</text>
+<circle cx="786.9" cy="492.6" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="792.9" y="487.6" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">02</text>
+<circle cx="933.4" cy="551.0" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="939.4" y="546.0" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">05</text>
+<circle cx="823.5" cy="622.5" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="829.5" y="617.5" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">07</text>
+<circle cx="778.2" cy="523.7" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="784.2" y="518.7" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">13</text>
+<circle cx="800.9" cy="540.6" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="806.9" y="535.6" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">17</text>
+<circle cx="838.1" cy="520.8" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="844.1" y="515.8" font-size="9.5" font-weight="400" fill="#24343a" text-anchor="start">23</text>
+<circle cx="35.0" cy="712.8" r="4.2" fill="#c25e22" fill-opacity="1"/>
+<text x="44.0" y="716.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">1998–2002</text>
+<circle cx="135.0" cy="712.8" r="4.2" fill="#5b5bd0" fill-opacity="1"/>
+<text x="144.0" y="716.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">2005–2007</text>
+<circle cx="235.0" cy="712.8" r="4.2" fill="#008f83" fill-opacity="1"/>
+<text x="244.0" y="716.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">2013–2023</text>
+<text x="30.0" y="742.8" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">Each plane retains between 2% and 10% of the stanzas’ variance: distance in the drawing is a shadow of the real one. |ρ| year: the largest rank correlation between</text>
+<text x="30.0" y="759.3" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">year and one coordinate, with only eight albums. In the full dimensions, the distance between albums grows with the years separating them in the five neural models</text>
+<text x="30.0" y="775.9" font-size="12" font-weight="400" fill="#52666e" text-anchor="start">(ρ from 0.26 to 0.34, p between 0.07 and 0.12, exhaustive permutation) but not in TF–IDF (ρ = -0.02). A weak drift, semantic rather than lexical.</text>
+</g>
+</svg>

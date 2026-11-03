@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 877" role="img" aria-labelledby="title description">
+<title id="title">More dimensions bring no more sense of the arc</title>
+<desc id="description">Dots by model and dimension for four comparisons: novelty, recurrence, drift, and drift in songs with an arc.</desc>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="877" fill="#fbfaf6"/>
+<text x="16.0" y="35.0" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">More dimensions bring no</text>
+<text x="16.0" y="61.2" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">more sense of the arc</text>
+<text x="16.0" y="83.0" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">text-embedding-3-small and -large, the most recent</text>
+<text x="16.0" y="100.2" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">embedding models available to the account,</text>
+<text x="16.0" y="117.5" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">requested at full dimension (1536 and 3072) and</text>
+<text x="16.0" y="134.8" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">truncated to 1024, 512 and 256. Each dot is a</text>
+<text x="16.0" y="152.0" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">comparison; filled if p &lt; 0.05.</text>
+<text x="108.0" y="183.2" font-size="12.5" font-weight="700" fill="#24343a" text-anchor="start">Novelty</text>
+<text x="108.0" y="204.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">late − early</text>
+<line x1="148.0" y1="212.8" x2="148.0" y2="396.8" stroke="#9fb0ab" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="108.0" y="410.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="start">-0.05</text>
+<text x="228.0" y="410.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">+0.10</text>
+<text x="148.0" y="410.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="middle">0</text>
+<text x="16.0" y="226.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 256</text>
+<line x1="108.0" y1="222.8" x2="228.0" y2="222.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="177.5" cy="222.8" r="5" fill="#008f83" fill-opacity="1"/>
+<text x="16.0" y="248.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 512</text>
+<line x1="108.0" y1="244.8" x2="228.0" y2="244.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="202.4" cy="244.8" r="5" fill="#008f83" fill-opacity="1"/>
+<text x="16.0" y="270.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 1024</text>
+<line x1="108.0" y1="266.8" x2="228.0" y2="266.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="190.9" cy="266.8" r="5" fill="#008f83" fill-opacity="1"/>
+<text x="16.0" y="292.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 1536 ★</text>
+<line x1="108.0" y1="288.8" x2="228.0" y2="288.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="188.2" cy="288.8" r="5" fill="#008f83" fill-opacity="1"/>
+<text x="16.0" y="324.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 256</text>
+<line x1="108.0" y1="320.8" x2="228.0" y2="320.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="181.3" cy="320.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="16.0" y="346.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 512</text>
+<line x1="108.0" y1="342.8" x2="228.0" y2="342.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="171.4" cy="342.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="16.0" y="368.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 1024</text>
+<line x1="108.0" y1="364.8" x2="228.0" y2="364.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="179.4" cy="364.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="16.0" y="390.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 3072 ★</text>
+<line x1="108.0" y1="386.8" x2="228.0" y2="386.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="182.0" cy="386.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="244.0" y="183.2" font-size="12.5" font-weight="700" fill="#24343a" text-anchor="start">Recurrence</text>
+<text x="244.0" y="204.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">late − early</text>
+<line x1="346.9" y1="212.8" x2="346.9" y2="396.8" stroke="#9fb0ab" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="244.0" y="410.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="start">-0.30</text>
+<text x="364.0" y="410.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">+0.05</text>
+<line x1="244.0" y1="222.8" x2="364.0" y2="222.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="278.3" cy="222.8" r="5" fill="#008f83" fill-opacity="1"/>
+<line x1="244.0" y1="244.8" x2="364.0" y2="244.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="269.7" cy="244.8" r="5" fill="#008f83" fill-opacity="1"/>
+<line x1="244.0" y1="266.8" x2="364.0" y2="266.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="269.7" cy="266.8" r="5" fill="#008f83" fill-opacity="1"/>
+<line x1="244.0" y1="288.8" x2="364.0" y2="288.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="278.3" cy="288.8" r="5" fill="#008f83" fill-opacity="1"/>
+<line x1="244.0" y1="320.8" x2="364.0" y2="320.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="261.1" cy="320.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<line x1="244.0" y1="342.8" x2="364.0" y2="342.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="269.7" cy="342.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<line x1="244.0" y1="364.8" x2="364.0" y2="364.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="269.7" cy="364.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<line x1="244.0" y1="386.8" x2="364.0" y2="386.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="278.3" cy="386.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="108.0" y="455.2" font-size="12.5" font-weight="700" fill="#24343a" text-anchor="start">Drift</text>
+<text x="108.0" y="476.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">late − early</text>
+<line x1="156.0" y1="484.8" x2="156.0" y2="668.8" stroke="#9fb0ab" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="108.0" y="682.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="start">-0.10</text>
+<text x="228.0" y="682.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">+0.15</text>
+<text x="156.0" y="682.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="middle">0</text>
+<text x="16.0" y="498.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 256</text>
+<line x1="108.0" y1="494.8" x2="228.0" y2="494.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="180.6" cy="494.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<text x="16.0" y="520.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 512</text>
+<line x1="108.0" y1="516.8" x2="228.0" y2="516.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="158.6" cy="516.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<text x="16.0" y="542.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 1024</text>
+<line x1="108.0" y1="538.8" x2="228.0" y2="538.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="167.6" cy="538.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<text x="16.0" y="564.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">small · 1536 ★</text>
+<line x1="108.0" y1="560.8" x2="228.0" y2="560.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="150.0" cy="560.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<text x="16.0" y="596.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 256</text>
+<line x1="108.0" y1="592.8" x2="228.0" y2="592.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="146.6" cy="592.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<text x="16.0" y="618.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 512</text>
+<line x1="108.0" y1="614.8" x2="228.0" y2="614.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="156.0" cy="614.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<text x="16.0" y="640.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 1024</text>
+<line x1="108.0" y1="636.8" x2="228.0" y2="636.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="164.0" cy="636.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<text x="16.0" y="662.8" font-size="11" font-weight="400" fill="#24343a" text-anchor="start">large · 3072 ★</text>
+<line x1="108.0" y1="658.8" x2="228.0" y2="658.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="176.0" cy="658.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<text x="244.0" y="455.2" font-size="12.5" font-weight="700" fill="#24343a" text-anchor="start">Drift, arc songs</text>
+<text x="244.0" y="476.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="start">arc − no arc</text>
+<line x1="292.0" y1="484.8" x2="292.0" y2="668.8" stroke="#9fb0ab" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="244.0" y="682.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="start">-0.10</text>
+<text x="364.0" y="682.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="end">+0.15</text>
+<text x="292.0" y="682.8" font-size="9.5" font-weight="400" fill="#52666e" text-anchor="middle">0</text>
+<line x1="244.0" y1="494.8" x2="364.0" y2="494.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="315.4" cy="494.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<line x1="244.0" y1="516.8" x2="364.0" y2="516.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="290.5" cy="516.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<line x1="244.0" y1="538.8" x2="364.0" y2="538.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="323.2" cy="538.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<line x1="244.0" y1="560.8" x2="364.0" y2="560.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="329.3" cy="560.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#008f83" stroke-width="2"/>
+<line x1="244.0" y1="592.8" x2="364.0" y2="592.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="278.3" cy="592.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<line x1="244.0" y1="614.8" x2="364.0" y2="614.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="327.2" cy="614.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<line x1="244.0" y1="636.8" x2="364.0" y2="636.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="296.7" cy="636.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<line x1="244.0" y1="658.8" x2="364.0" y2="658.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="320.0" cy="658.8" r="4.2" fill="#fbfaf6" fill-opacity="1" stroke="#5b5bd0" stroke-width="2"/>
+<circle cx="21.0" cy="710.8" r="5" fill="#008f83" fill-opacity="1"/>
+<text x="30.0" y="714.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">text-embedding-3-small</text>
+<circle cx="194.8" cy="710.8" r="5" fill="#5b5bd0" fill-opacity="1"/>
+<text x="203.8" y="714.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">text-embedding-3-large</text>
+<text x="16.0" y="737.8" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">★ native dimension, requested on 3 November 2026.</text>
+<text x="16.0" y="752.9" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">Truncations keep the first d components and are</text>
+<text x="16.0" y="768.1" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">re-normalized, equivalent to these models’ dimensions</text>
+<text x="16.0" y="783.3" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">parameter. Per song, novelty at 256 dimensions and at full</text>
+<text x="16.0" y="798.5" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">dimension correlates at 0.95 to 0.97. The first three columns</text>
+<text x="16.0" y="813.6" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">permute the period within thirds of stanza count; the fourth</text>
+<text x="16.0" y="828.8" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">compares the 14 lyrics with an arc for both readers against</text>
+<text x="16.0" y="844.0" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">the rest (Mann–Whitney). Cost of the native request: USD</text>
+<text x="16.0" y="859.2" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">0.0033.</text>
+</g>
+</svg>
