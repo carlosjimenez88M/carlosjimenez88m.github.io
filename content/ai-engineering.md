@@ -14,6 +14,8 @@ That is one of the two primary lines of this blog. I write about the engineering
 
 ## Suggested starting points
 
+- [More Dimensions, Same Blind Spot](/post/2026-11-03-qotsa-from-loop-to-arc/): what embeddings preserve and lose, and why a retriever can miss the passages a claim needs.
+- [A Statistical Framework for Luck in AI Evaluation](/post/statistical-luck-ai-evaluation/): pass@k, sampling units, and separating a favorable run from a real improvement.
 - [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) — distinguish the final prompt from the complete agent trajectory, and verifier acceptance from independently supported answers.
 - [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) — version prompts, evaluate changes, inspect traces, and make controlled releases.
 - [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/) — orchestration and reproducible pipelines; continue with [deployment](/post/anatomia-pipeline-mlops-part-2-en/) and [production](/post/anatomia-pipeline-mlops-part-3-en/).

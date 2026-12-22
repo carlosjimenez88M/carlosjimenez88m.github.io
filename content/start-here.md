@@ -14,7 +14,9 @@ I research music through embeddings and narrative arcs, and study how AI systems
 
 Then read [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/): a smaller final context can conceal many additional model calls, and an automated verifier can accept an unsupported interpretation.
 
-For the musical questions behind this work, explore [Narrative Arcs in Music](/music-analysis/).
+For the musical questions behind this work, read [More Dimensions, Same Blind Spot](/post/2026-11-03-qotsa-from-loop-to-arc/). It begins with 25 years of Queens of the Stone Age and ends with what embeddings miss: who does what to whom, in what order, under what condition. Then explore [Narrative Arcs in Music](/music-analysis/).
+
+If you evaluate AI systems, the series [A Statistical Account of Luck](/post/statistical-luck-reference/) asks when a favorable result is evidence of skill, and what that means for [pass@k and agent evaluation](/post/statistical-luck-ai-evaluation/).
 
 ## Inspect an experiment
 

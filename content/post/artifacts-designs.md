@@ -16,13 +16,13 @@ Typically, in Data Science, a pipeline is presented as follows:
 
  
 
-![image.png](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/images/image.png?raw=true)
+![ML pipeline from fetching and cleaning data through data checks, train/test split, training, testing, and model registry](/img/legacy/artifacts-pipeline.png)
 
 To make this process reproducible, we need to discuss **artifacts**, which are essentially "contracts" defined by code. For example, if we have an ETL process, the artifact might be a new database. Artifacts help us maintain an organized, modular, and sequential process within pipelines. Moreover, artifacts simplify experiments and model retraining by allowing us to define training rules for scenarios such as new data versions or significant data drift.
 
 Although this formalizes the programming practices that data scientists implement, it is, in fact, a good practice—similar to including unit tests for every function or class in our code.
 
-![image.png](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/images/artifacts.png?raw=true)
+![Components and the artifacts they produce: raw dataset, dataset v1, and clean dataset](/img/legacy/artifacts.png)
 
 The above diagram illustrates the flow of creating an artifact through contracts. Now, where do these contracts come from? This is where **MLflow**—specifically, `MLproject`—comes into play. An `MLproject` serves as a manifesto of promises made by code or components, based on predefined conditions. The advantage of using such a manifesto is that it ensures each artifact is **independent and reproducible**. Its basic structure includes:
 

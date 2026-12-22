@@ -1,6 +1,6 @@
 ---
 title: "Writing Archive"
-description: "All essays on AI Software Engineering, LLMOps, GCP, edge machine learning, agentic systems, and music analysis with NLP and LLMs."
+description: "Every essay on music and narrative arcs, AI evaluation and agent memory, applied statistics, MLOps, and edge systems."
 ---
 
 This is the full archive.

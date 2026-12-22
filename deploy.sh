@@ -31,7 +31,7 @@ echo -e "\033[0;34mCopying files from public/ to root...\033[0m"
 cp -r public/* .
 
 # Verify critical files were copied
-for file in index.html algolia.json index.xml; do
+for file in index.html index.xml sitemap.xml; do
     if [ ! -f "$file" ]; then
         echo -e "\033[0;33mWarning: $file not found in root!\033[0m"
     fi

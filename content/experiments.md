@@ -30,6 +30,40 @@ The study follows complete trajectories as well as final context. It includes fa
 
 The review packet runs locally in the browser and lets you download your ratings. It does not submit them to me. The proposed Part III routing and budget experiments have not been executed.
 
+## What do embeddings miss in a band's evolution?
+
+**Question:** Across 25 years of Queens of the Stone Age, do lyrics move from circling to advancing, and can embeddings detect that movement?
+
+**Status:** Exploratory study of eight studio albums (1998–2023), 88 lyrics, and 513 stanzas. Two automated readers (κ = 0.34 for "has an arc"), six text representations, and OpenAI embeddings at four dimensions each. Periods and the subtopic rubric were defined after exploring the corpus. Lyrics only; no human annotation yet. Estimated provider charges: USD 3.61.
+
+The most solid result is modest: every representation detects the refrain disappearing. None detects the direction a song takes, and 256 dimensions behave like 3,072. The public files contain identifiers, derived metrics, labels, and low-dimensional coordinates; lyrics and raw provider responses are not published.
+
+[Read the study](/post/2026-11-03-qotsa-from-loop-to-arc/) · [Album-level arcs and controls (JSON)](/research/qotsa-evolution/arc-development.json) · [Stanza trajectories (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Topic time series (JSON)](/research/qotsa-evolution/topics-timeline.json)
+
+## When a motif returns, does its meaning return?
+
+**Question:** Can we distinguish a semantic echo, a position that persists, and an idea contested by another voice, and does a RAG workflow give the model the passages an interpretation needs?
+
+**Status:** Eight exploratory cases of recurrence across four selected albums (54 tracks, 53 with lyrics). The cases were chosen after initial readings to compare different mechanisms; their distribution describes that selection, not how often each mechanism occurs. Separate OpenAI and Anthropic readers; no audio and no human ratings.
+
+[Read the study](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Explore the eight returns](/research/motif-arcs/returns.html) · [Convergence, divergence, and sentence controls](/research/motif-arcs/convergence.html)
+
+## How did songs about fear change?
+
+**Question:** In songs that talk about fear, what is feared, who feels it, how does the song respond, and what does it protect?
+
+**Status:** Purposive sample of 120 songs from 1980 to 2026, 12 in English and 12 in Spanish per period; 56 carry explicit or implied fear. An anonymized paired reading by a language model and a separate embedding analysis. Lyrics only, cutoff October 11, 2026. The percentages describe this sample, not all popular music.
+
+[Read the study](/post/2026-10-11-fear-songs-embeddings/) · [Explorer: the 56 songs and their arcs](/research/fear-lyrics/story/en/explorer.html) · [Download code and public results](/examples/fear-lyrics-study.zip)
+
+## What can statistics mean by luck?
+
+**Question:** How should a reference class, selection, and the sampling unit shape what we conclude from a favorable result, including an AI evaluation?
+
+**Status:** A three-part methodological series. It includes primary-source reading, exact probability calculations, a descriptive reanalysis of public Berkeley admissions counts, and synthetic demonstrations. The proposed factorial agent-policy evaluation has not been run; no hosted-model benchmark or human validation is claimed.
+
+[Part 1: reference classes](/post/statistical-luck-reference/) · [Part 2: winners and selection](/post/statistical-luck-winners/) · [Part 3: luck in AI evaluation](/post/statistical-luck-ai-evaluation/) · [Download code and results](/examples/luck-study.zip)
+
 ## What happens when lyrics change language?
 
 **Question:** Do thresholded embedding similarities and a model judge agree about continuity in multilingual lyrics?

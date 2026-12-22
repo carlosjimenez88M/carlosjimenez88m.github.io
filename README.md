@@ -107,7 +107,7 @@ Music posts pair with an analysis folder under `tidytuesday/` (Python notebooks 
 scripts that produce the figures the post embeds from `/tidytuesday/<slug>/`).
 The explicit static mount in `hugo.toml` publishes the referenced figures and
 interactive Beatles graph from those folders, including on a clean build.
-When adding new public analysis assets, extend its `includeFiles` list; do not
+When adding new public analysis assets, extend its `files` list (formerly `includeFiles`); do not
 mount the entire research tree (datasets and notebooks are not site assets).
 MLOps figures under `content/mlops/img/` are served at `/mlops/img/`; use those
 root-relative URLs in posts rather than `img/...` relative to the article.

@@ -16,13 +16,19 @@ enableRobotsTXT = true
 [[module.mounts]]
   source = "tidytuesday"
   target = "static/tidytuesday"
-  includeFiles = [
+  files = [
     "img1.png",
     "img2.png",
     "2026-03-12-statistical-learning/*.png",
     "2026-06-16-beatles-evolution/*.png",
     "2026-06-16-beatles-evolution/beatles_song_graph.html"
   ]
+
+# Hugo >= 0.15x blocks HTML files in content/ by default. The local Spanish
+# reading drafts (content/local/, never rendered in production) bundle
+# their own HTML explorers, so allow the author's own HTML content.
+[security]
+  allowContent = ['! ^text/org$']
 
 [pagination]
   pagerSize = 5
@@ -37,7 +43,7 @@ enableRobotsTXT = true
   author = "Carlos Daniel Jiménez"
   images = ["/img/social/probability-engine.png"]
   socialImageAlt = "The Probability Engine — Music, meaning, and reliable AI. Carlos Daniel Jiménez."
-  keywords = ["AI Software Engineering", "LLMOps", "GCP", "Edge AI", "Agentic AI", "Music NLP", "Narrative Arcs", "Computational Musicology"]
+  keywords = ["AI Evaluation", "Agent Memory", "Retrieval", "RAG", "Embeddings", "Narrative Arcs", "Music Research", "Computational Musicology", "AI Software Engineering"]
 
   # Features
   ShowReadingTime = true
@@ -66,7 +72,7 @@ enableRobotsTXT = true
   [params.profileMode]
     enabled = false
     title = "Carlos Daniel Jiménez"
-    subtitle = "AI Software Engineering, LLMOps, GCP, edge systems, and music analysis with NLP and LLMs."
+    subtitle = "Music, meaning, and reliable AI."
     imageUrl = "/img/perfil_con_emi.jpg"
     imageTitle = "Carlos Daniel Jiménez"
     imageWidth = 200
@@ -75,7 +81,8 @@ enableRobotsTXT = true
     buttons = [
       {name = "Start Here", url = "/start-here/"},
       {name = "AI Engineering", url = "/ai-engineering/"},
-      {name = "Music + NLP", url = "/music-analysis/"},
+      {name = "Music Research", url = "/music-analysis/"},
+      {name = "Experiments", url = "/experiments/"},
       {name = "Follow", url = "/follow/"}
     ]
 

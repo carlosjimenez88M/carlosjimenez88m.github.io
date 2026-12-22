@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
+lastmod: 2026-12-22T00:00:00-06:00
 title: "More Dimensions, Same Blind Spot: What Embeddings Miss in 25 Years of Queens of the Stone Age"
 description: "Eight embedding variants detect when a lyric stops repeating itself. None detects the relation between passages that makes an argument: who does what to whom, in what order, under what condition. Adding dimensions does not fix it. Queens of the Stone Age is the test bed."
 categories: ["Engineering", "Music Analysis"]
@@ -159,10 +160,10 @@ Each point below rests on a result above. None of the fixes has been tested here
 1. **Human annotation.** Two annotators, ideally three, label the 14 lyrics in the matrix plus "Fortress." They work blind to album, year and model outputs. Each labels subtopic, development and mechanism, and, for each section, actor, action, addressee, condition and outcome.
 2. **Agreement.** Cohen's κ for two annotators, Krippendorff's α if there are three, with bootstrap intervals. Report human–human agreement next to human–model agreement. If humans also land near κ = 0.34, the question is ill-posed, not just the models.
 3. **Preregistration.** Before seeing new labels, freeze hypotheses (for example: at least half of agreed arcs are open; later albums have more arcs at matched length), periods, metrics and analysis code, with hashes, as this project already does for its probes.
-4. **Larger readers.** Rerun the subtopic rubric on all 88 lyrics with larger models available to the same accounts, and check whether κ rises and whether they agree better with the human labels. [PENDING: model choice and cost estimate.]
-5. **Retriever test.** Turn the participant-swap controls and the required-passage tasks into a small benchmark for section-level chunking and structured extraction. [PENDING: no result yet.]
+4. **Larger readers.** Rerun the subtopic rubric on all 88 lyrics with larger models available to the same accounts, and check whether κ rises and whether they agree better with the human labels. The models and a cost ceiling will be fixed and published before that run.
+5. **Retriever test.** Turn the participant-swap controls and the required-passage tasks into a small benchmark for section-level chunking and structured extraction. This benchmark has not been built yet; no result is reported here.
 
-[PENDING: estimated annotation hours per lyric.]
+I have not yet measured how long annotation takes per lyric. A timed pilot on two lyrics will set that budget before recruiting annotators.
 
 ## What I take away
 

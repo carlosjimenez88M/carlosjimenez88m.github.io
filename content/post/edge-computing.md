@@ -9,7 +9,7 @@ series:
   - edge computing
 ---
 
-![](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/images/WhatsApp%20Image%202024-10-14%20at%2016.46.42.jpeg?raw=true)
+![A Jetson-class carrier board, an M.2 Wi-Fi card with antenna cable, and tools on a desk mat](/img/legacy/edge-computing.jpeg)
 
 ### Introduction 
 

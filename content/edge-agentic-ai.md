@@ -36,11 +36,11 @@ Put differently: one line is constrained by hardware, the other by distributed c
 
 ---
 
-## What I want this section to become
+## Open questions
 
-- **Edge ML as production engineering**, not just hobby hardware.
-- **Inference architecture under constraint**, including cost and deployment tradeoffs.
-- **Agentic AI beyond demos**, especially around coordination, monitoring, and failure handling.
-- **The overlap between the two**, where local inference, orchestration, and autonomy start to blur.
+- **Edge ML as production engineering:** which deployment, monitoring, and update practices hold up on small devices?
+- **Inference under constraint:** when does local inference justify its cost, and what does it give up?
+- **Agents beyond demos:** how do coordination, monitoring, and recovery behave when steps fail?
+- **The overlap:** what changes when an agent's memory and inference run close to the device?
 
-This is one of the directions where the blog will keep growing.
+The posts above are earlier, practical notes rather than measured studies. For agent memory and trajectory costs measured end to end, read [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/).
