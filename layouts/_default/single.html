@@ -45,9 +45,9 @@
 
   <footer class="post-footer">
     {{- if eq .Type "post" }}
-    <aside class="post-next" aria-label="Continue reading or apply the method">
-      <p><a href="/experiments/">Inspect the experiments</a> · <a href="/research-notes/">Methods & corrections</a></p>
-      <p>Working on retrieval or agent memory? <a href="/work-with-me/">Explore a focused diagnostic.</a></p>
+    <aside class="post-next" aria-label="{{ i18n "post_next_label" }}">
+      <p><a href="/experiments/">{{ i18n "inspect_experiments" }}</a> · <a href="/research-notes/">{{ i18n "methods_corrections" }}</a></p>
+      <p>{{ i18n "post_next_work" }} <a href="{{ "work-with-me/" | relLangURL }}">{{ i18n "post_next_work_link" }}</a></p>
     </aside>
     {{- end }}
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}

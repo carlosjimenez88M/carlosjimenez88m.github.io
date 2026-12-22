@@ -1,15 +1,15 @@
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- if and (gt (len $pages) 1) (in $pages . ) }}
-<nav class="paginav" aria-label="Essays by publication date">
+<nav class="paginav" aria-label="{{ i18n "essay_nav_label" }}">
   {{- with $pages.Prev . }}
   <a class="prev" href="{{ .Permalink }}">
-    <span class="title">« Older essay</span><br>
+    <span class="title">{{ i18n "older_essay" }}</span><br>
     <span>{{- .Name -}}</span>
   </a>
   {{- end }}
   {{- with $pages.Next . }}
   <a class="next" href="{{ .Permalink }}">
-    <span class="title">Newer essay »</span><br>
+    <span class="title">{{ i18n "newer_essay" }}</span><br>
     <span>{{- .Name -}}</span>
   </a>
   {{- end }}

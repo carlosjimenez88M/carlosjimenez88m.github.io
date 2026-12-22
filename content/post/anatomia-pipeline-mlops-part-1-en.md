@@ -1,4 +1,5 @@
 ---
+translationKey: "mlops-anatomy-1"
 title: "Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration"
 date: 2026-01-13
 draft: false

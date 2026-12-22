@@ -88,3 +88,8 @@ mlruns/
 /static/research/motif-arcs/convergencia.html
 /research/motif-arcs/convergencia.html
 /public/research/motif-arcs/convergencia.html
+
+# Commercial audio used only for local analysis: never commit or serve
+*.mp3
+*.wav
+*.flac

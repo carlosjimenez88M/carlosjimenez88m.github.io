@@ -1,0 +1,79 @@
+{{ define "main" }}
+{{- /* Spanish homepage. Lists use the Spanish translation of each essay when it
+       exists and otherwise link to the English original, marked EN. */ -}}
+{{- $posts := slice }}
+{{- range where hugo.Sites.Default.RegularPages "Type" "post" }}
+  {{- $p := . }}
+  {{- range .Translations }}{{ if eq .Lang "es" }}{{ $p = . }}{{ end }}{{ end }}
+  {{- $posts = $posts | append $p }}
+{{- end }}
+{{- range where site.RegularPages "Type" "post" }}
+  {{- if not .IsTranslated }}{{ $posts = $posts | append . }}{{ end }}
+{{- end }}
+
+<div class="home-minimal">
+  <header class="home-intro">
+    <p class="eyebrow">Carlos Daniel Jiménez · ingeniería de IA e investigación aplicada</p>
+    <h1>Música, significado<br>e IA confiable.</h1>
+    <p class="hero-lead">
+      Ayudo a equipos de ingeniería a entender dónde fallan sus sistemas de IA,
+      a evaluar la evidencia detrás de sus respuestas y a decidir qué cambiar.
+    </p>
+    <p class="home-context">Mi investigación estudia <a href="{{ "music-analysis/" | relLangURL }}">la música a través de embeddings y arcos argumentales</a>:
+      cómo evolucionan las bandas, cómo un álbum desarrolla una idea y qué conserva o pierde
+      una interpretación computacional. Esas preguntas también guían mi trabajo sobre
+      <a href="{{ "ai-engineering/" | relLangURL }}">memoria de agentes, recuperación y evaluación</a>.</p>
+    <p class="home-links"><a class="primary-link" href="{{ "work-with-me/" | relLangURL }}">Solicita un diagnóstico de IA →</a>
+      <a href="{{ "start-here/" | relLangURL }}">Explora la investigación →</a></p>
+  </header>
+
+  <section class="featured-essay" aria-labelledby="featured-title">
+    <p class="eyebrow">Música, embeddings y arcos argumentales</p>
+    <h2 id="featured-title"><a href="{{ "music-analysis/" | relLangURL }}">¿Cómo desarrolla una idea la música?</a></h2>
+    <p>Estudio cómo cambian las letras de una banda y cómo se relacionan sus canciones mediante
+      lectura atenta, embeddings y análisis de arcos argumentales. Un tema que vuelve puede cambiar
+      de significado; el final de un álbum puede transformar cómo escuchamos su comienzo.</p>
+    <p>Los ensayos siguen <a href="/post/2026-11-03-qotsa-from-loop-to-arc/" hreflang="en">25 años de Queens of the Stone Age</a> <span class="essay-meta">(EN)</span>,
+      <a href="{{ "post/2026-10-11-fear-songs-embeddings/" | relLangURL }}">cuatro décadas de canciones sobre el miedo</a>
+      y <a href="/post/2026-10-16-when-a-motif-returns-embeddings-rag/" hreflang="en">qué ocurre cuando vuelve un motivo</a> <span class="essay-meta">(EN)</span>.
+      Cada experimento describe la evidencia que usa y los límites de su interpretación.</p>
+    <p class="feature-links"><a href="{{ "music-analysis/" | relLangURL }}">Explora la investigación musical →</a>
+      <a href="/experiments/" hreflang="en">Revisa los experimentos (EN)</a></p>
+  </section>
+
+  {{ range slice "/ai-engineering" "/music-analysis" }}
+  {{ with site.GetPage . }}
+  {{ $hub := . }}
+  {{ $matches := slice }}
+  {{ range $posts }}
+    {{ if or (intersect (.Params.tags | default slice) $hub.Params.hubTags) (intersect (.Params.categories | default slice) $hub.Params.hubCategories) }}
+      {{ $matches = $matches | append . }}
+    {{ end }}
+  {{ end }}
+  <section class="home-latest" aria-labelledby="{{ $hub.File.ContentBaseName }}-heading">
+    <h2 id="{{ $hub.File.ContentBaseName }}-heading"><a href="{{ $hub.RelPermalink }}">{{ $hub.Title }}</a></h2>
+    <div class="essay-list">
+      {{ range first 3 (sort $matches "Date" "desc") }}
+      <article class="essay-row">
+        <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+        <h3><a href="{{ .RelPermalink }}"{{ if ne .Lang "es" }} hreflang="{{ .Lang }}" lang="{{ .Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Lang "es" }} <span class="essay-meta">EN</span>{{ end }}</h3>
+      </article>
+      {{ end }}
+    </div>
+    <p class="home-more"><a href="{{ $hub.RelPermalink }}">Más en esta línea de investigación →</a></p>
+  </section>
+  {{ end }}
+  {{ end }}
+
+  <section class="work-note" aria-labelledby="work-note-title">
+    <p class="eyebrow">Para equipos que construyen con IA</p>
+    <h2 id="work-note-title">Tu sistema da respuestas. ¿En cuáles puedes confiar?</h2>
+    <p>Un diagnóstico acotado examina un flujo de RAG o de agentes, normalmente con 20 a 30 casos
+      durante dos semanas. Recibes un análisis de errores, una revisión de la evidencia,
+      el costo en recursos cuando las trazas lo permiten y prioridades para la siguiente decisión de ingeniería.</p>
+    <p>Si los hallazgos lo justifican, pueden seguir revisiones de arquitectura, optimización de inferencia
+      y asesoría técnica continua.</p>
+    <a href="{{ "work-with-me/" | relLangURL }}">Conoce el alcance y agenda una conversación →</a>
+  </section>
+</div>
+{{ end }}

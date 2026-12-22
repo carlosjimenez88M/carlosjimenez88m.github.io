@@ -34,6 +34,7 @@ For an example, read [What Should an Agent Remember?](/post/2026-09-11-langgraph
       required
       style="flex: 1 1 250px; min-width: 0; width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--theme); color: var(--content);"
     />
+    <input type="hidden" name="tag" value="en" />
     <input
       type="submit"
       value="Subscribe"

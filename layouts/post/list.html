@@ -7,11 +7,36 @@
   <div class="essay-list">
   {{ range .Pages }}
     <article class="essay-row">
-      <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 02, 2006" }}</time>
+      <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     </article>
   {{ end }}
   </div>
 </section>
 {{ end }}
+{{- /* On a non-default language, list the essays that exist only in the
+       default language, linking to the originals (never copying their text). */ -}}
+{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}
+{{- $current := site.Language.Lang }}
+{{- $only := slice }}
+{{- range where hugo.Sites.Default.RegularPages "Type" "post" }}
+  {{- $has := false }}
+  {{- range .Translations }}{{ if eq .Lang $current }}{{ $has = true }}{{ end }}{{ end }}
+  {{- if not $has }}{{ $only = $only | append . }}{{ end }}
+{{- end }}
+{{- with $only }}
+<section aria-labelledby="other-language" class="other-language">
+  <h2 class="archive-year-heading" id="other-language">{{ i18n "only_other_language" }}</h2>
+  <p class="essay-meta">{{ i18n "only_other_language_note" }}</p>
+  <div class="essay-list">
+  {{ range sort . "Date" "desc" }}
+    <article class="essay-row">
+      <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+      <h3><a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Title }}</a> <span class="essay-meta">EN</span></h3>
+    </article>
+  {{ end }}
+  </div>
+</section>
+{{- end }}
+{{- end }}
 {{ end }}

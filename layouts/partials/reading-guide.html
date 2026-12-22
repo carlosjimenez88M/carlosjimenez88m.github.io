@@ -1,15 +1,15 @@
 {{- with .Params.editorialNote }}
-<aside class="editorial-note" aria-label="Editorial update">
-  <p><strong>Editorial update · {{ .date }}</strong></p>
+<aside class="editorial-note" aria-label="{{ i18n "editorial_update" }}">
+  <p><strong>{{ i18n "editorial_update" }} · {{ .date }}</strong></p>
   <p>{{ .text | markdownify }}</p>
-  <a href="/research-notes/">Methods and correction log →</a>
+  <a href="/research-notes/">{{ i18n "correction_log_link" }}</a>
 </aside>
 {{- end }}
 {{- with .Params.readerGuide }}
-<aside class="reading-guide" aria-label="This essay at a glance">
-  <p class="eyebrow">At a glance</p>
+<aside class="reading-guide" aria-label="{{ i18n "at_a_glance" }}">
+  <p class="eyebrow">{{ i18n "at_a_glance" }}</p>
   <p>{{ .summary | markdownify }}</p>
-  {{- with .scope }}<p class="reading-guide__scope"><strong>Scope.</strong> {{ . | markdownify }}</p>{{ end }}
+  {{- with .scope }}<p class="reading-guide__scope"><strong>{{ i18n "scope" }}</strong> {{ . | markdownify }}</p>{{ end }}
   {{- with .resources }}
   <ul class="reading-guide__links">
     {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}

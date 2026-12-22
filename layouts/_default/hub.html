@@ -2,6 +2,18 @@
 {{- $hubTags := .Params.hubTags | default (slice) }}
 {{- $hubCategories := .Params.hubCategories | default (slice) }}
 {{- $posts := where site.RegularPages "Type" "post" }}
+{{- /* On a translated site, use each essay's translation when it exists and
+       otherwise the default-language original (shown with a language badge). */ -}}
+{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}
+  {{- $lang := site.Language.Lang }}
+  {{- $posts = slice }}
+  {{- range where hugo.Sites.Default.RegularPages "Type" "post" }}
+    {{- $p := . }}
+    {{- range .Translations }}{{ if eq .Lang $lang }}{{ $p = . }}{{ end }}{{ end }}
+    {{- $posts = $posts | append $p }}
+  {{- end }}
+  {{- range where site.RegularPages "Type" "post" }}{{ if not .IsTranslated }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
+{{- end }}
 {{- $matches := slice }}
 
 {{- range $posts }}
@@ -35,8 +47,8 @@
 
   <section class="hub-posts" aria-labelledby="hub-posts-title">
     <div class="hub-posts-header">
-      <p class="eyebrow">{{ .Params.hubEyebrow | default "Published writing" }}</p>
-      <h2 id="hub-posts-title">{{ .Params.hubTitle | default "Posts in this section" }}</h2>
+      <p class="eyebrow">{{ .Params.hubEyebrow | default (i18n "hub_eyebrow") }}</p>
+      <h2 id="hub-posts-title">{{ .Params.hubTitle | default (i18n "hub_title") }}</h2>
       {{- with .Params.hubDescription }}
       <p>{{ . }}</p>
       {{- end }}
@@ -46,9 +58,9 @@
     <div class="hub-post-list">
       {{- range $matches }}
       <article class="hub-post">
-        <p class="essay-meta">{{ .Date | time.Format "02 Jan 2006" }}</p>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 220 }}{{ end }}</p>
+        <p class="essay-meta">{{ .Date | time.Format ":date_medium" }}</p>
+        <h3><a href="{{ .RelPermalink }}"{{ if ne .Lang site.Language.Lang }} hreflang="{{ .Lang }}" lang="{{ .Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Lang site.Language.Lang }} <span class="essay-meta">{{ upper .Lang }}</span>{{ end }}</h3>
+        <p{{ if ne .Lang site.Language.Lang }} lang="{{ .Lang }}"{{ end }}>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 220 }}{{ end }}</p>
         <div class="hub-post-taxonomy">
           {{- range first 5 (.Params.categories | default (slice)) }}
           <span>{{ . }}</span>
@@ -61,7 +73,7 @@
       {{- end }}
     </div>
     {{- else }}
-    <p class="hub-empty">No posts match this section yet.</p>
+    <p class="hub-empty">{{ i18n "hub_empty" }}</p>
     {{- end }}
   </section>
 </article>

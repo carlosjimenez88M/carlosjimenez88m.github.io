@@ -1,7 +1,6 @@
 baseURL = "https://carlosdanieljimenez.com/"
 title = "The Probability Engine"
 theme = "PaperMod"
-languageCode = "en-us"
 
 enableEmoji = true
 enableRobotsTXT = true
@@ -52,6 +51,7 @@ enableRobotsTXT = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = false
   ShowCodeCopyButtons = true
+  displayFullLangName = true
   ShowToc = true
   TocOpen = false
   DateFormat = "January 2, 2006"
@@ -115,37 +115,78 @@ enableRobotsTXT = true
     url = "/index.xml"
 
 
-# Menu Configuration
-[menu]
-  [[menu.main]]
-    identifier = "posts"
-    name = "Writing"
-    url = "/post/"
-    weight = 10
+# Languages: English stays at the root (existing URLs unchanged); Spanish
+# lives under /es/. Translations pair by filename: post.md + post.es.md.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 
-  [[menu.main]]
-    identifier = "engineering"
-    name = "AI Engineering"
-    url = "/ai-engineering/"
-    weight = 15
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    weight = 1
+    [languages.en.params]
+      languageAltTitle = "English"
+    [[languages.en.menus.main]]
+      identifier = "posts"
+      name = "Writing"
+      url = "/post/"
+      weight = 10
+    [[languages.en.menus.main]]
+      identifier = "engineering"
+      name = "AI Engineering"
+      url = "/ai-engineering/"
+      weight = 15
+    [[languages.en.menus.main]]
+      identifier = "music"
+      name = "Music Research"
+      url = "/music-analysis/"
+      weight = 17
+    [[languages.en.menus.main]]
+      identifier = "about"
+      name = "About"
+      url = "/about/"
+      weight = 20
+    [[languages.en.menus.main]]
+      identifier = "work"
+      name = "Work with me"
+      url = "/work-with-me/"
+      weight = 25
 
-  [[menu.main]]
-    identifier = "music"
-    name = "Music Research"
-    url = "/music-analysis/"
-    weight = 17
-
-  [[menu.main]]
-    identifier = "about"
-    name = "About"
-    url = "/about/"
-    weight = 20
-
-  [[menu.main]]
-    identifier = "work"
-    name = "Work with me"
-    url = "/work-with-me/"
-    weight = 25
+  [languages.es]
+    label = "Español"
+    locale = "es-419"
+    weight = 2
+    [languages.es.params]
+      languageAltTitle = "Español"
+      description = "Carlos Daniel Jiménez investiga dónde pierde el hilo la IA: arcos argumentales en la música, memoria y evaluación de agentes, e ingeniería de software de IA."
+      socialImageAlt = "The Probability Engine. Música, significado e IA confiable. Carlos Daniel Jiménez."
+      DateFormat = "2 de January de 2006"
+    [[languages.es.menus.main]]
+      identifier = "posts"
+      name = "Escritos"
+      url = "/post/"
+      weight = 10
+    [[languages.es.menus.main]]
+      identifier = "engineering"
+      name = "Ingeniería de IA"
+      url = "/ai-engineering/"
+      weight = 15
+    [[languages.es.menus.main]]
+      identifier = "music"
+      name = "Investigación musical"
+      url = "/music-analysis/"
+      weight = 17
+    [[languages.es.menus.main]]
+      identifier = "about"
+      name = "Sobre mí"
+      url = "/about/"
+      weight = 20
+    [[languages.es.menus.main]]
+      identifier = "work"
+      name = "Trabaja conmigo"
+      url = "/work-with-me/"
+      weight = 25
 
 # Markup configuration
 [markup]

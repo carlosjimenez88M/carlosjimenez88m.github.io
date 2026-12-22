@@ -1,35 +1,35 @@
 {{ define "main" }}
 <article class="consulting-page">
   <header class="consulting-hero">
-    <p class="eyebrow">Work with me · AI engineering &amp; technical advisory</p>
+    <p class="eyebrow">{{ i18n "work_eyebrow" }}</p>
     <h1>{{ .Params.heroTitle }}</h1>
     <p class="consulting-lead">{{ .Params.heroLead }}</p>
     <div class="consulting-actions">
-      <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">Discuss your project <span aria-hidden="true">→</span></a>
-      <a href="#ways-to-work">Explore the options <span aria-hidden="true">↓</span></a>
+      <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }} <span aria-hidden="true">→</span></a>
+      <a href="#ways-to-work">{{ i18n "work_explore" }} <span aria-hidden="true">↓</span></a>
     </div>
     <p class="consulting-note">{{ .Params.contactNote }}</p>
   </header>
 
-  <aside class="consulting-background" aria-label="Professional background">
+  <aside class="consulting-background" aria-label="{{ i18n "work_background_label" }}">
     <img src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez" width="64" height="64">
     <div>
       <p class="consulting-name">Carlos Daniel Jiménez</p>
       <p>{{ .Params.background }}</p>
-      <a href="/about/">More about my background <span aria-hidden="true">→</span></a>
+      <a href="{{ "about/" | relLangURL }}">{{ i18n "work_more_background" }} <span aria-hidden="true">→</span></a>
     </div>
   </aside>
 
   <section class="consulting-section" id="ways-to-work" aria-labelledby="services-title">
-    <p class="eyebrow">Choose a starting point</p>
-    <h2 id="services-title">Three ways to work together</h2>
+    <p class="eyebrow">{{ i18n "work_choose" }}</p>
+    <h2 id="services-title">{{ i18n "work_three_ways" }}</h2>
     <div class="consulting-services">
       {{ range .Params.services }}
       <article class="consulting-card">
         <p class="consulting-label">{{ .label }}</p>
         <h3>{{ .title }}</h3>
         <p>{{ .situation }}</p>
-        <p class="consulting-deliverable-label">What you receive</p>
+        <p class="consulting-deliverable-label">{{ i18n "work_receive" }}</p>
         <ul>
           {{ range .deliverables }}<li>{{ . }}</li>{{ end }}
         </ul>
@@ -41,8 +41,8 @@
   </section>
 
   <section class="consulting-section" aria-labelledby="process-title">
-    <p class="eyebrow">From first conversation to a useful decision</p>
-    <h2 id="process-title">A straightforward process</h2>
+    <p class="eyebrow">{{ i18n "work_process_eyebrow" }}</p>
+    <h2 id="process-title">{{ i18n "work_process_title" }}</h2>
     <ol class="consulting-process">
       {{ range $index, $step := .Params.process }}
       <li>
@@ -54,8 +54,8 @@
   </section>
 
   <section class="consulting-section" aria-labelledby="work-title">
-    <p class="eyebrow">Examine the approach</p>
-    <h2 id="work-title">Public work you can inspect</h2>
+    <p class="eyebrow">{{ i18n "work_examine" }}</p>
+    <h2 id="work-title">{{ i18n "work_public" }}</h2>
     <div class="consulting-work">
       {{ range .Params.selectedWork }}
       <article>
@@ -67,12 +67,12 @@
     </div>
   </section>
 
-  <section class="consulting-research post-content" aria-label="Research perspective">
+  <section class="consulting-research post-content" aria-label="{{ i18n "work_research_label" }}">
     {{ .Content }}
   </section>
 
   <section class="consulting-section consulting-faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Before we start</h2>
+    <h2 id="faq-title">{{ i18n "work_before" }}</h2>
     {{ range .Params.faq }}
     <details>
       <summary>{{ .question }}</summary>
@@ -82,10 +82,10 @@
   </section>
 
   <footer class="consulting-contact">
-    <p class="eyebrow">Let's start with your problem</p>
+    <p class="eyebrow">{{ i18n "work_start" }}</p>
     <h2>{{ .Params.contactTitle }}</h2>
     <p>{{ .Params.contactText }}</p>
-    <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">Discuss your project <span aria-hidden="true">→</span></a>
+    <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }} <span aria-hidden="true">→</span></a>
     <a class="consulting-email" href="mailto:danieljimenez88m@gmail.com">danieljimenez88m@gmail.com</a>
   </footer>
 </article>
