@@ -18,6 +18,10 @@ This publication brings interpretation and experiments together. A musical readi
 
 The [experiment index](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
+## December 22, 2026 — AI Architecture: Training and Inference
+
+The [article](/post/2026-04-05-ai-architecture-training-inference/) previously stated Midjourney's TPU migration figures as fact and called the case one that "settled the debate." Those figures come from press reports, first attributed to The Information, and Midjourney and Google have not confirmed them. The article now attributes them as reported and removes the details that could not be traced to a primary source: an 11-day payback, zero downtime, a 4.7× price-performance gain, and a 67% energy reduction. The H100 rental-price claim now cites its sources and notes the partial rebound in rental rates in late 2025 and early 2026. Dollar amounts on that page no longer render as math.
+
 ## October 5, 2026 — A Statistical Account of Luck
 
 The [expanded first essay](/post/statistical-luck-reference/) names the reference-class problem, distinguishes modal fragility from probabilistic rarity, and locates the disagreement between modal and control accounts of luck. It adds a descriptive reanalysis of the public Berkeley admissions table: changing the declared department composition changes the comparison from −14.16 to +4.26 percentage points (Female minus Male). This is a change of estimand, not a causal estimate of discrimination or luck.

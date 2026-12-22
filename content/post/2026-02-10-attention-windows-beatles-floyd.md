@@ -1,4 +1,5 @@
 ---
+math: true
 author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2026-09-27

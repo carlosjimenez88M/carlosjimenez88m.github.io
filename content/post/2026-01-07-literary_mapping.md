@@ -1,4 +1,5 @@
 ---
+math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
 title: "Literary Mapping of Christmas Novels: A Vector Narrative Arc Approach"

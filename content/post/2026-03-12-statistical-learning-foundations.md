@@ -1,4 +1,5 @@
 ---
+math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
 title: "Statistical Learning: Foundations, Bias-Variance and the Art of Estimation"

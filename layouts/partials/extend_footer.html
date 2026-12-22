@@ -37,3 +37,10 @@
 {{- $engagement := resources.Get "js/engagement.js" | minify | fingerprint }}
 <script defer src="{{ $engagement.RelPermalink }}" integrity="{{ $engagement.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end }}
+{{- /* Privacy-friendly analytics (no cookies). Inert until params.goatcounter
+       is set in hugo.toml to the site code from goatcounter.com. */ -}}
+{{- with site.Params.goatcounter }}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{{- end }}
+{{- end }}

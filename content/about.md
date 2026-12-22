@@ -8,13 +8,13 @@ ShowToc: false
 
 <img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez" width="150" height="150" loading="lazy">
 
-## Intro
+I study where AI loses the thread, and how to build systems that keep it.
 
-My idea of a perfect evening is a conversation with Sabina and Asimov about how unreal the present feels, with books by Ernest Hemingway on a nearby table.
+I'm Carlos Daniel Jiménez, a Colombian AI software engineer with experience in technical leadership and applied research. I measure how songs and texts develop an argument, test whether agents can retain and retrieve the evidence behind one, and help engineering teams evaluate their RAG and agent systems before they decide what to change.
 
 ## Who I am
 
-I'm Carlos Daniel Jiménez, a Colombian AI software engineer with experience in technical leadership and applied research. I studied economics, philosophy, history, and statistics, and those interests still shape the questions I bring to engineering: how we interpret evidence, how we explain uncertainty, and how ideas change over time.
+I studied economics, philosophy, history, and statistics. Those interests still shape the questions I bring to engineering: how we interpret evidence, how we explain uncertainty, and how ideas change over time.
 
 My work connects two enduring interests: understanding how music and stories develop meaning, and building AI systems whose answers can be examined against their evidence. I help engineering teams reason about retrieval, agent memory, evaluation, and the architectural choices behind quality and cost.
 
@@ -23,6 +23,8 @@ I currently live between Sweden and El Salvador. I've lived in Colombia, the Uni
 I love the sea and the acoustic guitar. When I'm not coding, I'm usually reading.
 
 ## Coffee, vinyl, and stories
+
+My idea of a perfect evening is a conversation with Sabina and Asimov about how unreal the present feels, with books by Ernest Hemingway on a nearby table.
 
 I'm a coffee purist, with a particular interest in brewing methods. I enjoy understanding the bean, the extraction, and how each method brings out different qualities in the cup. Making coffee is a ritual of paying attention to the details.
 

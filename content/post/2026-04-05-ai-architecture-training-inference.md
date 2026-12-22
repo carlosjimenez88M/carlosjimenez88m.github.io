@@ -1,6 +1,10 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-04-05
+lastmod: 2026-12-22
+editorialNote:
+  date: "December 22, 2026"
+  text: "The Midjourney TPU figures are now attributed to press reports rather than stated as fact, details that could not be traced to a primary source were removed, and the H100 price claim now cites its sources and notes the 2026 rebound."
 title: "AI Architecture - Notions on Training and Inference"
 draft: false
 description: "A technical breakdown of CPU, GPU, TPU, and Edge AI hardware tradeoffs for training and inference workloads — with real-world cost data and a deep dive into Raspberry Pi 5 + Hailo-10H."
@@ -20,7 +24,7 @@ CPU · GPU · TPU · Edge Computing
 - Inference costs exceed training by **15x–20x** over a model's operational lifetime. Optimizing for training while ignoring inference is optimizing the wrong problem.
 - **CPU (Intel Xeon AMX)**: the correct choice when the model lives alongside the data. Network latency kills any compute gain from moving to a GPU cluster.
 - **NVIDIA GPU (Blackwell/Hopper + TensorRT-LLM)**: still the default for research and heterogeneous production. CUDA is a 20-year moat. Don't lock in at peak prices.
-- **Google TPU v6/v7**: the right answer for high-volume, predictable inference. Midjourney cut monthly costs from $2.1M to $700K. The CUDA migration barrier no longer exists.
+- **Google TPU v6/v7**: the right answer for high-volume, predictable inference. Midjourney reportedly cut its monthly inference bill by about two thirds after moving to TPUs (figures unconfirmed by the company; see below). The CUDA migration barrier is lower than it used to be.
 - **Edge AI**: thermodynamics, not algorithms, sets the limits. Pi 5 + Hailo-10H delivers 320 ms TTFT (6.4× faster than CPU-only) with a PCIe x1 bottleneck you need to design around.
 - The right hardware is not the most powerful. It is the one that matches the problem topology to the silicon architecture without wasting energy or budget.
 
@@ -82,7 +86,7 @@ The B200 chip operates with 192 GB of HBM3e, 8.0 TB/s of memory bandwidth, and r
 
 GPUs were designed for training: dynamic topologies, changing computational graphs, total flexibility. In large-scale, deterministic inference, that flexibility becomes overhead. **Dynamic branching, redundant host-device copies over PCIe, energy efficiency measured in 'tokens per watt'** — here the GPU loses ground to specialized hardware.
 
-| | **Economic volatility — a real case** · *H100 rental prices fell between 64% and 75% over fourteen months: from $8–10/hour to $2.99/hour. Companies that signed long contracts at the peak paid more than triple the market rate. Committing to a GPU provider at 2023 prices was, in many cases, a financially catastrophic decision.* |
+| | **Economic volatility — a real case** · *H100 rental prices fell between 64% and 75% over fourteen months: from roughly $8/hour at the peak to about $2–3.50/hour ([Introl](https://introl.com/blog/gpu-cloud-price-collapse-h100-64-percent-drop-2025), [Latent Space](https://latent.space/p/gpu-bubble)). Rates partly rebounded in late 2025 and early 2026. Companies locked into long contracts at the peak paid well above later market rates.* |
 | --- | --- |
 
 ### TensorRT-LLM and PagedAttention: The Real Differentiators
@@ -99,14 +103,14 @@ TPUs replaced generic control units with **systolic arrays**: grids of arithmeti
 
 The Trillium generation (TPU v6) adds **SparseCore v3** — accelerators dedicated exclusively to embedding tables, which dominate RAG systems and recommendation workloads. A 2x to 3x advantage over generic hardware on those specific tasks. The TPU v7 (Ironwood) scales up to pods of **9,216 chips** interconnected via fiber optics with dynamic circuit switching, rerouting traffic in milliseconds under node failures.
 
-### Midjourney: The Case That Settled the Debate
+### Midjourney: A Reported Case
 
-TCO arguments are easy to construct with convenient assumptions. Midjourney's case needs none.
+TCO arguments are easy to construct with convenient assumptions. Midjourney's migration is the most cited real-world example, but its numbers come from press reports, not from Midjourney or Google.
 
-| | **65%** monthly operational savings — TPU v6e migration (Midjourney, 2025/2026) · *From $2.1M to $700K/month · Payback: 11 days · User downtime: 0* | |
+| | **~65%** reported monthly savings — TPU v6e migration (Midjourney, 2025) · *Reported: from about $2.1M to under $700K/month. Not confirmed by the company.* | |
 | --- | --- | --- |
 
-Midjourney was serving image generation (Stable Diffusion XL, Flux models) on A100 and H100 clusters with monthly bills exceeding $2.1 million. The migration to TPU v6e reduced that cost to under $700,000 — a sustained annual saving of $16.8 million. Price-performance improved **4.7x** and energy consumption dropped 67%. The cost of rewriting the code was recovered in **11 days** of operation. Zero user downtime.
+According to reporting first attributed to [The Information](https://www.theinformation.com/articles/midjourney-profitable-chasing-hardware-dreams-can-survive-google) and repeated by secondary sources such as [36Kr](https://eu.36kr.com/en/p/3826038055932547), Midjourney moved its main inference cluster from NVIDIA GPUs to TPU v6e in 2025, and monthly inference spend fell from about $2.1 million to under $700,000. Secondary sources add further details (an 11-day payback, no user downtime, a 4.7× price-performance gain) that I could not trace to a primary source, so I do not rely on them. Treat all of these figures as reported, not verified.
 
 What this case demonstrates is not that TPUs always win. It is that GPU vendor lock-in can be expensive, and that the alternative is technically and commercially viable.
 
@@ -196,7 +200,7 @@ There are four questions that determine hardware selection, and only one of them
 
 **2. Is maximum flexibility needed for active research or heterogeneous production?** NVIDIA GPU, with TensorRT-LLM and vLLM. The CUDA ecosystem is a de facto monopoly, and in many contexts it is the right resource. Just don't commit at peak prices.
 
-**3. Is the product large-scale, predictable, high-volume inference?** TPU. The Midjourney case needs no additional commentary. The CUDA migration wall no longer exists.
+**3. Is the product large-scale, predictable, high-volume inference?** TPU. The reported Midjourney migration suggests the switch can pay off, but measure your own workload before committing.
 
 **4. Must compute happen on-device, without cloud, under energy constraints?** Edge AI with the appropriate accelerator. Pi 5 + Hailo-10H for low-cost projects with microwatt energy budgets. Jetson AGX Orin when CUDA is a hard requirement and the energy budget allows 60W.
 
