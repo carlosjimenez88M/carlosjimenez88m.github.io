@@ -1,0 +1,101 @@
+{
+ "ang": {
+  "imp": {
+   "songs_with": 6,
+   "mean_song_share": 0.072
+  },
+  "q": {
+   "songs_with": 4,
+   "mean_song_share": 0.076
+  },
+  "p2": {
+   "songs_with": 11,
+   "mean_song_share": 0.462
+  },
+  "third_only": {
+   "songs_with": 10,
+   "mean_song_share": 0.324
+  },
+  "per_song_imp_share": {
+   "1": 0.0,
+   "2": 0.27,
+   "3": 0.0,
+   "4": 0.12,
+   "5": 0.0,
+   "6": 0.12,
+   "7": 0.0,
+   "8": 0.09,
+   "9": 0.0,
+   "10": 0.08,
+   "11": 0.0,
+   "12": 0.17
+  }
+ },
+ "nin": {
+  "imp": {
+   "songs_with": 3,
+   "mean_song_share": 0.048
+  },
+  "q": {
+   "songs_with": 6,
+   "mean_song_share": 0.159
+  },
+  "p2": {
+   "songs_with": 10,
+   "mean_song_share": 0.609
+  },
+  "third_only": {
+   "songs_with": 7,
+   "mean_song_share": 0.175
+  },
+  "per_song_imp_share": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0,
+   "7": 0.12,
+   "8": 0.22,
+   "9": 0.0,
+   "10": 0.0,
+   "11": 0.0,
+   "12": 0.23
+  }
+ },
+ "fal": {
+  "imp": {
+   "songs_with": 1,
+   "mean_song_share": 0.009
+  },
+  "q": {
+   "songs_with": 6,
+   "mean_song_share": 0.079
+  },
+  "p2": {
+   "songs_with": 6,
+   "mean_song_share": 0.346
+  },
+  "third_only": {
+   "songs_with": 6,
+   "mean_song_share": 0.234
+  },
+  "per_song_imp_share": {
+   "1": 0.1,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0,
+   "11": 0.0
+  }
+ },
+ "imp_contrast_vs_pooled_controls": {
+  "diff": 0.042,
+  "p_perm_2s": 0.1244
+ }
+}

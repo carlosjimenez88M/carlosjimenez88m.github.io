@@ -1,0 +1,122 @@
+{
+ "Cuando los ángeles lloran": {
+  "agua_llanto": {
+   "songs": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12
+   ],
+   "n_songs": 7,
+   "n_tracks": 12,
+   "share_unique_stanzas": 0.153
+  },
+  "encierro_entrada": {
+   "songs": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    10,
+    11
+   ],
+   "n_songs": 7,
+   "n_tracks": 12,
+   "share_unique_stanzas": 0.218
+  },
+  "cielo_astro": {
+   "songs": [
+    4,
+    5,
+    7,
+    8,
+    10
+   ],
+   "n_songs": 5,
+   "n_tracks": 12,
+   "share_unique_stanzas": 0.113
+  }
+ },
+ "¿Dónde jugarán los niños?": {
+  "agua_llanto": {
+   "songs": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "n_songs": 8,
+   "n_tracks": 12,
+   "share_unique_stanzas": 0.184
+  },
+  "encierro_entrada": {
+   "songs": [
+    4
+   ],
+   "n_songs": 1,
+   "n_tracks": 12,
+   "share_unique_stanzas": 0.01
+  },
+  "cielo_astro": {
+   "songs": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    11
+   ],
+   "n_songs": 7,
+   "n_tracks": 12,
+   "share_unique_stanzas": 0.112
+  }
+ },
+ "Falta amor": {
+  "agua_llanto": {
+   "songs": [
+    3,
+    5,
+    8,
+    10,
+    11
+   ],
+   "n_songs": 5,
+   "n_tracks": 11,
+   "share_unique_stanzas": 0.113
+  },
+  "encierro_entrada": {
+   "songs": [
+    2,
+    3,
+    4,
+    9
+   ],
+   "n_songs": 4,
+   "n_tracks": 11,
+   "share_unique_stanzas": 0.075
+  },
+  "cielo_astro": {
+   "songs": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    9,
+    10
+   ],
+   "n_songs": 7,
+   "n_tracks": 11,
+   "share_unique_stanzas": 0.188
+  }
+ }
+}

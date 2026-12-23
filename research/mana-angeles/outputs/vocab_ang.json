@@ -1,0 +1,392 @@
+{
+ "units": 116,
+ "vocab": 66,
+ "df": {
+  "alberca": 5,
+  "amor": 10,
+  "ana": 7,
+  "apagar": 3,
+  "año": 3,
+  "borracho": 4,
+  "buscar": 3,
+  "caer": 3,
+  "canción": 4,
+  "casa": 4,
+  "clavar": 3,
+  "corazón": 11,
+  "cucú": 3,
+  "dar": 5,
+  "decir": 13,
+  "dejar": 15,
+  "doler": 3,
+  "dónde": 3,
+  "enloquecer": 4,
+  "entender": 5,
+  "entrar": 8,
+  "hacer": 3,
+  "humano": 3,
+  "hundir": 5,
+  "ir": 3,
+  "llegar": 3,
+  "llorar": 5,
+  "llover": 8,
+  "lluvia": 3,
+  "luz": 4,
+  "matar": 3,
+  "morir": 10,
+  "muslo": 3,
+  "más": 6,
+  "negro": 5,
+  "no": 45,
+  "ojo": 15,
+  "ombligo": 4,
+  "papá": 4,
+  "parar": 9,
+  "pasar": 8,
+  "perro": 8,
+  "pie": 4,
+  "piel": 5,
+  "pobre": 5,
+  "poner": 3,
+  "querer": 10,
+  "qué": 16,
+  "rincón": 8,
+  "seguir": 5,
+  "selva": 7,
+  "sentir": 3,
+  "siempre": 7,
+  "simple": 3,
+  "sin": 3,
+  "soledad": 4,
+  "solo": 6,
+  "sueño": 4,
+  "tener": 12,
+  "tequila": 5,
+  "traer": 4,
+  "venir": 8,
+  "vida": 3,
+  "vivir": 4,
+  "ya": 10,
+  "ángel": 6
+ },
+ "songs": {
+  "alberca": [
+   "Déjame Entrar"
+  ],
+  "amor": [
+   "El Reloj Cucú",
+   "No Ha Parado de Llover",
+   "Siembra el Amor"
+  ],
+  "ana": [
+   "Ana"
+  ],
+  "apagar": [
+   "Cuando los Ángeles Lloran",
+   "El Reloj Cucú"
+  ],
+  "año": [
+   "El Reloj Cucú",
+   "Hundido en un Rincón"
+  ],
+  "borracho": [
+   "El Borracho"
+  ],
+  "buscar": [
+   "Como un Perro Enloquecido",
+   "Hundido en un Rincón",
+   "Mis Ojos"
+  ],
+  "caer": [
+   "Cuando los Ángeles Lloran"
+  ],
+  "canción": [
+   "El Reloj Cucú",
+   "Hundido en un Rincón"
+  ],
+  "casa": [
+   "Ana",
+   "Déjame Entrar"
+  ],
+  "clavar": [
+   "Déjame Entrar"
+  ],
+  "corazón": [
+   "El Borracho",
+   "Hundido en un Rincón",
+   "Mis Ojos",
+   "No Ha Parado de Llover"
+  ],
+  "cucú": [
+   "El Reloj Cucú"
+  ],
+  "dar": [
+   "El Borracho",
+   "El Reloj Cucú",
+   "No Ha Parado de Llover",
+   "Selva Negra",
+   "Siembra el Amor"
+  ],
+  "decir": [
+   "Antifaz",
+   "Déjame Entrar",
+   "El Reloj Cucú",
+   "No Ha Parado de Llover",
+   "Selva Negra"
+  ],
+  "dejar": [
+   "Antifaz",
+   "Cuando los Ángeles Lloran",
+   "Déjame Entrar",
+   "El Reloj Cucú",
+   "Hundido en un Rincón",
+   "Selva Negra"
+  ],
+  "doler": [
+   "Ana",
+   "Hundido en un Rincón",
+   "Mis Ojos"
+  ],
+  "dónde": [
+   "Hundido en un Rincón",
+   "Selva Negra",
+   "Siembra el Amor"
+  ],
+  "enloquecer": [
+   "Como un Perro Enloquecido"
+  ],
+  "entender": [
+   "Antifaz",
+   "No Ha Parado de Llover",
+   "Selva Negra"
+  ],
+  "entrar": [
+   "Déjame Entrar"
+  ],
+  "hacer": [
+   "Como un Perro Enloquecido",
+   "No Ha Parado de Llover",
+   "Siembra el Amor"
+  ],
+  "humano": [
+   "Antifaz"
+  ],
+  "hundir": [
+   "Hundido en un Rincón"
+  ],
+  "ir": [
+   "Ana",
+   "Siembra el Amor"
+  ],
+  "llegar": [
+   "El Borracho",
+   "Mis Ojos"
+  ],
+  "llorar": [
+   "Cuando los Ángeles Lloran",
+   "El Reloj Cucú",
+   "Mis Ojos"
+  ],
+  "llover": [
+   "Ana",
+   "Cuando los Ángeles Lloran",
+   "No Ha Parado de Llover"
+  ],
+  "lluvia": [
+   "Cuando los Ángeles Lloran",
+   "No Ha Parado de Llover"
+  ],
+  "luz": [
+   "El Reloj Cucú",
+   "No Ha Parado de Llover"
+  ],
+  "matar": [
+   "Ana",
+   "Cuando los Ángeles Lloran",
+   "Mis Ojos"
+  ],
+  "morir": [
+   "Ana",
+   "Cuando los Ángeles Lloran",
+   "Hundido en un Rincón",
+   "Mis Ojos",
+   "No Ha Parado de Llover"
+  ],
+  "muslo": [
+   "Déjame Entrar",
+   "Mis Ojos"
+  ],
+  "más": [
+   "Ana",
+   "El Borracho",
+   "Hundido en un Rincón",
+   "Mis Ojos",
+   "No Ha Parado de Llover",
+   "Siembra el Amor"
+  ],
+  "negro": [
+   "Selva Negra"
+  ],
+  "no": [
+   "Ana",
+   "Antifaz",
+   "Como un Perro Enloquecido",
+   "Cuando los Ángeles Lloran",
+   "Déjame Entrar",
+   "El Borracho",
+   "El Reloj Cucú",
+   "Hundido en un Rincón",
+   "Mis Ojos",
+   "No Ha Parado de Llover",
+   "Selva Negra",
+   "Siembra el Amor"
+  ],
+  "ojo": [
+   "Antifaz",
+   "Déjame Entrar",
+   "Mis Ojos",
+   "No Ha Parado de Llover"
+  ],
+  "ombligo": [
+   "Déjame Entrar"
+  ],
+  "papá": [
+   "El Reloj Cucú"
+  ],
+  "parar": [
+   "El Borracho",
+   "Mis Ojos",
+   "No Ha Parado de Llover"
+  ],
+  "pasar": [
+   "Como un Perro Enloquecido",
+   "No Ha Parado de Llover",
+   "Selva Negra"
+  ],
+  "perro": [
+   "Como un Perro Enloquecido",
+   "No Ha Parado de Llover"
+  ],
+  "pie": [
+   "Como un Perro Enloquecido",
+   "Mis Ojos"
+  ],
+  "piel": [
+   "Antifaz",
+   "Como un Perro Enloquecido",
+   "Mis Ojos"
+  ],
+  "pobre": [
+   "Ana",
+   "Hundido en un Rincón"
+  ],
+  "poner": [
+   "El Borracho",
+   "No Ha Parado de Llover"
+  ],
+  "querer": [
+   "Ana",
+   "Antifaz",
+   "Como un Perro Enloquecido",
+   "Déjame Entrar",
+   "El Borracho",
+   "Selva Negra"
+  ],
+  "qué": [
+   "Antifaz",
+   "El Borracho",
+   "Mis Ojos",
+   "No Ha Parado de Llover",
+   "Selva Negra"
+  ],
+  "rincón": [
+   "Déjame Entrar",
+   "Hundido en un Rincón"
+  ],
+  "seguir": [
+   "Como un Perro Enloquecido",
+   "No Ha Parado de Llover"
+  ],
+  "selva": [
+   "Cuando los Ángeles Lloran",
+   "Selva Negra"
+  ],
+  "sentir": [
+   "Ana",
+   "Hundido en un Rincón"
+  ],
+  "siempre": [
+   "Ana",
+   "Como un Perro Enloquecido",
+   "Hundido en un Rincón",
+   "Selva Negra",
+   "Siembra el Amor"
+  ],
+  "simple": [
+   "Antifaz"
+  ],
+  "sin": [
+   "El Borracho",
+   "Mis Ojos",
+   "No Ha Parado de Llover"
+  ],
+  "soledad": [
+   "Hundido en un Rincón",
+   "Mis Ojos"
+  ],
+  "solo": [
+   "Como un Perro Enloquecido",
+   "Hundido en un Rincón",
+   "No Ha Parado de Llover"
+  ],
+  "sueño": [
+   "Antifaz",
+   "Déjame Entrar",
+   "Hundido en un Rincón"
+  ],
+  "tener": [
+   "Ana",
+   "Antifaz",
+   "Como un Perro Enloquecido",
+   "El Reloj Cucú",
+   "Hundido en un Rincón",
+   "Mis Ojos",
+   "No Ha Parado de Llover"
+  ],
+  "tequila": [
+   "El Borracho"
+  ],
+  "traer": [
+   "Como un Perro Enloquecido"
+  ],
+  "venir": [
+   "Ana",
+   "Antifaz",
+   "Como un Perro Enloquecido",
+   "El Borracho",
+   "Mis Ojos"
+  ],
+  "vida": [
+   "Ana",
+   "Como un Perro Enloquecido",
+   "Siembra el Amor"
+  ],
+  "vivir": [
+   "Ana",
+   "Déjame Entrar",
+   "Hundido en un Rincón"
+  ],
+  "ya": [
+   "Ana",
+   "Como un Perro Enloquecido",
+   "Déjame Entrar",
+   "El Borracho",
+   "Hundido en un Rincón",
+   "No Ha Parado de Llover",
+   "Selva Negra"
+  ],
+  "ángel": [
+   "Cuando los Ángeles Lloran"
+  ]
+ }
+}

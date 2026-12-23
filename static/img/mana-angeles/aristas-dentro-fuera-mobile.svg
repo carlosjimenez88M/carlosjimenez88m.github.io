@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="396pt" height="676.8pt" viewBox="0 0 396 676.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 676.8 
+L 396 676.8 
+L 396 0 
+L 0 0 
+z
+" style="fill: #fbfaf6"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 150.48 224.56 
+L 364.32 224.56 
+L 364.32 159.96 
+L 150.48 159.96 
+z
+" style="fill: #fbfaf6"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 150.48 164.051333 
+L 309.587143 164.051333 
+L 309.587143 177.402 
+L 150.48 177.402 
+z
+" clip-path="url(#p0cb2071e8b)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 309.587143 164.051333 
+L 328.68 164.051333 
+L 328.68 177.402 
+L 309.587143 177.402 
+z
+" clip-path="url(#p0cb2071e8b)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 150.48 185.584667 
+L 188.665714 185.584667 
+L 188.665714 198.935333 
+L 150.48 198.935333 
+z
+" clip-path="url(#p0cb2071e8b)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 188.665714 185.584667 
+L 188.665714 185.584667 
+L 188.665714 198.935333 
+L 188.665714 198.935333 
+z
+" clip-path="url(#p0cb2071e8b)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 150.48 207.118 
+L 150.48 207.118 
+L 150.48 220.468667 
+L 150.48 220.468667 
+z
+" clip-path="url(#p0cb2071e8b)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 150.48 207.118 
+L 150.48 207.118 
+L 150.48 220.468667 
+L 150.48 220.468667 
+z
+" clip-path="url(#p0cb2071e8b)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="174.715846" transform="rotate(-0 146.98 174.715846)">Fisher + BH</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="196.24918" transform="rotate(-0 146.98 196.24918)">casi-rep. fusionadas</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="217.782513" transform="rotate(-0 146.98 217.782513)">nulo estratificado</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="331.862143" y="173.324323" transform="rotate(-0 331.862143 173.324323)">28 (3 entre)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="191.847857" y="194.857656" transform="rotate(-0 191.847857 194.857656)">6</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="153.662143" y="216.39099" transform="rotate(-0 153.662143 216.39099)">0</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="17.8992" y="153.321305" transform="rotate(-0 17.8992 153.321305)">Cuando los ángeles lloran (1995)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(17.8992 237.647484)">top-k dentro de una canción: 90 · 82 · 85 % (k = 30 · 100 ·</text>
+    <text style="font-size: 8.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(17.8992 248.209203)">300)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 150.48 361.16 
+L 364.32 361.16 
+L 364.32 296.56 
+L 150.48 296.56 
+z
+" style="fill: #fbfaf6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 150.48 300.651333 
+L 277.765714 300.651333 
+L 277.765714 314.002 
+L 150.48 314.002 
+z
+" clip-path="url(#p6360377226)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 277.765714 300.651333 
+L 315.951429 300.651333 
+L 315.951429 314.002 
+L 277.765714 314.002 
+z
+" clip-path="url(#p6360377226)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 150.48 322.184667 
+L 150.48 322.184667 
+L 150.48 335.535333 
+L 150.48 335.535333 
+z
+" clip-path="url(#p6360377226)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 150.48 322.184667 
+L 169.572857 322.184667 
+L 169.572857 335.535333 
+L 150.48 335.535333 
+z
+" clip-path="url(#p6360377226)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 150.48 343.718 
+L 150.48 343.718 
+L 150.48 357.068667 
+L 150.48 357.068667 
+z
+" clip-path="url(#p6360377226)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 150.48 343.718 
+L 150.48 343.718 
+L 150.48 357.068667 
+L 150.48 357.068667 
+z
+" clip-path="url(#p6360377226)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_9">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="311.315846" transform="rotate(-0 146.98 311.315846)">Fisher + BH</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_10">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="332.84918" transform="rotate(-0 146.98 332.84918)">casi-rep. fusionadas</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_11">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="354.382513" transform="rotate(-0 146.98 354.382513)">nulo estratificado</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="319.133571" y="309.924323" transform="rotate(-0 319.133571 309.924323)">26 (6 entre)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="172.755" y="331.457656" transform="rotate(-0 172.755 331.457656)">3 (3 entre)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="153.662143" y="352.99099" transform="rotate(-0 153.662143 352.99099)">0</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="17.8992" y="289.921305" transform="rotate(-0 17.8992 289.921305)">¿Dónde jugarán los niños? (1992)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(17.8992 374.247484)">top-k dentro de una canción: 77 · 80 · 80 % (k = 30 · 100 ·</text>
+    <text style="font-size: 8.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(17.8992 384.809203)">300)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_16">
+    <path d="M 150.48 497.76 
+L 364.32 497.76 
+L 364.32 433.16 
+L 150.48 433.16 
+z
+" style="fill: #fbfaf6"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 150.48 437.251333 
+L 245.944286 437.251333 
+L 245.944286 450.602 
+L 150.48 450.602 
+z
+" clip-path="url(#pfedd1b4eb2)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 245.944286 437.251333 
+L 258.672857 437.251333 
+L 258.672857 450.602 
+L 245.944286 450.602 
+z
+" clip-path="url(#pfedd1b4eb2)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 150.48 458.784667 
+L 163.208571 458.784667 
+L 163.208571 472.135333 
+L 150.48 472.135333 
+z
+" clip-path="url(#pfedd1b4eb2)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 163.208571 458.784667 
+L 163.208571 458.784667 
+L 163.208571 472.135333 
+L 163.208571 472.135333 
+z
+" clip-path="url(#pfedd1b4eb2)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 150.48 480.318 
+L 150.48 480.318 
+L 150.48 493.668667 
+L 150.48 493.668667 
+z
+" clip-path="url(#pfedd1b4eb2)" style="fill: #006e65; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 150.48 480.318 
+L 150.48 480.318 
+L 150.48 493.668667 
+L 150.48 493.668667 
+z
+" clip-path="url(#pfedd1b4eb2)" style="fill: #a4492a; stroke: #fbfaf6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_7">
+     <g id="line2d_7"/>
+     <g id="text_17">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="447.915846" transform="rotate(-0 146.98 447.915846)">Fisher + BH</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8"/>
+     <g id="text_18">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="469.44918" transform="rotate(-0 146.98 469.44918)">casi-rep. fusionadas</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_9"/>
+     <g id="text_19">
+      <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #55636a" x="146.98" y="490.982513" transform="rotate(-0 146.98 490.982513)">nulo estratificado</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="261.855" y="446.524323" transform="rotate(-0 261.855 446.524323)">17 (2 entre)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="166.390714" y="468.057656" transform="rotate(-0 166.390714 468.057656)">2</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="153.662143" y="489.59099" transform="rotate(-0 153.662143 489.59099)">0</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="17.8992" y="426.521305" transform="rotate(-0 17.8992 426.521305)">Falta amor (1990)</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(17.8992 510.847484)">top-k dentro de una canción: 90 · 82 · 85 % (k = 30 · 100 ·</text>
+    <text style="font-size: 8.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(17.8992 521.409203)">300)</text>
+   </g>
+  </g>
+  <g id="text_25">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #1f2a2e" transform="translate(23.76 30.239531)">Las aristas significativas</text>
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #1f2a2e" transform="translate(23.76 51.842813)">viven dentro de una canción</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 10.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 74.110125)">Pares de lemas con q &lt; 0,05 en tres estados del</text>
+   <text style="font-size: 10.8px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 89.952375)">análisis · tres discos de Maná</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 573.262219)">Unidad: estrofa única (estribillos repetidos fuera). «Casi-</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 586.282219)">repeticiones fusionadas»: estrofas casi idénticas se cuentan</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 599.116219)">una vez. «Nulo estratificado»: los lemas se permutan solo</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 612.322219)">dentro de cada canción; con él no queda ninguna arista en</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 625.342219)">ningún disco (ni con BH ni con BY). Niños y Falta amor son</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 638.362219)">controles: no se analizó su audio. Top-k: proporción de los</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 651.196219)">k pares de mayor φ cuyos dos lemas comparten estrofa en una</text>
+   <text style="font-size: 9.3px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; fill: #55636a" transform="translate(23.76 665.303156)">sola canción.</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_23">
+    <path d="M 29.25 114.880359 
+L 50.25 114.880359 
+L 50.25 107.530359 
+L 29.25 107.530359 
+z
+" style="fill: #006e65; stroke: #006e65; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="58.65" y="114.880359" transform="rotate(-0 58.65 114.880359)">dentro de una canción</text>
+   </g>
+   <g id="patch_24">
+    <path d="M 197.569922 114.880359 
+L 218.569922 114.880359 
+L 218.569922 107.530359 
+L 197.569922 107.530359 
+z
+" style="fill: #a4492a; stroke: #a4492a; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.5px; font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a2e" x="226.969922" y="114.880359" transform="rotate(-0 226.969922 114.880359)">entre canciones</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0cb2071e8b">
+   <rect x="150.48" y="159.96" width="213.84" height="64.6"/>
+  </clipPath>
+  <clipPath id="p6360377226">
+   <rect x="150.48" y="296.56" width="213.84" height="64.6"/>
+  </clipPath>
+  <clipPath id="pfedd1b4eb2">
+   <rect x="150.48" y="433.16" width="213.84" height="64.6"/>
+  </clipPath>
+ </defs>
+</svg>

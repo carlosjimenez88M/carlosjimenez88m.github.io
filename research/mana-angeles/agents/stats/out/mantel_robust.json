@@ -1,0 +1,749 @@
+{
+ "Como Un Perro Enloquecido": {
+  "stanzas": 12,
+  "repeats": 3,
+  "beats": 738,
+  "exact_repeat_pairs": 6,
+  "pairs": 66,
+  "audio_sim_mean_repeat_pairs": 0.006435876300122636,
+  "audio_sim_mean_other_pairs": -0.0007922193204037506,
+  "ALL": {
+   "rho": 0.3030463549864999,
+   "n_pairs": 66,
+   "p_label": 0.055188962207558485,
+   "p_cyclic": 0.08333333333333333,
+   "p_timeshift": 0.018361581920903956,
+   "n_shifts": 707,
+   "p_timeshift_lower": 0.9830508474576272,
+   "p_timeshift_two": 0.03672316384180791,
+   "z_vs_timeshift": 2.0401439092141875,
+   "null_timeshift_mean": 0.011730493843056912,
+   "null_timeshift_sd": 0.14279181964945334,
+   "boot_ci": [
+    -0.08530002693368997,
+    0.7494997509085476
+   ],
+   "boot_se_z": 0.26727419451492374,
+   "jackknife_range": [
+    0.22510205881988513,
+    0.460472265281227
+   ]
+  },
+  "NOREP": {
+   "rho": 0.30484024432966583,
+   "n_pairs": 60,
+   "p_label": 0.051989602079584085,
+   "p_cyclic": 0.08333333333333333,
+   "p_timeshift": 0.012711864406779662,
+   "n_shifts": 707,
+   "p_timeshift_lower": 0.9887005649717514,
+   "p_timeshift_two": 0.025423728813559324,
+   "z_vs_timeshift": 2.112276015024802,
+   "null_timeshift_mean": -0.020207868382722857,
+   "null_timeshift_sd": 0.15388524529952213,
+   "boot_ci": [
+    -0.14380507326212993,
+    0.7432817253106584
+   ],
+   "boot_se_z": 0.28813167314289306,
+   "jackknife_range": [
+    0.2124715896560379,
+    0.5076931200513412
+   ]
+  },
+  "UNIQ": {
+   "rho": 0.435006435006435,
+   "n_pairs": 36,
+   "p_label": 0.02559488102379524,
+   "p_cyclic": 0.08333333333333333,
+   "p_timeshift": 0.0211864406779661,
+   "n_shifts": 707,
+   "p_timeshift_lower": 0.980225988700565,
+   "p_timeshift_two": 0.0423728813559322,
+   "z_vs_timeshift": 2.6323777276024636,
+   "null_timeshift_mean": -0.02304114581342304,
+   "null_timeshift_sd": 0.1740052637647265,
+   "boot_ci": [
+    -0.20521897609650455,
+    0.883595787030961
+   ],
+   "boot_se_z": 0.4382291048178419,
+   "jackknife_range": [
+    0.31143951833607003,
+    0.6874657909140668
+   ]
+  },
+  "NOHI": {
+   "rho": 0.11042148851194684,
+   "n_pairs": 51,
+   "p_label": 0.27714457108578283,
+   "p_cyclic": 0.3333333333333333,
+   "p_timeshift": 0.23163841807909605,
+   "n_shifts": 707,
+   "p_timeshift_lower": 0.769774011299435,
+   "p_timeshift_two": 0.4632768361581921,
+   "z_vs_timeshift": 0.7769403887875707,
+   "null_timeshift_mean": -0.019749317921589845,
+   "null_timeshift_sd": 0.16754284924828086,
+   "boot_ci": [
+    -0.5452405940610526,
+    0.6511944065375703
+   ],
+   "boot_se_z": 0.3589608711561009,
+   "jackknife_range": [
+    -0.06873549785934713,
+    0.39191457602976576
+   ]
+  }
+ },
+ "D\u00e9jame Entrar": {
+  "stanzas": 10,
+  "repeats": 0,
+  "beats": 496,
+  "exact_repeat_pairs": 0,
+  "pairs": 45,
+  "audio_sim_mean_repeat_pairs": null,
+  "audio_sim_mean_other_pairs": -0.012061643179175234,
+  "ALL": {
+   "rho": 0.04835309617918313,
+   "n_pairs": 45,
+   "p_label": 0.31953609278144374,
+   "p_cyclic": 0.5,
+   "p_timeshift": 0.351931330472103,
+   "n_shifts": 465,
+   "p_timeshift_lower": 0.6502145922746781,
+   "p_timeshift_two": 0.703862660944206,
+   "z_vs_timeshift": 0.4413019234914535,
+   "null_timeshift_mean": 0.0022080553076345498,
+   "null_timeshift_sd": 0.10456569168441944,
+   "boot_ci": [
+    -0.46720059648109186,
+    0.6367765425861351
+   ],
+   "boot_se_z": 0.32406762025794,
+   "jackknife_range": [
+    -0.09626769626769627,
+    0.2370656370656371
+   ]
+  },
+  "NOREP": {
+   "rho": 0.04835309617918313,
+   "n_pairs": 45,
+   "p_label": 0.3151369726054789,
+   "p_cyclic": 0.5,
+   "p_timeshift": 0.351931330472103,
+   "n_shifts": 465,
+   "p_timeshift_lower": 0.6502145922746781,
+   "p_timeshift_two": 0.703862660944206,
+   "z_vs_timeshift": 0.4413019234914535,
+   "null_timeshift_mean": 0.0022080553076345498,
+   "null_timeshift_sd": 0.10456569168441944,
+   "boot_ci": [
+    -0.45933566246373303,
+    0.6069392323072069
+   ],
+   "boot_se_z": 0.31932509523481223,
+   "jackknife_range": [
+    -0.09626769626769627,
+    0.2370656370656371
+   ]
+  },
+  "UNIQ": {
+   "rho": 0.04835309617918313,
+   "n_pairs": 45,
+   "p_label": 0.3191361727654469,
+   "p_cyclic": 0.5,
+   "p_timeshift": 0.351931330472103,
+   "n_shifts": 465,
+   "p_timeshift_lower": 0.6502145922746781,
+   "p_timeshift_two": 0.703862660944206,
+   "z_vs_timeshift": 0.4413019234914535,
+   "null_timeshift_mean": 0.0022080553076345498,
+   "null_timeshift_sd": 0.10456569168441944,
+   "boot_ci": [
+    -0.4746868425945903,
+    0.6485519532872392
+   ],
+   "boot_se_z": 0.33904578704357546,
+   "jackknife_range": [
+    -0.09626769626769627,
+    0.2370656370656371
+   ]
+  },
+  "NOHI": {
+   "rho": -0.17282229965156798,
+   "n_pairs": 41,
+   "p_label": 0.9184163167366527,
+   "p_cyclic": 1.0,
+   "p_timeshift": 0.9978540772532188,
+   "n_shifts": 465,
+   "p_timeshift_lower": 0.004291845493562232,
+   "p_timeshift_two": 0.008583690987124463,
+   "z_vs_timeshift": -2.0591828929513682,
+   "null_timeshift_mean": 0.02391292945187517,
+   "null_timeshift_sd": 0.09554043488651372,
+   "boot_ci": [
+    -0.67954549012458,
+    0.5217839146800061
+   ],
+   "boot_se_z": 0.3669537341520091,
+   "jackknife_range": [
+    -0.3951612903225806,
+    -0.014296187683284457
+   ]
+  }
+ },
+ "El Reloj Cuc\u00fa": {
+  "stanzas": 10,
+  "repeats": 2,
+  "beats": 713,
+  "exact_repeat_pairs": 3,
+  "pairs": 45,
+  "audio_sim_mean_repeat_pairs": -0.007228620807804061,
+  "audio_sim_mean_other_pairs": -0.004776890924772028,
+  "ALL": {
+   "rho": 0.08065366648105102,
+   "n_pairs": 45,
+   "p_label": 0.27734453109378127,
+   "p_cyclic": 0.4,
+   "p_timeshift": 0.26939970717423134,
+   "n_shifts": 682,
+   "p_timeshift_lower": 0.7320644216691069,
+   "p_timeshift_two": 0.5387994143484627,
+   "z_vs_timeshift": 0.560219692961281,
+   "null_timeshift_mean": -0.000171303824141446,
+   "null_timeshift_sd": 0.14427370426404948,
+   "boot_ci": [
+    -0.20643725239590824,
+    0.6506347209792672
+   ],
+   "boot_se_z": 0.29168036710197875,
+   "jackknife_range": [
+    -0.006566665187505093,
+    0.2571300074401504
+   ]
+  },
+  "NOREP": {
+   "rho": 0.13446809051730169,
+   "n_pairs": 42,
+   "p_label": 0.22475504899020196,
+   "p_cyclic": 0.5,
+   "p_timeshift": 0.23133235724743778,
+   "n_shifts": 682,
+   "p_timeshift_lower": 0.7701317715959004,
+   "p_timeshift_two": 0.46266471449487556,
+   "z_vs_timeshift": 0.754332517624525,
+   "null_timeshift_mean": 0.01239955244551723,
+   "null_timeshift_sd": 0.1618232479970392,
+   "boot_ci": [
+    -0.2798437215111654,
+    0.6850300012227677
+   ],
+   "boot_se_z": 0.3029434223783092,
+   "jackknife_range": [
+    0.030931286285263558,
+    0.4323692234253598
+   ]
+  },
+  "UNIQ": {
+   "rho": 0.2884510125889437,
+   "n_pairs": 28,
+   "p_label": 0.07118576284743051,
+   "p_cyclic": 0.2,
+   "p_timeshift": 0.14641288433382138,
+   "n_shifts": 682,
+   "p_timeshift_lower": 0.8579795021961932,
+   "p_timeshift_two": 0.29282576866764276,
+   "z_vs_timeshift": 1.0680304670267726,
+   "null_timeshift_mean": 0.1031232393857533,
+   "null_timeshift_sd": 0.17352292741153114,
+   "boot_ci": [
+    -0.25800869177624247,
+    0.89434375
+   ],
+   "boot_se_z": 0.606618101176339,
+   "jackknife_range": [
+    0.11818181818181818,
+    0.5181818181818182
+   ]
+  },
+  "NOHI": {
+   "rho": 0.13446809051730169,
+   "n_pairs": 42,
+   "p_label": 0.23515296940611877,
+   "p_cyclic": 0.5,
+   "p_timeshift": 0.23133235724743778,
+   "n_shifts": 682,
+   "p_timeshift_lower": 0.7701317715959004,
+   "p_timeshift_two": 0.46266471449487556,
+   "z_vs_timeshift": 0.754332517624525,
+   "null_timeshift_mean": 0.01239955244551723,
+   "null_timeshift_sd": 0.1618232479970392,
+   "boot_ci": [
+    -0.3144744156910222,
+    0.7065787042129476
+   ],
+   "boot_se_z": 0.3223684080033592,
+   "jackknife_range": [
+    0.030931286285263558,
+    0.4323692234253598
+   ]
+  }
+ },
+ "Hundido en Un Rinc\u00f3n": {
+  "stanzas": 19,
+  "repeats": 4,
+  "beats": 776,
+  "exact_repeat_pairs": 4,
+  "pairs": 171,
+  "audio_sim_mean_repeat_pairs": 0.074987194262,
+  "audio_sim_mean_other_pairs": -0.006417446776688958,
+  "ALL": {
+   "rho": 0.23591919032835323,
+   "n_pairs": 171,
+   "p_label": 0.001999600079984003,
+   "p_cyclic": 0.05263157894736842,
+   "p_timeshift": 0.0013404825737265416,
+   "n_shifts": 745,
+   "p_timeshift_lower": 1.0,
+   "p_timeshift_two": 0.002680965147453083,
+   "z_vs_timeshift": 3.2427529658168543,
+   "null_timeshift_mean": 0.009775846750880099,
+   "null_timeshift_sd": 0.06973807316232221,
+   "boot_ci": [
+    0.01661663706592901,
+    0.5008587727393892
+   ],
+   "boot_se_z": 0.13497020989704864,
+   "jackknife_range": [
+    0.1786288702690491,
+    0.2769937008002478
+   ]
+  },
+  "NOREP": {
+   "rho": 0.1967183336050021,
+   "n_pairs": 167,
+   "p_label": 0.004599080183963208,
+   "p_cyclic": 0.05263157894736842,
+   "p_timeshift": 0.0013404825737265416,
+   "n_shifts": 745,
+   "p_timeshift_lower": 1.0,
+   "p_timeshift_two": 0.002680965147453083,
+   "z_vs_timeshift": 2.945997622769419,
+   "null_timeshift_mean": -0.007669747864678747,
+   "null_timeshift_sd": 0.06937822348870176,
+   "boot_ci": [
+    -0.0407372762605464,
+    0.47650480364349074
+   ],
+   "boot_se_z": 0.14320836014659066,
+   "jackknife_range": [
+    0.13102148482511267,
+    0.2447776797326019
+   ]
+  },
+  "UNIQ": {
+   "rho": 0.1240410532863363,
+   "n_pairs": 105,
+   "p_label": 0.09078184363127374,
+   "p_cyclic": 0.05263157894736842,
+   "p_timeshift": 0.06300268096514745,
+   "n_shifts": 745,
+   "p_timeshift_lower": 0.938337801608579,
+   "p_timeshift_two": 0.1260053619302949,
+   "z_vs_timeshift": 1.4371607084944962,
+   "null_timeshift_mean": -0.0038163052598914325,
+   "null_timeshift_sd": 0.08896524779067001,
+   "boot_ci": [
+    -0.13967129372956444,
+    0.4678036218468754
+   ],
+   "boot_se_z": 0.16226101775227564,
+   "jackknife_range": [
+    0.045277910495301804,
+    0.17233635929288105
+   ]
+  },
+  "NOHI": {
+   "rho": 0.18837904854488444,
+   "n_pairs": 166,
+   "p_label": 0.007798440311937612,
+   "p_cyclic": 0.05263157894736842,
+   "p_timeshift": 0.0013404825737265416,
+   "n_shifts": 745,
+   "p_timeshift_lower": 1.0,
+   "p_timeshift_two": 0.002680965147453083,
+   "z_vs_timeshift": 2.7286689931474517,
+   "null_timeshift_mean": -0.007646493881897414,
+   "null_timeshift_sd": 0.07183925310071093,
+   "boot_ci": [
+    -0.03474837143318494,
+    0.46336760417617123
+   ],
+   "boot_se_z": 0.13651976602785115,
+   "jackknife_range": [
+    0.13102148482511267,
+    0.23580489781576394
+   ]
+  }
+ },
+ "Selva Negra": {
+  "stanzas": 19,
+  "repeats": 8,
+  "beats": 594,
+  "exact_repeat_pairs": 11,
+  "pairs": 171,
+  "audio_sim_mean_repeat_pairs": 0.10059656157287894,
+  "audio_sim_mean_other_pairs": 0.009551660310964013,
+  "ALL": {
+   "rho": -0.00926838785305206,
+   "n_pairs": 171,
+   "p_label": 0.4859028194361128,
+   "p_cyclic": 0.631578947368421,
+   "p_timeshift": 0.425531914893617,
+   "n_shifts": 563,
+   "p_timeshift_lower": 0.5762411347517731,
+   "p_timeshift_two": 0.851063829787234,
+   "z_vs_timeshift": 0.1365767554943518,
+   "null_timeshift_mean": -0.017280077051798546,
+   "null_timeshift_sd": 0.058660708183815455,
+   "boot_ci": [
+    -0.2360890116814666,
+    0.28975150984112186
+   ],
+   "boot_se_z": 0.13590259324312748,
+   "jackknife_range": [
+    -0.05033353816238337,
+    0.05831663441090103
+   ]
+  },
+  "NOREP": {
+   "rho": -0.18244389660757104,
+   "n_pairs": 160,
+   "p_label": 0.9768046390721855,
+   "p_cyclic": 1.0,
+   "p_timeshift": 0.9893617021276596,
+   "n_shifts": 563,
+   "p_timeshift_lower": 0.012411347517730497,
+   "p_timeshift_two": 0.024822695035460994,
+   "z_vs_timeshift": -2.808255564739848,
+   "null_timeshift_mean": -0.008664709741204955,
+   "null_timeshift_sd": 0.061881542779908885,
+   "boot_ci": [
+    -0.43941796235822,
+    0.13065875770252114
+   ],
+   "boot_se_z": 0.1531041485609244,
+   "jackknife_range": [
+    -0.24732430488933735,
+    -0.13717137515226274
+   ]
+  },
+  "UNIQ": {
+   "rho": -0.13961038961038963,
+   "n_pairs": 55,
+   "p_label": 0.8056388722255549,
+   "p_cyclic": 0.8947368421052632,
+   "p_timeshift": 0.9024822695035462,
+   "n_shifts": 563,
+   "p_timeshift_lower": 0.09929078014184398,
+   "p_timeshift_two": 0.19858156028368795,
+   "z_vs_timeshift": -1.1931973744737654,
+   "null_timeshift_mean": -0.003002750160831864,
+   "null_timeshift_sd": 0.11448871944577123,
+   "boot_ci": [
+    -0.4991509113497223,
+    0.4143495816424963
+   ],
+   "boot_se_z": 0.29461375399779616,
+   "jackknife_range": [
+    -0.20790513833992094,
+    -0.039130434782608685
+   ]
+  },
+  "NOHI": {
+   "rho": -0.23149041144949598,
+   "n_pairs": 153,
+   "p_label": 0.9964007198560288,
+   "p_cyclic": 1.0,
+   "p_timeshift": 1.0,
+   "n_shifts": 563,
+   "p_timeshift_lower": 0.0017730496453900709,
+   "p_timeshift_two": 0.0035460992907801418,
+   "z_vs_timeshift": -3.5026245704429124,
+   "null_timeshift_mean": -0.0093739866085161,
+   "null_timeshift_sd": 0.06341428273966938,
+   "boot_ci": [
+    -0.4740643207007495,
+    0.06837046336785225
+   ],
+   "boot_se_z": 0.14629539901356295,
+   "jackknife_range": [
+    -0.3097787688154073,
+    -0.1939120827685657
+   ]
+  }
+ },
+ "_combined": {
+  "ALL_p_label": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.0552,
+    "D\u00e9jame Entrar": 0.3195,
+    "El Reloj Cuc\u00fa": 0.2773,
+    "Hundido en Un Rinc\u00f3n": 0.002,
+    "Selva Negra": 0.4859
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.2208,
+    "D\u00e9jame Entrar": 0.832,
+    "El Reloj Cuc\u00fa": 0.832,
+    "Hundido en Un Rinc\u00f3n": 0.01,
+    "Selva Negra": 0.832
+   },
+   "stouffer_equal_p": 0.006371092007903072,
+   "stouffer_wsqrtpairs_p": 0.004566220240189525,
+   "fisher_p": 0.006347248164681464
+  },
+  "ALL_p_timeshift": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.0184,
+    "D\u00e9jame Entrar": 0.3519,
+    "El Reloj Cuc\u00fa": 0.2694,
+    "Hundido en Un Rinc\u00f3n": 0.0013,
+    "Selva Negra": 0.4255
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.0734,
+    "D\u00e9jame Entrar": 0.8082,
+    "El Reloj Cuc\u00fa": 0.8082,
+    "Hundido en Un Rinc\u00f3n": 0.0067,
+    "Selva Negra": 0.8082
+   },
+   "stouffer_equal_p": 0.0025113249696863877,
+   "stouffer_wsqrtpairs_p": 0.0017020880988133332,
+   "fisher_p": 0.0020570825211018696
+  },
+  "ALL_meta": {
+   "rho_RE": 0.12741463150806326,
+   "ci95": [
+    -0.03503149790049744,
+    0.28330118550001243
+   ],
+   "tau2": 0.0,
+   "Q": 2.2792502021650374,
+   "Q_p": 0.6845493956087745,
+   "I2": 0.0
+  },
+  "ALL_hundido_minus_selva": {
+   "dz": 0.24971700350709367,
+   "ci95_z": [
+    -0.1256957725271263,
+    0.6251297795413137
+   ],
+   "p_two_sided": 0.19231799953909967,
+   "timeshift_z_contrast": 2.196398261879373
+  },
+  "ALL_two_sided_holm": {
+   "Como Un Perro Enloquecido": 0.1469,
+   "D\u00e9jame Entrar": 1.0,
+   "El Reloj Cuc\u00fa": 1.0,
+   "Hundido en Un Rinc\u00f3n": 0.0134,
+   "Selva Negra": 1.0
+  },
+  "NOREP_p_label": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.052,
+    "D\u00e9jame Entrar": 0.3151,
+    "El Reloj Cuc\u00fa": 0.2248,
+    "Hundido en Un Rinc\u00f3n": 0.0046,
+    "Selva Negra": 0.9768
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.208,
+    "D\u00e9jame Entrar": 0.6743,
+    "El Reloj Cuc\u00fa": 0.6743,
+    "Hundido en Un Rinc\u00f3n": 0.023,
+    "Selva Negra": 0.9768
+   },
+   "stouffer_equal_p": 0.060019496772738226,
+   "stouffer_wsqrtpairs_p": 0.0900184347338619,
+   "fisher_p": 0.015007379233901268
+  },
+  "NOREP_p_timeshift": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.0127,
+    "D\u00e9jame Entrar": 0.3519,
+    "El Reloj Cuc\u00fa": 0.2313,
+    "Hundido en Un Rinc\u00f3n": 0.0013,
+    "Selva Negra": 0.9894
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.0508,
+    "D\u00e9jame Entrar": 0.7039,
+    "El Reloj Cuc\u00fa": 0.694,
+    "Hundido en Un Rinc\u00f3n": 0.0067,
+    "Selva Negra": 0.9894
+   },
+   "stouffer_equal_p": 0.035103228942958524,
+   "stouffer_wsqrtpairs_p": 0.05765083598203567,
+   "fisher_p": 0.002606505203677143
+  },
+  "NOREP_meta": {
+   "rho_RE": 0.06335344258188158,
+   "ci95": [
+    -0.12373563878410711,
+    0.24609313580519948
+   ],
+   "tau2": 0.003911017475324697,
+   "Q": 4.3420786579896,
+   "Q_p": 0.36168560796085675,
+   "I2": 0.07878223425551287
+  },
+  "NOREP_hundido_minus_selva": {
+   "dz": 0.38382604681546056,
+   "ci95_z": [
+    -0.02707108843584566,
+    0.7947231820667668
+   ],
+   "p_two_sided": 0.06712001674001965,
+   "timeshift_z_contrast": 4.068871449552109
+  },
+  "NOREP_two_sided_holm": {
+   "Como Un Perro Enloquecido": 0.0993,
+   "D\u00e9jame Entrar": 0.9253,
+   "El Reloj Cuc\u00fa": 0.9253,
+   "Hundido en Un Rinc\u00f3n": 0.0134,
+   "Selva Negra": 0.0993
+  },
+  "UNIQ_p_label": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.0256,
+    "D\u00e9jame Entrar": 0.3191,
+    "El Reloj Cuc\u00fa": 0.0712,
+    "Hundido en Un Rinc\u00f3n": 0.0908,
+    "Selva Negra": 0.8056
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.128,
+    "D\u00e9jame Entrar": 0.6383,
+    "El Reloj Cuc\u00fa": 0.2847,
+    "Hundido en Un Rinc\u00f3n": 0.2847,
+    "Selva Negra": 0.8056
+   },
+   "stouffer_equal_p": 0.025569292260624318,
+   "stouffer_wsqrtpairs_p": 0.034089759110447745,
+   "fisher_p": 0.028039925405960956
+  },
+  "UNIQ_p_timeshift": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.0212,
+    "D\u00e9jame Entrar": 0.3519,
+    "El Reloj Cuc\u00fa": 0.1464,
+    "Hundido en Un Rinc\u00f3n": 0.063,
+    "Selva Negra": 0.9025
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.1059,
+    "D\u00e9jame Entrar": 0.7039,
+    "El Reloj Cuc\u00fa": 0.4392,
+    "Hundido en Un Rinc\u00f3n": 0.252,
+    "Selva Negra": 0.9025
+   },
+   "stouffer_equal_p": 0.0491702914805338,
+   "stouffer_wsqrtpairs_p": 0.05398237598980558,
+   "fisher_p": 0.03575648947111646
+  },
+  "UNIQ_meta": {
+   "rho_RE": 0.10204043312461634,
+   "ci95": [
+    -0.1377503770032764,
+    0.33053196700458576
+   ],
+   "tau2": 0.0,
+   "Q": 1.5155364730516392,
+   "Q_p": 0.82388585878735,
+   "I2": 0.0
+  },
+  "UNIQ_hundido_minus_selva": {
+   "dz": 0.2652113630931433,
+   "ci95_z": [
+    -0.394018843163766,
+    0.9244415693500526
+   ],
+   "p_two_sided": 0.4303943169681894,
+   "timeshift_z_contrast": 1.8599440374157052
+  },
+  "UNIQ_two_sided_holm": {
+   "Como Un Perro Enloquecido": 0.2119,
+   "D\u00e9jame Entrar": 0.7039,
+   "El Reloj Cuc\u00fa": 0.5957,
+   "Hundido en Un Rinc\u00f3n": 0.504,
+   "Selva Negra": 0.5957
+  },
+  "NOHI_p_label": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.2771,
+    "D\u00e9jame Entrar": 0.9184,
+    "El Reloj Cuc\u00fa": 0.2352,
+    "Hundido en Un Rinc\u00f3n": 0.0078,
+    "Selva Negra": 0.9964
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.9406,
+    "D\u00e9jame Entrar": 1.0,
+    "El Reloj Cuc\u00fa": 0.9406,
+    "Hundido en Un Rinc\u00f3n": 0.039,
+    "Selva Negra": 1.0
+   },
+   "stouffer_equal_p": 0.5622736360551972,
+   "stouffer_wsqrtpairs_p": 0.5395474116400029,
+   "fisher_p": 0.11992866003802166
+  },
+  "NOHI_p_timeshift": {
+   "p": {
+    "Como Un Perro Enloquecido": 0.2316,
+    "D\u00e9jame Entrar": 0.9979,
+    "El Reloj Cuc\u00fa": 0.2313,
+    "Hundido en Un Rinc\u00f3n": 0.0013,
+    "Selva Negra": 0.999
+   },
+   "holm": {
+    "Como Un Perro Enloquecido": 0.9253,
+    "D\u00e9jame Entrar": 1.0,
+    "El Reloj Cuc\u00fa": 0.9253,
+    "Hundido en Un Rinc\u00f3n": 0.0067,
+    "Selva Negra": 1.0
+   },
+   "stouffer_equal_p": 0.7454079410652938,
+   "stouffer_wsqrtpairs_p": 0.6435728499719763,
+   "fisher_p": 0.0391503694578549
+  },
+  "NOHI_meta": {
+   "rho_RE": -0.0008463614346010381,
+   "ci95": [
+    -0.21157364809998686,
+    0.20995611914022805
+   ],
+   "tau2": 0.012579507977608593,
+   "Q": 5.0452629904786015,
+   "Q_p": 0.2826846818141472,
+   "I2": 0.20717710701131284
+  },
+  "NOHI_hundido_minus_selva": {
+   "dz": 0.4264197412153179,
+   "ci95_z": [
+    0.03422383775176119,
+    0.8186156446788746
+   ],
+   "p_two_sided": 0.0330863648086238,
+   "timeshift_z_contrast": 4.406189934378833
+  },
+  "NOHI_two_sided_holm": {
+   "Como Un Perro Enloquecido": 0.9253,
+   "D\u00e9jame Entrar": 0.0258,
+   "El Reloj Cuc\u00fa": 0.9253,
+   "Hundido en Un Rinc\u00f3n": 0.0134,
+   "Selva Negra": 0.0142
+  }
+ }
+}

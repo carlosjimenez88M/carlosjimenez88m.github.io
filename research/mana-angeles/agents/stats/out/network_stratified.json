@@ -1,0 +1,760 @@
+{
+ "ang_unique": {
+  "units": 116,
+  "vocab": 66,
+  "pairs": 2145,
+  "fisher_sig": 28,
+  "fisher_sig_cross": 3,
+  "strat_sig": 0,
+  "strat_sig_cross": 0,
+  "strat_sig_BY": 0,
+  "fisher_sig_also_strat": 0,
+  "cb_strat_lt05_among_fisher_sig": 15,
+  "min_p_strat": 0.0001180637544273908,
+  "song_level_sig_q05": 0,
+  "song_level_min_p": 0.004997501249375313,
+  "cross_song_fisher_edges": [
+   {
+    "item1": "casa",
+    "item2": "vivir",
+    "co_stanzas": 3,
+    "E_strat": 0.694,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0064,
+    "p_strat": 0.0069,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0045
+   },
+   {
+    "item1": "decir",
+    "item2": "qué",
+    "co_stanzas": 8,
+    "E_strat": 4.576,
+    "co_songs_stanza": 3,
+    "q_fisher": 0.0033,
+    "p_strat": 0.0075,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.009
+   },
+   {
+    "item1": "pasar",
+    "item2": "qué",
+    "co_stanzas": 7,
+    "E_strat": 2.818,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0008,
+    "p_strat": 0.0001,
+    "q_strat": 0.2532,
+    "p_cb_strat": 0.0005
+   }
+  ],
+  "top_strat": [
+   {
+    "item1": "pasar",
+    "item2": "qué",
+    "co_stanzas": 7,
+    "E_strat": 2.818,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00012,
+    "q_strat": 0.25325,
+    "p_cb_strat": 0.0005
+   },
+   {
+    "item1": "negro",
+    "item2": "selva",
+    "co_stanzas": 5,
+    "E_strat": 2.273,
+    "co_songs_stanza": 1,
+    "p_strat": 0.00216,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0015
+   },
+   {
+    "item1": "querer",
+    "item2": "vivir",
+    "co_stanzas": 3,
+    "E_strat": 0.569,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00347,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0035
+   },
+   {
+    "item1": "casa",
+    "item2": "querer",
+    "co_stanzas": 3,
+    "E_strat": 0.694,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00694,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0075
+   },
+   {
+    "item1": "casa",
+    "item2": "vivir",
+    "co_stanzas": 3,
+    "E_strat": 0.694,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00694,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0045
+   },
+   {
+    "item1": "decir",
+    "item2": "qué",
+    "co_stanzas": 8,
+    "E_strat": 4.576,
+    "co_songs_stanza": 3,
+    "p_strat": 0.00748,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.009
+   },
+   {
+    "item1": "enloquecer",
+    "item2": "traer",
+    "co_stanzas": 4,
+    "E_strat": 1.778,
+    "co_songs_stanza": 1,
+    "p_strat": 0.00794,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.006
+   },
+   {
+    "item1": "ojo",
+    "item2": "ombligo",
+    "co_stanzas": 4,
+    "E_strat": 1.778,
+    "co_songs_stanza": 1,
+    "p_strat": 0.00794,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.007
+   }
+  ]
+ },
+ "ang_collapsed": {
+  "units": 94,
+  "vocab": 57,
+  "pairs": 1596,
+  "fisher_sig": 6,
+  "fisher_sig_cross": 0,
+  "strat_sig": 0,
+  "strat_sig_cross": 0,
+  "strat_sig_BY": 0,
+  "fisher_sig_also_strat": 0,
+  "cb_strat_lt05_among_fisher_sig": null,
+  "min_p_strat": 0.005102040816326531,
+  "song_level_sig_q05": null,
+  "song_level_min_p": null,
+  "cross_song_fisher_edges": [],
+  "top_strat": [
+   {
+    "item1": "pasar",
+    "item2": "qué",
+    "co_stanzas": 4,
+    "E_strat": 1.357,
+    "co_songs_stanza": 2,
+    "p_strat": 0.0051,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "doler",
+    "item2": "ya",
+    "co_stanzas": 2,
+    "E_strat": 0.208,
+    "co_songs_stanza": 2,
+    "p_strat": 0.01042,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "morir",
+    "item2": "vivir",
+    "co_stanzas": 2,
+    "E_strat": 0.208,
+    "co_songs_stanza": 2,
+    "p_strat": 0.01042,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "cucú",
+    "item2": "luz",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 1,
+    "p_strat": 0.01786,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "negro",
+    "item2": "selva",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 1,
+    "p_strat": 0.01786,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "morir",
+    "item2": "sentir",
+    "co_stanzas": 2,
+    "E_strat": 0.292,
+    "co_songs_stanza": 2,
+    "p_strat": 0.02083,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "sentir",
+    "item2": "vivir",
+    "co_stanzas": 2,
+    "E_strat": 0.292,
+    "co_songs_stanza": 2,
+    "p_strat": 0.02083,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "querer",
+    "item2": "vivir",
+    "co_stanzas": 2,
+    "E_strat": 0.325,
+    "co_songs_stanza": 2,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   }
+  ],
+  "units_before_after": [
+   121,
+   99
+  ]
+ },
+ "fal_unique": {
+  "units": 76,
+  "vocab": 52,
+  "pairs": 1326,
+  "fisher_sig": 17,
+  "fisher_sig_cross": 2,
+  "strat_sig": 0,
+  "strat_sig_cross": 0,
+  "strat_sig_BY": 0,
+  "fisher_sig_also_strat": 0,
+  "cb_strat_lt05_among_fisher_sig": 4,
+  "min_p_strat": 0.009259259259259259,
+  "song_level_sig_q05": 0,
+  "song_level_min_p": 0.0069965017491254375,
+  "cross_song_fisher_edges": [
+   {
+    "item1": "buscar",
+    "item2": "favor",
+    "co_stanzas": 3,
+    "E_strat": 0.778,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0299,
+    "p_strat": 0.0093,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0105
+   },
+   {
+    "item1": "caer",
+    "item2": "puerta",
+    "co_stanzas": 3,
+    "E_strat": 2.393,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0435,
+    "p_strat": 0.3571,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.3453
+   }
+  ],
+  "top_strat": [
+   {
+    "item1": "buscar",
+    "item2": "favor",
+    "co_stanzas": 3,
+    "E_strat": 0.778,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00926,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.01049
+   },
+   {
+    "item1": "dónde",
+    "item2": "gitana",
+    "co_stanzas": 3,
+    "E_strat": 1.0,
+    "co_songs_stanza": 1,
+    "p_strat": 0.0119,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.01799
+   },
+   {
+    "item1": "parque",
+    "item2": "ya",
+    "co_stanzas": 3,
+    "E_strat": 0.952,
+    "co_songs_stanza": 3,
+    "p_strat": 0.01361,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "andar",
+    "item2": "buscar él",
+    "co_stanzas": 3,
+    "E_strat": 0.923,
+    "co_songs_stanza": 1,
+    "p_strat": 0.01399,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0095
+   },
+   {
+    "item1": "parque",
+    "item2": "querer",
+    "co_stanzas": 2,
+    "E_strat": 0.286,
+    "co_songs_stanza": 2,
+    "p_strat": 0.02041,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "no",
+    "item2": "tener",
+    "co_stanzas": 7,
+    "E_strat": 3.885,
+    "co_songs_stanza": 5,
+    "p_strat": 0.02177,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "buscar",
+    "item2": "dolor",
+    "co_stanzas": 2,
+    "E_strat": 0.444,
+    "co_songs_stanza": 1,
+    "p_strat": 0.02778,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "dolor",
+    "item2": "favor",
+    "co_stanzas": 2,
+    "E_strat": 0.444,
+    "co_songs_stanza": 1,
+    "p_strat": 0.02778,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   }
+  ]
+ },
+ "fal_collapsed": {
+  "units": 66,
+  "vocab": 44,
+  "pairs": 946,
+  "fisher_sig": 2,
+  "fisher_sig_cross": 0,
+  "strat_sig": 0,
+  "strat_sig_cross": 0,
+  "strat_sig_BY": 0,
+  "fisher_sig_also_strat": 0,
+  "cb_strat_lt05_among_fisher_sig": null,
+  "min_p_strat": 0.013986013986013984,
+  "song_level_sig_q05": null,
+  "song_level_min_p": null,
+  "cross_song_fisher_edges": [],
+  "top_strat": [
+   {
+    "item1": "andar",
+    "item2": "buscar él",
+    "co_stanzas": 3,
+    "E_strat": 0.923,
+    "co_songs_stanza": 1,
+    "p_strat": 0.01399,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "parque",
+    "item2": "ya",
+    "co_stanzas": 3,
+    "E_strat": 1.0,
+    "co_songs_stanza": 3,
+    "p_strat": 0.024,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "no",
+    "item2": "tener",
+    "co_stanzas": 7,
+    "E_strat": 4.201,
+    "co_songs_stanza": 5,
+    "p_strat": 0.03797,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "amor",
+    "item2": "sin",
+    "co_stanzas": 3,
+    "E_strat": 1.05,
+    "co_songs_stanza": 3,
+    "p_strat": 0.04,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "parque",
+    "item2": "querer",
+    "co_stanzas": 2,
+    "E_strat": 0.4,
+    "co_songs_stanza": 2,
+    "p_strat": 0.04,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "no",
+    "item2": "vivir",
+    "co_stanzas": 5,
+    "E_strat": 3.0,
+    "co_songs_stanza": 4,
+    "p_strat": 0.06,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "estar",
+    "item2": "meter",
+    "co_stanzas": 2,
+    "E_strat": 0.625,
+    "co_songs_stanza": 2,
+    "p_strat": 0.0625,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "llegar",
+    "item2": "mirar",
+    "co_stanzas": 1,
+    "E_strat": 0.077,
+    "co_songs_stanza": 1,
+    "p_strat": 0.07692,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   }
+  ],
+  "units_before_after": [
+   80,
+   69
+  ]
+ },
+ "nin_unique": {
+  "units": 95,
+  "vocab": 61,
+  "pairs": 1830,
+  "fisher_sig": 26,
+  "fisher_sig_cross": 6,
+  "strat_sig": 0,
+  "strat_sig_cross": 0,
+  "strat_sig_BY": 0,
+  "fisher_sig_also_strat": 0,
+  "cb_strat_lt05_among_fisher_sig": 13,
+  "min_p_strat": 0.00303030303030303,
+  "song_level_sig_q05": 0,
+  "song_level_min_p": 0.005497251374312844,
+  "cross_song_fisher_edges": [
+   {
+    "item1": "aburrido",
+    "item2": "reprimido",
+    "co_stanzas": 3,
+    "E_strat": 0.883,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0026,
+    "p_strat": 0.0083,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0075
+   },
+   {
+    "item1": "aburrido",
+    "item2": "tener",
+    "co_stanzas": 3,
+    "E_strat": 1.05,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0427,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.023
+   },
+   {
+    "item1": "besar",
+    "item2": "cabeza",
+    "co_stanzas": 4,
+    "E_strat": 1.611,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0023,
+    "p_strat": 0.0056,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0055
+   },
+   {
+    "item1": "besar",
+    "item2": "pie",
+    "co_stanzas": 3,
+    "E_strat": 1.111,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0076,
+    "p_strat": 0.0222,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0295
+   },
+   {
+    "item1": "cabeza",
+    "item2": "pie",
+    "co_stanzas": 3,
+    "E_strat": 1.111,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0132,
+    "p_strat": 0.0222,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.035
+   },
+   {
+    "item1": "reprimido",
+    "item2": "tener",
+    "co_stanzas": 3,
+    "E_strat": 1.05,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0427,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.027
+   }
+  ],
+  "top_strat": [
+   {
+    "item1": "amar",
+    "item2": "volver",
+    "co_stanzas": 4,
+    "E_strat": 1.455,
+    "co_songs_stanza": 1,
+    "p_strat": 0.00303,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.006
+   },
+   {
+    "item1": "besar",
+    "item2": "cabeza",
+    "co_stanzas": 4,
+    "E_strat": 1.611,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00556,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0055
+   },
+   {
+    "item1": "jurar",
+    "item2": "tren",
+    "co_stanzas": 3,
+    "E_strat": 0.9,
+    "co_songs_stanza": 1,
+    "p_strat": 0.00833,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.01999
+   },
+   {
+    "item1": "aburrido",
+    "item2": "reprimido",
+    "co_stanzas": 3,
+    "E_strat": 0.883,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00833,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.0075
+   },
+   {
+    "item1": "sirena",
+    "item2": "ya",
+    "co_stanzas": 3,
+    "E_strat": 0.753,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00866,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.006
+   },
+   {
+    "item1": "mar",
+    "item2": "tierra",
+    "co_stanzas": 2,
+    "E_strat": 0.236,
+    "co_songs_stanza": 2,
+    "p_strat": 0.01389,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "dolor",
+    "item2": "saber",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 1,
+    "p_strat": 0.01786,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.01349
+   },
+   {
+    "item1": "oler",
+    "item2": "tristeza",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 1,
+    "p_strat": 0.01786,
+    "q_strat": 1.0,
+    "p_cb_strat": 0.01349
+   }
+  ]
+ },
+ "nin_collapsed": {
+  "units": 81,
+  "vocab": 46,
+  "pairs": 1035,
+  "fisher_sig": 3,
+  "fisher_sig_cross": 3,
+  "strat_sig": 0,
+  "strat_sig_cross": 0,
+  "strat_sig_BY": 0,
+  "fisher_sig_also_strat": 0,
+  "cb_strat_lt05_among_fisher_sig": null,
+  "min_p_strat": 0.006250000000000001,
+  "song_level_sig_q05": null,
+  "song_level_min_p": null,
+  "cross_song_fisher_edges": [
+   {
+    "item1": "besar",
+    "item2": "cabeza",
+    "co_stanzas": 4,
+    "E_strat": 1.625,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0031,
+    "p_strat": 0.0063,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "besar",
+    "item2": "pie",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0243,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "cabeza",
+    "item2": "pie",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 2,
+    "q_fisher": 0.0404,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   }
+  ],
+  "top_strat": [
+   {
+    "item1": "besar",
+    "item2": "cabeza",
+    "co_stanzas": 4,
+    "E_strat": 1.625,
+    "co_songs_stanza": 2,
+    "p_strat": 0.00625,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "sirena",
+    "item2": "ya",
+    "co_stanzas": 3,
+    "E_strat": 0.857,
+    "co_songs_stanza": 2,
+    "p_strat": 0.01361,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "mar",
+    "item2": "tierra",
+    "co_stanzas": 2,
+    "E_strat": 0.31,
+    "co_songs_stanza": 2,
+    "p_strat": 0.02381,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "besar",
+    "item2": "pie",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 2,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "cabeza",
+    "item2": "pie",
+    "co_stanzas": 3,
+    "E_strat": 1.125,
+    "co_songs_stanza": 2,
+    "p_strat": 0.025,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "ojo",
+    "item2": "tener",
+    "co_stanzas": 2,
+    "E_strat": 0.393,
+    "co_songs_stanza": 2,
+    "p_strat": 0.03571,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "dolor",
+    "item2": "saber",
+    "co_stanzas": 2,
+    "E_strat": 0.571,
+    "co_songs_stanza": 1,
+    "p_strat": 0.04762,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   },
+   {
+    "item1": "llegar",
+    "item2": "sirena",
+    "co_stanzas": 2,
+    "E_strat": 0.571,
+    "co_songs_stanza": 1,
+    "p_strat": 0.04762,
+    "q_strat": 1.0,
+    "p_cb_strat": NaN
+   }
+  ],
+  "units_before_after": [
+   98,
+   84
+  ]
+ }
+}

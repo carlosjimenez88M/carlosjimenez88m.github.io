@@ -1,0 +1,143 @@
+{
+ "ang": {
+  "songs": 12,
+  "cross_song_vocab": 53,
+  "A_pairs_co2": 82,
+  "A_p_lt_05": 23,
+  "A_q_lt_10": 0,
+  "B_song_pairs_p_lt_05": 3,
+  "B_top": [
+   {
+    "song1": "Selva Negra",
+    "song2": "Siembra el Amor",
+    "z": 3.18,
+    "p_null": 0.004997501249375313
+   },
+   {
+    "song1": "Déjame Entrar",
+    "song2": "Antifaz",
+    "z": 2.99,
+    "p_null": 0.010494752623688156
+   },
+   {
+    "song1": "Ana",
+    "song2": "Cuando los Ángeles Lloran",
+    "z": 2.05,
+    "p_null": 0.034482758620689655
+   },
+   {
+    "song1": "Selva Negra",
+    "song2": "Cuando los Ángeles Lloran",
+    "z": 1.64,
+    "p_null": 0.0769615192403798
+   },
+   {
+    "song1": "Como un Perro Enloquecido",
+    "song2": "Mis Ojos",
+    "z": 1.63,
+    "p_null": 0.08345827086456771
+   }
+  ],
+  "B_mean_z_adjacent": -0.20090909090909098,
+  "B_mean_z_nonadjacent": 0.037090909090909105,
+  "C_obs_pairs_k2": 7,
+  "C_null_mean_k2": 6.808,
+  "C_null_sd_k2": 2.1328703664311153,
+  "C_p_total": 0.5367316341829086,
+  "C_pairs_p_lt_05": 4
+ },
+ "fal": {
+  "songs": 11,
+  "cross_song_vocab": 47,
+  "A_pairs_co2": 97,
+  "A_p_lt_05": 13,
+  "A_q_lt_10": 0,
+  "B_song_pairs_p_lt_05": 3,
+  "B_top": [
+   {
+    "song1": "Refrigerador",
+    "song2": "Estoy Agotado",
+    "z": 2.68,
+    "p_null": 0.005997001499250375
+   },
+   {
+    "song1": "Maneo",
+    "song2": "No Me Mires Así",
+    "z": 2.67,
+    "p_null": 0.015492253873063468
+   },
+   {
+    "song1": "Perdido en un Barco",
+    "song2": "La Puerta Azul",
+    "z": 2.29,
+    "p_null": 0.022988505747126436
+   },
+   {
+    "song1": "Rayando el Sol",
+    "song2": "Buscándola",
+    "z": 1.51,
+    "p_null": 0.07746126936531735
+   },
+   {
+    "song1": "Rayando el Sol",
+    "song2": "Maneo",
+    "z": 1.42,
+    "p_null": 0.09295352323838081
+   }
+  ],
+  "B_mean_z_adjacent": 0.575,
+  "B_mean_z_nonadjacent": -0.13311111111111112,
+  "C_obs_pairs_k2": 8,
+  "C_null_mean_k2": 10.304,
+  "C_null_sd_k2": 2.6148774349861985,
+  "C_p_total": 0.8605697151424287,
+  "C_pairs_p_lt_05": 1
+ },
+ "nin": {
+  "songs": 12,
+  "cross_song_vocab": 54,
+  "A_pairs_co2": 145,
+  "A_p_lt_05": 20,
+  "A_q_lt_10": 0,
+  "B_song_pairs_p_lt_05": 4,
+  "B_top": [
+   {
+    "song1": "De Pies a Cabeza",
+    "song2": "Como Te Deseo",
+    "z": 4.56,
+    "p_null": 0.0004997501249375312
+   },
+   {
+    "song1": "¿Dónde Jugarán los Niños?",
+    "song2": "Huele a Tristeza",
+    "z": 2.53,
+    "p_null": 0.01649175412293853
+   },
+   {
+    "song1": "Oye Mi Amor",
+    "song2": "Me Vale",
+    "z": 2.15,
+    "p_null": 0.02848575712143928
+   },
+   {
+    "song1": "De Pies a Cabeza",
+    "song2": "Cachito",
+    "z": 2.1,
+    "p_null": 0.04047976011994003
+   },
+   {
+    "song1": "Vivir Sin Aire",
+    "song2": "¿Dónde Jugarán los Niños?",
+    "z": 1.41,
+    "p_null": 0.10844577711144428
+   }
+  ],
+  "B_mean_z_adjacent": -0.56,
+  "B_mean_z_nonadjacent": 0.11436363636363636,
+  "C_obs_pairs_k2": 19,
+  "C_null_mean_k2": 15.1985,
+  "C_null_sd_k2": 3.061061539727681,
+  "C_p_total": 0.1424287856071964,
+  "C_pairs_p_lt_05": 6
+ }
+}

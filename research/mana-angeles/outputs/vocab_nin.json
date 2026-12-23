@@ -1,0 +1,365 @@
+{
+ "units": 95,
+ "vocab": 61,
+ "df": {
+  "aburrido": 3,
+  "agua": 3,
+  "amar": 5,
+  "amor": 20,
+  "bailar": 4,
+  "bebé": 3,
+  "besar": 4,
+  "cabeza": 5,
+  "chula": 3,
+  "cielo": 4,
+  "corazón": 14,
+  "cómo": 7,
+  "decir": 4,
+  "dejar": 4,
+  "desear": 6,
+  "dolor": 5,
+  "dónde": 9,
+  "encantar": 3,
+  "frío": 3,
+  "gente": 3,
+  "hablar": 4,
+  "hacer": 4,
+  "jugar": 3,
+  "jurar": 3,
+  "llegar": 3,
+  "llorar": 8,
+  "lugar": 3,
+  "luna": 5,
+  "mar": 6,
+  "matar": 4,
+  "mundo": 8,
+  "más": 5,
+  "no": 42,
+  "ojo": 4,
+  "oler": 3,
+  "olvidar": 3,
+  "pensar": 6,
+  "perder": 4,
+  "pie": 3,
+  "querer": 14,
+  "qué": 6,
+  "reprimido": 3,
+  "río": 9,
+  "saber": 4,
+  "sentir": 3,
+  "sin": 8,
+  "sirena": 3,
+  "sol": 3,
+  "solo": 4,
+  "tener": 9,
+  "tierra": 3,
+  "tipo": 3,
+  "traer": 3,
+  "tren": 3,
+  "tristeza": 3,
+  "valer": 4,
+  "verdad": 3,
+  "vida": 3,
+  "vivir": 5,
+  "volver": 9,
+  "ya": 13
+ },
+ "songs": {
+  "aburrido": [
+   "Me Vale",
+   "Oye Mi Amor"
+  ],
+  "agua": [
+   "Vivir Sin Aire"
+  ],
+  "amar": [
+   "Huele a Tristeza",
+   "Te Lloré un Río"
+  ],
+  "amor": [
+   "Cachito",
+   "Como Te Deseo",
+   "Cómo Díablos",
+   "De Pies a Cabeza",
+   "El Desierto",
+   "Huele a Tristeza",
+   "La Chula",
+   "Oye Mi Amor",
+   "Te Lloré un Río",
+   "Vivir Sin Aire"
+  ],
+  "bailar": [
+   "Como Te Deseo",
+   "La Chula"
+  ],
+  "bebé": [
+   "Te Lloré un Río"
+  ],
+  "besar": [
+   "Como Te Deseo",
+   "De Pies a Cabeza"
+  ],
+  "cabeza": [
+   "Cachito",
+   "Como Te Deseo",
+   "De Pies a Cabeza"
+  ],
+  "chula": [
+   "La Chula",
+   "Te Lloré un Río"
+  ],
+  "cielo": [
+   "Cachito",
+   "Huele a Tristeza",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "corazón": [
+   "Cachito",
+   "Como Te Deseo",
+   "Cómo Díablos",
+   "De Pies a Cabeza",
+   "Huele a Tristeza",
+   "Te Lloré un Río",
+   "Vivir Sin Aire"
+  ],
+  "cómo": [
+   "Como Te Deseo",
+   "Cómo Díablos",
+   "Me Vale",
+   "Oye Mi Amor",
+   "Vivir Sin Aire"
+  ],
+  "decir": [
+   "De Pies a Cabeza",
+   "Me Vale",
+   "Oye Mi Amor"
+  ],
+  "dejar": [
+   "Cachito",
+   "El Desierto",
+   "La Chula"
+  ],
+  "desear": [
+   "Como Te Deseo",
+   "Oye Mi Amor"
+  ],
+  "dolor": [
+   "Huele a Tristeza",
+   "Te Lloré un Río",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "dónde": [
+   "El Desierto",
+   "Huele a Tristeza",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "encantar": [
+   "Vivir Sin Aire"
+  ],
+  "frío": [
+   "El Desierto",
+   "Oye Mi Amor"
+  ],
+  "gente": [
+   "El Desierto",
+   "Me Vale"
+  ],
+  "hablar": [
+   "Me Vale"
+  ],
+  "hacer": [
+   "De Pies a Cabeza",
+   "Me Vale"
+  ],
+  "jugar": [
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "jurar": [
+   "El Desierto"
+  ],
+  "llegar": [
+   "Cachito",
+   "La Chula"
+  ],
+  "llorar": [
+   "El Desierto",
+   "Te Lloré un Río"
+  ],
+  "lugar": [
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "luna": [
+   "Como Te Deseo",
+   "De Pies a Cabeza",
+   "El Desierto",
+   "La Chula"
+  ],
+  "mar": [
+   "Cómo Díablos",
+   "Huele a Tristeza",
+   "La Chula",
+   "Te Lloré un Río",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "matar": [
+   "Cómo Díablos",
+   "La Chula",
+   "Te Lloré un Río",
+   "Vivir Sin Aire"
+  ],
+  "mundo": [
+   "La Chula",
+   "Me Vale",
+   "Oye Mi Amor",
+   "Te Lloré un Río",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "más": [
+   "Cachito",
+   "Como Te Deseo",
+   "De Pies a Cabeza",
+   "Te Lloré un Río"
+  ],
+  "no": [
+   "Cachito",
+   "Como Te Deseo",
+   "Cómo Díablos",
+   "De Pies a Cabeza",
+   "El Desierto",
+   "La Chula",
+   "Me Vale",
+   "Oye Mi Amor",
+   "Te Lloré un Río",
+   "Vivir Sin Aire",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "ojo": [
+   "Como Te Deseo",
+   "Huele a Tristeza",
+   "La Chula",
+   "Oye Mi Amor"
+  ],
+  "oler": [
+   "Huele a Tristeza"
+  ],
+  "olvidar": [
+   "Cachito",
+   "Cómo Díablos",
+   "La Chula"
+  ],
+  "pensar": [
+   "Cachito",
+   "Me Vale"
+  ],
+  "perder": [
+   "Cómo Díablos",
+   "Oye Mi Amor",
+   "Te Lloré un Río"
+  ],
+  "pie": [
+   "Como Te Deseo",
+   "De Pies a Cabeza"
+  ],
+  "querer": [
+   "Como Te Deseo",
+   "Cómo Díablos",
+   "De Pies a Cabeza",
+   "La Chula",
+   "Me Vale",
+   "Oye Mi Amor",
+   "Vivir Sin Aire"
+  ],
+  "qué": [
+   "Me Vale",
+   "Te Lloré un Río"
+  ],
+  "reprimido": [
+   "Me Vale",
+   "Oye Mi Amor"
+  ],
+  "río": [
+   "Te Lloré un Río",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "saber": [
+   "Huele a Tristeza",
+   "Oye Mi Amor"
+  ],
+  "sentir": [
+   "Como Te Deseo",
+   "Huele a Tristeza",
+   "Vivir Sin Aire"
+  ],
+  "sin": [
+   "Cómo Díablos",
+   "Me Vale",
+   "Vivir Sin Aire",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "sirena": [
+   "La Chula",
+   "Te Lloré un Río"
+  ],
+  "sol": [
+   "Cachito",
+   "De Pies a Cabeza",
+   "Huele a Tristeza"
+  ],
+  "solo": [
+   "Cachito",
+   "Cómo Díablos"
+  ],
+  "tener": [
+   "Cómo Díablos",
+   "La Chula",
+   "Me Vale",
+   "Oye Mi Amor",
+   "Te Lloré un Río"
+  ],
+  "tierra": [
+   "Huele a Tristeza",
+   "Vivir Sin Aire",
+   "¿Dónde Jugarán los Niños?"
+  ],
+  "tipo": [
+   "Me Vale",
+   "Oye Mi Amor"
+  ],
+  "traer": [
+   "La Chula",
+   "Me Vale"
+  ],
+  "tren": [
+   "El Desierto"
+  ],
+  "tristeza": [
+   "Huele a Tristeza"
+  ],
+  "valer": [
+   "Me Vale"
+  ],
+  "verdad": [
+   "Te Lloré un Río"
+  ],
+  "vida": [
+   "Me Vale"
+  ],
+  "vivir": [
+   "Cómo Díablos",
+   "Me Vale",
+   "Vivir Sin Aire"
+  ],
+  "volver": [
+   "El Desierto",
+   "Te Lloré un Río"
+  ],
+  "ya": [
+   "El Desierto",
+   "La Chula",
+   "Me Vale",
+   "Oye Mi Amor",
+   "Te Lloré un Río",
+   "¿Dónde Jugarán los Niños?"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "selva_shout_pcs": {
+  "Bb": {
+   "diff": 0.0045,
+   "p_upper": 0.1535
+  },
+  "A": {
+   "diff": -0.0145,
+   "p_upper": 0.9555
+  },
+  "G": {
+   "diff": 0.0385,
+   "p_upper": 0.003
+  },
+  "F#": {
+   "diff": 0.012,
+   "p_upper": 0.09
+  },
+  "D": {
+   "diff": 0.0087,
+   "p_upper": 0.4119
+  }
+ },
+ "hundido_intro_breakdown": {
+  "sim": 0.301,
+  "rank_pct": 0.987,
+  "median_other": -0.028
+ },
+ "circular_shift": {
+  "Como Un Perro Enloquecido": {
+   "rho": 0.303,
+   "p_circ": 0.0244,
+   "n_shifts": 163
+  },
+  "D\u00e9jame Entrar": {
+   "rho": 0.048,
+   "p_circ": 0.3436,
+   "n_shifts": 162
+  },
+  "El Reloj Cuc\u00fa": {
+   "rho": 0.081,
+   "p_circ": 0.2963,
+   "n_shifts": 188
+  },
+  "Hundido en Un Rinc\u00f3n": {
+   "rho": 0.236,
+   "p_circ": 0.0044,
+   "n_shifts": 226
+  },
+  "Selva Negra": {
+   "rho": -0.009,
+   "p_circ": 0.4266,
+   "n_shifts": 217
+  }
+ }
+}

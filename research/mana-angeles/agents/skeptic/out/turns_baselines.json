@@ -1,0 +1,27 @@
+{
+ "observed": 0.3435846560846561,
+ "always_candidate_1": 0.23693783068783072,
+ "always_candidate_2": 0.39120370370370366,
+ "always_candidate_3": 0.3959986772486772,
+ "always_candidate_4": 0.41683201058201064,
+ "predicted_relative_positions": [
+  0.43,
+  0.67,
+  0.5,
+  0.83,
+  0.43,
+  0.67,
+  0.33,
+  0.43,
+  0.29,
+  0.44,
+  0.33,
+  0.5
+ ],
+ "position_shuffle_null_mean": 0.4975455522486772,
+ "p_position_shuffle": 0.02889855507224639,
+ "novelty_vs_relpos_spearman": [
+  -0.35793486951415265,
+  0.000177659442822462
+ ]
+}

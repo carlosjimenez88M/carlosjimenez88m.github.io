@@ -1,0 +1,347 @@
+{
+ "Como Un Perro Enloquecido": {
+  "n_stanzas": 12,
+  "repeat_share": 0.25,
+  "text_ident_pairs": 6,
+  "sec_per_line_L": 4.38,
+  "intro_before_first_lyric_s": 14.9,
+  "base_span_s": [
+   33.6,
+   22.5,
+   11.4,
+   23.1,
+   22.3,
+   11.5,
+   34.1,
+   22.1,
+   11.9,
+   13.1,
+   10.6,
+   30.0
+  ],
+  "capped_span_s": [
+   25.2,
+   22.5,
+   11.4,
+   15.1,
+   22.3,
+   11.5,
+   15.1,
+   20.1,
+   11.9,
+   13.1,
+   5.0,
+   25.2
+  ],
+  "excess_s_total": 47.8,
+  "excess_share_of_song": 0.18,
+  "A_sd": 0.026,
+  "T_sd": 0.213,
+  "loopness": {
+   "8": 0.101,
+   "16": 0.24,
+   "32": 0.275,
+   "64": 0.088
+  },
+  "mantel_base": [
+   0.303,
+   0.0484
+  ],
+  "mantel_capped": [
+   0.397,
+   0.0092
+  ],
+  "mantel_chroma": [
+   0.168,
+   0.2587
+  ],
+  "mantel_no_ident": [
+   0.305,
+   0.0492
+  ],
+  "mantel_capped_chroma": [
+   0.236,
+   0.1842
+  ]
+ },
+ "D\u00e9jame Entrar": {
+  "n_stanzas": 10,
+  "repeat_share": 0.0,
+  "text_ident_pairs": 0,
+  "sec_per_line_L": 4.09,
+  "intro_before_first_lyric_s": 20.4,
+  "base_span_s": [
+   16.5,
+   21.2,
+   16.3,
+   25.1,
+   51.7,
+   19.3,
+   16.7,
+   24.6,
+   8.5,
+   30.0
+  ],
+  "capped_span_s": [
+   16.5,
+   18.8,
+   16.3,
+   18.8,
+   37.7,
+   4.7,
+   16.7,
+   14.1,
+   8.5,
+   18.8
+  ],
+  "excess_s_total": 58.8,
+  "excess_share_of_song": 0.22,
+  "A_sd": 0.097,
+  "T_sd": 0.23,
+  "loopness": {
+   "8": 0.4,
+   "16": 0.343,
+   "32": 0.279,
+   "64": 0.12
+  },
+  "mantel_base": [
+   0.048,
+   0.3211
+  ],
+  "mantel_capped": [
+   0.075,
+   0.3175
+  ],
+  "mantel_chroma": [
+   0.209,
+   0.1328
+  ],
+  "mantel_no_ident": [
+   0.048,
+   0.3195
+  ],
+  "mantel_capped_chroma": [
+   0.409,
+   0.0298
+  ]
+ },
+ "El Reloj Cuc\u00fa": {
+  "n_stanzas": 10,
+  "repeat_share": 0.2,
+  "text_ident_pairs": 3,
+  "sec_per_line_L": 6.46,
+  "intro_before_first_lyric_s": 10.0,
+  "base_span_s": [
+   26.3,
+   33.6,
+   26.3,
+   26.2,
+   25.8,
+   33.4,
+   26.3,
+   25.7,
+   13.3,
+   30.0
+  ],
+  "capped_span_s": [
+   26.3,
+   29.7,
+   26.3,
+   26.2,
+   25.8,
+   29.7,
+   26.3,
+   25.7,
+   13.3,
+   29.7
+  ],
+  "excess_s_total": 7.9,
+  "excess_share_of_song": 0.03,
+  "A_sd": 0.053,
+  "T_sd": 0.186,
+  "loopness": {
+   "8": 0.257,
+   "16": 0.203,
+   "32": 0.274,
+   "64": 0.304
+  },
+  "mantel_base": [
+   0.081,
+   0.2697
+  ],
+  "mantel_capped": [
+   0.177,
+   0.1434
+  ],
+  "mantel_chroma": [
+   -0.136,
+   0.7616
+  ],
+  "mantel_no_ident": [
+   0.134,
+   0.235
+  ],
+  "mantel_capped_chroma": [
+   -0.096,
+   0.6723
+  ]
+ },
+ "Hundido en Un Rinc\u00f3n": {
+  "n_stanzas": 19,
+  "repeat_share": 0.21,
+  "text_ident_pairs": 4,
+  "sec_per_line_L": 3.68,
+  "intro_before_first_lyric_s": 14.7,
+  "base_span_s": [
+   14.6,
+   14.5,
+   14.6,
+   14.6,
+   6.8,
+   14.7,
+   29.3,
+   12.9,
+   16.5,
+   22.7,
+   5.8,
+   14.6,
+   12.4,
+   17.0,
+   14.0,
+   12.9,
+   31.8,
+   1.4,
+   30.0
+  ],
+  "capped_span_s": [
+   12.7,
+   8.5,
+   8.5,
+   12.7,
+   4.2,
+   14.7,
+   21.2,
+   12.9,
+   12.7,
+   16.9,
+   4.2,
+   14.6,
+   12.4,
+   12.7,
+   12.7,
+   12.9,
+   4.2,
+   1.4,
+   12.7
+  ],
+  "excess_s_total": 88.2,
+  "excess_share_of_song": 0.25,
+  "A_sd": 0.059,
+  "T_sd": 0.155,
+  "loopness": {
+   "8": 0.229,
+   "16": 0.338,
+   "32": 0.408,
+   "64": 0.267
+  },
+  "mantel_base": [
+   0.236,
+   0.0016
+  ],
+  "mantel_capped": [
+   0.129,
+   0.0442
+  ],
+  "mantel_chroma": [
+   0.223,
+   0.039
+  ],
+  "mantel_no_ident": [
+   0.197,
+   0.006
+  ],
+  "mantel_capped_chroma": [
+   0.148,
+   0.1312
+  ]
+ },
+ "Selva Negra": {
+  "n_stanzas": 19,
+  "repeat_share": 0.42,
+  "text_ident_pairs": 11,
+  "sec_per_line_L": 2.28,
+  "intro_before_first_lyric_s": 44.3,
+  "base_span_s": [
+   16.7,
+   15.6,
+   19.2,
+   2.3,
+   7.9,
+   17.3,
+   27.1,
+   11.7,
+   6.5,
+   16.0,
+   2.3,
+   8.4,
+   44.4,
+   14.3,
+   2.4,
+   8.2,
+   8.9,
+   8.9,
+   30.0
+  ],
+  "capped_span_s": [
+   10.5,
+   10.5,
+   10.5,
+   2.3,
+   7.9,
+   10.5,
+   10.5,
+   10.5,
+   2.6,
+   10.5,
+   2.3,
+   8.4,
+   10.5,
+   10.5,
+   2.4,
+   8.2,
+   8.9,
+   8.9,
+   10.5
+  ],
+  "excess_s_total": 111.3,
+  "excess_share_of_song": 0.32,
+  "A_sd": 0.055,
+  "T_sd": 0.237,
+  "loopness": {
+   "8": 0.225,
+   "16": 0.343,
+   "32": 0.201,
+   "64": 0.054
+  },
+  "mantel_base": [
+   -0.009,
+   0.4853
+  ],
+  "mantel_capped": [
+   0.08,
+   0.1648
+  ],
+  "mantel_chroma": [
+   -0.311,
+   0.993
+  ],
+  "mantel_no_ident": [
+   -0.182,
+   0.979
+  ],
+  "mantel_capped_chroma": [
+   -0.312,
+   0.9918
+  ]
+ }
+}

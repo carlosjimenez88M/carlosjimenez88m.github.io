@@ -1,0 +1,313 @@
+{
+ "units": 76,
+ "vocab": 52,
+ "df": {
+  "agotado": 3,
+  "alta": 3,
+  "amor": 9,
+  "andar": 4,
+  "azul": 4,
+  "barco": 5,
+  "brazo": 3,
+  "buscar": 4,
+  "buscar él": 3,
+  "caer": 5,
+  "corazón": 7,
+  "dejar": 3,
+  "doler": 3,
+  "dolor": 3,
+  "dormir": 5,
+  "dónde": 7,
+  "encontrar": 5,
+  "estar": 7,
+  "extraño": 3,
+  "faltar": 5,
+  "favor": 4,
+  "gitana": 3,
+  "hacer": 3,
+  "junto": 3,
+  "llegar": 5,
+  "llorar": 3,
+  "luna": 3,
+  "mar": 4,
+  "meter": 5,
+  "mirar": 4,
+  "morir": 4,
+  "más": 8,
+  "nena": 4,
+  "no": 31,
+  "parque": 3,
+  "perdido": 6,
+  "piel": 4,
+  "pobre": 3,
+  "puerta": 4,
+  "querer": 9,
+  "qué": 5,
+  "rayar": 6,
+  "razón": 3,
+  "refrigerador": 4,
+  "reventado": 3,
+  "sentir": 5,
+  "sin": 7,
+  "sol": 12,
+  "solo": 6,
+  "tener": 12,
+  "vivir": 6,
+  "ya": 11
+ },
+ "songs": {
+  "agotado": [
+   "Estoy Agotado"
+  ],
+  "alta": [
+   "Perdido en un Barco"
+  ],
+  "amor": [
+   "Falta Amor",
+   "Gitana",
+   "Maneo",
+   "Rayando el Sol",
+   "Soledad"
+  ],
+  "andar": [
+   "Buscándola"
+  ],
+  "azul": [
+   "La Puerta Azul",
+   "Refrigerador"
+  ],
+  "barco": [
+   "Perdido en un Barco"
+  ],
+  "brazo": [
+   "La Puerta Azul",
+   "Perdido en un Barco"
+  ],
+  "buscar": [
+   "Gitana",
+   "No Me Mires Así",
+   "Rayando el Sol"
+  ],
+  "buscar él": [
+   "Buscándola"
+  ],
+  "caer": [
+   "Gitana",
+   "La Puerta Azul",
+   "Refrigerador"
+  ],
+  "corazón": [
+   "Buscándola",
+   "Gitana",
+   "Rayando el Sol"
+  ],
+  "dejar": [
+   "Estoy Agotado",
+   "Falta Amor",
+   "Soledad"
+  ],
+  "doler": [
+   "Rayando el Sol"
+  ],
+  "dolor": [
+   "Gitana",
+   "Soledad"
+  ],
+  "dormir": [
+   "Falta Amor",
+   "Refrigerador",
+   "Soledad"
+  ],
+  "dónde": [
+   "Buscándola",
+   "Gitana",
+   "Maneo"
+  ],
+  "encontrar": [
+   "Buscándola",
+   "Estoy Agotado",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "estar": [
+   "Gitana",
+   "Perdido en un Barco",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "extraño": [
+   "Buscándola"
+  ],
+  "faltar": [
+   "Falta Amor"
+  ],
+  "favor": [
+   "Gitana",
+   "No Me Mires Así"
+  ],
+  "gitana": [
+   "Gitana"
+  ],
+  "hacer": [
+   "Estoy Agotado",
+   "Refrigerador"
+  ],
+  "junto": [
+   "Falta Amor",
+   "Perdido en un Barco",
+   "Rayando el Sol"
+  ],
+  "llegar": [
+   "Buscándola",
+   "Estoy Agotado",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "llorar": [
+   "Maneo",
+   "No Me Mires Así",
+   "Rayando el Sol"
+  ],
+  "luna": [
+   "Gitana",
+   "Rayando el Sol"
+  ],
+  "mar": [
+   "Perdido en un Barco"
+  ],
+  "meter": [
+   "Gitana",
+   "Refrigerador"
+  ],
+  "mirar": [
+   "Buscándola",
+   "No Me Mires Así"
+  ],
+  "morir": [
+   "Falta Amor",
+   "Gitana",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "más": [
+   "Gitana",
+   "La Puerta Azul",
+   "No Me Mires Así",
+   "Perdido en un Barco",
+   "Rayando el Sol"
+  ],
+  "nena": [
+   "Estoy Agotado",
+   "Refrigerador"
+  ],
+  "no": [
+   "Buscándola",
+   "Estoy Agotado",
+   "Falta Amor",
+   "Gitana",
+   "La Puerta Azul",
+   "No Me Mires Así",
+   "Perdido en un Barco",
+   "Rayando el Sol",
+   "Refrigerador",
+   "Soledad"
+  ],
+  "parque": [
+   "Falta Amor",
+   "No Me Mires Así",
+   "Rayando el Sol"
+  ],
+  "perdido": [
+   "Buscándola",
+   "Perdido en un Barco"
+  ],
+  "piel": [
+   "Perdido en un Barco",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "pobre": [
+   "Falta Amor",
+   "Gitana"
+  ],
+  "puerta": [
+   "La Puerta Azul",
+   "Refrigerador"
+  ],
+  "querer": [
+   "Buscándola",
+   "Falta Amor",
+   "Gitana",
+   "La Puerta Azul",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "qué": [
+   "Buscándola",
+   "Maneo",
+   "No Me Mires Así",
+   "Perdido en un Barco"
+  ],
+  "rayar": [
+   "Rayando el Sol"
+  ],
+  "razón": [
+   "Gitana"
+  ],
+  "refrigerador": [
+   "Refrigerador"
+  ],
+  "reventado": [
+   "Estoy Agotado"
+  ],
+  "sentir": [
+   "Estoy Agotado",
+   "Gitana",
+   "La Puerta Azul",
+   "Perdido en un Barco",
+   "Soledad"
+  ],
+  "sin": [
+   "Falta Amor",
+   "No Me Mires Así",
+   "Rayando el Sol",
+   "Soledad"
+  ],
+  "sol": [
+   "Buscándola",
+   "Estoy Agotado",
+   "Maneo",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "solo": [
+   "Falta Amor",
+   "No Me Mires Así",
+   "Refrigerador",
+   "Soledad"
+  ],
+  "tener": [
+   "Buscándola",
+   "Falta Amor",
+   "Maneo",
+   "No Me Mires Así",
+   "Perdido en un Barco",
+   "Rayando el Sol",
+   "Refrigerador"
+  ],
+  "vivir": [
+   "Estoy Agotado",
+   "Gitana",
+   "La Puerta Azul",
+   "Rayando el Sol"
+  ],
+  "ya": [
+   "Estoy Agotado",
+   "Falta Amor",
+   "Gitana",
+   "La Puerta Azul",
+   "No Me Mires Así",
+   "Rayando el Sol"
+  ]
+ }
+}
