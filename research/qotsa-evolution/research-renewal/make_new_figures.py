@@ -1,6 +1,6 @@
 """Generate EN and ES (desktop + mobile) SVG figures for the revised QOTSA essay:
-  1. relational-benchmark*.svg   (210-item / 840-comparison benchmark + surface-order bias)
-  2. directional-axis-check*.svg (synthetic reversal-invariance proof + 6 close-reading songs on axes fixed in advance)
+  1. relational-benchmark*.svg   (the 70 confirmed pairs, all 210 behind them, and the surface-order gap)
+  2. directional-axis-check*.svg (synthetic reversal-invariance proof + 6 closely read songs, each on its own axis)
 
 Matches the exact visual language of existing QOTSA SVGs (#fbfaf6 canvas, #24343a ink,
 #52666e muted, #008f83 teal, #5b5bd0 indigo, #c25e22 terracotta).
@@ -14,12 +14,13 @@ HERE = Path(__file__).resolve().parent
 WORKTREE = HERE.parents[2]
 REL_JSON = WORKTREE / "research/qotsa-evolution/synthetic-relational-benchmark/results.json"
 DIR_JSON = WORKTREE / "research/qotsa-evolution/directional-axis-and-fdr.json"
+CHECKS_JSON = WORKTREE / "research/qotsa-evolution/robustness-checks.json"
 IMG_EN = WORKTREE / "static/img/qotsa-evolution"
 IMG_ES = IMG_EN / "es"
 
 
 def fmt(val, lang, digits=2):
-    s = f"{val:.{digits}f}"
+    s = f"{val:.{digits}f}".replace("-", "−")
     return s.replace(".", ",") if lang == "es" else s
 
 
@@ -39,187 +40,171 @@ def svg_wrap(w, h, title, desc, body):
     )
 
 
-def build_relational_svg(rel, lang="en", mobile=False):
-    models_order = [
-        ("unigram_overlap", "Unigram overlap" if lang == "en" else "Solapamiento léxico", "#8a989a", "baseline"),
-        ("surface_position", "Surface position" if lang == "en" else "Posición superficial", "#8a989a", "baseline"),
-        ("tfidf_12", "TF–IDF (1–2 grams)" if lang == "en" else "TF–IDF (1–2 gramas)", "#8a989a", "baseline"),
-        ("e5_small", "E5-small (bi-enc)", "#008f83", "bi"),
-        ("minilm", "MiniLM (bi-enc)", "#008f83", "bi"),
-        ("bge_m3", "BGE-M3 (bi-enc)", "#008f83", "bi"),
-        ("e5_large", "E5-large (bi-enc)", "#008f83", "bi"),
-        ("ms_marco_minilm_l6", "MS-MARCO MiniLM (rerank)", "#c25e22", "rerank"),
-        ("bge_reranker_v2_m3", "BGE-reranker-v2-m3 (rerank)", "#5b5bd0", "rerank"),
+def build_relational_svg(rel, checks, lang="en", mobile=False):
+    en = lang == "en"
+    grey, teal, rust, indigo = "#8a989a", "#008f83", "#c25e22", "#5b5bd0"
+    models = [
+        ("unigram_overlap", "Word overlap" if en else "Coincidencia de palabras", grey),
+        ("surface_position", "Position in the sentence" if en else "Posición en la frase", grey),
+        ("tfidf_12", "TF–IDF", grey),
+        ("e5_small", "E5 small", teal),
+        ("minilm", "MiniLM", teal),
+        ("bge_m3", "BGE-M3", teal),
+        ("e5_large", "E5 large", teal),
+        ("ms_marco_minilm_l6", "MS MARCO MiniLM", rust),
+        ("bge_reranker_v2_m3", "BGE reranker" if en else "Reranker de BGE", indigo),
     ]
+    confirmed = {k: rel["models"][k]["deberta_strict_validated_subset"] for k, _, _ in models}
+    everything = {k: rel["models"][k]["all_840"] for k, _, _ in models}
+    n = {"overall": confirmed["bge_m3"]["overall"]["n_items"], **{c: confirmed["bge_m3"]["by_category"][c]["n_items"] for c in ("roles", "order", "condition")}}
+    n_all = everything["bge_m3"]["overall"]["n_items"]
+    n_rest = checks["sentence_test"]["bge_reranker_minus_bge_m3"]["rejected_140"]["bge_m3"]["overall"]["pairs"]
 
-    if lang == "en":
-        title = "Same words, flipped relation: bi-encoders vs cross-encoder rerankers"
-        sub1 = "210 synthetic items (840 comparisons): 70 roles, 70 order, 70 condition. Right and wrong candidates share exact word multisets."
-        sub2 = "Left: accuracy by category (95% item-clustered bootstrap CI on overall). Right: congruent vs incongruent surface-order frames."
-        p_ov, p_r, p_o, p_c, p_surf = "Overall (840)", "Roles", "Order", "Condition", "Surface-order gap"
-        leg_cong = "Congruent frame (same order)"
-        leg_incong = "Incongruent frame (flipped order)"
-        foot1 = "Chance and both lexical/position controls equal 0.500. BGE-M3 and BGE-reranker-v2-m3 share the same XLM-RoBERTa-large backbone (+0.217, BH q = 0.0002)."
-        foot2 = "A lightweight MS-MARCO cross-encoder scores 0.556 overall because it follows surface order (0.769 congruent vs 0.343 incongruent). Zero paid API calls."
+    def f3(v):
+        return fmt(v, lang, 3)
+
+    def part(source, key, column):
+        return source[key]["overall"] if column == "overall" else source[key]["by_category"][column]
+
+    overall = {k: f3(v["overall"]["accuracy_tie_split"]) for k, v in confirmed.items()}
+    rest = {k: f3(checks["sentence_test"]["bge_reranker_minus_bge_m3"]["rejected_140"][k]["overall"]["accuracy"]) for k in ("bge_m3", "bge_reranker_v2_m3")}
+    marco = confirmed["ms_marco_minilm_l6"]["overall"]
+    helps, hurts = f3(marco["congruent_accuracy"]), f3(marco["incongruent_accuracy"])
+    if en:
+        title = "Same words, flipped relation: embedding models against rerankers"
+        sub1 = f"An auditor from another model family confirmed all four comparisons in {n['overall']} of the {n_all} pairs: {n['roles']} on roles, {n['order']} on order and {n['condition']} on condition."
+        sub2 = f"Filled dot: those {n['overall']}, with a 95% interval by pair. Faint ring: all {n_all}. Condition isn't drawn, because {n['condition']} pairs are too few."
+        heads = {"overall": f"Overall ({n['overall']} pairs)", "roles": f"Roles ({n['roles']})", "order": f"Order ({n['order']})"}
+        p_gap, leg_help, leg_hurt = "When word order helps or hurts", "It helps", "It hurts"
+        leg_bi, leg_70, leg_210 = "Embedding models", f"The {n['overall']} confirmed", f"All {n_all}"
+        foot1 = f"Chance is {f3(0.5)}, and so are the first two controls. BGE-M3 and its reranker share a backbone: {overall['bge_m3']} and {overall['bge_reranker_v2_m3']} on the {n['overall']}, {rest['bge_m3']} and {rest['bge_reranker_v2_m3']} on the other {n_rest}."
+        foot2 = f"MS MARCO MiniLM, a light reranker, follows word order: {helps} when it helps, {hurts} when it hurts, {overall['ms_marco_minilm_l6']} overall."
+        m_title, m_sub = "Same words, flipped relation", f"The {n['overall']} confirmed pairs. Faint ring: all {n_all}."
+        m_foot = "★ Reranker. Dashed line: chance, 0.50."
     else:
-        title = "Mismas palabras, relación invertida: bi-encoders frente a rerankers"
-        sub1 = "210 ítems sintéticos (840 comparaciones): 70 roles, 70 orden, 70 condición. Candidato correcto e incorrecto tienen exactamente las mismas palabras."
-        sub2 = "Izquierda: precisión por categoría (IC 95 % bootstrap por ítem en el total). Derecha: paráfrasis congruente frente a incongruente en orden superficial."
-        p_ov, p_r, p_o, p_c, p_surf = "Total (840)", "Roles", "Orden", "Condición", "Brecha de orden"
-        leg_cong = "Marco congruente (mismo orden)"
-        leg_incong = "Marco incongruente (orden invertido)"
-        foot1 = "El azar y los dos controles (léxico y posición) dan 0,500. BGE-M3 y BGE-reranker-v2-m3 comparten base XLM-RoBERTa-large (+0,217, q BH = 0,0002)."
-        foot2 = "El cross-encoder ligero MS-MARCO MiniLM queda en 0,556 porque sigue el orden superficial (0,769 congruente vs 0,343 incongruente). Cero llamadas pagadas."
+        title = "Mismas palabras, relación invertida: modelos de embeddings frente a rerankers"
+        sub1 = f"Un auditor de otra familia confirmó las cuatro comparaciones en {n['overall']} de los {n_all} pares: {n['roles']} de papeles, {n['order']} de orden y {n['condition']} de condición."
+        sub2 = f"Punto lleno: esos {n['overall']}, con un intervalo del 95 % por par. Aro tenue: los {n_all}. La condición no se dibuja, porque {n['condition']} pares son muy pocos."
+        heads = {"overall": f"Total ({n['overall']} pares)", "roles": f"Papeles ({n['roles']})", "order": f"Orden ({n['order']})"}
+        p_gap, leg_help, leg_hurt = "Con el orden a favor y en contra", "A favor", "En contra"
+        leg_bi, leg_70, leg_210 = "Modelos de embeddings", f"Los {n['overall']} confirmados", f"Los {n_all}"
+        foot1 = f"El azar es {f3(0.5)}, igual que los dos primeros controles. BGE-M3 y su reranker comparten base: {overall['bge_m3']} y {overall['bge_reranker_v2_m3']} en los {n['overall']}, {rest['bge_m3']} y {rest['bge_reranker_v2_m3']} en los otros {n_rest}."
+        foot2 = f"MS MARCO MiniLM, un reranker ligero, sigue el orden de las palabras: {helps} cuando le ayuda, {hurts} cuando le estorba, {overall['ms_marco_minilm_l6']} en total."
+        m_title, m_sub = "Mismas palabras, relación invertida", f"Los {n['overall']} pares confirmados. Aro tenue: los {n_all}."
+        m_foot = "★ Reranker. Línea punteada: el azar, 0,50."
+
+    def dot_row(key, color, y, column, x0, x1, vmin, label, limit=0):
+        """Interval and filled dot for the confirmed pairs, ring for all of them."""
+        def x_of(v):
+            return x0 + (max(vmin, v) - vmin) / (1 - vmin) * (x1 - x0)
+        now, full = part(confirmed, key, column), part(everything, key, column)
+        lo, hi = now["item_cluster_boot_ci95"]
+        x = x_of(now["accuracy_tie_split"])
+        out = [f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>',
+               f'<line x1="{x_of(lo):.1f}" y1="{y:.1f}" x2="{x_of(hi):.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="2.4" stroke-opacity="0.45"/>',
+               f'<circle cx="{x_of(full["accuracy_tie_split"]):.1f}" cy="{y:.1f}" r="6.4" fill="none" stroke="{color}" stroke-width="1.4" stroke-opacity="0.6"/>',
+               f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.4" fill="{color}"/>']
+        if label:
+            ring = x_of(full["accuracy_tie_split"])
+            right = max(x_of(hi), ring) + 10
+            at, anchor = (right, "start") if right + 28 <= limit else (min(x_of(lo), ring) - 10, "end")
+            out.append(f'<text x="{at:.1f}" y="{y + 3.5:.1f}" font-size="{label}" font-weight="600" fill="{color}" text-anchor="{anchor}">{f3(now["accuracy_tie_split"])}</text>')
+        return out
+
+    def gap_row(key, color, y, x0, x1):
+        now = confirmed[key]["overall"]
+        a, b = (x0 + now[k] * (x1 - x0) for k in ("congruent_accuracy", "incongruent_accuracy"))
+        return [f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>',
+                f'<line x1="{b:.1f}" y1="{y:.1f}" x2="{a:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="2.2" stroke-opacity="0.55"/>',
+                f'<circle cx="{b:.1f}" cy="{y:.1f}" r="4.4" fill="#fbfaf6" stroke="{color}" stroke-width="2"/>',
+                f'<circle cx="{a:.1f}" cy="{y:.1f}" r="4.6" fill="{color}"/>']
+
+    def scale(x0, x1, y0, y1, vmin, ticks, digits):
+        def x_of(v):
+            return x0 + (v - vmin) / (1 - vmin) * (x1 - x0)
+        out = [f'<line x1="{x_of(0.5):.1f}" y1="{y0}" x2="{x_of(0.5):.1f}" y2="{y1}" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>']
+        for t in ticks:
+            anchor = "end" if t == 1 else ("start" if t == vmin else "middle")
+            out.append(f'<text x="{x_of(t):.1f}" y="{y1 + 14}" font-size="9.5" fill="#52666e" text-anchor="{anchor}">{fmt(t, lang, digits)}</text>')
+        return out
 
     if not mobile:
         W, H = 1080, 520
+        columns = [("overall", 215, 430), ("roles", 485, 630), ("order", 665, 810)]
+        gap0, gap1 = 850, 1050
+
+        def y_of(i):
+            return 135 + i * 28 + (12 if i >= 3 else 0) + (12 if i >= 7 else 0)
+
+        y_end = y_of(len(models) - 1) + 16
         lines = [
             f'<text x="30" y="38" font-size="24" font-weight="700" fill="#24343a">{esc(title)}</text>',
             f'<text x="30" y="61" font-size="13.5" fill="#52666e">{esc(sub1)}</text>',
             f'<text x="30" y="79" font-size="13.5" fill="#52666e">{esc(sub2)}</text>',
         ]
-        # Columns: label [30..225], Overall [235..385], Roles [405..525], Order [545..665], Cond [685..805], Surface gap [835..1050]
-        cols = [
-            ("overall", p_ov, 235, 385, 0.30, 1.00),
-            ("roles", p_r, 405, 525, 0.30, 1.00),
-            ("order", p_o, 545, 665, 0.30, 1.00),
-            ("condition", p_c, 685, 805, 0.30, 1.00),
-        ]
-        sx0, sx1 = 835, 1050
-        y_top = 135
-        row_h = 28
-        # Group gaps after baselines (idx 3) and after bi-encoders (idx 7)
-        def y_of(i):
-            extra = (12 if i >= 3 else 0) + (12 if i >= 7 else 0)
-            return y_top + i * row_h + extra
-
-        y_bot = y_of(len(models_order) - 1) + 16
-
-        # Column headers and 0.50 reference lines
-        for key, head, x0, x1, vmin, vmax in cols:
-            lines.append(f'<text x="{x0}" y="112" font-size="12.5" font-weight="700" fill="#24343a">{esc(head)}</text>')
-            x50 = x0 + (0.50 - vmin) / (vmax - vmin) * (x1 - x0)
-            lines.append(f'<line x1="{x50:.1f}" y1="{y_top-12}" x2="{x50:.1f}" y2="{y_bot}" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>')
-            for tick in (0.30, 0.50, 0.75, 1.00):
-                xt = x0 + (tick - vmin) / (vmax - vmin) * (x1 - x0)
-                if tick == 0.75 and (x1 - x0) < 130:
-                    continue
-                anchor = "start" if tick == 0.30 else ("end" if tick == 1.00 else "middle")
-                lines.append(f'<text x="{xt:.1f}" y="{y_bot+14}" font-size="9.5" fill="#52666e" text-anchor="{anchor}">{fmt(tick, lang, 2)}</text>')
-
-        # Surface-order panel header
-        lines.append(f'<text x="{sx0}" y="112" font-size="12.5" font-weight="700" fill="#24343a">{esc(p_surf)}</text>')
-        x50s = sx0 + (0.50 - 0.0) / 1.0 * (sx1 - sx0)
-        lines.append(f'<line x1="{x50s:.1f}" y1="{y_top-12}" x2="{x50s:.1f}" y2="{y_bot}" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>')
-        for tick in (0.0, 0.5, 1.0):
-            xt = sx0 + tick * (sx1 - sx0)
-            anchor = "start" if tick == 0.0 else ("end" if tick == 1.0 else "middle")
-            lines.append(f'<text x="{xt:.1f}" y="{y_bot+14}" font-size="9.5" fill="#52666e" text-anchor="{anchor}">{fmt(tick, lang, 1)}</text>')
-
-        for i, (mkey, label, color, kind) in enumerate(models_order):
+        for column, x0, x1 in columns:
+            lines.append(f'<text x="{x0}" y="112" font-size="12.5" font-weight="700" fill="#24343a">{esc(heads[column])}</text>')
+            lines += scale(x0, x1, 123, y_end, 0.20, (0.25, 0.50, 0.75, 1), 2)
+        lines.append(f'<text x="{gap0}" y="112" font-size="12.5" font-weight="700" fill="#24343a">{esc(p_gap)}</text>')
+        lines += scale(gap0, gap1, 123, y_end, 0, (0, 0.5, 1), 1)
+        for i, (key, label, color) in enumerate(models):
             y = y_of(i)
-            md = rel["models"][mkey]["all_840"]
-            weight = "700" if mkey in ("bge_reranker_v2_m3", "e5_large", "ms_marco_minilm_l6") else "400"
-            lines.append(f'<text x="30" y="{y+4:.1f}" font-size="11.5" font-weight="{weight}" fill="#24343a">{esc(label)}</text>')
-            for key, _, x0, x1, vmin, vmax in cols:
-                lines.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>')
-                sl = md["overall"] if key == "overall" else md["by_category"][key]
-                val = sl["accuracy_tie_split"]
-                lo, hi = sl["item_cluster_boot_ci95"]
-                xv = x0 + (val - vmin) / (vmax - vmin) * (x1 - x0)
-                xlo = x0 + (max(vmin, lo) - vmin) / (vmax - vmin) * (x1 - x0)
-                xhi = x0 + (min(vmax, hi) - vmin) / (vmax - vmin) * (x1 - x0)
-                if key == "overall":
-                    lines.append(f'<line x1="{xlo:.1f}" y1="{y:.1f}" x2="{xhi:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="2.4" stroke-opacity="0.45"/>')
-                r = 5.2 if key == "overall" else 4.3
-                lines.append(f'<circle cx="{xv:.1f}" cy="{y:.1f}" r="{r}" fill="{color}"/>')
-                if key == "overall" and mkey in ("e5_large", "bge_m3", "bge_reranker_v2_m3", "ms_marco_minilm_l6"):
-                    dx = 8 if xv < x1 - 36 else -8
-                    anch = "start" if dx > 0 else "end"
-                    lines.append(f'<text x="{xv+dx:.1f}" y="{y+3.5:.1f}" font-size="9.5" font-weight="600" fill="{color}" text-anchor="{anch}">{fmt(val, lang, 3)}</text>')
-
-            # Surface-order dumbbell
-            lines.append(f'<line x1="{sx0}" y1="{y:.1f}" x2="{sx1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>')
-            c_acc = md["overall"]["congruent_accuracy"]
-            ic_acc = md["overall"]["incongruent_accuracy"]
-            xc = sx0 + c_acc * (sx1 - sx0)
-            xic = sx0 + ic_acc * (sx1 - sx0)
-            lines.append(f'<line x1="{xic:.1f}" y1="{y:.1f}" x2="{xc:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="2.2" stroke-opacity="0.55"/>')
-            lines.append(f'<circle cx="{xic:.1f}" cy="{y:.1f}" r="4.4" fill="#fbfaf6" stroke="{color}" stroke-width="2"/>')
-            lines.append(f'<circle cx="{xc:.1f}" cy="{y:.1f}" r="4.6" fill="{color}"/>')
-
-        # Legend
-        ly = y_bot + 38
-        lines.append(f'<circle cx="36" cy="{ly}" r="4.5" fill="#008f83"/>')
-        lines.append(f'<text x="46" y="{ly+4}" font-size="11" fill="#52666e">Bi-encoder</text>')
-        lines.append(f'<circle cx="130" cy="{ly}" r="4.5" fill="#5b5bd0"/>')
-        lines.append(f'<text x="140" y="{ly+4}" font-size="11" fill="#52666e">BGE-reranker-v2-m3</text>')
-        lines.append(f'<circle cx="285" cy="{ly}" r="4.5" fill="#c25e22"/>')
-        lines.append(f'<text x="295" y="{ly+4}" font-size="11" fill="#52666e">MS-MARCO MiniLM</text>')
-        lines.append(f'<circle cx="620" cy="{ly}" r="4.5" fill="#24343a"/>')
-        lines.append(f'<text x="630" y="{ly+4}" font-size="11" fill="#52666e">{esc(leg_cong)}</text>')
-        lines.append(f'<circle cx="845" cy="{ly}" r="4.3" fill="#fbfaf6" stroke="#24343a" stroke-width="2"/>')
-        lines.append(f'<text x="855" y="{ly+4}" font-size="11" fill="#52666e">{esc(leg_incong)}</text>')
-
-        lines.append(f'<text x="30" y="{ly+28}" font-size="11.5" fill="#52666e">{esc(foot1)}</text>')
-        lines.append(f'<text x="30" y="{ly+45}" font-size="11.5" fill="#52666e">{esc(foot2)}</text>')
+            lines.append(f'<text x="30" y="{y + 4:.1f}" font-size="11.8" font-weight="{"400" if color == grey else "700"}" fill="#24343a">{esc(label)}</text>')
+            for column, x0, x1 in columns:
+                lines += dot_row(key, color, y, column, x0, x1, 0.20, 9.5 if column == "overall" and color != grey else None, 475)
+            lines += gap_row(key, color, y, gap0, gap1)
+        ly = y_end + 40
+        x = 36
+        for color, label in ((teal, leg_bi), (rust, "MS MARCO MiniLM"), (indigo, models[-1][1])):
+            lines.append(f'<circle cx="{x}" cy="{ly}" r="4.5" fill="{color}"/>')
+            lines.append(f'<text x="{x + 10}" y="{ly + 4}" font-size="11" fill="#52666e">{esc(label)}</text>')
+            x += 32 + 6.3 * len(label)
+        x = 490
+        lines.append(f'<circle cx="{x}" cy="{ly}" r="4.4" fill="#24343a"/>')
+        lines.append(f'<text x="{x + 10}" y="{ly + 4}" font-size="11" fill="#52666e">{esc(leg_70)}</text>')
+        lines.append(f'<circle cx="{x + 155}" cy="{ly}" r="6.2" fill="none" stroke="#24343a" stroke-width="1.4" stroke-opacity="0.6"/>')
+        lines.append(f'<text x="{x + 167}" y="{ly + 4}" font-size="11" fill="#52666e">{esc(leg_210)}</text>')
+        lines.append(f'<circle cx="{gap0 + 6}" cy="{ly}" r="4.5" fill="#24343a"/>')
+        lines.append(f'<text x="{gap0 + 16}" y="{ly + 4}" font-size="11" fill="#52666e">{esc(leg_help)}</text>')
+        lines.append(f'<circle cx="{gap0 + 96}" cy="{ly}" r="4.3" fill="#fbfaf6" stroke="#24343a" stroke-width="2"/>')
+        lines.append(f'<text x="{gap0 + 106}" y="{ly + 4}" font-size="11" fill="#52666e">{esc(leg_hurt)}</text>')
+        lines.append(f'<text x="30" y="{ly + 30}" font-size="11.5" fill="#52666e">{esc(foot1)}</text>')
+        lines.append(f'<text x="30" y="{ly + 47}" font-size="11.5" fill="#52666e">{esc(foot2)}</text>')
         return svg_wrap(W, H, title, sub1, "\n".join(lines))
 
-    # Mobile layout (380px wide, two stacked panels)
-    W, H = 380, 680
-    m_title = "Same words, flipped relation" if lang == "en" else "Mismas palabras, relación invertida"
-    m_sub = "210 synthetic items (840 comparisons), local models" if lang == "en" else "210 ítems sintéticos (840 comparaciones), modelos locales"
+    W, H = 380, 700
+    x0, x1, row_h = 165, 360, 26
     lines = [
         f'<text x="16" y="30" font-size="17" font-weight="700" fill="#24343a">{esc(m_title)}</text>',
         f'<text x="16" y="48" font-size="11.5" fill="#52666e">{esc(m_sub)}</text>',
-        f'<text x="16" y="74" font-size="12" font-weight="700" fill="#24343a">{esc(p_ov)}</text>',
+        f'<text x="16" y="76" font-size="12" font-weight="700" fill="#24343a">{esc(heads["overall"])}</text>',
     ]
-    x0, x1 = 165, 360
-    y_top = 94
-    row_h = 26
-    y_bot = y_top + len(models_order) * row_h
-    x50 = x0 + (0.50 - 0.30) / 0.70 * (x1 - x0)
-    lines.append(f'<line x1="{x50:.1f}" y1="{y_top-10}" x2="{x50:.1f}" y2="{y_bot}" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>')
-    for i, (mkey, label, color, _) in enumerate(models_order):
-        y = y_top + i * row_h
-        md = rel["models"][mkey]["all_840"]["overall"]
-        val = md["accuracy_tie_split"]
-        lo, hi = md["item_cluster_boot_ci95"]
-        xv = x0 + (val - 0.30) / 0.70 * (x1 - x0)
-        xlo = x0 + (max(0.30, lo) - 0.30) / 0.70 * (x1 - x0)
-        xhi = x0 + (min(1.00, hi) - 0.30) / 0.70 * (x1 - x0)
-        short = label.replace(" (bi-enc)", "").replace(" (rerank)", " ★")
-        lines.append(f'<text x="16" y="{y+4:.1f}" font-size="10.5" fill="#24343a">{esc(short)}</text>')
-        lines.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>')
-        lines.append(f'<line x1="{xlo:.1f}" y1="{y:.1f}" x2="{xhi:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="2.2" stroke-opacity="0.45"/>')
-        lines.append(f'<circle cx="{xv:.1f}" cy="{y:.1f}" r="4.5" fill="{color}"/>')
-        lines.append(f'<text x="{min(x1, xv+7):.1f}" y="{y+3.5:.1f}" font-size="9" fill="{color}">{fmt(val, lang, 2)}</text>')
 
-    # Second stacked panel: surface-order gap
-    y2_head = y_bot + 32
-    lines.append(f'<text x="16" y="{y2_head}" font-size="12" font-weight="700" fill="#24343a">{esc(p_surf)} (● {esc(leg_cong.split()[0])} / ○ {esc(leg_incong.split()[0])})</text>')
-    y2_top = y2_head + 20
-    y2_bot = y2_top + len(models_order) * row_h
-    x50b = x0 + 0.5 * (x1 - x0)
-    lines.append(f'<line x1="{x50b:.1f}" y1="{y2_top-10}" x2="{x50b:.1f}" y2="{y2_bot}" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>')
-    for i, (mkey, label, color, _) in enumerate(models_order):
-        y = y2_top + i * row_h
-        md = rel["models"][mkey]["all_840"]["overall"]
-        xc = x0 + md["congruent_accuracy"] * (x1 - x0)
-        xic = x0 + md["incongruent_accuracy"] * (x1 - x0)
-        short = label.replace(" (bi-enc)", "").replace(" (rerank)", " ★")
-        lines.append(f'<text x="16" y="{y+4:.1f}" font-size="10.5" fill="#24343a">{esc(short)}</text>')
-        lines.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>')
-        lines.append(f'<line x1="{xic:.1f}" y1="{y:.1f}" x2="{xc:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>')
-        lines.append(f'<circle cx="{xic:.1f}" cy="{y:.1f}" r="4.0" fill="#fbfaf6" stroke="{color}" stroke-width="1.8"/>')
-        lines.append(f'<circle cx="{xc:.1f}" cy="{y:.1f}" r="4.2" fill="{color}"/>')
+    def panel(top, vmin, ticks, digits, row):
+        bottom = top + len(models) * row_h - 8
+        lines.extend(scale(x0, x1, top - 12, bottom, vmin, ticks, digits))
+        for i, (key, label, color) in enumerate(models):
+            y = top + i * row_h
+            star = " ★" if color in (rust, indigo) else ""
+            lines.append(f'<text x="16" y="{y + 4:.1f}" font-size="10.8" font-weight="{"400" if color == grey else "700"}" fill="#24343a">{esc(label + star)}</text>')
+            lines.extend(row(key, color, y))
+        return bottom
 
-    m_foot = "★ Cross-encoder reranker. Dashed line = 0.50 chance." if lang == "en" else "★ Cross-encoder reranker. Línea punteada = 0,50 azar."
-    lines.append(f'<text x="16" y="{y2_bot+24}" font-size="10.5" fill="#52666e">{esc(m_foot)}</text>')
+    bottom = panel(98, 0.20, (0.25, 0.50, 0.75, 1), 2, lambda k, c, y: dot_row(k, c, y, "overall", x0, x1, 0.20, 9.5 if c != grey else None, W - 8))
+    y_gap = bottom + 44
+    lines.append(f'<text x="16" y="{y_gap}" font-size="12" font-weight="700" fill="#24343a">{esc(p_gap)}</text>')
+    lines.append(f'<text x="16" y="{y_gap + 17}" font-size="10.8" fill="#52666e">● {esc(leg_help)}   ○ {esc(leg_hurt)}</text>')
+    bottom = panel(y_gap + 40, 0, (0, 0.5, 1), 1, lambda k, c, y: gap_row(k, c, y, x0, x1))
+    lines.append(f'<text x="16" y="{bottom + 38}" font-size="10.8" fill="#52666e">{esc(m_foot)}</text>')
     return svg_wrap(W, H, m_title, m_sub, "\n".join(lines))
 
 
-def build_directional_svg(d, lang="en", mobile=False):
+def build_directional_svg(d, checks, lang="en", mobile=False):
+    axes = checks["song_axes"]
+    exact = {title: {e: r["p_one_sided"] for e, r in encoders.items()} for title, encoders in axes["songs"].items()}
+    best = axes["songs"]["Fortress"]["bge_m3"]
+    could = [c["could_reach_0_05"] for c in axes["controls"].values()]
+    n_controls, n_mute = 4 * len(could), 4 * could.count(False)
     syn = d["synthetic_clean_trajectory_check"]
     noisy = syn["noisy_100_songs_R384"]
     songs = d["song_specific_axis_results"]
@@ -228,24 +213,24 @@ def build_directional_svg(d, lang="en", mobile=False):
     if lang == "en":
         title = "A measure that flips sign: synthetic check and six QOTSA songs"
         sub1 = "Left: synthetic pole-to-pole songs played forward vs reversed — drift is identical, while projection onto a fixed axis flips sign."
-        sub2 = "Right: Spearman ρ of stanza order on each song’s multi-anchor axis, fixed in advance, across four local encoders (filled if one-sided p < 0.05)."
+        sub2 = "Right: Spearman ρ of stanza order on each song’s own axis, written after reading it, in four local encoders (filled if one-sided p < 0.05)."
         h_left = "Synthetic check (forward vs reversed)"
-        h_right = "Six QOTSA close-reading songs (axes fixed in advance)"
+        h_right = "Six closely read songs, each on its own axis"
         foot1 = "Across all 87 QOTSA songs with ≥ 3 stanzas, reversing stanza order changes drift by 0.000 in all four encoders."
-        foot2 = "Only Fortress (CP03) survives BH-FDR (BGE-M3 ρ = +0.833, p = 0.0035, q = 0.042). Persistence controls (CP04–CP06) give 0/12 false positives."
+        foot2 = f"Only “Fortress” survives BH-FDR, and barely: BGE-M3, ρ = +{fmt(best['rho'], lang, 3)}, p = {fmt(best['p_one_sided'], lang, 4)}, q = {fmt(best['q_over_12_turn_tests'], lang, 4)}. No control raises a false alarm, but {n_mute} of the {n_controls} tests couldn’t have."
     else:
         title = "Una medida que cambia de signo: prueba sintética y seis canciones de QOTSA"
         sub1 = "Izquierda: canciones sintéticas de un polo a otro al derecho y al revés — la deriva es idéntica; la proyección sobre un eje fijo invierte el signo."
-        sub2 = "Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, fijado de antemano, en cuatro encoders locales (relleno si p < 0,05)."
+        sub2 = "Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, escrito después de leerla, en cuatro encoders locales (relleno si p < 0,05)."
         h_left = "Prueba sintética (al derecho vs al revés)"
-        h_right = "Seis canciones de lectura cercana (ejes fijados de antemano)"
+        h_right = "Seis canciones leídas de cerca, cada una con su eje"
         foot1 = "En las 87 canciones de QOTSA con ≥ 3 estrofas, invertir el orden cambia la deriva en 0,000 en los cuatro encoders."
-        foot2 = "Solo Fortress (CP03) sobrevive a BH-FDR (BGE-M3 ρ = +0,833, p = 0,0035, q = 0,042). Los controles de persistencia (CP04–CP06) dan 0/12 falsos positivos."
+        foot2 = f"Solo «Fortress» resiste BH-FDR, y por poco: BGE-M3, ρ = +{fmt(best['rho'], lang, 3)}, p = {fmt(best['p_one_sided'], lang, 4)}, q = {fmt(best['q_over_12_turn_tests'], lang, 4)}. Ningún control da una falsa alarma, pero {n_mute} de las {n_controls} pruebas no podían darla."
 
     song_labels = {
-        "CP03": ("Fortress (2017)", "arc" if lang == "en" else "arco"),
-        "CP01": ("Un-Reborn Again (2017)", "arc" if lang == "en" else "arco"),
-        "CP02": ("I Sat by the Ocean (2013)", "arc" if lang == "en" else "arco"),
+        "CP03": ("Fortress (2017)", "turn" if lang == "en" else "giro"),
+        "CP01": ("Un-Reborn Again (2017)", "turn" if lang == "en" else "giro"),
+        "CP02": ("I Sat by the Ocean (2013)", "turn" if lang == "en" else "giro"),
         "CP04": ("Feel Good Hit… (2000)", "control"),
         "CP05": ("Sick, Sick, Sick (2007)", "control"),
         "CP06": ("Villains of Circumstance (2017)", "control"),
@@ -309,7 +294,7 @@ def build_directional_svg(d, lang="en", mobile=False):
             for j, (ekey, _, ecol) in enumerate(enc_list):
                 er = sdata["encoders"][ekey]
                 val = er["rho"]
-                sig = er["p_greater"] < 0.05
+                sig = exact[sdata["title"]][ekey] < 0.05
                 xv = rx0 + (val + 1.0) / 2.0 * (rx1 - rx0)
                 yj = y + (j - 1.5) * 4.2
                 if sig:
@@ -331,7 +316,7 @@ def build_directional_svg(d, lang="en", mobile=False):
     # Mobile
     W, H = 380, 490
     m_title = "Fixed-axis projection flips sign" if lang == "en" else "La proyección en eje fijo invierte el signo"
-    m_sub = "Six QOTSA songs on axes fixed in advance (4 local encoders)" if lang == "en" else "Seis canciones de QOTSA en ejes fijados de antemano (4 encoders)"
+    m_sub = "Six QOTSA songs, each on its own axis (4 local encoders)" if lang == "en" else "Seis canciones de QOTSA, cada una en su eje (4 encoders)"
     lines = [
         f'<text x="16" y="30" font-size="16.5" font-weight="700" fill="#24343a">{esc(m_title)}</text>',
         f'<text x="16" y="48" font-size="11" fill="#52666e">{esc(m_sub)}</text>',
@@ -354,7 +339,7 @@ def build_directional_svg(d, lang="en", mobile=False):
         for j, (ekey, _, ecol) in enumerate(enc_list):
             er = sdata["encoders"][ekey]
             val = er["rho"]
-            sig = er["p_greater"] < 0.05
+            sig = exact[sdata["title"]][ekey] < 0.05
             xv = rx0 + (val + 1.0) / 2.0 * (rx1 - rx0)
             yj = y + (j - 1.5) * 4.5
             if sig:
@@ -367,7 +352,7 @@ def build_directional_svg(d, lang="en", mobile=False):
         lines.append(f'<text x="{lx+12}" y="386" font-size="10" fill="#52666e">{esc(elab)}</text>')
         lx += 88
     m_f1 = f"Synthetic check: drift {fmt(syn['drift_rho_forward'], lang, 3)} fwd & rev; axis +{fmt(syn['axis_rho_forward'], lang, 2)} / {fmt(syn['axis_rho_reversed'], lang, 2)}." if lang == "en" else f"Prueba sintética: deriva {fmt(syn['drift_rho_forward'], lang, 3)} en ambos sentidos; eje +{fmt(syn['axis_rho_forward'], lang, 2)} / {fmt(syn['axis_rho_reversed'], lang, 2)}."
-    m_f2 = "Filled dot: one-sided p < 0.05. Only Fortress survives BH-FDR." if lang == "en" else "Punto relleno: p unilateral < 0,05. Solo Fortress sobrevive a BH-FDR."
+    m_f2 = "Filled dot: one-sided p < 0.05. Only “Fortress” survives BH-FDR." if lang == "en" else "Punto relleno: p < 0,05. Solo «Fortress» resiste BH-FDR."
     lines.append(f'<text x="16" y="420" font-size="10.2" fill="#52666e">{esc(m_f1)}</text>')
     lines.append(f'<text x="16" y="438" font-size="10.2" fill="#52666e">{esc(m_f2)}</text>')
     return svg_wrap(W, H, m_title, m_sub, "\n".join(lines))
@@ -376,12 +361,13 @@ def build_directional_svg(d, lang="en", mobile=False):
 def main():
     rel = json.loads(REL_JSON.read_text())
     d = json.loads(DIR_JSON.read_text())
+    checks = json.loads(CHECKS_JSON.read_text())
     for lang, out_dir in [("en", IMG_EN), ("es", IMG_ES)]:
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "relational-benchmark.svg").write_text(build_relational_svg(rel, lang=lang, mobile=False))
-        (out_dir / "relational-benchmark-mobile.svg").write_text(build_relational_svg(rel, lang=lang, mobile=True))
-        (out_dir / "directional-axis-check.svg").write_text(build_directional_svg(d, lang=lang, mobile=False))
-        (out_dir / "directional-axis-check-mobile.svg").write_text(build_directional_svg(d, lang=lang, mobile=True))
+        (out_dir / "relational-benchmark.svg").write_text(build_relational_svg(rel, checks, lang=lang, mobile=False))
+        (out_dir / "relational-benchmark-mobile.svg").write_text(build_relational_svg(rel, checks, lang=lang, mobile=True))
+        (out_dir / "directional-axis-check.svg").write_text(build_directional_svg(d, checks, lang=lang, mobile=False))
+        (out_dir / "directional-axis-check-mobile.svg").write_text(build_directional_svg(d, checks, lang=lang, mobile=True))
     print("Generated 8 new SVG figures in static/img/qotsa-evolution/{,es/}.")
 
 
