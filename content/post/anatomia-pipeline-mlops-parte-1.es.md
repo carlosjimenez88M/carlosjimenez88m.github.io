@@ -15,8 +15,6 @@ readerGuide:
 
 > **Serie MLOps Completo:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: Deployment →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)
 
-# Anatomía de un Pipeline MLOps - Parte 1: Pipeline y Orquestación
-
 ## Por Qué Este Post No Es Otro Tutorial de Scikit-Learn
 
 La mayoría de los posts sobre MLOps te enseñan a entrenar un Random Forest en un notebook y te dicen "ahora ponlo en producción". Este post asume que ya sabes entrenar modelos. Lo que probablemente no sabes es cómo construir un sistema donde:

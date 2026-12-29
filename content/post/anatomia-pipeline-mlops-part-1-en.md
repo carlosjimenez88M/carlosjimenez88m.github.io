@@ -17,8 +17,6 @@ readerGuide:
 
 > **Complete MLOps Series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: Deployment →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
 
-# Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration
-
 ## Why This Post Is Not Another Scikit-Learn Tutorial
 
 Most MLOps posts teach you how to train a Random Forest in a notebook and tell you "now put it in production." This post assumes you already know how to train models. What you probably don't know is how to build a system where:

@@ -15,8 +15,6 @@ readerGuide:
 
 > **Serie MLOps Completo:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
 
-# Anatomía de un Pipeline MLOps - Parte 3: Producción y Best Practices
-
 <a name="model-strategies"></a>
 ## 11. Estrategias de Selección de Modelos y Parámetros
 

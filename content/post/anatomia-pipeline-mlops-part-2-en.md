@@ -17,8 +17,6 @@ readerGuide:
 
 > **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
 
-# Anatomy of an MLOps Pipeline - Part 2: Deployment and Infrastructure
-
 <a name="github-actions"></a>
 ## 8. CI/CD with GitHub Actions: The Philosophy of Automated MLOps
 
