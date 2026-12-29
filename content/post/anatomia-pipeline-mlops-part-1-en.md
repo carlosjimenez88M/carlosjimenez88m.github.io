@@ -851,11 +851,13 @@ joblib.dump(analyzer.best_imputer, "artifacts/imputer.pkl")
 mlflow.log_artifact("artifacts/imputer.pkl")
 ```
 
+**What's missing in the repo:** the last three lines are the step that should follow, not something Step 02 does today. It uploads the imputed data, but it doesn't save the fitted imputer.
+
 ### What This Achieves
 
 **Without this:** "I used median because that's what everyone does."
 
-**With this:** "I compared 4 strategies. IterativeImputer with RandomForest had 89% lower RMSE than median (48.8 vs 450.5 bedrooms) and 25% lower than KNN. Here's the plot. The imputer is serialized in MLflow."
+**With this:** "I compared 4 strategies. IterativeImputer with RandomForest had 89% lower RMSE than median (48.8 vs 450.5 bedrooms) and 25% lower than KNN. Here's the plot."
 
 Now you have **quantifiable evidence** of why you chose what you chose. Six months later, when someone asks, **the data is there**.
 
@@ -1142,7 +1144,7 @@ for k in range(2, 21):
     print(f"K={k:2d}  MAPE={scores.mean()*100:.2f}%")
 ```
 
-It's 95 model fits instead of 19 clusterings. I ran it on this dataset, with 100-tree forests:
+It's 95 model fits instead of 19 clusterings. Run on this dataset, with 100-tree forests, it gives:
 
 ```
 K= 2  MAPE=17.93%
@@ -1204,6 +1206,8 @@ If you only save the model, you don't know:
 
 The pipeline **encapsulates all that**.
 
+**In the repo, this step is still missing.** Step 03 uploads the transformed data, but it doesn't save the fitted pipeline, and Step 07 registers only the model. The API rebuilds the preprocessing on its own, and it doesn't match. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) measures what that costs and shows how to fix it.
+
 #### 5. What This Code Leaves Pending: Fit Before the Split
 
 `preprocessing_pipeline.fit(X, y)` sees all the rows, and the train/test split comes later, in Step 04. The target doesn't enter the scaler or KMeans, but the test rows do influence their means and centers. The strict order is the opposite: split first, fit on train and only transform test.
@@ -1212,9 +1216,9 @@ The pipeline **encapsulates all that**.
 
 **Without this:** "I used KMeans with K=10 because I read that 10 clusters is good."
 
-**With this:** "I tested K from 2 to 20. K=2 maximized silhouette score (0.7562), and K=3 came next with 0.6472. Here's the plot. The pipeline with K=2 is serialized in MLflow."
+**With this:** "I tested K from 2 to 20. K=2 maximized silhouette score (0.7562), and K=3 came next with 0.6472. Here's the plot."
 
-**Quantifiable evidence + reproducible artifact.** And evidence also serves to lower expectations: with K=2, KMeans splits California into north (center at 37.96, -121.72) and south (33.94, -118.01), something latitude already said. You'll see the consequence in Step 06: `cluster_label` is one of the features that contributes least to the final model.
+**Quantifiable evidence.** And it also serves to lower expectations: with K=2, KMeans splits California into north (center at 37.96, -121.72) and south (33.94, -118.01), something latitude already said. You'll see the consequence in Step 06: `cluster_label` is one of the features that contributes least to the final model.
 
 ---
 

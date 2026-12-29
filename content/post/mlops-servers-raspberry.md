@@ -26,7 +26,7 @@ Let's start with some common applications to build on ideas:
 
 Since the Raspberry Pi is a **single-board microcomputer**, it serves as a **domestic server** that can be leveraged in **Edge Computing**. Regardless of the peripherals used to enhance its functionality, SSH access allows it to act as a **computational brain**—essentially, the definition of a server.
 
-For me it’s the best of both worlds: I keep working on my usual computer (macOS or Windows) and have a real Linux environment one SSH session away.
+It’s the best of both worlds: you keep working on your usual computer (macOS or Windows) and have a real Linux environment one SSH session away.
 
 By using the **Pi as the computational brain**, developers can **experiment, control applications, data, and processes** running on it.
 

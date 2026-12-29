@@ -307,7 +307,7 @@ plt.show()
 
 ![Inertia and silhouette for k from 2 to 12, with labels in Spanish: inertia falls without a clear elbow, and silhouette goes from 0.027 at k=2 to a minimum of 0.019 at k=3 and rises to 0.057 at k=12](/img/literary-mapping/clusters-elbow-silhouette.png)
 
-The answer is less tidy than I expected. Inertia falls without a clear elbow, and silhouette never goes above 0.057 on a scale that reaches 1. In other words, **there are no well-separated groups**: the fragments form a continuum. Within that, k=12 scores highest and k=3 lowest, so the data are not asking for 4 clusters either.
+The answer is less tidy than the hypothesis. Inertia falls without a clear elbow, and silhouette never goes above 0.057 on a scale that reaches 1. In other words, **there are no well-separated groups**: the fragments form a continuum. Within that, k=12 scores highest and k=3 lowest, so the data are not asking for 4 clusters either.
 
 I'll use `k=4` anyway, knowing that it's my choice and not a finding: four groups are few enough to read one by one and see what each one contains. The map comes from a t-SNE, which tries to keep similar fragments close:
 

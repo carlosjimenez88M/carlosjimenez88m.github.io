@@ -277,7 +277,7 @@ Con los valores que el Step 05 guardó para su ganador (MAE de 16,663.88 en trai
 WARNING: validation MAE is 1.85x train MAE
 ```
 
-El umbral de 1.5 lo elegí yo, no es un estándar. Una brecha así no descalifica al modelo por sí sola, porque lo que cuenta es el error de validación, pero sí te dice que hay margen para regularizar.
+El umbral de 1.5 es un corte arbitrario, no un estándar. Una brecha así no descalifica al modelo por sí sola, porque lo que cuenta es el error de validación, pero sí te dice que hay margen para regularizar.
 
 **4. n_jobs=-1: Paralelización**
 
@@ -788,10 +788,10 @@ Se ve elegante: cero artifacts adicionales y un API que no depende de nada. El p
 
 Un seed fija las decisiones aleatorias del algoritmo, no su resultado. Con otros datos y otro número de clusters, el cluster 1 del API no tiene nada que ver con el cluster 1 de training.
 
-**¿Qué tan distintos son?** Comparé los dos sobre el dataset público, con un RandomForest entrenado localmente que reproduce exactamente las métricas de la corrida guardada:
+**¿Qué tan distintos son?** Una comparación local sobre el dataset público, con un RandomForest que reproduce exactamente las métricas de la corrida guardada, da:
 
 - El **98.2%** de los distritos recibe una etiqueta distinta a la de training.
-- Parte de eso es solo numeración, así que también busqué el emparejamiento de etiquetas que más favorece al API. Aun así, el **19.9%** no coincide.
+- Parte de eso es solo numeración, así que la comparación se repitió con el emparejamiento de etiquetas que más favorece al API. Aun así, el **19.9%** no coincide.
 
 Y esto es lo que les hace a las predicciones en el test set:
 
@@ -816,7 +816,7 @@ Un KMeans ajustado es estado aprendido, igual que las medias de un `StandardScal
 - **Puedes recalcular:** ratios entre columnas, `log1p`, partes de una fecha. Solo dependen de la fila.
 - **Tienes que guardar:** medianas para imputar, scalers, encoders, clusters, PCA, target encoding. Dependen del training set.
 
-Y las excusas de siempre para no guardarlo aquí no se sostienen. En la corrección que verás más abajo, todo el preprocesamiento ajustado ocupa 87 KB de un archivo de 23.5 MB. Viaja dentro del mismo artifact que el modelo, así que no se pueden desincronizar. Transformar una fila tomó unos 4 ms en la máquina donde lo medí.
+Y las excusas de siempre para no guardarlo aquí no se sostienen. En la corrección que verás más abajo, todo el preprocesamiento ajustado ocupa 87 KB de un archivo de 23.5 MB. Viaja dentro del mismo artifact que el modelo, así que no se pueden desincronizar. Transformar una fila tomó unos 4 ms en un portátil.
 
 ---
 
@@ -987,7 +987,7 @@ Tres notas antes de que lo copies:
 
 - La medición es local, sobre un modelo que reproduce exactamente la corrida guardada (MAPE de 20.40%, RMSE de 53,277.02). Para lograrlo, `KMeans` usa su inicialización por defecto, la que tenía el pipeline cuando se hizo esa corrida. El API del repo todavía usa `HousingPreprocessor`, así que este es el cambio que necesita, no algo que ya haga.
 - `joblib` guarda una referencia a tu clase, no su código. El API necesita `features.py` en su imagen, y la misma versión de scikit-learn con la que entrenaste.
-- Mantuve el orden del repo, que ajusta el preprocesamiento antes de dividir los datos, para poder comparar con la corrida guardada. En un proyecto nuevo, llama a `fit` solo con `X_train`, para que el test set no se filtre en las medias.
+- El script mantiene el orden del repo, que ajusta el preprocesamiento antes de dividir los datos, para poder comparar con la corrida guardada. En un proyecto nuevo, llama a `fit` solo con `X_train`, para que el test set no se filtre en las medias.
 
 **El test que lo habría detectado**
 
@@ -1138,7 +1138,7 @@ print("drifted columns:", result.dict()["metrics"][0]["value"])
 drifted columns: {'count': 1.0, 'share': 0.1}
 ```
 
-Una columna de diez, la que modifiqué. El HTML muestra el test usado, el score y las distribuciones de cada columna. Para generar un reporte no necesitas una base de datos, solo las dos tablas.
+Una columna de diez, la del cambio simulado. El HTML muestra el test usado, el score y las distribuciones de cada columna. Para generar un reporte no necesitas una base de datos, solo las dos tablas.
 
 **Cuándo agregar drift detection:**
 
@@ -1499,7 +1499,7 @@ def deep_health_check():
     }
 ```
 
-Lo corrí con MLflow caído y sin credenciales de GCS, simulando un modelo ya cargado. Responde:
+Con MLflow caído, sin credenciales de GCS y con un modelo simulado ya cargado, responde:
 
 ```json
 {
@@ -1548,7 +1548,7 @@ Los Feature Stores (Feast, Tecton, Databricks) son muy populares, y Huyen los cu
    - Feature store añadiría complejidad sin beneficio
 
 3. **La latencia no aprieta**
-   - Transformar una fila y predecir tomó unos 10 ms donde lo medí
+   - Transformar una fila y predecir tomó unos 10 ms en un portátil
    - Si necesitaras mucho menos que eso, pre-computar features valdría la pena
 
 **El costo real de un Feature Store:**
@@ -1814,10 +1814,10 @@ No es porque los modelos son malos. Es porque:
 - El deployment depende de pasos que solo recuerda una persona
 - No hay monitoring, el modelo falla silenciosamente por meses
 
-Este proyecto evita varios de esos problemas y cayó de lleno en el tercero. Lo que me permitió encontrarlo y medirlo fueron principios básicos de ingeniería de software:
+Este proyecto evita varios de esos problemas y cayó de lleno en el tercero. Lo que permitió encontrarlo y medirlo fueron principios básicos de ingeniería de software:
 
 - **Versionamiento:** El modelo, sus parámetros y sus métricas estaban guardados
-- **Reproducibilidad:** Con los mismos datos y el mismo seed, obtuve el mismo modelo
+- **Reproducibilidad:** Los mismos datos y el mismo seed dieron el mismo modelo
 - **Observabilidad:** Había una cifra, 20.40%, contra la cual comparar
 
 Y lo que lo habría evitado es lo que faltaba: **un test que compare lo que se entrena con lo que se sirve.**

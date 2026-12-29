@@ -208,7 +208,7 @@ If **active (running)** appears, `code-server` is working.
 ---
 
 ## **6️⃣ Configuring `code-server` for iPad Access**
-`code-server` includes a terminal, so whoever opens it can run commands on your Pi with your user. That is why the [official guide](https://coder.com/docs/code-server/guide) says never to expose it to the internet without authentication and encryption. I keep it listening only on the Pi itself, with a password, and reach it through an **SSH tunnel**, which encrypts the traffic.
+`code-server` includes a terminal, so whoever opens it can run commands on your Pi with your user. That is why the [official guide](https://coder.com/docs/code-server/guide) says never to expose it to the internet without authentication and encryption. The configuration below keeps it listening only on the Pi itself, with a password, and you reach it through an **SSH tunnel**, which encrypts the traffic.
 
 Edit the config file:
 

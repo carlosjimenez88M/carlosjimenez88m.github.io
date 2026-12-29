@@ -849,11 +849,13 @@ joblib.dump(analyzer.best_imputer, "artifacts/imputer.pkl")
 mlflow.log_artifact("artifacts/imputer.pkl")
 ```
 
+**Lo que falta en el repo:** las tres últimas líneas son el paso que debería seguir, no algo que el Step 02 haga hoy. Sube los datos imputados, pero no guarda el imputer ajustado.
+
 ### Lo Que Esto Logra
 
 **Sin esto:** "Usé median porque es lo que hace todo el mundo."
 
-**Con esto:** "Comparé 4 estrategias. IterativeImputer con RandomForest tuvo un RMSE 89% menor que median (48.8 vs 450.5 bedrooms) y 25% menor que KNN. Aquí está el plot. El imputer está serializado en MLflow."
+**Con esto:** "Comparé 4 estrategias. IterativeImputer con RandomForest tuvo un RMSE 89% menor que median (48.8 vs 450.5 bedrooms) y 25% menor que KNN. Aquí está el plot."
 
 Ahora tienes **evidencia cuantificable** de por qué elegiste lo que elegiste. Seis meses después, cuando alguien pregunta, **los datos están ahí**.
 
@@ -1140,7 +1142,7 @@ for k in range(2, 21):
     print(f"K={k:2d}  MAPE={scores.mean()*100:.2f}%")
 ```
 
-Son 95 modelos entrenados en vez de 19 clusterings. Lo corrí con este dataset, con bosques de 100 árboles:
+Son 95 modelos entrenados en vez de 19 clusterings. Con este dataset y bosques de 100 árboles, el resultado es:
 
 ```
 K= 2  MAPE=17.93%
@@ -1202,6 +1204,8 @@ Si solo guardas el modelo, no sabes:
 
 El pipeline **encapsula todo eso**.
 
+**En el repo, este paso todavía falta.** El Step 03 sube los datos transformados, pero no guarda el pipeline ajustado, y el Step 07 registra solo el modelo. El API reconstruye el preprocesamiento por su cuenta, y no coincide. La [Parte 3](/es/post/anatomia-pipeline-mlops-parte-3/#production-patterns) mide lo que eso cuesta y muestra cómo corregirlo.
+
 #### 5. Lo Que Este Código Deja Pendiente: Fit Antes del Split
 
 `preprocessing_pipeline.fit(X, y)` ve todas las filas, y el split train/test llega después, en el Step 04. El target no entra al scaler ni a KMeans, pero las filas de test sí influyen en sus medias y centros. El orden estricto es el contrario: primero separar, hacer fit con train y solo transformar test.
@@ -1210,9 +1214,9 @@ El pipeline **encapsula todo eso**.
 
 **Sin esto:** "Usé KMeans con K=10 porque leí que 10 clusters es bueno."
 
-**Con esto:** "Probé K de 2 a 20. K=2 maximizó el silhouette score (0.7562) y K=3 quedó después con 0.6472. Aquí está el plot. El pipeline con K=2 está serializado en MLflow."
+**Con esto:** "Probé K de 2 a 20. K=2 maximizó el silhouette score (0.7562) y K=3 quedó después con 0.6472. Aquí está el plot."
 
-**Evidencia cuantificable + artifact reproducible.** Y la evidencia también sirve para bajar expectativas: con K=2, KMeans parte California en norte (centro en 37.96, -121.72) y sur (33.94, -118.01), algo que la latitud ya decía. Verás la consecuencia en el Step 06: `cluster_label` es una de las features que menos aporta al modelo final.
+**Evidencia cuantificable.** Y también sirve para bajar expectativas: con K=2, KMeans parte California en norte (centro en 37.96, -121.72) y sur (33.94, -118.01), algo que la latitud ya decía. Verás la consecuencia en el Step 06: `cluster_label` es una de las features que menos aporta al modelo final.
 
 ---
 

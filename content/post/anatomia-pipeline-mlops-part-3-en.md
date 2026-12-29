@@ -279,7 +279,7 @@ With the values Step 05 saved for its winner (train MAE of 16,663.88 and validat
 WARNING: validation MAE is 1.85x train MAE
 ```
 
-The 1.5 threshold is my choice, not a standard. A gap like that doesn't disqualify the model on its own, because what counts is the validation error, but it does tell you there's room to regularize.
+The 1.5 threshold is an arbitrary cutoff, not a standard. A gap like that doesn't disqualify the model on its own, because what counts is the validation error, but it does tell you there's room to regularize.
 
 **4. n_jobs=-1: Parallelization**
 
@@ -790,10 +790,10 @@ It looks elegant: zero extra artifacts and an API that doesn't depend on anythin
 
 A seed fixes the algorithm's random choices, not its result. With other data and another number of clusters, cluster 1 in the API has nothing to do with cluster 1 in training.
 
-**How different are they?** I compared the two on the public dataset, with a RandomForest trained locally that reproduces the saved run's metrics exactly:
+**How different are they?** A local comparison on the public dataset, with a RandomForest that reproduces the saved run's metrics exactly, gives:
 
 - **98.2%** of the districts get a different label than in training.
-- Part of that is just numbering, so I also looked for the pairing of labels that favors the API the most. Even then, **19.9%** don't match.
+- Part of that is just numbering, so the comparison was repeated with the pairing of labels that favors the API the most. Even then, **19.9%** don't match.
 
 And this is what it does to the predictions on the test set:
 
@@ -818,7 +818,7 @@ A fitted KMeans is learned state, just like the means of a `StandardScaler` or t
 - **You can recompute:** ratios between columns, `log1p`, parts of a date. They only depend on the row.
 - **You have to save:** medians for imputation, scalers, encoders, clusters, PCA, target encoding. They depend on the training set.
 
-And the usual excuses for not saving it don't hold up here. In the fix you'll see below, the complete fitted preprocessing takes 87 KB out of a 23.5 MB file. It travels inside the same artifact as the model, so they can't get out of sync. Transforming one row took about 4 ms on the machine where I measured it.
+And the usual excuses for not saving it don't hold up here. In the fix you'll see below, the complete fitted preprocessing takes 87 KB out of a 23.5 MB file. It travels inside the same artifact as the model, so they can't get out of sync. Transforming one row took about 4 ms on a laptop.
 
 ---
 
@@ -989,7 +989,7 @@ Three notes before you copy it:
 
 - The measurement is local, on a model that reproduces the saved run exactly (MAPE of 20.40%, RMSE of 53,277.02). To get that, `KMeans` uses its default initialization, the one the pipeline had at the time of that run. The API in the repo still uses `HousingPreprocessor`, so this is the change it needs, not something it already does.
 - `joblib` stores a reference to your class, not its code. The API needs `features.py` in its image, and the same scikit-learn version you trained with.
-- I kept the repo's order, which fits the preprocessing before splitting the data, in order to compare against the saved run. In a new project, call `fit` with `X_train` only, so the test set doesn't leak into the means.
+- The script keeps the repo's order, which fits the preprocessing before splitting the data, so that it can be compared against the saved run. In a new project, call `fit` with `X_train` only, so the test set doesn't leak into the means.
 
 **The test that would have caught it**
 
@@ -1140,7 +1140,7 @@ print("drifted columns:", result.dict()["metrics"][0]["value"])
 drifted columns: {'count': 1.0, 'share': 0.1}
 ```
 
-One column out of ten, the one I modified. The HTML shows the test used, the score, and the distributions for each column. To produce a report you don't need a database, only the two tables.
+One column out of ten, the one with the simulated shift. The HTML shows the test used, the score, and the distributions for each column. To produce a report you don't need a database, only the two tables.
 
 **When to add drift detection:**
 
@@ -1501,7 +1501,7 @@ def deep_health_check():
     }
 ```
 
-I ran it with MLflow down and no GCS credentials, simulating a model that's already loaded. It responds:
+With MLflow down, no GCS credentials, and a simulated model already loaded, it responds:
 
 ```json
 {
@@ -1550,7 +1550,7 @@ Feature Stores (Feast, Tecton, Databricks) are very popular, and Huyen covers th
    - Feature store would add complexity without benefit
 
 3. **Latency isn't tight**
-   - Transforming a row and predicting took about 10 ms where I measured it
+   - Transforming a row and predicting took about 10 ms on a laptop
    - If you needed much less than that, pre-computing features would be worthwhile
 
 **Real cost of a Feature Store:**
@@ -1816,10 +1816,10 @@ Not because the models are bad. It's because:
 - Deployment depends on steps that only one person remembers
 - There's no monitoring, model fails silently for months
 
-This project avoids several of those problems and fell squarely into the third one. What let me find it and measure it were basic software engineering principles:
+This project avoids several of those problems and fell squarely into the third one. What made it possible to find it and measure it were basic software engineering principles:
 
 - **Versioning:** The model, its parameters, and its metrics were saved
-- **Reproducibility:** With the same data and the same seed, I got the same model
+- **Reproducibility:** The same data and the same seed gave the same model
 - **Observability:** There was a figure, 20.40%, to compare against
 
 And what would have prevented it is the one that was missing: **a test comparing what's trained with what's served.**

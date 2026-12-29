@@ -234,7 +234,7 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
-To show what the script prints without paying for a model, I ran it unchanged against a **simulated provider**: a local HTTP stub that answers the Chat Completions request with replies I wrote by hand.
+The output below comes from the unchanged script run against a **simulated provider**, which shows what it prints without paying for a model: a local HTTP stub that answers the Chat Completions request with replies written by hand.
 
 | Case | Scripted reply to the baseline prompt | Scripted reply to the candidate prompt |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ candidate {
 }
 ```
 
-The gap between the two variants is the one I scripted, so it says nothing about which prompt is better. It does show how the scorers behave: the baseline loses one case of three on abstention and sources, and the candidate gets a perfect score **while one of its three answers is wrong**.
+The gap between the two variants is scripted, so it says nothing about which prompt is better. It does show how the scorers behave: the baseline loses one case of three on abstention and sources, and the candidate gets a perfect score **while one of its three answers is wrong**.
 
 **Verification note:** The core workflow was exercised with MLflow 3.16.0, OpenAI Python 3.10.0, and Pydantic 2.13.5 using a simulated provider response. Registration, prompt formatting, trace creation, evaluation, alias resolution, and validation failure paths were checked. Live model quality, judge decisions, and optimizer results were not measured.
 

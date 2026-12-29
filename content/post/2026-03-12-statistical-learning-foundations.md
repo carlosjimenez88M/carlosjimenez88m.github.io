@@ -851,7 +851,7 @@ Stratified split: mean MSE=2.957, σ=0.940
 Reduction in σ: 11.8%
 ```
 
-A modest improvement. Before celebrating it, I repeated the experiment changing only the seed:
+A modest improvement, and it depends on the seed. This is the same experiment, changing only that:
 
 | Seed | σ random | σ stratified | Change in σ |
 |---:|---:|---:|---:|

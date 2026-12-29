@@ -173,7 +173,7 @@ That link matters when you load a model or move images and video. But it is not 
 
 ### Where It Works — and Where It Doesn't
 
-The Pi 5 + Hailo-10H combination works well for **bulk prefill** — processing input context, text or audio embeddings, visual detection. These are dense, predictable operations that the chip can absorb internally. In Hailo's own benchmark, [published by Raspberry Pi](https://www.raspberrypi.com/news/when-and-why-you-might-need-the-raspberry-pi-ai-hat-plus-2/), *Time to First Token* (TTFT) for Qwen2.5-1.5B at 4 bits drops from **2,039 ms** (CPU-only with llama.cpp) to **320 ms** on the Hailo-10H. I haven't measured it myself.
+The Pi 5 + Hailo-10H combination works well for **bulk prefill** — processing input context, text or audio embeddings, visual detection. These are dense, predictable operations that the chip can absorb internally. In Hailo's own benchmark, [published by Raspberry Pi](https://www.raspberrypi.com/news/when-and-why-you-might-need-the-raspberry-pi-ai-hat-plus-2/), *Time to First Token* (TTFT) for Qwen2.5-1.5B at 4 bits drops from **2,039 ms** (CPU-only with llama.cpp) to **320 ms** on the Hailo-10H. It is the vendor's figure, not an independent measurement.
 
 Where it **does not** win: writing the rest of the answer. An independent study, [Edge-LLM-Bench](https://dl.acm.org/doi/pdf/10.1145/3812836.3814998), measured 7.8 tokens per second for Qwen2-1.5B on the Hailo-10H against 12.7 on the Pi 5's CPU. In exchange, the Hailo used less energy per token (660 mJ against 1,101 mJ) and left the CPU free for other work. **So the HAT suits long prompts with short answers, or a Pi that has other things to do while the model writes.** If you only want text to come out faster, the CPU can be enough.
 
@@ -194,7 +194,7 @@ These two products use the Hailo-8, the vision chip of the same family, inside t
 
 ### What Raspberry Pi 6 Would Need to Solve
 
-I would ask two things of the next cycle: faster memory, and more of it (32 GB), and an M.2 slot with more PCIe lanes. The first is what would speed up text generation; the second would shorten model loading and help with video. Without them, the HAT+ 2 will remain a useful tool with a clear structural ceiling.
+Two changes would help most in the next cycle: faster memory, and more of it (32 GB), and an M.2 slot with more PCIe lanes. The first is what would speed up text generation; the second would shorten model loading and help with video. Without them, the HAT+ 2 will remain a useful tool with a clear structural ceiling.
 
 ## VII. Conclusions Without Euphemisms
 
