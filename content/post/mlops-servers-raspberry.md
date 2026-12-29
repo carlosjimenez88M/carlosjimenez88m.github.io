@@ -2,7 +2,7 @@
 title: "Raspberry Pi 16GB, Servers, and MLOps"
 date: 2025-03-10
 draft: false
-description: "Raspberry Pi 5 (16 Gbs) like a Server"
+description: "Raspberry Pi 5 (16 GB) as a server"
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 ---
@@ -17,16 +17,16 @@ Let's start with some common applications to build on ideas:
 - **Web Server:** Particularly useful for **FastAPI** users who need a lightweight, deployable environment.
 - **Deployment Testing and Task Automation:** Python users can use `cron` to schedule background execution tasks.
 - **Development Server:** Access the Pi via SSH and run deployments in a **Linux environment** to monitor application status via logs.
-- **AI Hat:** If equipped with an external **TPU or Coral AI**, it can be used for model training with an appropriate framework. Otherwise, its primary use is in inference rather than training.
+- **AI Hat:** With an accelerator such as the **Coral Edge TPU**, it can run models faster, but only for **inference**: the most the Coral does in training is [retrain the last layer of a model](https://coral.ai/docs/edgetpu/faq/). Models are trained on another machine and deployed here.
   - The **Pi 5 features a 4-core ARM Cortex-A76 CPU at 2.4 GHz**, but it is **not optimized for ML-intensive computations**.
-  - An **external GPU** can enhance its capabilities, but this requires specific configurations. **NVIDIA options**, such as **DIGITS**, can be considered.
+  - For heavier work, the alternative is another machine next to the Pi, not an add-on for it. **NVIDIA's DIGITS**, now sold as [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), is a complete computer with its own GPU.
   - **RAM remains a bottleneck** for certain deployments.
 
 ## Raspberry Pi as a Server
 
 Since the Raspberry Pi is a **single-board microcomputer**, it serves as a **domestic server** that can be leveraged in **Edge Computing**. Regardless of the peripherals used to enhance its functionality, SSH access allows it to act as a **computational brain**—essentially, the definition of a server.
 
-**According to Tech Craft:** “It’s the best of both worlds. Using Linux within an environment (MacOS or Windows) allows executing multiple actions that would be costly or impractical in an isolated setting.”
+For me it’s the best of both worlds: I keep working on my usual computer (macOS or Windows) and have a real Linux environment one SSH session away.
 
 By using the **Pi as the computational brain**, developers can **experiment, control applications, data, and processes** running on it.
 
@@ -40,8 +40,10 @@ My current area of work is **Machine Learning DevOps Engineering (MLOps)**. Whil
 
 Using the Raspberry Pi for **trained model deployment** highlights the **importance of version tracking and lifecycle management**. The **focus here is inference**, especially for **LLMs that require significant RAM**.
 
-- **With 8GB RAM**, the Pi can run **8B parameter models**.
-- **With 16GB RAM**, models like **Llama 2:13B** can be deployed.
+- **With 8GB RAM**, the Pi can run **8B parameter models** if they are quantized to about 4 bits (Llama 3.1 8B in Q4_K_M is a 4.9 GB file).
+- **With 16GB RAM**, models like **Llama 2 13B** fit, also quantized (7.9 GB in Q4_K_M, 9.2 GB in Q5_K_M).
+
+The model isn't the only thing in memory: leave room for the context and the operating system. And fitting in RAM doesn't make it fast; the larger the model, the slower it writes on the Pi's CPU.
 
 Additionally, **TensorFlow Lite** can be used for **Computer Vision, NLP, and time series models** efficiently.
 
@@ -52,22 +54,21 @@ From an **MLOps perspective**, automated deployments (e.g., `mlflow run .`) faci
 
 To set up an **LLMOps environment**, follow these steps:
 
-### 1. Install a 64-bit OS for TensorFlow/PyTorch support.
+### 1. Install the 64-bit Raspberry Pi OS.
 ### 2. Optimize performance:
 
-- **Cooling & Power:** The **Raspberry Pi 5** consumes more power and heats up under load (e.g., continuous inference). Use a **high-quality power supply (5V 3A min)** and **adequate cooling** (heatsink + fan or active ventilation case) to avoid *thermal throttling*.
+- **Cooling & Power:** The **Raspberry Pi 5** consumes more power and heats up under load (e.g., continuous inference). Use a **5V/5A power supply** (the official 27W USB-C one; with a 3A supply the Pi limits the current it gives to USB devices, such as an SSD) and **adequate cooling** (heatsink + fan or active ventilation case) to avoid *thermal throttling*.
 - **CPU Governor to "performance":**
 
   ```bash
-  sudo apt install cpufrequtils
-  echo "GOVERNOR=\"performance\"" | sudo tee /etc/default/cpufrequtils
-  sudo systemctl disable ondemand
-  sudo reboot
+  echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
   ```
 
-- **Optimize RAM Usage:** Reduce GPU-reserved memory to 16MB using `raspi-config` (Advanced Options > Memory Split). This maximizes RAM availability for CPU and **LLM models**.
+  The change lasts until the next reboot.
+
+- **Optimize RAM Usage:** Install **Raspberry Pi OS Lite**, without a desktop, to leave more RAM for the **LLM models**. The GPU memory split of earlier models doesn't apply: [on the Pi 5 those settings have no effect](https://www.raspberrypi.com/documentation/computers/config_txt.html).
 - **Fast Storage:** Use an **SSD via USB 3.0** instead of a microSD card for **faster read/write speeds**. The Pi 5 supports **M.2 NVMe storage via PCIe adapters** for **even better disk performance**.
-- **Avoid Swap:** With **16GB RAM**, a **7B parameter model** should fit entirely in memory. If larger models (e.g., **13B, ~10GB RAM**) are needed, enable **zram swap** (`sudo apt install zram-tools`).
+- **Avoid Swap:** With **16GB RAM**, a quantized **7B parameter model** should fit entirely in memory. If larger models (e.g., **13B, ~10GB RAM**) leave you short next to your other services, enable **zram swap** (`sudo apt install zram-tools`).
 
 ## Dependencies for LLMs
 
@@ -78,11 +79,16 @@ sudo apt update && sudo apt upgrade -y
 
 ### 2. Install essential tools:
 ```bash
-sudo apt install -y build-essential git wget cmake python3-pip
+sudo apt install -y build-essential git wget cmake python3-pip python3-venv
 ```
 
 ### 3. Install Python dependencies:
+
+Raspberry Pi OS doesn't let `pip` install into the system Python, so create a virtual environment first:
+
 ```bash
+python3 -m venv ~/llmops
+source ~/llmops/bin/activate
 pip install mlflow wandb llama-cpp-python fastapi uvicorn
 ```
 
@@ -109,22 +115,24 @@ wget -O llama2-7b-chat.Q4_K_S.gguf https://huggingface.co/TheBloke/Llama-2-7b-Ch
 ### 2. Compile **llama.cpp** (optimized for CPU inference):
 ```bash
 cd ~
-git clone https://github.com/ggerganov/llama.cpp.git
+git clone https://github.com/ggml-org/llama.cpp.git
 cd llama.cpp
-make -j4
+cmake -B build
+cmake --build build --config Release -j 4
 ```
 
 ### 3. Run an inference test:
 ```bash
-./main -m ~/models/llama2-7b-chat.Q4_K_S.gguf -p "Hello, can you introduce yourself?" -n 50
+./build/bin/llama-cli -m ~/models/llama2-7b-chat.Q4_K_S.gguf -p "Hello, can you introduce yourself?" -n 50 --single-turn
 ```
+
+You will see the model load, its reply (cut at 50 tokens by `-n 50`) and, at the end, the speed in tokens per second for reading the prompt and for writing the reply. The second figure tells you whether the model is usable on your Pi. I have no saved output to show you here, so I give no figures of my own.
 
 ## References
 
-- [Raspberry Pi Official Website](https://www.raspberrypi.org)
+- [Raspberry Pi Official Website](https://www.raspberrypi.com)
 - [MLflow Documentation](https://mlflow.org/docs/latest/index.html)
 - [Hugging Face Models](https://huggingface.co/TheBloke/Llama-2-7b-Chat-GGUF)
-- [llama.cpp GitHub](https://github.com/ggerganov/llama.cpp)
-- [Rockbee AI LLM on Raspberry Pi](https://rockbee.cc/pages/running-speech-recognition-and-llama-2-gpt-on-raspberry-pi)
+- [llama.cpp GitHub](https://github.com/ggml-org/llama.cpp)
 
 
