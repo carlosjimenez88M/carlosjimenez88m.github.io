@@ -499,7 +499,7 @@ def main():
         "all_tests_corrected": {"note": "The 116 main tests repeat six: OpenAI's two models at 1,024 dimensions appear in two families. Without those six the counts are the same.",
                                 "survive_over_116": {m: sum(v["q_over_116"] < 0.05 for v in r.values()) for m, r in together.items()},
                                 "survive_over_110_distinct": {m: sum(v["q_over_110_distinct"] < 0.05 for v in r.values()) for m, r in together.items()}, **together,
-                                "with_finer_p_values": {"what": "Several published p-values, drawn with 20,000 shuffles, sit next to the threshold. Here novelty and recurrence use 2,000,000 and the song axes use every reordering, over the same 116 tests.",
+                                "with_finer_p_values": {"what": "Several published p-values, drawn with 20,000 shuffles, sit next to the threshold. Here novelty and recurrence use 2,000,000 and the song axes use every reordering, or two million random ones for the one song with more than ten stanzas, over the same 116 tests.",
                                                         "survive_over_116": {m: sum(v < 0.05 for v in r.values()) for m, r in finer_q.items()}, "q_over_116": finer_q}},
         "album_as_the_unit": {"note": "Three albums against three allow 20 splits, so that test cannot go below 0.05. The other two use all eight albums.", **unit},
         "without_repeated_lines": discounted,

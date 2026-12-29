@@ -1,8 +1,8 @@
 # Queens of the Stone Age: análisis ejecutado
 
-Ocho álbumes, **88 letras y dos instrumentales**, con corte documental al 26 de octubre de 2026. Artículo en español y solo en local; no se desplegó un post público.
+Ocho álbumes, **88 letras y dos instrumentales**, con corte documental al 26 de octubre de 2026. El artículo se publicó el 3 de noviembre de 2026, en [español](../../content/post/2026-11-03-qotsa-from-loop-to-arc.es.md) y en [inglés](../../content/post/2026-11-03-qotsa-from-loop-to-arc.md).
 
-- [Artículo](post.es.md), [notebook ejecutada](analisis-qotsa-es.ipynb) y [explorador interactivo offline](explorer.html).
+- [Borrador en español anterior a la publicación](post.es.md), [notebook ejecutada](analisis-qotsa-es.ipynb) y [explorador interactivo offline](explorer.html).
 - [Cobertura actual](execution-coverage.json) y [resumen de ejecución](results/execution-summary.json).
 - [Protocolo inicial](protocol.es.md) y [configuración del diseño](study-config.json). Sus estados de cero letras son históricos, anteriores a esta ejecución.
 
@@ -12,7 +12,7 @@ El [artículo](post.es.md) se reorganizó en torno a la evolución entre discos.
 
 En la segunda pasada del mismo día, el artículo se reescribió con un tono más personal y se añadieron dos análisis locales. El primero, `research-renewal/arc_trajectories.py`, estudia la novedad, la recurrencia y la deriva de las estrofas en seis representaciones (OpenAI small y large ya calculados; E5 large, E5 small y MiniLM ejecutados en local; TF–IDF), con vistas PCA ([resultados](research-renewal/arc-trajectories.json)). El segundo, `research-renewal/topics_timeline.py`, construye la serie temporal de temas y subtemas ([resultados](research-renewal/topics-timeline.json)). Las figuras las genera `research-renewal/trajectory_figures.py`. La primera versión reestructurada se conserva en `research-renewal/*-restructure-v1-20261103.es.md`. Después se pidieron los bloques a los modelos de embeddings de OpenAI a dimensión completa, con `research-renewal/openai_block_embeddings.py --run`: USD 0,0033, con el estudio en USD 3,6118 ([recibo](research-renewal/openai-block-embeddings.json)). Las variantes de dimensión entran en `arc_trajectories.py` y en la figura `openai-dimensions`.
 
-## Versión vigente: lectura comparada y revisión por tres especialidades
+## Revisión del 28 de octubre: lectura comparada y tres especialidades
 
 La revisión del 28 de octubre separa reconocimiento del coste, decisión y resto. [El informe literario](research-renewal/literary-specialist-review.es.md), [la auditoría de NLP](research-renewal/nlp-specialist-review.es.md) y [la revisión de ingeniería](research-renewal/ai-engineer-review.es.md) cuestionan las inferencias anteriores. Los ocho mapas de lectura conservan 41 nodos y 33 relaciones con fuentes, modalidades y alternativas; no son categorías descubiertas por los vectores ni un censo de88 letras.
 
