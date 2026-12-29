@@ -1,0 +1,49 @@
+# The three research lines and the line each essay belongs to.
+#
+# New essays declare their line in front matter:
+#   primary_line: narrative-arcs   # or ai-engineering, edge-ai, archive
+#   bridge_line: ai-engineering    # optional second line
+# Front matter wins over this file. Essays listed here predate those fields.
+order: [narrative-arcs, ai-engineering, edge-ai]
+
+lines:
+  narrative-arcs: { number: "01", hub: /narrative-arcs, companion: ai-engineering }
+  ai-engineering: { number: "02", hub: /ai-engineering, companion: narrative-arcs }
+  edge-ai: { number: "03", hub: /edge-ai, companion: ai-engineering }
+  archive: { hub: /post, companion: ai-engineering }
+
+# Keys are file names without language suffix or extension.
+# `next` pins the first "read next" card, for essays that form a series.
+essays:
+  2026-01-07-literary_mapping: { line: narrative-arcs }
+  2026-02-10-attention-windows-beatles-floyd: { line: narrative-arcs }
+  2026-05-20-aquamosh-quadrilingual-anatomy: { line: narrative-arcs }
+  2026-06-16-beatles-lyrical-evolution: { line: narrative-arcs }
+  2026-09-11-langgraph-mlflow-album-memory: { line: narrative-arcs, bridge: ai-engineering }
+  2026-10-11-fear-songs-embeddings: { line: narrative-arcs }
+  2026-10-16-when-a-motif-returns-embeddings-rag: { line: narrative-arcs, bridge: ai-engineering }
+  2026-11-03-qotsa-from-loop-to-arc: { line: narrative-arcs, bridge: ai-engineering }
+
+  artifacts-designs: { line: ai-engineering }
+  mlops-guide: { line: ai-engineering }
+  mlflow_genai: { line: ai-engineering }
+  anatomia-pipeline-mlops-part-1-en: { line: ai-engineering, next: anatomia-pipeline-mlops-part-2-en }
+  anatomia-pipeline-mlops-part-2-en: { line: ai-engineering, next: anatomia-pipeline-mlops-part-3-en }
+  anatomia-pipeline-mlops-part-3-en: { line: ai-engineering }
+  anatomia-pipeline-mlops-parte-1: { line: ai-engineering, next: anatomia-pipeline-mlops-parte-2 }
+  anatomia-pipeline-mlops-parte-2: { line: ai-engineering, next: anatomia-pipeline-mlops-parte-3 }
+  anatomia-pipeline-mlops-parte-3: { line: ai-engineering }
+  2026-09-08-mlflow-prompt-engineering: { line: ai-engineering }
+  2026-09-11-memory-is-not-context: { line: ai-engineering }
+  2026-10-12-statistical-luck-reference: { line: ai-engineering, next: 2026-10-19-statistical-luck-winners }
+  2026-10-19-statistical-luck-winners: { line: ai-engineering, next: 2026-10-26-statistical-luck-ai-evaluation }
+  2026-10-26-statistical-luck-ai-evaluation: { line: ai-engineering }
+  2026-12-22-four-tests-before-trusting-a-retriever: { line: ai-engineering }
+
+  edge-computing: { line: edge-ai }
+  mlops_raspberrypi5: { line: edge-ai }
+  mlops-servers-raspberry: { line: edge-ai }
+  2026-04-05-ai-architecture-training-inference: { line: edge-ai }
+
+  2026-03-12-statistical-learning-foundations: { line: archive }
+  tensorflow: { line: archive }

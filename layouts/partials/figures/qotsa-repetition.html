@@ -1,0 +1,17 @@
+{{- /* Median share of repeated lines by album, from the essay's published data. */ -}}
+{{- $data := transform.Unmarshal (os.ReadFile "static/research/qotsa-evolution/arc-development.json") }}
+<figure class="mini-chart">
+  <figcaption class="plate-head"><span>{{ i18n "chart_repetition" }}</span><span>{{ i18n "chart_median" }}</span></figcaption>
+  <svg viewBox="0 0 320 146" role="img" aria-label="{{ i18n "chart_repetition_alt" }}">
+    <line class="axis" x1="8" y1="122" x2="312" y2="122"/>
+    {{- range $i, $album := $data.form_by_album }}
+    {{- $h := mul $album.median_repeat_fraction 270 }}
+    {{- $x := add 12 (mul $i 38) }}
+    <g{{ if ge $album.year 2013 }} class="late"{{ end }}>
+      <rect x="{{ $x }}" y="{{ printf "%.1f" (sub 122 $h) }}" width="28" height="{{ printf "%.1f" $h }}" rx="2"/>
+      <text class="value" x="{{ add $x 14 }}" y="{{ printf "%.1f" (sub 117 $h) }}">{{ math.Round (mul $album.median_repeat_fraction 100) }}%</text>
+      <text x="{{ add $x 14 }}" y="137">{{ $album.year }}</text>
+    </g>
+    {{- end }}
+  </svg>
+</figure>

@@ -34,7 +34,7 @@ I also study narrative arcs in literature: how a plot develops, how characters c
 
 ## Music, embeddings, and narrative arcs
 
-[Music research](/music-analysis/) is a central part of my intellectual work. I use embeddings, NLP, and LLM-based experiments to explore how ideas recur, change, and connect across songs and albums. I am interested in narrative arcs: what a sequence develops, what an ending makes us reconsider, and what evidence supports a particular reading.
+[Music research](/narrative-arcs/) is a central part of my intellectual work. I use embeddings, NLP, and LLM-based experiments to explore how ideas recur, change, and connect across songs and albums. I am interested in narrative arcs: what a sequence develops, what an ending makes us reconsider, and what evidence supports a particular reading.
 
 My [literary mapping experiments](/post/2026-01-07-literary_mapping/) ask related questions about stories through vector representations and narrative maps. Close reading and listening give those representations something to answer to. Similarity in an embedding space is a starting point for interpretation; the meaning of a relationship still needs to be argued from the work itself.
 

@@ -1,11 +1,10 @@
 ---
-title: "Edge + Agentic AI"
+title: "Edge AI & Raspberry Pi"
 layout: "hub"
-description: "How edge machine learning, constrained hardware, and agentic AI intersect with practical AI system design."
-hubTitle: "Posts on edge ML, inference, hardware, and autonomy"
-hubDescription: "The pieces that connect constrained hardware, inference architecture, and the operational side of agentic systems."
-hubCategories: ["Edge Computing"]
-hubTags: ["edge-ai", "edge-computing", "raspberry-pi", "jetson-nano", "iot", "inference", "hardware", "hailo"]
+line: edge-ai
+aliases: ["/edge-agentic-ai/"]
+description: "Machine learning close to the device: inference, hardware tradeoffs, and MLOps on a Raspberry Pi."
+hubDescription: "Inference, hardware tradeoffs, and MLOps on small devices."
 ---
 
 ## Why this matters

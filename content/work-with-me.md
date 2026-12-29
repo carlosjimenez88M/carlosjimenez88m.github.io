@@ -70,7 +70,7 @@ contactText: "Tell me about your system, an example of the problem, and what you
 
 ## Music, embeddings, and narrative arcs
 
-My [independent music research](/music-analysis/) explores how ideas recur and change across songs, albums, and a band's discography. I use embeddings and NLP to study relationships between lyrics, then return to listening and close reading to examine what those relationships mean. I also study narrative arcs in literature: how a sequence develops an idea, and how a later passage changes our interpretation of an earlier one.
+My [independent music research](/narrative-arcs/) explores how ideas recur and change across songs, albums, and a band's discography. I use embeddings and NLP to study relationships between lyrics, then return to listening and close reading to examine what those relationships mean. I also study narrative arcs in literature: how a sequence develops an idea, and how a later passage changes our interpretation of an earlier one.
 
 These questions shape my [experiments on representation, memory, and verification](/experiments/). What does a representation preserve? Which detail must a system retrieve to support an interpretation? Where does a confident reading outrun the evidence?
 

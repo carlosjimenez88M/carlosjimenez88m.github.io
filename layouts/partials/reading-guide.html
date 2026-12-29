@@ -6,12 +6,12 @@
 </aside>
 {{- end }}
 {{- with .Params.readerGuide }}
-<aside class="reading-guide" aria-label="{{ i18n "at_a_glance" }}">
-  <p class="eyebrow">{{ i18n "at_a_glance" }}</p>
+<aside class="dossier" aria-label="{{ i18n "at_a_glance" }}">
+  <p class="dossier-label">{{ i18n "at_a_glance" }}</p>
   <p>{{ .summary | markdownify }}</p>
-  {{- with .scope }}<p class="reading-guide__scope"><strong>{{ i18n "scope" }}</strong> {{ . | markdownify }}</p>{{ end }}
+  {{- with .scope }}<p class="dossier-scope"><strong>{{ i18n "scope" }}</strong> {{ . | markdownify }}</p>{{ end }}
   {{- with .resources }}
-  <ul class="reading-guide__links">
+  <ul class="dossier-links">
     {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
   </ul>
   {{- end }}

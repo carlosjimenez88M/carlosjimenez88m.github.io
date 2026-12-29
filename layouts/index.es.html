@@ -1,79 +1,74 @@
 {{ define "main" }}
-{{- /* Spanish homepage. Lists use the Spanish translation of each essay when it
-       exists and otherwise link to the English original, marked EN. */ -}}
-{{- $posts := slice }}
-{{- range where hugo.Sites.Default.RegularPages "Type" "post" }}
-  {{- $p := . }}
-  {{- range .Translations }}{{ if eq .Lang "es" }}{{ $p = . }}{{ end }}{{ end }}
-  {{- $posts = $posts | append $p }}
+{{- /* English is the main language of the site. This page keeps the essays that
+       exist in Spanish apart from the latest studies in English. */ -}}
+{{- $essays := partial "lines/essays.html" . }}
+{{- $featuredPage := site.GetPage .Params.featured }}
+{{- $featured := index (where $essays "page" $featuredPage) 0 }}
+{{- $rest := where $essays "page" "ne" $featuredPage }}
+{{- $spanish := slice }}{{ $english := slice }}
+{{- range $rest }}
+  {{- if eq .page.Lang "es" }}{{ $spanish = $spanish | append . }}{{ else }}{{ $english = $english | append . }}{{ end }}
 {{- end }}
-{{- range where site.RegularPages "Type" "post" }}
-  {{- if not .IsTranslated }}{{ $posts = $posts | append . }}{{ end }}
-{{- end }}
-
-<div class="home-minimal">
-  <header class="home-intro">
-    <p class="eyebrow">Carlos Daniel Jiménez · ingeniería de IA e investigación aplicada</p>
-    <h1>Música, significado<br>e IA confiable.</h1>
-    <p class="hero-lead">
-      Ayudo a equipos de ingeniería a entender dónde fallan sus sistemas de IA,
-      a evaluar la evidencia detrás de sus respuestas y a decidir qué cambiar.
-    </p>
-    <p class="home-context">Mi investigación estudia <a href="{{ "music-analysis/" | relLangURL }}">la música a través de embeddings y arcos argumentales</a>:
-      cómo evolucionan las bandas, cómo un álbum desarrolla una idea y qué conserva o pierde
-      una interpretación computacional. Esas preguntas también guían mi trabajo sobre
-      <a href="{{ "ai-engineering/" | relLangURL }}">memoria de agentes, recuperación y evaluación</a>.</p>
-    <p class="home-links"><a class="primary-link" href="{{ "work-with-me/" | relLangURL }}">Solicita un diagnóstico de IA →</a>
-      <a href="{{ "start-here/" | relLangURL }}">Explora la investigación →</a></p>
-  </header>
-
-  <section class="featured-essay" aria-labelledby="featured-title">
-    <p class="eyebrow">Música, embeddings y arcos argumentales</p>
-    <h2 id="featured-title"><a href="{{ "music-analysis/" | relLangURL }}">¿Cómo desarrolla una idea la música?</a></h2>
-    <p>Estudio cómo cambian las letras de una banda y cómo se relacionan sus canciones mediante
-      lectura atenta, embeddings y análisis de arcos argumentales. Un tema que vuelve puede cambiar
-      de significado; el final de un álbum puede transformar cómo escuchamos su comienzo.</p>
-    <p>Los ensayos siguen <a href="/post/2026-11-03-qotsa-from-loop-to-arc/" hreflang="en">25 años de Queens of the Stone Age</a> <span class="essay-meta">(EN)</span>,
-      <a href="{{ "post/2026-10-11-fear-songs-embeddings/" | relLangURL }}">cuatro décadas de canciones sobre el miedo</a>
-      y <a href="/post/2026-10-16-when-a-motif-returns-embeddings-rag/" hreflang="en">qué ocurre cuando vuelve un motivo</a> <span class="essay-meta">(EN)</span>.
-      Cada experimento describe la evidencia que usa y los límites de su interpretación.</p>
-    <p class="feature-links"><a href="{{ "music-analysis/" | relLangURL }}">Explora la investigación musical →</a>
-      <a href="/experiments/" hreflang="en">Revisa los experimentos (EN)</a></p>
-  </section>
-
-  {{ range slice "/ai-engineering" "/music-analysis" }}
-  {{ with site.GetPage . }}
-  {{ $hub := . }}
-  {{ $matches := slice }}
-  {{ range $posts }}
-    {{ if or (intersect (.Params.tags | default slice) $hub.Params.hubTags) (intersect (.Params.categories | default slice) $hub.Params.hubCategories) }}
-      {{ $matches = $matches | append . }}
-    {{ end }}
-  {{ end }}
-  <section class="home-latest" aria-labelledby="{{ $hub.File.ContentBaseName }}-heading">
-    <h2 id="{{ $hub.File.ContentBaseName }}-heading"><a href="{{ $hub.RelPermalink }}">{{ $hub.Title }}</a></h2>
-    <div class="essay-list">
-      {{ range first 3 (sort $matches "Date" "desc") }}
-      <article class="essay-row">
-        <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
-        <h3><a href="{{ .RelPermalink }}"{{ if ne .Lang "es" }} hreflang="{{ .Lang }}" lang="{{ .Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Lang "es" }} <span class="essay-meta">EN</span>{{ end }}</h3>
-      </article>
-      {{ end }}
+<div class="home">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Carlos Daniel Jiménez · investigación e ingeniería</p>
+      <h1>Cómo construyen <em>arcos argumentales</em> las canciones y las historias, y qué pierden los embeddings.</h1>
+      <p class="hero-lead">Estudio cómo desarrollan significado las letras, los álbumes y las novelas,
+        con embeddings, lectura atenta y experimentos estadísticos.</p>
+      <p class="hero-sub">Las mismas preguntas (qué conserva un vector, qué no encuentra un retriever, qué funciona
+        con restricciones reales) guían lo que escribo sobre <a href="/es/ai-engineering/">ingeniería de software de IA</a>
+        y <a href="/es/edge-ai/">Edge AI con Raspberry Pi</a>.</p>
+      <p class="hero-actions">
+        <a class="btn-primary" href="{{ $featuredPage.RelPermalink }}">Leer el ensayo destacado →</a>
+        <a class="link-quiet" href="/es/start-here/">Empieza aquí</a>
+      </p>
     </div>
-    <p class="home-more"><a href="{{ $hub.RelPermalink }}">Más en esta línea de investigación →</a></p>
+    {{ partial "home/plate.html" . }}
   </section>
-  {{ end }}
-  {{ end }}
 
-  <section class="work-note" aria-labelledby="work-note-title">
-    <p class="eyebrow">Para equipos que construyen con IA</p>
-    <h2 id="work-note-title">Tu sistema da respuestas. ¿En cuáles puedes confiar?</h2>
-    <p>Un diagnóstico acotado examina un flujo de RAG o de agentes, normalmente con 20 a 30 casos
-      durante dos semanas. Recibes un análisis de errores, una revisión de la evidencia,
-      el costo en recursos cuando las trazas lo permiten y prioridades para la siguiente decisión de ingeniería.</p>
-    <p>Si los hallazgos lo justifican, pueden seguir revisiones de arquitectura, optimización de inferencia
-      y asesoría técnica continua.</p>
-    <a href="{{ "work-with-me/" | relLangURL }}">Conoce el alcance y agenda una conversación →</a>
+  {{ partial "home/featured.html" (dict "item" $featured "home" .) }}
+
+  {{- with $spanish }}
+  <section class="track" aria-labelledby="en-espanol">
+    <div class="track-header"><h2 id="en-espanol">Más ensayos en español</h2></div>
+    <div class="card-grid">
+      {{- range first 3 . }}{{ partial "essay_card.html" . }}{{ end }}
+    </div>
+    <a class="link-quiet" href="/es/post/">Todos los ensayos en español →</a>
+  </section>
+  {{- end }}
+
+  <div class="secondary-tracks">
+    <section aria-labelledby="en-ingles">
+      <div class="track-header"><h2 id="en-ingles">Últimos estudios en inglés</h2></div>
+      <p class="track-desc">La mayor parte del archivo está en inglés y todavía no tiene traducción.</p>
+      {{- range first 4 $english }}{{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}{{ end }}
+      <a class="link-quiet" href="/post/" hreflang="en">Archivo completo en inglés →</a>
+    </section>
+    <section aria-labelledby="lineas">
+      <div class="track-header"><h2 id="lineas">Tres líneas de trabajo</h2></div>
+      <p class="track-desc">Cada línea reúne sus ensayos en los dos idiomas.</p>
+      {{- range hugo.Data.lines.order }}
+      {{- $info := index hugo.Data.lines.lines . }}
+      {{- $line := . }}
+      {{- with site.GetPage $info.hub }}
+      <article class="list-row" data-line="{{ $line }}">
+        <h3><span class="track-num">{{ $info.number }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Params.hubDescription }}</p>
+      </article>
+      {{- end }}
+      {{- end }}
+    </section>
+  </div>
+
+  <section class="advisory" aria-labelledby="advisory-title">
+    <div>
+      <h2 id="advisory-title">Tu sistema da respuestas. ¿En cuáles puedes confiar?</h2>
+      <p>También trabajo con equipos de ingeniería. Un diagnóstico acotado examina un flujo de RAG o de agentes,
+        normalmente con 20 a 30 casos durante dos semanas.</p>
+    </div>
+    <a class="btn-outline" href="/es/work-with-me/">Trabaja conmigo →</a>
   </section>
 </div>
 {{ end }}

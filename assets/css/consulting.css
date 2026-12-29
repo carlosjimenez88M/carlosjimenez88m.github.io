@@ -2,10 +2,10 @@
 .consulting-page { color: var(--content); line-height: 1.75; }
 .consulting-page h1, .consulting-page h2, .consulting-page h3 { line-height: 1.25; }
 .consulting-hero { padding-bottom: 2rem; }
-.consulting-hero h1 { max-width: 19ch; font-size: clamp(2.25rem, 5.5vw, 3.5rem); font-weight: 650; margin: .7rem 0 1.2rem; }
+.consulting-hero h1 { max-width: 19ch; font-size: clamp(2.25rem, 5.5vw, 3.5rem); font-weight: 500; margin: .7rem 0 1.2rem; }
 .consulting-lead { max-width: 62ch; font-size: 1.12rem; }
 .consulting-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.5rem; font-size: .95rem; }
-.consulting-button { display: inline-flex; align-items: center; gap: .65rem; background: var(--accent); color: var(--theme); border: 1px solid var(--accent); border-radius: 6px; padding: .8rem 1.15rem; font-weight: 600; text-decoration: none; }
+.consulting-button { display: inline-flex; align-items: center; gap: .65rem; background: var(--primary); color: var(--theme); border: 1px solid var(--primary); border-radius: var(--radius); padding: .7rem 1.1rem; font-weight: 600; text-decoration: none; }
 .consulting-button:hover { text-decoration: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .consulting-note { margin-top: 1rem; color: var(--secondary); font-size: .87rem; }
 .consulting-background { display: flex; align-items: center; gap: 1rem; border-block: 1px solid var(--border); padding: 1.35rem 0; font-size: .87rem; color: var(--secondary); }
@@ -16,7 +16,7 @@
 .consulting-section { margin-top: 3rem; scroll-margin-top: 1.5rem; }
 .consulting-section > h2 { font-size: 1.65rem; margin: .3rem 0 1.3rem; }
 .consulting-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.consulting-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; font-size: .92rem; background: var(--entry); }
+.consulting-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; font-size: .92rem; background: var(--entry); }
 .consulting-card:first-child { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 4%, var(--entry)); }
 .consulting-label { color: var(--accent); font-size: .8rem; margin-bottom: .55rem; }
 .consulting-card h3 { font-size: 1.16rem; margin: 0 0 .85rem; }
@@ -41,7 +41,7 @@
 .consulting-faq details { padding: 1rem 0; border-bottom: 1px solid var(--border); }
 .consulting-faq summary { cursor: pointer; color: var(--primary); font-size: 1rem; font-weight: 500; }
 .consulting-faq details p { color: var(--secondary); font-size: .93rem; margin-top: .8rem; max-width: 64ch; }
-.consulting-contact { margin-top: 3rem; padding: 1.6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); }
+.consulting-contact { margin-top: 3rem; padding: 1.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--code-bg); }
 .consulting-contact h2 { font-size: 1.6rem; margin: .4rem 0 .85rem; }
 .consulting-contact > p:not(.eyebrow) { margin-bottom: 1.3rem; }
 .consulting-email { display: block; margin-top: .85rem; font-size: .87rem; overflow-wrap: anywhere; }

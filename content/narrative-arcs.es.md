@@ -1,11 +1,10 @@
 ---
-title: "Arcos argumentales en la música"
+title: "Arcos argumentales y embeddings"
 layout: "hub"
-description: "Investigación musical con embeddings y arcos argumentales: cómo las canciones y los álbumes desarrollan ideas, y qué evidencia sostiene una interpretación computacional."
-hubTitle: "Textos sobre música e interpretación"
-hubDescription: "Ensayos sobre narrativa, letras multilingües y los límites de las mediciones con que se estudian. Los textos sin versión en español llevan la etiqueta EN."
-hubCategories: ["Music Analysis"]
-hubTags: ["music-analysis", "computational-musicology"]
+line: narrative-arcs
+aliases: ["/music-analysis/"]
+description: "Cómo las canciones, los álbumes y las novelas desarrollan ideas, con embeddings y lectura atenta, y qué evidencia sostiene una interpretación computacional."
+hubDescription: "Canciones, álbumes y novelas estudiados con embeddings y lectura atenta, con los límites de cada medición."
 ---
 
 ## ¿Cómo desarrolla una idea un álbum?

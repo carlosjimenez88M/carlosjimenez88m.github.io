@@ -1,0 +1,5 @@
+{{- $text := .Description }}
+{{- with .Params.readerGuide }}{{ if not $text }}{{ $text = .summary }}{{ end }}{{ end }}
+{{- if not $text }}{{ $text = .Summary }}{{ end }}
+{{- $text = $text | markdownify | plainify | htmlUnescape | truncate 230 }}
+{{- return $text }}

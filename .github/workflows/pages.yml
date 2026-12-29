@@ -1,4 +1,5 @@
-# Build the Hugo site and deploy it to GitHub Pages.
+# Build the Hugo site and its search index, and deploy them to GitHub Pages.
+# Pull requests run the build only.
 # Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
 # Until that switch is made, the deploy job fails harmlessly and Pages keeps
 # serving the committed root of master (the legacy deploy.sh flow).
@@ -6,6 +7,8 @@ name: Deploy site
 
 on:
   push:
+    branches: [master]
+  pull_request:
     branches: [master]
   schedule:
     # Daily rebuild so posts with a future publishDate go live on their date.
@@ -18,11 +21,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 env:
   HUGO_VERSION: 0.172.4
+  PAGEFIND_VERSION: 1.6.0
 
 jobs:
   build:
@@ -46,13 +50,18 @@ jobs:
           hugo --gc --minify --cleanDestinationDir \
             --destination "${RUNNER_TEMP}/site"
 
+      - name: Build search index
+        run: npx --yes "pagefind@${PAGEFIND_VERSION}" --site "${RUNNER_TEMP}/site"
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

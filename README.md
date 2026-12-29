@@ -7,12 +7,11 @@ with a focused consulting offer for agent memory, retrieval, and evaluation.
 
 🌐 **Live:** https://carlosdanieljimenez.com/
 
-Two primary lines of research and writing:
+Three lines of research and writing, in this order:
 
-1. **AI software engineering** — the move from MLOps to LLMOps, production AI on GCP,
-   edge inference, and agentic systems as a software-architecture problem.
-2. **Narrative arcs in music** — studying how songs and albums develop stories and
-   arguments through NLP, embeddings, and LLMs, with attention to the limits of computational interpretation.
+1. **Narrative Arcs & Embeddings**: how songs, albums, and novels develop ideas, and what computational interpretation misses.
+2. **AI Software Engineering**: evaluation, retrieval, agent memory, prompts, and MLOps.
+3. **Edge AI & Raspberry Pi**: inference and MLOps on constrained hardware.
 
 Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
 theme, deployed to GitHub Pages.
@@ -30,14 +29,18 @@ theme, deployed to GitHub Pages.
 │   ├── work-with-me.md     # Scoped consulting offer
 │   ├── experiments.md      # Designs, outputs, and evidence status
 │   ├── research-notes.md   # Methods and dated correction log
-│   ├── ai-engineering.md   # Hub page (layout: hub)
-│   └── music-analysis.md   # Hub page (layout: hub)
+│   ├── narrative-arcs.md   # Line pages (layout: hub), one per line
+│   ├── ai-engineering.md
+│   └── edge-ai.md
+├── data/lines.yaml         # The three lines and the line of each earlier essay
 ├── layouts/                # Theme overrides
-│   ├── post/list.html      # Complete chronological writing index
-│   ├── index.html          # Minimal homepage with both primary research lines
-│   ├── _default/hub.html   # Section hub pages
-│   └── partials/           # post_meta, extend_head, extend_footer
-├── assets/css/extended/    # custom.css — the theme's design layer
+│   ├── index.html          # Home page (index.es.html for Spanish)
+│   ├── post/list.html      # Complete archive, with a filter by line
+│   ├── _default/           # single, hub, work, and the image hook
+│   ├── shortcodes/figure.html # Numbered figures
+│   └── partials/           # header, footer, search, lines/, home/, figures/
+├── assets/css/extended/    # custom.css (design) and fonts.css
+├── static/fonts/           # Newsreader, Inter, and JetBrains Mono (SIL OFL)
 ├── static/img/             # Images (served at /img/...)
 ├── tidytuesday/            # Data-analysis projects behind the music posts
 ├── themes/PaperMod/        # Theme (only PaperMod is used)
@@ -60,6 +63,9 @@ hugo server -D
 
 # Production build into public/
 hugo --gc --minify
+
+# Search index (GitHub Actions does this on each deploy)
+npx --yes pagefind@1.6.0 --site public
 ```
 
 ## Publishing
@@ -100,8 +106,19 @@ date: 2026-06-16
 title: "..."
 categories: ["Music Analysis", "LLMs"]
 tags: ["nlp", "embeddings", "..."]
+primary_line: narrative-arcs   # or ai-engineering, edge-ai, archive
+bridge_line: ai-engineering    # optional: also relevant to this line
 ---
 ```
+
+`primary_line` decides where the essay appears on the home page and in its line
+page. Set `featured` in `content/_index.md` to change the featured essay there;
+if its chart should not be the QOTSA one, also set `featuredImage` and
+`featuredImageAlt`.
+
+Figures use `{{< figure class="wide" src="..." alt="..." caption="..." >}}`. They
+are numbered and link to the full file. When `name-mobile.svg` exists beside
+`name.svg`, phones get that version; other wide figures scroll sideways.
 
 Music posts pair with an analysis folder under `tidytuesday/` (Python notebooks +
 scripts that produce the figures the post embeds from `/tidytuesday/<slug>/`).

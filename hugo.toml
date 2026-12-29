@@ -23,6 +23,12 @@ enableRobotsTXT = true
     "2026-06-16-beatles-evolution/beatles_song_graph.html"
   ]
 
+# data/ also holds the music database and its SQL, which Hugo cannot parse.
+[[module.mounts]]
+  source = "data"
+  target = "data"
+  files = ["*.yaml"]
+
 # Hugo >= 0.15x blocks HTML files in content/ by default. The local Spanish
 # reading drafts (content/local/, never rendered in production) bundle
 # their own HTML explorers, so allow the author's own HTML content.
@@ -48,12 +54,10 @@ enableRobotsTXT = true
 
   # Features
   ShowReadingTime = true
-  ShowPostNavLinks = true
   ShowBreadCrumbs = false
   ShowCodeCopyButtons = true
   displayFullLangName = true
   ShowToc = true
-  TocOpen = false
   DateFormat = "January 2, 2006"
   disableShare = true
 
@@ -63,35 +67,12 @@ enableRobotsTXT = true
 
   # Favicon
   [params.assets]
-    favicon = "/img/perfil_con_emi.jpg"
-    favicon16x16 = "/img/perfil_con_emi.jpg"
-    favicon32x32 = "/img/perfil_con_emi.jpg"
-    apple_touch_icon = "/img/perfil_con_emi.jpg"
-    theme_color = "#ffffff"
-    msapplication_TileColor = "#ffffff"
-
-  # Profile Mode
-  [params.profileMode]
-    enabled = false
-    title = "Carlos Daniel Jiménez"
-    subtitle = "Music, meaning, and reliable AI."
-    imageUrl = "/img/perfil_con_emi.jpg"
-    imageTitle = "Carlos Daniel Jiménez"
-    imageWidth = 200
-    imageHeight = 200
-
-    buttons = [
-      {name = "Start Here", url = "/start-here/"},
-      {name = "AI Engineering", url = "/ai-engineering/"},
-      {name = "Music Research", url = "/music-analysis/"},
-      {name = "Experiments", url = "/experiments/"},
-      {name = "Follow", url = "/follow/"}
-    ]
-
-  # Home Info Params (alternativa a Profile Mode - comentado)
-  # [params.homeInfoParams]
-  #   Title = "MLOps × Edge AI × Agentic Systems"
-  #   Content = "Building intelligent systems that run anywhere. From Raspberry Pi to Jetson Orin to production clusters."
+    favicon = "/favicon.svg"
+    favicon16x16 = "/favicon-16x16.png"
+    favicon32x32 = "/favicon-32x32.png"
+    apple_touch_icon = "/apple-touch-icon.png"
+    theme_color = "#FAF8F4"
+    msapplication_TileColor = "#FAF8F4"
 
   # Social Icons
   [[params.socialIcons]]
@@ -128,30 +109,35 @@ defaultContentLanguageInSubdir = false
     [languages.en.params]
       languageAltTitle = "English"
     [[languages.en.menus.main]]
-      identifier = "posts"
-      name = "Writing"
-      url = "/post/"
+      identifier = "narrative-arcs"
+      name = "Narrative Arcs"
+      url = "/narrative-arcs/"
       weight = 10
     [[languages.en.menus.main]]
-      identifier = "engineering"
+      identifier = "ai-engineering"
       name = "AI Engineering"
       url = "/ai-engineering/"
-      weight = 15
+      weight = 20
     [[languages.en.menus.main]]
-      identifier = "music"
-      name = "Music Research"
-      url = "/music-analysis/"
-      weight = 17
+      identifier = "edge-ai"
+      name = "Edge AI"
+      url = "/edge-ai/"
+      weight = 30
+    [[languages.en.menus.main]]
+      identifier = "archive"
+      name = "Archive"
+      url = "/post/"
+      weight = 40
     [[languages.en.menus.main]]
       identifier = "about"
       name = "About"
       url = "/about/"
-      weight = 20
+      weight = 50
     [[languages.en.menus.main]]
       identifier = "work"
       name = "Work with me"
       url = "/work-with-me/"
-      weight = 25
+      weight = 60
 
   [languages.es]
     label = "Español"
@@ -163,36 +149,41 @@ defaultContentLanguageInSubdir = false
       socialImageAlt = "The Probability Engine. Música, significado e IA confiable. Carlos Daniel Jiménez."
       DateFormat = "2 de January de 2006"
     [[languages.es.menus.main]]
-      identifier = "posts"
-      name = "Escritos"
-      url = "/post/"
+      identifier = "narrative-arcs"
+      name = "Arcos argumentales"
+      url = "/narrative-arcs/"
       weight = 10
     [[languages.es.menus.main]]
-      identifier = "engineering"
+      identifier = "ai-engineering"
       name = "Ingeniería de IA"
       url = "/ai-engineering/"
-      weight = 15
+      weight = 20
     [[languages.es.menus.main]]
-      identifier = "music"
-      name = "Investigación musical"
-      url = "/music-analysis/"
-      weight = 17
+      identifier = "edge-ai"
+      name = "Edge AI"
+      url = "/edge-ai/"
+      weight = 30
+    [[languages.es.menus.main]]
+      identifier = "archive"
+      name = "Archivo"
+      url = "/post/"
+      weight = 40
     [[languages.es.menus.main]]
       identifier = "about"
       name = "Sobre mí"
       url = "/about/"
-      weight = 20
+      weight = 50
     [[languages.es.menus.main]]
       identifier = "work"
       name = "Trabaja conmigo"
       url = "/work-with-me/"
-      weight = 25
+      weight = 60
 
 # Markup configuration
 [markup]
   [markup.tableOfContents]
     endLevel = 2
-    startLevel = 1
+    startLevel = 2
 
   [markup.highlight]
     style = "dracula"
@@ -200,6 +191,9 @@ defaultContentLanguageInSubdir = false
     noClasses = false
 
   [markup.goldmark]
+    # Images on their own line become numbered figures (_markup/render-image.html).
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
     [markup.goldmark.renderer]
       unsafe = true
     [markup.goldmark.extensions.passthrough]

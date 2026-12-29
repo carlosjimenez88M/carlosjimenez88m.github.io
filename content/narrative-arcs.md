@@ -1,11 +1,10 @@
 ---
-title: "Narrative Arcs in Music"
+title: "Narrative Arcs & Embeddings"
 layout: "hub"
-description: "Music research through embeddings and narrative arcs: how songs and albums develop ideas, and what evidence supports a computational interpretation."
-hubTitle: "Writing on music and interpretation"
-hubDescription: "Essays on narrative, multilingual lyrics, and the limits of the measurements used to study them."
-hubCategories: ["Music Analysis"]
-hubTags: ["music-analysis", "computational-musicology"]
+line: narrative-arcs
+aliases: ["/music-analysis/"]
+description: "How songs, albums, and novels develop ideas, studied through embeddings and close reading, and what evidence supports a computational interpretation."
+hubDescription: "Songs, albums, and novels studied through embeddings and close reading, with the limits of each measurement."
 ---
 
 ## How does an album develop an idea?

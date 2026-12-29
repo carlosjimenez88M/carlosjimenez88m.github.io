@@ -1,0 +1,15 @@
+{{- /* Returns the research line of an essay: dict "line" "bridge" "next". */ -}}
+{{- $entry := dict }}
+{{- with .File }}{{ $entry = index hugo.Data.lines.essays .TranslationBaseName | default dict }}{{ end }}
+{{- $line := .Params.primary_line | default $entry.line }}
+{{- if not $line }}
+  {{- $categories := .Params.categories | default slice }}
+  {{- if intersect $categories (slice "Music Analysis" "Literary Analysis") }}{{ $line = "narrative-arcs" }}
+  {{- else if in $categories "Edge Computing" }}{{ $line = "edge-ai" }}
+  {{- else }}{{ $line = "ai-engineering" }}{{ end }}
+{{- end }}
+{{- if not (index hugo.Data.lines.lines $line) }}
+  {{- errorf "%s: unknown primary_line %q (see data/lines.yaml)" .Path $line }}
+{{- end }}
+{{- $result := dict "line" $line "bridge" (.Params.bridge_line | default $entry.bridge) "next" $entry.next }}
+{{- return $result }}

@@ -1,0 +1,9 @@
+{{- /* Numbers the figures of a page in reading order and links the original file.
+       Context: "page", "key" (unique per figure), "src". */ -}}
+{{- $store := .page.Store }}
+{{- $seen := $store.Get "figures" | default slice }}
+{{- if not (in $seen .key) }}{{ $seen = $seen | append .key }}{{ $store.Set "figures" $seen }}{{ end }}
+{{- $n := 0 }}
+{{- range $i, $key := $seen }}{{ if eq $key $.key }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+<span class="figure-bar"><span>{{ i18n "figure" }} {{ printf "%02d" $n }}</span>{{ if not (hasPrefix .src "data:") }}<a href="{{ .src }}">{{ i18n "open_figure" (path.Ext .src | strings.TrimPrefix "." | upper) }} ↗</a>{{ end }}</span>
+{{- /**/ -}}

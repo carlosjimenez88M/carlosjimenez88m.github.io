@@ -8,7 +8,7 @@ ShowToc: false
 
 Investigo la música a través de embeddings y arcos argumentales, y estudio cómo los sistemas de IA interpretan el significado y recuerdan la evidencia. La lectura atenta, la escucha y los experimentos computacionales me ayudan a examinar cómo se desarrollan las ideas entre canciones y álbumes. También ayudo a equipos de ingeniería a evaluar sus propios sistemas y a decidir qué cambiar. Elige el camino que se ajuste a lo que quieres hacer.
 
-La mayoría de los ensayos están por ahora en inglés. Los que ya tienen versión en español aparecen en [Escritos](/es/post/).
+La mayoría de los ensayos están por ahora en inglés. Los que ya tienen versión en español aparecen en el [Archivo](/es/post/).
 
 ## Entender una pregunta
 
@@ -32,9 +32,9 @@ Si necesitas investigar la recuperación, la memoria o las respuestas sin respal
 
 ## Recorre el archivo
 
-- [Ingeniería de IA](/es/ai-engineering/): evaluación, prompts, infraestructura y sistemas en producción.
-- [Investigación musical](/es/music-analysis/): narrativa, letras multilingües e interpretación computacional.
-- [Edge y agentes](/es/edge-agentic-ai/): inferencia y restricciones en dispositivos pequeños.
+- [Arcos argumentales y embeddings](/es/narrative-arcs/): narrativa, letras multilingües e interpretación computacional.
+- [Ingeniería de software de IA](/es/ai-engineering/): evaluación, prompts, infraestructura y sistemas en producción.
+- [Edge AI y Raspberry Pi](/es/edge-ai/): inferencia y restricciones en dispositivos pequeños.
 - [Todos los escritos](/es/post/): el archivo completo.
 
-[Recibe los nuevos ensayos por correo](/es/follow/) o sigue el [feed RSS en español](/es/index.xml).
+Para enterarte de los nuevos ensayos, usa el [feed RSS en español](/es/index.xml) o mira [otras formas de seguir el blog](/es/follow/).

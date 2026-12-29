@@ -1,0 +1,16 @@
+{{- /* One essay in a list. Context: "page", optional "line" (shows its label),
+       optional "summary" (default true), "heading" (default h3). */ -}}
+{{- $foreign := ne .page.Lang site.Language.Lang }}
+{{- $h := .heading | default "h3" }}
+<article class="list-row"{{ with .line }} data-line="{{ . }}"{{ end }}>
+  <p class="list-meta">
+    <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date | time.Format ":date_medium" }}</time>
+    <span>{{ .page.ReadingTime }} min</span>
+    <span>{{ partial "essay_langs.html" .page }}</span>
+    {{- with .line }}{{ partial "lines/tag.html" (dict "line" .) }}{{ end }}
+  </p>
+  {{ printf "<%s>" $h | safeHTML }}<a href="{{ .page.RelPermalink }}"{{ if $foreign }} hreflang="{{ .page.Lang }}" lang="{{ .page.Lang }}"{{ end }}>{{ .page.Title | markdownify }}</a>{{ printf "</%s>" $h | safeHTML }}
+  {{- if ne .summary false }}
+  <p{{ if $foreign }} lang="{{ .page.Lang }}"{{ end }}>{{ partial "essay_summary.html" .page }}</p>
+  {{- end }}
+</article>

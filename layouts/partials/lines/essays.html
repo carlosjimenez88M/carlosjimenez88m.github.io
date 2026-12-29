@@ -1,0 +1,20 @@
+{{- /* Every essay, newest first, as this language's readers should see it: the
+       translation when there is one, otherwise the original. Each item is a
+       dict "page" "line" "bridge" "next". */ -}}
+{{- $lang := site.Language.Lang }}
+{{- $pages := where site.RegularPages "Type" "post" }}
+{{- range hugo.Sites }}
+  {{- if ne .Language.Lang $lang }}
+    {{- range where .RegularPages "Type" "post" }}
+      {{- $here := false }}
+      {{- range .Translations }}{{ if eq .Lang $lang }}{{ $here = true }}{{ end }}{{ end }}
+      {{- if and (not $here) (ne $lang hugo.Sites.Default.Language.Lang) }}{{ $pages = $pages | append . }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $items := slice }}
+{{- range sort $pages "Date" "desc" }}
+  {{- $l := partialCached "lines/get.html" . .Path .Lang }}
+  {{- $items = $items | append (dict "page" . "line" $l.line "bridge" $l.bridge "next" $l.next) }}
+{{- end }}
+{{- return $items }}
