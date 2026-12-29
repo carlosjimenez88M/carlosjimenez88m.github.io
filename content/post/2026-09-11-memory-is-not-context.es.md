@@ -5,7 +5,7 @@ lastmod: 2026-09-11T11:02:07-05:00
 title: "La memoria no es contexto: presupuestos de tokens, relaciones narrativas y economía de los agentes"
 description: "Optimizar el contexto no es optimizar el agente: un estudio crítico de cuatro álbumes sobre recuperación, fallos del verificador y contabilidad de trayectorias completas con LangGraph y MLflow."
 categories: ["Engineering", "Music Analysis"]
-tags: ["langgraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
+tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
 draft: false
 images: ["/img/social/memory-is-not-context.png"]
 socialImageAlt: "Un contexto final más pequeño puede ocultar una secuencia más cara de llamadas a modelos"

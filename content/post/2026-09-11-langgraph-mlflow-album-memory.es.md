@@ -4,7 +4,7 @@ date: 2026-09-11T00:00:00-05:00
 title: "¿Qué debería recordar un agente? Narrativas de álbumes con LangGraph y MLflow"
 description: "Un estudio empírico sobre memoria acotada, evidencia distante en las letras y uso de tokens en cuatro álbumes."
 categories: ["Engineering", "Music Analysis"]
-tags: ["langgraph", "mlflow", "memory", "narrative", "music", "evaluation"]
+tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "Un relato fluido sobre un álbum puede perder la evidencia que conecta su comienzo con su final"

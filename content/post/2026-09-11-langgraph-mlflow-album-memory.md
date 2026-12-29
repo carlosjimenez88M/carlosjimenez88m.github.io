@@ -4,7 +4,7 @@ date: 2026-09-11T00:00:00-05:00
 title: "What Should an Agent Remember? Album Narratives with LangGraph and MLflow"
 description: "An empirical study of bounded memory, distant lyrical evidence, and token use across four albums."
 categories: ["Engineering", "Music Analysis"]
-tags: ["langgraph", "mlflow", "memory", "narrative", "music", "evaluation"]
+tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "A fluent account of an album can lose the evidence connecting its beginning and ending"
