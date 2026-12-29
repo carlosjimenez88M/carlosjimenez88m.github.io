@@ -2,18 +2,22 @@
 translationKey: "mlops-anatomy-1"
 title: "Anatomía de un Pipeline MLOps - Parte 1: Pipeline y Orquestación"
 date: 2026-01-13
+lastmod: 2026-12-29
 draft: false
 tags: ["mlops", "machine-learning", "python", "gcp", "mlflow", "wandb"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
 description: "Parte 1: Filosofía, arquitectura del proyecto y orquestación con Hydra + MLflow. Steps de preprocessing, feature engineering, hyperparameter tuning y model registry."
 series: ["Anatomía de un Pipeline MLOps"]
+editorialNote:
+  date: "29 de diciembre de 2026"
+  text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases. Desde entonces todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva."
 readerGuide:
   summary: "Un pipeline de siete pasos recuerda el orden que un notebook olvida, y cada paso deja por escrito lo que decidió. Gradient boosting ganó la comparación, con un MAPE de 16,98 %, y en enero se registró un random forest, con 20,40 %, sin que el sweep leyera al ganador. En febrero el orquestador empezó a leerlo, y el siguiente sweep llegó a 16,55 %."
   scope: "Un solo proyecto, con el dataset público de viviendas de California y el repositorio como estaba en febrero de 2026 (commit 22f75b5). Las métricas de los sweeps son algo optimistas, porque sus hiperparámetros se eligieron mirando el test. El API y los tests se tratan en las otras dos partes."
 ---
 
-> **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: Deployment →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)
+> **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: del precio a los datos →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)
 
 Este pipeline comparó cinco algoritmos para predecir el valor mediano de las viviendas de un distrito, y ganó gradient boosting, con un error porcentual absoluto medio (MAPE) de 16,98 %. El modelo que quedó en el registro, en enero, es un random forest, y el suyo es de 20,40 %.
 
@@ -35,13 +39,13 @@ En esta:
 - [Step 06: qué modelo ganó y cuál se registró](#step-06)
 - [Step 07: lo que contesta un registro de modelos](#step-07)
 
-En la [Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/):
+En la [Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/):
 
-- [CI/CD con GitHub Actions](/es/post/anatomia-pipeline-mlops-parte-2/#github-actions)
-- [Qué se gana al convertir un notebook en pipeline](/es/post/anatomia-pipeline-mlops-parte-2/#mlops-value-proposition)
-- [Qué hace W&B y qué hace MLflow](/es/post/anatomia-pipeline-mlops-parte-2/#wandb-vs-mlflow)
-- [Docker y MLflow](/es/post/anatomia-pipeline-mlops-parte-2/#docker-mlflow)
-- [La arquitectura del API con FastAPI](/es/post/anatomia-pipeline-mlops-parte-2/#api-architecture)
+- [Lo que GitHub Actions no comprueba](/es/post/anatomia-pipeline-mlops-parte-2/#github-actions)
+- [Cómo ir de un precio a sus datos](/es/post/anatomia-pipeline-mlops-parte-2/#mlops-value-proposition)
+- [Por qué todo quedó en MLflow](/es/post/anatomia-pipeline-mlops-parte-2/#wandb-vs-mlflow)
+- [Un servidor de MLflow y un solo `uv.lock`](/es/post/anatomia-pipeline-mlops-parte-2/#docker-mlflow)
+- [El API que sirve el modelo](/es/post/anatomia-pipeline-mlops-parte-2/#api-architecture)
 
 En la [Parte 3: Producción](/es/post/anatomia-pipeline-mlops-parte-3/):
 
@@ -1686,7 +1690,7 @@ python src/model/07_registration/main.py --params_file=best_params.yaml
 
 Para correrlos de verdad, pídeselos a `main.py`, que pone los argumentos y le pasa el ganador al Step 06: `python main.py main.execute_steps='["05_model_selection","06_sweep","07_registration"]'`.
 
-La versión queda registrada con el alias `staging`. Promoverla es un paso aparte. El repositorio tiene `scripts/promote_model.py`, que puede exigir antes unas métricas mínimas (la Parte 2 lo muestra con límites), y también puedes mover el alias desde la interfaz o con el cliente:
+La versión queda registrada con el alias `staging`. Promoverla es un paso aparte. El repositorio tiene `scripts/promote_model.py`, que puede exigir antes unas métricas mínimas (la Parte 2 comenta sus límites), y también puedes mover el alias desde la interfaz o con el cliente:
 
 ```python
 from mlflow.tracking import MlflowClient
@@ -1706,4 +1710,4 @@ Yo haría con todos los relevos lo que el repositorio ya hizo con el primero. El
 
 Eso tiene un precio. Los pasos quedan menos sueltos: si el Step 06 no puede leer el archivo del 05, vuelve al random forest de `config.yaml`, y solo lo avisa una línea en la consola. Y un ganador viejo se lee igual que uno nuevo: si cambias las features y no repites la comparación, el sweep va a obedecer a una decisión que ya caducó. A cambio, cuando alguien encuentre un random forest donde había ganado otro algoritmo, podrá leer por qué.
 
-La [Parte 2: Deployment e Infraestructura](/es/post/anatomia-pipeline-mlops-parte-2/) pone estos pasos a correr en GitHub Actions, reparte el trabajo entre W&B y MLflow y mete el API en Docker. Para ver los demás posts, vuelve al [inicio](/es/post/).
+La [Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/) parte de una respuesta del API y vuelve hasta el modelo, la búsqueda y los datos. Para ver los demás posts, vuelve al [inicio](/es/post/).

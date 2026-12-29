@@ -18,6 +18,10 @@ This publication brings interpretation and experiments together. A musical readi
 
 The [experiment index](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
+## December 29, 2026 — MLOps Pipeline, Part 2
+
+[Part 2](/post/anatomia-pipeline-mlops-part-2-en/) of the series was rewritten after a new run of the seven steps. The project no longer uses Weights & Biases, and the API's preprocessing error is fixed. The tuned model's MAPE is now 16.64%, against 16.55% in February. The earlier figure came from a search that chose its winner on the test data; the new search uses cross-validation on the training data. The algorithm is still chosen on the test data, so the new figure remains somewhat optimistic. Parts 1 and 3 keep the February results, with a note.
+
 ## December 29, 2026 — English and Spanish Versions Compared
 
 Every pair of pages was read side by side, except Part 2 of the MLOps series, and disputed figures were checked against the saved data. No experiment was rerun. Most changes bring one translation back in line with the other. These correct something both versions said:

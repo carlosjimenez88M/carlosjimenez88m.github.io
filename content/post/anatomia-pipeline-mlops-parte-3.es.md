@@ -2,18 +2,22 @@
 translationKey: "mlops-anatomy-3"
 title: "Anatomía de un Pipeline MLOps - Parte 3: Testing, Training/Serving Skew y Preparación para Producción"
 date: 2026-01-13
+lastmod: 2026-12-29
 draft: false
 tags: ["mlops", "testing", "production", "data-drift", "monitoring"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
 description: "Parte 3: Selección de modelos, testing, training/serving skew medido y corregido, data drift, monitoreo del modelo y checklist de producción."
 series: ["Anatomía de un Pipeline MLOps"]
+editorialNote:
+  date: "29 de diciembre de 2026"
+  text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases y el error del API sin corregir. Desde entonces todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva."
 readerGuide:
   summary: "En este proyecto, dos corridas guardadas con algoritmos distintos se llevan 3,4 puntos de MAPE, y que el API prepare los datos de otra manera que el entrenamiento cuesta casi 87. De ahí sale una prueba de paridad que va antes de discutir qué modelo es mejor, y desde ahí se miran los tests, la selección de modelos y el monitoreo."
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real. Las cifras vienen de la corrida guardada y de mediciones locales que la reproducen. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), con el error en su API, y los umbrales de alerta son puntos de partida que dependen de tu aplicación."
 ---
 
-> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
+> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
 
 El RandomForest que este proyecto registró en enero de 2026 se equivoca, en promedio, en un 20,40 % del valor que tiene que predecir. GradientBoosting, que también se probó, se equivoca en un 16,98 %. Entre las dos corridas guardadas hay 3,4 puntos de MAPE (el error porcentual absoluto medio). Ahora toma ese mismo RandomForest y pásale el test set tal como lo prepara el API que lo sirve. El error sube a 107,01 %.
 
@@ -1343,11 +1347,11 @@ Con la prueba puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a
 
 ## Navegación
 
-**[← Parte 2: Deployment e Infraestructura](/es/post/anatomia-pipeline-mlops-parte-2/)** | **[← Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)**
+**[← Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/)** | **[← Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)**
 
 **Serie completa:**
 1. [Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)
-2. [Parte 2: Deployment e Infraestructura](/es/post/anatomia-pipeline-mlops-parte-2/)
+2. [Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/)
 3. Parte 3: Testing, Training/Serving Skew y Preparación para Producción (actual)
 
 **Repositorio:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)

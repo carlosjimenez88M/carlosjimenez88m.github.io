@@ -19,10 +19,10 @@ Start with [Artifacts and Pipelines in MLOps with MLflow Projects](/post/artifac
 
 ## You have the steps and need them to become a system
 
-The *Anatomy of an MLOps Pipeline* series takes a housing price model from downloading the data to serving predictions. It assumes you already know how to train models, it's long, and it describes the repository as it was in February 2026. Read it in order the first time:
+The *Anatomy of an MLOps Pipeline* series takes a housing price model from downloading the data to serving predictions. It assumes you already know how to train models, it's long, and Parts 1 and 3 describe the repository as it was in February 2026. Read it in order the first time:
 
 1. [Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/). Seven steps, each in its own folder, and what they leave in writing: how missing data was filled in, which model won, and which one was registered.
-2. [Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/). GitHub Actions, Docker, FastAPI, and how the work is divided between Weights & Biases and MLflow.
+2. [Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/). How to get from an API response back to the model, the search, and the data, with a run from December 2026.
 3. [Part 3: Testing, Serving Skew, and Production Readiness](/post/anatomia-pipeline-mlops-part-3-en/). Where the 107.01% comes from, how it gets back down to 20.40%, and which test would have caught it.
 
 If you already have a model behind an API, go straight to Part 3 and compare how you prepare the data in training with how you prepare it when you serve.
