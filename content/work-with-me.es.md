@@ -50,13 +50,13 @@ process:
     text: "Revisamos juntos los hallazgos, separamos la evidencia de la incertidumbre e identificamos qué cambio o experimento merece la atención de tu equipo."
 selectedWork:
   - label: "Memoria y evaluación"
-    title: "Memory Is Not Context (en inglés)"
+    title: "La memoria no es contexto"
     text: "Un caso de investigación sobre contabilidad de recursos, estrategias de memoria y un verificador que también puede equivocarse."
-    url: "/post/2026-09-11-memory-is-not-context/"
+    url: "/es/post/2026-09-11-memory-is-not-context/"
   - label: "Recuperación y evidencia"
-    title: "Four Tests Before You Trust a Retriever (en inglés)"
+    title: "Cuatro pruebas antes de confiar en un retriever"
     text: "Cuatro pruebas, derivadas de dos estudios, que detectan fallas de recuperación que un puntaje promedio esconde."
-    url: "/post/2026-12-22-four-tests-before-trusting-a-retriever/"
+    url: "/es/post/2026-12-22-four-tests-before-trusting-a-retriever/"
 faq:
   - question: "¿Cómo se acuerda el precio?"
     answer: "Cotizo cada proyecto después de definir la pregunta, el alcance, los entregables y los accesos necesarios. Acordamos el precio antes de empezar; el diagnóstico, la revisión de arquitectura y la asesoría continua tienen alcances propios."
@@ -74,6 +74,6 @@ contactText: "Cuéntame sobre tu sistema, un ejemplo del problema y lo que neces
 
 Mi [investigación musical independiente](/es/narrative-arcs/) explora cómo las ideas vuelven y cambian entre canciones, álbumes y la discografía de una banda. Uso embeddings y NLP para estudiar las relaciones entre letras, y vuelvo a la escucha y a la lectura atenta para examinar qué significan esas relaciones.
 
-Estas preguntas dan forma a mis [experimentos sobre representación, memoria y verificación](/experiments/) (en inglés). ¿Qué conserva una representación? ¿Qué detalle debe recuperar un sistema para sostener una interpretación? ¿Dónde una lectura segura va más allá de la evidencia?
+Estas preguntas dan forma a mis [experimentos sobre representación, memoria y verificación](/es/experiments/). ¿Qué conserva una representación? ¿Qué detalle debe recuperar un sistema para sostener una interpretación? ¿Dónde una lectura segura va más allá de la evidencia?
 
 El trabajo público enlazado aquí son estudios de investigación y ejemplos educativos, con sus propios métodos y limitaciones. No son resultados de clientes. Aplicar un hallazgo a tu sistema requiere su propia evaluación.
