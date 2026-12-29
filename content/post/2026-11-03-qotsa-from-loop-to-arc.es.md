@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
 lastmod: 2026-12-29
 title: "Cuando el estribillo desaparece: qué miden los embeddings en 25 años de Queens of the Stone Age"
-description: "En 88 letras de Queens of the Stone Age, seis representaciones del texto registran la caída del estribillo, mientras una métrica simétrica de deriva no puede probar dirección. Una prueba de 210 ítems con roles, orden y condición invertidos separa después qué conservan cuatro bi-encoders y dos rerankers locales."
+description: "En 88 letras de Queens of the Stone Age, los embeddings registran que el estribillo se va. La medida que usé para saber si las canciones avanzan, en cambio, da el mismo número cuando se leen al revés."
 categories: ["Engineering", "Music Analysis"]
 tags: ["embeddings", "RAG", "evaluation", "lyrics", "narrative", "PCA", "OpenAI", "rerankers"]
 draft: false
