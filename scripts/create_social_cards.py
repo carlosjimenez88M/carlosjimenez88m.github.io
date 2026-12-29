@@ -31,6 +31,7 @@ def main():
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
         "aquamosh": ("MUSIC · MULTILINGUAL RETRIEVAL", ["When lyrics", "change language."], "An exploratory embedding study of Aquamosh."),
+        "qotsa-loop-to-arc": ("EMBEDDINGS · EVALUATION · RAG", ["When the refrain drops out:", "what embeddings measure"], "Queens of the Stone Age · 88 lyrics · 210 relational pairs"),
     }
     for name, (label, lines, subtitle) in cards.items():
         image = Image.new("RGB", (1200, 630), "#f6f4ee")

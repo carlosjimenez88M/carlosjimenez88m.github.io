@@ -12,7 +12,7 @@ That is one of the three lines of this blog. I write about the engineering neede
 
 ## Suggested starting points
 
-- [More Dimensions, Same Blind Spot](/post/2026-11-03-qotsa-from-loop-to-arc/): what embeddings preserve and lose, and why a retriever can miss the passages a claim needs.
+- [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/): auditing vector metrics across 25 years of Queens of the Stone Age and testing local bi-encoders and rerankers on 210 flipped-relation items.
 - [A Statistical Framework for Luck in AI Evaluation](/post/statistical-luck-ai-evaluation/): pass@k, sampling units, and separating a favorable run from a real improvement.
 - [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) — distinguish the final prompt from the complete agent trajectory, and verifier acceptance from independently supported answers.
 - [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) — version prompts, evaluate changes, inspect traces, and make controlled releases.

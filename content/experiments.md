@@ -30,15 +30,15 @@ The study follows complete trajectories as well as final context. It includes fa
 
 The review packet runs locally in the browser and lets you download your ratings. It does not submit them to me. The proposed Part III routing and budget experiments have not been executed.
 
-## What do embeddings miss in a band's evolution?
+## What do embeddings measure when a song stops repeating?
 
-**Question:** Across 25 years of Queens of the Stone Age, do lyrics move from circling to advancing, and can embeddings detect that movement?
+**Question:** Across 25 years of Queens of the Stone Age, what do vector representations actually capture, and what survives when roles, order, and condition are tested directly?
 
-**Status:** Exploratory study of eight studio albums (1998–2023), 88 lyrics, and 513 stanzas. Two automated readers (κ = 0.34 for "has an arc"), six text representations, and OpenAI embeddings at four dimensions each. Periods and the subtopic rubric were defined after exploring the corpus. Lyrics only; no human annotation yet. Estimated provider charges: USD 3.61.
+**Status:** Exploratory catalog study of eight studio albums (1998–2023), 88 lyrics, and 513 stanzas (two automated readers, κ = 0.34 for "has an arc"; six text representations; OpenAI embeddings at four dimensions; pre-registered directional-axis checks and Benjamini–Hochberg FDR adjustments), paired with a 210-item (840-comparison) synthetic English relational benchmark scored on four local bi-encoders, two local cross-encoder rerankers, and post-hoc frozen-embedding probes. Lyrics only; no human annotation yet. Original provider charges: USD 3.61; all local follow-up runs USD 0.00.
 
-The most solid result is modest: every representation detects the refrain disappearing. None detects the direction a song takes, and 256 dimensions behave like 3,072. The public files contain identifiers, derived metrics, labels, and low-dimensional coordinates; lyrics and raw provider responses are not published.
+The firmest catalog result is formal: novelty rises in all six representations and recurrence falls in five of six, tracking the refrain disappearing. The original drift metric is symmetric under order reversal and cannot test direction; on fixed axes, only "Fortress" survives FDR. On the 210 synthetic items (word overlap and surface position both at 0.500), local bi-encoders score 0.538 to 0.671 (near chance on order, barely helped by post-hoc probes), `BAAI/bge-reranker-v2-m3` reaches 0.826, and `ms-marco-MiniLM-L-6-v2` stays at 0.556. Public files contain identifiers, derived metrics, labels, and low-dimensional coordinates; no lyrics or raw provider outputs are published.
 
-[Read the study](/post/2026-11-03-qotsa-from-loop-to-arc/) · [Album-level arcs and controls (JSON)](/research/qotsa-evolution/arc-development.json) · [Stanza trajectories (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Topic time series (JSON)](/research/qotsa-evolution/topics-timeline.json)
+[Read the study](/post/2026-11-03-qotsa-from-loop-to-arc/) · [Album-level arcs and controls (JSON)](/research/qotsa-evolution/arc-development.json) · [Stanza trajectories (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Topic time series (JSON)](/research/qotsa-evolution/topics-timeline.json) · [Directional axes & FDR (JSON)](/research/qotsa-evolution/directional-axis-and-fdr.json) · [210-item relational benchmark (JSON)](/research/qotsa-evolution/relational-benchmark-results.json) · [Post-hoc embedding probes (JSON)](/research/qotsa-evolution/relational-probe-results.json)
 
 ## When a motif returns, does its meaning return?
 
