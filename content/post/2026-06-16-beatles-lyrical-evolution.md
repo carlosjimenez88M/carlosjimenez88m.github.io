@@ -20,7 +20,7 @@ readerGuide:
 
 This study traces the lyrical evolution of the Beatles across four albums — **Rubber Soul (1965)**, **Revolver (1966)**, **Sgt. Pepper's Lonely Hearts Club Band (1967)** and **Abbey Road (1969)** — using a pipeline of LLM-driven topic modeling (BERTopic), a vector database (OpenAI `text-embedding-3-large` indexed in ChromaDB), embedding geometry, and graph theory. The study puts a falsifiable question to the **canonical critical narrative** — that the Beatles moved through four discrete stylistic eras — by testing whether the albums occupy *separable* territories in lyrical-semantic space.
 
-**Core Finding (data-driven, falsifiable):** The four albums are **statistically detectable but practically inseparable** in lyrical-semantic space. A silhouette of album labels over song embeddings is ≈ 0 (−0.011) yet significantly above a shuffled null (null μ = −0.024, p = 0.004); the modularity of the album partition on the song-similarity graph is Q = 0.060 — again above chance (null μ = −0.017, p = 0.007) but near-zero in absolute terms. Against this, **Louvain community detection finds a real cross-cutting structure at Q = 0.348** that does **not** respect album boundaries (community-vs-album ARI = 0.090, NMI = 0.208; 69% of edges connect songs from different albums). The only monotonic signal is **lexical**: pooled per album, type-token ratio rises 0.156 → 0.236 (r = +0.93 vs release order) and the hapax ratio 0.364 → 0.538 (r = +0.95). But this is an **aggregation effect** — at the song level (n = 58, length-controlled OLS) the trend dissolves (β_order p = 0.15 for hapax, p = 0.88 for TTR). The evolution is real, but it is a **single semantic register slowly diffusing**, not a sequence of separable thematic eras.
+**Core Finding (data-driven, falsifiable):** The four albums are **statistically detectable but practically inseparable** in lyrical-semantic space. A silhouette of album labels over song embeddings is ≈ 0 (−0.011) yet significantly above a shuffled null (null μ = −0.024, p = 0.004 over 1,000 permutations); the modularity of the album partition on the song-similarity graph is Q = 0.060 — again above chance (null μ = −0.017, p = 0.007) but near-zero in absolute terms. Against this, **Louvain community detection finds a real cross-cutting structure at Q = 0.348** that does **not** respect album boundaries (community-vs-album ARI = 0.090, NMI = 0.208; 69% of edges connect songs from different albums). The only monotonic signal is **lexical**: pooled per album, type-token ratio rises 0.156 → 0.235 (r = +0.93 vs release order) and the hapax ratio 0.364 → 0.538 (r = +0.95). But this is an **aggregation effect** — at the song level (n = 58, length-controlled OLS) the trend dissolves (β_order p = 0.15 for hapax, p = 0.88 for TTR). The evolution is real, but it is a **single semantic register slowly diffusing**, not a sequence of separable thematic eras.
 
 ---
 
@@ -29,7 +29,7 @@ This study traces the lyrical evolution of the Beatles across four albums — **
 - **Topic modeling per album** (BERTopic over a shared topic space, OpenAI-embedding backend, `gpt-4o-mini` labels) is the descriptive entry point — but **thematic concentration does not trend monotonically** (Sgt. Pepper's is the *most* topically diverse, Abbey Road the *most* concentrated). The evolution does not live in the topic mix.
 - **Vector database + embedding geometry**: songs embedded with `text-embedding-3-large` (3072-dim), indexed in ChromaDB. *Drive My Car* — the opener of the earliest album — has its nearest neighbours in *later* albums. Album membership is not what organizes the space.
 - **Albums are detectable but not separable**: silhouette ≈ 0 (p = 0.004), album-partition graph modularity Q = 0.06 (p = 0.007). Real, but negligible.
-- **Graph theory (the centrepiece)**: a song-similarity network with Louvain communities at Q = 0.35 that **cut across albums** (ARI = 0.09). The structure that exists is a *soft* early (Rubber Soul + Revolver) vs late (Sgt. Pepper's + Abbey Road) gradient, with **bridge songs** — *A Day in the Life* and *Got to Get You into My Life* — holding the catalogue together by betweenness centrality.
+- **Graph theory (the centrepiece)**: a song-similarity network with Louvain communities at Q = 0.35 that **cut across albums** (ARI = 0.09). The structure that exists is a *soft* early (Rubber Soul + Revolver) vs late (Sgt. Pepper's + Abbey Road) gradient, and most edges join songs from different albums. Which songs act as **bridges** depends on the embedding model: *A Day in the Life* and *Got to Get You into My Life* lead under OpenAI's, but not under the other two.
 - **Lexical diversification is real per album (r > 0.93) but not per song (p > 0.14)** — later albums *reuse fewer words across their songs*; diffusion, not enrichment.
 - **The arc**: Sgt. Pepper's is the only album with genuine internal cohesion (concept-album geometry); Abbey Road is the most internally fragmented (the medley as a patchwork).
 
@@ -47,7 +47,7 @@ The design is **confirmatory, not exploratory**: the hypothesis under test is th
 
 The received story of the Beatles is one of dramatic evolution: the folk-rock introspection of *Rubber Soul*, the studio experimentation of *Revolver*, the psychedelic concept-album peak of *Sgt. Pepper's*, the mature synthesis of *Abbey Road*. That story is true at the level of production, arrangement and cultural reception. The question this post asks is narrower and testable: **does that evolution show up in the lyrics, as semantic structure that separates the albums?**
 
-This matters beyond Beatles fandom. It is a clean test of what distributional embeddings *can* and *cannot* see in a famously evolving body of text — the same epistemic question that runs through this series ([Beatles vs. Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd); [Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy)). If even the Beatles' canonical "evolution" is, at the lyrical-semantic level, a slow diffusion within one register rather than a march between separable worlds, that is a substantive finding about both the music and the measuring instrument.
+This matters beyond Beatles fandom. It is a clean test of what distributional embeddings *can* and *cannot* see in a famously evolving body of text — the same epistemic question that runs through this series ([Beatles vs. Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/); [Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy/)). If even the Beatles' canonical "evolution" is, at the lyrical-semantic level, a slow diffusion within one register rather than a march between separable worlds, that is a substantive finding about both the music and the measuring instrument.
 
 ---
 
@@ -104,7 +104,7 @@ Nearest neighbours of 'Drive My Car' (Rubber Soul):
 
 Album membership is not what organizes the space. The rest of the post quantifies that.
 
-> **Engineering note.** Under this environment's NumPy 2.4, `numba` (and therefore UMAP) is unavailable, so BERTopic runs on a scikit-learn **PCA + HDBSCAN** backend and all 2-D projections use scikit-learn t-SNE/PCA. All LLM work uses OpenAI (`gpt-4o-mini`); the Gemini key was non-functional.
+> **Engineering note.** Under this environment's NumPy 2.4, `numba` (and therefore UMAP) is unavailable, so BERTopic runs on a scikit-learn **PCA + HDBSCAN** backend and all 2-D projections use scikit-learn t-SNE/PCA. Topic labels come from OpenAI's `gpt-4o-mini`; Gemini appears only as an embedding model, in the replication of §4.
 
 ---
 
@@ -112,20 +112,20 @@ Album membership is not what organizes the space. The rest of the post quantifie
 
 The albums are small (~400–540 lines), so per-album HDBSCAN is unstable. We fit **one** BERTopic model over all 1,866 lines using the precomputed OpenAI embeddings — a **shared topic vocabulary** in which the albums are directly comparable — then read each album's distribution over the shared topics. Topics are auto-labelled by `gpt-4o-mini` from their top words and exemplar lines.
 
-The resulting topic landscape is legible: *Ambition and Heartbreak*, *Sgt. Pepper's Band*, *dreamlike imagery* (Lucy in the Sky), *yellow submarine*, *Doctor theme*, *violence and desperation* (Maxwell's Silver Hammer / Run for Your Life), *Morning greetings*, *unity and togetherness* (Come Together). On a corpus this small, ~57% of lines fall to HDBSCAN's outlier bucket and are kept *out* of the per-album profile rather than force-assigned into a single generic mega-topic.
+The resulting topic landscape is legible: *Ambition and Heartbreak*, *Sgt. Pepper's Band*, *dreamlike imagery* (Lucy in the Sky), *yellow submarine*, *Doctor theme*, *Morning greetings* (Good Morning Good Morning). The labels are a model's guess and deserve suspicion: *violence and desperation* and *unity and togetherness* are both made only of lines from *Come Together*. On a corpus this small, ~57% of lines fall to HDBSCAN's outlier bucket and are kept *out* of the per-album profile. That does not remove the generic mega-topic: one broad topic, labelled *Ambition and Heartbreak*, holds 303 of the 805 clustered lines and is the top topic of all four albums, with 33% to 43% of their clustered lines.
 
 ![Topic modeling per album](/tidytuesday/2026-06-16-beatles-evolution/fig1_topic_profile.png)
 
 **Per-album thematic concentration (normalized topic entropy over clustered lines):**
 
-| Album | Topics present | Top-topic share | Topic entropy (0–1) |
+| Album | Topics present | Top-topic share (same topic in all four) | Topic entropy (0–1) |
 |---|---|---|---|
 | Rubber Soul | 14 | 0.346 | 0.795 |
 | Revolver | 13 | 0.420 | 0.766 |
 | **Sgt. Pepper's** | 17 | 0.330 | **0.822** (most diverse) |
 | **Abbey Road** | 19 | 0.429 | **0.719** (most concentrated) |
 
-**Key finding (NEGATIVE, and instructive):** thematic concentration **does not trend monotonically** with time. If the "increasing complexity" intuition were a topic-distribution fact, entropy would climb toward Abbey Road. Instead Sgt. Pepper's is the most topically *diverse* and Abbey Road the most *concentrated* — the latter because the Side-B medley repeats a handful of motifs (*"carry that weight"*, *"love you"*). **Topic modeling tells us the evolution does not live in the topic mix.** This is exactly the limitation flagged in the [Aquamosh post](/post/2026-05-20-aquamosh-quadrilingual-anatomy): topic models need large corpora; 13–19 songs cannot yield a stable thematic trajectory. So we move to geometry.
+**Key finding (NEGATIVE, and instructive):** thematic concentration **does not trend monotonically** with time. If the "increasing complexity" intuition were a topic-distribution fact, entropy would climb toward Abbey Road. Instead Sgt. Pepper's is the most topically *diverse* and Abbey Road the most *concentrated* — the latter because 43% of its clustered lines fall in that one broad topic, spread over 14 of its songs. **Topic modeling tells us the evolution does not live in the topic mix.** It is also a weak instrument here: with 13–17 songs per album and most lines unassigned, it cannot yield a stable thematic trajectory. So we move to geometry.
 
 ---
 
@@ -142,7 +142,7 @@ Far more robust than topic modeling on this corpus. Per album, in chronological 
 
 Two things jump out.
 
-**(a) Lexical richness rises monotonically — at the album level.** Type-token ratio climbs 0.156 → 0.208 → 0.231 → 0.236 (Pearson r = **+0.93** vs release order); the hapax ratio (share of words used exactly once) climbs 0.364 → 0.411 → 0.531 → 0.538 (r = **+0.95**). Pooled per album, the Beatles' vocabulary becomes steadily richer and less repetitive.
+**(a) Lexical richness rises monotonically — at the album level.** Type-token ratio climbs 0.156 → 0.208 → 0.231 → 0.235 (Pearson r = **+0.93** vs release order); the hapax ratio (share of words used exactly once) climbs 0.364 → 0.411 → 0.531 → 0.538 (r = **+0.95**). Pooled per album, the Beatles' vocabulary becomes steadily richer and less repetitive.
 
 **(b) Album cohesion is *not* monotonic — it is a Sgt. Pepper's spike.** Sgt. Pepper's has the highest internal cohesion (0.481) *and* the highest nearest-neighbour purity (0.615): its songs are each other's nearest neighbours far more than chance — **the geometry of a concept album**. Abbey Road has the *lowest* purity (0.118): only ~1 in 9 of its songs has its nearest neighbour on the same record — **the most internally heterogeneous album**, exactly as a medley of stylistic fragments should be.
 
@@ -162,7 +162,7 @@ The albums **do not occupy distinct territories** — the colours interleave. Th
 
 ## 3 · Graph Theory — The Song-Similarity Network (Centrepiece)
 
-We build a graph: nodes = 58 songs, edges = mutual-kNN (k=5) semantic similarity, edge weight = cosine. The graph is connected (one component, density 0.14, 231 edges). We then run **Louvain community detection** and compare its modularity to the album partition.
+We build a graph: nodes = 58 songs, edges = union kNN (k=5), edge weight = cosine. Two songs are joined when **either** one is among the other's five nearest neighbours; a mutual graph, which requires both, would keep only 59 of these edges. The graph is connected (one component, density 0.14, 231 edges). We then run **Louvain community detection** and compare its modularity to the album partition.
 
 ```python
 G = build_knn_graph(cosine_similarity(song_emb), songs, k=5)
@@ -189,7 +189,7 @@ The community composition reveals what little structure exists: it is a **soft e
 
 > **Interactive version (the Jay-Alammar-style centrepiece):** [`beatles_song_graph.html`](/tidytuesday/2026-06-16-beatles-evolution/beatles_song_graph.html) — every song is a node you can hover (title, album, community, betweenness); size encodes bridge role; colour encodes Louvain community.
 
-The **bridge songs** — highest betweenness centrality, the connective tissue of the catalogue — are revealing:
+The **bridge songs** are the ones with the highest betweenness centrality. This is the ranking under `text-embedding-3-large`; with the two models of §4 it changes:
 
 | Song | Album | Betweenness | Cross-album edge ratio |
 |---|---|---|---|
@@ -200,19 +200,19 @@ The **bridge songs** — highest betweenness centrality, the connective tissue o
 | With a Little Help from My Friends | Sgt. Pepper's | 0.054 | 0.64 |
 | You Never Give Me Your Money | Abbey Road | 0.048 | 0.73 |
 
-*A Day in the Life* and *Got to Get You into My Life* are the two songs that hold the four-album graph together — each routes most of its connections to *other* albums. There is a pleasing musicological reading here: *A Day in the Life* is itself a collage of two unrelated fragments (Lennon's news-report verses, McCartney's "woke up, got out of bed" middle), and *Got to Get You into My Life* is a soul/Motown pastiche that points forward to the band's later eclecticism. The graph's most central songs are its most stylistically promiscuous ones.
+*A Day in the Life* and *Got to Get You into My Life* are the two songs that hold this version of the graph together — each routes most of its connections to *other* albums. There is a pleasing musicological reading here: *A Day in the Life* is itself a collage of two unrelated fragments (Lennon's news-report verses, McCartney's "Woke up, fell out of bed" middle), and *Got to Get You into My Life* is a soul/Motown pastiche that points forward to the band's later eclecticism. In this graph, the two most central songs are also two of the most stylistically promiscuous. That is a reading of one model's ranking, not a property of the catalogue.
 
-### The bridges, humanized: betweenness as the signature of a collective brain
+### The bridges, humanized: a reading of the OpenAI graph
 
-Betweenness centrality rewards a song not for having many neighbours but for *sitting between worlds* — for lying on the shortest paths the rest of the catalogue must travel. That the two highest-betweenness songs are *Got to Get You into My Life* (1966) and *A Day in the Life* (1967) is not a quirk of the metric; it is the algorithm recovering, blind to rock history, the two pieces musicology already names as the hinges of the band's turn from consumer pop to introspective art.
+Betweenness centrality rewards a song not for having many neighbours but for *sitting between worlds* — for lying on the shortest paths the rest of the catalogue must travel. That the two highest-betweenness songs are *Got to Get You into My Life* (1966) and *A Day in the Life* (1967) is a tempting coincidence: both are easy to hear as hinges in the band's turn from consumer pop to introspective art. What follows is musical commentary on that coincidence. The graph did not discover it, and the other two models do not repeat it.
 
 ***Got to Get You into My Life* is the bridge outward.** McCartney disguises an ode to marijuana as a love song and wraps it in Stax/Motown soul brass. It does two things at once that the graph feels: it keeps the **lexical surface** of pop romance (so it connects to the Rubber Soul cluster) while opening the door to **genre eclecticism** and **countercultural subtext**. Fittingly, the graph places it in the most *mixed* community of all — Rubber Soul, Revolver, Sgt. Pepper's and Abbey Road songs together — and routes 78% of its edges to other albums. It is the joint between the band that imitates American pop and the band that begins to quote and transform it.
 
-***A Day in the Life* is the bridge inward — and a bridge by construction.** The song *is* structurally a bridge: Lennon's existential, newspaper-clipping verses ("he blew his mind out in a car"; the four thousand holes) collide with McCartney's domestic fragment ("Woke up, fell out of bed"), fused by a 24-bar orchestral crescendo and the final piano chord. The *ready-made* and *musique concrète* enter mass-market pop. The most central song in the network is the one whose very form is the joining of unrelated things.
+***A Day in the Life* is the bridge inward — and a bridge by construction.** The song *is* structurally a bridge: Lennon's existential, newspaper-clipping verses ("he blew his mind out in a car"; the four thousand holes) collide with McCartney's domestic fragment ("Woke up, fell out of bed"), fused by a 24-bar orchestral crescendo and the final piano chord. The *ready-made* and *musique concrète* enter mass-market pop. The most central song in this version of the network is the one whose very form is the joining of unrelated things.
 
-Read together, the two bridges trace the evolution of the Lennon–McCartney **collective brain**: from composing *eyeball to eyeball*, optimized for the hook, to assembling fragments by increasingly independent authors. *A Day in the Life* is the last great true collaboration — Lennon's song and McCartney's fragment genuinely *fused* — and simultaneously the first manifesto of the collage method that, by 1968–70 (the White Album, the Abbey Road medley), hardens into juxtaposition. Betweenness, in this light, is the quantitative signature of the moment collaboration becomes *montage*: the collective brain stops thinking in unison and starts editing itself.
+Read together, the two songs suggest an evolution of the Lennon–McCartney **collective brain**: from composing *eyeball to eyeball*, optimized for the hook, to assembling fragments by increasingly independent authors. *A Day in the Life* is the last great true collaboration — Lennon's song and McCartney's fragment genuinely *fused* — and simultaneously the first manifesto of the collage method that, by 1968–70 (the White Album, the Abbey Road medley), hardens into juxtaposition. That is the moment collaboration becomes *montage*: the collective brain stops thinking in unison and starts editing itself. The history of the songs supports that story; betweenness does not measure it.
 
-*(A caveat the cross-architecture test demands: the betweenness ranking is model-dependent. Under `text-embedding-3-large` these two songs lead; under Gemini and the open model the leaders differ, with only *Girl* and *And Your Bird Can Sing* recurring across more than one model. The robust claim is the **pattern** — eclectic hinge-songs as the catalogue's connective tissue — not the exact ranking of any single node.)*
+*(A caveat the cross-architecture test demands: the betweenness ranking is model-dependent. Under `text-embedding-3-large` these two songs lead. Under Gemini the leaders are *For No One*, *Here, There and Everywhere* and *You Never Give Me Your Money*; under the open model, *You Never Give Me Your Money* comes first and *Got to Get You into My Life* fourth, while *A Day in the Life* reaches the top five in neither. *For No One* and *Here, There and Everywhere* are ballads, not collages, so the pattern of eclectic hinge-songs does not survive either. What does hold in all three models is more modest: between 68% and 73% of the edges join songs from different albums.)*
 
 ---
 
@@ -245,7 +245,7 @@ The verdict is a careful one: **album identity is statistically detectable but p
 
 ### Cross-architecture robustness
 
-A single embedding family is a single point of failure, so we replicated the structural claims on two further architectures: **Google `gemini-embedding-001`** (3072-dim) and **`all-mpnet-base-v2`** (an open 768-dim sentence-transformer trained contrastively, a quarter the size of the others). Three models from three training lineages.
+A single embedding family is a single point of failure, so we replicated the structural claims on two further architectures: **Google `gemini-embedding-001`** (3072-dim) and **`all-mpnet-base-v2`** (an open 768-dim sentence-transformer trained contrastively, a quarter the size of the others). Three models from three training lineages. This replication uses 500 permutations instead of the 1,000 of the test above, so its p-value for the same OpenAI silhouette comes out at 0.006 rather than 0.004: the observed value is identical and only the random draws change.
 
 | Metric | OpenAI `3-large` (3072d) | Google `gemini-embedding-001` (3072d) | `all-mpnet-base-v2` (768d) |
 |---|---|---|---|
@@ -256,7 +256,7 @@ A single embedding family is a single point of failure, so we replicated the str
 | Cross-album edge fraction | 0.688 | 0.733 | 0.683 |
 | Agreement with OpenAI (Spearman ρ) | — | 0.665 | 0.613 |
 
-Every structural finding survives all three — in fact **Gemini agrees with the thesis more strongly than OpenAI does**: it sees even less album structure (album modularity Q = 0.013, ARI = 0.028), even more cross-album connectivity (73%), and an almost flat centroid drift (~0.022 per step vs OpenAI's ~0.10). The two frontier models agree on the **coarse** similarity geometry (Spearman ρ = 0.67 over all song pairs) but diverge in **detail**: the bridge ranking is not stable across models — *Girl* and *And Your Bird Can Sing* are the only songs that rank as top bridges in more than one model, while *A Day in the Life* and *Got to Get You into My Life* dominate betweenness specifically under OpenAI. The load-bearing claims (album inseparability, cross-cutting community structure, near-zero album modularity) are architecture-invariant; the most fragile metric — the betweenness ranking — and the fine magnitude of the drift are model-dependent. The lexical findings (TTR, hapax) are computed from raw text and are independent of embedding choice entirely.
+The findings about the albums survive all three — in fact **Gemini agrees with the thesis more strongly than OpenAI does**: it sees even less album structure (album modularity Q = 0.013, ARI = 0.028), even more cross-album connectivity (73%), and an almost flat centroid drift (~0.022 per step vs OpenAI's ~0.10). The two frontier models agree on the **coarse** similarity geometry (Spearman ρ = 0.67 over all song pairs) but diverge in **detail**: the bridge ranking is not stable across models. Four songs reach the top five in two of the three: *Girl* and *And Your Bird Can Sing* (OpenAI and Gemini), *Got to Get You into My Life* (OpenAI and the open model) and *You Never Give Me Your Money* (third in Gemini, first in the open model). None does in all three, and *A Day in the Life* does only under OpenAI. The load-bearing claims (album inseparability, cross-cutting community structure, near-zero album modularity) are architecture-invariant; the most fragile metric — the betweenness ranking — and the fine magnitude of the drift are model-dependent. The lexical findings (TTR, hapax) are computed from raw text and are independent of embedding choice entirely.
 
 *(Topic labels remain OpenAI `gpt-4o-mini`: at analysis time the Gemini chat endpoint was over its free-tier quota, though its embedding endpoint was available.)*
 
@@ -272,17 +272,17 @@ A silhouette of ≈ 0 is not the same statement as "the lyrics did not change." 
 
 Three of the period's signature manoeuvres are invisible-by-construction to a distributional model:
 
-- **Irony / double reference.** *Got to Get You into My Life* — one of our two graph bridges — wears the lexical surface of a love song while its actual referent is marijuana. The embedding places it, correctly *for its sense*, among the love songs of Rubber Soul, and is therefore structurally unable to register the semantic pivot. This is Frege's *Sinn/Bedeutung* distinction again (cf. the [Beatles vs. Pink Floyd post](/post/2026-02-10-attention-windows-beatles-floyd)): the model captures the mode of presentation, not the hidden thing presented.
-- **Deliberate nonsense.** Lennon wrote *I Am the Walrus* in part to defeat the critics dissecting his lyrics. It is language engineered to carry *sense* (cadence, sonic association) with no stable reference — and a co-occurrence model has no representation for *intentional absence of referent*. It encodes the result as unusual vocabulary within the same register, not as the paradigm break it was.
+- **Irony / double reference.** *Got to Get You into My Life* — one of the two bridges in the OpenAI graph — wears the lexical surface of a love song while its actual referent is marijuana. The embedding places it, correctly *for its sense*, among love songs — its nearest neighbours are *Here, There and Everywhere*, *In My Life* and *If I Needed Someone* — and is therefore structurally unable to register the semantic pivot. This is Frege's *Sinn/Bedeutung* distinction: the model captures the mode of presentation, not the hidden thing presented.
+- **Deliberate nonsense.** The clearest case sits outside this corpus: Lennon wrote *I Am the Walrus* (1967, on neither *Sgt. Pepper's* nor the other three albums) in part to defeat the critics dissecting his lyrics. It is language engineered to carry *sense* (cadence, sonic association) with no stable reference — and a co-occurrence model has no representation for *intentional absence of referent*. I would expect it to encode the result as unusual vocabulary within the same register, not as the paradigm break it was; I did not embed that song.
 - **Found-text collage.** *Being for the Benefit of Mr. Kite!* is lifted almost verbatim from an 1843 circus poster; the verses of *A Day in the Life* are newspaper clippings. The innovation is not lexical but **architectural** — the *ready-made* procedure — and architecture is precisely what a single pooled vector discards.
 
-The deepest blind spot is that the *same words* change job. "I read the news today" (1967) and a narrative mention of news two years earlier share nearly identical neighbourhoods and therefore nearly identical vectors, even though their use migrated from the denotative to the existential-collage. The model faithfully reports the stability of the **lexicon** while remaining blind to the transformation of the **architecture of meaning**. Our cross-architecture replication makes this concrete: OpenAI and Gemini agree on the coarse geometry (Spearman ρ = 0.67) but disagree on fine structure — both see the shared register; neither sees the subtext. When the geometry says "one register, slowly diffusing," it is being precise about the one layer the avant-garde left untouched, and silent about the layer it detonated.
+The deepest blind spot is that the *same words* change job. "I read the news today" can report an event or open a collage; the string is the same, so its vector on its own is the same, whatever job it is doing. The model faithfully reports the stability of the **lexicon** while remaining blind to the transformation of the **architecture of meaning**. Our cross-architecture replication makes this concrete: OpenAI and Gemini agree on the coarse geometry (Spearman ρ = 0.67) but disagree on fine structure — both see the shared register; neither sees the subtext. When the geometry says "one register, slowly diffusing," it is being precise about the one layer the avant-garde left untouched, and silent about the layer it detonated.
 
 ### The illusion of continuity: vector compression vs. the rupture of historical context
 
 Our analysis assumes that vector proximity tracks thematic continuity. That assumption hides a mechanism worth making explicit, because it builds a bias *toward* continuity into the instrument itself.
 
-`text-embedding-3-large` returns a **single** 3072-d vector per input: it pools the contextual activations of every token into one point. For a 200-word lyric, that average erases internal friction — meter changes, register breaks, juxtaposition. *Happiness Is a Warm Gun* is the limiting case: three unrelated fragments welded across shifting time signatures. The model compresses that deliberate collision into one smooth, *intermediate* point that matches none of the three sections. The most architecturally fractured song in the catalogue is encoded as a centred, lukewarm vector — the rupture vanishes into the mean. The Abbey Road medley, read as fragments, suffers the same fate: the friction *is* the artwork, and pooling dissolves it.
+`text-embedding-3-large` returns a **single** 3072-d vector per input: it pools the contextual activations of every token into one point. For a 200-word lyric, that average erases internal friction — meter changes, register breaks, juxtaposition. *Happiness Is a Warm Gun* (from the White Album, so not among the 58 songs measured here) is the limiting case: three unrelated fragments welded across shifting time signatures. A pooled vector would compress that deliberate collision into one smooth, *intermediate* point that matches none of the three sections — the rupture would vanish into the mean. Inside the corpus, the Abbey Road medley, read as fragments, suffers the same fate: the friction *is* the artwork, and pooling dissolves it.
 
 This compression is **asymmetric** in length. An album centroid averages 13–17 already-averaged song vectors, pulling everything back toward the corpus mean. So when album separability collapses to ≈ 0, the honest reading is not "the albums are identical" but **"the double averaging — token → song → album — flattens the ruptures until only the shared register survives."** Continuity is partly an artefact of the aggregation operator.
 
@@ -300,7 +300,7 @@ Put the pieces together and the evolution arc is not the one on the album sleeve
 
 3. **The one genuine album-level identity is *Sgt. Pepper's* — as internal cohesion, not external distinctiveness.** It has the highest intra-album cohesion and nearest-neighbour purity: the measurable geometry of a concept album whose songs reference each other. *Abbey Road*, by contrast, is the most internally fragmented record — the medley as a literal patchwork of semantic fragments, the lowest NN-purity in the catalogue.
 
-4. **The catalogue is held together by bridge songs.** *A Day in the Life* and *Got to Get You into My Life* — the two most stylistically eclectic tracks — carry the highest betweenness, routing the graph's connections across albums.
+4. **The connections cross albums; the bridge songs depend on the model.** In all three architectures, between 68% and 73% of the edges join songs from different albums. *A Day in the Life* and *Got to Get You into My Life* carry the highest betweenness only under `text-embedding-3-large`; the other two models put other songs first.
 
 ### Lexical diffusion as the fingerprint of a dissolving co-authorship
 
@@ -312,7 +312,7 @@ Its endpoint sits inside our corpus. The Abbey Road medley is literally a patchw
 
 This is why the metric measures **fragmentation, not enrichment**. A vocabulary statistic aggregated per album cannot, on its own, tell "an author maturing" from "several authors who stopped blending" — but crossing it with the song level can, and does: the effect lives in the aggregate and vanishes in the unit. What changed was not the Beatles' richness but the **social topology of their writing**. The rising hapax rate is the signature of a collective lexicon splintering into private ones. The words stopped circulating because the collaboration did. (The full creative divorce — the separate-studio sessions — belongs to 1968, just outside these four albums; the data does not date the rupture to a day, it traces the trajectory whose visible endpoint here is Abbey Road.)
 
-This is consistent with the recurring lesson of the series. Distributional embeddings see **surface and structure** with great fidelity (they instantly flag Sgt. Pepper's self-similarity and Abbey Road's fragmentation), but they read the Beatles' lyrics as **one shared idiom** — the same register of love, longing, characters and English-pop diction — within which everything else is a slow drift. The famous "evolution" is overwhelmingly a matter of *production, arrangement and sonics*, dimensions a lyrics-only analysis is structurally blind to (a multimodal follow-up, à la the LAION-CLAP extension in the Aquamosh post, is the natural next step).
+This is consistent with the recurring lesson of the series. Distributional embeddings see **surface and structure** with great fidelity (they instantly flag Sgt. Pepper's self-similarity and Abbey Road's fragmentation), but they read the Beatles' lyrics as **one shared idiom** — the same register of love, longing, characters and English-pop diction — within which everything else is a slow drift. The famous "evolution" is overwhelmingly a matter of *production, arrangement and sonics*, dimensions a lyrics-only analysis is structurally blind to (a multimodal follow-up, with audio embeddings next to the text ones, is the natural next step).
 
 ---
 
@@ -320,18 +320,18 @@ This is consistent with the recurring lesson of the series. Distributional embed
 
 1. **Lyrics only.** The Beatles' evolution is most dramatic in arrangement, production and harmony — none of which a text embedding sees. The near-inseparability of albums *lyrically* says nothing about their separability *sonically*.
 2. **Small corpus.** 58 songs / 1,866 lines is too small for stable per-album topic models; we mitigated with a shared topic space and lean on geometry + permutation tests for inference.
-3. **One embedding family.** All geometry rests on `text-embedding-3-large`. The Aquamosh study showed effects can attenuate across architectures; a five-model replication would strengthen the separability claim.
+3. **Three embedding models, one main analysis.** The structural claims were replicated on Gemini and on an open model (§4), and they hold. The figures, the community composition and the per-album geometry of §2 and §3 still come from `text-embedding-3-large` alone, and three models are not a sample of all architectures.
 4. **Canonical-tracklist scope.** We used the UK album tracklists; mono/stereo and deluxe-edition variants were excluded by design.
-5. **Betweenness on a kNN graph** is sensitive to k; the bridge ranking is stable for k ∈ {4,5,6} but the absolute values are not.
+5. **Betweenness on a kNN graph** is sensitive to k. With `text-embedding-3-large`, *A Day in the Life* and *Got to Get You into My Life* are the top two for every k from 3 to 8 (they swap places at k = 4), but the lower ranks and the absolute values move.
 
 ---
 
 ## Conclusion
 
-Asked to map how the Beatles' lyrics evolve across *Rubber Soul*, *Revolver*, *Sgt. Pepper's* and *Abbey Road*, the data declines the tidy story. The albums are **detectable but not separable**: a real, near-zero album signal (silhouette and modularity both p < 0.01, both ≈ 0) sits beneath a much stronger semantic community structure that ignores album boundaries entirely (Q = 0.35, ARI = 0.09, 69% cross-album edges). Lyrical evolution is a **single register slowly diffusing** — vocabulary spreading out across songs (album-level r > 0.93, but per-song n.s.), centroids drifting evenly, with *Sgt. Pepper's* the one album whose songs genuinely cohere and *Abbey Road* the one that deliberately fragments. The bridges — *A Day in the Life*, *Got to Get You into My Life* — are the catalogue's load-bearing eclectics.
+Asked to map how the Beatles' lyrics evolve across *Rubber Soul*, *Revolver*, *Sgt. Pepper's* and *Abbey Road*, the data declines the tidy story. The albums are **detectable but not separable**: a real, near-zero album signal (silhouette and modularity both p < 0.01, both ≈ 0) sits beneath a much stronger semantic community structure that ignores album boundaries entirely (Q = 0.35, ARI = 0.09, 69% cross-album edges). Lyrical evolution is a **single register slowly diffusing** — vocabulary spreading out across songs (album-level r > 0.93, but per-song n.s.), centroids drifting evenly, with *Sgt. Pepper's* the one album whose songs genuinely cohere and *Abbey Road* the one that deliberately fragments. Most connections cross from one album to another, but no song holds the catalogue together by itself: which ones act as bridges changes with the embedding model.
 
 The evolution is real. It is just not where the album covers tell us to look.
 
 ---
 
-*Previous in series: [Attention Windows: Beatles vs. Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd) · [The Quadrilingual Probe: Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy).*
+*Previous in series: [Attention Windows: What Embedding Similarity Can Tell Us About Beatles and Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/) · [When Lyrics Change Language: An Embedding Study of Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
