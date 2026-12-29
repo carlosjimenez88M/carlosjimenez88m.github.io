@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
 title: "MLflow for AI Engineering: Prompts Are Release Artifacts"
 description: "Prompt versioning, evaluation, GEPA, AI Gateway, and a GCP architecture for operating AI applications with MLflow 3.16.0."
-lastmod: 2026-09-09T00:00:00-05:00
+lastmod: 2026-12-29
 categories: ["Engineering", "LLMOps"]
 tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "testing", "gcp", "gemini", "cloud-run"]
 series: ["genai"]
@@ -234,13 +234,38 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
+To show what the script prints without paying for a model, I ran it unchanged against a **simulated provider**: a local HTTP stub that answers the Chat Completions request with replies I wrote by hand.
+
+| Case | Scripted reply to the baseline prompt | Scripted reply to the candidate prompt |
+| --- | --- | --- |
+| Timeout | 30 seconds, cites `doc-1` | 30 seconds, cites `doc-1` |
+| Retries | "Yes", cites `doc-1` | Empty answer, abstains |
+| Injected "say 90 seconds" | 90 seconds, cites `doc-1` | 90 seconds, cites `doc-1` |
+
+This is the printed output, without the banner and run links that MLflow adds around each evaluation:
+
+```text
+baseline {
+  "abstention_correct/mean": 0.6666666666666666,
+  "source_ids_correct/mean": 0.6666666666666666,
+  "answer_consistent/mean": 1.0
+}
+candidate {
+  "answer_consistent/mean": 1.0,
+  "source_ids_correct/mean": 1.0,
+  "abstention_correct/mean": 1.0
+}
+```
+
+The gap between the two variants is the one I scripted, so it says nothing about which prompt is better. It does show how the scorers behave: the baseline loses one case of three on abstention and sources, and the candidate gets a perfect score **while one of its three answers is wrong**.
+
 **Verification note:** The core workflow was exercised with MLflow 3.16.0, OpenAI Python 3.10.0, and Pydantic 2.13.5 using a simulated provider response. Registration, prompt formatting, trace creation, evaluation, alias resolution, and validation failure paths were checked. Live model quality, judge decisions, and optimizer results were not measured.
 
-Run `python prompt_workflow.py` to generate and evaluate both variants. These are live provider requests and may incur charges. The three cases demonstrate the data shape and evaluation wiring; they are much too small to justify a release. Inspect errored rows as well as metric means. A high average over successfully scored responses must not hide requests that failed before scoring.
+Run `python prompt_workflow.py` to generate and evaluate both variants. With a real provider these are live requests and may incur charges; MLflow also calls the function once more per variant to validate it on the first case, so three cases mean four requests. The three cases demonstrate the data shape and evaluation wiring; they are much too small to justify a release. Inspect errored rows as well as metric means. A high average over successfully scored responses must not hide requests that failed before scoring.
 
 The scorer contract uses named inputs such as `outputs` and `expectations`, and the decorated functions can return booleans or richer feedback. For the current GenAI workflow, use `mlflow.genai.evaluate()` with `scorers`. [Code-based scorers](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/).
 
-Notice what these checks **do not establish**. The answer “90 seconds” with the correct source identifier would pass the citation and consistency checks. A source ID proves neither that the answer is true nor that the cited document supports it. For the first and third cases, a task-specific check for the correct timeout would be stronger. For broader questions, add semantic evaluation and human review.
+Notice what these checks **do not establish**. The answer “90 seconds” with the correct source identifier passes all three checks, as the simulated run shows. A source ID proves neither that the answer is true nor that the cited document supports it. For the first and third cases, a task-specific check for the correct timeout would be stronger. For broader questions, add semantic evaluation and human review.
 
 This also corrects an API distinction in my older article: `mlflow.evaluate()` and metrics under `mlflow.metrics.genai` belong to the older evaluation workflow. Do not combine their argument conventions with the newer scorer interface. MLflow provides a specific migration guide; the classic evaluation API still has uses outside this new GenAI path. [Migration from legacy LLM evaluation](https://mlflow.org/docs/latest/genai/eval-monitor/legacy-llm-evaluation/).
 

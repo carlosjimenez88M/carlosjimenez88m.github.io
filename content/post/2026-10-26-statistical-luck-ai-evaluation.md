@@ -90,7 +90,7 @@ Replacing the unknown probability by `c/n` in the familiar independent-trial for
 
 $$\widetilde{\mathrm{pass@}k}=1-(1-c/n)^k.$$
 
-Ten candidates with two passing outputs give **0.5333** from the subset estimator and **0.4880** from the plug-in. For new pools with true per-attempt probability 0.20, their expected values are 0.4880 and **0.45056**, respectively, by exact finite sums. The nonlinear plug-in is biased downward for `k > 1`. The [calculation notes](/examples/luck-study.zip) give the proof and distinguish this sampling bias from the error of an individual estimate.
+Take a budget of three attempts, `k = 3`. Ten candidates with two passing outputs give **0.5333** from the subset estimator and **0.4880** from the plug-in. For new pools with true per-attempt probability 0.20, their expected values are 0.4880 and **0.45056**, respectively, by exact finite sums. The nonlinear plug-in is biased downward for `k > 1`. The [calculation notes](/examples/luck-study.zip) give the proof and distinguish this sampling bias from the error of an individual estimate.
 
 Compute the estimator separately for each problem, then average according to the declared task weights. Do not transform the benchmark's average pass@1 into pass@k: two equally weighted problems, one impossible and one certain, average 0.50 at every positive budget. Applying the two-attempt formula to their average probability instead gives 0.75. Difficulty heterogeneity changes the target.
 

@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-05-20
-lastmod: 2026-09-27
+lastmod: 2026-12-29
 title: "When Lyrics Change Language: An Embedding Study of Aquamosh"
 description: "An exploratory comparison of embedding thresholds and a model judge in multilingual lyrics, with explicit limits on what their disagreement establishes."
 categories: ["Music Analysis", "LLMs"]
@@ -38,6 +38,9 @@ The current account retains descriptive results checked against existing aggrega
 
 The original lyric analysis reports 392 lines from ten transcribed tracks, yielding 382 adjacent within-track pairs. The comparison tables contain 183 same-language pairs and 199 language-switch pairs. Missing lyric tracks, language detection, and the treatment of mixed-language lines constrain interpretation.
 
+![Horizontal stacked bars with the number of lyric lines per track, coloured by detected language. Afroman is by far the longest track and mostly Spanish and mixed; Monster Truck and Mr. P. Mosh lean to English; French appears only in Savage Sucker Boy and I've Got That Milton Pacheco Kinda' Feeling; mixed-language lines appear in nine of the ten tracks.](/img/aquamosh/language_by_track.png)
+*Detected language of each line, by track. Mixed lines are the largest group (147 of 392), so most "switches" are not clean: in 157 of the 199 switch pairs, one of the two lines already combines languages.*
+
 For each pair, the procedure compares cosine similarity with a model-specific threshold. A *break* means that similarity falls below that threshold. It does not independently establish a narrative rupture.
 
 The recorded calibration rule used the median similarity of sampled random pairs plus one standard deviation. This produces different thresholds in different embedding spaces. Applying the same rule makes the procedure explicit; it does not guarantee equivalent decision quality or a fair accuracy comparison across models.
@@ -53,6 +56,9 @@ The following values are rounded from the [cross-model CSV](/examples/editorial-
 | BGE-M3 | 0.518 | 0.426 | 0.774 | 1.82× |
 | Multilingual E5-large | 0.856 | 0.372 | 0.487 | 1.31× |
 | Multilingual MPNet | 0.440 | 0.410 | 0.734 | 1.79× |
+
+![Paired bars of break rate for five embedding models, same-language transitions against language switches: OpenAI 0.36 and 0.70, LaBSE 0.41 and 0.65, BGE-M3 0.43 and 0.77, E5 0.37 and 0.49, MPNet 0.41 and 0.73.](/img/aquamosh/cross_model_invariance.png)
+*The same five rows as a chart. Its printed title speaks of an "effect" and of "invariance"; what it shows is a descriptive difference with the same sign in five models.*
 
 Every tested configuration shows a higher break rate at language switches in these pairs. That repeated direction is an observation about this corpus, these thresholds, and these models. The sizes differ substantially.
 
@@ -71,7 +77,20 @@ The stored field called `false_break_rate` counts pairs where the embedding rule
 
 Source: [judge comparison CSV](/examples/editorial-review-2026/llm_judge_stratified.csv). Ratios use the unrounded values.
 
-This records disagreement between two automated procedures. It does not establish a human error rate, demonstrate that one reading is correct, or show how frequently a deployed retrieval system fails. The stored kappa values likewise describe agreement with that judge, not agreement between independent human readers.
+This records disagreement between two automated procedures. It does not establish a human error rate, demonstrate that one reading is correct, or show how frequently a deployed retrieval system fails.
+
+The same file stores how often each embedding rule and the judge give the same label, and Cohen's kappa, which discounts the agreement expected by chance:
+
+| Configuration | Pairs | n | Agreement | Kappa |
+|---|---|---:|---:|---:|
+| OpenAI `text-embedding-3-large` | All | 382 | 0.780 | 0.560 |
+| | Same language | 183 | 0.852 | 0.685 |
+| | Switch | 199 | 0.714 | 0.376 |
+| LaBSE | All | 382 | 0.804 | 0.607 |
+| | Same language | 183 | 0.825 | 0.636 |
+| | Switch | 199 | 0.784 | 0.540 |
+
+Agreement with the judge falls at language switches for both models, and much more for OpenAI's. These kappas describe agreement with that judge, not agreement between independent human readers.
 
 Research on [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) documents both useful agreement and biases in the evaluated settings. Agreement in those settings does not validate this judge on multilingual lyrics. A stronger comparison would include independent bilingual readers, a task-specific rubric, explicit ambiguous cases, and adjudication of disagreements.
 

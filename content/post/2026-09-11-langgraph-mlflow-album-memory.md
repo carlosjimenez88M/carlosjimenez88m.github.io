@@ -170,7 +170,41 @@ def answer(state):
     }
 ```
 
-`call` is the experiment's cached provider wrapper, supplied in the downloadable code. Its key distinguishes real repetitions without adding the repetition label to the prompt. Completed responses retain the provider's model identifier, request ID, usage, and latency. Resuming the experiment reuses those receipts instead of treating repeated execution as new evidence.
+`call` is the experiment's cached provider wrapper. Reformatted for reading, it is this short:
+
+```python
+def call(kind, key, system, user, model=GEN, max_tokens=1200, temperature=0):
+    payload = {
+        "kind": kind, "key": key, "system": system, "user": user,
+        "model": model, "max_tokens": max_tokens, "temperature": temperature,
+    }
+    digest = hashlib.sha256(dumps(payload).encode()).hexdigest()
+    path = CALLS / f"{digest}.json"
+    if path.exists():
+        return read(path)
+    start = time.monotonic()
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        response_format={"type": "json_object"},
+        temperature=temperature,
+        max_tokens=max_tokens,
+    )
+    result = {
+        "kind": kind, "key": key, "request_sha256": digest,
+        "model": response.model, "request_id": response.id,
+        "usage": response.usage.model_dump(),
+        "latency_s": time.monotonic() - start,
+        "output": json.loads(response.choices[0].message.content),
+    }
+    write(path, result)
+    return result
+```
+
+Its key distinguishes real repetitions without adding the repetition label to the prompt. Completed responses retain the provider's model identifier, request ID, usage, and latency. Resuming the experiment reuses those receipts instead of treating repeated execution as new evidence.
 
 The graph connects `ingest → select → answer → validate`; ingestion loops until all cards are stored. The experiment invokes a separate thread for each album, policy, question, and repetition:
 
@@ -192,7 +226,7 @@ result = graph.invoke(
 )
 ```
 
-These are excerpts from the supplied experiment rather than a standalone application. `build_graph`, the prompt constants, and the input files are included with the code. Each comparison rebuilds its archive to make state isolation explicit. A deployed reader would normally ingest an album once and reuse its persistent archive; repeated ingestion here incurs local computation and checkpoint storage, but no additional model calls.
+These are excerpts from the experiment rather than a standalone application: `read`, `write`, and `dumps` are small JSON helpers, and `GEN` is `gpt-4o-mini`. `build_graph`, the prompt constants, and the input files are in the downloadable code. Each comparison rebuilds its archive to make state isolation explicit. A deployed reader would normally ingest an album once and reuse its persistent archive; repeated ingestion here incurs local computation and checkpoint storage, but no additional model calls.
 
 The pilot ran with MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0, and Python 3.13. Generation, annotation, and summary updates use `gpt-4o-mini`; question construction and judging use `gpt-4.1-mini`. The dependency lockfile records the remaining environment. These model aliases can change server-side, so the per-call resolved model identifiers and cached outputs are also part of the evidence.
 
