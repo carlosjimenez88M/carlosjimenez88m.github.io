@@ -1,57 +1,56 @@
 ---
 title: "About"
 layout: "page"
-description: "Carlos Daniel Jiménez: AI engineer with technical leadership experience, researching music, embeddings, narrative arcs, and reliable AI systems."
+description: "I study where AI loses the thread, and how to build systems that keep it."
 hideMeta: true
 ShowToc: false
 ---
 
 <img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez" width="150" height="150" loading="lazy">
 
-I study where AI loses the thread, and how to build systems that keep it.
+I'm Carlos Daniel Jiménez, a Colombian AI software engineer. I work for a government office in El Salvador, and in Täby, Sweden, I'm preparing an artisanal café for manual brewing, vinyl records, and literature.
 
-I'm Carlos Daniel Jiménez, a Colombian AI software engineer with experience in technical leadership and applied research. I measure how songs and texts develop an argument, test whether agents can retain and retrieve the evidence behind one, and help engineering teams evaluate their RAG and agent systems before they decide what to change.
+## Now
 
-## Who I am
+*December 2026*
 
-I studied economics, philosophy, history, and statistics. Those interests still shape the questions I bring to engineering: how we interpret evidence, how we explain uncertainty, and how ideas change over time.
+- **El Salvador.** I'm a forward deployed engineer (FDE) and AI software engineer. An FDE builds next to the people who will use the system, and the work isn't done until it's useful in their day.
+- **Täby, Sweden.** The café is still a project: coffee brewed by hand, one method at a time, with records playing and books within reach.
+- **Here.** I publish experiments on [retrieval, agent memory, and evaluation](/ai-engineering/), and on [how songs, albums, and novels develop an idea](/narrative-arcs/).
 
-My work connects two enduring interests: understanding how music and stories develop meaning, and building AI systems whose answers can be examined against their evidence. I help engineering teams reason about retrieval, agent memory, evaluation, and the architectural choices behind quality and cost.
+## Some things I've measured
 
-I currently live between Sweden and El Salvador. I've lived in Colombia, the United States, Mexico, Chile, Sweden, Spain, and El Salvador.
+- **An API can answer 200 and be wrong.** In a project of my own, the same model went from an average error of 20.40% to 107.01% because the API prepared the data differently from training. Nothing failed. [I explain how it happened and how to catch it](/post/anatomia-pipeline-mlops-part-3-en/).
+- **Order gets lost easily.** Three of the four local encoders I tested lost 16 to 29 points of accuracy when the query told things in the opposite order from the right answer. [Four tests before you trust a retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/) came out of that.
+- **A tie can hide the bill.** An adaptive agent memory and a plain embedding search tied at 18 of 20 accepted answers, but the first used about 3.8 times the tokens, and the model grading them let mistakes through from both. [Memory is not context](/post/2026-09-11-memory-is-not-context/).
+- **Fear moved indoors.** In a sample of 120 songs from 1980 to 2026, the threat tends to move from the street into one's own mind. [The evolution of songs about fear](/post/2026-10-11-fear-songs-embeddings/).
 
-I love the sea and the acoustic guitar. When I'm not coding, I'm usually reading.
+Each study states its limits. When I get something wrong, I correct it in the open, [with a date](/research-notes/).
+
+## Before this
+
+- **Globant**, AI Software Engineering Lead: end-to-end work in finance, streaming, healthcare, human resources, and retail.
+- **Yale University School of Medicine**, AI Engineer: voice-to-text products on edge devices, and time-series models that detect responses to stimuli.
+- **Inter-American Development Bank**, Principal Data Scientist: LLMs, NLP, and risk assessment.
+- **Mercado Libre**, Data Science Lead: catalog autocomplete and detection of anomalous activity.
+- **United Nations**, Data Scientist: geolocation models and environmental issues.
+
+I studied economics, philosophy, history, and statistics, and it shows in the questions I ask: what counts as evidence, how sure we can be, and how an idea changes over time.
 
 ## Coffee, vinyl, and stories
 
-My idea of a perfect evening is a conversation with Sabina and Asimov about how unreal the present feels, with books by Ernest Hemingway on a nearby table.
+The café and the research come from the same habit. With coffee, I like to understand the bean, the extraction, and what each method brings out in the cup. With a band, I like to follow the whole discography and hear how one album answers the last. With a novel, I look for the late page that changes an early one.
 
-I'm a coffee purist, with a particular interest in brewing methods. I enjoy understanding the bean, the extraction, and how each method brings out different qualities in the cup. Making coffee is a ritual of paying attention to the details.
+My idea of a perfect evening is a conversation with Sabina and Asimov about how unreal the present feels, with Hemingway's books on a nearby table.
 
-I'm passionate about music on vinyl. What draws me in is following a band's evolution across its discography: how its sound changes, how its lyrics develop, and how one album opens a different chapter from the last. Listening is where my questions about music begin.
+I live between Sweden and El Salvador, and I've also lived in Colombia, the United States, Mexico, Chile, and Spain. I love the sea and the acoustic guitar, and one of my favorite ways to program is on a Raspberry Pi, with Tmux and Neovim.
 
-I also study narrative arcs in literature: how a plot develops, how characters change, and how a later passage can reshape our reading of an earlier one. That interest in the movement of a story carries into the way I listen to albums and study their lyrics.
+## Let's talk
 
-## Music, embeddings, and narrative arcs
+If your team has a RAG application or an agent and you don't know which answers to trust, [here's how I can help](/work-with-me/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
 
-[Music research](/narrative-arcs/) is a central part of my intellectual work. I use embeddings, NLP, and LLM-based experiments to explore how ideas recur, change, and connect across songs and albums. I am interested in narrative arcs: what a sequence develops, what an ending makes us reconsider, and what evidence supports a particular reading.
+## Short bio
 
-My [literary mapping experiments](/post/2026-01-07-literary_mapping/) ask related questions about stories through vector representations and narrative maps. Close reading and listening give those representations something to answer to. Similarity in an embedding space is a starting point for interpretation; the meaning of a relationship still needs to be argued from the work itself.
+To introduce me at a talk or credit an article:
 
-These questions also lead me to LLM and agent memory. An interpretation may depend on details separated by many pages or songs. A system has to retain and retrieve the evidence that supports it. My [album-memory studies](/experiments/) examine that problem through comparisons of memory strategies, retrieval, verification, and resource use. Their findings concern the experiments and representations used; applying them to another system requires its own evaluation.
-
-## Engineering and technical leadership
-
-I investigate how AI systems interpret meaning, retain evidence, and behave under practical constraints. In [AI engineering](/ai-engineering/), I publish experiments on retrieval, evaluation, agent memory, and inference optimization, with their methods and limitations available for inspection.
-
-My professional experience has given me different ways to approach those decisions:
-
-- **Globant — former AI Software Engineering Lead:** I worked end-to-end across finance, streaming, healthcare, human resources, and retail.
-- **Yale University School of Medicine — AI Engineer:** I developed voice-to-text products with edge computing and time-series models for detecting responses to stimuli related to brain, mind, and cognition.
-- **Inter-American Development Bank — former Principal Data Scientist:** I worked on LLM and NLP challenges, as well as risk assessment using machine learning, statistical modeling, and sampling.
-- **Mercado Libre — former Data Science Lead:** I developed catalog autocomplete products and models for detecting anomalous activity.
-- **UN — former Data Scientist:** I worked on geolocation models and environmental issues.
-
-I bring that experience to architectural questions: what evidence an application needs, what it should remember, how to evaluate its answers, and which changes merit the engineering effort. I offer [diagnostics and technical advisory](/work-with-me/) for teams working through those questions.
-
-I also enjoy building edge systems, with GCP as my cloud platform. One of my favorite ways to work is programming on a Raspberry Pi through Tmux and Neovim.
+> Carlos Daniel Jiménez is a Colombian AI software engineer, currently a forward deployed engineer for a government office in El Salvador, and the author of The Probability Engine, a blog about where AI loses the thread, with music and literature as a testing ground. Previous work includes Globant, Yale University School of Medicine, the Inter-American Development Bank, Mercado Libre, and the United Nations. A café for coffee, vinyl, and books is in preparation in Täby, Sweden.

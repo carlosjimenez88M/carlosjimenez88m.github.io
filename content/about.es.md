@@ -1,57 +1,56 @@
 ---
 title: "Sobre mí"
 layout: "page"
-description: "Carlos Daniel Jiménez: ingeniero de IA con experiencia en liderazgo técnico, que investiga música, embeddings, arcos argumentales y sistemas de IA confiables."
+description: "Estudio dónde pierde el hilo la IA, y cómo construir sistemas que no lo pierdan."
 hideMeta: true
 ShowToc: false
 ---
 
 <img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez" width="150" height="150" loading="lazy">
 
-Estudio dónde pierde el hilo la IA, y cómo construir sistemas que no lo pierdan.
+Soy Carlos Daniel Jiménez, ingeniero de software de IA colombiano. Trabajo para una oficina del Gobierno de El Salvador y, en Täby, Suecia, preparo una cafetería artesanal de café de método, música en vinilo y literatura.
 
-Soy Carlos Daniel Jiménez, ingeniero de software de IA colombiano, con experiencia en liderazgo técnico e investigación aplicada. Mido cómo las canciones y los textos desarrollan un argumento, pruebo si los agentes pueden retener y recuperar la evidencia que lo sostiene, y ayudo a equipos de ingeniería a evaluar sus sistemas de RAG y de agentes antes de decidir qué cambiar.
+## Ahora
 
-## Quién soy
+*Diciembre de 2026*
 
-Estudié economía, filosofía, historia y estadística. Esos intereses siguen dando forma a las preguntas que llevo a la ingeniería: cómo interpretamos la evidencia, cómo explicamos la incertidumbre y cómo cambian las ideas con el tiempo.
+- **El Salvador.** Soy forward deployed engineer (FDE) e ingeniero de software de IA. Un FDE construye al lado de quienes van a usar el sistema, y el trabajo no termina hasta que les sirve en su día a día.
+- **Täby, Suecia.** La cafetería todavía es un proyecto: café preparado a mano, un método a la vez, con discos sonando y libros al alcance.
+- **Aquí.** Publico experimentos sobre [recuperación, memoria de agentes y evaluación](/es/ai-engineering/), y sobre [cómo las canciones, los álbumes y las novelas desarrollan una idea](/es/narrative-arcs/).
 
-Mi trabajo une dos intereses de siempre: entender cómo la música y las historias construyen significado, y construir sistemas de IA cuyas respuestas puedan contrastarse con su evidencia. Ayudo a equipos de ingeniería a razonar sobre recuperación, memoria de agentes, evaluación y las decisiones de arquitectura que determinan la calidad y el costo.
+## Algunas cosas que he medido
 
-Hoy vivo entre Suecia y El Salvador. He vivido en Colombia, Estados Unidos, México, Chile, Suecia, España y El Salvador.
+- **Una API puede responder 200 y equivocarse.** En un proyecto propio, el mismo modelo pasó de un error medio del 20,40% al 107,01% porque la API preparaba los datos de otra forma que el entrenamiento. Nada falló. [Cuento cómo pasó y cómo detectarlo](/es/post/anatomia-pipeline-mlops-parte-3/).
+- **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron entre 16 y 29 puntos de exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta. De ahí salieron las [cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
+- **Un empate puede esconder la cuenta.** Una memoria adaptativa y una búsqueda simple por embeddings empataron en 18 de 20 respuestas aceptadas, pero la primera gastó unas 3,8 veces más tokens, y el modelo que las calificaba dejó pasar errores de ambas. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/).
+- **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/).
 
-Me encantan el mar y la guitarra acústica. Cuando no estoy programando, casi siempre estoy leyendo.
+Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/).
+
+## Antes de esto
+
+- **Globant**, AI Software Engineering Lead: trabajo de punta a punta en finanzas, streaming, salud, recursos humanos y retail.
+- **Yale University School of Medicine**, AI Engineer: productos de voz a texto en dispositivos edge y modelos de series de tiempo que detectan respuestas a estímulos.
+- **Banco Interamericano de Desarrollo**, Principal Data Scientist: LLMs, NLP y evaluación de riesgo.
+- **Mercado Libre**, Data Science Lead: autocompletado de catálogo y detección de actividad anómala.
+- **Naciones Unidas**, Data Scientist: modelos de geolocalización y temas ambientales.
+
+Estudié economía, filosofía, historia y estadística, y se nota en las preguntas que hago: qué cuenta como evidencia, qué tan seguros podemos estar y cómo cambia una idea con el tiempo.
 
 ## Café, vinilos e historias
 
-Mi idea de una noche perfecta es una conversación con Sabina y Asimov sobre lo irreal que se siente el presente, con libros de Ernest Hemingway sobre una mesa cercana.
+La cafetería y la investigación salen de la misma costumbre. Con el café, me gusta entender el grano, la extracción y lo que cada método saca en la taza. Con una banda, me gusta seguir la discografía entera y oír cómo un álbum le contesta al anterior. Con una novela, busco la página tardía que cambia una del principio.
 
-Soy purista del café y me interesan especialmente los métodos de preparación. Me gusta entender el grano, la extracción y cómo cada método saca cualidades distintas en la taza. Preparar café es un ritual de atención al detalle.
+Mi idea de una noche perfecta es una conversación con Sabina y Asimov sobre lo irreal que se siente el presente, con libros de Hemingway sobre una mesa cercana.
 
-Me apasiona la música en vinilo. Lo que me atrae es seguir la evolución de una banda a lo largo de su discografía: cómo cambia su sonido, cómo se desarrollan sus letras y cómo un álbum abre un capítulo distinto del anterior. Escuchar es donde empiezan mis preguntas sobre la música.
+Vivo entre Suecia y El Salvador, y también he vivido en Colombia, Estados Unidos, México, Chile y España. Me encantan el mar y la guitarra acústica, y una de mis formas favoritas de programar es en una Raspberry Pi, con Tmux y Neovim.
 
-También estudio los arcos narrativos en la literatura: cómo se desarrolla una trama, cómo cambian los personajes y cómo un pasaje posterior puede transformar nuestra lectura de uno anterior. Ese interés por el movimiento de una historia se traslada a la forma en que escucho los álbumes y estudio sus letras.
+## Hablemos
 
-## Música, embeddings y arcos argumentales
+Si tu equipo tiene una aplicación de RAG o un agente y no sabe en qué respuestas confiar, [así puedo ayudar](/es/work-with-me/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
 
-La [investigación musical](/es/narrative-arcs/) es una parte central de mi trabajo intelectual. Uso embeddings, NLP y experimentos con LLMs para explorar cómo las ideas vuelven, cambian y se conectan entre canciones y álbumes. Me interesan los arcos argumentales: qué desarrolla una secuencia, qué nos hace reconsiderar un final y qué evidencia sostiene una lectura concreta.
+## Bio corta
 
-Mis [experimentos de mapeo literario](/es/post/2026-01-07-literary_mapping/) hacen preguntas parecidas sobre las historias mediante representaciones vectoriales y mapas narrativos. La lectura atenta y la escucha les dan a esas representaciones algo frente a lo cual responder. La similitud en un espacio de embeddings es un punto de partida para interpretar; el significado de una relación todavía hay que argumentarlo desde la obra.
+Para presentarme en una charla o firmar un artículo:
 
-Estas preguntas también me llevan a la memoria de los LLMs y de los agentes. Una interpretación puede depender de detalles separados por muchas páginas o canciones, y un sistema tiene que retener y recuperar la evidencia que la sostiene. Mis [estudios de memoria sobre álbumes](/es/experiments/) examinan ese problema comparando estrategias de memoria, recuperación, verificación y uso de recursos. Sus hallazgos se refieren a los experimentos y representaciones usados; aplicarlos a otro sistema exige su propia evaluación.
-
-## Ingeniería y liderazgo técnico
-
-Investigo cómo los sistemas de IA interpretan el significado, retienen evidencia y se comportan bajo restricciones prácticas. En [ingeniería de IA](/es/ai-engineering/) publico experimentos sobre recuperación, evaluación, memoria de agentes y optimización de inferencia, con sus métodos y limitaciones disponibles para revisión.
-
-Mi experiencia profesional me ha dado distintas formas de abordar esas decisiones:
-
-- **Globant, ex AI Software Engineering Lead:** trabajé de punta a punta en finanzas, streaming, salud, recursos humanos y retail.
-- **Yale University School of Medicine, AI Engineer:** desarrollé productos de voz a texto con edge computing y modelos de series de tiempo para detectar respuestas a estímulos relacionados con el cerebro, la mente y la cognición.
-- **Banco Interamericano de Desarrollo, ex Principal Data Scientist:** trabajé en retos de LLMs y NLP, y en evaluación de riesgo con machine learning, modelado estadístico y muestreo.
-- **Mercado Libre, ex Data Science Lead:** desarrollé productos de autocompletado de catálogo y modelos para detectar actividad anómala.
-- **ONU, ex Data Scientist:** trabajé en modelos de geolocalización y temas ambientales.
-
-Llevo esa experiencia a preguntas de arquitectura: qué evidencia necesita una aplicación, qué debe recordar, cómo evaluar sus respuestas y qué cambios merecen el esfuerzo de ingeniería. Ofrezco [diagnósticos y asesoría técnica](/es/work-with-me/) para equipos que enfrentan esas preguntas.
-
-También disfruto construyendo sistemas edge, con GCP como mi plataforma en la nube. Una de mis formas favoritas de trabajar es programar en una Raspberry Pi con Tmux y Neovim.
+> Carlos Daniel Jiménez es ingeniero de software de IA, de Colombia. Trabaja como forward deployed engineer para una oficina del Gobierno de El Salvador y escribe The Probability Engine, un blog sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, el Banco Interamericano de Desarrollo, Mercado Libre y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.
