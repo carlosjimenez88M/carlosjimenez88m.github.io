@@ -11,70 +11,41 @@ description: "A technical breakdown of CPU, GPU, TPU, and Edge AI hardware trade
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
 readerGuide:
-  summary: "Training and serving a model impose different constraints. This overview compares CPUs, GPUs, TPUs, and edge devices through memory, latency, throughput, and operating cost."
-  scope: "A dated architecture overview. Hardware capabilities, vendor claims, and prices require current verification and workload-specific measurement before a purchase."
+  summary: "An accelerator can out-calculate a CPU many times over and still write more slowly, because generating text usually runs into the limits of memory. This tour of CPUs, GPUs, TPUs, and edge devices looks at where the time and the money go in each."
+  scope: "Published in April 2026 and revised in December, with vendor data, press reports, and published studies. Check current prices and spec sheets, and measure your own workload, before you buy."
 ---
 
-CPU · GPU · TPU · Edge Computing
+Put a Hailo-10H accelerator on a Raspberry Pi 5 and you have 40 TOPS, forty trillion operations a second, to spend on a small language model. In the vendor's benchmark, with Qwen2.5-1.5B, the first token arrives in 320 milliseconds; the Pi's own CPU takes 2,039. You'd expect the rest of the answer to follow just as quickly. But when an independent study timed a sibling model, Qwen2-1.5B, while it was writing, it found the opposite: 7.8 tokens per second on the accelerator, 12.7 on the CPU.
 
-*The problem is not that AI is expensive. It's that for years, people paid to train models as if that were the main cost — when the real cost, the one that never stops, is serving every response.*
+Both results can be true. They're separate tests, and each one clocks a different moment of the work: the first, how long the answer takes to start; the second, how fast it comes out. A board this small makes it easy to see where the model spends its time, and that's what you need to know before choosing between a rack of NVIDIA cards, a Google pod, and the server you already own.
 
-## TL;DR
+## The accelerator starts sooner and writes slower
 
-- Inference can end up costing far more than training: one estimate for GPT-4 puts it at about **15x** (source below). Optimizing for training while ignoring inference is optimizing the wrong problem.
-- **CPU (Intel Xeon AMX)**: the correct choice when the model lives alongside the data. Network latency kills any compute gain from moving to a GPU cluster.
-- **NVIDIA GPU (Blackwell/Hopper + TensorRT-LLM)**: still the default for research and heterogeneous production. CUDA is a 20-year moat. Don't lock in at peak prices.
-- **Google TPU v6/v7**: the right answer for high-volume, predictable inference. Midjourney reportedly cut its monthly inference bill by about two thirds after moving to TPUs (figures unconfirmed by the company; see below). The CUDA migration barrier is lower than it used to be.
-- **Edge AI**: thermodynamics, not algorithms, sets the limits. On a Pi 5, the Hailo-10H starts answering sooner (320 ms TTFT against 2,039 ms on the CPU, by the vendor's own measurement), but it doesn't write the rest of the answer faster: memory bandwidth sets that pace.
-- The right hardware is not the most powerful. It is the one that matches the problem topology to the silicon architecture without wasting energy or budget.
+A language model answers in two stages. First it reads the prompt. That stage is called *prefill*, and since many tokens can go through in parallel, it's dense, predictable arithmetic, the kind an accelerator was made for. Then it writes. *Decode* moves one token at a time, because each token depends on the one before it, and producing each of them means going through nearly all of the model's weights. Imagine a scribe who writes at lightning speed but has to page through an entire book before setting down each word. Past a certain point, what slows him down is turning the pages.
 
----
+On the Raspberry Pi, the pages turn at the speed of memory. The board that carries the Hailo, the AI HAT+ 2, came out in the first quarter of 2026 with 40 TOPS in INT4 and 8 GB of its own LPDDR4X, where the weights and the KV-cache live without taking RAM from the Pi. The theoretical peak of that memory is about 17 GB/s, close to what the Pi's own RAM can do. The study does the math: a 1.5-billion-parameter model at 4 bits weighs about 0.75 GB, and if all of it has to be read for every token, you get at most about 22 tokens per second at that speed. More TOPS wouldn't raise the ceiling.
 
-## Introduction
+| **What is measured** | **Pi 5 CPU** | **Hailo-10H** | **Who measured it** |
+| --- | ---: | ---: | --- |
+| First token (TTFT), Qwen2.5-1.5B at 4 bits, 96 context tokens | 2,039 ms | 320 ms (−84%) | [Hailo, published by Raspberry Pi](https://www.raspberrypi.com/news/when-and-why-you-might-need-the-raspberry-pi-ai-hat-plus-2/) |
+| Writing, Qwen2-1.5B | 12.7 tokens/s | 7.8 tokens/s | [Edge-LLM-Bench](https://dl.acm.org/doi/pdf/10.1145/3812836.3814998) |
+| System energy per token, average across the models tested | 1,101 mJ | 660 mJ | Edge-LLM-Bench |
 
-In 2023, Nvidia published a post titled [What Is AI Computing?](https://blogs.nvidia.com/blog/what-is-ai-computing/) focused on handling intensive computations — particularly useful for embedding design and optimization processes in Machine Learning — and advancing toward hardware acceleration to find patterns in immense amounts of data, thereby updating the assumptions of ML or AI models. All of this typically runs on GPUs.
+The first row is the vendor's own measurement, taken against llama.cpp on the CPU, and it has the Hailo reaching the first token 6.4 times faster. The study couldn't confirm it, because Hailo's server buffers its output and hides the moment the first token comes out. The other two rows are the study's. The CPU wrote faster on all four of the 1.5-billion-parameter models they tried; on a 1-billion model there was no clear difference.
 
-Let's hold onto the GPU as the vehicle for compute acceleration. In the context of Deep Learning, this matters especially when model architectures are complex (and difficult to move if you're working with TF), primarily because they are grounded in linear algebra equations, which dictate how information is hierarchically processed. Entropy then takes on special significance for those studying variance behavior over models — genuinely interesting from a scientific standpoint. The point is this: with greater volumes of data and computation, variance that was once distorted can eventually be correctly interpreted when normalized over a new wave of data from the same source. That is what makes data drift a discipline worth mastering.
+Both speeds fall short of the ceiling. The ceiling helps explain why 40 TOPS don't show up in the writing, but not why the Hailo should end up behind the CPU as well. The authors point to the cost of moving data between the Pi and the board, which they didn't measure on its own.
 
-This sets the stage for discussing accelerated software development — faster mathematical processes — through specialized hardware: TPUs, CPUs (in certain cases, which I'll expand on), and the classic GPU.
+That data travels over a single lane. The Raspberry Pi 5 exposed a native PCIe bus, which the Pi 4 didn't, so it can talk to specialized hardware directly instead of going through the USB bridge. Inside there are two paths. One with four lanes, PCI domain 0002, runs to the RP1 chip, which handles USB 3.0, Gigabit Ethernet, and GPIO; the other, domain 0001, has a single lane and reaches the external connector and the HAT. Officially that's PCIe Gen 2.0. Raspberry Pi doesn't certify the Pi 5 for Gen 3.0, although the AI HAT+ 2 turns it on, for 8.0 GT/s and a theoretical maximum of about 1 GB/s in each direction. You'll notice that lane when you load a model or move images and video. It should matter much less while text is being written, since the weights are already on the HAT and don't have to cross it for every token.
 
-## I. The Problem Nobody Wanted to See
+So the HAT makes sense when the prompt is long and the answer short, or when the Pi has other work to do while the model writes: it leaves the CPU free and, on average, uses a good deal less energy per token. It's also a candidate for text or audio embeddings and for visual detection, which are dense arithmetic too, though neither of these tests measured them. If all you want is faster text, the CPU can be enough.
 
-The industry built temples to training. GPU clusters, scaling papers, benchmark records. But training is an event: it happens, it ends, and the capital invested becomes fixed. Inference, on the other hand, **never ends — it can be used indefinitely**. It scales with every user, every token, every prompt sent at three in the morning.
+In the next Raspberry Pi, what would help most is memory: more of it (32 GB) and, above all, faster, because that's what would speed up the writing when the model runs on the CPU. An M.2 slot with more PCIe lanes could shorten loading times and leave more bandwidth for video. The HAT's ceiling wouldn't move with that RAM, though, because it uses its own.
 
-A Barclays Research estimate, [reported by Primitiva](https://primitiva.substack.com/p/all-you-need-to-know-about-inference), gives an idea of the scale: GPT-4 cost about $150 million to train, and its cumulative inference bill was projected to reach $2.3 billion by the end of 2024, about **15 times** more. It is one estimate for one very heavily used model, and the ratio depends on how much yours is used. But it is the equation that determines whether an AI project is financially viable.
+> **Installation note.** The AI HAT+ 2 turns on Gen 3.0 by itself, so you don't need `dtparam=pciex1_gen=3` in `config.txt`. The driver and the HailoRT runtime come in the `hailo-h10-all` package (install `dkms` first), which can't coexist with `hailo-all`, the package for the Hailo-8 boards ([official documentation](https://www.raspberrypi.com/documentation/computers/ai.html)).
 
-| | **~15×** inference vs. training for GPT-4, in cumulative cost (Barclays estimate) · *The 'hidden iceberg': training is only the visible tip* | |
-| --- | --- | --- |
+## The H100 and the H200 tie on arithmetic
 
-This is why data center design has migrated from a compute discipline to one of *thermodynamics and finance*. The choice between CPU, GPU, TPU, or edge accelerator is not primarily a technical decision — it is a budgetary one. A mismatched architecture is not just slow — it is ruinous.
-
-## II. The CPU: Modest but Indispensable
-
-Saying that CPUs "returned" to AI is inaccurate. They never left. What changed is that the argument for using them in inference stopped being pragmatic and became mathematically sound.
-
-### Advanced Matrix Extensions (AMX): The Real Shift
-
-Sixth-generation Intel Xeon processors — Granite Rapids — integrate **Advanced Matrix Extensions (AMX)** directly into each core. Unlike AVX-512, which operates on one-dimensional vectors, AMX implements a two-dimensional matrix multiplication engine embedded within the core itself. The practical result: in MLPerf Inference v6.0, a Lenovo server with two Xeon 6787P processors and no GPU served Llama 3.1 8B at [about 282 tokens per second](https://lenovopress.lenovo.com/lp2414-sr650-v4-scalable-enterprise-ai-performance-in-mlperf-60) in the Server scenario. That covers modest traffic; it does not replace a GPU cluster.
-
-The historical bottleneck was not compute but memory. Granite Rapids systems with MRDIMM modules at 8,800 MT/s and UPI 2.0 interconnects at 24 GT/s ease that problem, although they don't reach the bandwidth of a GPU's HBM. PyTorch 2.6 adds native Float16 support for x86, halving memory consumption during inference and accelerating execution via **torch.compile** + the Inductor backend — without rewriting any code.
-
-### When a CPU Makes Sense
-
-| | **Rule of thumb** — *If the model lives alongside the data — database, ERP, record system — moving it to a GPU cluster introduces network latency that destroys any compute gain. Processing on the same socket wins.* |
-| --- | --- |
-
-For sporadic workloads, the GPU sits idle most of the time while the billing clock runs: Cast AI measured an [average GPU utilization of 5%](https://cast.ai/reports/kubernetes-optimization-report/) in the Kubernetes clusters it analyzed. A CPU you already pay for to run the rest of the application does not have that problem. The TCO argument is straightforward: if you cannot saturate the GPU, there is no justification for renting it.
-
-## III. The GPU: The Software Moat Nobody Has Crossed
-
-NVIDIA's real power is not in its transistors. It is in twenty years of CUDA — an ecosystem of compilers, libraries, and documentation that no competitor has replicated in depth. Switching GPU hardware means switching hardware. Escaping CUDA means switching engineering culture.
-
-### Blackwell: The Numbers and What They Mean
-
-The B200 chip, as sold in HGX servers, operates with 180 GB of HBM3e (NVIDIA announced 192 GB), 7.7 TB/s of memory bandwidth, and reaches 4,500 TFLOPS in dense FP8 — a bit more than double the H200. The full GB200 NVL72 rack clusters 72 accelerators that function as a single entity. The entry price: power densities so extreme that **direct liquid cooling** is a minimum requirement, not an option. Data centers built for air cooling are becoming physically obsolete.
-
-**Data Center GPUs — Current State (2026)**
+Data centers have a version of the same problem, with more zeros. In 2023, Nvidia published [What Is AI Computing?](https://blogs.nvidia.com/blog/what-is-ai-computing/), an account of how the GPU became the engine of AI. A model is a stack of layers of linear algebra, and within each layer the multiplications can run in parallel, so it's natural to assume that the best GPU is the one that multiplies the most. To serve a large model, you have to look at the memory as well:
 
 | **Chip** | **VRAM** | **Bandwidth** | **TFLOPS, dense FP8** | **Differentiator** |
 | --- | --- | --- | --- | --- |
@@ -82,63 +53,53 @@ The B200 chip, as sold in HGX servers, operates with 180 GB of HBM3e (NVIDIA ann
 | **[NVIDIA H200](https://www.nvidia.com/en-us/data-center/h200/) (Hopper)** | 141 GB HBM3e | 4.8 TB/s | ~1,979 | Established clusters |
 | **[NVIDIA H100](https://www.nvidia.com/en-us/data-center/h100/) (reference)** | 80 GB HBM3 | 3.35 TB/s | ~1,979 | Active secondary market |
 
-NVIDIA's pages usually show the figure with sparsity, which is double (3,958 for the H100 and H200). The H100 and the H200 share the same compute; what changes between them is the memory, and that is what inference with large models notices most.
+The FP8 figure is the dense one. NVIDIA's pages usually show the one that takes advantage of sparsity, which is double (3,958 for the H100 and the H200). Either way, the two cards are even. What separates them is memory, up from 80 to 141 GB and from 3.35 to 4.8 TB/s, and that's what inference with large models notices most, for the same reason as on the Raspberry Pi.
 
-### The Problem Benchmarks Don't Show
+The B200's dense FP8 rate is a bit more than twice the H200's, and the card carries 180 GB of HBM3e as sold in HGX servers (NVIDIA announced 192 GB). In the full rack, the GB200 NVL72, 72 accelerators work as one, packing in so much power that direct liquid cooling is the minimum requirement. A data center built around air cooling has to be adapted before it can take one.
 
-GPUs were designed for training: dynamic topologies, changing computational graphs, total flexibility. In large-scale, deterministic inference, that flexibility becomes overhead. **Dynamic branching, redundant host-device copies over PCIe, energy efficiency measured in 'tokens per watt'** — here the GPU loses ground to specialized hardware.
+## Serving is the bill that never ends
 
-| | **Economic volatility — a real case** · *H100 rental prices fell between 56% and 75%: from roughly $8/hour at the peak to about $2–3.50/hour ([Introl](https://introl.com/blog/gpu-cloud-price-collapse-h100-64-percent-drop-2025), [Latent Space](https://latent.space/p/gpu-bubble)). Rates partly rebounded in late 2025 and early 2026. Companies locked into long contracts at the peak paid well above later market rates.* |
-| --- | --- |
+Training a model is expensive, but you pay for it once. Serving it costs money every time someone uses it, including at three in the morning, and if the hardware is rented by the hour, the meter keeps running when nobody is using it at all.
 
-### TensorRT-LLM and PagedAttention: The Real Differentiators
+A Barclays Research estimate, [reported by Primitiva](https://primitiva.substack.com/p/all-you-need-to-know-about-inference), gives a sense of scale: the compute to train the GPT-4 series cost about $150 million, and GPT-4's cumulative inference bill was projected to reach $2.3 billion by the end of 2024, about **15 times** as much. That's one estimate for one very heavily used model, and your ratio will depend on how much yours gets used. It's worth working out before you choose the hardware.
 
-TensorRT fuses network layers, applies kernel autotuning, and calibrates low-precision formats (INT8, FP4) with minimal accuracy degradation. Triton Inference Server separates the prefill and decode phases — an architectural optimization that fundamentally changes the latency equation under high load. PagedAttention eliminates KV-cache fragmentation. These are not implementation details: they are why the GPU remains the default choice for research and heterogeneous production environments.
+Part of the bill usually pays for machines sitting still. Cast AI found an [average GPU utilization of 5%](https://cast.ai/reports/kubernetes-optimization-report/) in the Kubernetes clusters it analyzed: when traffic is sporadic, the card is idle most of the time while the billing clock keeps going. The hourly price moves around too. An H100 went from roughly $8 an hour at the peak to about $2–3.50, a drop of between 56% and 75% ([Introl](https://introl.com/blog/gpu-cloud-price-collapse-h100-64-percent-drop-2025), [Latent Space](https://latent.space/p/gpu-bubble)), and then rates partly recovered in late 2025 and early 2026. Companies that signed long contracts at the peak ended up paying far more than the market that followed.
 
-## IV. TPU: When Massive Inference Changes the Arithmetic
+## Next to the data, a CPU skips the trip
 
-Google built TPUs for its own systems — search, recommendation, translation — because in that context inference never stops. The design emerged from an operational necessity, not an academic exercise. That difference in origin explains why TPUs are structurally distinct from GPUs, and why that distinction matters.
+Think of a model that works right alongside a database, an ERP, or a system of record. Move it to a GPU cluster and every query has to go out over the network and back. When that round trip takes longer than the time a GPU would save you, you're better off staying on the same server, with the CPU you already pay for to run the rest of the application.
 
-### The Systolic Array: An Honest Architecture
+CPUs never left AI, whatever people say about a comeback, and today's come with hardware built for it. Intel's Xeon 6 chips with P-cores, Granite Rapids, have Advanced Matrix Extensions (AMX) in every one of those cores, which multiply matrices where AVX-512 worked on vectors. In MLPerf Inference v6.0, a Lenovo server with two Xeon 6787P processors and no GPU served Llama 3.1 8B at [about 282 tokens per second](https://lenovopress.lenovo.com/lp2414-sr650-v4-scalable-enterprise-ai-performance-in-mlperf-60) in the Server scenario, added up across all the requests it was handling. That's enough for modest traffic, though not to replace a GPU cluster.
 
-TPUs replaced generic control units with **systolic arrays**: grids of arithmetic-logic units where data flows synchronously, computing dot products without accessing memory on every operation. The result is energy efficiency per operation that general-purpose GPUs cannot match under continuous inference loads.
+Memory has historically been the limit here too. MRDIMM modules at 8,800 MT/s ease it, without reaching the bandwidth of a GPU's HBM, and UPI 2.0 interconnects at 24 GT/s carry data from one processor to the other. Software helps from another direction. PyTorch 2.6 moved Float16 support on x86 to beta, including `torch.compile` with the Inductor backend, and since a Float16 number takes half the bytes of a Float32, there's half as much to read.
 
-The Trillium generation (TPU v6) adds **SparseCore v3** — accelerators dedicated exclusively to embedding tables, which dominate RAG systems and recommendation workloads. A 2x to 3x advantage over generic hardware on those specific tasks. The TPU v7 (Ironwood) scales up to pods of **9,216 chips** interconnected via fiber optics with dynamic circuit switching, rerouting traffic in milliseconds under node failures.
+## People stay on GPUs for the software
 
-### Midjourney: A Reported Case
+What keeps people on NVIDIA is CUDA, twenty years of compilers, libraries, and documentation that no competitor has matched. To switch cards you just buy another one; to leave CUDA, a team has to learn a different way of working.
 
-TCO arguments are easy to construct with convenient assumptions. Midjourney's migration is the most cited real-world example, but its numbers come from press reports, not from Midjourney or Google.
+Much of that software works on the two stages we saw on the Raspberry Pi. Besides fusing layers and tuning kernels, TensorRT lets you use low-precision formats (INT8, FP4) that give up little accuracy and leave fewer bytes to read for each token. PagedAttention avoids nearly all KV-cache fragmentation. And Triton Inference Server can split prefill from decode, so that a long prompt gets less in the way of people who are already receiving their answer.
 
-| | **~65%** reported monthly savings — TPU v6e migration (Midjourney, 2025) · *Reported: from about $2.1M to under $700K/month. Not confirmed by the company.* | |
-| --- | --- | --- |
+All of that works for models that have little in common, which is why the GPU is the default in research. When inference is massive and always the same, some of the flexibility goes to waste: dynamic branching starts to weigh, along with redundant copies over PCIe between host and card, and a specialized chip can get more tokens out of each watt.
 
-According to reporting first attributed to [The Information](https://www.theinformation.com/articles/midjourney-profitable-chasing-hardware-dreams-can-survive-google) and repeated by secondary sources such as [36Kr](https://eu.36kr.com/en/p/3826038055932547), Midjourney moved its main inference cluster from NVIDIA GPUs to TPU v6e in 2025, and monthly inference spend fell from about $2.1 million to under $700,000. Secondary sources add further details (an 11-day payback, no user downtime, a 4.7× price-performance gain) that I could not trace to a primary source, so I do not rely on them. Treat all of these figures as reported, not verified.
+## TPUs are built for traffic that never stops
 
-What this case demonstrates is not that TPUs always win. It is that GPU vendor lock-in can be expensive, and that the alternative is technically and commercially viable.
+Google built TPUs for its own systems, search, recommendation, and translation, where inference never pauses, and you can see it in the design. Matrix multiplications go through systolic arrays, grids of arithmetic-logic units that the data crosses in lockstep, so dot products are computed without a trip back to external memory for every operation. The bet is that, under continuous load, each operation will take less energy than it would on a general-purpose GPU.
 
-### JAX and PyTorch/XLA: The Migration Barrier No Longer Exists
+It shows in the latest generations too. Trillium (TPU v6) adds SparseCore v3, an accelerator dedicated to the embedding tables behind recommendation systems, and Ironwood, the v7, scales to pods of 9,216 chips joined by an optical network that can be reconfigured to route around some failures, which helps when the service can't stop.
 
-The historical hesitation around TPUs was legacy CUDA code. In 2026, that wall has come down. **JAX over XLA** operates with 'whole-program analysis': the compiler inspects the entire network before execution, fuses hundreds of operations into super-operators, and eliminates redundant data transfers. With primitives like *pmap* or *shard_map*, code written for one chip scales to thousands without re-engineering.
+The example everyone cites for moving to TPUs is Midjourney, and it's worth reading slowly, because with convenient assumptions any cost argument works out. According to reporting first attributed to [The Information](https://www.theinformation.com/articles/midjourney-profitable-chasing-hardware-dreams-can-survive-google) and repeated by secondary sources such as [36Kr](https://eu.36kr.com/en/p/3826038055932547), the company moved its main inference cluster from NVIDIA GPUs to TPU v6e in 2025, and its monthly inference spend fell from about $2.1 million to under $700,000, a cut of about two thirds. The numbers come from the press, not from Midjourney or Google. With that caveat, the case suggests that depending on a single GPU vendor can get expensive, and that the alternative is viable.
 
-For those who prefer not to abandon PyTorch: **PyTorch/XLA 2.6** enables TPU orchestration with minimal changes. The new *scan* operator (inspired by *jax.lax.scan*) eliminates disproportionate compile times caused by decode loops in large models. Torchax and vLLM complete the bridge. The "we can't migrate because of the code" argument is, in most cases, no longer true.
+The old objection was all that code written for CUDA, and that barrier is lower than it used to be. XLA compiles the computation JAX captures as a whole, fuses hundreds of operations into super-operators, and drops redundant transfers, while primitives like *pmap* and *shard_map* spread the same code over many chips with few changes. If you'd rather stay in PyTorch, there's Torchax, vLLM, and PyTorch/XLA 2.6, whose *scan* operator (inspired by *jax.lax.scan*) avoids the endless compile times that decode loops used to cause in large models. "We can't migrate because of the code" no longer works as an automatic answer.
 
-## V. Edge AI: The Limit Is Physics, Not the Algorithm
+## At the edge, energy is what runs short
 
-While the industry builds data centers the size of small cities, there are applications where depending on the cloud is a design error. An autonomous vehicle that needs network latency to brake is not an AI system — it is a betting system. Surgical robotics, industrial inspection in environments without connectivity, perimeter surveillance that cannot exfiltrate data — all of these demand local compute.
+Some applications can't wait for the cloud, and not all for the same reason. With a self-driving car or a surgical robot, the problem is latency. An industrial inspection may have no connection, and a security camera may not be allowed to send its footage anywhere. The field has moved away from squeezing hundred-billion-parameter models into miniature devices, and works instead with specialized SLMs and VLMs that run on anything from a few watts to a few tens of watts.
 
-The field has matured and moved away from trying to compress hundred-billion-parameter LLMs into miniature devices. The current consensus orbits around **specialized SLMs and VLMs**, designed to operate within power budgets that go from a few watts to a few tens of watts.
+Those watts are all there is. An inspection drone runs on a battery, and every watt spent on computing comes out of its flight time. A fanless enclosure has to shed heat on its own; when it can't keep up under sustained load, the chip slows itself down (*thermal throttling*), the frame rate drops, and the promised latency is at risk.
 
-### The Wall That Isn't Software
+That leaves two ways out, computing less or moving less data. For the first, an early-exit network stops after the first few layers once its confidence passes a threshold, and DVFS (Dynamic Voltage and Frequency Scaling) lowers the chip's voltage and frequency when the task doesn't need more. For the second, Sony's IMX500 sensor runs inference on its own chip, stacked with the pixels, and can hand over the result instead of the frame.
 
-Edge limits are not imposed by algorithmic incapacity. They are imposed by thermodynamics. An inspection drone runs on battery: every extra watt of compute reduces mission time. A fanless chassis accumulates heat under sustained load and enters thermal throttling — FPS drops, latency SLAs are violated. There is no software patch for the second law of thermodynamics.
-
-The industry's technical responses deserve attention: **DVFS (Dynamic Voltage and Frequency Scaling)** coupled with **early exit networks** — the model stops compute at shallow layers if confidence exceeds a threshold, immediately powering down the accelerator. **Sony's IMX500 architecture** goes further: it computes directly on the sensor's focal plane, eliminating raw frame transfers between camera and processor. It achieves the highest possible computational density by removing the slowest bus in the system.
-
-### The Accelerator Ecosystem: Surgical Selection
-
-**Edge Accelerators — Practical Comparison (2026)**
-
-| **Platform** | **Performance** | **Typical Power** | **Honest Use Case** |
+| **Platform** | **Performance** | **Typical Power** | **Where it fits** |
 | --- | --- | --- | --- |
 | **NVIDIA Jetson AGX Orin** | 275 TOPS | 15–60 W | Industrial robotics, sensor fusion, when CUDA is a hard requirement |
 | **Axelera Metis M.2 Max** | Up to 214 TOPS | 5–11 W (configurable) | High-resolution multi-camera, VLMs, visual IoT at scale |
@@ -147,76 +108,27 @@ The industry's technical responses deserve attention: **DVFS (Dynamic Voltage an
 | **Hailo-10H** | 40 TOPS (INT4) | 2.5 W typical, 8 W TDP | Local SLMs, fast prefill, private generative AI |
 | **Hailo-8 / 8L** | 26 / 13 TOPS | 2.5 / 1.5 W typical | Always-on vision, low-cost smart cameras |
 
-The Jetson AGX Orin is the right processor for applications where CUDA heritage is non-negotiable and the energy budget allows 60W. **SiMa.ai** stands out in energy per inference: in MLPerf Inference v3.0, ResNet-50 Single Stream, it used [15.29 mJ against 22.19 mJ for the AGX Orin](https://sima.ai/blog/sima-ai-wins-mlperf-closed-edge-resnet50-benchmark-against-industry-ml-leader/). **Hailo-10H** can run a complete small language model on the chip, but its clearest advantage is the prefill phase, where compute is dense and predictable — the ASIC's strong suit.
+SiMa.ai stands out for energy per inference: in MLPerf Inference v3.0, on ResNet-50 Single Stream, it used [15.29 mJ against 22.19 mJ for the AGX Orin](https://sima.ai/blog/sima-ai-wins-mlperf-closed-edge-resnet50-benchmark-against-industry-ml-leader/). The Hailo family turns up mostly in vision. Husqvarna's Automower 430X and 450X NERA robotic mowers [use a Hailo-8](https://hailo.ai/resources/industries/robotics/smarter-autonomy-at-the-edge-husqvarna-automower-with-hailo-8/) to process it on the machine itself, and B&R's smart cameras [use one too](https://www.br-automation.com/en/about-us/press-room/ai-enhanced-machine-vision-09-11-2022/), to run deep learning inside the camera and read text on products, for example. In both cases the chip is built into the manufacturer's own hardware, with no Raspberry Pi in sight.
 
-## VI. Raspberry Pi 5 + Hailo-10H: Real Power with a Real Bottleneck
+## Four questions before you buy
 
-The Raspberry Pi 5 did something architecturally important that its predecessors could not: it exposed a native PCIe bus to the outside world. That changed its category. It is not just an educational board — it is an embedded platform with a direct interconnect to specialized hardware, without the USB bridge bottleneck.
+None of these architectures wins every time. Before comparing prices, answer four questions about your own workload.
 
-In Q1 2026, Raspberry Pi launched the **AI HAT+ 2**: an expansion board that couples the Hailo-10H chip to the board, delivering 40 TOPS in INT4 format and — crucially — **8 GB of its own LPDDR4X memory on the board**. The dedicated memory is what makes language models possible here: the model's weights and its KV-cache stay on the HAT, without taking RAM from the Pi or competing with the CPU for it.
+**Does the model live next to the data?** Start your tests on a CPU with AMX, on that same machine, especially if traffic is light and you couldn't keep a GPU busy.
 
-### The Bottleneck That 40 TOPS Cannot Hide
+**Are you doing research, or running very different models side by side?** An NVIDIA GPU, with TensorRT-LLM and vLLM. CUDA is a de facto monopoly and, in many contexts, also the right tool. Just don't commit while prices are at their highest.
 
-This is where technical honesty matters. The Raspberry Pi 5 has two PCIe paths:
+**Is it large-scale inference, predictable and nonstop?** A TPU, once you've tried it with your own workload. What's been reported about Midjourney suggests the switch can be worth it.
 
-**Bus 0002 (x4):** four lanes to the RP1 south bridge, reserved for USB 3.0, Gigabit Ethernet, and GPIO. Not available for external peripherals.
+**Does it have to run on the device, with no cloud and a tight energy budget?** An edge accelerator: a Pi 5 with a Hailo-10H if the project is low-cost and there are a few watts to work with, a Jetson AGX Orin if CUDA is a requirement and you can spend up to 60 W.
 
-**Bus 0001 (x1):** the only path available for the external FFC connector — and therefore for the HAT. Officially it is PCIe Gen 2.0 x1; Raspberry Pi doesn't certify the Pi 5 for Gen 3.0, although the AI HAT+ 2 runs at that speed.
+That gives you a candidate. Before you pay for it, run your own model with your own prompts and write down, separately, how long it takes to read, how fast it writes, how much energy it uses, and how many hours go by with nobody asking it anything. It's more work than comparing TOPS. On that Raspberry Pi, comparing TOPS would have picked the slower writer.
 
-| | **~1 GB/s** theoretical maximum between the Raspberry Pi 5 and the Hailo-10H · *PCIe Gen 3.0 x1 · 8.0 GT/s · in each direction* | |
-| --- | --- | --- |
-
-That link matters when you load a model or move images and video. But it is not what limits text generation, because the weights and the KV-cache are already on the HAT and only the tokens cross the bus. The limit is **memory bandwidth**: to write each token, the chip has to read practically all the model's weights, and the HAT's LPDDR4X gives about 17 GB/s, similar to the Pi's own RAM. The 40 TOPS don't help there. The bottleneck is the memory, not the arithmetic.
-
-| | **Technical note** — *The AI HAT+ 2 applies Gen 3.0 automatically, so you don't need `dtparam=pciex1_gen=3` in config.txt. The driver and the HailoRT runtime come in the `hailo-h10-all` package (install `dkms` too), which can't coexist with `hailo-all`, the package for the Hailo-8 boards ([official documentation](https://www.raspberrypi.com/documentation/computers/ai.html)).* |
-| --- | --- |
-
-### Where It Works — and Where It Doesn't
-
-The Pi 5 + Hailo-10H combination works well for **bulk prefill** — processing input context, text or audio embeddings, visual detection. These are dense, predictable operations that the chip can absorb internally. In Hailo's own benchmark, [published by Raspberry Pi](https://www.raspberrypi.com/news/when-and-why-you-might-need-the-raspberry-pi-ai-hat-plus-2/), *Time to First Token* (TTFT) for Qwen2.5-1.5B at 4 bits drops from **2,039 ms** (CPU-only with llama.cpp) to **320 ms** on the Hailo-10H. It is the vendor's figure, not an independent measurement.
-
-Where it **does not** win: writing the rest of the answer. An independent study, [Edge-LLM-Bench](https://dl.acm.org/doi/pdf/10.1145/3812836.3814998), measured 7.8 tokens per second for Qwen2-1.5B on the Hailo-10H against 12.7 on the Pi 5's CPU. In exchange, the Hailo used less energy per token (660 mJ against 1,101 mJ) and left the CPU free for other work. **So the HAT suits long prompts with short answers, or a Pi that has other things to do while the model writes.** If you only want text to come out faster, the CPU can be enough.
-
-**TTFT reported by Hailo — CPU only vs. Hailo-10H (Qwen2.5-1.5B, 96 context tokens)**
-
-| **Configuration** | **TTFT (ms)** | **Difference** |
-| --- | --- | --- |
-| **llama.cpp on CPU (Raspberry Pi 5 only)** | 2,039 ms | Baseline |
-| **Hailo-10H (dedicated LPDDR4X memory)** | 320 ms | −84% · 6.4× faster |
-
-### Industrial Use Cases That Work Today
-
-These two products use the Hailo-8, the vision chip of the same family, inside their own hardware and not on a Raspberry Pi. They show what this kind of accelerator does well:
-
-**Husqvarna Automower**: the 430X and 450X NERA robotic mowers [use a Hailo-8](https://hailo.ai/resources/industries/robotics/smarter-autonomy-at-the-edge-husqvarna-automower-with-hailo-8/) to process vision on the machine itself.
-
-**B&R industrial cameras**: their smart cameras [use a Hailo-8](https://www.br-automation.com/en/about-us/press-room/ai-enhanced-machine-vision-09-11-2022/) to run deep learning inside the camera, for example to read text on products.
-
-### What Raspberry Pi 6 Would Need to Solve
-
-Two changes would help most in the next cycle: faster memory, and more of it (32 GB), and an M.2 slot with more PCIe lanes. The first is what would speed up text generation; the second would shorten model loading and help with video. Without them, the HAT+ 2 will remain a useful tool with a clear structural ceiling.
-
-## VII. Conclusions Without Euphemisms
-
-There are four questions that determine hardware selection, and only one of them is technical:
-
-**1. Does the model live alongside the data?** CPU with AMX. The cost of moving data across the network exceeds any advantage from specialized compute.
-
-**2. Is maximum flexibility needed for active research or heterogeneous production?** NVIDIA GPU, with TensorRT-LLM and vLLM. The CUDA ecosystem is a de facto monopoly, and in many contexts it is the right resource. Just don't commit at peak prices.
-
-**3. Is the product large-scale, predictable, high-volume inference?** TPU. The reported Midjourney migration suggests the switch can pay off, but measure your own workload before committing.
-
-**4. Must compute happen on-device, without cloud, under energy constraints?** Edge AI with the appropriate accelerator. Pi 5 + Hailo-10H for low-cost projects with a budget of a few watts. Jetson AGX Orin when CUDA is a hard requirement and the energy budget allows 60W.
-
-What the industry learned in 2026 — and should have learned earlier — is that the right hardware is not the most powerful. It is the one that matches the problem topology to the silicon architecture without wasting energy or budget on capabilities that will never be used. Ubiquitous AI will not come from larger data centers. It will come from more honest hardware.
-
-## Quick Reference: Hardware Decision Tree
-
-**Selection Guide by Workload Profile**
+## Quick reference
 
 | **If your case is…** | **Primary choice** | **Main reason** |
 | --- | --- | --- |
-| Inference next to a database or ERP | CPU + AMX (Xeon 6) | Avoids network latency, lower TCO without idle GPU |
+| Inference next to a database or ERP | CPU + AMX (Xeon 6) | Skips the trip over the network and, with light traffic, leaves no GPU sitting idle |
 | Research, changing models, legacy CUDA | GPU NVIDIA (Blackwell/Hopper) | Maximum flexibility, mature TensorRT ecosystem |
 | Massive inference, high volume, predictable batch | Google TPU v6/v7 | Can lower the cost per request at scale; measure it with your own workload |
 | Edge vision, heavy robotics, CUDA required | NVIDIA Jetson AGX Orin | 275 TOPS, complete JetPack ecosystem |

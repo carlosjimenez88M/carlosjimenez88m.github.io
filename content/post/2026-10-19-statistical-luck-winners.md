@@ -14,40 +14,38 @@ math: true
 images: ["/img/luck/selection-and-regression.png"]
 socialImageAlt: "Selecting the best observed result increasingly separates its score from its expected repeat performance"
 readerGuide:
-  summary: "The winner may be better, and the winning score may still exaggerate how much better. This essay separates selection from ability, then examines how early outcomes can reshape later opportunities."
-  scope: "Synthetic Gaussian selection and urn models, alongside bounded evidence from cultural-market and science-funding studies. No calibrated model of lifetime success."
+  summary: "On average, the best of a hundred isn't as good as its score. This essay measures the gap in a simulation, shows how a filter can invent a relationship between two unrelated things, and looks at studies that manage to tell a lasting advantage from a good start."
+  scope: "The populations and urns are invented. The studies of cultural markets and science funding are other people's, and they hold for their own settings. Nothing here calculates how much luck there is in a real career."
   resources:
     - label: "Download code, results, and research notes"
       url: "/examples/luck-study.zip"
 ---
 
-Search among one hundred candidates and keep the winner. In the synthetic experiment below, the winning score averages 88.1 across repetitions of that process. A fresh test of each selected candidate averages 75.6.
+Take a hundred candidates, score each of them once, and keep the best. Run that contest many times, as the simulation below does, and the winning score averages 88.1. Now give every winner a second test. The average falls to 75.6.
 
-That gap could suggest a failed replication or a dishonest report. Neither is necessary here. Every candidate was evaluated under the same rules. The problem was that we remembered only the best first result.
+Nobody cheated, and the winners are as good as they ever were. The first time around we kept the highest number, and part of what made it the highest was a good day.
 
-Success is evidence, but the process that makes success visible is part of that evidence. A leaderboard, a collection of surviving companies, and a shelf of famous records are all filtered views. Reading the visible outcome as a transparent measure of underlying quality asks it to do more work than it can support.
+By the time we look at a leaderboard, at the companies that survived, or at a list of classic albums, the choosing is already done. Sometimes all it does is inflate the winner's number. Sometimes it creates a relationship between two things that never had one. And there are cases where winning early changes what happens next, so that the first success helps produce the second. If you look only at the winner, the three are easy to mix up, and it takes different evidence to recognize each of them.
 
-In the first essay, I argued that a statistical description of luck needs a declared predictive reference and a boundary around control. Here I examine what happens when the reference is built from winners, or when winning changes the process itself.
+In the first essay I argued that to talk about luck with numbers you have to declare which prediction you're comparing against, and what lay outside the control of whoever was acting. Here the reference is the group the winner came from, including the ones who lost and whom we don't usually get to see.
 
 {{< luck-series >}}
 
 ## A winner can be better and overrated
 
-Consider a synthetic population of candidates. Each has a stable mean performance $\theta_j$, and its first measured score contains occasion-specific variation:
+Picture a population of candidates. Each one has a stable average performance, $\theta_j$, and the score we write down adds whatever that day brought with it:
 
 $$\theta_j\sim N(70,4^2),\qquad Y_j=\theta_j+\varepsilon_j,\qquad\varepsilon_j\sim N(0,6^2).$$
 
-All latent means and errors are independent. A fresh measurement uses the same $\theta_j$ and a new independent error. The units are an invented continuous score; this is not a model fitted to people's talent or bounded accuracy percentages.
+The means and the errors are drawn independently, and on a second test $\theta_j$ stays put while the error is drawn again. The numbers are made up. The model isn't fitted to anyone's talent, and it wouldn't suit accuracy percentages, which have a ceiling.
 
-The joint normal model gives an exact conditional expectation:
+Say a candidate scores 88. What should you expect next time? The candidate's mean and its error are normal and independent, so there's an exact answer:
 
 $$\mathbb E[\theta_j\mid Y_j=y]=70+\lambda(y-70),\qquad\lambda=\frac{4^2}{4^2+6^2}=\frac4{13}.$$
 
-One way to derive it is to note that $\operatorname{Cov}(\theta,Y)=16$ and $\operatorname{Var}(Y)=52$, then use the conditional mean of a bivariate normal. The same expression is the expected fresh score. A first observation of 88 predicts a repeat mean of approximately 75.54, not 88.
+(It follows from $\operatorname{Cov}(\theta,Y)=16$ and $\operatorname{Var}(Y)=52$, using the conditional mean of a bivariate normal, and it also gives the expected score on the repeat.) That works out to about 75.54. The 88 is good evidence that the candidate is above the average of 70, but you'd also expect it to carry a fair amount of favorable error, which has no reason to come back. This is regression toward the mean, and it happens without anyone getting worse.
 
-Regression toward the population mean follows from the independent repeat design. The candidate has not become less capable; the first score still supplies evidence, with a posterior mean above 70.
-
-I simulated 20,000 independent selection experiments for each candidate-pool size. In every experiment, the candidate with the largest first score was selected, and received a fresh measurement.
+To see what the search itself does, I repeated the selection 20,000 times for each group size. Every time, the candidate with the highest first score won, and that winner was measured again:
 
 | Candidates considered | Mean winning first score | Mean selected latent performance | Mean fresh score |
 | --- | ---: | ---: | ---: |
@@ -56,102 +54,88 @@ I simulated 20,000 independent selection experiments for each candidate-pool siz
 | 20 | 83.45 | 74.13 | 74.12 |
 | 100 | 88.11 | 75.60 | 75.64 |
 
-{{< figure src="/img/luck/selection-and-regression.svg" alt="As the number of candidates increases from one to one hundred, the winning observed score rises faster than the selected candidate's latent and repeat performance." caption="Synthetic results, seed 20261005. Searching more candidates finds stronger candidates while also selecting more favorable measurement noise." >}}
+{{< figure src="/img/luck/selection-and-regression.svg" alt="As the number of candidates increases from one to one hundred, the winning observed score rises faster than the selected candidate's latent and repeat performance." caption="Synthetic results, seed 20261005. More candidates means more good candidates and more good days, and the one you pick tends to have both." >}}
 
-Searching improves the selected latent mean. The winning observation overstates the gain because selection also finds favorable occasion noise.
+Searching works. Going from one candidate to a hundred lifts the latent performance of the one you pick from 70.02 to 75.60 on average. Its score climbs much further, from 69.99 to 88.11, because a bigger group also has more good days to choose from. The gap between the two columns estimates the optimism that selection adds. With a single candidate there's nothing to choose, and the expected gap is zero.
 
-For independent candidates, $\Pr(\max_jY_j\le t)=F(t)^m$. Increasing $m$ makes an impressive maximum more likely even without changing the candidate distribution. Under this particular Gaussian model,
+We can be more precise. If the first scores are independent and share one distribution, $\Pr(\max_jY_j\le t)=F(t)^m$, so raising $m$ makes an impressive maximum more likely even if the population hasn't improved at all. And in this Gaussian model the average excess satisfies an exact identity:
 
 $$\mathbb E[Y_{j^*}-\theta_{j^*}]=(1-\lambda)\mathbb E[Y_{j^*}-70].$$
 
-That identity follows by conditioning on all first scores and using the conditional mean above; $j^*$ is the selected index. It describes average selection optimism. It does not tell us the fraction of one winner's achievement caused by luck. A different dependence structure, noise level, or candidate population changes the answer.
+The index $j^*$ marks the one that was picked. The identity comes from conditioning on all the first scores, and it describes an average over many selections, not any particular winner. With other noise, or with candidates that depend on one another, the excess would be different too.
 
-## A population percentage answers a different question
+## Less than a third of the variance comes back
 
-The refusal to divide one achievement into earned and accidental pieces should not obscure a legitimate population estimand: **how much of the variation between measured units is reproducible?** Reliability theory asks this question directly. [Shrout and Fleiss (1979)](https://pubmed.ncbi.nlm.nih.gov/18839484/) distinguish forms of the intraclass correlation according to the measurement design and intended application.
+With a single winner there's no way to separate what was theirs from what was the day's. The group can answer a different question, **how much of the variation we measured would show up again** if we measured a second time. That's what reliability theory is about. [Shrout and Fleiss (1979)](https://pubmed.ncbi.nlm.nih.gov/18839484/) distinguish several forms of the intraclass correlation, depending on how the measurement was designed and what it will be used for.
 
-For independent repeated measurements under the model above,
+Suppose each unit is measured several times, and the error on one occasion has nothing to do with the error on the others:
 
 $$Y_{ir}=\mu+B_i+\varepsilon_{ir},\qquad
 \operatorname{Var}(Y_{ir})=\sigma_B^2+\sigma_\varepsilon^2,\qquad
 \operatorname{Cov}(Y_{i1},Y_{i2})=\sigma_B^2.$$
 
-Here B is a persistent unit difference and the errors are independent across occasions and units, with zero conditional means. The correlation between two measurements of the same randomly sampled unit is
+Here B is a lasting difference between units, and the errors have zero conditional mean and are independent across occasions and across units. The correlation between two measurements of the same randomly chosen unit is
 
 $$\mathrm{ICC}=\frac{\sigma_B^2}{\sigma_B^2+\sigma_\varepsilon^2}.$$
 
-In our stipulated candidate population, this is 16/52, or **30.77%**. For an average of five independent measurements, the corresponding reliability is 16/(16+36/5), or **68.97%**. These are shares of measurement variance in this population, not shares of any candidate's score. Repeat observations can estimate the components: covariance between occasions estimates the persistent component, while half the variance of paired differences estimates occasion noise. In a balanced Gaussian study, the usual within-unit and between-unit mean squares give the same decomposition.
+In our population that's 16/52, or **30.77%**. Less than a third of the variance in a single measurement comes from differences that persist; the rest belongs to the day. Averaging five measurements raises the reliability to 16/(16+36/5), or **68.97%**, so the figure also depends on how many times you measure. You can estimate it by repeating the test: the covariance between occasions estimates what lasts, and half the variance of the paired differences estimates the noise.
 
-The interpretation is substantial but specific. Persistent differences can include training, resources, stable evaluator bias, or other enduring conditions alongside ability. Calling the numerator “skill” needs evidence about what persists. Shared occasion shocks require an additional component. Changing the population's range or the number of averaged measurements changes reliability. A narrower population of finalists need not have the ICC of the original candidate pool.
-
-This is the useful distinction: an individual counterfactual asks what would have happened to this unit under a different process; a population variance component asks what differences reproduce under the specified measurement design. We can estimate the latter without pretending to have solved the former.
+What persists isn't necessarily skill. It might come from training, from resources, or from an evaluator with a steady bias, and to call it skill you have to show what produces it. If a bad day hits everyone at once, the model needs another term. And that 30.77% belongs to this group. If the finalists are more alike and the noise is the same, their reliability will be lower.
 
 ## The record of attempts belongs in the result
 
-In ML, candidates may be hyperparameters, prompts, checkpoints, memory policies, or evaluation rubrics. If each is tested and the highest observed score is reported, the search procedure has selected favorable evaluation variation along with any real improvement.
+In machine learning, the candidates might be hyperparameters, prompts, checkpoints, memory policies, or evaluation rubrics. Try them all and publish the top score, and what you publish is the real improvement, if there was one, mixed with whatever favorable noise the search picked up along the way.
 
-[Cawley and Talbot's analysis of model selection](https://www.jmlr.org/papers/v11/cawley10a.html) shows why optimization can overfit a noisy selection criterion. Its practical implication here is to evaluate the *selection procedure*, with a test set preserved from that search or an appropriate nested design. Repeatedly returning to the supposedly independent test set makes it part of the search again.
+[Cawley and Talbot](https://www.jmlr.org/papers/v11/cawley10a.html) analyze how optimization can overfit a noisy selection criterion. In practice, it's the whole *selection procedure* that needs evaluating, on a test set the search never touched or with an appropriate nested design. And that test set stops being independent as soon as what it shows guides the next attempt.
 
-Candidate errors are often correlated because all candidates share examples or infrastructure. Our independent Gaussian experiment therefore supplies an illustration, not a correction factor for a real leaderboard. Dependence can change the benefit of search and its optimism. Keeping failed attempts and the selection rule is necessary to investigate that change.
+My experiment shows the problem, but it doesn't offer a factor for correcting a real leaderboard. Real candidates share examples or infrastructure, their errors tend to be correlated, and that can change both what a search gains and what it exaggerates. To reconstruct a particular search you need the failed attempts and the rule that picked the winner, which is a good reason to save them even if nobody asks.
 
-[Gelman and Carlin's design analysis](https://stat.columbia.edu/~gelman/research/published/retropower_final.pdf) adds another caution: when estimates are noisy relative to plausible effects, selecting statistically significant results can exaggerate magnitude and can sometimes select the wrong sign. Their Type M and Type S questions concern repeated sampling under assumed effect sizes. A large observed winner is a poor substitute for external information about those sizes.
+[Gelman and Carlin](https://stat.columbia.edu/~gelman/research/published/retropower_final.pdf) add another reason to distrust a huge result. When estimates are noisy compared with the effects you could reasonably expect, keeping only the statistically significant ones can exaggerate their size and sometimes even get the sign wrong. (They call these Type M and Type S errors, and define them over repeated sampling with assumed effect sizes.) Before believing a spectacular number, ask what sizes were plausible given what was already known.
 
-An evaluation should preserve both the opportunity to find an impressive result and evidence that remained untouched by that search.
+## Selection can invent a relationship
 
-## Survivors are a selected population
+Now take two quantities that have nothing to do with each other, $S$ and $U$, independent and standard normal, and let in only the cases where $S+U>2$. If they need names, call them lasting capacity and favorable circumstance, keeping in mind that this is a toy model with a threshold chosen to make the effect easy to see.
 
-Imagine two independent standard normal quantities, $S$ and $U$, and an inclusion rule $S+U>2$. We might call them persistent capacity and favorable circumstance, but those names are interpretations of a toy model. Before selection their correlation is zero. Among selected cases, a lower $S$ generally needs a higher $U$ to cross the threshold.
+In 200,000 simulated cases, the correlation across the whole population was about −0.001. Among the 15,684 that got in, it was −0.733. Nothing happened between $S$ and $U$. It's just that getting in with little capacity took a lot of circumstance, and the other way around, so among those admitted one seems to make up for the other.
 
-In 200,000 simulated cases, the full-population correlation was approximately −0.001; among the 15,684 included cases, it was −0.733. Selection created a strong association where none existed in the generating population.
+In statistics, admission is called a collider: it depends on both things at once, and looking only at the admitted brings out an association that the population doesn't have. Anyone who studies only the people who succeeded runs that risk, because the relationship they find between those people's traits may be the filter's doing.
 
-This is a collider mechanism: inclusion depends jointly on two inputs. It explains how studying only successful cases can distort relationships between their characteristics. It does **not** establish that successful people with one attribute lack another. The threshold and distribution were chosen to demonstrate a possibility, not estimated from human histories.
+[Jerker Denrell](https://pubsonline.informs.org/doi/10.1287/orsc.14.2.227.15164) studied a closely related problem. The practices of visible survivors can look more effective than they are, because the people who tried them and failed are missing from the record. The founder who bet everything on one risky idea tells us little about the people who did the same and disappeared. To judge the strategy we'd have to count them too, and compare where they started, how much exposure they had, and what failing cost them. Without that, a biography is doing the work of an experiment that never happened.
 
-[Jerker Denrell's work on undersampling failure](https://pubsonline.informs.org/doi/10.1287/orsc.14.2.227.15164) examines a related learning problem: practices associated with visible survivors can appear more effective than they are across all attempts. The value of a strategy must be assessed over its attempts, including failures absent from the visible record.
+## Two different stories leave the same trace
 
-The absent denominator matters. A story about the founder who concentrated everything in one risky idea tells us little about all the people who did the same and disappeared from the record. We also need comparable starting conditions, exposure, and the cost of failure. Otherwise the observed biography is doing the work of an experiment that never occurred.
-
-## Early outcomes can change later probabilities
-
-In the selection experiment, the first occasion's favorable variation is not carried into an independent repeat. The new measurement still contains new variation. Some processes instead preserve an early advantage by changing future opportunity.
-
-Take two alternatives, A and B, initially assigned weights one and one. Select an alternative with probability proportional to its current weight, then add one to the selected weight. After $a$ selections of A and $b$ of B,
+In the opening experiment, the winner's good day didn't carry over to the second test. Some processes do hold on to an early advantage, because winning changes the opportunities that come next. The smallest model of that is the Pólya urn. Take two alternatives, A and B, each with a weight of one; choose one with probability proportional to its weight, then add one to the weight of whichever you chose. After $a$ selections of A and $b$ of B,
 
 $$\Pr(\text{next is A}\mid a,b)=\frac{1+a}{2+a+b}.$$
 
-This Pólya urn is a minimal reinforcement model. Both alternatives begin symmetrically. There is no built-in quality difference. Yet an early success changes later probabilities.
-
-The mathematics also reveals a limit to our interpretation. For an ordered sequence with $a$ A selections and $b$ B selections, its probability is
+A and B start out equal, with no difference in quality, and an early success still tilts what follows. If A ends up dominating, it's natural to say that its success fed on itself, and in this urn that's true. But another story would have left exactly the same trace. Any particular sequence, with $a$ choices of A and $b$ of B, has probability
 
 $$\frac{B(1+a,1+b)}{B(1,1)}.$$
 
-Exactly the same sequence probability results if we first draw a fixed $P\sim\operatorname{Beta}(1,1)$ and then make independent Bernoulli selections conditional on $P$. An observed sequence alone cannot distinguish this urn's feedback mechanism from that latent-propensity mixture. Their predictive distributions agree even though their causal stories differ.
+That's the same probability it would have if nothing were ever reinforced: if a fixed propensity $P\sim\operatorname{Beta}(1,1)$ had been drawn at the start and every choice after that were made independently with that same $P$. In the urn, A's first success changes the odds of its second. In the other story it changes nothing; it only gives us a clue about a $P$ that was already settled. Every sequence is exactly as likely in one story as in the other, so looking at what happened isn't enough to know which of them produced it.
 
-In the urn interpretation, the long-run A share has a uniform distribution on $[0,1]$. For independent fair selections, it converges to one half. With 500 selections across 20,000 worlds, the simulated share standard deviations were 0.2894 and 0.0224, respectively. The urn simulation uses the exact beta-binomial representation above, rather than iterating each draw.
+You can tell that neither amounts to tossing a fair coin many times. On any single draw A has a probability of one half, but the draws depend on one another, and in the long run A's share can end up anywhere: its distribution is uniform on $[0,1]$. With independent, fair choices, that share converges to one half. After 500 selections in 20,000 simulated worlds, the standard deviations were 0.2894 and 0.0224. (The urn simulation uses the exact beta-binomial representation instead of iterating each draw.)
 
-{{< figure src="/img/luck/reinforcement.svg" alt="Exact probabilities for the A share after five hundred selections: independent fair draws concentrate near one half, while every count from zero to five hundred is equally likely in the symmetric reinforced urn." caption="Exact model probabilities for 500 draws. This contrast illustrates persistence of early variation; it does not identify reinforcement from an observed market distribution." >}}
+{{< figure src="/img/luck/reinforcement.svg" alt="Exact probabilities for the A share after five hundred selections: independent fair draws concentrate near one half, while every count from zero to five hundred is equally likely in the symmetric reinforced urn." caption="Exact model probabilities for 500 draws. In the urn, what happens early on stays; with independent, fair choices, it washes out in the average." >}}
 
-After A wins the first draw, its expected final share at draw 500 becomes $(1+499\times2/3)/500=0.6673$. That calculation is a consequence of this urn's rules. It is not a measured advantage enjoyed by an actual artist, company, or model.
+So how do you tell the two stories apart? Watching doesn't help. If A wins the first draw, both of them expect the same share of A by draw 500, $(1+499\times2/3)/500=0.6673$. One way to separate them is to step in and **force the first choice to be A**, instead of waiting for A to win. In the urn, with its usual update, the weights become (2,1) and the expected share is still 0.6673. In the fixed-propensity story, a forced A says nothing about the $P$ already drawn and doesn't change it, and the expected share is $(1+499\times1/2)/500=0.501$.
 
-An intervention reveals why the two causal stories matter. **Force the first selection to be A**, rather than observing that A happened to win. In the urn, also apply its ordinary weight update: future draws then begin at weights (2,1), giving an expected final A share of 0.6673. In the fixed-propensity model, forcing the first selection supplies no information about the previously drawn P and does not change it. The expected final share is instead $(1+499\times1/2)/500=0.501$.
+That's why very unequal winners aren't enough to claim that a real process feeds on itself. You need evidence about the mechanism, and two studies show how to get it.
 
-Observing the first win and forcing it are different operations. The observable histories agree under the two unmodified models; their responses to this specified intervention do not. To infer reinforcement in a real process, we need evidence that bears on the mechanism, rather than only a distribution with unequal winners.
+## Parallel worlds and cutoffs
 
-## What experimental evidence adds
+The [Music Lab experiment](https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf), by Salganik, Dodds, and Watts, created parallel markets instead of describing one that already existed. Participants came across unfamiliar songs under different conditions of social information. Where other people's influence was stronger, success turned out more unequal and harder to predict from one world to the next. A condition in which everyone chose on their own served as the reference for how appealing each song was, which isn't the same as its artistic worth.
 
-The [Music Lab experiment by Salganik, Dodds, and Watts](https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf) is valuable because it created parallel cultural markets rather than merely describing an existing ranking. Participants encountered unfamiliar songs under different social-information conditions. Across its experiments, stronger social influence increased inequality and made success less predictable across parallel worlds. Its independent-choice condition supplies a behavioral reference for appeal, not an objective definition of artistic worth. The setting also cannot establish the magnitude of feedback in today's streaming platforms.
+[Bol, de Vaan, and van de Rijt](https://doi.org/10.1073/pnas.1719557115) couldn't create worlds, so they went looking for an edge. They compared applicants for science funding who had landed near a cutoff, just above it or just below, and found a cumulative advantage in the funding that came later, partly because the ones who fell just short were less likely to apply for the midcareer grant. The causal reading rests on the assumptions of a regression discontinuity, and it holds near that edge.
 
-[Bol, de Vaan, and van de Rijt's study of science funding](https://doi.org/10.1073/pnas.1719557115) uses a funding cutoff to compare applicants near the threshold. It provides evidence of cumulative funding advantage in that local setting, including later participation differences. The causal interpretation depends on the regression-discontinuity design's assumptions. It is neither a general percentage of scientific success due to luck nor evidence that all winners and nonwinners were identical.
+The simulation [*Talent versus Luck*](https://arxiv.org/html/1802.07068v3), by Pluchino, Biondo, and Rapisarda, answers a different question: how wealth ends up distributed if you stipulate certain encounters and let the rewards compound. It's a useful thought experiment, and it shows that a mechanism like that can concentrate wealth. It doesn't say whether real fortunes were made that way, because the spread of talent and the rules for accumulating money were the authors' choice.
 
-Each study connects a mechanism to a design and population that can test it. Their strength comes from that specificity.
+## What to ask of a winner
 
-The simulation [*Talent versus Luck* by Pluchino, Biondo, and Rapisarda](https://arxiv.org/html/1802.07068v3) asks a different question: what outcomes can follow from stipulated encounters and compounding rewards? It is useful as a generative thought experiment. Its talent distribution, opportunities, and capital update rules are assumptions. A simulated concentration of wealth cannot validate those assumptions or estimate luck's contribution to actual wealth.
+The search at the beginning did find better candidates, and better noise along with them.
 
-Selection, exposure, and reinforcement must therefore be investigated separately, with evidence appropriate to each. A generative model can make a mechanism explicit without showing that it generated the world we observed.
+When a result impresses you, ask how many attempts there were and what rule picked this one. If you're the one searching, keep the losers too, because they're the only record of how hard you looked. Then ask the winner to do it again, on something the search never touched. The score will probably drop, the way it dropped in the simulation from 88.1 to 75.6. The second one carries noise too, but you didn't pick it for being the highest.
 
-## A conclusion that does not erase ability
+The hardest part comes after that. If winning opened doors that stayed closed to the others, a second test can't discount them, because whoever takes it is already someone who won. To discount them you'd have to know what would have happened without that win, and a comparison like the one at the cutoff is one way to find out. Failing that, we're left admitting that we don't yet know how much the good start contributed.
 
-Selection finds stronger candidates and favorable noise together. Reliability estimates how much variation reproduces across occasions. Experimental changes to exposure can distinguish mechanisms that ordinary histories leave observationally equivalent. These are complementary questions; together they make success more informative than a winning score alone.
-
-An impressive result deserves an account of how it became visible: preserve the attempt history, state the selection rule, seek independent repetition, and investigate the mechanism that shaped later exposure. Those are also the ingredients needed to evaluate an AI system without mistaking its most fortunate run for its expected behavior.
-
-The [study package](/examples/luck-study.zip) supplies the code, full numerical results, and source and assumption notes. Every simulated quantity in this essay is synthetic; the cited studies retain their own populations and identification limits.
+The [study package](/examples/luck-study.zip) has the code, the full numerical results, and the notes on sources and assumptions.
