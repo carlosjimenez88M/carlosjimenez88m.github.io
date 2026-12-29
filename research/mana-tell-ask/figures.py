@@ -145,7 +145,7 @@ def tell_ask_profile(lang, phone):
 def what_replaces_the_past(lang, phone):
     es = lang == "es"
     f = Figure("what-replaces-the-past", lang, phone,
-               "Todos dejan el pasado; solo la enciclopedia no pide" if es else "They all leave the past; only the encyclopedia never asks",
+               "Todos dejan el pasado; solo la enciclopedia no acaba pidiendo" if es else "They all leave the past; only the encyclopedia doesn't end up asking",
                "Qué pierden y qué ganan los verbos entre el primer quinto del texto y el último, en puntos porcentuales." if es else
                "What the verbs lose and gain between the first fifth of the text and the last, in percentage points.",
                "Barras hacia la izquierda para lo que se pierde y hacia la derecha para lo que se gana. En Maná el pasado pierde 16 puntos y las órdenes, ruegos y futuros ganan 15. En las biografías el pasado pierde 13 puntos y lo que gana es el presente, 11." if es else
@@ -271,13 +271,13 @@ def song_network(lang, phone):
     net = networks["canciones"]
     nodes = net["nodos"]
     f = Figure("song-network-resampled", lang, phone,
-               "Los grupos de canciones se deshacen al sortear las palabras" if es else "The song groups come apart when the words are redrawn",
-               "Cada canción va unida a las tres que más vocabulario comparten con ella; el color es su grupo. A la derecha, los grupos que salen al sortear las palabras: si fueran estables, cada fila tendría un solo color." if es and not phone else
-               "Cada canción va unida a las tres que más vocabulario comparten con ella; el color es su grupo. Debajo, los grupos que salen al sortear las palabras: si fueran estables, cada fila tendría un solo color." if es else
-               "Each song is linked to the three that share most vocabulary with it; color is its group. On the right, the groups found after redrawing the words: if they were stable, each row would have a single color." if not phone else
-               "Each song is linked to the three that share most vocabulary with it; color is its group. Below, the groups found after redrawing the words: if they were stable, each row would have a single color.",
-               "Una red de 94 canciones con ocho grupos de color y, al lado, los grupos de dos sorteos de palabras, cuyas filas mezclan los colores originales." if es else
-               "A network of 94 songs with eight colored groups and, beside it, the groups from two redraws of the words, whose rows mix the original colors.")
+               "Los grupos de canciones se deshacen con otra muestra de palabras" if es else "The song groups come apart with another sample of words",
+               "Cada canción va unida a las tres que más vocabulario comparten con ella; el color es su grupo. A la derecha, los grupos que salen con otras dos muestras al azar de las mismas palabras: si fueran estables, cada fila tendría un solo color." if es and not phone else
+               "Cada canción va unida a las tres que más vocabulario comparten con ella; el color es su grupo. Debajo, los grupos que salen con otras dos muestras al azar de las mismas palabras: si fueran estables, cada fila tendría un solo color." if es else
+               "Each song is linked to the three that share most vocabulary with it; color is its group. On the right, the groups found with two more random samples of the same words: if they were stable, each row would have a single color." if not phone else
+               "Each song is linked to the three that share most vocabulary with it; color is its group. Below, the groups found with two more random samples of the same words: if they were stable, each row would have a single color.",
+               "Una red de 94 canciones con ocho grupos de color y, al lado, los grupos que salen con otras dos muestras de palabras, cuyas filas mezclan los colores originales." if es else
+               "A network of 94 songs with eight colored groups and, beside it, the groups that come out of two other samples of words, whose rows mix the original colors.")
     base = {n["id"]: n["grupo"] for n in nodes}
     names = {k: i for i, (k, _) in enumerate(Counter(base.values()).most_common())}
     colour = lambda s: GROUPS[names[base[s]]]
@@ -294,7 +294,7 @@ def song_network(lang, phone):
     f.circle(px, py, 10 if not phone else 9, "none", INK, 1.8)
     f.text(px + 15, py + 4.5, "Te lloré un río", 13 if not phone else 12, INK, 600, "start", HALO.replace("#ffffff", PAPER))
     gap = 11.6 if not phone else 9.6
-    for i, title in enumerate(("Primer sorteo", "Segundo sorteo") if es else ("First draw", "Second draw")):
+    for i, title in enumerate(("Otra muestra", "Otra más") if es else ("Another sample", "One more")):
         ox = (580 + i * 246) if not phone else x0 + i * 180
         oy = y0 if not phone else y0 + h + 40
         share = net["siguen_sorteos"][i]

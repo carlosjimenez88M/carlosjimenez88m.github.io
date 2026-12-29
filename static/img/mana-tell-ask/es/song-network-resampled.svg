@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 569" role="img" aria-labelledby="title description" xml:lang="es">
-<title id="title">Los grupos de canciones se deshacen al sortear las palabras</title>
-<desc id="description">Una red de 94 canciones con ocho grupos de color y, al lado, los grupos de dos sorteos de palabras, cuyas filas mezclan los colores originales.</desc>
+<title id="title">Los grupos de canciones se deshacen con otra muestra de palabras</title>
+<desc id="description">Una red de 94 canciones con ocho grupos de color y, al lado, los grupos que salen con otras dos muestras de palabras, cuyas filas mezclan los colores originales.</desc>
 <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <rect width="1080" height="569" fill="#fbfaf6"/>
-<text x="30.0" y="42.0" font-size="26" font-weight="700" fill="#1c1b19" text-anchor="start">Los grupos de canciones se deshacen al sortear las palabras</text>
-<text x="30.0" y="83.8" font-size="15" font-weight="400" fill="#6b665d" text-anchor="start">Cada canción va unida a las tres que más vocabulario comparten con ella; el color es su grupo. A la derecha, los grupos que salen al</text>
-<text x="30.0" y="103.3" font-size="15" font-weight="400" fill="#6b665d" text-anchor="start">sortear las palabras: si fueran estables, cada fila tendría un solo color.</text>
+<text x="30.0" y="42.0" font-size="26" font-weight="700" fill="#1c1b19" text-anchor="start">Los grupos de canciones se deshacen con otra muestra de palabras</text>
+<text x="30.0" y="83.8" font-size="15" font-weight="400" fill="#6b665d" text-anchor="start">Cada canción va unida a las tres que más vocabulario comparten con ella; el color es su grupo. A la derecha, los grupos que salen con</text>
+<text x="30.0" y="103.3" font-size="15" font-weight="400" fill="#6b665d" text-anchor="start">otras dos muestras al azar de las mismas palabras: si fueran estables, cada fila tendría un solo color.</text>
 <text x="30.0" y="144.8" font-size="14.5" font-weight="600" fill="#1c1b19" text-anchor="start">Con todas las palabras: 8 grupos</text>
 <line x1="266.3" y1="253.5" x2="204.4" y2="329.7" stroke="#a9a18d" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.6"/>
 <line x1="266.3" y1="253.5" x2="235.1" y2="267.5" stroke="#a9a18d" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.6"/>
@@ -321,7 +321,7 @@
 <circle cx="311.1" cy="459.8" r="6" fill="#94714a" stroke="#fbfaf6" stroke-width="1"/>
 <circle cx="126.7" cy="360.6" r="10" fill="none" stroke="#1c1b19" stroke-width="1.8"/>
 <text x="141.7" y="365.1" font-size="13" font-weight="600" fill="#1c1b19" text-anchor="start" stroke="#fbfaf6" stroke-width="4" paint-order="stroke">Te lloré un río</text>
-<text x="580.0" y="144.8" font-size="14.5" font-weight="600" fill="#1c1b19" text-anchor="start">Primer sorteo</text>
+<text x="580.0" y="144.8" font-size="14.5" font-weight="600" fill="#1c1b19" text-anchor="start">Otra muestra</text>
 <text x="580.0" y="163.8" font-size="13" font-weight="400" fill="#6b665d" text-anchor="start">siguen juntas: 27 %</text>
 <circle cx="586.0" cy="192.8" r="5.2" fill="#2a5c8a" stroke="none" stroke-width="0.0"/>
 <circle cx="597.6" cy="192.8" r="5.2" fill="#2b6a52" stroke="none" stroke-width="0.0"/>
@@ -418,7 +418,7 @@
 <circle cx="609.2" cy="451.8" r="5.2" fill="#c9658d" stroke="none" stroke-width="0.0"/>
 <circle cx="620.8" cy="451.8" r="5.2" fill="#c9658d" stroke="none" stroke-width="0.0"/>
 <circle cx="632.4" cy="451.8" r="5.2" fill="#c9658d" stroke="none" stroke-width="0.0"/>
-<text x="826.0" y="144.8" font-size="14.5" font-weight="600" fill="#1c1b19" text-anchor="start">Segundo sorteo</text>
+<text x="826.0" y="144.8" font-size="14.5" font-weight="600" fill="#1c1b19" text-anchor="start">Otra más</text>
 <text x="826.0" y="163.8" font-size="13" font-weight="400" fill="#6b665d" text-anchor="start">siguen juntas: 17 %</text>
 <circle cx="832.0" cy="192.8" r="5.2" fill="#b4432c" stroke="none" stroke-width="0.0"/>
 <circle cx="843.6" cy="192.8" r="5.2" fill="#b4432c" stroke="none" stroke-width="0.0"/>

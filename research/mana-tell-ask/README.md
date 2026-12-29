@@ -2,7 +2,7 @@
 
 Código, hipótesis y resultados del artículo [«Primero cuentan, después piden»](https://carlosdanieljimenez.com/es/post/2026-12-29-mana-first-tell-then-ask/) ([en inglés](https://carlosdanieljimenez.com/post/2026-12-29-mana-first-tell-then-ask/)). Corpus: las 94 canciones de los ocho discos de estudio de 1990 a 2015, comparadas con pop, rock, fábulas, cartas, discursos y biografías en español. Fecha del estudio: 29 de diciembre de 2026.
 
-Lo corrieron agentes de IA con modelos locales, sin llamadas de pago. Ninguna persona ha revisado los verbos ni los temas.
+Lo corrieron agentes de IA, sin llamadas de pago. Las medidas nuevas usan modelos locales; la comparación entre letra y audio reutiliza los embeddings de OpenAI del [estudio anterior del disco](../mana-angeles). Ninguna persona ha revisado los verbos ni los temas.
 
 **Aquí no hay letras, ni cartas, ni artículos, ni audio.** Hay medidas, títulos y palabras sueltas. Las letras salen de LRCLIB y se quedan en `private/`, que Git ignora.
 
@@ -14,7 +14,7 @@ Lo corrieron agentes de IA con modelos locales, sin llamadas de pago. Ninguna pe
 | `figures.py` | Dibuja las ocho figuras, en los dos idiomas y con versión para teléfono. Solo usa la biblioteca estándar. |
 | `out/` | Los resultados que cita el artículo, tal como los escribió cada script. |
 | `src/` | El análisis de las letras (Python y R) y `src/sound/`, el del audio. |
-| `hypotheses/` | Las hipótesis escritas antes de medir y diez candados con fecha y huella SHA-256. |
+| `hypotheses/` | Las hipótesis escritas antes de medir y diez candados con fecha, nueve de ellos con la huella SHA-256 del código (al cuarto le falta). |
 
 ## Comprobar sin las letras
 
@@ -33,7 +33,9 @@ python figures.py        # vuelve a dibujar las figuras
 | Sin el último bloque; otros cortes; artista por artista; Maná con la regla de las otras bandas | `remate.py verbo` | `remate_verbo.json` |
 | Órdenes y futuros por separado | `ordenes.py` | `ordenes.json` |
 | Otra transcripción | `tiempos.py` sobre `private/alt` | `tiempos_alt.json` |
+| Quince canciones de los ochenta | `tempranos.py` | `tempranas.json` |
 | Biografías, cartas y discursos | `vecinos.py`, `vecinos2.py`, `cartas_autor.py` | `vecinos.json`, `vecinos2.json`, `cartas_autor.json` |
+| El puntaje con las biografías en siete bloques; de qué hablan al final | `nota_largo.py`, `secciones.py` | `nota_largo.json`, `secciones.json` |
 | ¿Cuentan para pedir? | `peticion.py` | `peticion.json` |
 | La red de palabras de 1995 y la de canciones | `redes_post.R` | `redes_post.json` |
 | Uniones al juntar estrofas casi iguales y al respetar la canción | `network_stratified.py`, del [estudio anterior](../mana-angeles/agents/stats) | [`network_stratified.json`](../mana-angeles/agents/stats/out/network_stratified.json) |
@@ -45,6 +47,8 @@ python figures.py        # vuelve a dibujar las figuras
 | ¿Se oye el paso de contar a pedir? | `voz_giro.py` | `voz_giro.json` |
 | Lluvia y llanto por disco | `lluvia.py` | `lluvia.json` |
 | Canciones sociales y de amor; el «nosotros» | `social.py`, `nosotros.py`, `nosotros2.py` | `social.json`, `nosotros.json`, `nosotros2.json` |
+| Las letras con las dos mitades del giro, las que no se pueden medir, «Prende la luz» y otros recuentos | `comprobaciones.py` | `comprobaciones.json` |
+| Las predicciones sobre fábulas y rimas (P1 y P2) | `remate.py deriva` | `remate_deriva.json` |
 
 ## Qué se fijó antes de mirar
 
@@ -52,7 +56,11 @@ Las 35 canciones de 1990, 1992 y 1995 sirvieron para buscar. Las hipótesis est�
 
 De 16 predicciones fallaron siete: C1, C2, C3, H8, H12, H13 y P2. Los candados 9 y 10 fijan la comparación con cartas, discursos y biografías; ahí fallaron V1, W2, W3 y una parte de V6.
 
-No estaba previsto y es exploratorio: qué ocupa el lugar del pasado (`ocupa.py`), si cuentan para pedir, el corte de 1997 del «nosotros», los pasos que quitan variantes en letra y sonido, y la lectura de «dime qué pasó».
+La regla de la comparación con biografías no se escribió a ciegas. Otra revisión ya había visto el problema en 29 artículos, y el candado 10 se escribió después de conocer el resultado del 9.
+
+No estaba previsto y es exploratorio: qué ocupa el lugar del pasado y qué queda sin los cuatro últimos versos (`ocupa.py`), órdenes y futuros por separado, si cuentan para pedir, las cartas agrupadas por autor, el puntaje con las biografías en siete bloques, las secciones del final, el corte de 1997 del «nosotros», las medidas de la voz, los pasos que quitan variantes en letra y sonido, y la lectura de «dime qué pasó».
+
+La revisión de 243 verbos que cita el artículo no se publica, porque está hecha de versos.
 
 Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la hora y la huella las puso el mismo agente que hizo el análisis. `embed.py` y `lexicon.py` no coinciden con su huella: al publicarlos se cambió en cada uno la línea con la ruta de una carpeta local. Todo lo demás coincide.
 
@@ -65,7 +73,7 @@ Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la
 | `tu`, `yo`, `nos`, `el`, `marcas` | Reparto de las marcas de persona gramatical, y cuántas hay |
 | `verbos`, `pasado`, `adelante` | Verbos conjugados, y qué parte está en pasado o mira adelante (orden, ruego, futuro) |
 | `bloques` | Bloques de cuatro versos distintos |
-| `z_pasado`, `z_adelante`, `z_giro` | Pendiente a lo largo de la letra; 0 es el azar y la unidad, una desviación típica |
+| `z_pasado`, `z_adelante`, `z_giro` | Pendiente a lo largo de la letra; 0 es el azar y la unidad, una desviación estándar |
 | `eje_giro`, `eje_giro_sin_persona`, `eje_giro_minilm` | La misma pendiente sobre el eje «contar o pedir» de los embeddings |
 | `deriva_sin_repetir`, `deriva_cantada` | Si las estrofas se alejan al avanzar, sin líneas repetidas y tal como se canta |
 | `verbos_nosotros` | Verbos en primera persona del plural |
