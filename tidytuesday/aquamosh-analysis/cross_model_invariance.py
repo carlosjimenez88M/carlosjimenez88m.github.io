@@ -21,6 +21,8 @@ import matplotlib.pyplot as plt
 from sentence_transformers import SentenceTransformer
 from dotenv import load_dotenv
 
+from lyrics_text import load_line_texts
+
 for p in [Path.cwd(), *Path.cwd().parents][:5]:
     if (p / ".env").exists():
         load_dotenv(p / ".env"); break
@@ -36,8 +38,7 @@ plt.rcParams.update({
 # === corpus ===========================================================
 lines = pd.read_parquet("outputs/exports/corpus_lines_v2.parquet")
 lines = lines.sort_values(["track_num", "line_num"]).reset_index(drop=True)
-texts = lines["line_text"].astype(str).tolist()
-print(f"Corpus: {len(texts)} líneas, {lines['track_num'].nunique()} tracks")
+print(f"Corpus: {len(lines)} líneas, {lines['track_num'].nunique()} tracks")
 
 # === modelos ==========================================================
 MODELS = {
@@ -64,6 +65,7 @@ def load_or_compute(model_name, info):
         return emb
     print(f"  [{model_name}] computando...")
     if info["type"] == "st":
+        texts = load_line_texts(lines)
         m = SentenceTransformer(info["name"])
         # E5 requiere prefijo "query: " o "passage: " para mejor performance
         if "e5" in info["name"]:
