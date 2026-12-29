@@ -178,8 +178,8 @@ def score_biencoder(items, model_id, q_prefix="", d_prefix="", use_cache_folder=
         batch_size=64,
         show_progress_bar=False,
     )
-    c_map = dict(zip(unique_cands, cand_vecs))
-    q_map = dict(zip(unique_queries, query_vecs))
+    c_map = {k: v.astype(np.float64) for k, v in zip(unique_cands, cand_vecs)}
+    q_map = {k: v.astype(np.float64) for k, v in zip(unique_queries, query_vecs)}
     out = {}
     for it in items:
         v1, v2 = c_map[it["c1"]], c_map[it["c2"]]

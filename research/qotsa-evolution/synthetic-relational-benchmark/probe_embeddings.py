@@ -220,6 +220,29 @@ def train_eval_mlp(Vq, V1, V2, y, tr_mask, te_mask, device, epochs=80, lr=1e-3, 
     return (logits_te > 0).astype(np.int64)
 
 
+def eval_margins(margins, y, cats, sorders, item_idx):
+    """Evaluate signed margins (positive -> predicts y=1, negative -> predicts y=0, |m|<=1e-12 -> tie=0.5)."""
+    signed = np.where(y == 1, margins, -margins)
+    acc = np.where(np.abs(signed) <= 1e-12, 0.5, np.where(signed > 0, 1.0, 0.0))
+    strict = (signed > 1e-12).astype(float)
+    uniq_items = np.unique(item_idx)
+    all4 = [1.0 if strict[item_idx == u].all() else 0.0 for u in uniq_items]
+    item_means = np.array([acc[item_idx == u].mean() for u in uniq_items], dtype=float)
+    rng = np.random.default_rng(SEED)
+    bidx = rng.integers(0, len(item_means), size=(10000, len(item_means)))
+    lo, hi = np.quantile(item_means[bidx].mean(axis=1), [0.025, 0.975])
+    return {
+        "overall": round(float(acc.mean()), 4),
+        "strict_accuracy": round(float(strict.mean()), 4),
+        "n_ties": int(np.sum(np.abs(signed) <= 1e-12)),
+        "item_boot_ci95": [round(float(lo), 4), round(float(hi), 4)],
+        "by_category": {c: round(float(acc[cats == c].mean()), 4) for c in CATEGORIES},
+        "congruent": round(float(acc[sorders == "congruent"].mean()), 4),
+        "incongruent": round(float(acc[sorders == "incongruent"].mean()), 4),
+        "strict_4of4_item": round(float(np.mean(all4)), 4),
+    }
+
+
 def eval_preds(correct_mask, cats, sorders, item_idx):
     uniq_items = np.unique(item_idx)
     all4 = [1.0 if correct_mask[item_idx == u].all() else 0.0 for u in uniq_items]
@@ -266,7 +289,7 @@ def main():
     for mkey, spec in BIENCODERS.items():
         c_map, q_map = encode_items(items, spec, device)
         X_had, X_diff_only, Vq, V1, V2, y, item_idx, cats, subs, sorders = build_arrays(items, c_map, q_map)
-        cos_correct = ((X_had.sum(axis=1) > 0).astype(np.int64) == y)
+        cos_margins = np.sum(Vq * V1, axis=1) - np.sum(Vq * V2, axis=1)
 
         wcos_pred = np.zeros_like(y)
         bilin_pred = np.zeros_like(y)
@@ -294,7 +317,7 @@ def main():
         m_res = {
             "model_id": spec[0],
             "dim": int(Vq.shape[1]),
-            "uniform_cosine": eval_preds(cos_correct, cats, sorders, item_idx),
+            "uniform_cosine": eval_margins(cos_margins, y, cats, sorders, item_idx),
             "weighted_cosine_5fold_cv": eval_preds(wcos_pred == y, cats, sorders, item_idx),
             "bilinear_pca32_5fold_cv": eval_preds(bilin_pred == y, cats, sorders, item_idx),
             "antisym_mlp_5fold_cv": eval_preds(mlp_pred == y, cats, sorders, item_idx),

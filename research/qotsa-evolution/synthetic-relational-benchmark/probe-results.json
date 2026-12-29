@@ -12,6 +12,8 @@
       "dim": 1024,
       "uniform_cosine": {
         "overall": 0.6095,
+        "strict_accuracy": 0.6095,
+        "n_ties": 0,
         "item_boot_ci95": [
           0.5821,
           0.6393
@@ -122,6 +124,8 @@
       "dim": 1024,
       "uniform_cosine": {
         "overall": 0.6714,
+        "strict_accuracy": 0.6714,
+        "n_ties": 0,
         "item_boot_ci95": [
           0.6417,
           0.7012
@@ -232,6 +236,8 @@
       "dim": 384,
       "uniform_cosine": {
         "overall": 0.5381,
+        "strict_accuracy": 0.5381,
+        "n_ties": 0,
         "item_boot_ci95": [
           0.519,
           0.5583
@@ -342,6 +348,8 @@
       "dim": 384,
       "uniform_cosine": {
         "overall": 0.55,
+        "strict_accuracy": 0.55,
+        "n_ties": 0,
         "item_boot_ci95": [
           0.5202,
           0.5798
