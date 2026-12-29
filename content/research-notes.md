@@ -32,7 +32,7 @@ The study package contains source-reading scopes, the twelve public aggregate ro
 
 ## September 27, 2026 — Attention Windows
 
-The [revised article](/post/2026-02-10-attention-windows-beatles-floyd/) replaces the title's cognitive-load claim with a question about embedding similarity. It withdraws claims of structural impossibility, universal embedding failure, and effects on commercial recommendation systems that were not tested.
+The [revised article](/post/2026-02-10-attention-windows-beatles-floyd/) (now titled "The Threshold Sets the Number") replaces the title's cognitive-load claim with a question about embedding similarity. It withdraws claims of structural impossibility, universal embedding failure, and effects on commercial recommendation systems that were not tested.
 
 The earlier article acknowledged that a previous draft contained invented figures and stated that they had been replaced. That acknowledgment is retained here and in the article; this revision does not independently reconstruct that draft history.
 
