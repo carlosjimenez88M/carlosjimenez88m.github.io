@@ -14,14 +14,14 @@ Receive new essays about music, meaning, and AI: what an experiment found, how i
 
 One email per post, maximum. No spam, no course pitches — just technical writing.
 
-For an example, read [What Should an Agent Remember?](/post/2026-09-11-langgraph-mlflow-album-memory/). Subscribe when you would like the next investigation in your inbox. You can unsubscribe through the link in each email. Buttondown handles signup and delivery.
+For an example, read [What Should an Agent Remember?](/post/2026-09-11-langgraph-mlflow-album-memory/). Every essay is published in English and in Spanish. If you subscribe from this page, the emails arrive in English; to receive them in Spanish, subscribe from the [Spanish page](/es/follow/). You can unsubscribe through the link in each email. Buttondown handles signup and delivery.
 
 <form
   action="https://buttondown.com/api/emails/embed-subscribe/carlosjimenez88m"
   method="post"
   class="newsletter-signup-form"
   target="popupwindow"
-  onsubmit="window.open('https://buttondown.com/carlosjimenez88m', 'popupwindow')"
+  onsubmit="window.open('https://buttondown.com/carlosjimenez88m?tag=en', 'popupwindow')"
 >
   <div class="newsletter-form__group">
     <input
