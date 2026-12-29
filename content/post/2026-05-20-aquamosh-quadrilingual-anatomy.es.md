@@ -5,7 +5,7 @@ lastmod: 2026-12-29
 title: "Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings"
 description: "Una comparación exploratoria entre umbrales de embeddings y un modelo juez en letras multilingües, con límites explícitos sobre lo que establece su desacuerdo."
 categories: ["Music Analysis", "LLMs"]
-tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "openai", "google-clap"]
+tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "OpenAI", "google-clap"]
 series: ["NLP", "LLMs", "Embeddings", "Musicología computacional"]
 images: ["/img/social/aquamosh.png"]
 socialImageAlt: "Cuando las letras cambian de idioma. Un estudio exploratorio de Aquamosh con embeddings."

@@ -4,7 +4,7 @@ date: 2026-06-16
 title: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
 description: "Modelado de tópicos, embeddings y grafos de canciones sobre cuatro álbumes de los Beatles: las letras conservan un rastro débil del álbum al que pertenecen, pero no alcanza para separarlos."
 categories: ["Music Analysis", "LLMs"]
-tags: ["llms", "nlp", "music-analysis", "embeddings", "bertopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
+tags: ["llms", "nlp", "music-analysis", "embeddings", "BERTopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
 series:
   - NLP
   - LLMs

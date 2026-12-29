@@ -5,7 +5,7 @@ lastmod: 2026-09-11T11:02:07-05:00
 title: "Memory Is Not Context: Token Budgets, Narrative Relations, and Agent Economics"
 description: "Context optimization is not agent optimization: a critical four-album study of retrieval, verifier failures, and whole-trajectory accounting with LangGraph and MLflow."
 categories: ["Engineering", "Music Analysis"]
-tags: ["langgraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
+tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
 draft: false
 images: ["/img/social/memory-is-not-context.png"]
 socialImageAlt: "A smaller final context can conceal a more expensive sequence of model calls"

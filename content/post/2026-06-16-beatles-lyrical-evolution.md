@@ -4,7 +4,7 @@ date: 2026-06-16
 title: "Detectable, Not Separable: Four Beatles Albums in Embedding Space (1965–1969)"
 description: "Topic modeling, embeddings, and song graphs on four Beatles albums: the lyrics carry a faint trace of the album they belong to, but not enough to tell the albums apart."
 categories: ["Music Analysis", "LLMs"]
-tags: ["llms", "nlp", "music-analysis", "embeddings", "bertopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
+tags: ["llms", "nlp", "music-analysis", "embeddings", "BERTopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
 series:
   - NLP
   - LLMs
