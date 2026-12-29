@@ -113,7 +113,7 @@ def clean_gutenberg_keep_punctuation(text):
     return text.strip()
 ```
 
-With each book's text gathered into a single row, that cleanup and a word count complete the table:
+Then I gather the text into one row per book and author, clean it, and count the words:
 
 ```python
 grp_novel_text = (
@@ -281,7 +281,7 @@ plt.show()
 
 ![t-SNE map of the 1,867 fragments colored by cluster, with labels in Spanish: cluster 3 forms an island with the A Christmas Carol labels, cluster 1 groups Rosemary and Angel Unawares, among others, and clusters 0 and 2 spread over many islands](/img/literary-mapping/tsne-four-clusters.png)
 
-To see what was in each group, I printed three random fragments per cluster:
+To see what was in each group, I printed the beginning of three random fragments per cluster:
 
 ```python
 for k in range(K_OPTIMO):

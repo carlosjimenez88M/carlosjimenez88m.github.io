@@ -88,7 +88,7 @@ In machine learning, the candidates might be hyperparameters, prompts, checkpoin
 
 [Cawley and Talbot](https://www.jmlr.org/papers/v11/cawley10a.html) analyze how optimization can overfit a noisy selection criterion. In practice, it's the whole *selection procedure* that needs evaluating, on a test set the search never touched or with an appropriate nested design. And that test set stops being independent as soon as what it shows guides the next attempt.
 
-My experiment shows the problem, but it doesn't offer a factor for correcting a real leaderboard. Real candidates share examples or infrastructure, their errors tend to be correlated, and that can change both what a search gains and what it exaggerates. To estimate it in a particular case you need the failed attempts and the rule that picked the winner, which is a good reason to save them even if nobody asks.
+My experiment shows the problem, but it doesn't offer a factor for correcting a real leaderboard. Real candidates share examples or infrastructure, their errors tend to be correlated, and that can change both what a search gains and what it exaggerates. To reconstruct a particular search you need the failed attempts and the rule that picked the winner, which is a good reason to save them even if nobody asks.
 
 [Gelman and Carlin](https://stat.columbia.edu/~gelman/research/published/retropower_final.pdf) add another reason to distrust a huge result. When estimates are noisy compared with the effects you could reasonably expect, keeping only the statistically significant ones can exaggerate their size and sometimes even get the sign wrong. (They call these Type M and Type S errors, and define them over repeated sampling with assumed effect sizes.) Before believing a spectacular number, ask what sizes were plausible given what was already known.
 
@@ -134,7 +134,7 @@ The simulation [*Talent versus Luck*](https://arxiv.org/html/1802.07068v3), by P
 
 The search at the beginning did find better candidates, and better noise along with them.
 
-When a result impresses you, ask how many attempts there were and what rule picked this one. If you're the one searching, keep the losers too, because without them it's very hard to know how much the search inflated the number. Then ask the winner to do it again, on something the search never touched. The score will probably drop, the way it dropped in the simulation from 88.1 to 75.6. The second one carries noise too, but you didn't pick it for being the highest.
+When a result impresses you, ask how many attempts there were and what rule picked this one. If you're the one searching, keep the losers too, because they're the only record of how hard you looked. Then ask the winner to do it again, on something the search never touched. The score will probably drop, the way it dropped in the simulation from 88.1 to 75.6. The second one carries noise too, but you didn't pick it for being the highest.
 
 The hardest part comes after that. If winning opened doors that stayed closed to the others, a second test can't discount them, because whoever takes it is already someone who won. To discount them you'd have to know what would have happened without that win, and a comparison like the one at the cutoff is one way to find out. Failing that, we're left admitting that we don't yet know how much the good start contributed.
 

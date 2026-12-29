@@ -87,7 +87,7 @@ En machine learning los candidatos pueden ser hiperparámetros, prompts, checkpo
 
 [Cawley y Talbot](https://www.jmlr.org/papers/v11/cawley10a.html) analizan cómo la optimización puede sobreajustarse a un criterio de selección ruidoso. En la práctica, lo que hay que evaluar es el *procedimiento de selección* completo, con un conjunto de prueba que la búsqueda no haya tocado o con un diseño anidado apropiado. Y ese conjunto deja de ser independiente en cuanto lo que muestra guía el siguiente intento.
 
-Mi experimento muestra el problema, pero no trae un factor para corregir un leaderboard real. Los candidatos de verdad comparten ejemplos o infraestructura, sus errores suelen estar correlacionados, y eso puede cambiar tanto lo que se gana al buscar como lo que se exagera. Para estimarlo en un caso concreto hacen falta los intentos fallidos y la regla que eligió al ganador, y por eso vale la pena guardarlos aunque nadie los pida.
+Mi experimento muestra el problema, pero no trae un factor para corregir un leaderboard real. Los candidatos de verdad comparten ejemplos o infraestructura, sus errores suelen estar correlacionados, y eso puede cambiar tanto lo que se gana al buscar como lo que se exagera. Para reconstruir una búsqueda concreta hacen falta los intentos fallidos y la regla que eligió al ganador, y por eso vale la pena guardarlos aunque nadie los pida.
 
 [Gelman y Carlin](https://stat.columbia.edu/~gelman/research/published/retropower_final.pdf) agregan otra razón para desconfiar de un resultado enorme. Cuando las estimaciones son ruidosas frente a los efectos que cabría esperar, quedarse con las estadísticamente significativas puede exagerar su tamaño y, a veces, equivocar el signo. (Los llaman errores de tipo M y de tipo S, y los definen sobre un muestreo repetido, con tamaños de efecto supuestos.) Antes de creer una cifra espectacular, conviene preguntarse qué tamaños eran plausibles con lo que ya se sabía.
 
@@ -133,7 +133,7 @@ La simulación [*Talent versus Luck*](https://arxiv.org/html/1802.07068v3), de P
 
 La búsqueda del principio encontró mejores candidatos, y con ellos mejor ruido.
 
-Cuando un resultado te impresione, pregunta cuántos intentos hubo y qué regla eligió este. Si eres tú quien busca, guarda también los que perdieron, porque sin ellos es muy difícil saber cuánto infló la búsqueda. Después pídele al ganador que lo haga otra vez, con algo que la búsqueda no haya tocado. Es probable que la cifra baje, como bajó en la simulación de 88,1 a 75,6. La segunda también trae ruido, pero ya no la elegiste por ser la más alta.
+Cuando un resultado te impresione, pregunta cuántos intentos hubo y qué regla eligió este. Si eres tú quien busca, guarda también los que perdieron, porque son la única constancia de cuánto buscaste. Después pídele al ganador que lo haga otra vez, con algo que la búsqueda no haya tocado. Es probable que la cifra baje, como bajó en la simulación de 88,1 a 75,6. La segunda también trae ruido, pero ya no la elegiste por ser la más alta.
 
 Queda la parte más difícil. Si ganar le abrió oportunidades que los demás no tuvieron, una segunda prueba no las descuenta, porque quien la presenta ya es alguien que ganó. Para descontarlas hay que saber qué habría pasado sin esa victoria, y una comparación como la del punto de corte es una manera de averiguarlo. Si no la hay, queda reconocer que todavía no sabemos cuánto puso el buen comienzo.
 
