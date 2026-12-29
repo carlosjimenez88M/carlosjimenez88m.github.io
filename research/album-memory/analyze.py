@@ -15,7 +15,11 @@ def main():
     rows = json.loads((OUT / 'runs.json').read_text())
     assert len(rows) == 144 and len({r['case_id'] for r in rows}) == 144
     counts={a['id']:len(a['tracks']) for a in ALBUMS}
+    # runs.json keeps the pairs and scores as run; corrected pairs apply only here.
+    fixes={(c['album'],c['probe_kind']):c for c in
+           json.loads((OUT/'reference-corrections.json').read_text())['corrections']}
     diagnostic_rows=[]
+    target_rows=[]
     for r in rows:
         ids=r['answer']['evidence_ids']
         positions=[int(i[1:]) for i in ids if re.fullmatch(r'T\d{2}',i)]
@@ -26,13 +30,21 @@ def main():
         diagnostic_rows.append(dict(case_id=r['case_id'],
                                     citations_span_halves=cross_half,
                                     answer_within_90_words=len(r['answer']['answer'].split())<=90))
+        fix=fixes.get((r['album'],r['probe_kind']))
+        assert fix is None or fix['original_target_ids']==r['target_ids']
+        targets=set(fix['corrected_target_ids'] if fix else r['target_ids'])
+        target_rows.append(dict(evidence_recall=len(set(ids)&targets)/len(targets),
+                                target_availability=len(set(r['selected_ids'])&targets)/len(targets),
+                                evidence_recall_as_run=r['metrics']['evidence_recall'],
+                                target_availability_as_run=r['metrics']['target_availability']))
     save('posthoc_diagnostics.json',diagnostic_rows)
     frame = pd.DataFrame([dict(album=r['album'], policy=r['policy'],
                               probe=r['probe_kind'], repetition=r['repetition'],
-                              **r['metrics'],
+                              **{**r['metrics'],**t},
                               **{k:v for k,v in d.items() if k!='case_id'})
-                          for r,d in zip(rows,diagnostic_rows)])
-    metrics = list(rows[0]['metrics'])+['citations_span_halves','answer_within_90_words']
+                          for r,t,d in zip(rows,target_rows,diagnostic_rows)])
+    metrics = list(rows[0]['metrics'])+['citations_span_halves','answer_within_90_words',
+                                        'evidence_recall_as_run','target_availability_as_run']
     # Collapse stochastic repetitions before comparing the 12 paired questions.
     cases = frame.groupby(['album', 'policy', 'probe'])[metrics].mean().reset_index()
     album_means = cases.groupby(['album', 'policy'])[metrics].mean().reset_index()

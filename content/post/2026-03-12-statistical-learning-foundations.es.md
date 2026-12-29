@@ -4,7 +4,7 @@ author: Carlos Daniel Jiménez
 date: 2026-03-12
 title: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
 draft: false
-description: "Un recorrido riguroso por los fundamentos del capítulo 2 de ISLP, desde la definición formal de f(X) hasta la descomposición sesgo-varianza, los clasificadores de Bayes y KNN, con código en Python, datasets reales y conexiones con la epistemología y la teoría del aprendizaje."
+description: "De qué está hecho el error de un modelo y cómo se arregla: con el BMI no ayuda un modelo más flexible, en Advertising sí, y en Iris faltaba medir los pétalos. Con código en Python y el capítulo 2 de ISLP."
 categories: ["Statistical Learning"]
 tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "islp", "sklearn", "stratified-sampling", "causal-inference"]
 series:

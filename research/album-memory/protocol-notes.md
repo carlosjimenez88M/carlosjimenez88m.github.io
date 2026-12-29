@@ -22,3 +22,23 @@
   of whether answer citations span both album halves and a 90-word compliance
   count. These are separate exports; original judge metrics are unchanged.
   Neither diagnostic validates the semantic claim-to-source relationship.
+- On December 29, 2026, corrected one designated ID in each of three questions:
+  Californication counterevidence (T09 to T10), De todas las flores return (T10 to
+  T11), and De todas las flores change (T09 to T10). The written reference
+  described one card and the ID named another. Each reference was checked against
+  the cards, and a second model that read the shuffled cards blind matched the
+  three corrected IDs. An ID changes only when the published card fits neither the
+  question nor the reference. The evidence is in
+  `results/reference-corrections.json`.
+- Three other references mix two cards, but their question still fits the
+  published one, so their IDs stay: Infest return and Infest change (T11, with
+  wording that matches T12) and Abbey Road return (T16, mixed with T17). Starting
+  from the corrected pairs, moving both Infest IDs to T12 would give a recall of
+  54.2 / 20.8 / 65.3 / 12.5 percent for full, recent 3, selective 6, and summary.
+  Moving Abbey Road's to T17 as well would give 54.2 / 16.7 / 63.9 / 12.5. The
+  order of the four policies is the same in every version.
+- The correction changes only `evidence_recall` and `target_availability`, computed
+  in `analyze.py`. `runs.json` and the probe files keep the original IDs and
+  scores. The judge read the references with those IDs, so its scores stay as
+  recorded. No study answer or judge score was regenerated; the blind reading is
+  the only new model output.

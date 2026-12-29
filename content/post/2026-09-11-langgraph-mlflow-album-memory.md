@@ -41,16 +41,16 @@ A second model scores each answer from 0 to 4 on coverage (does it address both 
 
 | Memory | Input tokens / answer | Reduction vs. full | Designated evidence recall | Judge coverage / 4 | Judge support / 4 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Full archive | 3,456.6 | — | 54.2% | 3.28 | 2.81 |
-| Recent 3 | 886.3 | 74.4% | 25.0% | 3.22 | 2.19 |
-| Selective 6 | 1,589.7 | 54.0% | 65.3% | 3.39 | 2.72 |
+| Full archive | 3,456.6 | — | 58.3% | 3.28 | 2.81 |
+| Recent 3 | 886.3 | 74.4% | 29.2% | 3.22 | 2.19 |
+| Selective 6 | 1,589.7 | 54.0% | 70.8% | 3.39 | 2.72 |
 | Rolling summary | 395.3 | 88.6% | 5.6% | 2.86 | 2.03 |
 
-{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Four memory policies compared by generation input tokens against model-judged coverage and designated evidence recall. Selective six uses about 1590 input tokens and has 65 percent evidence recall; the full archive uses about 3457 and has 54 percent recall." caption="Observed pilot results. Similar judge scores conceal substantial differences in evidence retrieval. Small dots show album means, not confidence intervals." >}}
+{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Four memory policies compared by generation input tokens against model-judged coverage and designated evidence recall. Selective six uses about 1590 input tokens and has 71 percent evidence recall; the full archive uses about 3457 and has 58 percent recall." caption="Observed pilot results. Similar judge scores conceal substantial differences in evidence retrieval. Small dots show album means, not confidence intervals." >}}
 
-Between the full archive and the recent three, coverage barely moves. Support does fall, from 2.81 to 2.19, and it's the only one of the two scores that gives any warning. Recall drops by more than half, from 54.2% to 25.0%. For the rolling summary it's down to 5.6%, while the judge still records 2.86 for coverage.
+Between the full archive and the recent three, coverage barely moves. Support does fall, from 2.81 to 2.19, and it's the only one of the two scores that gives any warning. Recall falls by half, from 58.3% to 29.2%. For the rolling summary it's down to 5.6%, while the judge still records 2.86 for coverage.
 
-Selective six is the promising candidate. It uses roughly half the full archive's input tokens and cites more of the designated evidence, 65.3%. It picks cards with TF-IDF over single words and word pairs, with no extra model call or embedding service, then puts them back in album order. It doesn't win everywhere. Its support is slightly below the full archive's, and its recall runs from 88.9% on *Infest* to 50% on *Californication* and *De todas las flores*. The opening card and the last two take half the slots whatever the question is, and a search over words can miss a paraphrase. Six was a setting fixed for the experiment and never optimized. Since some cards are longer than others, it isn't a token budget either.
+Selective six is the promising candidate. It uses roughly half the full archive's input tokens and cites more of the designated evidence, 70.8%. It picks cards with TF-IDF over single words and word pairs, with no extra model call or embedding service, then puts them back in album order. It doesn't win everywhere. Its support is slightly below the full archive's, and its recall runs from 88.9% on *Infest* to 50% on *Californication*. The opening card and the last two take half the slots whatever the question is, and a search over words can miss a paraphrase. Six was a setting fixed for the experiment and never optimized. Since some cards are longer than others, it isn't a token budget either.
 
 ## None of those answers cited both halves
 
@@ -58,7 +58,13 @@ After looking at one of the cases, I added a **post-hoc diagnostic**, separate f
 
 For the recent three that was unavoidable, since the last three songs are all in the second half. But the agent could have abstained, and the judge often rewarded a comparison built from songs near the end.
 
-The count has limits. Citations that cross the album don't prove that the claims are right. Missing the designated pair isn't always a mistake, either. Some questions have other defensible pairs, and at least three of the twelve reference answers describe one song and give the ID of another. One puts the gratitude toward death on T09, and that card is T10. That may be part of why the full archive only reaches 54.2% with every card in front of it. But noticing that half the album is missing takes no interpretation at all.
+The count has limits. Citations that cross the album don't prove that the claims are right. Missing the designated pair isn't always a mistake, either, because some questions have other defensible pairs. But noticing that half the album is missing takes no interpretation at all.
+
+### Three of the designated pairs were wrong
+
+In three of the twelve questions, the reference answer described one song and gave the ID of another. One puts the gratitude toward death on T09, and that card is T10. An answer that cited the right song got no credit for it. Those three IDs were corrected on December 29, and the recall on this page was recomputed from the saved answers. The figures first published were 54.2% for the full archive, 25.0% for the recent three, 65.3% for selective six, and 5.6% for the summary. The judge had already read those references with the wrong IDs, and its scores are still the recorded ones.
+
+Three other references, two on *Infest* and one on *Abbey Road*, mix two songs. Their questions still fit the ID they give, so they stayed as they were. If the two on *Infest* moved to the song their words match, the four figures would be 54.2%, 20.8%, 65.3%, and 12.5%. The order of the policies is the same in all three versions, but with only twelve questions, two judgments about which song a sentence describes can move a figure by eight points.
 
 ## The missing songs never reached the model
 
@@ -270,7 +276,7 @@ The contract takes human work. Someone has to say what evidence each question ne
 
 ## Reproduce and inspect
 
-The [experiment package](/examples/album-memory-study.zip) has the code, the lockfile, design and execution notes, the provenance manifest, the 56 cards, the final memories, the questions, all 144 answer records, aggregate CSVs, figure generators, and a verification report. It leaves out full lyrics, credentials, the MLflow database, and local traces. You can open the [policy means](/examples/album-memory/policy_means.csv) and [album means](/examples/album-memory/album_means.csv) directly.
+The [experiment package](/examples/album-memory-study.zip) has the code, the lockfile, design and execution notes, the provenance manifest, the 56 cards, the final memories, the questions, the three corrected IDs with the reason for each, all 144 answer records, aggregate CSVs, figure generators, and a verification report. It leaves out full lyrics, credentials, the MLflow database, and local traces. You can open the [policy means](/examples/album-memory/policy_means.csv) and [album means](/examples/album-memory/album_means.csv) directly.
 
 The pilot ran on MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0, and Python 3.13. `gpt-4o-mini` annotated, summarized, and answered; `gpt-4.1-mini` wrote the questions and judged. The README explains how to fetch the lyrics with your own credentials and rerun each stage. You can redo the aggregation offline. A new run may give different results, because the models behind those aliases and the source pages change, which is why the resolved model and the output of every call were saved.
 

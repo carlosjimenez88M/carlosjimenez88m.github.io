@@ -64,6 +64,9 @@ from the answer and judge stages.
 - `runs.json`: per-answer outputs, judge ratings, selected IDs, provider usage.
 - `case_means.csv`: repetitions collapsed for each album/question/policy.
 - `album_means.csv`, `policy_means.csv`: descriptive balanced means.
+- `reference-corrections.json`: three corrected target pairs and their evidence.
+  In the three CSV files, `evidence_recall` and `target_availability` use the
+  corrected pairs; the `_as_run` columns keep the values recorded in `runs.json`.
 - `usage_by_stage.json`: actual input/output tokens, including preprocessing.
 - `arc_diagnostics.json`: exploratory theme adjacency relative to 10,000 seeded
   order shuffles. This tests the chosen representation, not author intent.
@@ -74,6 +77,37 @@ availability in a summary means the identifier survived; it does not guarantee
 the associated evidence survived. Coverage judgments provide a separate,
 fallible check. A question's designated pair is useful for comparison but does
 not exhaust every defensible answer.
+
+## Reference correction, December 29, 2026
+
+In three of the 12 questions, one designated ID pointed to a different card from
+the one its written reference describes:
+
+| Album | Question | Published pair | Corrected pair |
+| --- | --- | --- | --- |
+| Californication | counterevidence | T02, T09 | T02, T10 |
+| De todas las flores | return | T04, T10 | T04, T11 |
+| De todas las flores | change | T01, T09 | T01, T10 |
+
+Each reference was checked against the cards. A second model also read the
+shuffled cards blind and matched the three corrected IDs. An ID changes only when
+the published card fits neither the question nor the reference.
+
+`analyze.py` applies the corrected pairs to two metrics. Equal-album means, in
+percent:
+
+| Metric | Full | Recent 3 | Selective 6 | Summary |
+| --- | ---: | ---: | ---: | ---: |
+| Evidence recall, as run | 54.2 | 25.0 | 65.3 | 5.6 |
+| Evidence recall, corrected | 58.3 | 29.2 | 70.8 | 5.6 |
+| Target availability, as run | 100.0 | 25.0 | 75.0 | 37.5 |
+| Target availability, corrected | 100.0 | 29.2 | 79.2 | 37.5 |
+
+The questions, references, answers, and judge scores are unchanged. The judge read
+the references with the original IDs, so its scores stay as recorded. Three other
+references mix two cards and keep their published IDs; `protocol-notes.md` reports
+what moving them would do. The order of the four policies is the same in every
+version.
 
 ## Offline review without API calls
 
