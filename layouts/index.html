@@ -1,28 +1,34 @@
 {{ define "main" }}
+{{- /* Both languages share this page. Its text lives in content/_index.md and
+       content/_index.es.md. */ -}}
 {{- $essays := partial "lines/essays.html" . }}
-{{- $featuredPage := site.GetPage .Params.featured }}
+{{- $t := .Params.home }}
+{{- $featuredPage := partial "essay_ref.html" .Params.featured }}
+{{- $image := dict }}
+{{- with .Params.featuredFallback }}
+  {{- if ne $featuredPage.Lang site.Language.Lang }}
+    {{- $featuredPage = partial "essay_ref.html" .essay }}{{ $image = . }}
+  {{- end }}
+{{- end }}
 {{- $featured := index (where $essays "page" $featuredPage) 0 }}
 {{- $rest := where $essays "page" "ne" $featuredPage }}
 <div class="home">
   <section class="hero">
     <div>
-      <p class="eyebrow">Carlos Daniel Jiménez · Research &amp; Engineering</p>
-      <h1>How songs and stories build <em>narrative arcs</em>, and what embeddings miss.</h1>
-      <p class="hero-lead">I study how lyrics, albums, and novels develop meaning, using embeddings,
-        close reading, and statistical experiments.</p>
-      <p class="hero-sub">The same questions (what a vector preserves, what a retriever misses, what runs
-        under real constraints) guide my writing on <a href="/ai-engineering/">AI software engineering</a>
-        and <a href="/edge-ai/">edge AI with Raspberry Pi</a>.</p>
+      <p class="eyebrow">{{ $t.eyebrow }}</p>
+      <h1>{{ $t.title | markdownify }}</h1>
+      <p class="hero-lead">{{ $t.lead }}</p>
+      <p class="hero-sub">{{ $t.sub | markdownify }}</p>
       <p class="hero-actions">
-        <a class="btn-primary" href="{{ $featuredPage.RelPermalink }}">Read the featured study →</a>
-        <a class="link-quiet" href="/start-here/">Start here</a>
-        <a class="link-quiet" href="/experiments/">Inspect the experiments</a>
+        <a class="btn-primary" href="{{ $featuredPage.RelPermalink }}">{{ $t.read }} →</a>
+        <a class="link-quiet" href="{{ "start-here/" | relLangURL }}">{{ $t.start }}</a>
+        <a class="link-quiet" href="{{ partial "page_url.html" "/experiments" }}">{{ $t.experiments }}</a>
       </p>
     </div>
     {{ partial "home/plate.html" . }}
   </section>
 
-  {{ partial "home/featured.html" (dict "item" $featured "home" .) }}
+  {{ partial "home/featured.html" (dict "item" $featured "image" $image) }}
 
   {{- with "narrative-arcs" }}
   <section class="track" aria-labelledby="{{ . }}">
@@ -46,11 +52,10 @@
 
   <section class="advisory" aria-labelledby="advisory-title">
     <div>
-      <h2 id="advisory-title">Your system has answers. Which ones can you trust?</h2>
-      <p>I also work with engineering teams. A focused diagnostic examines one RAG or agent workflow,
-        typically through 20–30 cases over two calendar weeks.</p>
+      <h2 id="advisory-title">{{ $t.workTitle }}</h2>
+      <p>{{ $t.workText }}</p>
     </div>
-    <a class="btn-outline" href="/work-with-me/">Work with me →</a>
+    <a class="btn-outline" href="{{ "work-with-me/" | relLangURL }}">{{ $t.work }} →</a>
   </section>
 </div>
 {{ end }}

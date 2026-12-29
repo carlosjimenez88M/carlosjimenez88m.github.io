@@ -34,7 +34,7 @@ theme, deployed to GitHub Pages.
 │   └── edge-ai.md
 ├── data/lines.yaml         # The three lines and the line of each earlier essay
 ├── layouts/                # Theme overrides
-│   ├── index.html          # Home page (index.es.html for Spanish)
+│   ├── index.html          # Home page, shared by both languages
 │   ├── post/list.html      # Complete archive, with a filter by line
 │   ├── _default/           # single, hub, work, and the image hook
 │   ├── shortcodes/figure.html # Numbered figures
@@ -112,9 +112,14 @@ bridge_line: ai-engineering    # optional: also relevant to this line
 ```
 
 `primary_line` decides where the essay appears on the home page and in its line
-page. Set `featured` in `content/_index.md` to change the featured essay there;
-if its chart should not be the QOTSA one, also set `featuredImage` and
-`featuredImageAlt`.
+page. `featured` in `content/_index.md` and `content/_index.es.md` sets the
+featured essay by file name.
+
+The site is offered in English and Spanish, as equals. `post.md` and `post.es.md`
+are the same page in two languages; when the file names differ, give both the
+same `translationKey`. Home lists, counts, line pages, the archive, search,
+hreflang, and the language switch pick up a translation as soon as its file
+exists. Until then the other version is listed and marked.
 
 Figures use `{{< figure class="wide" src="..." alt="..." caption="..." >}}`. They
 are numbered and link to the full file. When `name-mobile.svg` exists beside
