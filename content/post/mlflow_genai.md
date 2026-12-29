@@ -167,7 +167,7 @@ result = mlflow.genai.evaluate(
 print(result.metrics)
 ```
 
-With a real judge, this needs an `OPENAI_API_KEY` and each scorer costs a call. To see what it prints without paying for a model, I ran the block unchanged with MLflow 3.19.0 against a **simulated judge** that always answers "yes". This is the last line of the output:
+With a real judge, this needs an `OPENAI_API_KEY` and each scorer costs a call. To show what it prints without paying for a model, the block was run unchanged with MLflow 3.19.0 against a **simulated judge** that always answers "yes". This is the last line of the output:
 
 ```text
 {'correctness/mean': np.float64(1.0), 'relevance_to_query/mean': np.float64(1.0)}
