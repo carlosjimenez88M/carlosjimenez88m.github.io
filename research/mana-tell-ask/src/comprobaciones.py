@@ -19,6 +19,6 @@ a, b = G[G.tema_1.isin(list('Ss'))].z_giro.to_numpy(), G[G.tema_1 == 'A'].z_giro
 R['giro_por_tema'] = dict(social=round(float(a.mean()), 3), amor=round(float(b.mean()), 3), **Q.dif(a, b, np.random.default_rng(Q.SEED)))
 R['cartas'] = dict(total=len(J('private/car/lyrics.json')), con_fecha_18xx_en_el_titulo=sum(bool(re.search(r'\b18\d\d\b', x['title'])) for x in J('private/car/lyrics.json').values()))
 M, U = Q.carga('base', 'ext'); reloj = next(s for s in M if M[s]['title'] == 'El Reloj Cucú')
-k = [T.cuenta(U[l['text']]) for l in C.view(M[reloj]['lines'], 'sinrep') if 'prende la luz' in l['text'].lower()]
-R['prende_la_luz'] = dict(versos_distintos=len(k), como_orden=sum(x['adelante'] > 0 for x in k), como_presente=sum(x['adelante'] == 0 and x['presente'] > 0 for x in k))
+k = [T.cuenta([w for w in U[l['text']] if w['t'].lower() == 'prende']) for l in C.view(M[reloj]['lines'], 'sinrep') if 'prende la luz' in l['text'].lower()]
+R['prende_la_luz'] = dict(versos_distintos=len(k), como_orden=sum(x['adelante'] for x in k), como_presente=sum(x['presente'] for x in k))
 json.dump(R, open(sys.argv[2], 'w'), ensure_ascii=False, indent=1); print(json.dumps(R, ensure_ascii=False, indent=1))
