@@ -218,7 +218,7 @@ Las figuras ([forma](research-renewal/specialist_figures/form-by-album.svg), [ar
 
 ## Trayectorias de estrofas: seis representaciones y PCA
 
-Cada letra se divide en sus estrofas tal como aparecen en la transcripción: 513 bloques, entre 2 y 12 por canción y una mediana de 5,5. Las transcripciones no traen etiquetas de verso o estribillo, así que un bloque es una estrofa tipográfica, no una sección musical verificada. Cada bloque se representa de seis maneras:
+Cada letra se corta cada seis líneas no vacías, sin mirar las líneas en blanco de la transcripción (`prepare_catalogue.py`): 513 bloques, entre 2 y 12 por canción y una mediana de 5,5. Aquí se llaman estrofas por comodidad, pero solo 22 coinciden con una estrofa de la transcripción. Hasta el 29 de diciembre de 2026 este documento decía que la letra se dividía en sus estrofas, y no era así; la [sensibilidad al corte](#sensibilidad-al-corte) mide cuánto importa. Cada bloque se representa de seis maneras:
 
 - OpenAI `text-embedding-3-small` y `-large`, a 1.024 dimensiones, con los vectores ya calculados en la fase de catálogo;
 - tres modelos locales, ejecutados sin coste: `multilingual-e5-large-instruct` (con instrucción sobre situación, postura y acción), `multilingual-e5-small` y `paraphrase-multilingual-MiniLM-L12-v2`;
@@ -249,6 +249,16 @@ La última columna da la correlación entre la distancia coseno de los centros d
 **Modelos de OpenAI a dimensión completa.** El 3 de noviembre se pidieron los 513 bloques a `text-embedding-3-small` (1.536 dimensiones) y `text-embedding-3-large` (3.072), los dos modelos de embeddings que lista la cuenta, con `research-renewal/openai_block_embeddings.py`. Fueron 21.822 tokens por modelo y USD 0,0033 en total; el estudio queda en USD 3,6118, bajo el límite de USD 5. El recibo está en [openai-block-embeddings.json](research-renewal/openai-block-embeddings.json). De esos vectores se derivan prefijos de 256, 512 y 1.024 componentes, renormalizados. El prefijo de 1.024 coincide con los vectores pedidos a 1.024 en octubre: coseno mediano 1,000, mínimo 0,997. En las ocho variantes, la novedad sube en los discos tardíos (p entre 0,0001 y 0,025), la recurrencia baja (p ≤ 0,023) y la deriva no cambia (p entre 0,24 y 0,73). La deriva de las letras con arco no difiere de la del resto en ninguna variante (Mann–Whitney, p entre 0,38 y 0,91). La correlación entre años y distancia de discos va de 0,25 a 0,38; solo small a 256 dimensiones baja de 0,05 (p = 0,041), lo que con doce comparaciones no se interpreta. Por canción, la novedad a 256 dimensiones y a dimensión completa correlaciona 0,95 (large) y 0,97 (small).
 
 **PCA.** Hay dos vistas. La primera ajusta una PCA del catálogo sobre los 513 bloques y promedia por disco; las dos primeras componentes retienen entre el 2 % (TF–IDF) y el 10 % (E5 large). La segunda ajusta una PCA sobre las desviaciones de cada bloque respecto de la media de su canción y traslada cada recorrido para que empiece en el origen; el plano retiene un 8 % en E5 large. Son vistas para orientar la lectura. Las pruebas se hacen en las dimensiones completas, y los signos de las componentes son arbitrarios.
+
+### Sensibilidad al corte
+
+`research-renewal/cut_sensitivity.py` repite las pruebas de época y los ejes de las seis canciones con otros trece cortes: las estrofas que marcan las líneas en blanco, bloques de tres a diez líneas y bloques de seis que empiezan de una a cinco líneas más abajo. Cubre E5 large, E5 small, MiniLM y TF–IDF (BGE-M3 solo en los ejes); los dos modelos de OpenAI pedirían llamadas nuevas. El resultado, sin letras, está en [cut-sensitivity.json](cut-sensitivity.json).
+
+- La proporción de líneas repetidas no depende de ningún corte: la mediana baja del 35 % al 21 % (p = 0,0002).
+- La subida de la novedad y la caída de la recurrencia resisten la corrección en las ocho pruebas con bloques de tres y de cuatro líneas, y en siete con el corte publicado. Con cinco o siete líneas quedan dos; con ocho o diez, ninguna. Si el corte de seis líneas empieza más abajo quedan entre una y cuatro, así que el publicado es el más favorable de los seis.
+- Con las estrofas de la transcripción, en las 73 letras que las marcan, la dirección es la misma y la corrección queda en el umbral (q desde 0,0502).
+- La deriva alta de todas las épocas es un efecto del corte fijo. Con las estrofas de la transcripción, su mediana baja a un percentil de 0,35 a 0,52.
+- «Fortress», que en la transcripción no trae líneas en blanco, avanza en los cuatro modelos con los otros doce cortes, y resiste la corrección en BGE-M3 con bloques de tres y de seis líneas.
 
 ## Temas y subtemas en el tiempo
 

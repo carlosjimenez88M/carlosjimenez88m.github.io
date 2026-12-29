@@ -5,9 +5,9 @@
 <rect x="0" y="0" width="1080" height="440" fill="#fbfaf6"/>
 <text x="30" y="38" font-size="24" font-weight="700" fill="#24343a">A measure that flips sign: synthetic check and six QOTSA songs</text>
 <text x="30" y="61" font-size="13.5" fill="#52666e">Left: synthetic pole-to-pole songs played forward vs reversed — drift is identical, while projection onto a fixed axis flips sign.</text>
-<text x="30" y="79" font-size="13.5" fill="#52666e">Right: Spearman ρ of stanza order on each song’s pre-registered multi-anchor axis across four local encoders (filled if one-sided p &lt; 0.05).</text>
+<text x="30" y="79" font-size="13.5" fill="#52666e">Right: Spearman ρ of stanza order on each song’s multi-anchor axis, fixed in advance, across four local encoders (filled if one-sided p &lt; 0.05).</text>
 <text x="30" y="114" font-size="13" font-weight="700" fill="#24343a">Synthetic check (forward vs reversed)</text>
-<text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">Six QOTSA close-reading songs (pre-registered axes)</text>
+<text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">Six QOTSA close-reading songs (axes fixed in advance)</text>
 <line x1="269.0" y1="128" x2="269.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>
 <text x="172.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">-1.0</text>
 <text x="269.0" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">0.0</text>

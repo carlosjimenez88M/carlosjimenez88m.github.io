@@ -22,6 +22,14 @@ The [experiment index](/experiments/) links the available materials and current 
 
 [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) of the series was rewritten after a new run of the seven steps. The project no longer uses Weights & Biases, and the API's preprocessing error is fixed. The tuned model's MAPE is now 16.64%, against 16.55% in February. The earlier figure came from a search that chose its winner on the test data; the new search uses cross-validation on the training data. The algorithm is still chosen on the test data, so the new figure remains somewhat optimistic. Parts 1 and 3 keep the February results, with a note.
 
+## December 29, 2026 — Queens of the Stone Age: How the Lyrics Were Cut
+
+The [article](/post/2026-11-03-qotsa-from-loop-to-arc/) was rewritten. Until now it said the lyrics had been split at their blank lines. The code cuts every six lines, and only 22 of the 513 blocks match a stanza in the transcription. The comparison between early and late albums was therefore repeated with thirteen other cuts, in four of the six representations; OpenAI's two were not retested. The results are in [this JSON](/research/qotsa-evolution/cut-sensitivity.json).
+
+- **The main result holds only with short cuts.** Novelty rises and recurrence falls with blocks of three or four lines, and more weakly with the transcription's stanzas. With five or seven lines most of the tests no longer survive correction, and with eight none does. Of the six places where a six-line cut can start, the published one is the most favorable. The share of repeated lines, which needs no cut, falls from 35% to 21%.
+- **One claim is withdrawn.** The article said that in every era neighboring stanzas resemble each other more than distant ones. That is true of the six-line blocks. With the transcription's stanzas, the median lyric is near or below what chance would give.
+- **Other corrections.** The semantic axes were called preregistered; they were fixed before looking at the projections, but never registered. The protocol's primary set for the sentence test was the 70 pairs confirmed by the auditing model, and the article reported them as a side check. It also blamed promises and offers for the split between "kept" and "attempted," and only 5 of those 16 disagreements concern one. The best probe gains 0.024, not 0.023, and `e5-large` scores 0.732 on the 70 pairs, not 0.729.
+
 ## December 29, 2026 — English and Spanish Versions Compared
 
 Every pair of pages was read side by side, except Part 2 of the MLOps series, and disputed figures were checked against the saved data. No experiment was rerun. Most changes bring one translation back in line with the other. These correct something both versions said:
