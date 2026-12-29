@@ -22,4 +22,4 @@ En el borde, las preguntas son de latencia, temperatura, memoria, energía, func
 - **Agentes más allá de las demos:** ¿cómo se comportan la coordinación, el monitoreo y la recuperación cuando fallan los pasos?
 - **El cruce:** ¿qué cambia cuando la memoria y la inferencia de un agente se ejecutan cerca del dispositivo?
 
-Los textos de esta sección son notas prácticas anteriores, no estudios con mediciones, y están en inglés. Para memoria de agentes y costos de trayectoria medidos de punta a punta, lee [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) (en inglés).
+Los textos de esta sección son notas prácticas anteriores, no estudios con mediciones. Para memoria de agentes y costos de trayectoria medidos de punta a punta, lee [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/).

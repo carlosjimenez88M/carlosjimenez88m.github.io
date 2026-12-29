@@ -17,13 +17,13 @@ Estudio esas relaciones con lectura atenta, NLP, embeddings y experimentos con L
 
 [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/) lee 120 canciones de 1980 a 2026 en inglés y en español. En esta muestra, la amenaza se muda de la calle a la mente.
 
-[More Dimensions, Same Blind Spot](/post/2026-11-03-qotsa-from-loop-to-arc/) (en inglés) sigue 25 años de Queens of the Stone Age. Los temas de la banda casi no cambian; sí cambia cómo los tratan sus canciones. Los embeddings detectan que desaparece el estribillo, pero no la relación entre pasajes que construye un argumento.
+[Más dimensiones, el mismo punto ciego](/es/post/2026-11-03-qotsa-from-loop-to-arc/) sigue 25 años de Queens of the Stone Age. Los temas de la banda casi no cambian; sí cambia cómo los tratan sus canciones. Los embeddings detectan que desaparece el estribillo, pero no la relación entre pasajes que construye un argumento.
 
-[When the Motif Returns, Does Its Meaning Return Too?](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) (en inglés) lee ocho retornos en The Beatles, Metallica y Maluma con Farina. Distingue un eco, una postura que persiste y una idea a la que responde otra voz.
+[Cuando vuelve el motivo, ¿vuelve también su significado?](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) lee ocho retornos en The Beatles, Metallica y Maluma con Farina. Distingue un eco, una postura que persiste y una idea a la que responde otra voz.
 
 ## Los estudios de memoria sobre álbumes
 
-[What Should an Agent Remember?](/post/2026-09-11-langgraph-mlflow-album-memory/) y [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) (ambos en inglés) preguntan qué se pierde cuando una interpretación depende de canciones muy separadas en la secuencia, y qué cuesta recuperarlas. Trabajan con paráfrasis de las letras producidas por un modelo: no observan la interpretación musical completa ni establecen narrativas definitivas de los álbumes.
+[¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/) y [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/) preguntan qué se pierde cuando una interpretación depende de canciones muy separadas en la secuencia, y qué cuesta recuperarlas. Trabajan con paráfrasis de las letras producidas por un modelo: no observan la interpretación musical completa ni establecen narrativas definitivas de los álbumes.
 
 ## Preguntas abiertas
 

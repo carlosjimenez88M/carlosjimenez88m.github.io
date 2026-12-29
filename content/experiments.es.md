@@ -1,0 +1,93 @@
+---
+title: "Experimentos y materiales"
+description: "Revisa las preguntas, el código, los resultados guardados y las limitaciones que hay detrás de los textos."
+layout: "page"
+hideMeta: true
+ShowToc: false
+---
+
+Un resultado es más fácil de juzgar cuando puedes revisar qué lo produjo. Estas entradas conectan cada pregunta con los materiales de su estudio y explican qué tipo de evidencia hay disponible. Empieza por los ensayos para seguir el argumento y después usa los materiales para examinarlo.
+
+## ¿Qué debería recordar un agente?
+
+**Pregunta:** cuando la lectura de un álbum depende de canciones distantes, ¿qué sobrevive a cada política de memoria?
+
+**Estado:** piloto ejecutado con cuatro álbumes. Fichas de evidencia producidas por un modelo y juicios automáticos; no hay una referencia humana independiente. Es una representación basada en las letras, no un estudio acústico ni de la atención de quien escucha.
+
+Compara el contexto completo, las canciones recientes, un resumen progresivo y la evidencia selectiva. El paquete público incluye paráfrasis con la dirección de su fuente, salidas guardadas, código de agregación y contabilidad de uso. El análisis sin conexión lee las salidas guardadas; la reproducción en vivo llama a los proveedores y tiene un costo de uso.
+
+[Lee la Parte I](/es/post/2026-09-11-langgraph-mlflow-album-memory/) · [Descarga los materiales](/examples/album-memory-study.zip) · [Diseño e instrucciones](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/album-memory)
+
+## ¿La memoria adaptativa justifica su costo?
+
+**Pregunta:** ¿los pasos adicionales de recuperación y verificación mejoran el uso de la evidencia lo suficiente para justificar los recursos que consumen?
+
+**Estado:** comparación ejecutada, con una revisión editorial cualitativa posterior. El verificador en línea puede equivocarse; que acepte una respuesta no demuestra de forma independiente que sea correcta. Hay un paquete de revisión humana a ciegas, pero no se reporta ninguna valoración humana completada.
+
+El estudio sigue las trayectorias completas además del contexto final. Incluye fallas de atribución y un problema de cronología en una pregunta de referencia. Esas limitaciones importan al interpretar los promedios por política.
+
+[Lee la Parte II](/es/post/2026-09-11-memory-is-not-context/) · [Descarga los materiales](/examples/album-memory-v2-study.zip) · [Examina el paquete de revisión a ciegas](/examples/album-memory-v2/human-review.html) · [Medias guardadas por política](/examples/album-memory-v2/policy_means.csv) · [Instrucciones](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/album-memory-v2)
+
+El paquete de revisión funciona localmente en el navegador y te permite descargar tus valoraciones. No me las envía. Los experimentos de enrutamiento y presupuesto propuestos para la Parte III no se han ejecutado.
+
+## ¿Qué pierden los embeddings en la evolución de una banda?
+
+**Pregunta:** a lo largo de 25 años de Queens of the Stone Age, ¿las letras pasan de girar a avanzar?, ¿y pueden los embeddings detectar ese movimiento?
+
+**Estado:** estudio exploratorio de ocho álbumes de estudio (1998–2023), 88 letras y 513 estrofas. Dos lectores automáticos (κ = 0,34 para «tiene un arco»), seis representaciones del texto y embeddings de OpenAI con cuatro tamaños de vector cada uno. Los períodos y la rúbrica de subtemas se definieron después de explorar el corpus. Solo letras; todavía no hay anotación humana. Cargos estimados de los proveedores: USD 3,61.
+
+El resultado más sólido es modesto: todas las representaciones detectan que el estribillo desaparece. Ninguna detecta la dirección que toma una canción, y 256 dimensiones se comportan como 3.072. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican las letras ni las respuestas sin procesar de los proveedores.
+
+[Lee el estudio](/es/post/2026-11-03-qotsa-from-loop-to-arc/) · [Arcos por álbum y controles (JSON)](/research/qotsa-evolution/arc-development.json) · [Trayectorias de las estrofas (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Series de tiempo de los temas (JSON)](/research/qotsa-evolution/topics-timeline.json)
+
+## Cuando vuelve un motivo, ¿vuelve su significado?
+
+**Pregunta:** ¿podemos distinguir un eco semántico, una postura que persiste y una idea que otra voz discute?, ¿y un flujo de RAG le entrega al modelo los pasajes que una interpretación necesita?
+
+**Estado:** ocho casos exploratorios de retorno en cuatro álbumes seleccionados (54 pistas, 53 con letra). Los casos se eligieron después de unas primeras lecturas para comparar mecanismos distintos; su distribución describe esa selección, no la frecuencia de cada mecanismo. Lectores separados de OpenAI y Anthropic; sin audio y sin valoraciones humanas.
+
+[Lee el estudio](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Explora los ocho retornos](/research/motif-arcs/returns.html) · [Convergencia, divergencia y controles con frases](/research/motif-arcs/convergence.html)
+
+## ¿Cómo cambiaron las canciones sobre el miedo?
+
+**Pregunta:** en las canciones que hablan de miedo, ¿a qué se teme, quién lo siente, cómo responde la canción y qué protege?
+
+**Estado:** muestra intencional de 120 canciones de 1980 a 2026, 12 en inglés y 12 en español por período; 56 tienen miedo explícito o implícito. Una lectura anonimizada por pares hecha por un modelo de lenguaje y un análisis de embeddings separado. Solo letras, con corte el 11 de octubre de 2026. Los porcentajes describen esta muestra, no toda la música popular.
+
+[Lee el estudio](/es/post/2026-10-11-fear-songs-embeddings/) · [Explorador: las 56 canciones y sus arcos](/research/fear-lyrics/story/explorador.html) · [Descarga el código y los resultados públicos](/examples/fear-lyrics-study.zip)
+
+## ¿Qué puede significar la suerte en estadística?
+
+**Pregunta:** ¿cómo deberían influir la clase de referencia, la selección y la unidad de muestreo en lo que concluimos de un resultado favorable, incluida una evaluación de IA?
+
+**Estado:** serie metodológica en tres partes. Incluye lectura de fuentes primarias, cálculos exactos de probabilidad, un reanálisis descriptivo de los conteos públicos de admisión de Berkeley y demostraciones sintéticas. La evaluación factorial de políticas de agentes que se propone no se ha ejecutado; no se afirma ningún benchmark con modelos alojados ni validación humana.
+
+[Parte 1: clases de referencia](/es/post/statistical-luck-reference/) · [Parte 2: ganadores y selección](/es/post/statistical-luck-winners/) · [Parte 3: la suerte en la evaluación de IA](/es/post/statistical-luck-ai-evaluation/) · [Descarga el código y los resultados](/examples/luck-study.zip)
+
+## ¿Qué pasa cuando una letra cambia de idioma?
+
+**Pregunta:** ¿coinciden las similitudes de embeddings con umbral y un modelo juez sobre la continuidad en letras multilingües?
+
+**Estado:** análisis exploratorio de un álbum, con una interpretación revisada el 27 de septiembre de 2026. Se pueden revisar los datos agregados publicados; en esta revisión editorial no se volvieron a generar los embeddings ni se validó el juez contra lectores humanos.
+
+[Lee el estudio de Aquamosh](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/) · [Tabla agregada entre modelos](/examples/editorial-review-2026/cross_model_invariance.csv) · [Tabla de comparación con el juez](/examples/editorial-review-2026/llm_judge_stratified.csv)
+
+## ¿Qué miden las «ventanas de atención»?
+
+**Pregunta:** ¿mantenerse por encima de un umbral de similitud de embeddings describe continuidad narrativa?
+
+**Estado:** estudio exploratorio con un problema de procedencia numérica en revisión. El artículo actual retira la inferencia principal anterior y separa la inspección de un CSV existente de un experimento reproducido.
+
+[Lee la nota revisada sobre las ventanas de atención](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Lee el registro de correcciones](/es/research-notes/)
+
+## ¿Cómo debería llegar a producción un cambio de prompt?
+
+**Pregunta:** ¿qué evidencia debería haber entre un prompt modificado y su publicación?
+
+**Estado:** recorrido educativo con documentación de soporte sintética. Propone un flujo de trabajo de ingeniería; no reporta resultados de clientes ni mejoras medidas en producción.
+
+[Lee el recorrido con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/) · [Revisa el código de ejemplo](/examples/mlflow_prompt_workflow.py)
+
+## Aplica la misma disciplina a tu aplicación
+
+Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema. Un [diagnóstico de memoria y evidencia](/es/work-with-me/) parte de tu flujo de trabajo, tus casos y la decisión que tu equipo necesita tomar.
