@@ -128,7 +128,7 @@ That gives you a candidate. Before you pay for it, run your own model with your 
 
 | **If your case is…** | **Primary choice** | **Main reason** |
 | --- | --- | --- |
-| Inference next to a database or ERP | CPU + AMX (Xeon 6) | Avoids network latency, lower TCO without idle GPU |
+| Inference next to a database or ERP | CPU + AMX (Xeon 6) | Skips the trip over the network and, with light traffic, leaves no GPU sitting idle |
 | Research, changing models, legacy CUDA | GPU NVIDIA (Blackwell/Hopper) | Maximum flexibility, mature TensorRT ecosystem |
 | Massive inference, high volume, predictable batch | Google TPU v6/v7 | Can lower the cost per request at scale; measure it with your own workload |
 | Edge vision, heavy robotics, CUDA required | NVIDIA Jetson AGX Orin | 275 TOPS, complete JetPack ecosystem |

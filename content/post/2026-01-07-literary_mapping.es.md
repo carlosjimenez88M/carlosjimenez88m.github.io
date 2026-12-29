@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
 title: "Novelas navideñas en el espacio de los embeddings: un mapa que dice dónde leer"
-description: "Una exploración de novelas navideñas con embeddings, PCA y t-SNE: los grupos más claros vienen de los libros y los autores, no de los temas, y el mayor parecido entre autores resulta ser publicidad editorial."
+description: "Una exploración de novelas navideñas con embeddings, PCA y t-SNE: los grupos más claros son libros concretos, no temas, y entre los cinco autores con más fragmentos el parecido más alto parece ser publicidad de una editorial."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
 series:

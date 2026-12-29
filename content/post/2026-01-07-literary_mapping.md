@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
 title: "Christmas Novels in Embedding Space: A Map That Tells You Where to Read"
-description: "An exploration of Christmas novels with embeddings, PCA, and t-SNE: the clearest groups come from books and authors, not themes, and the closest match between authors turns out to be editorial advertising."
+description: "An exploration of Christmas novels with embeddings, PCA, and t-SNE: the clearest groups are particular books, not themes, and among the five authors with the most fragments, the closest match looks like a publisher's advertising."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
 series:

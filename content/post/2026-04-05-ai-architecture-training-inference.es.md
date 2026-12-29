@@ -128,7 +128,7 @@ Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus pr
 
 | **Si tu caso es…** | **Elección principal** | **Razón principal** |
 | --- | --- | --- |
-| Inferencia junto a una base de datos o un ERP | CPU + AMX (Xeon 6) | Evita la latencia de red, menor TCO sin GPU ociosa |
+| Inferencia junto a una base de datos o un ERP | CPU + AMX (Xeon 6) | Se ahorra el viaje por la red y, con poco tráfico, no deja una GPU ociosa |
 | Investigación, modelos cambiantes, CUDA heredado | GPU NVIDIA (Blackwell/Hopper) | Máxima flexibilidad, ecosistema TensorRT maduro |
 | Inferencia masiva, alto volumen, batch predecible | Google TPU v6/v7 | Puede bajar el costo por solicitud a escala; mídelo con tu propia carga de trabajo |
 | Visión en el edge, robótica pesada, CUDA obligatorio | NVIDIA Jetson AGX Orin | 275 TOPS, ecosistema JetPack completo |
