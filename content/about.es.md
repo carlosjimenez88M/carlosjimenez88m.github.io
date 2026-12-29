@@ -6,9 +6,9 @@ hideMeta: true
 ShowToc: false
 ---
 
-<img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez con su hija" width="150" height="150" loading="lazy">
+<img class="about-avatar" src="/img/perfil.jpg" alt="Carlos Daniel Jiménez" width="180" height="180">
 
-Soy Carlos Daniel Jiménez, de Colombia. Soy papá antes que ingeniero de IA, y la de la foto es mi hija.
+Soy Carlos Daniel Jiménez, de Colombia. Antes que ingeniero de IA, soy papá de dos hijas.
 
 Trabajo para el Gobierno de El Salvador como forward deployed engineer (FDE) e ingeniero de software de IA. En paralelo preparo en Täby, Suecia, una cafetería artesanal de café de método, música en vinilo y literatura.
 
