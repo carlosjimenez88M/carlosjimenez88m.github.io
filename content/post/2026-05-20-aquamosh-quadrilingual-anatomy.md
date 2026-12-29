@@ -13,8 +13,8 @@ editorialNote:
   date: "September 27, 2026"
   text: "This revision withdraws the earlier claims of architectural impossibility and human-equivalent validation. It checks descriptive tables against saved exports and narrows their interpretation. No embedding or judge calls were rerun, and no new human ratings were collected."
 readerGuide:
-  summary: "A change of language need not mean a change of subject. In the saved analysis of Aquamosh, all five tested embedding configurations cross their break threshold more often at language switches. A separate LLM judge sometimes disagrees. That is a reason to investigate the measurement and its target, not proof that either model has the definitive reading."
-  scope: "One album, 382 adjacent lyric pairs, model-specific thresholds, and an automated comparison judge. The descriptive association does not establish a causal language effect or general performance in other applications."
+  summary: "On Aquamosh, all five embedding configurations tested flag more breaks where the lyrics change language. So does a judge model that was told not to count language alone as a change of topic. The pairs still waiting to be read are the ones where the two disagree."
+  scope: "One album, 382 pairs of consecutive lines, one threshold per model, and an automated judge, with no human readers. The association is descriptive: it doesn't measure a causal effect of language or how often another application would fail."
   resources:
     - label: "Cross-model table"
       url: "/examples/editorial-review-2026/cross_model_invariance.csv"
@@ -24,30 +24,17 @@ readerGuide:
       url: "/examples/editorial-review-2026/provenance.json"
 ---
 
-A song can change language while continuing an image, a joke, or an argument. It can also stay in one language while changing subject. *Aquamosh*, by Plastilina Mosh, offers a setting for asking how a similarity-based representation handles those possibilities.
+Take two consecutive lines from *Aquamosh*, the Plastilina Mosh album, and check how similar an embedding model thinks they are. When both lines are in the same language, OpenAI's model calls the thread broken in 36% of pairs. When the language changes, it's 70%. The other four models tested show the same difference, though the size of the gap varies.
 
-The question is narrower than whether a model understands the album: **how do thresholded embedding similarities vary with language transitions, and where do they disagree with another model's reading?**
+The obvious suspicion is that the embedding mistakes a new language for a new subject. Maybe it does. But GPT-4o-mini read the same pairs, with explicit instructions not to treat a language switch alone as a change of topic, and it found more breaks there too: 39% within a language, 60% across a switch.
 
-## What changed in this revision
+A song can switch languages and keep the same joke going, or stay in one language and wander off to another subject. If two such different procedures notice more cuts in the same places, some of those cuts may really be in the lyrics. The ones only OpenAI's embedding sees are fewer, and few enough to read one by one.
 
-The previous title claimed a falsification of the distributional hypothesis. Its interpretation also treated GPT-4o-mini as equivalent to a human reference and generalized the results to commercial recommendation, moderation, and support systems. Those claims exceed the evidence available from this experiment and are withdrawn.
+## All five models break more often where the language changes
 
-The current account retains descriptive results checked against existing aggregate exports. A file comparison is not an end-to-end reproduction: it does not validate lyric collection, labels, model calls, or all downstream statistics. The earlier article is retained in [repository history](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/29082f64450113a170e77f65c3c72427872fcdba/content/post/2026-05-20-aquamosh-quadrilingual-anatomy.md) as a historical record containing superseded claims.
+The analysis starts from 392 lines in ten transcribed tracks and pairs each line with the next one in its track. That gives 382 pairs: 183 where both lines have the same detected language, and 199 where they don't. For each pair it computes cosine similarity and compares it with a threshold specific to the model. Anything below the threshold counts as a *break*.
 
-## Corpus and measurement
-
-The original lyric analysis reports 392 lines from ten transcribed tracks, yielding 382 adjacent within-track pairs. The comparison tables contain 183 same-language pairs and 199 language-switch pairs. Missing lyric tracks, language detection, and the treatment of mixed-language lines constrain interpretation.
-
-![Horizontal stacked bars with the number of lyric lines per track, coloured by detected language. Afroman is by far the longest track and mostly Spanish and mixed; Monster Truck and Mr. P. Mosh lean to English; French appears only in Savage Sucker Boy and I've Got That Milton Pacheco Kinda' Feeling; mixed-language lines appear in nine of the ten tracks.](/img/aquamosh/language_by_track.png)
-*Detected language of each line, by track. Mixed lines are the largest group (147 of 392), so most "switches" are not clean: in 157 of the 199 switch pairs, one of the two lines already combines languages.*
-
-For each pair, the procedure compares cosine similarity with a model-specific threshold. A *break* means that similarity falls below that threshold. It does not independently establish a narrative rupture.
-
-The recorded calibration rule used the median similarity of sampled random pairs plus one standard deviation. This produces different thresholds in different embedding spaces. Applying the same rule makes the procedure explicit; it does not guarantee equivalent decision quality or a fair accuracy comparison across models.
-
-## The descriptive pattern in the saved exports
-
-The following values are rounded from the [cross-model CSV](/examples/editorial-review-2026/cross_model_invariance.csv). The ratio divides the switch break rate by the same-language break rate.
+That's a big word for a small measurement. The threshold is the median similarity of randomly sampled pairs plus one standard deviation, so a break only means that two lines aren't clearly more alike than two lines drawn at random. Whether the story broke there is a separate question.
 
 | Configuration | Threshold | Break rate: same language | Break rate: switch | Ratio |
 |---|---:|---:|---:|---:|
@@ -57,29 +44,44 @@ The following values are rounded from the [cross-model CSV](/examples/editorial-
 | Multilingual E5-large | 0.856 | 0.372 | 0.487 | 1.31× |
 | Multilingual MPNet | 0.440 | 0.410 | 0.734 | 1.79× |
 
+The values are rounded from the [cross-model CSV](/examples/editorial-review-2026/cross_model_invariance.csv), and the ratio divides the switch rate by the same-language rate. It runs from 1.31 for E5 to 1.94 for OpenAI.
+
 ![Paired bars of break rate for five embedding models, same-language transitions against language switches: OpenAI 0.36 and 0.70, LaBSE 0.41 and 0.65, BGE-M3 0.43 and 0.77, E5 0.37 and 0.49, MPNet 0.41 and 0.73.](/img/aquamosh/cross_model_invariance.png)
 *The same five rows as a chart. Its printed title speaks of an "effect" and of "invariance"; what it shows is a descriptive difference with the same sign in five models.*
 
-Every tested configuration shows a higher break rate at language switches in these pairs. That repeated direction is an observation about this corpus, these thresholds, and these models. The sizes differ substantially.
+Using one rule for every model makes the procedure clear, but it doesn't make the thresholds equally good, so the table can't tell you which model is more accurate. It can't explain why E5 has the smallest gap, either. These models differ in several ways at once, and training is only one of them.
 
-The comparison does not isolate language as the cause. Language switches may coincide with changes of speaker, topic, song position, or other features. Models also differ in multiple ways, so a smaller gap cannot by itself identify the effect of a particular training strategy. Five configurations on one album do not establish architecture-invariant failure.
+## Most switches run through a mixed-language line
 
-## A judge model is another measurement
+![Horizontal stacked bars with the number of lyric lines per track, coloured by detected language. Afroman is by far the longest track and mostly Spanish and mixed; Monster Truck and Mr. P. Mosh lean to English; French appears only in Savage Sucker Boy and I've Got That Milton Pacheco Kinda' Feeling; mixed-language lines appear in nine of the ten tracks.](/img/aquamosh/language_by_track.png)
+*Detected language of each line, by track. Mixed lines are the largest group: 147 of 392.*
 
-The original procedure asked GPT-4o-mini whether the second line continued the theme, image, or action of the first. Its prompt explicitly instructed it not to treat a language switch alone as a topic change.
+"Language switch" suggests a line in Spanish followed by a line in English. On this album that's uncommon. In 157 of the 199 switch pairs, one of the two lines already combines languages. They count as switches because the detector gave the two lines different labels, and a different way of handling mixed lines would produce different groups.
 
-The stored field called `false_break_rate` counts pairs where the embedding rule says break and the judge says continuity, divided by all pairs in the stratum. The name assumes the judge is correct. Here I describe it as **break/continuity disagreement**.
+Language can also change at the same moment as the singer, the topic, or the section of the song, and the table doesn't separate any of that. Tracks without transcribed lyrics are missing altogether. So we have a difference that repeats across five models on one album, and we don't yet know what drives it.
+
+## The judge finds more breaks there too
+
+GPT-4o-mini was asked, pair by pair, whether the second line continued the theme, image, or action of the first. Its answers were compared with two of the five models, OpenAI's and LaBSE. Neither CSV lists the judge's own breaks, but the two together give them. The cross-model one has the share of pairs where each embedding breaks. The [comparison file](/examples/editorial-review-2026/llm_judge_stratified.csv) has the share where only the embedding does, which you subtract, and the share where only the judge does, which you add. The judge comes out at 71 of 183 same-language pairs and 120 of 199 switches, whether you start from OpenAI's rows or LaBSE's.
+
+From one group to the other, the judge goes up 21.5 points. OpenAI goes up 33.8.
+
+There are at least two ways to read the judge's increase. Perhaps the subject of *Aquamosh* really does change more often when the language does, and both the judge and the embeddings pick up on it. Or perhaps the judge couldn't set language aside either, even though the prompt told it to. Nothing in the saved files lets us choose.
+
+A judge model is another measurement, and it needs the same scrutiny as the first one. Research on [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) found both useful agreement and biases on the tasks it evaluated, which doesn't validate this judge on multilingual lyrics.
+
+## The disagreements are what's left to read
+
+The file has a field called `false_break_rate`: pairs where the embedding says break and the judge says continuity, divided by all the pairs in the group. The name assumes the judge is right. Here I call it **break/continuity disagreement**:
 
 | Configuration | Same-language disagreement | Switch disagreement | Switch / same |
 |---|---:|---:|---:|
 | OpenAI `text-embedding-3-large` | 0.060 | 0.191 | 3.18× |
 | LaBSE | 0.098 | 0.131 | 1.33× |
 
-Source: [judge comparison CSV](/examples/editorial-review-2026/llm_judge_stratified.csv). Ratios use the unrounded values.
+For OpenAI that's 11 pairs within a language and 38 at switches; for LaBSE, 18 and 26. (The ratios in the table use the unrounded values.) Disagreement runs the other way too, when the judge breaks and the embedding doesn't. Compared with the judge, OpenAI breaks slightly less within a language, 66 times to 71, and quite a bit more at switches, 139 to 120.
 
-This records disagreement between two automated procedures. It does not establish a human error rate, demonstrate that one reading is correct, or show how frequently a deployed retrieval system fails.
-
-The same file stores how often each embedding rule and the judge give the same label, and Cohen's kappa, which discounts the agreement expected by chance:
+The same file stores how often the two labels match, along with Cohen's kappa, which discounts the agreement you'd expect by chance:
 
 | Configuration | Pairs | n | Agreement | Kappa |
 |---|---|---:|---:|---:|
@@ -90,44 +92,30 @@ The same file stores how often each embedding rule and the judge give the same l
 | | Same language | 183 | 0.825 | 0.636 |
 | | Switch | 199 | 0.784 | 0.540 |
 
-Agreement with the judge falls at language switches for both models, and much more for OpenAI's. These kappas describe agreement with that judge, not agreement between independent human readers.
+Agreement drops at language switches for both models, and much further for OpenAI's. This is agreement with one particular judge. Nobody measured how well human readers would agree.
 
-Research on [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) documents both useful agreement and biases in the evaluated settings. Agreement in those settings does not validate this judge on multilingual lyrics. A stronger comparison would include independent bilingual readers, a task-specific rubric, explicit ambiguous cases, and adjudication of disagreements.
+A percentage can't tell you what's going on inside those 38 pairs. Both the embedding and the judge boil each one down to yes or no, so a line that holds an image gets the same label as one that develops an argument. Someone would have to open those pairs and ask, in each one, what supports the embedding's reading, what supports the judge's, and which distinction the rubric missed.
 
-## The musical question behind the numbers
+## The first version claimed more than one album can show
 
-Language can do more than carry a topic. It can change register, create distance, introduce a quotation, or move between cultural references. Those are interpretive possibilities to investigate through close reading and listening.
+The first version of this post announced that *Aquamosh* falsified the distributional hypothesis. It treated GPT-4o-mini as equivalent to a human reference and extended the results to commercial recommendation, moderation, and support systems. One album and one automated judge can't carry that, and those claims are withdrawn. The text is still available in the [repository history](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/29082f64450113a170e77f65c3c72427872fcdba/content/post/2026-05-20-aquamosh-quadrilingual-anatomy.md).
 
-An adjacent-pair label compresses that problem into a binary decision. The compression may be useful for a narrow evaluation, but it cannot recover all the relations in a track or album. The difference between maintaining an image and developing an argument should not disappear simply because both receive a continuity label.
+The project also explored associations between language and semantic field, track-level regressions, projections onto cultural axes, critics' writing, and audio embeddings. Those files are still in the repository, but this version doesn't vouch for all of their numbers or for what was concluded from them. A coordinate on an axis named "irony" isn't a measurement of irony, and the lack of a significant correlation between lyrics and audio doesn't prove they're independent.
 
-The relevant next question is therefore case-level: which pairs produce disagreements, what evidence supports each reading, and which distinctions does the rubric miss? A mean break rate cannot answer that on its own.
+## Hold the relationship still and change only the language
 
-## Other analyses and their limits
+I would begin with a set of multilingual pairs reviewed by people, one that separates continuation, contrast, unrelated content, and uncertain cases. Where possible, each pair would come in two versions, one with a language switch and one without, and someone would check that the meaning survived the translation. If breaks go up when language is the only thing that changed, then it's fair to talk about an effect of language.
 
-The original project also explored language/semantic-field associations, track-level regressions, cultural-axis projections, critics' text, and audio embeddings. Those artifacts remain in the repository, but this revision does not certify all of their numerical or inferential claims.
+The same pairs could test the judge, with bilingual readers working independently, a rubric written for this task, and an agreed way to settle disagreements. Thresholds would be fixed before anyone looked at the test results, and the current rule would be compared with alternatives on the same task and the same cost accounting. Saying anything broader would take more songs, artists, and genres.
 
-Several boundaries are especially important:
+It costs more than calling a sixth model, because it needs people who read well in more than one language and are willing to leave some pairs marked "uncertain."
 
-- A regression with observational controls is not a randomized intervention on language. Track dependence and a small number of clusters affect inferential interpretation.
-- Semantic fields assigned by a model require their own validation. They do not establish the artist's intention.
-- A coordinate on an anchor-defined axis is a model-dependent projection. Describing an axis as emotional or ironic does not make it a direct measure of emotion or irony.
-- The absence of a statistically significant correlation between lyric and audio projections does not prove their independence. It also does not establish a producer's causal influence or intention.
-- Comparing projections from different representations requires checking whether they measure comparable constructs.
+If you work on a multilingual application, you have the same question with different text: does your retrieval keep the relationships your users need when the language changes? You'll have to measure the failures on your own cases. All this album gives you is disagreements, and nobody has settled which side was right.
 
-The earlier stronger assertions about these extensions have been removed from the current argument. They should remain research questions until the relevant evidence supports them.
+## Where the numbers come from
 
-## How to inspect the result
+The [provenance file](/examples/editorial-review-2026/provenance.json) identifies the source files by SHA-256 hash, and an [inspection script](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/scripts/audit_editorial_exports.py) packages them without asking the judge for anything new. The tables hold aggregate statistics, with no lyrics or audio. The counts of mixed lines aren't in them. They come from the language label on each line, the `lang_v2` column of the project's `corpus_lines_v2.parquet`.
 
-The public [provenance file](/examples/editorial-review-2026/provenance.json) identifies the source aggregate files and their SHA-256 hashes. The copied tables contain aggregate statistics rather than full lyrics or audio. The [inspection script](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/scripts/audit_editorial_exports.py) packages those files without generating model judgments.
+That's enough to check that the numbers in this post match what was saved. Repeating the experiment is a different job. You'd need appropriate access to the lyrics, a documented environment, frozen preprocessing and thresholds, and new calls to the models. None of that was done for this revision.
 
-Reading those tables verifies what the saved outputs say. Reproducing the experiment would additionally require appropriate access to the source material, a documented environment, frozen preprocessing and thresholds, and repeated model stages where relevant. These steps were not performed for this editorial update.
-
-## A next experiment worth doing
-
-I would begin with a reviewed set of multilingual pairs that distinguishes continuation, contrast, unrelated content, and uncertain cases. Where feasible, matched versions could hold the intended relationship constant while changing language. Human review would check that the transformation preserved the relevant meaning.
-
-A held-out evaluation could then compare the existing embedding rule with alternatives under a common task and cost account. Thresholds would be chosen before examining the test results. Sampling across more songs, artists, and genres would be needed for broader claims.
-
-For an application team, the corresponding practical question is whether its retrieval process preserves the relationships users need. The answer must be measured on that application's cases. This album study offers a way to formulate the question; it does not supply a deployment-wide failure rate.
-
-Continue with the [album-memory experiments](/experiments/), which shift from adjacent similarities to what evidence an agent can retrieve and support in an answer.
+The [album-memory experiments](/experiments/) go in another direction, from comparing neighboring lines to asking what evidence an agent can retrieve and support in an answer.

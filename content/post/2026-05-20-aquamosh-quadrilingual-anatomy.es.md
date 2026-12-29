@@ -13,8 +13,8 @@ editorialNote:
   date: "27 de septiembre de 2026"
   text: "Esta revisión retira las afirmaciones anteriores de imposibilidad arquitectónica y de validación equivalente a la humana. Coteja las tablas descriptivas con las exportaciones guardadas y acota su interpretación. No se repitió ninguna llamada a los modelos de embeddings ni al juez, y no se recogieron nuevas valoraciones humanas."
 readerGuide:
-  summary: "Cambiar de idioma no tiene por qué significar cambiar de tema. En el análisis guardado de Aquamosh, las cinco configuraciones de embeddings probadas cruzan su umbral de ruptura con más frecuencia en los cambios de idioma. Un LLM juez, aparte, a veces no está de acuerdo. Eso es una razón para investigar la medición y su objetivo, no una prueba de que alguno de los modelos tenga la lectura definitiva."
-  scope: "Un álbum, 382 pares de líneas adyacentes, umbrales específicos de cada modelo y un juez automático como comparación. La asociación descriptiva no establece un efecto causal del idioma ni un rendimiento general en otras aplicaciones."
+  summary: "En Aquamosh, las cinco configuraciones de embeddings probadas marcan más rupturas donde la letra cambia de idioma. Un modelo juez, con la instrucción de no contar el idioma como cambio de tema, también marca más. Lo que falta leer son los pares en que no coinciden."
+  scope: "Un álbum, 382 pares de líneas consecutivas, un umbral para cada modelo y un juez automático, sin lectores humanos. Es una asociación descriptiva: no mide un efecto causal del idioma ni cuánto falla otra aplicación."
   resources:
     - label: "Tabla entre modelos"
       url: "/examples/editorial-review-2026/cross_model_invariance.csv"
@@ -24,30 +24,17 @@ readerGuide:
       url: "/examples/editorial-review-2026/provenance.json"
 ---
 
-Una canción puede cambiar de idioma y continuar una imagen, un chiste o un argumento. También puede quedarse en un idioma y cambiar de tema. *Aquamosh*, de Plastilina Mosh, es un buen lugar para preguntar cómo maneja esas posibilidades una representación basada en similitud.
+Toma dos líneas seguidas de *Aquamosh*, el álbum de Plastilina Mosh, y mira qué tan parecidas las ve un modelo de embeddings. Si las dos están en el mismo idioma, el de OpenAI da por rota la continuidad en el 36 % de los pares. Si el idioma cambia, en el 70 %. Los otros cuatro modelos que se probaron repiten la diferencia, aunque el tamaño de la brecha varía.
 
-La pregunta es más estrecha que si un modelo entiende el álbum: **¿cómo varían las similitudes entre embeddings, medidas con un umbral, en las transiciones de idioma, y dónde discrepan de la lectura de otro modelo?**
+Lo primero que uno piensa es que el embedding confunde cambiar de idioma con cambiar de tema. Puede ser. Pero GPT-4o-mini leyó los mismos pares, con la instrucción expresa de no tomar el idioma por sí solo como un cambio de tema, y también encontró más rupturas ahí: 39 % en el mismo idioma y 60 % en los cambios.
 
-## Qué cambió en esta revisión
+Una canción puede pasar de un idioma a otro sin soltar el chiste, y puede quedarse en español y ponerse a hablar de otra cosa. Que dos procedimientos tan distintos noten más cortes en los mismos lugares deja abierta la posibilidad de que algunos estén en la letra. Los que solo ve el embedding de OpenAI son menos, y esos se pueden leer uno por uno.
 
-El título anterior anunciaba una falsación de la hipótesis distribucional. Su interpretación, además, trataba a GPT-4o-mini como equivalente a una referencia humana y generalizaba los resultados a sistemas comerciales de recomendación, moderación y soporte. Esas afirmaciones van más allá de la evidencia que ofrece este experimento, y quedan retiradas.
+## Los cinco modelos rompen más donde cambia el idioma
 
-La versión actual conserva los resultados descriptivos cotejados con las exportaciones agregadas existentes. Comparar archivos no es una reproducción de punta a punta: no valida la recolección de letras, las etiquetas, las llamadas a los modelos ni todos los estadísticos posteriores. El artículo anterior se conserva en el [historial del repositorio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/29082f64450113a170e77f65c3c72427872fcdba/content/post/2026-05-20-aquamosh-quadrilingual-anatomy.md) como registro histórico, con afirmaciones que ya no se sostienen.
+El análisis parte de 392 líneas de diez pistas transcritas y empareja cada una con la siguiente de su pista. Salen 382 pares: 183 en los que las dos líneas tienen el mismo idioma detectado y 199 en los que no. Para cada par se calcula la similitud coseno y se compara con un umbral propio del modelo. Si queda por debajo, el par cuenta como una *ruptura*.
 
-## Corpus y medición
-
-El análisis original de las letras informa de 392 líneas de diez pistas transcritas, que producen 382 pares adyacentes dentro de una misma pista. Las tablas comparativas contienen 183 pares en el mismo idioma y 199 pares con cambio de idioma. Las pistas sin letra, la detección de idioma y el tratamiento de las líneas mixtas limitan la interpretación.
-
-![Barras horizontales apiladas con el número de líneas de letra por pista, coloreadas por idioma detectado. Afroman es, con diferencia, la pista más larga, y es sobre todo español y mixta; Monster Truck y Mr. P. Mosh se inclinan al inglés; el francés aparece solo en Savage Sucker Boy y I've Got That Milton Pacheco Kinda' Feeling; las líneas mixtas aparecen en nueve de las diez pistas.](/img/aquamosh/language_by_track.png)
-*Idioma detectado de cada línea, por pista. Las líneas mixtas son el grupo más grande (147 de 392), así que la mayoría de los «cambios» no son limpios: en 157 de los 199 pares con cambio, una de las dos líneas ya combina idiomas.*
-
-Para cada par, el procedimiento compara la similitud coseno con un umbral específico del modelo. Una *ruptura* significa que la similitud cae por debajo de ese umbral. No establece por sí sola una ruptura narrativa.
-
-La regla de calibración registrada usaba la mediana de la similitud de pares tomados al azar más una desviación estándar. Eso produce umbrales distintos en espacios de embeddings distintos. Aplicar la misma regla hace explícito el procedimiento; no garantiza una calidad de decisión equivalente ni una comparación justa de exactitud entre modelos.
-
-## El patrón descriptivo en las exportaciones guardadas
-
-Los valores siguientes están redondeados a partir del [CSV entre modelos](/examples/editorial-review-2026/cross_model_invariance.csv). La razón divide la tasa de ruptura con cambio de idioma entre la tasa de ruptura en el mismo idioma.
+La palabra promete más de lo que mide. El umbral es la mediana de la similitud entre pares tomados al azar, más una desviación estándar, así que una ruptura solo quiere decir que las dos no se parecen claramente más que un par cualquiera. Si la historia se cortó o no es otra pregunta.
 
 | Configuración | Umbral | Tasa de ruptura: mismo idioma | Tasa de ruptura: cambio | Razón |
 |---|---:|---:|---:|---:|
@@ -57,29 +44,44 @@ Los valores siguientes están redondeados a partir del [CSV entre modelos](/exam
 | Multilingual E5-large | 0,856 | 0,372 | 0,487 | 1,31× |
 | Multilingual MPNet | 0,440 | 0,410 | 0,734 | 1,79× |
 
+Los valores están redondeados a partir del [CSV entre modelos](/examples/editorial-review-2026/cross_model_invariance.csv), y la razón divide la tasa con cambio de idioma entre la del mismo idioma. Va de 1,31 en E5 a 1,94 en OpenAI.
+
 ![Barras pareadas de la tasa de ruptura de cinco modelos de embeddings, transiciones en el mismo idioma frente a cambios de idioma: OpenAI 0,36 y 0,70, LaBSE 0,41 y 0,65, BGE-M3 0,43 y 0,77, E5 0,37 y 0,49, MPNet 0,41 y 0,73.](/img/aquamosh/cross_model_invariance.png)
-*Las mismas cinco filas en un gráfico. El título impreso habla de un «efecto» y de «invarianza»; lo que muestra es una diferencia descriptiva con el mismo signo en cinco modelos.*
+*Las mismas cinco filas en un gráfico. El título impreso habla de un «efecto» y de «invarianza»; lo que se ve es una diferencia descriptiva con el mismo signo en cinco modelos.*
 
-Todas las configuraciones probadas muestran una tasa de ruptura mayor en los cambios de idioma de estos pares. Que la dirección se repita es una observación sobre este corpus, estos umbrales y estos modelos. Los tamaños difieren de forma considerable.
+Aplicarles la misma regla a todos deja claro el procedimiento, pero no hace que los umbrales sean igual de buenos, y por eso la tabla no dice qué modelo acierta más. Tampoco explica por qué la brecha de E5 es la más pequeña. Estos modelos difieren en varias cosas a la vez, y el entrenamiento es solo una de ellas.
 
-La comparación no aísla el idioma como causa. Los cambios de idioma pueden coincidir con cambios de hablante, de tema, de posición en la canción o de otras características. Los modelos también difieren en varios aspectos, así que una brecha menor no puede identificar por sí sola el efecto de una estrategia de entrenamiento concreta. Cinco configuraciones sobre un álbum no establecen un fallo invariante a la arquitectura.
+## La mayoría de los cambios pasa por una línea mezclada
 
-## Un modelo juez es otra medición
+![Barras horizontales apiladas con el número de líneas de letra por pista, coloreadas por idioma detectado. Afroman es, con diferencia, la pista más larga, y es sobre todo español y mixta; Monster Truck y Mr. P. Mosh se inclinan al inglés; el francés aparece solo en Savage Sucker Boy y I've Got That Milton Pacheco Kinda' Feeling; las líneas mixtas aparecen en nueve de las diez pistas.](/img/aquamosh/language_by_track.png)
+*Idioma detectado de cada línea, por pista. Las líneas mixtas son el grupo más grande: 147 de 392.*
 
-El procedimiento original le preguntaba a GPT-4o-mini si la segunda línea continuaba el tema, la imagen o la acción de la primera. El prompt le indicaba de forma explícita que no tratara un cambio de idioma, por sí solo, como un cambio de tema.
+«Cambio de idioma» hace pensar en una línea en español seguida de otra en inglés. En este álbum eso es poco común: en 157 de los 199 pares con cambio, una de las dos líneas ya combina idiomas. Cuentan como cambio porque el detector les puso etiquetas distintas, y otra manera de tratar las líneas mixtas daría otros grupos.
 
-El campo guardado con el nombre `false_break_rate` cuenta los pares en los que la regla de embeddings dice ruptura y el juez dice continuidad, divididos entre todos los pares del estrato. El nombre da por hecho que el juez acierta. Aquí lo describo como **desacuerdo ruptura/continuidad**.
+Además, el idioma puede cambiar al mismo tiempo que cambia quien canta, el tema o la parte de la canción, y la tabla no separa nada de eso. También faltan las pistas sin letra transcrita. La diferencia se repite con los cinco modelos, pero en un solo álbum, y todavía no sabemos de qué depende.
+
+## El juez también encuentra más rupturas ahí
+
+A GPT-4o-mini se le preguntó, par por par, si la segunda línea continuaba el tema, la imagen o la acción de la primera. Sus respuestas se compararon con dos de los cinco modelos, el de OpenAI y LaBSE. Ningún CSV trae las rupturas del juez, pero salen de juntar los dos. El de los cinco modelos da la proporción de pares en que rompe cada embedding. El [archivo de la comparación](/examples/editorial-review-2026/llm_judge_stratified.csv) da la proporción en que rompe solo el embedding, que se resta, y la proporción en que rompe solo el juez, que se suma. El juez queda en 71 de 183 pares en el mismo idioma y 120 de 199 en los cambios, tanto si se parte de las filas de OpenAI como de las de LaBSE.
+
+Entre un grupo y otro, el juez sube 21,5 puntos. OpenAI sube 33,8.
+
+Hay por lo menos dos maneras de entender esa subida del juez. Quizá en *Aquamosh* el tema cambia de verdad más a menudo cuando cambia el idioma, y tanto el juez como los embeddings lo notan. O quizá el juez tampoco logró dejar de lado el idioma, por más que el prompt se lo pidiera. Con lo que hay guardado no se puede elegir entre las dos.
+
+Un modelo juez es otra medición, y necesita el mismo examen que la primera. La investigación sobre [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) encontró un acuerdo útil y también sesgos en las tareas que evaluó, pero eso no valida a este juez con letras multilingües.
+
+## Lo que falta leer son los desacuerdos
+
+El archivo llama `false_break_rate`, tasa de rupturas falsas, a los pares en que el embedding rompe y el juez ve continuidad, divididos entre todos los pares del grupo. Ese nombre da por hecho que el juez acierta. Aquí lo llamo **desacuerdo ruptura/continuidad**:
 
 | Configuración | Desacuerdo en el mismo idioma | Desacuerdo con cambio | Cambio / mismo |
 |---|---:|---:|---:|
 | OpenAI `text-embedding-3-large` | 0,060 | 0,191 | 3,18× |
 | LaBSE | 0,098 | 0,131 | 1,33× |
 
-Fuente: [CSV de la comparación con el juez](/examples/editorial-review-2026/llm_judge_stratified.csv). Las razones usan los valores sin redondear.
+En OpenAI son 11 pares en el mismo idioma y 38 en los cambios; en LaBSE, 18 y 26. (Las razones de la tabla usan los valores sin redondear.) También existe el desacuerdo contrario, cuando el juez rompe y el embedding no. Comparado con el juez, OpenAI rompe un poco menos en el mismo idioma, 66 veces contra 71, y bastante más en los cambios, 139 contra 120.
 
-Esto registra el desacuerdo entre dos procedimientos automáticos. No establece una tasa de error humana, no demuestra que una lectura sea la correcta ni muestra con qué frecuencia falla un sistema de recuperación en producción.
-
-El mismo archivo guarda con qué frecuencia cada regla de embeddings y el juez ponen la misma etiqueta, y la kappa de Cohen, que descuenta el acuerdo esperado por azar:
+El mismo archivo guarda con qué frecuencia coinciden las dos etiquetas y la kappa de Cohen, que descuenta el acuerdo esperado por azar:
 
 | Configuración | Pares | n | Acuerdo | Kappa |
 |---|---|---:|---:|---:|
@@ -90,44 +92,30 @@ El mismo archivo guarda con qué frecuencia cada regla de embeddings y el juez p
 | | Mismo idioma | 183 | 0,825 | 0,636 |
 | | Cambio | 199 | 0,784 | 0,540 |
 
-El acuerdo con el juez baja en los cambios de idioma para los dos modelos, y mucho más para el de OpenAI. Estas kappas describen el acuerdo con ese juez, no el acuerdo entre lectores humanos independientes.
+El acuerdo baja en los cambios de idioma con los dos modelos, y mucho más con el de OpenAI. Es acuerdo con este juez; el que habría entre lectores humanos no se midió.
 
-La investigación sobre [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) documenta tanto un acuerdo útil como sesgos en los contextos evaluados. El acuerdo en esos contextos no valida a este juez en letras multilingües. Una comparación más sólida incluiría lectores bilingües independientes, una rúbrica específica para la tarea, casos ambiguos explícitos y un procedimiento para resolver los desacuerdos.
+Un porcentaje no dice qué pasa dentro de esos 38 pares. Tanto el embedding como el juez dejan cada par en un sí o un no, así que una línea que sostiene una imagen recibe la misma etiqueta que otra que desarrolla un argumento. Habría que abrir esos pares y preguntar, en cada uno, qué sostiene la lectura del embedding, qué sostiene la del juez y qué distinción se le escapó a la rúbrica.
 
-## La pregunta musical detrás de los números
+## La primera versión afirmaba más de lo que un álbum permite
 
-El idioma puede hacer más que transportar un tema. Puede cambiar el registro, crear distancia, introducir una cita o moverse entre referencias culturales. Son posibilidades de interpretación que hay que investigar con lectura y escucha atentas.
+La primera versión de este post anunciaba que *Aquamosh* falsaba la hipótesis distribucional. Trataba a GPT-4o-mini como equivalente a una referencia humana y extendía los resultados a sistemas comerciales de recomendación, moderación y soporte. Un álbum y un juez automático no alcanzan para eso, y esas afirmaciones quedan retiradas. El texto se conserva en el [historial del repositorio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/29082f64450113a170e77f65c3c72427872fcdba/content/post/2026-05-20-aquamosh-quadrilingual-anatomy.md).
 
-Una etiqueta sobre un par adyacente comprime ese problema en una decisión binaria. La compresión puede servir para una evaluación acotada, pero no puede recuperar todas las relaciones de una pista o de un álbum. La diferencia entre mantener una imagen y desarrollar un argumento no debería desaparecer solo porque ambas reciben la etiqueta de continuidad.
+El proyecto exploró también asociaciones entre idioma y campo semántico, regresiones por pista, proyecciones sobre ejes culturales, textos de la crítica y embeddings de audio. Esos archivos siguen en el repositorio, pero esta versión no responde por todas sus cifras ni por lo que se concluyó de ellas. Una coordenada en un eje llamado «ironía» no mide la ironía, y que la letra y el audio no muestren una correlación significativa no prueba que sean independientes.
 
-La siguiente pregunta relevante, entonces, se hace caso por caso: ¿qué pares producen desacuerdos, qué evidencia sostiene cada lectura y qué distinciones se le escapan a la rúbrica? Una tasa media de ruptura no puede responder eso por sí sola.
+## Dejar quieta la relación y cambiar solo el idioma
 
-## Otros análisis y sus límites
+Empezaría con un conjunto de pares multilingües revisado por personas, que distinga continuación, contraste, contenido sin relación y casos dudosos. Donde se pueda, cada par tendría dos versiones, una con cambio de idioma y otra sin él, y alguien comprobaría que el sentido sobrevivió a la traducción. Si las rupturas aumentan cuando lo único que cambió fue el idioma, ya se puede hablar de un efecto suyo.
 
-El proyecto original también exploró asociaciones entre idioma y campo semántico, regresiones por pista, proyecciones sobre ejes culturales, textos de la crítica y embeddings de audio. Esos artefactos siguen en el repositorio, pero esta revisión no certifica todas sus afirmaciones numéricas o inferenciales.
+Los mismos pares servirían para examinar al juez: lectores bilingües que trabajen por separado, una rúbrica hecha para esta tarea y una forma acordada de resolver los desacuerdos. Los umbrales se fijarían antes de ver los resultados de prueba, y la regla actual se compararía con otras en la misma tarea y con la misma cuenta de costos. Para decir algo más general harían falta más canciones, más artistas y más géneros.
 
-Hay varios límites especialmente importantes:
+Sale más caro que llamar a un sexto modelo, porque pide gente que lea bien en más de un idioma y acepte que algunos pares se queden en «dudoso».
 
-- Una regresión con controles observacionales no es una intervención aleatorizada sobre el idioma. La dependencia dentro de cada pista y el número reducido de clusters afectan la interpretación inferencial.
-- Los campos semánticos que asigna un modelo requieren su propia validación. No establecen la intención del artista.
-- Una coordenada en un eje definido por anclas es una proyección que depende del modelo. Describir un eje como emocional o irónico no lo convierte en una medida directa de emoción o de ironía.
-- Que no haya una correlación estadísticamente significativa entre las proyecciones de letra y de audio no prueba que sean independientes. Tampoco establece la influencia causal ni la intención de un productor.
-- Comparar proyecciones de representaciones distintas exige comprobar si miden constructos comparables.
+Si trabajas en una aplicación multilingüe, la pregunta es la misma con otros textos: ¿tu sistema de recuperación conserva las relaciones que tus usuarios necesitan cuando cambia el idioma? Los fallos tendrás que medirlos con tus casos. Este álbum solo da desacuerdos, y nadie ha resuelto quién tenía razón en cada uno.
 
-Las afirmaciones anteriores, más fuertes, sobre estas extensiones se han retirado del argumento actual. Deben seguir siendo preguntas de investigación hasta que la evidencia pertinente las sostenga.
+## De dónde salen las cifras
 
-## Cómo inspeccionar el resultado
+El [archivo de procedencia](/examples/editorial-review-2026/provenance.json) identifica los archivos de origen con sus hashes SHA-256, y un [script de inspección](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/scripts/audit_editorial_exports.py) los empaqueta sin pedirle nada nuevo al juez. Las tablas traen estadísticos agregados, sin letras ni audio. Los conteos de líneas mixtas no están ahí: salen de la etiqueta de idioma de cada línea, la columna `lang_v2` de `corpus_lines_v2.parquet`, en el proyecto.
 
-El [archivo de procedencia](/examples/editorial-review-2026/provenance.json) público identifica los archivos agregados de origen y sus hashes SHA-256. Las tablas copiadas contienen estadísticos agregados, no letras completas ni audio. El [script de inspección](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/scripts/audit_editorial_exports.py) empaqueta esos archivos sin generar juicios del modelo.
+Con eso puedes comprobar que las cifras de este post coinciden con lo que se guardó. Repetir el experimento es otra cosa: necesitarías acceso adecuado a las letras, un entorno documentado, el preprocesamiento y los umbrales congelados, y volver a llamar a los modelos. Para esta revisión no se hizo.
 
-Leer esas tablas verifica lo que dicen las salidas guardadas. Reproducir el experimento exigiría, además, acceso adecuado al material de origen, un entorno documentado, preprocesamiento y umbrales congelados y, donde corresponda, repetir las etapas con modelos. Esos pasos no se hicieron para esta actualización editorial.
-
-## Un próximo experimento que vale la pena
-
-Empezaría con un conjunto revisado de pares multilingües que distinga continuación, contraste, contenido sin relación y casos inciertos. Donde fuera viable, versiones emparejadas podrían mantener constante la relación buscada y cambiar el idioma. Una revisión humana comprobaría que la transformación conservó el significado relevante.
-
-Después, una evaluación con datos reservados podría comparar la regla de embeddings actual con otras alternativas, con una misma tarea y una misma contabilidad de costos. Los umbrales se elegirían antes de examinar los resultados de prueba. Para afirmaciones más amplias haría falta muestrear más canciones, artistas y géneros.
-
-Para un equipo que construye una aplicación, la pregunta práctica equivalente es si su proceso de recuperación conserva las relaciones que necesitan sus usuarios. La respuesta hay que medirla con los casos de esa aplicación. Este estudio de un álbum ofrece una forma de plantear la pregunta; no aporta una tasa de fallo válida para cualquier despliegue.
-
-Puedes continuar con los [experimentos de memoria sobre álbumes](/es/experiments/), que pasan de las similitudes adyacentes a qué evidencia puede recuperar un agente y sostener en una respuesta.
+Los [experimentos de memoria sobre álbumes](/es/experiments/) siguen por otro lado: ya no comparan líneas vecinas, sino qué evidencia puede recuperar un agente y sostener en una respuesta.

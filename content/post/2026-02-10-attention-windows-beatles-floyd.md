@@ -12,8 +12,8 @@ editorialNote:
   date: "December 29, 2026"
   text: "The provenance of the two sets of means is resolved: they come from two model and threshold configurations. The earlier headline inference about thematic coherence stays withdrawn. The figures are read from saved exports; there is no new model run or independent validation."
 readerGuide:
-  summary: "Can repeated similarity between lyric lines reveal a sustained idea? This study began with that question and two albums. Its most useful lesson is about the measurement: a thresholded embedding score needs validation before it can stand for narrative continuity, let alone a listener's attention."
-  scope: "An exploratory lyric-based comparison. The means depend on the model and the threshold, and the lines are not independent; no human attention or commercial recommendation system was measured."
+  summary: "At a threshold of 0.75, similarity windows run about nine lines on both albums; at 0.85, less than one. The threshold sets the size of the number, and a few songs supply much of it. What's worth publishing is the whole curve, with those songs next to it."
+  scope: "One Beatles album and one Pink Floyd album, lyrics only, with figures read from saved results. Nobody's attention was measured, and the conclusion about thematic coherence that led the earlier version stays withdrawn."
   resources:
     - label: "File inspection and hashes"
       url: "/examples/editorial-review-2026/provenance.json"
@@ -21,58 +21,23 @@ readerGuide:
       url: "/experiments/"
 ---
 
-An album can revisit an idea through different words, voices, and images. It can also repeat the same words while changing what those words mean. That makes musical narrative an interesting setting for a measurement question: **what does similarity between lyric embeddings actually tell us?**
+Go through the lyrics of *Abbey Road* and *The Dark Side of the Moon* one line at a time, and ask how many of the lines that follow still resemble the one you're on. With a similarity threshold of 0.75, the average answer is 9.22 lines for the Beatles and 8.80 for Pink Floyd. With 0.85, it's 0.57 and 0.25. The lyrics are the same, and so is the embedding model. Only the threshold moved.
 
-The original analysis compared lyrics from *Abbey Road* and *The Dark Side of the Moon*. I expected a representation of sustained themes to reflect my reading of Pink Floyd's album. That expectation is an interpretation to test, not a ground truth against which every different model result must be declared a failure.
+I had set out looking for something else. An album can come back to an idea through different words, voices, and images, and I expected a measure of sustained themes to reflect my reading of Pink Floyd's record. The numbers favored the Beatles, and an earlier version of this article drew a conclusion from them that I no longer stand behind. To explain why, I have to start with what the measure counts.
 
-## Correction and current evidence status
+## A window is a run of similar lines
 
-The previous article acknowledged that an earlier draft contained invented figures and stated that they had been replaced with computed results. That acknowledgment remains part of the record. The September 27 revision does not reconstruct the entire draft history or certify all of the previous analysis.
-
-Two pairs of means circulated in that work, and they looked like a contradiction. The saved exports identify the configuration behind each one:
-
-| Configuration | Threshold | The Beatles (403 lines) | Pink Floyd (208 lines) |
-|---|---:|---:|---:|
-| OpenAI `text-embedding-ada-002` | 0.85 | 0.57 | 0.25 |
-| Gemini `text-embedding-004` | 0.70 | 0.412 | 0.053 |
-
-The previous headline used the first row. The repository's `attention_windows_results.csv` holds the second. **They are two configurations of the same measurement, not a calculation error.** That file carries no model or threshold column, which is why the pair could not be traced from it alone; the threshold sweep and the summary exports saved next to it supply the missing labels.
-
-Knowing where the numbers come from does not rescue the conclusion that was drawn from them. The previous inferential claims should not be cited as validated findings, and they stay out of the current argument. Both rows describe a model and a rule applied to two albums; neither is an estimate of narrative coherence.
-
-[Inspection summary and source hash of the Gemini export](/examples/editorial-review-2026/provenance.json) · [Inspection script](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/scripts/audit_editorial_exports.py) · [Earlier article in repository history](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/29082f64450113a170e77f65c3c72427872fcdba/content/post/2026-02-10-attention-windows-beatles-floyd.md)
-
-The historical article contains superseded claims. It is linked to preserve the correction trail.
-
-## Theoretical framework: attention windows
-
-An *attention window* was the name given to the number of following lyric lines whose embeddings remain above a similarity threshold relative to an anchor line. The name should not be interpreted as a measurement of human cognition or transformer attention weights.
-
-### Mathematical formulation
-
-For normalized line embeddings $e_i$, one operational definition is:
+I called it an **attention window**: the number of following lines that stay above a similarity threshold relative to an anchor line. For normalized line embeddings $e_i$, it looks like this:
 
 $$W_i(\theta) = \max\{k : \operatorname{sim}(e_i,e_{i+j}) > \theta \text{ for every }j=1,\ldots,k\}.$$
 
-The window is zero when the next line fails the criterion or no next line remains. It stays within a song. The threshold, normalization, treatment of repeated lines, and comparison operator must be recorded because they affect the result.
+The run ends at the first line that misses the threshold, and it never leaves the song. If the very next line misses, or there are no lines left, the window is zero.
 
-This is a statistic of an embedding representation and a rule. Establishing that it measures thematic continuity requires evidence beyond its mathematical definition.
+The name promises too much. Nothing here measures a listener's attention, or the attention weights of a transformer. The formula counts how many lines in a row resemble the first one, with no idea what the song is about, and its result depends on choices that have to be written down: the threshold, the normalization, how repeated lines are treated, and the comparison operator.
 
-## What the original question leaves open
+## From 0.75 to 0.80, the windows shrink to less than an eighth
 
-There are several plausible explanations for a mismatch between a close reading and a similarity score:
-
-- Repeated lyrics can make a similarity-based sequence persist without establishing a developing argument.
-- A theme may recur through images whose relationships require context outside an adjacent pair.
-- The critic's reading may be disputable or depend on evidence absent from the chosen representation.
-- A particular model, threshold, or segmentation may be unsuitable for the task.
-- Musical continuity may be carried by harmony, production, performance, or a transition that the lyrics do not capture.
-
-These alternatives are not resolved by finding that two albums receive different mean scores. A contrary result can challenge the interpretation, the instrument, or both. A study must distinguish them rather than assume the preferred narrative is correct.
-
-## Why the threshold matters
-
-A high threshold tends to shorten windows; a lower one tends to lengthen them. The saved sweep for `text-embedding-ada-002` shows how much. Each cell is the mean window, in lines, over the same 403 and 208 lines:
+The saved sweep for `text-embedding-ada-002` covers five thresholds over the same 403 Beatles lines and 208 Pink Floyd lines. Each cell is the mean window, in lines:
 
 | Threshold $\theta$ | The Beatles | Pink Floyd |
 |---:|---:|---:|
@@ -83,30 +48,45 @@ A high threshold tends to shorten windows; a lower one tends to lengthen them. T
 | 0.95 | 0.35 | 0.01 |
 
 ![Line chart of mean window length against the ada-002 similarity threshold from 0.75 to 0.95. Both albums fall from about nine lines at 0.75 to about one at 0.80 and below 0.6 from 0.85 on. The Beatles line stays slightly above Pink Floyd's, inside wide overlapping bands.](/img/attention-windows/fig9_threshold_sensitivity_ada002.png)
-*Mean window by threshold with ada-002. The bands are one standard deviation of the line-level values, not confidence intervals; their negative part has no meaning, because a window cannot be shorter than zero.*
+*Mean window by threshold with ada-002. The bands are one standard deviation of the line-level values, not confidence intervals. Their negative part has no meaning, because a window can't be shorter than zero.*
 
-The Beatles' mean is higher at all five thresholds, but its size depends on the choice: a 0.05 step, from 0.75 to 0.80, shrinks both means by a factor of eight or more, and the ratio between albums runs from almost 1 to more than 30 as Pink Floyd's mean approaches zero. A sentence such as "2.3 times longer" describes $\theta = 0.85$, not the albums. The curve describes the instrument's sensitivity. Selecting a threshold because it produces an attractive comparison is not independent validation.
+The Beatles' mean is higher at all five thresholds, and by how much depends on which one you pick. At 0.75 the two albums are almost level. At 0.95 the ratio between them passes 30, because Pink Floyd's mean is nearly zero. "2.3 times longer" is a statement about $\theta = 0.85$. Pick another threshold and the same two records give you a different one.
 
-A stronger design would choose the decision rule on separate development examples, retain a held-out evaluation set, and compare it against explicit human judgments of the particular relationship being studied. Those judgments should distinguish recurrence, contrast, change of stance, and unrelated content. Readers can reasonably disagree, so their disagreement belongs in the analysis.
+## At 0.85, one song supplies a third of the total and another more than half
 
-Line-level examples also share songs and albums. Here, 403 lines come from 17 songs and 208 from seven, and single songs weigh heavily: at $\theta = 0.85$, *The End* supplies 79 of the 228 lines that the Beatles' windows add up to, and *Eclipse* 31 of Pink Floyd's 52. Hundreds of lines do not amount to hundreds of independent albums. The unit of inference must match the claim.
+The 403 Beatles lines come from 17 songs, and the 208 Pink Floyd lines from seven. At $\theta = 0.85$, the Beatles' windows add up to 228 lines, and *The End* accounts for 79 of them. Pink Floyd's add up to 52, and 31 belong to *Eclipse*. Even the heaviest song can change with the threshold: at 0.75, on *Abbey Road*, it's *Come Together*.
 
-## What a new numerical claim would still need
+Hundreds of lines look like a large sample, but lines from the same song depend on one another, and in the end there's one album per band. With that much weight in so few places, this doesn't tell you how either band writes.
 
-1. Freeze the album editions, song boundaries, lyric segmentation, and counts with an identifiable manifest.
-2. Store the model identifier, embedding dimensions, preprocessing, threshold, and code revision inside each export, so that no file depends on its neighbors to be read.
-3. Rerun the embeddings and recompute the tables; the ones here are read from saved results.
-4. Define and independently annotate the intended interpretive target, including ambiguous examples.
-5. Model dependence within songs, and extend the threshold sweep to every embedding model, while keeping claims within the sampled albums.
+## The conclusion I withdrew
 
-These are outstanding requirements. This editorial revision does not claim they have been completed, and it does not introduce new p-values or accuracy estimates.
+The earlier version went further. It took 0.57 against 0.25 and concluded that embeddings systematically fail to capture thematic coherence in progressive rock, and it carried the idea over to the services that recommend music. That conclusion is withdrawn and shouldn't be cited as a finding. The numbers describe one model and one rule applied to two albums, and there was never a check that they measured narrative coherence.
 
-## What this means for engineering
+That article also acknowledged that a previous draft contained invented figures, and stated that they had been replaced with computed results. That stays on record here. The September 27 revision didn't reconstruct the full history of the draft, and it didn't go back over the whole analysis.
 
-A retrieval score is useful for selecting candidates. The more demanding question is whether the selected material supports the relationship asserted in the final answer. An application can expose a relevant source and still attribute it incorrectly or infer a progression the source does not establish.
+Two pairs of means had been circulating as well, and they seemed to contradict each other. They're two configurations of the same measurement, not a calculation error:
 
-The later [album-memory pilot](/post/2026-09-11-langgraph-mlflow-album-memory/) makes that evidence problem explicit. [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) then examines the resource use and verifier failures behind an answer. Those studies have their own stated limitations; they do not validate the earlier inference about these two albums.
+| Configuration | Threshold | The Beatles (403 lines) | Pink Floyd (208 lines) |
+|---|---:|---:|---:|
+| OpenAI `text-embedding-ada-002` | 0.85 | 0.57 | 0.25 |
+| Gemini `text-embedding-004` | 0.70 | 0.412 | 0.053 |
 
-There is no basis here for a universal claim that embeddings cannot represent meaning, that a different training method cannot improve the task, or that a commercial recommendation service favors one musical style because of this metric. Those claims require different experiments.
+The headline used the first row. The second is in `attention_windows_results.csv`, a file with no model or threshold column, which is why the pair couldn't be traced from it alone. The missing labels were in the files saved next to it, the threshold sweep and the summary exports. Knowing where each number comes from settles the arithmetic and leaves the conclusion as withdrawn as it was.
 
-The question remains worthwhile: how can a computational representation help us examine an interpretation while preserving the ability to disagree with it? Progress begins by making the representation, evidence, and uncertainty visible.
+To follow the trail, there's the [inspection summary and source hash of the Gemini export](/examples/editorial-review-2026/provenance.json), the [inspection script](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/scripts/audit_editorial_exports.py), and the [earlier article in the repository history](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/29082f64450113a170e77f65c3c72427872fcdba/content/post/2026-02-10-attention-windows-beatles-floyd.md), which still contains the claims that no longer hold.
+
+## When the number contradicts your reading, either one can be wrong
+
+I read a sustained theme in Pink Floyd, and the measure gave the longer windows to the Beatles. So who's mistaken? The measure has a weak spot: repeating the anchor line can hold the window open while the idea goes nowhere. It's also deaf. A theme can carry on in the harmony, or in the passage from one song to the next, and the lyrics record neither. And mine is one reading, which another listener can dispute.
+
+Two different means can't separate those possibilities. That would take a study designed to tell them apart, one that didn't assume the preferred reading was right.
+
+A retrieval system runs into the same thing: it can find the right source and still conclude something the source doesn't say. The [album-memory pilot](/post/2026-09-11-langgraph-mlflow-album-memory/) works on that problem, and [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) looks at the resources an answer uses and where its verifier fails. Neither one validates the inference about these two records.
+
+## Publish the curve, and next to it the songs that weigh most
+
+A mean that depends on a threshold shouldn't go out alone. Publish the whole curve, so people can see how much of the number comes from the rule, and next to it the songs that weigh most, so anyone who disagrees can go and read them. Once the embeddings exist, the sweep only repeats comparisons. What you lose is the headline: where "2.3 times longer" used to fit, you now have five rows, and the songs behind each one.
+
+Saying something about narrative takes a good deal more, and that work is still pending. The threshold would have to be chosen on one set of examples and checked on another. For that check, several readers, each working alone, would mark whether an idea returns, contrasts with an earlier one, changes stance, or has nothing to do with it. Ambiguous cases belong in there too, and where the readers disagree, their disagreement is part of the result. The lines of a song depend on one another, and the analysis has to allow for that. The sweep would be repeated with the other models, and even then the conclusion would reach only the albums in the sample.
+
+Before any of that comes some less glamorous work. The editions, the song boundaries, the line breaks, and the counts need to be fixed in a manifest. The embeddings and the tables need to be computed again, because the ones here are read from saved results. And every file should carry its own model, dimensions, preprocessing, threshold, and code version. If that CSV had come with two more columns, the two pairs of means would never have looked like a contradiction.
