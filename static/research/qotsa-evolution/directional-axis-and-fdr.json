@@ -1,7 +1,18 @@
 {
  "schema": "qotsa-directional-axis-and-fdr-v1",
  "status": "pre_registered_axes_local_models_only",
- "axes_sha256": "49684cc86b10b8ce84f21e93afa1429de3aa33e5d07e72ae27b8c62893831b42",
+ "axes_sha256": "e033af589d42f01064b5dea9c4a682343f7b715e8789e4743f18a6c845c766d0",
+ "axes_sha256_as_run": "49684cc86b10b8ce84f21e93afa1429de3aa33e5d07e72ae27b8c62893831b42",
+ "corrections": [
+  {
+   "date": "2026-12-29",
+   "case_id": "CP05",
+   "field": "title",
+   "was": "Turnin' on the Screw",
+   "is": "Sick, Sick, Sick",
+   "note": "The song tested was always Q2007T02, with nine stanzas. Only its label was wrong: anchor sentences, projections and p-values are unchanged."
+  }
+ ],
  "synthetic_clean_trajectory_check": {
   "description": "Clean 6-stanza monotonic trajectory from unit pole A to unit pole B (60 deg apart), forward vs reversed, plus 100-song noisy 8-stanza check in R^384 (sigma=0.04).",
   "drift_rho_forward": 0.973475,
@@ -133,7 +144,7 @@
   {
    "case_id": "CP05",
    "song_id": "Q2007T02",
-   "title": "Turnin' on the Screw",
+   "title": "Sick, Sick, Sick",
    "year": 2007,
    "expected": "null_persistence",
    "axis_name": "stubborn_pressure_to_reconciliation",
@@ -547,7 +558,7 @@
   {
    "case_id": "CP05",
    "song_id": "Q2007T02",
-   "title": "Turnin' on the Screw",
+   "title": "Sick, Sick, Sick",
    "year": 2007,
    "blocks": 9,
    "expected": "null_persistence",
@@ -1943,25 +1954,25 @@
      "holm_p": 1.0
     },
     {
-     "test": "CP05|Turnin' on the Screw|e5_large",
+     "test": "CP05|Sick, Sick, Sick|e5_large",
      "p_raw": 0.091,
      "bh_q": 0.978,
      "holm_p": 1.0
     },
     {
-     "test": "CP05|Turnin' on the Screw|e5_small",
+     "test": "CP05|Sick, Sick, Sick|e5_small",
      "p_raw": 0.523,
      "bh_q": 0.978,
      "holm_p": 1.0
     },
     {
-     "test": "CP05|Turnin' on the Screw|minilm",
+     "test": "CP05|Sick, Sick, Sick|minilm",
      "p_raw": 0.815,
      "bh_q": 0.978,
      "holm_p": 1.0
     },
     {
-     "test": "CP05|Turnin' on the Screw|bge_m3",
+     "test": "CP05|Sick, Sick, Sick|bge_m3",
      "p_raw": 0.9795,
      "bh_q": 1.0,
      "holm_p": 1.0

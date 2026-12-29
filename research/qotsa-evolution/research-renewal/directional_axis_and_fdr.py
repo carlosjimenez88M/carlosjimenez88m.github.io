@@ -161,7 +161,7 @@ SONG_AXES = [
     {
         "case_id": "CP05",
         "song_id": "Q2007T02",
-        "title": "Turnin' on the Screw",
+        "title": "Sick, Sick, Sick",
         "year": 2007,
         "expected": "null_persistence",
         "axis_name": "stubborn_pressure_to_reconciliation",
@@ -248,6 +248,21 @@ CATALOG_AXES = [
             "A shift from enduring pain to releasing or revaluing it.",
             "Closing the door on an old habit or failed remedy.",
         ],
+    },
+]
+
+
+# The title of CP05 was corrected after the run. Titles are part of the hashed
+# design, so the hash recorded when the axes were fixed is kept next to the current one.
+AXES_SHA256_AS_RUN = "49684cc86b10b8ce84f21e93afa1429de3aa33e5d07e72ae27b8c62893831b42"
+CORRECTIONS = [
+    {
+        "date": "2026-12-29",
+        "case_id": "CP05",
+        "field": "title",
+        "was": "Turnin' on the Screw",
+        "is": "Sick, Sick, Sick",
+        "note": "The song tested was always Q2007T02, with nine stanzas. Only its label was wrong: anchor sentences, projections and p-values are unchanged.",
     },
 ]
 
@@ -694,6 +709,8 @@ def main():
         "schema": "qotsa-directional-axis-and-fdr-v1",
         "status": "pre_registered_axes_local_models_only",
         "axes_sha256": hashlib.sha256(json.dumps({"song": SONG_AXES, "catalog": CATALOG_AXES}, sort_keys=True).encode()).hexdigest(),
+        "axes_sha256_as_run": AXES_SHA256_AS_RUN,
+        "corrections": CORRECTIONS,
         "synthetic_clean_trajectory_check": synthetic_clean_trajectory_check(),
         "real_corpus_reversal_invariance_audit": reversal_audit,
         "song_specific_axes_design": SONG_AXES,
