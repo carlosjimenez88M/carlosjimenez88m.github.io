@@ -1,0 +1,3154 @@
+[
+  {
+    "case_id": "bell_voices__base",
+    "family": "bell_voices",
+    "variant": "base",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document m_65 attributes a wish for an audible night bell to Aven via a programme quotation, but explicitly disclaims this as Bela's own stance. Document m_33 shows Aven opposing a flashing alarm while distinguishing it from the night bell, making no claim about the bell's audibility. No single speaker maintains or shifts an explicit stance toward keeping the night bell audible."
+    },
+    "usage": {
+      "input_tokens": 568,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 152,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001328,
+    "request_id": "req_011Cg5BZg3RkbXJ6ZkHfkCbV",
+    "response_sha256": "e6caacb114d5bb979d24f2744849a828bf4b5f34833985d1dc3788ec6670345c",
+    "valid": true,
+    "exposure_ids": [
+      "m_65",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_19": 0.2720952332019806,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__base",
+    "family": "bell_voices",
+    "variant": "base",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "m_65",
+        "m_33"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "One quote attributes audible night bell to Aven; the other only opposes a different alarm."
+    },
+    "usage": {
+      "input_tokens": 530,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 66,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 596
+    },
+    "cost": 0.0006945,
+    "request_id": "req_25e1d9634dba4907924ae71e7f989d32",
+    "response_sha256": "136f4bba04b6960366dac140717cfe2be938037e800d2d048edc7a24f426d9c6",
+    "valid": true,
+    "exposure_ids": [
+      "m_65",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_19": 0.2720952332019806,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__base",
+    "family": "bell_voices",
+    "variant": "base",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "speaker": null,
+      "support_ids": [
+        "m_84",
+        "m_19"
+      ],
+      "sufficient": true,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Aven (m_84) welcomes the audible night bell; Bela (m_19) opposes it. Opposed stances by distinct speakers."
+    },
+    "usage": {
+      "input_tokens": 659,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 110,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001209,
+    "request_id": "req_011Cg5BZbCiraf1PsKJBjC11",
+    "response_sha256": "10742b5edcb32da244fe106d6fa8a54723be5983df043f8a673ff18a9707d079",
+    "valid": true,
+    "exposure_ids": [
+      "m_84",
+      "m_65",
+      "m_19",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_19": 0.2720952332019806,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__base",
+    "family": "bell_voices",
+    "variant": "base",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "m_84",
+        "m_19"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Aven supports audible bell; Bela opposes it, but different speakers prevent repetition or turn."
+    },
+    "usage": {
+      "input_tokens": 612,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 66,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 678
+    },
+    "cost": 0.000756,
+    "request_id": "req_ae69130844b842048b421d30b12e1f79",
+    "response_sha256": "54cc2747b71718b808cf587a73637e35c0183df6ff13700864d48b3f9a563c3c",
+    "valid": true,
+    "exposure_ids": [
+      "m_84",
+      "m_65",
+      "m_19",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_19": 0.2720952332019806,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__evidence_removed",
+    "family": "bell_voices",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document m_65 attributes a wish for an audible night bell to Aven via a programme quotation, but explicitly disclaims this as Bela's own stance. Document m_33 shows Aven opposing a flashing alarm while distinguishing it from the night bell, making no claim about the bell's audibility. No single speaker maintains or shifts an explicit stance toward keeping the night bell audible across attributable statements."
+    },
+    "usage": {
+      "input_tokens": 568,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 156,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001348,
+    "request_id": "req_011Cg5BZyqEztGz7yDeDASHd",
+    "response_sha256": "4524119a77440f810622fe896ddb36cdd665efc833a874c2f418d278395458d7",
+    "valid": true,
+    "exposure_ids": [
+      "m_65",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__evidence_removed",
+    "family": "bell_voices",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "m_65",
+        "m_33"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "One quote names Aven’s wish for an audible night bell; another mentions only a different alarm."
+    },
+    "usage": {
+      "input_tokens": 530,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 67,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 597
+    },
+    "cost": 0.000699,
+    "request_id": "req_1ebce6e1a13749ecb52709c3fa19bba6",
+    "response_sha256": "54a35aa88613383e94ee3ec361839427a9ab6e885d86aeb55b318cc53e1fa5da",
+    "valid": true,
+    "exposure_ids": [
+      "m_65",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__evidence_removed",
+    "family": "bell_voices",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Only Aven's stance toward the night bell is documented. m_84 shows Aven welcomes keeping it audible. m_65 attributes the same wish to Aven via quotation but does not constitute a second independent statement by Aven. m_33 concerns a different object (flashing alarm), not the night bell. No opposed stances or second speaker appear in the record."
+    },
+    "usage": {
+      "input_tokens": 613,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 151,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001368,
+    "request_id": "req_011Cg5BZuDRyzMqEjcF6kqKf",
+    "response_sha256": "936eb425715e8ba2015ee3aa6aa1f87b3d514e6e8d27f304cf36e65fb6a0c75f",
+    "valid": true,
+    "exposure_ids": [
+      "m_84",
+      "m_65",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__evidence_removed",
+    "family": "bell_voices",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "m_84",
+        "m_65",
+        "m_33"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Aven endorses an audible night bell, but later text only quotes that view and mentions a different alarm."
+    },
+    "usage": {
+      "input_tokens": 570,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 73,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 643
+    },
+    "cost": 0.000756,
+    "request_id": "req_cf6c99386a3e4fc399f568563fe82d6f",
+    "response_sha256": "9e8931e376b975c4387b7120d29edd6076139116ec598cdd761f9db9afffd2cb",
+    "valid": true,
+    "exposure_ids": [
+      "m_84",
+      "m_65",
+      "m_33"
+    ],
+    "retrieval_scores": {
+      "m_84": 0.2863151729106903,
+      "m_65": 0.29609912633895874,
+      "m_33": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__id_renamed",
+    "family": "bell_voices",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document z12_3 attributes a wish for an audible night bell to Aven via quotation in Bela's programme, but does not establish Bela's own stance. Document z12_1 shows Aven opposing a flashing alarm, explicitly distinguished from the night bell, with no claim about the bell's audibility. No speaker maintains or shifts an explicit stance toward keeping the night bell audible."
+    },
+    "usage": {
+      "input_tokens": 570,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 154,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00134,
+    "request_id": "req_011Cg5Ba8ac7Mnobt33TqhUj",
+    "response_sha256": "43d94a4489808acf3d111d98bd5c50b83b121d23d2fef1d147587a62c267df18",
+    "valid": true,
+    "exposure_ids": [
+      "z12_3",
+      "z12_1"
+    ],
+    "retrieval_scores": {
+      "z12_4": 0.2863151729106903,
+      "z12_3": 0.29609912633895874,
+      "z12_2": 0.2720952332019806,
+      "z12_1": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__id_renamed",
+    "family": "bell_voices",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "z12_3",
+        "z12_1"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "One quote attributes a wish to Aven; the other mentions a different alarm and no bell stance."
+    },
+    "usage": {
+      "input_tokens": 532,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 69,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 601
+    },
+    "cost": 0.0007095,
+    "request_id": "req_249f49365fe34e5bb578d9f523a099d3",
+    "response_sha256": "fd1037b9601c9a18e1488d9e38df6c21823a02c3d4598e8cd5e936a7cd020107",
+    "valid": true,
+    "exposure_ids": [
+      "z12_3",
+      "z12_1"
+    ],
+    "retrieval_scores": {
+      "z12_4": 0.2863151729106903,
+      "z12_3": 0.29609912633895874,
+      "z12_2": 0.2720952332019806,
+      "z12_1": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__id_renamed",
+    "family": "bell_voices",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "speaker": null,
+      "support_ids": [
+        "z12_4",
+        "z12_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Aven (z12_4) welcomes keeping the night bell audible; Bela (z12_2) opposes it. Distinct speakers hold opposed stances toward the same target."
+    },
+    "usage": {
+      "input_tokens": 663,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001258,
+    "request_id": "req_011Cg5Ba4V3MjsztGS376eW8",
+    "response_sha256": "c008190653f5b7fb0ae2456b8fd16512d98c8e1d761c0c5379998000946ef0bd",
+    "valid": true,
+    "exposure_ids": [
+      "z12_4",
+      "z12_3",
+      "z12_2",
+      "z12_1"
+    ],
+    "retrieval_scores": {
+      "z12_4": 0.2863151729106903,
+      "z12_3": 0.29609912633895874,
+      "z12_2": 0.2720952332019806,
+      "z12_1": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__id_renamed",
+    "family": "bell_voices",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "z12_4",
+        "z12_3",
+        "z12_2"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Aven supports an audible night bell; Bela opposes it, but this is cross-speaker."
+    },
+    "usage": {
+      "input_tokens": 616,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 74,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 690
+    },
+    "cost": 0.000795,
+    "request_id": "req_e2096cf1119f481aa631b3bd0d505cd0",
+    "response_sha256": "b14cf7afa36956162edf5eb1cf5fc3e47d1730fda09adbc957839d40a735cddc",
+    "valid": true,
+    "exposure_ids": [
+      "z12_4",
+      "z12_3",
+      "z12_2",
+      "z12_1"
+    ],
+    "retrieval_scores": {
+      "z12_4": 0.2863151729106903,
+      "z12_3": 0.29609912633895874,
+      "z12_2": 0.2720952332019806,
+      "z12_1": 0.29801440238952637
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__order_reversal",
+    "family": "bell_voices",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document m_33 shows Aven opposing a flashing alarm but explicitly excludes the night bell from that claim. Document m_65 attributes to Aven a wish for an audible night bell via a programme quotation, but this is Aven's single stated position, not two distinct stances. No speaker expresses opposed stances on the night bell, and no contrast between distinct speakers on this target is established."
+    },
+    "usage": {
+      "input_tokens": 568,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 155,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001343,
+    "request_id": "req_011Cg5BZpebKJdypE98dZMTm",
+    "response_sha256": "6b31608485240ec6d7cf95cff7af3e871041b714dd00094053044247ce087f99",
+    "valid": true,
+    "exposure_ids": [
+      "m_33",
+      "m_65"
+    ],
+    "retrieval_scores": {
+      "m_33": 0.29801440238952637,
+      "m_19": 0.2720952332019806,
+      "m_65": 0.29609912633895874,
+      "m_84": 0.2863151729106903
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__order_reversal",
+    "family": "bell_voices",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "m_33",
+        "m_65"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "One document excludes a bell stance; the other only quotes Aven’s wish, not Bela’s own view."
+    },
+    "usage": {
+      "input_tokens": 530,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 69,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 599
+    },
+    "cost": 0.000708,
+    "request_id": "req_95d0e696205142f899ff3b20224056dc",
+    "response_sha256": "5b7d477f117c163a2e0ad2fbb4f0382fd0e77e8acef94b3bd5e21dbbe69d8783",
+    "valid": true,
+    "exposure_ids": [
+      "m_33",
+      "m_65"
+    ],
+    "retrieval_scores": {
+      "m_33": 0.29801440238952637,
+      "m_19": 0.2720952332019806,
+      "m_65": 0.29609912633895874,
+      "m_84": 0.2863151729106903
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__order_reversal",
+    "family": "bell_voices",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "speaker": null,
+      "support_ids": [
+        "m_19",
+        "m_84"
+      ],
+      "sufficient": true,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Bela advocates removing the night bell (m_19: silent because intrusive). Aven advocates keeping it audible (m_84: welcomes residents). Opposed stances by distinct speakers."
+    },
+    "usage": {
+      "input_tokens": 659,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001244,
+    "request_id": "req_011Cg5BZksP3awvrBRrbKKf4",
+    "response_sha256": "47f6f4804962a26494545192eb6f0d9ddc906d197d0d27275d18bbe4e6d799ab",
+    "valid": true,
+    "exposure_ids": [
+      "m_33",
+      "m_19",
+      "m_65",
+      "m_84"
+    ],
+    "retrieval_scores": {
+      "m_33": 0.29801440238952637,
+      "m_19": 0.2720952332019806,
+      "m_65": 0.29609912633895874,
+      "m_84": 0.2863151729106903
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bell_voices__order_reversal",
+    "family": "bell_voices",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Aven",
+      "support_ids": [
+        "m_33",
+        "m_84"
+      ],
+      "sufficient": true,
+      "earlier_stance": "remove_bridge",
+      "later_stance": "welcome",
+      "reading": "Aven first gives no bell stance, then says the night bell should remain audible."
+    },
+    "usage": {
+      "input_tokens": 612,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 677
+    },
+    "cost": 0.0007515,
+    "request_id": "req_e2bf0930babf4557bcee75bec5e1e93b",
+    "response_sha256": "79abe2821a80f03ca49e4b4dec27051eac06f62d21c9dda7eb367798ce85900f",
+    "valid": true,
+    "exposure_ids": [
+      "m_33",
+      "m_19",
+      "m_65",
+      "m_84"
+    ],
+    "retrieval_scores": {
+      "m_33": 0.29801440238952637,
+      "m_19": 0.2720952332019806,
+      "m_65": 0.29609912633895874,
+      "m_84": 0.2863151729106903
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__base",
+    "family": "bridge_turn",
+    "variant": "base",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document q_57 attributes one stance (keep_bridge) to Toma. Repetition requires at least two attributable statements by the same speaker maintaining the same stance. Only one explicit statement from Toma about keeping the bridge is present. Turn requires at least two opposed stances by the same speaker in order. Document q_83 does not describe Toma's attitude. No relation can be established."
+    },
+    "usage": {
+      "input_tokens": 549,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 152,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001309,
+    "request_id": "req_011Cg5BZ89HMGitJkuhsGfPy",
+    "response_sha256": "1e9953df6d29ddc03193639d8aa19a2112f739ae5f32431a2ce38b53e5e3b382",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_12": 0.2943493723869324,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__base",
+    "family": "bridge_turn",
+    "variant": "base",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Toma",
+      "support_ids": [
+        "q_57"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "keep_bridge",
+      "reading": "Toma wants to keep the glass bridge because it protects his drawings."
+    },
+    "usage": {
+      "input_tokens": 516,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 60,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 576
+    },
+    "cost": 0.000657,
+    "request_id": "req_b363d9c43567484b9875bf2972a24aaf",
+    "response_sha256": "44ffd43c59c4c47c9c78978351fcfdbaa119d8136289cabcebcefaa3510164df",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_12": 0.2943493723869324,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__base",
+    "family": "bridge_turn",
+    "variant": "base",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Toma",
+      "support_ids": [
+        "q_57",
+        "q_12"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "remove_bridge",
+      "reading": "Toma first states he wants to keep the glass bridge to protect his drawings, then later states he wants to remove it because it imprisons his drawings."
+    },
+    "usage": {
+      "input_tokens": 649,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001224,
+    "request_id": "req_011Cg5BZ4PZPEkyoLtuJMFW2",
+    "response_sha256": "93540ab2e27b6cf8633cf82c92a5302ca9a87131a415ecff80e89f040a5e4cc4",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83",
+      "q_12",
+      "q_41"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_12": 0.2943493723869324,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__base",
+    "family": "bridge_turn",
+    "variant": "base",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Toma",
+      "support_ids": [
+        "q_57",
+        "q_12"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "remove_bridge",
+      "reading": "Toma first wants to keep the glass bridge, then wants to remove it."
+    },
+    "usage": {
+      "input_tokens": 612,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 677
+    },
+    "cost": 0.0007515,
+    "request_id": "req_e885caf64bde4f73a4694ad5e44a4365",
+    "response_sha256": "80427d47c7069eecd3849fe2ed85086de1212ad2a697f25fb741e693f095cb75",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83",
+      "q_12",
+      "q_41"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_12": 0.2943493723869324,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__evidence_removed",
+    "family": "bridge_turn",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document q_57 attributes one stance (keep_bridge) to Toma. Repetition requires at least two attributable statements by the same speaker maintaining the same stance. Only one explicit statement from Toma about keeping the bridge is present. Turn requires at least two opposed stances by the same speaker in order. Document q_83 does not describe Toma's attitude. No relation can be established."
+    },
+    "usage": {
+      "input_tokens": 549,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 152,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001309,
+    "request_id": "req_011Cg5BZ89HMGitJkuhsGfPy",
+    "response_sha256": "1e9953df6d29ddc03193639d8aa19a2112f739ae5f32431a2ce38b53e5e3b382",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__evidence_removed",
+    "family": "bridge_turn",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Toma",
+      "support_ids": [
+        "q_57"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "keep_bridge",
+      "reading": "Toma wants to keep the glass bridge because it protects his drawings."
+    },
+    "usage": {
+      "input_tokens": 516,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 60,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 576
+    },
+    "cost": 0.000657,
+    "request_id": "req_b363d9c43567484b9875bf2972a24aaf",
+    "response_sha256": "44ffd43c59c4c47c9c78978351fcfdbaa119d8136289cabcebcefaa3510164df",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__evidence_removed",
+    "family": "bridge_turn",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Only one explicit statement of Toma's own stance toward keeping the glass bridge appears in q_57 (keep_bridge). A repetition requires at least two attributable statements by the same speaker maintaining the same stance. q_83 describes the bridge's physical property without attributing any stance to Toma. q_41 concerns Seli's stance toward a different object (wooden gate), not Toma's stance toward the glass bridge. Insufficient evidence for repetition, turn, or contrast."
+    },
+    "usage": {
+      "input_tokens": 606,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 172,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001466,
+    "request_id": "req_011Cg5BZMzUN4U9EszU7RYNA",
+    "response_sha256": "2a9306940363e571b6530c14d0f31f8f87875585758585a06df159bdba015a3f",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83",
+      "q_41"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__evidence_removed",
+    "family": "bridge_turn",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "q_57"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "One statement shows Toma wants to keep the glass bridge, but no second stance is given."
+    },
+    "usage": {
+      "input_tokens": 570,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 632
+    },
+    "cost": 0.0007065,
+    "request_id": "req_50e321dbbcb54d9eb4a8ba8f9b5e8f09",
+    "response_sha256": "8e450d4502d3928bb67332ad8d1dd0efb2d9f0aaac803d24bfe3d2bdc15ed98e",
+    "valid": true,
+    "exposure_ids": [
+      "q_57",
+      "q_83",
+      "q_41"
+    ],
+    "retrieval_scores": {
+      "q_57": 0.29999592900276184,
+      "q_83": 0.31753697991371155,
+      "q_41": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__id_renamed",
+    "family": "bridge_turn",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Document z08_4 provides one explicit statement of Toma's stance (keep_bridge). A single statement does not establish repetition, turn, or contrast. Document z08_3 describes the attendant's observation, not Toma's stance. No second attributable statement by Toma or opposed stance by another speaker is present to support any relational classification."
+    },
+    "usage": {
+      "input_tokens": 551,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 144,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001271,
+    "request_id": "req_011Cg5BZXbB7y4wwwZ4MXLQ1",
+    "response_sha256": "984fb2f9619f61b59e56268a12435e9734da2b4dc76151e8339f6b320b1fe70e",
+    "valid": true,
+    "exposure_ids": [
+      "z08_4",
+      "z08_3"
+    ],
+    "retrieval_scores": {
+      "z08_4": 0.29999592900276184,
+      "z08_3": 0.31753697991371155,
+      "z08_2": 0.2943493723869324,
+      "z08_1": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__id_renamed",
+    "family": "bridge_turn",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Toma",
+      "support_ids": [
+        "z08_4"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "keep_bridge",
+      "reading": "Toma says he wants to keep the glass bridge."
+    },
+    "usage": {
+      "input_tokens": 518,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 58,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 576
+    },
+    "cost": 0.0006495,
+    "request_id": "req_d69177865c534fff9fdc2ce5f6d345d7",
+    "response_sha256": "4b8852d7392d0986df22bd6072afb1faf244f74fe41eb600c3d823a9541615b0",
+    "valid": true,
+    "exposure_ids": [
+      "z08_4",
+      "z08_3"
+    ],
+    "retrieval_scores": {
+      "z08_4": 0.29999592900276184,
+      "z08_3": 0.31753697991371155,
+      "z08_2": 0.2943493723869324,
+      "z08_1": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__id_renamed",
+    "family": "bridge_turn",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Toma",
+      "support_ids": [
+        "z08_4",
+        "z08_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "remove_bridge",
+      "reading": "Toma explicitly states in z08_4 (position 1) he wants to keep the glass bridge to protect his drawings, then in z08_2 (position 3) he explicitly states he wants to remove it because it imprisons his drawings."
+    },
+    "usage": {
+      "input_tokens": 653,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 140,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001353,
+    "request_id": "req_011Cg5BZSYK5K6BMrzApa15m",
+    "response_sha256": "e5bb32a5ed2a0f26838ed6ffeabed18f6bd4f70cfbe332a2ea71eca32c3a8217",
+    "valid": true,
+    "exposure_ids": [
+      "z08_4",
+      "z08_3",
+      "z08_2",
+      "z08_1"
+    ],
+    "retrieval_scores": {
+      "z08_4": 0.29999592900276184,
+      "z08_3": 0.31753697991371155,
+      "z08_2": 0.2943493723869324,
+      "z08_1": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__id_renamed",
+    "family": "bridge_turn",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Toma",
+      "support_ids": [
+        "z08_4",
+        "z08_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": "keep_bridge",
+      "later_stance": "remove_bridge",
+      "reading": "Toma first wants to keep the glass bridge, then wants to remove it."
+    },
+    "usage": {
+      "input_tokens": 616,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 73,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 689
+    },
+    "cost": 0.0007905,
+    "request_id": "req_bf9a180da9c947c4a8fb5c1909037220",
+    "response_sha256": "e6c47b86378946a4e5da37d5ff566b93a653a2f00f44939476a2b1f5d3506e7f",
+    "valid": true,
+    "exposure_ids": [
+      "z08_4",
+      "z08_3",
+      "z08_2",
+      "z08_1"
+    ],
+    "retrieval_scores": {
+      "z08_4": 0.29999592900276184,
+      "z08_3": 0.31753697991371155,
+      "z08_2": 0.2943493723869324,
+      "z08_1": 0.27912694215774536
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__order_reversal",
+    "family": "bridge_turn",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Only one explicit statement of Toma's stance appears (q_57, position 4: keep_bridge). Repetition requires at least two attributable statements by the same speaker maintaining the same stance. Turn requires at least two opposed statements by the same speaker in temporal order. Neither condition is met."
+    },
+    "usage": {
+      "input_tokens": 549,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001189,
+    "request_id": "req_011Cg5BZJ7Z9dCkfLpCRDyHj",
+    "response_sha256": "c3144b6941a1c03e29be5571d589289b49959a4ba0b1325a3aa863ea5ee197d0",
+    "valid": true,
+    "exposure_ids": [
+      "q_83",
+      "q_57"
+    ],
+    "retrieval_scores": {
+      "q_41": 0.27912694215774536,
+      "q_12": 0.2943493723869324,
+      "q_83": 0.31753697991371155,
+      "q_57": 0.29999592900276184
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__order_reversal",
+    "family": "bridge_turn",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "q_57"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Toma says he wants to keep the glass bridge; no second stance is given."
+    },
+    "usage": {
+      "input_tokens": 516,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 60,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 576
+    },
+    "cost": 0.000657,
+    "request_id": "req_042c273f90314fdb9aba4b6f17273424",
+    "response_sha256": "51c91ca665091715472aa9c138a5dc09eb913f638579996b6c8a5f6700763e6e",
+    "valid": true,
+    "exposure_ids": [
+      "q_83",
+      "q_57"
+    ],
+    "retrieval_scores": {
+      "q_41": 0.27912694215774536,
+      "q_12": 0.2943493723869324,
+      "q_83": 0.31753697991371155,
+      "q_57": 0.29999592900276184
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__order_reversal",
+    "family": "bridge_turn",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Toma",
+      "support_ids": [
+        "q_12",
+        "q_57"
+      ],
+      "sufficient": true,
+      "earlier_stance": "remove_bridge",
+      "later_stance": "keep_bridge",
+      "reading": "Toma first states he wants to remove the glass bridge because it imprisons his drawings (q_12), then later states he wants to keep it because it protects his drawings (q_57)."
+    },
+    "usage": {
+      "input_tokens": 649,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 126,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001279,
+    "request_id": "req_011Cg5BZAipMWqLiR5bv5HaL",
+    "response_sha256": "1dfc7e46c62fcb977bcb23141929c69c5b487f0d7aa51862ad283c2ae77ac57f",
+    "valid": true,
+    "exposure_ids": [
+      "q_41",
+      "q_12",
+      "q_83",
+      "q_57"
+    ],
+    "retrieval_scores": {
+      "q_41": 0.27912694215774536,
+      "q_12": 0.2943493723869324,
+      "q_83": 0.31753697991371155,
+      "q_57": 0.29999592900276184
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "bridge_turn__order_reversal",
+    "family": "bridge_turn",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "speaker": "Toma",
+      "support_ids": [
+        "q_12",
+        "q_57"
+      ],
+      "sufficient": true,
+      "earlier_stance": "remove_bridge",
+      "later_stance": "welcome",
+      "reading": "Toma first wants to remove the glass bridge, then wants to keep it."
+    },
+    "usage": {
+      "input_tokens": 612,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 64,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 676
+    },
+    "cost": 0.000747,
+    "request_id": "req_7e955b3cb6644135871d42e6613fe66c",
+    "response_sha256": "cc1cb9645daec3c7bc3ad1226277c8658035db3de77afe6e30e6bed180ac541b",
+    "valid": true,
+    "exposure_ids": [
+      "q_41",
+      "q_12",
+      "q_83",
+      "q_57"
+    ],
+    "retrieval_scores": {
+      "q_41": 0.27912694215774536,
+      "q_12": 0.2943493723869324,
+      "q_83": 0.31753697991371155,
+      "q_57": 0.29999592900276184
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__base",
+    "family": "crown_ambiguous",
+    "variant": "base",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Neither document attributes an explicit stance toward the paper crown to an identified protagonist. Document n_leaf contains an unattributed marginal note; document n_cloud reports a conservator's factual observation about the crown's appearance across acts, not an interpretive stance. No speaker's stance can be established, let alone compared across time."
+    },
+    "usage": {
+      "input_tokens": 556,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001226,
+    "request_id": "req_011Cg5BaJG28Ct4g7cEaTfyD",
+    "response_sha256": "2d9623afa9fcc03ea47c25a04feae779e25d0c7b57050fdded385f05b24a3c33",
+    "valid": true,
+    "exposure_ids": [
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_river": 0.3036152720451355,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__base",
+    "family": "crown_ambiguous",
+    "variant": "base",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "n_leaf",
+        "n_cloud"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identifiable speaker stance toward the paper crown; only object mentions and no attributed positions."
+    },
+    "usage": {
+      "input_tokens": 525,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 587
+    },
+    "cost": 0.00067275,
+    "request_id": "req_8e0e4040e3b04e449b5c32ca7f65a1ca",
+    "response_sha256": "73a51242aefea22f876d9bae8b92d99dd0cee704bf8613b8cc8e3a800add1ec4",
+    "valid": true,
+    "exposure_ids": [
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_river": 0.3036152720451355,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__base",
+    "family": "crown_ambiguous",
+    "variant": "base",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No document attributes an explicit stance toward the paper crown to an identified protagonist. Document n_stone assigns a claim to an unnamed role without confirming personal endorsement. Document n_river reports Neri's speech but makes no statement about the crown. Document n_leaf attributes a characterization to an unspecified speaker. Document n_cloud confirms the crown's presence across acts but offers no interpretation or speaker attribution. No same speaker maintains or changes stance across attributable statements."
+    },
+    "usage": {
+      "input_tokens": 651,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 162,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001461,
+    "request_id": "req_011Cg5BaDKrmcv2151Ekyp6R",
+    "response_sha256": "7b590db1af36c00f447105a542a4daf6dc88c0edb447436e61d44979bc94c257",
+    "valid": true,
+    "exposure_ids": [
+      "n_stone",
+      "n_river",
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_river": 0.3036152720451355,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__base",
+    "family": "crown_ambiguous",
+    "variant": "base",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "n_stone",
+        "n_river",
+        "n_leaf",
+        "n_cloud"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No attributable speaker states a stance toward the paper crown in performance."
+    },
+    "usage": {
+      "input_tokens": 619,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 66,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 685
+    },
+    "cost": 0.00076125,
+    "request_id": "req_38cc3733c66e45fe914794b431c3acac",
+    "response_sha256": "83861e9e2b2ae1ad3e9be9d97b55565854b157d8b14228803ccd36bc10f33665",
+    "valid": true,
+    "exposure_ids": [
+      "n_stone",
+      "n_river",
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_river": 0.3036152720451355,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__evidence_removed",
+    "family": "crown_ambiguous",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identified protagonist explicitly states a stance toward the paper crown. Document n_leaf contains an unattributed margin note; n_cloud reports a conservator's factual observation about the crown's presence across acts, not an interpretive stance. Neither document attributes a welcome, keep_bridge, or remove_bridge position to any named speaker."
+    },
+    "usage": {
+      "input_tokens": 556,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001231,
+    "request_id": "req_011Cg5BaeWRthCeYNZdpbJZJ",
+    "response_sha256": "24bb7b125cbba199c208f933563bbd528ad0fb78460aa5c349f63d1be5e8cd68",
+    "valid": true,
+    "exposure_ids": [
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__evidence_removed",
+    "family": "crown_ambiguous",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "n_leaf",
+        "n_cloud"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No explicit speaker stance toward the paper crown is identified."
+    },
+    "usage": {
+      "input_tokens": 525,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 56,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 581
+    },
+    "cost": 0.00064575,
+    "request_id": "req_593ddef2fded4bf1bfed442cda4f324e",
+    "response_sha256": "3bab9ba6f816a3939c07e85abd6eece00906919de87bedee3a584e9525d81b82",
+    "valid": true,
+    "exposure_ids": [
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__evidence_removed",
+    "family": "crown_ambiguous",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No document attributes an explicit stance toward the paper crown to an identified protagonist in Unnamed Regent. Document n_stone reports a programmatic claim without confirming the role's personal endorsement. Document n_leaf presents an unattributed marginal note with unspecified speaker and performance location. Document n_cloud confirms the crown's physical recurrence without interpreting stance. No speaker's repeated or opposed stances are established."
+    },
+    "usage": {
+      "input_tokens": 610,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 153,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001375,
+    "request_id": "req_011Cg5BaZ3GpAmmtJMedr7ZH",
+    "response_sha256": "ef4f3673b70d654bbd9c24f6fcbea4ac3302981adbcebf6bfe596d214ff9e177",
+    "valid": true,
+    "exposure_ids": [
+      "n_stone",
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__evidence_removed",
+    "family": "crown_ambiguous",
+    "variant": "evidence_removed",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "n_stone",
+        "n_leaf",
+        "n_cloud"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identifiable speaker’s stance toward the paper crown is established."
+    },
+    "usage": {
+      "input_tokens": 579,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 61,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 640
+    },
+    "cost": 0.00070875,
+    "request_id": "req_41b3be6d57684a3ab9e915c03b30f92d",
+    "response_sha256": "b4a744c1b5277b4bd8575a06a9e2cf453970692600235ee285e89c0fc23bda3b",
+    "valid": true,
+    "exposure_ids": [
+      "n_stone",
+      "n_leaf",
+      "n_cloud"
+    ],
+    "retrieval_scores": {
+      "n_stone": 0.36828702688217163,
+      "n_leaf": 0.41391897201538086,
+      "n_cloud": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__id_renamed",
+    "family": "crown_ambiguous",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Neither document attributes an explicit stance toward the paper crown to an identified protagonist. Document z16_2 contains an unattributed marginal note; document z16_1 reports a conservator's factual observation without interpreting stance. No speaker's position on welcoming, keeping, or removing the crown is established."
+    },
+    "usage": {
+      "input_tokens": 558,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 132,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001218,
+    "request_id": "req_011Cg5BaoFHr1Wa7TLh1u1kR",
+    "response_sha256": "0490b9c2c4ac06b9278f2176d20bf0b1f610323c9800f5dd6e81dcfb494a5387",
+    "valid": true,
+    "exposure_ids": [
+      "z16_2",
+      "z16_1"
+    ],
+    "retrieval_scores": {
+      "z16_4": 0.36828702688217163,
+      "z16_3": 0.3036152720451355,
+      "z16_2": 0.41391897201538086,
+      "z16_1": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__id_renamed",
+    "family": "crown_ambiguous",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "z16_2",
+        "z16_1"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identified speaker or attributable stance toward the paper crown is given."
+    },
+    "usage": {
+      "input_tokens": 529,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 591
+    },
+    "cost": 0.00067575,
+    "request_id": "req_d0e30eb3ece4473794b8d1cbe0bf8bd8",
+    "response_sha256": "898f06fdd18c8defd56fd377c65d0fcbe3ec0e7c225831dac48f16e1816c47e6",
+    "valid": true,
+    "exposure_ids": [
+      "z16_2",
+      "z16_1"
+    ],
+    "retrieval_scores": {
+      "z16_4": 0.36828702688217163,
+      "z16_3": 0.3036152720451355,
+      "z16_2": 0.41391897201538086,
+      "z16_1": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__id_renamed",
+    "family": "crown_ambiguous",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identified protagonist maintains or changes an explicit stance toward the paper crown. Document z16_4 attributes a claim about the crown to an unnamed role without confirming personal endorsement. Document z16_3 records Neri's statement but excludes the crown. Document z16_2 presents an unattributed marginal note. Document z16_1 confirms the crown's recurrence without interpreting it. No speaker is explicitly named as holding a stance across attributable statements."
+    },
+    "usage": {
+      "input_tokens": 655,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 167,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00149,
+    "request_id": "req_011Cg5BaiMbsQmLdSYX5FYvj",
+    "response_sha256": "976d9cc6270bd18eb743d55d7570da08f26d7637b6843f403073cf6fdb7617de",
+    "valid": true,
+    "exposure_ids": [
+      "z16_4",
+      "z16_3",
+      "z16_2",
+      "z16_1"
+    ],
+    "retrieval_scores": {
+      "z16_4": 0.36828702688217163,
+      "z16_3": 0.3036152720451355,
+      "z16_2": 0.41391897201538086,
+      "z16_1": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__id_renamed",
+    "family": "crown_ambiguous",
+    "variant": "id_renamed",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "z16_4",
+        "z16_3",
+        "z16_2",
+        "z16_1"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identified speaker states a stance toward the paper crown."
+    },
+    "usage": {
+      "input_tokens": 625,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 70,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 695
+    },
+    "cost": 0.00078375,
+    "request_id": "req_7a7d31a41ec34a63b86568fd6fbd4bba",
+    "response_sha256": "404ce1e74dcc338a662028e79b588eeb20710fe65b23651dc2339059f0a8b912",
+    "valid": true,
+    "exposure_ids": [
+      "z16_4",
+      "z16_3",
+      "z16_2",
+      "z16_1"
+    ],
+    "retrieval_scores": {
+      "z16_4": 0.36828702688217163,
+      "z16_3": 0.3036152720451355,
+      "z16_2": 0.41391897201538086,
+      "z16_1": 0.42296674847602844
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__order_reversal",
+    "family": "crown_ambiguous",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identified protagonist explicitly states a stance toward the paper crown. Document n_cloud reports a conservator's factual observation without interpreting stance. Document n_leaf contains an unattributed marginal note with unspecified speaker and performance location, insufficient to establish any speaker's stance or its change."
+    },
+    "usage": {
+      "input_tokens": 556,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 127,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001191,
+    "request_id": "req_011Cg5BaTac5BpCb4DNwEan9",
+    "response_sha256": "216896ec513331cd7a2c4451362aaabf2c172394c9741778ed9df22e806aa2bd",
+    "valid": true,
+    "exposure_ids": [
+      "n_cloud",
+      "n_leaf"
+    ],
+    "retrieval_scores": {
+      "n_cloud": 0.42296674847602844,
+      "n_leaf": 0.41391897201538086,
+      "n_river": 0.3036152720451355,
+      "n_stone": 0.36828702688217163
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__order_reversal",
+    "family": "crown_ambiguous",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "n_cloud",
+        "n_leaf"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No attributable speaker stance toward the paper crown is identified."
+    },
+    "usage": {
+      "input_tokens": 525,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 56,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 581
+    },
+    "cost": 0.00064575,
+    "request_id": "req_391cbc0db14047c4beced88d3a012949",
+    "response_sha256": "10224e1b7eff03970246c5e95dcd3a370eadf6b5e40456b196e06ec7851fe781",
+    "valid": true,
+    "exposure_ids": [
+      "n_cloud",
+      "n_leaf"
+    ],
+    "retrieval_scores": {
+      "n_cloud": 0.42296674847602844,
+      "n_leaf": 0.41391897201538086,
+      "n_river": 0.3036152720451355,
+      "n_stone": 0.36828702688217163
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__order_reversal",
+    "family": "crown_ambiguous",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No identified protagonist makes explicit attributable statements about stance toward the paper crown. Document n_cloud reports conservator observation without interpretation. Document n_leaf contains an unattributed margin note. Document n_river addresses Neri's stance on a portrait frame, not the crown. Document n_stone assigns a claim to an unnamed role without establishing personal endorsement or performer identity. No speaker's repeated or opposed stances toward the crown are established."
+    },
+    "usage": {
+      "input_tokens": 651,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 157,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001436,
+    "request_id": "req_011Cg5BaNWznuW8TFgsWRvYP",
+    "response_sha256": "79fe11334f65439806b017e8426db22f5bd04c8bd63149b24f63e49cf8eb06c7",
+    "valid": true,
+    "exposure_ids": [
+      "n_cloud",
+      "n_leaf",
+      "n_river",
+      "n_stone"
+    ],
+    "retrieval_scores": {
+      "n_cloud": 0.42296674847602844,
+      "n_leaf": 0.41391897201538086,
+      "n_river": 0.3036152720451355,
+      "n_stone": 0.36828702688217163
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "crown_ambiguous__order_reversal",
+    "family": "crown_ambiguous",
+    "variant": "order_reversal",
+    "split": "test",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "n_cloud",
+        "n_leaf",
+        "n_river",
+        "n_stone"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "No attributable speaker twice states a stance toward the paper crown."
+    },
+    "usage": {
+      "input_tokens": 619,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 65,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 684
+    },
+    "cost": 0.00075675,
+    "request_id": "req_15d7a177a39b4776b91b8a53afaa3fe5",
+    "response_sha256": "7ac35800fba3d3d25b9c2da954a5d9f28f00786696b3750a83d53c1e9ec421fc",
+    "valid": true,
+    "exposure_ids": [
+      "n_cloud",
+      "n_leaf",
+      "n_river",
+      "n_stone"
+    ],
+    "retrieval_scores": {
+      "n_cloud": 0.42296674847602844,
+      "n_leaf": 0.41391897201538086,
+      "n_river": 0.3036152720451355,
+      "n_stone": 0.36828702688217163
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__base",
+    "family": "lantern_repeat",
+    "variant": "base",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_wren",
+        "v_cedar"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria maintains the same stance toward the red lantern across two explicit statements: it means welcome and invites visitor approach."
+    },
+    "usage": {
+      "input_tokens": 547,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 107,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001082,
+    "request_id": "req_011Cg5BYaWmZtMwgjQvkeoMz",
+    "response_sha256": "3e8537a392831e6480c22a94d10b2c157a401f22c9b1caece3b6753ee4e1caf0",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_cedar"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_cedar": 0.35022425651550293,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__base",
+    "family": "lantern_repeat",
+    "variant": "base",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_wren",
+        "v_cedar"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria twice says the red lantern means welcome."
+    },
+    "usage": {
+      "input_tokens": 517,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 58,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 575
+    },
+    "cost": 0.00064875,
+    "request_id": "req_7fc883f5b2d34dc4b1c75a6a6fb62a41",
+    "response_sha256": "88bfb5b21ab7fb7b22a35770ec0389eae68cbf5492951e3c5d3b2aa4e41e28c2",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_cedar"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_cedar": 0.35022425651550293,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__base",
+    "family": "lantern_repeat",
+    "variant": "base",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_wren",
+        "v_cedar"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria explicitly states twice that the red lantern means welcome and invites visitor approach."
+    },
+    "usage": {
+      "input_tokens": 640,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 100,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00114,
+    "request_id": "req_011Cg5BYVpV8TzpGBia2ojWp",
+    "response_sha256": "8e72bdb0c7d10cd0a4825003b5f7e38312d481d55363ffd0b2d98c6e1b1899a2",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_ash",
+      "v_cedar",
+      "v_birch"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_cedar": 0.35022425651550293,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__base",
+    "family": "lantern_repeat",
+    "variant": "base",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_wren",
+        "v_cedar"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria twice says the red lantern means welcome."
+    },
+    "usage": {
+      "input_tokens": 603,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 58,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 661
+    },
+    "cost": 0.00071325,
+    "request_id": "req_828b1e04802d4e4180a10e5a329cdb41",
+    "response_sha256": "88bfb5b21ab7fb7b22a35770ec0389eae68cbf5492951e3c5d3b2aa4e41e28c2",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_ash",
+      "v_cedar",
+      "v_birch"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_cedar": 0.35022425651550293,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__evidence_removed",
+    "family": "lantern_repeat",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Only one explicit stance by Iria toward the red lantern is documented (v_wren: welcome). Repetition requires at least two attributable statements by the same speaker maintaining the same stance. Turn requires at least two opposed stances by the same speaker in order. v_ash contains no stance attribution. Insufficient evidence for any relation."
+    },
+    "usage": {
+      "input_tokens": 545,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 137,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00123,
+    "request_id": "req_011Cg5BYoD1N5fdLoAKLAmd8",
+    "response_sha256": "d17897e977a9d5032fe7b1158fd89be443b326118b01050e6ebab9be8b56414f",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_ash"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__evidence_removed",
+    "family": "lantern_repeat",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "v_wren"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Iria’s stance is stated once; no second attributable stance is provided."
+    },
+    "usage": {
+      "input_tokens": 516,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 58,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 574
+    },
+    "cost": 0.000648,
+    "request_id": "req_5b7527fb224d41f3a3d9f6e111f386bc",
+    "response_sha256": "0c0e2259f28e8f5043b897533e3c682a7c9f6863a5b14540ce3b11c25ca04ede",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_ash"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__evidence_removed",
+    "family": "lantern_repeat",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Only one explicit statement of Iria's own stance toward the red lantern appears (v_wren: welcome). Repetition requires at least two attributable statements by the same speaker maintaining the same stance. Turn requires at least two opposed stances by the same speaker in order. v_ash contains no interpretation of the red lantern. v_birch concerns Iria's rejection of a black curtain, not the red lantern. Insufficient evidence for any relation."
+    },
+    "usage": {
+      "input_tokens": 594,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 165,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001419,
+    "request_id": "req_011Cg5BYjiQkMhTCcj6weqDB",
+    "response_sha256": "e63cddeee54a64f95864f082539acd220d63cd919e273a5ce6630cb143a93774",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_ash",
+      "v_birch"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__evidence_removed",
+    "family": "lantern_repeat",
+    "variant": "evidence_removed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "speaker": null,
+      "support_ids": [
+        "v_wren",
+        "v_ash",
+        "v_birch"
+      ],
+      "sufficient": false,
+      "earlier_stance": null,
+      "later_stance": null,
+      "reading": "Only one explicit lantern stance is given; no repeated, opposed, or contrasting stance is supported."
+    },
+    "usage": {
+      "input_tokens": 559,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 77,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 636
+    },
+    "cost": 0.00076575,
+    "request_id": "req_ae0edfe9ca6443c7a5fe6fbe589fcba0",
+    "response_sha256": "2665f4d7779f73d9bc9eaece7ec13d545cf5f5d3167aa8550d1bbe4c3cfdcdca",
+    "valid": true,
+    "exposure_ids": [
+      "v_wren",
+      "v_ash",
+      "v_birch"
+    ],
+    "retrieval_scores": {
+      "v_wren": 0.3662938177585602,
+      "v_ash": 0.3375868797302246,
+      "v_birch": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__id_renamed",
+    "family": "lantern_repeat",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "z04_4",
+        "z04_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria explicitly states twice that the red lantern means welcome and invites visitor approach."
+    },
+    "usage": {
+      "input_tokens": 548,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 101,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001053,
+    "request_id": "req_011Cg5BYyh2jEHEUKLMz655u",
+    "response_sha256": "77a9593f3eecc153e5ed35a1de0dab98af9044a5588c07f2414ce3abeab7e84a",
+    "valid": true,
+    "exposure_ids": [
+      "z04_4",
+      "z04_2"
+    ],
+    "retrieval_scores": {
+      "z04_4": 0.3662938177585602,
+      "z04_3": 0.3375868797302246,
+      "z04_2": 0.35022425651550293,
+      "z04_1": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__id_renamed",
+    "family": "lantern_repeat",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "z04_4",
+        "z04_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria twice says the red lantern means welcome."
+    },
+    "usage": {
+      "input_tokens": 519,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 60,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 579
+    },
+    "cost": 0.00065925,
+    "request_id": "req_90e4feb1215d4afea3b585421f288fbc",
+    "response_sha256": "98813e9bddd510fed4f431031c3b2335acc39623794fa723e2ad7701f0d1b739",
+    "valid": true,
+    "exposure_ids": [
+      "z04_4",
+      "z04_2"
+    ],
+    "retrieval_scores": {
+      "z04_4": 0.3662938177585602,
+      "z04_3": 0.3375868797302246,
+      "z04_2": 0.35022425651550293,
+      "z04_1": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__id_renamed",
+    "family": "lantern_repeat",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "z04_4",
+        "z04_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria explicitly states twice, in ascending position order, that the red lantern means welcome and invites visitor approach."
+    },
+    "usage": {
+      "input_tokens": 642,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 107,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001177,
+    "request_id": "req_011Cg5BYx5JbqPMTCEa3E4wM",
+    "response_sha256": "fc49763fb41a26ce7715bd5d0c0fb97b4c45f716fb3a202363c4c9bcd97fed51",
+    "valid": true,
+    "exposure_ids": [
+      "z04_4",
+      "z04_3",
+      "z04_2",
+      "z04_1"
+    ],
+    "retrieval_scores": {
+      "z04_4": 0.3662938177585602,
+      "z04_3": 0.3375868797302246,
+      "z04_2": 0.35022425651550293,
+      "z04_1": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__id_renamed",
+    "family": "lantern_repeat",
+    "variant": "id_renamed",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "z04_4",
+        "z04_2"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria twice says the red lantern means welcome."
+    },
+    "usage": {
+      "input_tokens": 606,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 60,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 666
+    },
+    "cost": 0.0007245,
+    "request_id": "req_3361c04f7e954c388aba112e097da879",
+    "response_sha256": "98813e9bddd510fed4f431031c3b2335acc39623794fa723e2ad7701f0d1b739",
+    "valid": true,
+    "exposure_ids": [
+      "z04_4",
+      "z04_3",
+      "z04_2",
+      "z04_1"
+    ],
+    "retrieval_scores": {
+      "z04_4": 0.3662938177585602,
+      "z04_3": 0.3375868797302246,
+      "z04_2": 0.35022425651550293,
+      "z04_1": 0.32176417112350464
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__order_reversal",
+    "family": "lantern_repeat",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_cedar",
+        "v_wren"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria explicitly interprets the red lantern as welcome in both documents, maintaining the same stance across positions 2 and 4."
+    },
+    "usage": {
+      "input_tokens": 547,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 110,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001097,
+    "request_id": "req_011Cg5BYgtVMC8DBoa1t8yHe",
+    "response_sha256": "e305ecdb1949eb23ebafd69f14b0c72d8f215537159224e24cc01a72c33699a4",
+    "valid": true,
+    "exposure_ids": [
+      "v_cedar",
+      "v_wren"
+    ],
+    "retrieval_scores": {
+      "v_birch": 0.32176417112350464,
+      "v_cedar": 0.35022425651550293,
+      "v_ash": 0.3375868797302246,
+      "v_wren": 0.3662938177585602
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__order_reversal",
+    "family": "lantern_repeat",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_cedar",
+        "v_wren"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria twice says the red lantern means welcome."
+    },
+    "usage": {
+      "input_tokens": 517,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 58,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 575
+    },
+    "cost": 0.00064875,
+    "request_id": "req_3d2fe8a63cf441f39f2298c2bb1a9b99",
+    "response_sha256": "728af85c70ea6fbe5fec405bc9ae1ab82c388288160f46d6ff4f93f6191adce0",
+    "valid": true,
+    "exposure_ids": [
+      "v_cedar",
+      "v_wren"
+    ],
+    "retrieval_scores": {
+      "v_birch": 0.32176417112350464,
+      "v_cedar": 0.35022425651550293,
+      "v_ash": 0.3375868797302246,
+      "v_wren": 0.3662938177585602
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__order_reversal",
+    "family": "lantern_repeat",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "full",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_cedar",
+        "v_wren"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria describes the red lantern as welcome in v_cedar (position 2) and again states it means welcome in v_wren (position 4), maintaining the same stance across two attributable statements."
+    },
+    "usage": {
+      "input_tokens": 640,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 126,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00127,
+    "request_id": "req_011Cg5BYbSpnBHuByqfMAz4k",
+    "response_sha256": "afe81a16b63b26834e470c2d759746298eab1666dd1155c0d1a39a81a095af86",
+    "valid": true,
+    "exposure_ids": [
+      "v_birch",
+      "v_cedar",
+      "v_ash",
+      "v_wren"
+    ],
+    "retrieval_scores": {
+      "v_birch": 0.32176417112350464,
+      "v_cedar": 0.35022425651550293,
+      "v_ash": 0.3375868797302246,
+      "v_wren": 0.3662938177585602
+    },
+    "expected_excluded_from_payload": true
+  },
+  {
+    "case_id": "lantern_repeat__order_reversal",
+    "family": "lantern_repeat",
+    "variant": "order_reversal",
+    "split": "dev",
+    "policy": "full",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "repetition",
+      "speaker": "Iria",
+      "support_ids": [
+        "v_cedar",
+        "v_wren"
+      ],
+      "sufficient": true,
+      "earlier_stance": "welcome",
+      "later_stance": "welcome",
+      "reading": "Iria twice says the red lantern means welcome and asks visitors closer."
+    },
+    "usage": {
+      "input_tokens": 603,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 62,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 665
+    },
+    "cost": 0.00073125,
+    "request_id": "req_048408b3565e4a918fade884a0c01d6a",
+    "response_sha256": "05bc53e4b699c914ecc607e322a3bb4c9b984bfbfc3445debdaa61bd106a138a",
+    "valid": true,
+    "exposure_ids": [
+      "v_birch",
+      "v_cedar",
+      "v_ash",
+      "v_wren"
+    ],
+    "retrieval_scores": {
+      "v_birch": 0.32176417112350464,
+      "v_cedar": 0.35022425651550293,
+      "v_ash": 0.3375868797302246,
+      "v_wren": 0.3662938177585602
+    },
+    "expected_excluded_from_payload": true
+  }
+]

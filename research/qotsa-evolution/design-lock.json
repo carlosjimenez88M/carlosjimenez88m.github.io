@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-10-26T21:45:10.935542+00:00",
+  "phase": "Before acquiring QOTSA lyrics; after original-sentence calibration.",
+  "not_full_analysis_preregistration": true,
+  "lyrics_acquired": 0,
+  "pending_before_catalogue_measurement": [
+    "Verified lyric corpus and credited voice audit",
+    "Final semantic anchors and annotation examples",
+    "Token-based bulk budget and per-model execution gates",
+    "Track exposure register for any later prospective check"
+  ],
+  "files": {
+    "albums.json": "480b84ee8b0cc0ea61ea7e8369dd0d1fc8e1064429669fd4d91e07fb5d394557",
+    "edition-exceptions.json": "086d014c0c2f6bd87998b1ec6ca7e0b5f316c9126cbee7985475794f2dacb0dd",
+    "release-boundary.json": "307badf7702f18757d665a976ddd4570753ccd033ca48e5b76ad9fecf2d570ce",
+    "study-config.json": "9209ee932a995f81acda1f8b558e1098baaf704790568d227726a9744a672f4c",
+    "protocol.es.md": "614db255a61e08e98c922256df5bf7f74e881f6a802503468f0966670d6e6fdb",
+    "semantic-controls.json": "ddda62b8a9a12e361a0ba7af9b4202d9335428ab00f2014568db6d01dcb074a7"
+  }
+}

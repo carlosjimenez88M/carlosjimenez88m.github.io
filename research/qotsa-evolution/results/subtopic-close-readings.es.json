@@ -1,0 +1,2718 @@
+{
+  "schema": "qotsa-subtopic-close-readings-es-1",
+  "phase": "Lectura cualitativa exploratoria posterior a la exploración del corpus; selección independiente de casos, anterior a consultar las salidas del nuevo censo sin cupo.",
+  "author_role": "Agente revisor de lectura cercana; no validación humana independiente ni etiqueta oro.",
+  "corpus_scope": {
+    "lyrical_songs": 88,
+    "albums": 8,
+    "studio_track_slots": 90,
+    "instrumental_tracks": 2,
+    "years": [
+      1998,
+      2023
+    ]
+  },
+  "rubric_path": "research/qotsa-evolution/subtopic-rubric.json",
+  "rubric_sha256": "c04d78594c501f6b606de7d4a1afac5824f622dbf8854a529f3d0fb19f8bc675",
+  "albums": [
+    {
+      "album_id": "qotsa1998",
+      "year": 1998,
+      "album": "Queens of the Stone Age"
+    },
+    {
+      "album_id": "rated2000",
+      "year": 2000,
+      "album": "Rated R"
+    },
+    {
+      "album_id": "deaf2002",
+      "year": 2002,
+      "album": "Songs for the Deaf"
+    },
+    {
+      "album_id": "lullabies2005",
+      "year": 2005,
+      "album": "Lullabies to Paralyze"
+    },
+    {
+      "album_id": "era2007",
+      "year": 2007,
+      "album": "Era Vulgaris"
+    },
+    {
+      "album_id": "clockwork2013",
+      "year": 2013,
+      "album": "...Like Clockwork"
+    },
+    {
+      "album_id": "villains2017",
+      "year": 2017,
+      "album": "Villains"
+    },
+    {
+      "album_id": "roman2023",
+      "year": 2023,
+      "album": "In Times New Roman..."
+    }
+  ],
+  "reading_rules_es": [
+    "Un ejemplo documenta una relación textual, no su prevalencia en un álbum. Ninguna celda vacía significa ausencia, origen o desaparición del subtema.",
+    "Los seis subtemas se definen por relaciones operativas. Función, postura, actor, modalidad y desenlace se describen aparte para evitar que un mismo asunto aparente ser estable cuando cambia su uso.",
+    "Las paráfrasis no son letras exportadas. Los IDs conservan la posición de la fuente principal preparada, incluidos los huecos que preceden a cada línea.",
+    "Quien canta, quien firma una composición y quien habla en ella son entidades distintas. Las comparaciones entre canciones no presuponen un mismo personaje.",
+    "Una intervención relatada no equivale a eficacia causal; una promesa no equivale a acción y una declaración de cambio solo acredita ese cambio representado.",
+    "La taxonomía secundaria fue fijada tras explorar el corpus. Sus aplicaciones posteriores no son una confirmación externa de las interpretaciones que contribuyeron a diseñarla.",
+    "Los casos fronterizos se conservan para discutir errores de inclusión. No se convierten en positivos para llenar una cronología ni para concordar con lectores automáticos."
+  ],
+  "subtopics": [
+    {
+      "id": "ST01",
+      "label_es": "Posesión y retención del vínculo",
+      "definition": "An explicit relation about keeping an addressee for oneself, securing exclusive belonging, controlling whether they stay or leave, or forcing their recognition or attention. The relation can be asserted, sought, contested or explicitly denied; presence does not mean endorsement of possession.",
+      "inclusion": [
+        "Claimed exclusivity, ownership, enforced belonging or power over an addressee's departure.",
+        "An explicit attempt to compel recognition or attention from a desired person.",
+        "An explicit acknowledgment that one cannot or should not retain or possess the other."
+      ],
+      "exclusion": [
+        "Desire, sexual attraction, longing or the word you without a relation of retention, exclusivity or compulsion.",
+        "Control over an unrelated object or a general claim of personal power with no relational target.",
+        "An invitation alone, unless it asserts exclusive belonging or restricts a person's options."
+      ],
+      "trajectory": [
+        {
+          "album_id": "qotsa1998",
+          "year": 1998,
+          "album": "Queens of the Stone Age",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P01",
+              "song_id": "Q1998T09",
+              "title": "You Can't Quit Me Baby",
+              "function_es": "La intrusión busca obligar al otro a notar una ausencia.",
+              "modality_es": "Entrada relatada; reconocimiento deseado, no acreditado.",
+              "evidence_ids": [
+                "Q1998T09L002",
+                "Q1998T09L010"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "rated2000",
+          "year": 2000,
+          "album": "Rated R",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "deaf2002",
+          "year": 2002,
+          "album": "Songs for the Deaf",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P02",
+              "song_id": "Q2002T02",
+              "title": "No One Knows",
+              "function_es": "La apropiación del otro se acompaña de autodescalificación.",
+              "modality_es": "Declaración posesiva; juicio sobre sí, sin acuerdo del otro.",
+              "evidence_ids": [
+                "Q2002T02L014",
+                "Q2002T02L015"
+              ],
+              "documentation_status": "documented_example"
+            },
+            {
+              "case_id": "R01",
+              "song_id": "Q2002T08",
+              "title": "Go With The Flow",
+              "function_es": "Las fotos se minimizan; la marca del otro no se deja borrar.",
+              "modality_es": "Minimización y límites afirmados en presente; atribución de voces abierta.",
+              "evidence_ids": [
+                "Q2002T08L002",
+                "Q2002T08L003",
+                "Q2002T08L004"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "lullabies2005",
+          "year": 2005,
+          "album": "Lullabies to Paralyze",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P03",
+              "song_id": "Q2005T07",
+              "title": "Little Sister",
+              "function_es": "Querer ser el único compite con advertencias sobre esa misma voz.",
+              "modality_es": "Deseo de exclusividad; conocimiento reclamado; advertencia atribuida.",
+              "evidence_ids": [
+                "Q2005T07L006",
+                "Q2005T07L007",
+                "Q2005T07L017"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "era2007",
+          "year": 2007,
+          "album": "Era Vulgaris",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P04",
+              "song_id": "Q2007T03",
+              "title": "I'm Designer",
+              "function_es": "El yo que se vende también niega que pueda ser poseído.",
+              "modality_es": "Negación explícita; venta formulada en pregunta.",
+              "evidence_ids": [
+                "Q2007T03L042",
+                "Q2007T03L061",
+                "Q2007T03L062"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "clockwork2013",
+          "year": 2013,
+          "album": "...Like Clockwork",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P05",
+              "song_id": "Q2013T02",
+              "title": "I Sat by the Ocean",
+              "function_es": "La exclusividad imaginada termina nombrada como soledad.",
+              "modality_es": "Imaginación retrospectiva frente a estado afirmado presente.",
+              "evidence_ids": [
+                "Q2013T02L009",
+                "Q2013T02L010"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "villains2017",
+          "year": 2017,
+          "album": "Villains",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P06",
+              "song_id": "Q2017T07",
+              "title": "Hideaway",
+              "function_es": "El abrazo retiene a una presa y acaba convertido en deuda.",
+              "modality_es": "Captura y deuda afirmadas por la voz; no aceptación documentada.",
+              "evidence_ids": [
+                "Q2017T07L019",
+                "Q2017T07L032"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "roman2023",
+          "year": 2023,
+          "album": "In Times New Roman...",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "P07",
+              "song_id": "Q2023T08",
+              "title": "Sicily",
+              "function_es": "El yo se ofrece como objeto, rechaza rescate y declara atadura.",
+              "modality_es": "Imperativos, rechazo de rescate y vínculo declarado.",
+              "evidence_ids": [
+                "Q2023T08L003",
+                "Q2023T08L015",
+                "Q2023T08L018"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        }
+      ],
+      "bounded_synthesis_es": "La posesión puede proclamarse, imponerse, negarse o verse frustrada. Son posiciones distintas ante una relación; ningún orden temporal de estos casos prueba que desaparezca el control."
+    },
+    {
+      "id": "ST02",
+      "label_es": "Amparo y protección ofrecidos",
+      "definition": "A speaker or represented role offers, promises or claims to provide another with shelter, safety, protection or interposition against an identifiable vulnerability or threat. The offer may be conditional, unsuccessful, coercive or attached to debt; presence does not establish benevolence or an actual rescue.",
+      "inclusion": [
+        "Making oneself or a place available as refuge against vulnerability or danger.",
+        "Offering to face or delay a threat so another can escape, including a conditional or costly offer.",
+        "A protective claim whose terms reveal capture, debt or domination."
+      ],
+      "exclusion": [
+        "A speaker merely requesting help, affection, company or rescue for themselves.",
+        "A love declaration, invitation or companionship without a protective relation to vulnerability or danger.",
+        "A safe place or protection inferred from biography rather than supplied text."
+      ],
+      "trajectory": [
+        {
+          "album_id": "qotsa1998",
+          "year": 1998,
+          "album": "Queens of the Stone Age",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "rated2000",
+          "year": 2000,
+          "album": "Rated R",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "deaf2002",
+          "year": 2002,
+          "album": "Songs for the Deaf",
+          "documentation_status": "ambiguous_candidate",
+          "documented_examples": [
+            {
+              "case_id": "A04",
+              "song_id": "Q2002T09",
+              "title": "Gonna Leave You",
+              "function_es": "La ayuda se reclama como superior a la de un rival, sin precisar cómo.",
+              "modality_es": "Capacidad modal reclamada; protección no especificada.",
+              "evidence_ids": [
+                "Q2002T09L001",
+                "Q2002T09L003",
+                "Q2002T09L004"
+              ],
+              "documentation_status": "ambiguous_candidate"
+            }
+          ],
+          "bounded_reading_es": "Candidato fronterizo: no se presenta como presencia positiva en el mapa."
+        },
+        {
+          "album_id": "lullabies2005",
+          "year": 2005,
+          "album": "Lullabies to Paralyze",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "era2007",
+          "year": 2007,
+          "album": "Era Vulgaris",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "A01",
+              "song_id": "Q2007T10",
+              "title": "River In The Road",
+              "function_es": "El amparo consiste en demorar una amenaza, si resulta posible.",
+              "modality_es": "Oferta futura expresamente condicionada a la propia capacidad.",
+              "evidence_ids": [
+                "Q2007T10L003",
+                "Q2007T10L004",
+                "Q2007T10L005"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "clockwork2013",
+          "year": 2013,
+          "album": "...Like Clockwork",
+          "documentation_status": "ambiguous_candidate",
+          "documented_examples": [
+            {
+              "case_id": "A05",
+              "song_id": "Q2013T06",
+              "title": "Kalopsia",
+              "function_es": "La tranquilidad prometida desemboca en someter a los adversarios.",
+              "modality_es": "Consuelo e imposición futura; vínculo de protección discutible.",
+              "evidence_ids": [
+                "Q2013T06L042",
+                "Q2013T06L043",
+                "Q2013T06L045"
+              ],
+              "documentation_status": "ambiguous_candidate"
+            }
+          ],
+          "bounded_reading_es": "Candidato fronterizo: no se presenta como presencia positiva en el mapa."
+        },
+        {
+          "album_id": "villains2017",
+          "year": 2017,
+          "album": "Villains",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "A02",
+              "song_id": "Q2017T04",
+              "title": "Fortress",
+              "function_es": "Ofrece refugio mientras limita lo que sabe de sí y del otro.",
+              "modality_es": "Oferta condicional de disponibilidad; modestia epistémica y prescripción.",
+              "evidence_ids": [
+                "Q2017T04L017",
+                "Q2017T04L018",
+                "Q2017T04L032"
+              ],
+              "documentation_status": "documented_example"
+            },
+            {
+              "case_id": "A03",
+              "song_id": "Q2017T07",
+              "title": "Hideaway",
+              "function_es": "La promesa de no tener que huir exige pertenencia y deuda.",
+              "modality_es": "Garantía proferida por quien también reclama captura y deuda.",
+              "evidence_ids": [
+                "Q2017T07L018",
+                "Q2017T07L019",
+                "Q2017T07L032"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "roman2023",
+          "year": 2023,
+          "album": "In Times New Roman...",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        }
+      ],
+      "bounded_synthesis_es": "El amparo cambia según quién asume el riesgo y qué exige a cambio. Una oferta protectora puede coexistir con una norma, una condición o una captura; una petición de ayuda no es una oferta."
+    },
+    {
+      "id": "ST03",
+      "label_es": "Rastros del vínculo: conservar, borrar o revivir",
+      "definition": "A named material or sensory trace of a relationship is kept, replayed, discarded, erased, heard, smelled, seen or otherwise used to evoke or resist a person's presence. The trace must be identifiable as a carrier of presence or memory, such as a photograph, song, letter, voice, scent or mark left on a body.",
+      "inclusion": [
+        "Replaying a song or hearing a voice as a way of sustaining or encountering an absent person's presence.",
+        "Keeping, discarding or erasing a photograph, letter, perfume or bodily trace connected to a relationship.",
+        "An unwanted return of a person through an explicitly named sensory or material carrier."
+      ],
+      "exclusion": [
+        "Absence, grief, memory, longing or having someone in mind without an identifiable sensory/material carrier.",
+        "A generic ocean, road, light or bodily image that does not function as a trace of a relationship.",
+        "A named object that appears without any relation to retaining, removing or evoking a person's presence."
+      ],
+      "trajectory": [
+        {
+          "album_id": "qotsa1998",
+          "year": 1998,
+          "album": "Queens of the Stone Age",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "rated2000",
+          "year": 2000,
+          "album": "Rated R",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "deaf2002",
+          "year": 2002,
+          "album": "Songs for the Deaf",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "R01",
+              "song_id": "Q2002T08",
+              "title": "Go With The Flow",
+              "function_es": "Las fotos se minimizan; la marca del otro no se deja borrar.",
+              "modality_es": "Minimización y límites afirmados en presente; atribución de voces abierta.",
+              "evidence_ids": [
+                "Q2002T08L002",
+                "Q2002T08L003",
+                "Q2002T08L004"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "lullabies2005",
+          "year": 2005,
+          "album": "Lullabies to Paralyze",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "R02",
+              "song_id": "Q2005T06",
+              "title": "In My Head",
+              "function_es": "Repetir y subir una canción mantiene cerca a quien falta.",
+              "modality_es": "Práctica reiterada afirmada en presente; necesidad declarada.",
+              "evidence_ids": [
+                "Q2005T06L005",
+                "Q2005T06L006",
+                "Q2005T06L008"
+              ],
+              "documentation_status": "documented_example"
+            },
+            {
+              "case_id": "R03",
+              "song_id": "Q2005T14",
+              "title": "Long Slow Goodbye",
+              "function_es": "La voz ausente regresa en otras voces y prolonga la vigilia.",
+              "modality_es": "Percepción y espera afirmadas; sin retorno físico acreditado.",
+              "evidence_ids": [
+                "Q2005T14L018",
+                "Q2005T14L019",
+                "Q2005T14L020"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "era2007",
+          "year": 2007,
+          "album": "Era Vulgaris",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "R04",
+              "song_id": "Q2007T09",
+              "title": "Suture Up Your Future",
+              "function_es": "Una foto debe enterrarse: olvidar sigue siendo una instrucción.",
+              "modality_es": "Acto metafórico relatado junto a imperativo de descarte.",
+              "evidence_ids": [
+                "Q2007T09L005",
+                "Q2007T09L013",
+                "Q2007T09L016"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "clockwork2013",
+          "year": 2013,
+          "album": "...Like Clockwork",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "villains2017",
+          "year": 2017,
+          "album": "Villains",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "R05",
+              "song_id": "Q2017T09",
+              "title": "Villains Of Circumstance",
+              "function_es": "Cantar busca que el otro imagine el regreso que aún falta.",
+              "modality_es": "Canto afirmado; regreso encargado al sueño mediante un imperativo.",
+              "evidence_ids": [
+                "Q2017T09L011",
+                "Q2017T09L012",
+                "Q2017T09L013"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "roman2023",
+          "year": 2023,
+          "album": "In Times New Roman...",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "R06",
+              "song_id": "Q2023T09",
+              "title": "Emotion Sickness",
+              "function_es": "El perfume debe aspirarse: eliminar el resto aún es un plan.",
+              "modality_es": "Separación retrospectiva; limpieza futura; inquietud presente.",
+              "evidence_ids": [
+                "Q2023T09L015",
+                "Q2023T09L020",
+                "Q2023T09L022"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        }
+      ],
+      "bounded_synthesis_es": "Lo comparable no es solo echar de menos, sino actuar sobre un soporte del vínculo: foto, piel, canción, voz o perfume. Conservar, percibir y borrar son funciones distintas. Los huecos no fechan el nacimiento del asunto."
+    },
+    {
+      "id": "ST04",
+      "label_es": "Credibilidad, secreto y promesa",
+      "definition": "The reliability, concealment or commitment of an utterance matters to a represented relation: a truth or lie is requested or disputed, secrecy or silence is required, a promise is offered or fails, or someone's declaration loses credibility. This concerns what can be believed or trusted, not knowledge uncertainty in general.",
+      "inclusion": [
+        "An explicit truth/lie relation, performed or requested deception, contested appearance or accusation of untrustworthiness.",
+        "An identifiable demand to keep a secret, conceal information or remain silent.",
+        "A relational commitment or assurance, including a failed promise; a future statement counts only when functioning as a commitment."
+      ],
+      "exclusion": [
+        "A generic question, uncertainty, the words know or believe, or an unfulfilled wish without reliability or commitment at stake.",
+        "Mere future tense, prediction, metaphor or an addressee's absence without an assurance or trust relation.",
+        "Interpreting a lyric as deceptive only because an external biography contradicts it."
+      ],
+      "trajectory": [
+        {
+          "album_id": "qotsa1998",
+          "year": 1998,
+          "album": "Queens of the Stone Age",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V01",
+              "song_id": "Q1998T07",
+              "title": "Mexicola",
+              "function_es": "Lo que vuelve irrita por ser verdadero, no solo por repetirse.",
+              "modality_es": "Mandato ambiguo sobre mentir; verdad valorada negativamente.",
+              "evidence_ids": [
+                "Q1998T07L004",
+                "Q1998T07L016"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "rated2000",
+          "year": 2000,
+          "album": "Rated R",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V02",
+              "song_id": "Q2000T02",
+              "title": "The Lost Art Of Keeping A Secret",
+              "function_es": "El vínculo se sostiene en compartir algo que no debe decirse.",
+              "modality_es": "Secreto declarado; prohibición de divulgar; intimidad afirmada.",
+              "evidence_ids": [
+                "Q2000T02L001",
+                "Q2000T02L009",
+                "Q2000T02L020"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "deaf2002",
+          "year": 2002,
+          "album": "Songs for the Deaf",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V03",
+              "song_id": "Q2002T11",
+              "title": "God Is In The Radio",
+              "function_es": "Una voz reclama saber lo que el otro cree pero no admite.",
+              "modality_es": "Certeza atribuida al otro y negativa de admisión afirmadas por una voz.",
+              "evidence_ids": [
+                "Q2002T11L021",
+                "Q2002T11L023",
+                "Q2002T11L024"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "lullabies2005",
+          "year": 2005,
+          "album": "Lullabies to Paralyze",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V04",
+              "song_id": "Q2005T05",
+              "title": "Burn The Witch",
+              "function_es": "Hablar se vuelve sospechoso y callar, una obligación.",
+              "modality_es": "Máxima e imperativos; escena de multitud representada.",
+              "evidence_ids": [
+                "Q2005T05L005",
+                "Q2005T05L006",
+                "Q2005T05L011"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "era2007",
+          "year": 2007,
+          "album": "Era Vulgaris",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V05",
+              "song_id": "Q2007T08",
+              "title": "3's & 7's",
+              "function_es": "Se pide una mentira porque la verdad duele; el engaño también deja saldo.",
+              "modality_es": "Solicitud de mentira, máxima cuestionada y consejo atribuido retrospectivamente.",
+              "evidence_ids": [
+                "Q2007T08L001",
+                "Q2007T08L003",
+                "Q2007T08L009"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "clockwork2013",
+          "year": 2013,
+          "album": "...Like Clockwork",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V06",
+              "song_id": "Q2013T06",
+              "title": "Kalopsia",
+              "function_es": "Negar el autoengaño por una noche convive con una mirada teñida.",
+              "modality_es": "Negación explícita con alcance temporal estrecho; percepción figurada.",
+              "evidence_ids": [
+                "Q2013T06L001",
+                "Q2013T06L003",
+                "Q2013T06L005"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "villains2017",
+          "year": 2017,
+          "album": "Villains",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V07",
+              "song_id": "Q2017T03",
+              "title": "Domesticated Animals",
+              "function_es": "Ayuda y secreto se ofrecen; respuestas breves niegan su crédito.",
+              "modality_es": "Ofertas y respuestas representadas; no asumir intérpretes independientes.",
+              "evidence_ids": [
+                "Q2017T03L024",
+                "Q2017T03L025",
+                "Q2017T03L026"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "roman2023",
+          "year": 2023,
+          "album": "In Times New Roman...",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "V08",
+              "song_id": "Q2023T04",
+              "title": "Time & Place",
+              "function_es": "La promesa se vuelve humo consumido por quien la pronuncia.",
+              "modality_es": "Comparación y acusación figuradas, no consumo literal acreditado.",
+              "evidence_ids": [
+                "Q2023T04L015",
+                "Q2023T04L017",
+                "Q2023T04L018"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        }
+      ],
+      "bounded_synthesis_es": "La trayectoria seleccionada distingue verdad irritante, secreto de pareja, certeza atribuida a otro, silencio punitivo, mentira solicitada, transparencia discutida, oferta desacreditada y promesa consumida. No son una sola desconfianza creciente."
+    },
+    {
+      "id": "ST05",
+      "label_es": "El yo y el éxito como intercambio o precio",
+      "definition": "Identity, recognition, a person's value or the pursuit of success is explicitly organized through sale, price, ownership, debt, labor, transaction or a named cost of advancement. The relation may be satirical, accepted, resisted or revised; it does not establish the author's actual employment or sale of self.",
+      "inclusion": [
+        "Selling, counterfeiting, pricing or treating the self or another person's identity as merchandise.",
+        "Advancement, work or reward linked to surrender, exploitation, debt or an explicit cost borne by a person.",
+        "A refusal or revaluation of such a transaction, with the exchange relation still identifiable."
+      ],
+      "exclusion": [
+        "Gold, wealth, value, a job or a possession mentioned without a relation to identity, recognition, advancement or human exchange.",
+        "A metaphor of preciousness used solely to praise a beloved person.",
+        "A cost or power relation inferred without exchange, price, labor, debt or transaction support."
+      ],
+      "trajectory": [
+        {
+          "album_id": "qotsa1998",
+          "year": 1998,
+          "album": "Queens of the Stone Age",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "rated2000",
+          "year": 2000,
+          "album": "Rated R",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "deaf2002",
+          "year": 2002,
+          "album": "Songs for the Deaf",
+          "documentation_status": "no_selected_example",
+          "documented_examples": [],
+          "bounded_reading_es": "No se seleccionó aquí un pasaje que cumpla la definición. Esta celda no decide ausencia en el álbum."
+        },
+        {
+          "album_id": "lullabies2005",
+          "year": 2005,
+          "album": "Lullabies to Paralyze",
+          "documentation_status": "ambiguous_candidate",
+          "documented_examples": [
+            {
+              "case_id": "E06",
+              "song_id": "Q2005T12",
+              "title": "Broken Box",
+              "function_es": "Rechaza lo ofrecido y se niega a seguir como esclavo del otro.",
+              "modality_es": "Rechazo y mandato; figuración de esclavitud relacional.",
+              "evidence_ids": [
+                "Q2005T12L004",
+                "Q2005T12L016",
+                "Q2005T12L018"
+              ],
+              "documentation_status": "ambiguous_candidate"
+            }
+          ],
+          "bounded_reading_es": "Candidato fronterizo: no se presenta como presencia positiva en el mapa."
+        },
+        {
+          "album_id": "era2007",
+          "year": 2007,
+          "album": "Era Vulgaris",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "E01",
+              "song_id": "Q2007T03",
+              "title": "I'm Designer",
+              "function_es": "La venta del yo amenaza con agotar sus piezas.",
+              "modality_es": "Pregunta sobre venta reiterada y límite; negación de propiedad.",
+              "evidence_ids": [
+                "Q2007T03L042",
+                "Q2007T03L043",
+                "Q2007T03L061"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "clockwork2013",
+          "year": 2013,
+          "album": "...Like Clockwork",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "E02",
+              "song_id": "Q2013T04",
+              "title": "If I Had a Tail",
+              "function_es": "La apariencia y el consumo rodean una fantasía de propiedad.",
+              "modality_es": "Condicional de posesión; mandatos de compra; máxima sobre apariencia.",
+              "evidence_ids": [
+                "Q2013T04L011",
+                "Q2013T04L014",
+                "Q2013T04L024"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "villains2017",
+          "year": 2017,
+          "album": "Villains",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "E03",
+              "song_id": "Q2017T03",
+              "title": "Domesticated Animals",
+              "function_es": "La promesa de poder devuelve pertenencia y orden de arrodillarse.",
+              "modality_es": "Interrogación, oferta contestada y mandato; libertad no acreditada.",
+              "evidence_ids": [
+                "Q2017T03L022",
+                "Q2017T03L025",
+                "Q2017T03L040"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "roman2023",
+          "year": 2023,
+          "album": "In Times New Roman...",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "E04",
+              "song_id": "Q2023T08",
+              "title": "Sicily",
+              "function_es": "El cuerpo usado se presenta como objeto con instrucciones y coste.",
+              "modality_es": "Estado afirmado; permiso imperativo de uso; coste corporal figurado.",
+              "evidence_ids": [
+                "Q2023T08L001",
+                "Q2023T08L003",
+                "Q2023T08L005"
+              ],
+              "documentation_status": "ambiguous_candidate"
+            },
+            {
+              "case_id": "E05",
+              "song_id": "Q2023T05",
+              "title": "Made to Parade",
+              "function_es": "El ascenso se promete; la cadena cortada se declara después.",
+              "modality_es": "Promesa de recompensa futura; liberación metafórica relatada.",
+              "evidence_ids": [
+                "Q2023T05L016",
+                "Q2023T05L018",
+                "Q2023T05L025"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        }
+      ],
+      "bounded_synthesis_es": "Precio y propiedad distribuyen agencia de modos distintos: vender el yo, imaginar dominio, ofrecer ascenso, tratar el cuerpo como producto o afirmar una salida. No se equiparan fantasía, transacción y emancipación efectivas."
+    },
+    {
+      "id": "ST06",
+      "label_es": "Remedio e intervención sobre el estado interno",
+      "definition": "An identifiable remedy or intervention is sought, prescribed, promised, performed, questioned or rejected to alter an internal state: pain, feeling, thought, memory, agitation, impairment or distress. The intervention can be chemical, bodily, ritual or explicitly metaphorical; it need not be effective or clinically literal.",
+      "inclusion": [
+        "A dose, pill, prescription or other intervention linked to a proposed or represented alteration of an internal state.",
+        "Explicit healing, repair or a metaphorical intervention, such as suturing, linked to changing distress or experience.",
+        "Seeking, doubting or rejecting a named intervention, or reporting its failure or side effects."
+      ],
+      "exclusion": [
+        "Being sick, hurt, sad or intoxicated without an identifiable intervention linked to changing the state.",
+        "A substance inventory, chemical image or consumption alone without a therapeutic or state-altering relation established by the text.",
+        "Physical damage or a cutting image alone; do not invent treatment, diagnosis, abstinence or recovery."
+      ],
+      "trajectory": [
+        {
+          "album_id": "qotsa1998",
+          "year": 1998,
+          "album": "Queens of the Stone Age",
+          "documentation_status": "ambiguous_candidate",
+          "documented_examples": [
+            {
+              "case_id": "B01",
+              "song_id": "Q1998T06",
+              "title": "How to Handle a Rope (A Lesson in the Lariat)",
+              "function_es": "Una nube química no identifica por sí sola un tratamiento.",
+              "modality_es": "Atribución tentativa y pregunta; finalidad terapéutica incierta.",
+              "evidence_ids": [
+                "Q1998T06L002",
+                "Q1998T06L003",
+                "Q1998T06L017"
+              ],
+              "documentation_status": "ambiguous_candidate"
+            }
+          ],
+          "bounded_reading_es": "Candidato fronterizo: no se presenta como presencia positiva en el mapa."
+        },
+        {
+          "album_id": "rated2000",
+          "year": 2000,
+          "album": "Rated R",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M01",
+              "song_id": "Q2000T05",
+              "title": "Better Living Through Chemistry",
+              "function_es": "La prescripción que abre los ojos acaba bajo disputa por la mente.",
+              "modality_es": "Efecto atribuido; pregunta por alternativa; recuperación proclamada.",
+              "evidence_ids": [
+                "Q2000T05L001",
+                "Q2000T05L003",
+                "Q2000T05L020"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "deaf2002",
+          "year": 2002,
+          "album": "Songs for the Deaf",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M02",
+              "song_id": "Q2002T13",
+              "title": "Song For The Deaf",
+              "function_es": "La palabra se menciona precisamente para negarle poder de cura.",
+              "modality_es": "Negación general del poder reparador del habla.",
+              "evidence_ids": [
+                "Q2002T13L022",
+                "Q2002T13L023"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "lullabies2005",
+          "year": 2005,
+          "album": "Lullabies to Paralyze",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M03",
+              "song_id": "Q2005T02",
+              "title": "Medication",
+              "function_es": "La dosis colectiva se anuncia y el grupo afirma haberse transformado.",
+              "modality_es": "Intención colectiva futura y transformación identitaria relatada.",
+              "evidence_ids": [
+                "Q2005T02L001",
+                "Q2005T02L003",
+                "Q2005T02L011"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "era2007",
+          "year": 2007,
+          "album": "Era Vulgaris",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M04",
+              "song_id": "Q2007T09",
+              "title": "Suture Up Your Future",
+              "function_es": "Suturar el futuro ofrece una técnica figurada para olvidar y ser real.",
+              "modality_es": "Intención en futuro, finalidad de olvido y condición de autenticidad.",
+              "evidence_ids": [
+                "Q2007T09L001",
+                "Q2007T09L013",
+                "Q2007T09L021"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "clockwork2013",
+          "year": 2013,
+          "album": "...Like Clockwork",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M05",
+              "song_id": "Q2013T05",
+              "title": "My God Is the Sun",
+              "function_es": "La invocación pide sanar a otros con una fuerza semejante al fuego.",
+              "modality_es": "Petición o mandato de sanar; destinatarios plurales; efecto no relatado.",
+              "evidence_ids": [
+                "Q2013T05L004",
+                "Q2013T05L006",
+                "Q2013T05L008"
+              ],
+              "documentation_status": "documented_example"
+            },
+            {
+              "case_id": "M08",
+              "song_id": "Q2013T02",
+              "title": "I Sat by the Ocean",
+              "function_es": "Una poción para borrar al otro no impide la soledad declarada.",
+              "modality_es": "Intervención relatada con finalidad de borrado; eficacia no establecida.",
+              "evidence_ids": [
+                "Q2013T02L002",
+                "Q2013T02L009",
+                "Q2013T02L010"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "villains2017",
+          "year": 2017,
+          "album": "Villains",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M06",
+              "song_id": "Q2017T06",
+              "title": "Un-Reborn Again",
+              "function_es": "La fuente que promete juventud termina alojando ahogo.",
+              "modality_es": "Posibilidad y proximidad iniciales; visión metafórica de daño posterior.",
+              "evidence_ids": [
+                "Q2017T06L022",
+                "Q2017T06L028",
+                "Q2017T06L070"
+              ],
+              "documentation_status": "documented_example"
+            },
+            {
+              "case_id": "M09",
+              "song_id": "Q2017T09",
+              "title": "Villains Of Circumstance",
+              "function_es": "La falta de cura convive con una petición de rescate a la circunstancia.",
+              "modality_es": "Negación de remedio total; solicitud de rescate.",
+              "evidence_ids": [
+                "Q2017T09L019",
+                "Q2017T09L024",
+                "Q2017T09L025"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        },
+        {
+          "album_id": "roman2023",
+          "year": 2023,
+          "album": "In Times New Roman...",
+          "documentation_status": "documented_example",
+          "documented_examples": [
+            {
+              "case_id": "M07",
+              "song_id": "Q2023T01",
+              "title": "Obscenery",
+              "function_es": "Se niega la autoayuda mientras se acusa al otro de fabricar su dolor.",
+              "modality_es": "Rechazo del remedio y acusación; causa del sufrimiento no verificada.",
+              "evidence_ids": [
+                "Q2023T01L027",
+                "Q2023T01L028",
+                "Q2023T01L031"
+              ],
+              "documentation_status": "documented_example"
+            }
+          ],
+          "bounded_reading_es": "Se ha seleccionado evidencia localizada; véanse modalidad y contralectura del caso."
+        }
+      ],
+      "bounded_synthesis_es": "Prescribir, negar, desear, reparar, invocar y descubrir el coste del remedio no tienen el mismo estatuto. La madurez no se deduce de que la metáfora del tratamiento se vuelva más visible o cambie de vocabulario."
+    }
+  ],
+  "case_notes": [
+    {
+      "case_id": "P01",
+      "song_id": "Q1998T09",
+      "title": "You Can't Quit Me Baby",
+      "year": 1998,
+      "album_id": "qotsa1998",
+      "function_es": "La intrusión busca obligar al otro a notar una ausencia.",
+      "reading_es": "La voz cuenta una entrada invasiva y quiere que su ausencia resulte perceptible para la persona interpelada. La pretensión no es solo cercanía: es imponer el propio peso en la atención ajena.",
+      "modality_es": "Entrada relatada; reconocimiento deseado, no acreditado.",
+      "evidence_ids": [
+        "Q1998T09L002",
+        "Q1998T09L010"
+      ],
+      "counterreading_es": "La intensidad puede pertenecer a una voz teatral poco fiable; no permite convertir al cantante en sujeto de la acción.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/18196489",
+      "lyrics_sha256": "efec29ee34c67c36c2ea84a69763fc97a5a77cec78ed0df12459f307ad8cbd0b"
+    },
+    {
+      "case_id": "P02",
+      "song_id": "Q2002T02",
+      "title": "No One Knows",
+      "year": 2002,
+      "album_id": "deaf2002",
+      "function_es": "La apropiación del otro se acompaña de autodescalificación.",
+      "reading_es": "La afirmación de pertenencia se yuxtapone a una valoración negativa del propio yo. La segunda no revoca inequívocamente la primera ni demuestra que la pertenencia sea compartida.",
+      "modality_es": "Declaración posesiva; juicio sobre sí, sin acuerdo del otro.",
+      "evidence_ids": [
+        "Q2002T02L014",
+        "Q2002T02L015"
+      ],
+      "counterreading_es": "Puede leerse como enamoramiento hiperbólico antes que como control efectivo; la frase no prueba un vínculo realizado.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/546018",
+      "lyrics_sha256": "aa07aa20655a7ecb5874b42c9540b6097dfeeba4258d98c631fa5dabd2c3bf79"
+    },
+    {
+      "case_id": "P03",
+      "song_id": "Q2005T07",
+      "title": "Little Sister",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "function_es": "Querer ser el único compite con advertencias sobre esa misma voz.",
+      "reading_es": "El deseo de exclusividad se apoya en una pretensión de conocer al otro mejor que nadie; la voz también relata que otras personas anuncian daño. Su propia comprensión no resuelve esa disputa.",
+      "modality_es": "Deseo de exclusividad; conocimiento reclamado; advertencia atribuida.",
+      "evidence_ids": [
+        "Q2005T07L006",
+        "Q2005T07L007",
+        "Q2005T07L017"
+      ],
+      "counterreading_es": "Las advertencias podrían ser un obstáculo social injusto. La letra no autoriza a adoptar sin más ni la acusación ajena ni la defensa del hablante.",
+      "counterevidence_ids": [
+        "Q2005T07L018",
+        "Q2005T07L019"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/35975712",
+      "lyrics_sha256": "d1007e68baf2b6a470a17f5e7b7e55998244d30427112892d046c37b71f3e65d"
+    },
+    {
+      "case_id": "P04",
+      "song_id": "Q2007T03",
+      "title": "I'm Designer",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "El yo que se vende también niega que pueda ser poseído.",
+      "reading_es": "La negación de pertenencia convive con la pregunta por la venta reiterada del yo. Esa incompatibilidad hace del lenguaje de propiedad un problema interno, no una autonomía ya ganada.",
+      "modality_es": "Negación explícita; venta formulada en pregunta.",
+      "evidence_ids": [
+        "Q2007T03L042",
+        "Q2007T03L061",
+        "Q2007T03L062"
+      ],
+      "counterreading_es": "La contradicción puede ser la sátira de una marca personal que proclama ser incorruptible, no la confesión de una emancipación.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/20320345",
+      "lyrics_sha256": "db142becff6d353ab0a02e53964159c98d9a3e9ed12aa1530d9229508a21600e"
+    },
+    {
+      "case_id": "P05",
+      "song_id": "Q2013T02",
+      "title": "I Sat by the Ocean",
+      "year": 2013,
+      "album_id": "clockwork2013",
+      "function_es": "La exclusividad imaginada termina nombrada como soledad.",
+      "reading_es": "El lugar único que la voz se había atribuido queda enfrentado a su situación solitaria. Hay una corrección de expectativa en el discurso, sin información suficiente sobre la posición real del otro.",
+      "modality_es": "Imaginación retrospectiva frente a estado afirmado presente.",
+      "evidence_ids": [
+        "Q2013T02L009",
+        "Q2013T02L010"
+      ],
+      "counterreading_es": "El giro puede ser un juego verbal para intensificar la queja; no ofrece la historia completa de una ruptura.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/20352665",
+      "lyrics_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9"
+    },
+    {
+      "case_id": "P06",
+      "song_id": "Q2017T07",
+      "title": "Hideaway",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "El abrazo retiene a una presa y acaba convertido en deuda.",
+      "reading_es": "La voz presenta a su destinatario como presa vinculada para siempre y después le atribuye una deuda total. El vocabulario de intimidad no elimina el dominio que organiza esa oferta.",
+      "modality_es": "Captura y deuda afirmadas por la voz; no aceptación documentada.",
+      "evidence_ids": [
+        "Q2017T07L019",
+        "Q2017T07L032"
+      ],
+      "counterreading_es": "Un personaje seductor o alegórico puede encarnar el mecanismo; no identifica una relación biográfica.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/797966",
+      "lyrics_sha256": "144819822dd4dd71639afd96d3a90d406534a4de274c3ff0b5a7af0ca70b1920"
+    },
+    {
+      "case_id": "P07",
+      "song_id": "Q2023T08",
+      "title": "Sicily",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "El yo se ofrece como objeto, rechaza rescate y declara atadura.",
+      "reading_es": "La objetivación del propio yo, la negativa a ser rescatado y el vínculo duradero coexisten. El pasaje no reparte de manera estable la agencia entre quien dispone del cuerpo y quien se ofrece.",
+      "modality_es": "Imperativos, rechazo de rescate y vínculo declarado.",
+      "evidence_ids": [
+        "Q2023T08L003",
+        "Q2023T08L015",
+        "Q2023T08L018"
+      ],
+      "counterreading_es": "El registro puede ser una escenificación erótica consentida; por sí solo no prueba una cautividad material ni la libertad completa del yo.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/2482420",
+      "lyrics_sha256": "af78ea2e83a00172df2e04fbaa4f1438eeae47c4188253a7876697d705e09b8b"
+    },
+    {
+      "case_id": "A01",
+      "song_id": "Q2007T10",
+      "title": "River In The Road",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "El amparo consiste en demorar una amenaza, si resulta posible.",
+      "reading_es": "La voz pide al otro que corra y se ofrece a retrasar a quienes lo amenazan. El futuro de la fuga distribuye el riesgo: para uno se proyecta salida; para el otro, quedarse.",
+      "modality_es": "Oferta futura expresamente condicionada a la propia capacidad.",
+      "evidence_ids": [
+        "Q2007T10L003",
+        "Q2007T10L004",
+        "Q2007T10L005"
+      ],
+      "counterreading_es": "La escena puede ser una fantasía sacrificial; no consta que la persecución, la demora ni la fuga se hayan cumplido.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/592696",
+      "lyrics_sha256": "55baffcf7c45b72d0500a4419a1294df6a6485efa62e2b42e4bec2816bdcf6ca"
+    },
+    {
+      "case_id": "A02",
+      "song_id": "Q2017T04",
+      "title": "Fortress",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "Ofrece refugio mientras limita lo que sabe de sí y del otro.",
+      "reading_es": "El refugio se hace disponible sin fingir conocimiento completo de la persona protegida. Aun así, el mismo discurso prescribe levantarse y define el carácter por esa respuesta. Cuidado y norma de resiliencia comparten la canción.",
+      "modality_es": "Oferta condicional de disponibilidad; modestia epistémica y prescripción.",
+      "evidence_ids": [
+        "Q2017T04L017",
+        "Q2017T04L018",
+        "Q2017T04L032"
+      ],
+      "counterreading_es": "La hospitalidad no es un rescate ya realizado. La exigencia de sobreponerse admite una lectura menos benigna que la de apoyo incondicional.",
+      "counterevidence_ids": [
+        "Q2017T04L011",
+        "Q2017T04L012",
+        "Q2017T04L013"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/794692",
+      "lyrics_sha256": "359c2182cbf1112042a8c40732595b853ca0dab3f2f04b6fcef2637b624dbde6"
+    },
+    {
+      "case_id": "A03",
+      "song_id": "Q2017T07",
+      "title": "Hideaway",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "La promesa de no tener que huir exige pertenencia y deuda.",
+      "reading_es": "La voz promete que no habrá necesidad de esconderse de ella; a continuación llama presa al destinatario y convierte la relación en obligación. El problema no es ausencia de amparo sino sus términos.",
+      "modality_es": "Garantía proferida por quien también reclama captura y deuda.",
+      "evidence_ids": [
+        "Q2017T07L018",
+        "Q2017T07L019",
+        "Q2017T07L032"
+      ],
+      "counterreading_es": "Puede ser una alegoría de una dependencia o de la industria; el texto no fija una identidad extratextual para el protector.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/797966",
+      "lyrics_sha256": "144819822dd4dd71639afd96d3a90d406534a4de274c3ff0b5a7af0ca70b1920"
+    },
+    {
+      "case_id": "A04",
+      "song_id": "Q2002T09",
+      "title": "Gonna Leave You",
+      "year": 2002,
+      "album_id": "deaf2002",
+      "function_es": "La ayuda se reclama como superior a la de un rival, sin precisar cómo.",
+      "reading_es": "Una voz afirma que podría ayudar a quien espera solo; el pasaje no nombra la intervención ni hace explícito que la espera sea una amenaza contra la que ofrezca protección.",
+      "modality_es": "Capacidad modal reclamada; protección no especificada.",
+      "evidence_ids": [
+        "Q2002T09L001",
+        "Q2002T09L003",
+        "Q2002T09L004"
+      ],
+      "counterreading_es": "Podría ser competencia afectiva por atención, no amparo en el sentido estricto de ST02.",
+      "counterevidence_ids": [],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/592442",
+      "lyrics_sha256": "6233b4cb6f44072c961d5ed13cbd502219f95f3138a30b75d752adad9d292cb0"
+    },
+    {
+      "case_id": "A05",
+      "song_id": "Q2013T06",
+      "title": "Kalopsia",
+      "year": 2013,
+      "album_id": "clockwork2013",
+      "function_es": "La tranquilidad prometida desemboca en someter a los adversarios.",
+      "reading_es": "La voz rebate la tristeza del interlocutor y proyecta imponer sujeción a otros. El consuelo puede funcionar como oferta protectora, pero no queda clara la amenaza ni si se trata de rescatar o seducir.",
+      "modality_es": "Consuelo e imposición futura; vínculo de protección discutible.",
+      "evidence_ids": [
+        "Q2013T06L042",
+        "Q2013T06L043",
+        "Q2013T06L045"
+      ],
+      "counterreading_es": "La escena puede ser una exhortación eufórica a la venganza, sin constituir refugio.",
+      "counterevidence_ids": [],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/803561",
+      "lyrics_sha256": "90e3f385b8c48c5b728bce27c75bd52d4e8da059bfe2931a514303d3befd21bf"
+    },
+    {
+      "case_id": "R01",
+      "song_id": "Q2002T08",
+      "title": "Go With The Flow",
+      "year": 2002,
+      "album_id": "deaf2002",
+      "function_es": "Las fotos se minimizan; la marca del otro no se deja borrar.",
+      "reading_es": "Las fotografías son rebajadas de valor mientras la piel conserva una huella que la voz afirma no poder quitar. Cerca de ambas imágenes aparece la imposibilidad de retener al otro. La disponibilidad del rastro y la del otro no coinciden.",
+      "modality_es": "Minimización y límites afirmados en presente; atribución de voces abierta.",
+      "evidence_ids": [
+        "Q2002T08L002",
+        "Q2002T08L003",
+        "Q2002T08L004"
+      ],
+      "counterreading_es": "La primera línea introduce habla referida, sin delimitar inequívocamente cuánto abarca. No adjudicar todas las frases automáticamente al mismo personaje.",
+      "counterevidence_ids": [
+        "Q2002T08L001",
+        "Q2002T08L006",
+        "Q2002T08L007",
+        "Q2002T08L008"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/592435",
+      "lyrics_sha256": "2392c028307b47148185884545f57b6a724192b343898c29f146deb8a1733aad"
+    },
+    {
+      "case_id": "R02",
+      "song_id": "Q2005T06",
+      "title": "In My Head",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "function_es": "Repetir y subir una canción mantiene cerca a quien falta.",
+      "reading_es": "La canción compartida es reproducida y amplificada durante la ausencia. El soporte acústico permite hacer algo con el vínculo sin poder hacer volver al destinatario.",
+      "modality_es": "Práctica reiterada afirmada en presente; necesidad declarada.",
+      "evidence_ids": [
+        "Q2005T06L005",
+        "Q2005T06L006",
+        "Q2005T06L008"
+      ],
+      "counterreading_es": "La repetición podría sostener una fijación más que aliviarla. La letra no mide alivio ni confirma una reunión.",
+      "counterevidence_ids": [
+        "Q2005T06L024"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/801401",
+      "lyrics_sha256": "435fd6c5b2e9cdb5ff52536f6ac75af8f1d22f917c5c341275a86e734fafad71"
+    },
+    {
+      "case_id": "R03",
+      "song_id": "Q2005T14",
+      "title": "Long Slow Goodbye",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "function_es": "La voz ausente regresa en otras voces y prolonga la vigilia.",
+      "reading_es": "El hablante reconoce al ausente en cada voz mientras sigue esperando junto al teléfono y sin dormir. A diferencia del disco elegido para reproducirlo, este regreso auditivo se presenta como una percepción que lo alcanza.",
+      "modality_es": "Percepción y espera afirmadas; sin retorno físico acreditado.",
+      "evidence_ids": [
+        "Q2005T14L018",
+        "Q2005T14L019",
+        "Q2005T14L020"
+      ],
+      "counterreading_es": "La universalidad de esa escucha puede ser hipérbole del duelo o del deseo, no una alucinación que deba diagnosticarse.",
+      "counterevidence_ids": [
+        "Q2005T14L008",
+        "Q2005T14L009"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/805829",
+      "lyrics_sha256": "8565d7ea9f556655215dd61ddce878cef653bad79858141ceb68ba9385cdc569"
+    },
+    {
+      "case_id": "R04",
+      "song_id": "Q2007T09",
+      "title": "Suture Up Your Future",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "Una foto debe enterrarse: olvidar sigue siendo una instrucción.",
+      "reading_es": "La voz afirma haber quemado y enterrado parte de su carga, pero la fotografía concreta aparece en una orden de enterrarla. Es crucial no transferir el pasado del primer acto al resultado todavía prescrito para ese objeto.",
+      "modality_es": "Acto metafórico relatado junto a imperativo de descarte.",
+      "evidence_ids": [
+        "Q2007T09L005",
+        "Q2007T09L013",
+        "Q2007T09L016"
+      ],
+      "counterreading_es": "La fotografía podría ser una instantánea del propio yo; el contexto de amor entregado a lo que lo destruye sostiene la lectura relacional sin volverla única.",
+      "counterevidence_ids": [
+        "Q2007T09L029",
+        "Q2007T09L030"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/592776",
+      "lyrics_sha256": "2f86f6a9043974221d85fc6bb82cbec62f53c7f62c840168eb50397364bc9ab6"
+    },
+    {
+      "case_id": "R05",
+      "song_id": "Q2017T09",
+      "title": "Villains Of Circumstance",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "Cantar busca que el otro imagine el regreso que aún falta.",
+      "reading_es": "La voz convierte su canto y sus pasos nocturnos en una vía para pedir que el otro la sueñe de vuelta a casa. El signo sonoro ofrece presencia imaginada en lugar de cancelar la distancia.",
+      "modality_es": "Canto afirmado; regreso encargado al sueño mediante un imperativo.",
+      "evidence_ids": [
+        "Q2017T09L011",
+        "Q2017T09L012",
+        "Q2017T09L013"
+      ],
+      "counterreading_es": "No se acredita que el destinatario escuche, sueñe o corresponda la promesa que la voz formula después.",
+      "counterevidence_ids": [
+        "Q2017T09L014"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/823021",
+      "lyrics_sha256": "74c38d55e183df573fa0d38b5749a06c81c7b7df67ac57c2d7d3b5e992f5072b"
+    },
+    {
+      "case_id": "R06",
+      "song_id": "Q2023T09",
+      "title": "Emotion Sickness",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "El perfume debe aspirarse: eliminar el resto aún es un plan.",
+      "reading_es": "La voz dice haber dejado ir a una mujer, pero anuncia en futuro la limpieza del perfume cuya persistencia la inquieta. La separación declarada y el trabajo sobre su resto sensible están en tiempos distintos.",
+      "modality_es": "Separación retrospectiva; limpieza futura; inquietud presente.",
+      "evidence_ids": [
+        "Q2023T09L015",
+        "Q2023T09L020",
+        "Q2023T09L022"
+      ],
+      "counterreading_es": "El tono enfático puede ser una pose de desprendimiento que no liquide la ambivalencia posterior. Tampoco prueba que la limpieza llegue a hacerse.",
+      "counterevidence_ids": [
+        "Q2023T09L030",
+        "Q2023T09L031",
+        "Q2023T09L032"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/2482368",
+      "lyrics_sha256": "508835708c4e72d93e18a2b6e35c989cbf8e2750cf719d226478bf956676db1e"
+    },
+    {
+      "case_id": "V01",
+      "song_id": "Q1998T07",
+      "title": "Mexicola",
+      "year": 1998,
+      "album_id": "qotsa1998",
+      "function_es": "Lo que vuelve irrita por ser verdadero, no solo por repetirse.",
+      "reading_es": "La canción coloca lenguaje de mentira junto al fastidio por una fórmula que vuelve y se juzga verdadera. La repetición importa por la relación que la voz sostiene con esa verdad, no como prueba de un aprendizaje biográfico.",
+      "modality_es": "Mandato ambiguo sobre mentir; verdad valorada negativamente.",
+      "evidence_ids": [
+        "Q1998T07L004",
+        "Q1998T07L016"
+      ],
+      "counterreading_es": "No hay contenido suficiente para decidir cuál es esa verdad ni si la misma voz domina ambos pasajes.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/592590",
+      "lyrics_sha256": "5124553525b19e8c06d237c79c6d56083b888b4c077fc3efd707338de1d826d4"
+    },
+    {
+      "case_id": "V02",
+      "song_id": "Q2000T02",
+      "title": "The Lost Art Of Keeping A Secret",
+      "year": 2000,
+      "album_id": "rated2000",
+      "function_es": "El vínculo se sostiene en compartir algo que no debe decirse.",
+      "reading_es": "La reserva no es simple falta de información: se prescribe callar y se declara que nadie puede conocer un sentir compartido. La posibilidad de intimidad y la imposición de silencio son compatibles.",
+      "modality_es": "Secreto declarado; prohibición de divulgar; intimidad afirmada.",
+      "evidence_ids": [
+        "Q2000T02L001",
+        "Q2000T02L009",
+        "Q2000T02L020"
+      ],
+      "counterreading_es": "Un pacto voluntario puede explicar el silencio sin coerción. La letra no resuelve el grado de reciprocidad.",
+      "counterevidence_ids": [
+        "Q2000T02L018",
+        "Q2000T02L035"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/33765910",
+      "lyrics_sha256": "21af003ef6d47e6bb87a42a17552accf6f99af8af7cddffad2394b9ad680e3f4"
+    },
+    {
+      "case_id": "V03",
+      "song_id": "Q2002T11",
+      "title": "God Is In The Radio",
+      "year": 2002,
+      "album_id": "deaf2002",
+      "function_es": "Una voz reclama saber lo que el otro cree pero no admite.",
+      "reading_es": "La experiencia de oír una presencia en el aparato se convierte en certeza acerca de la creencia ajena. El otro queda descrito como alguien que no lo reconoce públicamente; esa descripción pertenece a quien lo interpela.",
+      "modality_es": "Certeza atribuida al otro y negativa de admisión afirmadas por una voz.",
+      "evidence_ids": [
+        "Q2002T11L021",
+        "Q2002T11L023",
+        "Q2002T11L024"
+      ],
+      "counterreading_es": "Puede ser persuasión o proyección. La afirmación de conocer una creencia no demuestra acceso efectivo a ella.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/19603260",
+      "lyrics_sha256": "9733585fbd1365391afeb9bebc85aad67cccba490e23ed4825029b95c6d89437"
+    },
+    {
+      "case_id": "V04",
+      "song_id": "Q2005T05",
+      "title": "Burn The Witch",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "function_es": "Hablar se vuelve sospechoso y callar, una obligación.",
+      "reading_es": "Una regla equipara al primero en hablar con el primero en mentir, mientras otra ordena guardar silencio. La multitud transforma relatos en combustible: la verdad deja de regular el juicio cuando el habla ya sirve al castigo.",
+      "modality_es": "Máxima e imperativos; escena de multitud representada.",
+      "evidence_ids": [
+        "Q2005T05L005",
+        "Q2005T05L006",
+        "Q2005T05L011"
+      ],
+      "counterreading_es": "El registro de fábula permite leer persecución social sin fijar un juicio histórico concreto ni un culpable real.",
+      "counterevidence_ids": [
+        "Q2005T05L018",
+        "Q2005T05L019",
+        "Q2005T05L020",
+        "Q2005T05L033"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/788039",
+      "lyrics_sha256": "654eb8c000a494e96ca8c0663a86979b59b80507f805f00dcd20014a8a9a3a3c"
+    },
+    {
+      "case_id": "V05",
+      "song_id": "Q2007T08",
+      "title": "3's & 7's",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "Se pide una mentira porque la verdad duele; el engaño también deja saldo.",
+      "reading_es": "La voz solicita una mentira que alivie y pregunta por qué decir una verdad que duele. La instrucción heredada de llevar la mentira a la tumba aparece seguida de una observación sobre lo que le hizo a quien la aconsejó. El texto mantiene en tensión la protección que promete el engaño y su coste.",
+      "modality_es": "Solicitud de mentira, máxima cuestionada y consejo atribuido retrospectivamente.",
+      "evidence_ids": [
+        "Q2007T08L001",
+        "Q2007T08L003",
+        "Q2007T08L009"
+      ],
+      "counterreading_es": "La frase sobre el destino del viejo amigo no explicita cuál fue el efecto. No se puede convertir esa insinuación en daño demostrado, confesión de asesinato ni resolución moral contra la mentira.",
+      "counterevidence_ids": [
+        "Q2007T08L005",
+        "Q2007T08L006",
+        "Q2007T08L007",
+        "Q2007T08L010",
+        "Q2007T08L011"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/592202",
+      "lyrics_sha256": "80a4f55cd7859f485e2f136d29fcfb57efe06ea497db83ec818967595e7e681e"
+    },
+    {
+      "case_id": "V06",
+      "song_id": "Q2013T06",
+      "title": "Kalopsia",
+      "year": 2013,
+      "album_id": "clockwork2013",
+      "function_es": "Negar el autoengaño por una noche convive con una mirada teñida.",
+      "reading_es": "La afirmación de no mentirse restringe su alcance a una noche. La percepción coloreada que sigue hace discutible su transparencia; la letra no contiene por ello una confesión inequívoca de autoengaño.",
+      "modality_es": "Negación explícita con alcance temporal estrecho; percepción figurada.",
+      "evidence_ids": [
+        "Q2013T06L001",
+        "Q2013T06L003",
+        "Q2013T06L005"
+      ],
+      "counterreading_es": "La voz puede defender un respiro consciente y no una falsedad. Hace falta conservar ambas lecturas.",
+      "counterevidence_ids": [
+        "Q2013T06L006",
+        "Q2013T06L007"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/803561",
+      "lyrics_sha256": "90e3f385b8c48c5b728bce27c75bd52d4e8da059bfe2931a514303d3befd21bf"
+    },
+    {
+      "case_id": "V07",
+      "song_id": "Q2017T03",
+      "title": "Domesticated Animals",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "Ayuda y secreto se ofrecen; respuestas breves niegan su crédito.",
+      "reading_es": "Las garantías de poder compartido y de discreción llevan réplicas incrédulas dentro del texto. La promesa no desaparece: se hace audible la lucha por decidir si merece confianza.",
+      "modality_es": "Ofertas y respuestas representadas; no asumir intérpretes independientes.",
+      "evidence_ids": [
+        "Q2017T03L024",
+        "Q2017T03L025",
+        "Q2017T03L026"
+      ],
+      "counterreading_es": "Las réplicas pueden ser una sola voz dramatizando su objeción; la disputa textual no exige dos cantantes.",
+      "counterevidence_ids": [
+        "Q2017T03L038",
+        "Q2017T03L040",
+        "Q2017T03L041"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/791706",
+      "lyrics_sha256": "aab7f938e3064c94b8f6cd1f9167b2d3b7330cf3012b244ed1b2013cc1fb4cc5"
+    },
+    {
+      "case_id": "V08",
+      "song_id": "Q2023T04",
+      "title": "Time & Place",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "La promesa se vuelve humo consumido por quien la pronuncia.",
+      "reading_es": "La persona interpelada es comparada con un cigarrillo; sus promesas se figuran como humo que ella misma inhala. La acusación no solo dice que sean débiles: les niega una salida útil hacia el destinatario.",
+      "modality_es": "Comparación y acusación figuradas, no consumo literal acreditado.",
+      "evidence_ids": [
+        "Q2023T04L015",
+        "Q2023T04L017",
+        "Q2023T04L018"
+      ],
+      "counterreading_es": "El hablante puede degradar injustamente a quien se distancia. La metáfora no verifica que la otra persona mienta.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/2482433",
+      "lyrics_sha256": "0b436a6735b8bd39b1955d9abb211da4a3e4604deed0b94e984445eef7aaebd0"
+    },
+    {
+      "case_id": "E01",
+      "song_id": "Q2007T03",
+      "title": "I'm Designer",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "La venta del yo amenaza con agotar sus piezas.",
+      "reading_es": "La pregunta por cuántas ventas caben antes de quedarse sin partes da a la transacción una consecuencia de desgaste. La negación posterior de propiedad no borra esa exposición del yo al mercado.",
+      "modality_es": "Pregunta sobre venta reiterada y límite; negación de propiedad.",
+      "evidence_ids": [
+        "Q2007T03L042",
+        "Q2007T03L043",
+        "Q2007T03L061"
+      ],
+      "counterreading_es": "Puede ser autoparodia del prestigio y la marca; no prueba contratos, ingresos ni explotación laboral reales.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/20320345",
+      "lyrics_sha256": "db142becff6d353ab0a02e53964159c98d9a3e9ed12aa1530d9229508a21600e"
+    },
+    {
+      "case_id": "E02",
+      "song_id": "Q2013T04",
+      "title": "If I Had a Tail",
+      "year": 2013,
+      "album_id": "clockwork2013",
+      "function_es": "La apariencia y el consumo rodean una fantasía de propiedad.",
+      "reading_es": "La jerarquía de la apariencia y las compras de lujo acompañan la idea condicional de adueñarse de la noche. Un deseo de poder se expresa mediante consumo y control, sin convertirse en conquista narrada.",
+      "modality_es": "Condicional de posesión; mandatos de compra; máxima sobre apariencia.",
+      "evidence_ids": [
+        "Q2013T04L011",
+        "Q2013T04L014",
+        "Q2013T04L024"
+      ],
+      "counterreading_es": "La exhibición puede ser satírica y no un programa que la voz apruebe. No todas las posesiones aludidas se intercambian literalmente por identidad.",
+      "counterevidence_ids": [
+        "Q2013T04L020",
+        "Q2013T04L025",
+        "Q2013T04L036"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/800934",
+      "lyrics_sha256": "f431d71e5dc9ca953dbe11dd6e5fb2dcbb7c3e9d1b22f3a345c98b5a83cdd039"
+    },
+    {
+      "case_id": "E03",
+      "song_id": "Q2017T03",
+      "title": "Domesticated Animals",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "La promesa de poder devuelve pertenencia y orden de arrodillarse.",
+      "reading_es": "Preguntar a quién pertenece alguien, ofrecerle ayudar a gobernar y después mandarlo inclinarse descompone la fantasía de ascenso. El oro no aparece aislado: organiza quién manda y quién recibe órdenes.",
+      "modality_es": "Interrogación, oferta contestada y mandato; libertad no acreditada.",
+      "evidence_ids": [
+        "Q2017T03L022",
+        "Q2017T03L025",
+        "Q2017T03L040"
+      ],
+      "counterreading_es": "La sátira del poder no demuestra que los dominados se emancipen; incluso la libertad continúa extraviada en la letra.",
+      "counterevidence_ids": [
+        "Q2017T03L034",
+        "Q2017T03L035",
+        "Q2017T03L036"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/791706",
+      "lyrics_sha256": "aab7f938e3064c94b8f6cd1f9167b2d3b7330cf3012b244ed1b2013cc1fb4cc5"
+    },
+    {
+      "case_id": "E04",
+      "song_id": "Q2023T08",
+      "title": "Sicily",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "El cuerpo usado se presenta como objeto con instrucciones y coste.",
+      "reading_es": "La voz se describe agotada y objetivada; una porción del cuerpo figura el coste. La lectura del precio es plausible, pero no se identifica comprador, pago, deuda ni ascenso. Es una frontera de ST05, no una transacción acreditada.",
+      "modality_es": "Estado afirmado; permiso imperativo de uso; coste corporal figurado.",
+      "evidence_ids": [
+        "Q2023T08L001",
+        "Q2023T08L003",
+        "Q2023T08L005"
+      ],
+      "counterreading_es": "Puede ser una mascarada erótica donde el ofrecimiento conserva agencia. Objetivación y coste corporal no aseguran por sí solos una relación de intercambio; ni esclavitud real ni plena autonomía quedan demostradas.",
+      "counterevidence_ids": [
+        "Q2023T08L015",
+        "Q2023T08L018"
+      ],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/2482420",
+      "lyrics_sha256": "af78ea2e83a00172df2e04fbaa4f1438eeae47c4188253a7876697d705e09b8b"
+    },
+    {
+      "case_id": "E05",
+      "song_id": "Q2023T05",
+      "title": "Made to Parade",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "El ascenso se promete; la cadena cortada se declara después.",
+      "reading_es": "Los premios de posición y la explotación de otros se anuncian en futuro. Más adelante, una primera persona afirma reconocer la carga cuando sus cadenas han sido cortadas. Son dos estatutos narrativos distintos, aunque la letra los ponga en relación.",
+      "modality_es": "Promesa de recompensa futura; liberación metafórica relatada.",
+      "evidence_ids": [
+        "Q2023T05L016",
+        "Q2023T05L018",
+        "Q2023T05L025"
+      ],
+      "counterreading_es": "No se acredita prosperidad cumplida, ni se identifica de forma necesaria a la primera persona final con el destinatario del reclutamiento.",
+      "counterevidence_ids": [
+        "Q2023T05L019",
+        "Q2023T05L022",
+        "Q2023T05L026"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/2482392",
+      "lyrics_sha256": "a5334a1261d94d8a05d875d58d2f7d9547244795116132b9dad155772db787ed"
+    },
+    {
+      "case_id": "E06",
+      "song_id": "Q2005T12",
+      "title": "Broken Box",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "function_es": "Rechaza lo ofrecido y se niega a seguir como esclavo del otro.",
+      "reading_es": "La negativa a aceptar lo recibido termina enviando al otro a buscar otra persona subordinada. Hay rechazo de servidumbre, pero la letra no establece una transacción ni un ascenso a cambio de ella.",
+      "modality_es": "Rechazo y mandato; figuración de esclavitud relacional.",
+      "evidence_ids": [
+        "Q2005T12L004",
+        "Q2005T12L016",
+        "Q2005T12L018"
+      ],
+      "counterreading_es": "Puede ser el vocabulario de una disputa afectiva sin intercambio del yo en sentido económico. Es frontera de ST05, no prueba positiva automática.",
+      "counterevidence_ids": [
+        "Q2005T12L030"
+      ],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/17880109",
+      "lyrics_sha256": "2bf5d865e1f53459b6f05f250f92cd99b118bd4c2a6ecb889040f59d742c4bdc"
+    },
+    {
+      "case_id": "M01",
+      "song_id": "Q2000T05",
+      "title": "Better Living Through Chemistry",
+      "year": 2000,
+      "album_id": "rated2000",
+      "function_es": "La prescripción que abre los ojos acaba bajo disputa por la mente.",
+      "reading_es": "La píldora recibe un efecto atribuido y la prescripción se acerca a una religión. Después, la voz anuncia que recupera su mente: eso discute la autoridad del remedio sin demostrar que haya logrado bienestar.",
+      "modality_es": "Efecto atribuido; pregunta por alternativa; recuperación proclamada.",
+      "evidence_ids": [
+        "Q2000T05L001",
+        "Q2000T05L003",
+        "Q2000T05L020"
+      ],
+      "counterreading_es": "La retórica de recuperación desemboca en destrucción. No permite convertir la duda sobre el fármaco en una historia de curación.",
+      "counterevidence_ids": [
+        "Q2000T05L002",
+        "Q2000T05L021"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/18880328",
+      "lyrics_sha256": "9e032cd08f50cc33aa1cf4fcb4d2f15b42b92245fa2386b4349823b98b4c1157"
+    },
+    {
+      "case_id": "M02",
+      "song_id": "Q2002T13",
+      "title": "Song For The Deaf",
+      "year": 2002,
+      "album_id": "deaf2002",
+      "function_es": "La palabra se menciona precisamente para negarle poder de cura.",
+      "reading_es": "El texto no omite el remedio discursivo: dice que el habla no reparará lo perdido ni salvará lo que queda. Su negación forma parte del asunto y no equivale a ausencia de intervención tematizada.",
+      "modality_es": "Negación general del poder reparador del habla.",
+      "evidence_ids": [
+        "Q2002T13L022",
+        "Q2002T13L023"
+      ],
+      "counterreading_es": "Puede ser una declaración extrema de esa voz y no una tesis de toda la canción o del grupo. No hay diagnóstico que funde el rechazo.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/1317888",
+      "lyrics_sha256": "9af188545c0abcc82e4cb6b0a148089d3313521196b38aff138819e52be87d79"
+    },
+    {
+      "case_id": "M03",
+      "song_id": "Q2005T02",
+      "title": "Medication",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "function_es": "La dosis colectiva se anuncia y el grupo afirma haberse transformado.",
+      "reading_es": "La medicación se propone para un nosotros que va a tomarla porque la desea. La letra afirma además un cambio de los relegados, pero no describe un antes y después del estado interno atribuible a una dosis concreta.",
+      "modality_es": "Intención colectiva futura y transformación identitaria relatada.",
+      "evidence_ids": [
+        "Q2005T02L001",
+        "Q2005T02L003",
+        "Q2005T02L011"
+      ],
+      "counterreading_es": "La cercanía entre medicina y metamorfosis no prueba causalidad terapéutica; puede ser parodia del lenguaje de pertenencia.",
+      "counterevidence_ids": [
+        "Q2005T02L005",
+        "Q2005T02L014",
+        "Q2005T02L015"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/807474",
+      "lyrics_sha256": "84d971c8c094270eced4319831eb6739390ed52c081309b68928437964b24b9c"
+    },
+    {
+      "case_id": "M04",
+      "song_id": "Q2007T09",
+      "title": "Suture Up Your Future",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "Suturar el futuro ofrece una técnica figurada para olvidar y ser real.",
+      "reading_es": "El proyecto de sutura une futuro, olvido y deseo de autenticidad. El hilo sugiere reparar, pero una intención de intervención no acredita que el recuerdo quede resuelto ni que desaparezca el dolor.",
+      "modality_es": "Intención en futuro, finalidad de olvido y condición de autenticidad.",
+      "evidence_ids": [
+        "Q2007T09L001",
+        "Q2007T09L013",
+        "Q2007T09L021"
+      ],
+      "counterreading_es": "Enterrar puede ocultar lo que también pretende reparar. La operación figurada contiene esa tensión, no una cura completa.",
+      "counterevidence_ids": [
+        "Q2007T09L005",
+        "Q2007T09L016"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/592776",
+      "lyrics_sha256": "2f86f6a9043974221d85fc6bb82cbec62f53c7f62c840168eb50397364bc9ab6"
+    },
+    {
+      "case_id": "M05",
+      "song_id": "Q2013T05",
+      "title": "My God Is the Sun",
+      "year": 2013,
+      "album_id": "clockwork2013",
+      "function_es": "La invocación pide sanar a otros con una fuerza semejante al fuego.",
+      "reading_es": "La eliminación mental precede a una invocación cuyo objeto es un plural de terceros, no exclusivamente el yo. La curación se aproxima a imágenes de disparo y fuego que impiden darla por benigna.",
+      "modality_es": "Petición o mandato de sanar; destinatarios plurales; efecto no relatado.",
+      "evidence_ids": [
+        "Q2013T05L004",
+        "Q2013T05L006",
+        "Q2013T05L008"
+      ],
+      "counterreading_es": "Puede ser plegaria, exaltación o ironía religiosa. Ninguna de esas opciones permite anunciar una curación individual realizada.",
+      "counterevidence_ids": [
+        "Q2013T05L024",
+        "Q2013T05L025",
+        "Q2013T05L027"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/808877",
+      "lyrics_sha256": "ff469fddf2160f8ae96c028879e059130485608146743f1bf2b8e68782b4e28e"
+    },
+    {
+      "case_id": "M06",
+      "song_id": "Q2017T06",
+      "title": "Un-Reborn Again",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "La fuente que promete juventud termina alojando ahogo.",
+      "reading_es": "La posibilidad de rejuvenecer se proyecta cerca de una fuente casi alcanzable; después la visión representa a todos ahogándose en ella. La misma promesa de remedio cambia de función dentro de la figura.",
+      "modality_es": "Posibilidad y proximidad iniciales; visión metafórica de daño posterior.",
+      "evidence_ids": [
+        "Q2017T06L022",
+        "Q2017T06L028",
+        "Q2017T06L070"
+      ],
+      "counterreading_es": "La visión no acredita muertes ni demuestra que buscar juventud cause un daño clínico. Sí sostiene una inversión figurada de la promesa.",
+      "counterevidence_ids": [
+        "Q2017T06L027",
+        "Q2017T06L059",
+        "Q2017T06L064"
+      ],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/822740",
+      "lyrics_sha256": "ff6f20e597dccda3142d2ca3104e5b1b739c1acf0760ef828346bb4e9bf49d3f"
+    },
+    {
+      "case_id": "M07",
+      "song_id": "Q2023T01",
+      "title": "Obscenery",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "Se niega la autoayuda mientras se acusa al otro de fabricar su dolor.",
+      "reading_es": "La negación explícita de la eficacia de la autoayuda se acompaña de una acusación de responsabilidad y de dolor figurado como miembro fantasma. Interesa quién arroga el derecho a diagnosticar al destinatario.",
+      "modality_es": "Rechazo del remedio y acusación; causa del sufrimiento no verificada.",
+      "evidence_ids": [
+        "Q2023T01L027",
+        "Q2023T01L028",
+        "Q2023T01L031"
+      ],
+      "counterreading_es": "El sarcasmo puede revelar crueldad de quien habla y no lucidez terapéutica. No adoptar su acusación como hecho.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/2482401",
+      "lyrics_sha256": "5fd2b7d62a0f4eadd75faf7ec308df3b9cc3ce64897221e34c3c9068cfed5156"
+    },
+    {
+      "case_id": "M08",
+      "song_id": "Q2013T02",
+      "title": "I Sat by the Ocean",
+      "year": 2013,
+      "album_id": "clockwork2013",
+      "function_es": "Una poción para borrar al otro no impide la soledad declarada.",
+      "reading_es": "La voz relata beber con el propósito de eliminar una presencia mental. El pasaje afirma el consumo, no el éxito del borrado, y contrapone expectativa exclusiva y soledad.",
+      "modality_es": "Intervención relatada con finalidad de borrado; eficacia no establecida.",
+      "evidence_ids": [
+        "Q2013T02L002",
+        "Q2013T02L009",
+        "Q2013T02L010"
+      ],
+      "counterreading_es": "La poción puede ser figura de bebida o evasión, no un fármaco identificable. La letra no permite medir el efecto causal del consumo.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/20352665",
+      "lyrics_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9"
+    },
+    {
+      "case_id": "M09",
+      "song_id": "Q2017T09",
+      "title": "Villains Of Circumstance",
+      "year": 2017,
+      "album_id": "villains2017",
+      "function_es": "La falta de cura convive con una petición de rescate a la circunstancia.",
+      "reading_es": "La voz niega una solución infalible para el dolor y pide ser rescatada de su situación. El rechazo de un remedio mágico no elimina la búsqueda de ayuda, ni convierte la petición en amparo ofrecido.",
+      "modality_es": "Negación de remedio total; solicitud de rescate.",
+      "evidence_ids": [
+        "Q2017T09L019",
+        "Q2017T09L024",
+        "Q2017T09L025"
+      ],
+      "counterreading_es": "Pedir una salida no identifica una intervención eficaz. Tampoco es prueba de resignación absoluta.",
+      "counterevidence_ids": [],
+      "documentation_status": "documented_example",
+      "source_url": "https://lrclib.net/api/get/823021",
+      "lyrics_sha256": "74c38d55e183df573fa0d38b5749a06c81c7b7df67ac57c2d7d3b5e992f5072b"
+    },
+    {
+      "case_id": "B01",
+      "song_id": "Q1998T06",
+      "title": "How to Handle a Rope (A Lesson in the Lariat)",
+      "year": 1998,
+      "album_id": "qotsa1998",
+      "function_es": "Una nube química no identifica por sí sola un tratamiento.",
+      "reading_es": "Se aproxima una píldora a la imagen de bruma química y contaminación de la cabeza, pero el pasaje no deja claro un remedio buscado o administrado para cambiar un estado.",
+      "modality_es": "Atribución tentativa y pregunta; finalidad terapéutica incierta.",
+      "evidence_ids": [
+        "Q1998T06L002",
+        "Q1998T06L003",
+        "Q1998T06L017"
+      ],
+      "counterreading_es": "El vocabulario podría sugerir intervención dañina; no basta para clasificar clínicamente la escena.",
+      "counterevidence_ids": [],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/592476",
+      "lyrics_sha256": "04e375efcf53aa909b3455efe42eea1df1dd1ee594121554946315925e4c9627"
+    },
+    {
+      "case_id": "B02",
+      "song_id": "Q2000T08",
+      "title": "In The Fade",
+      "year": 2000,
+      "album_id": "rated2000",
+      "function_es": "Los cuadros torcidos no están ligados a una persona ausente.",
+      "reading_es": "Los cuadros aparecen como parte de un espacio deteriorado; este pasaje no les asigna función de memoria relacional.",
+      "modality_es": "Descripción del entorno.",
+      "evidence_ids": [
+        "Q2000T08L001"
+      ],
+      "counterreading_es": "Una lectura global puede añadir resonancias de pérdida; el sustantivo cuadro solo no satisface ST03.",
+      "counterevidence_ids": [],
+      "documentation_status": "boundary_not_positive",
+      "source_url": "https://lrclib.net/api/get/592509",
+      "lyrics_sha256": "8cbd4efc61d0ee4c9e9f0e24e7aa41ef8751b4d3fe38de617751e4a33e473af1"
+    },
+    {
+      "case_id": "B03",
+      "song_id": "Q1998T11",
+      "title": "I Was a Teenage Hand Model",
+      "year": 1998,
+      "album_id": "qotsa1998",
+      "function_es": "El nombre Job no demuestra empleo ni explotación laboral.",
+      "reading_es": "La paciencia atribuida a Job admite una alusión bíblica. Tomar el término aislado como trabajo produciría una evidencia espuria para ST05.",
+      "modality_es": "Alusión onomástica; interpretación contextual.",
+      "evidence_ids": [
+        "Q1998T11L006"
+      ],
+      "counterreading_es": "El título puede invitar a pensar en imagen y profesión, pero los títulos fueron excluidos del censo y no sustituyen una transacción textual.",
+      "counterevidence_ids": [],
+      "documentation_status": "boundary_not_positive",
+      "source_url": "https://lrclib.net/api/get/592497",
+      "lyrics_sha256": "6b1826b2fd1f72a7530ecffb7a0a03489a8ede6d78427b2a8e465949a23ee42f"
+    },
+    {
+      "case_id": "B04",
+      "song_id": "Q2023T09",
+      "title": "Emotion Sickness",
+      "year": 2023,
+      "album_id": "roman2023",
+      "function_es": "Una fiebre que baja no demuestra que una intervención la haya curado.",
+      "reading_es": "La dosis nombra el malestar, y la fiebre baja; no se identifica allí el remedio que causó ese cambio. La limpieza futura de perfume sí es una actuación concreta, aunque su finalidad puede ser doméstica o simbólica.",
+      "modality_es": "Cambio de estado relatado sin causa terapéutica; limpieza proyectada.",
+      "evidence_ids": [
+        "Q2023T09L003",
+        "Q2023T09L004",
+        "Q2023T09L020"
+      ],
+      "counterreading_es": "Relacionar la limpieza con alivio emocional es plausible, pero requiere explicitar ese salto y no transferirle la fiebre ya pasada.",
+      "counterevidence_ids": [
+        "Q2023T09L022",
+        "Q2023T09L030",
+        "Q2023T09L031",
+        "Q2023T09L032"
+      ],
+      "documentation_status": "boundary_not_positive",
+      "source_url": "https://lrclib.net/api/get/2482368",
+      "lyrics_sha256": "508835708c4e72d93e18a2b6e35c989cbf8e2750cf719d226478bf956676db1e"
+    },
+    {
+      "case_id": "B05",
+      "song_id": "Q2007T06",
+      "title": "Battery Acid",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "La química y la obediencia pueden borrar el yo sin prometer remedio.",
+      "reading_es": "La química corporal, el asentimiento automático y la eliminación de lo que alguien es forman una escena de despersonalización. No se nombra inequívocamente una finalidad reparadora.",
+      "modality_es": "Proceso figurado y efecto despersonalizador; finalidad de intervención discutible.",
+      "evidence_ids": [
+        "Q2007T06L023",
+        "Q2007T06L025",
+        "Q2007T06L028"
+      ],
+      "counterreading_es": "Puede ser una intervención dañina y por ello relevante para ST06, pero enfermedad y químico no la convierten automáticamente en tratamiento.",
+      "counterevidence_ids": [
+        "Q2007T06L029"
+      ],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/592250",
+      "lyrics_sha256": "d7c102a00c9f8d88ad3be7684b0f484a577e7c039d94a4324928bf0b46b3a53f"
+    },
+    {
+      "case_id": "B06",
+      "song_id": "Q2007T01",
+      "title": "Turnin On The Screw",
+      "year": 2007,
+      "album_id": "era2007",
+      "function_es": "La pregunta se impide antes de que un jurado dicte sentencia.",
+      "reading_es": "Se impide una pregunta y aparece un juicio sobre el destinatario. La prohibición de preguntar controla la interlocución, pero no nombra inequívocamente un secreto, promesa o disputa sobre verdad. No basta una pregunta para satisfacer ST04.",
+      "modality_es": "Prohibición e instancia de juicio representadas; no juicio externo probado.",
+      "evidence_ids": [
+        "Q2007T01L001",
+        "Q2007T01L022",
+        "Q2007T01L023"
+      ],
+      "counterreading_es": "El contraste puede tematizar censura, pero también una caricatura del juicio social. Es un caso fronterizo; no se usa para rellenar la parada positiva de 2007.",
+      "counterevidence_ids": [],
+      "documentation_status": "ambiguous_candidate",
+      "source_url": "https://lrclib.net/api/get/592843",
+      "lyrics_sha256": "b57426411d5a09f318b297b9e6d18f6553e0a8190ec2d7b7c572d1f8dfb9cce0"
+    }
+  ],
+  "boundary_case_ids": [
+    "A04",
+    "A05",
+    "E06",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "E04",
+    "B06"
+  ],
+  "boundary_addenda_es": [
+    {
+      "subtopic_id": "ST03",
+      "song_id": "Q1998T01",
+      "issue_es": "Un número de teléfono sirve para contactar; sin función de conservar o reactivar una presencia, no basta para hablar de rastro relacional."
+    },
+    {
+      "subtopic_id": "ST03",
+      "song_id": "Q2013T02",
+      "issue_es": "La poción es un medio de borrado de memoria, no el soporte material de la persona recordada. ST06 puede estar documentado sin que ST03 lo esté."
+    },
+    {
+      "subtopic_id": "ST05",
+      "song_id": "Q2002T01",
+      "issue_es": "La referencia a riqueza en el título no reemplaza una relación de intercambio identificable dentro de la letra; los títulos no formaron parte del censo opaco."
+    },
+    {
+      "subtopic_id": "ST06",
+      "song_id": "Q2007T02",
+      "issue_es": "Enfermedad, riesgo y repetición de sick no identifican por sí solos un remedio o una intervención sobre el estado."
+    },
+    {
+      "subtopic_id": "ST02",
+      "song_id": "Q2023T08",
+      "issue_es": "Rechazar que alguien rescate al yo no constituye una oferta de proteger a otra persona."
+    }
+  ],
+  "visual_semantics_es": {
+    "threads": "Tres itinerarios editoriales de ejemplos. No son distribución, asignación BERTopic ni trayectorias del mismo yo.",
+    "null": "No se seleccionó aquí un ejemplo positivo. No equivale a ausencia en la obra.",
+    "connectors": "Conexión de lectura entre casos cronológicos, no causalidad, continuidad biográfica ni identidad de objeto entre canciones.",
+    "comparison_colors": "Identifican canciones y funciones; no una escala de salud, madurez, calidad o intensidad."
+  },
+  "caption_es": "Los pasajes muestran usos distintos de un asunto recurrente. Cada parada conserva su modalidad: hacer, querer, prometer, ordenar o rechazar. Los espacios vacíos reflejan la selección editorial y no afirman ausencias; las líneas enlazan lecturas, no una biografía.",
+  "comparisons": [
+    {
+      "comparison_id": "SC01",
+      "subtopic_ids": [
+        "ST03"
+      ],
+      "title_es": "Guardar el sonido; proyectar la eliminación del olor",
+      "left": {
+        "title": "In My Head",
+        "year": 2005,
+        "song_id": "Q2005T06",
+        "album_id": "lullabies2005",
+        "passages": [
+          {
+            "reading_es": "La canción compartida se reproduce y se amplifica durante la ausencia.",
+            "modality_es": "Acción habitual afirmada.",
+            "evidence_ids": [
+              "Q2005T06L005",
+              "Q2005T06L006"
+            ]
+          },
+          {
+            "reading_es": "El soporte se vuelve recurso necesario; no sustituye la presencia del otro.",
+            "modality_es": "Dependencia expresada, sin reunión acreditada.",
+            "evidence_ids": [
+              "Q2005T06L007",
+              "Q2005T06L008"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "title": "Emotion Sickness",
+        "year": 2023,
+        "song_id": "Q2023T09",
+        "album_id": "roman2023",
+        "passages": [
+          {
+            "reading_es": "Después de declarar la separación, se anuncia quitar el perfume.",
+            "modality_es": "Separación relatada; limpieza futura.",
+            "evidence_ids": [
+              "Q2023T09L015",
+              "Q2023T09L020"
+            ]
+          },
+          {
+            "reading_es": "La inquietud del resto convive con incertidumbre sobre la duración del vínculo.",
+            "modality_es": "Estado actual y duda, sin limpieza cumplida.",
+            "evidence_ids": [
+              "Q2023T09L022",
+              "Q2023T09L031",
+              "Q2023T09L032"
+            ]
+          }
+        ]
+      },
+      "contrast_es": "El objeto del vínculo permanece sensible en ambos casos. Cambia la operación: repetir voluntariamente un soporte frente a proyectar la retirada de otro. No es una escala simple de mayor o menor desapego.",
+      "counterreading_es": "La canción repetida puede prolongar una fijación; la limpieza anunciada puede ser una pose de independencia. No conocemos su efecto sobre ninguna de las dos voces."
+    },
+    {
+      "comparison_id": "SC02",
+      "subtopic_ids": [
+        "ST06"
+      ],
+      "title_es": "Tomaremos la dosis; que una fuerza sane a otros",
+      "left": {
+        "title": "Medication",
+        "year": 2005,
+        "song_id": "Q2005T02",
+        "album_id": "lullabies2005",
+        "passages": [
+          {
+            "reading_es": "Un nosotros se dispone a tomar la medicación porque la desea.",
+            "modality_es": "Intención colectiva en futuro.",
+            "evidence_ids": [
+              "Q2005T02L001",
+              "Q2005T02L003"
+            ]
+          },
+          {
+            "reading_es": "Se afirma un cambio de los relegados y se disputa que el otro conozca al yo.",
+            "modality_es": "Transformación identitaria afirmada, no efecto terapéutico demostrado.",
+            "evidence_ids": [
+              "Q2005T02L011",
+              "Q2005T02L014",
+              "Q2005T02L015"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "title": "My God Is the Sun",
+        "year": 2013,
+        "song_id": "Q2013T05",
+        "album_id": "clockwork2013",
+        "passages": [
+          {
+            "reading_es": "El paisaje vacío se asocia con borrado mental.",
+            "modality_es": "Estado y figura, sin intervención causal acreditada.",
+            "evidence_ids": [
+              "Q2013T05L003",
+              "Q2013T05L004"
+            ]
+          },
+          {
+            "reading_es": "La invocación pide sanar a terceros por medio de una fuerza semejante al fuego.",
+            "modality_es": "Petición de sanación, no cura realizada.",
+            "evidence_ids": [
+              "Q2013T05L006",
+              "Q2013T05L007",
+              "Q2013T05L008"
+            ]
+          }
+        ]
+      },
+      "contrast_es": "La agencia se redistribuye: un grupo anuncia su propia toma; otra voz invoca una fuerza para que actúe sobre terceros. En ambos textos, promesa, deseo o invocación no permiten certificar bienestar.",
+      "counterreading_es": "El vocabulario médico puede ser sátira de la pertenencia y el religioso una exaltación ambivalente. No son dos protocolos terapéuticos ni etapas de recuperación del mismo sujeto."
+    },
+    {
+      "comparison_id": "SC03",
+      "subtopic_ids": [
+        "ST01",
+        "ST05"
+      ],
+      "title_es": "Imaginar que se posee; ofrecerse como objeto usado",
+      "left": {
+        "title": "If I Had a Tail",
+        "year": 2013,
+        "song_id": "Q2013T04",
+        "album_id": "clockwork2013",
+        "passages": [
+          {
+            "reading_es": "La apariencia enmarca un deseo condicional de dominio.",
+            "modality_es": "Máxima y fantasía, no conquista relatada.",
+            "evidence_ids": [
+              "Q2013T04L011",
+              "Q2013T04L014"
+            ]
+          },
+          {
+            "reading_es": "El lujo combina exhibición y lugares costosos para enterrar cosas.",
+            "modality_es": "Mandatos y figuración del consumo; gasto efectivo no probado.",
+            "evidence_ids": [
+              "Q2013T04L024",
+              "Q2013T04L025"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "title": "Sicily",
+        "year": 2023,
+        "song_id": "Q2023T08",
+        "album_id": "roman2023",
+        "passages": [
+          {
+            "reading_es": "El yo se declara usado y objetivado; el precio se vuelve corporal.",
+            "modality_es": "Estado afirmado y ofrecimiento figurado.",
+            "evidence_ids": [
+              "Q2023T08L001",
+              "Q2023T08L003",
+              "Q2023T08L005"
+            ]
+          },
+          {
+            "reading_es": "Se rechaza el rescate y se afirma una atadura duradera.",
+            "modality_es": "Rechazo del rescate y afirmación de una atadura.",
+            "evidence_ids": [
+              "Q2023T08L015",
+              "Q2023T08L018"
+            ]
+          }
+        ]
+      },
+      "contrast_es": "El imaginario de propiedad sigue disponible, pero cambia quién ocupa su objeto. No son el mismo mercado ni el mismo sujeto: una voz fantasea con dominar; otra dramatiza disponer de sí como algo utilizable.",
+      "counterreading_es": "Ambas escenas pueden exagerar irónicamente una pose. El cambio de posición gramatical ofrece una comparación más firme que atribuir a la banda una renuncia al éxito o una confesión sexual.",
+      "relation_status_es": "Comparación interpretativa: la relación con ST05 es explícita en el consumo y la propiedad de If I Had a Tail, pero fronteriza en la objetivación corporal de Sicily; no se cuentan ambas como positivos automáticos."
+    }
+  ],
+  "candidate_findings_es": [
+    {
+      "claim_es": "El vínculo cambia de operación sensible: reproducir la canción, oír al ausente en otras voces, enterrar una fotografía o planear la eliminación del perfume.",
+      "case_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "limit_es": "Los casos no establecen que una década conserve más o que otra supere mejor una pérdida; el descarte ya aparece en 2007 y no siempre se realiza."
+    },
+    {
+      "claim_es": "Los remedios no forman una escalera de curación. Se prescriben, se toman como pertenencia, se niegan, se invocan para terceros y pueden adquirir una función dañina dentro de su propia imagen.",
+      "case_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "limit_es": "Ni el vocabulario químico ni el religioso acredita una intervención eficaz; las acusaciones de quien rechaza la ayuda no son diagnóstico."
+    },
+    {
+      "claim_es": "Precio y propiedad cambian de posición: el yo se vende, imagina poseer, sospecha de ofertas de poder, se ofrece como objeto y puede declarar que reconoce una cadena rota.",
+      "case_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "limit_es": "Cambian sujetos, objetos y estatutos discursivos. La fantasía condicional y la liberación relatada no son resultados comparables sin conservar esas diferencias."
+    },
+    {
+      "claim_es": "El secreto no equivale siempre a intimidad ni la promesa a confianza: la letra puede introducir un pacto, imponer silencio, ridiculizar garantías o describir una promesa que no alcanza a su destinatario.",
+      "case_ids": [
+        "V02",
+        "V04",
+        "V07",
+        "V08"
+      ],
+      "limit_es": "No hay prueba de una desconfianza que aumente linealmente; ya al principio la verdad puede resultar hostil y en 2017 hay ofertas de amparo con términos muy distintos."
+    }
+  ],
+  "not_supported_es": [
+    "Una maduración psicológica de Josh Homme o de cualquier integrante a partir del pronombre yo.",
+    "Una prevalencia, una ausencia de subtema o una fecha de origen calculadas a partir de estos ejemplos seleccionados.",
+    "Que vaciar el perfume, lograr exclusividad, curar a otros, comprar poder o rescatar a alguien haya ocurrido porque se anuncia.",
+    "Que todas las voces críticas merezcan crédito: acusar a otro de diseñar su sufrimiento no convierte la acusación en explicación causal.",
+    "Que la cercanía vectorial o la coincidencia entre clasificadores certifique estas interpretaciones."
+  ],
+  "threads": [
+    {
+      "id": "ST03",
+      "title_es": "Rastros del vínculo: conservar, borrar o revivir",
+      "cases_by_album": {
+        "qotsa1998": null,
+        "rated2000": null,
+        "deaf2002": {
+          "case_id": "R01",
+          "song_id": "Q2002T08",
+          "title": "Go With The Flow",
+          "function_es": "Las fotos se minimizan; la marca del otro no se deja borrar.",
+          "modality_es": "Minimización y límites afirmados en presente; atribución de voces abierta.",
+          "evidence_ids": [
+            "Q2002T08L002",
+            "Q2002T08L003",
+            "Q2002T08L004"
+          ]
+        },
+        "lullabies2005": {
+          "case_id": "R02",
+          "song_id": "Q2005T06",
+          "title": "In My Head",
+          "function_es": "Repetir y subir una canción mantiene cerca a quien falta.",
+          "modality_es": "Práctica reiterada afirmada en presente; necesidad declarada.",
+          "evidence_ids": [
+            "Q2005T06L005",
+            "Q2005T06L006",
+            "Q2005T06L008"
+          ]
+        },
+        "era2007": {
+          "case_id": "R04",
+          "song_id": "Q2007T09",
+          "title": "Suture Up Your Future",
+          "function_es": "Una foto debe enterrarse: olvidar sigue siendo una instrucción.",
+          "modality_es": "Acto metafórico relatado junto a imperativo de descarte.",
+          "evidence_ids": [
+            "Q2007T09L005",
+            "Q2007T09L013",
+            "Q2007T09L016"
+          ]
+        },
+        "clockwork2013": null,
+        "villains2017": {
+          "case_id": "R05",
+          "song_id": "Q2017T09",
+          "title": "Villains Of Circumstance",
+          "function_es": "Cantar busca que el otro imagine el regreso que aún falta.",
+          "modality_es": "Canto afirmado; regreso encargado al sueño mediante un imperativo.",
+          "evidence_ids": [
+            "Q2017T09L011",
+            "Q2017T09L012",
+            "Q2017T09L013"
+          ]
+        },
+        "roman2023": {
+          "case_id": "R06",
+          "song_id": "Q2023T09",
+          "title": "Emotion Sickness",
+          "function_es": "El perfume debe aspirarse: eliminar el resto aún es un plan.",
+          "modality_es": "Separación retrospectiva; limpieza futura; inquietud presente.",
+          "evidence_ids": [
+            "Q2023T09L015",
+            "Q2023T09L020",
+            "Q2023T09L022"
+          ]
+        }
+      },
+      "reading_limit_es": "Lo comparable no es solo echar de menos, sino actuar sobre un soporte del vínculo: foto, piel, canción, voz o perfume. Conservar, percibir y borrar son funciones distintas. Los huecos no fechan el nacimiento del asunto."
+    },
+    {
+      "id": "ST04",
+      "title_es": "Credibilidad, secreto y promesa",
+      "cases_by_album": {
+        "qotsa1998": {
+          "case_id": "V01",
+          "song_id": "Q1998T07",
+          "title": "Mexicola",
+          "function_es": "Lo que vuelve irrita por ser verdadero, no solo por repetirse.",
+          "modality_es": "Mandato ambiguo sobre mentir; verdad valorada negativamente.",
+          "evidence_ids": [
+            "Q1998T07L004",
+            "Q1998T07L016"
+          ]
+        },
+        "rated2000": {
+          "case_id": "V02",
+          "song_id": "Q2000T02",
+          "title": "The Lost Art Of Keeping A Secret",
+          "function_es": "El vínculo se sostiene en compartir algo que no debe decirse.",
+          "modality_es": "Secreto declarado; prohibición de divulgar; intimidad afirmada.",
+          "evidence_ids": [
+            "Q2000T02L001",
+            "Q2000T02L009",
+            "Q2000T02L020"
+          ]
+        },
+        "deaf2002": {
+          "case_id": "V03",
+          "song_id": "Q2002T11",
+          "title": "God Is In The Radio",
+          "function_es": "Una voz reclama saber lo que el otro cree pero no admite.",
+          "modality_es": "Certeza atribuida al otro y negativa de admisión afirmadas por una voz.",
+          "evidence_ids": [
+            "Q2002T11L021",
+            "Q2002T11L023",
+            "Q2002T11L024"
+          ]
+        },
+        "lullabies2005": {
+          "case_id": "V04",
+          "song_id": "Q2005T05",
+          "title": "Burn The Witch",
+          "function_es": "Hablar se vuelve sospechoso y callar, una obligación.",
+          "modality_es": "Máxima e imperativos; escena de multitud representada.",
+          "evidence_ids": [
+            "Q2005T05L005",
+            "Q2005T05L006",
+            "Q2005T05L011"
+          ]
+        },
+        "era2007": {
+          "case_id": "V05",
+          "song_id": "Q2007T08",
+          "title": "3's & 7's",
+          "function_es": "Se pide una mentira porque la verdad duele; el engaño también deja saldo.",
+          "modality_es": "Solicitud de mentira, máxima cuestionada y consejo atribuido retrospectivamente.",
+          "evidence_ids": [
+            "Q2007T08L001",
+            "Q2007T08L003",
+            "Q2007T08L009"
+          ]
+        },
+        "clockwork2013": {
+          "case_id": "V06",
+          "song_id": "Q2013T06",
+          "title": "Kalopsia",
+          "function_es": "Negar el autoengaño por una noche convive con una mirada teñida.",
+          "modality_es": "Negación explícita con alcance temporal estrecho; percepción figurada.",
+          "evidence_ids": [
+            "Q2013T06L001",
+            "Q2013T06L003",
+            "Q2013T06L005"
+          ]
+        },
+        "villains2017": {
+          "case_id": "V07",
+          "song_id": "Q2017T03",
+          "title": "Domesticated Animals",
+          "function_es": "Ayuda y secreto se ofrecen; respuestas breves niegan su crédito.",
+          "modality_es": "Ofertas y respuestas representadas; no asumir intérpretes independientes.",
+          "evidence_ids": [
+            "Q2017T03L024",
+            "Q2017T03L025",
+            "Q2017T03L026"
+          ]
+        },
+        "roman2023": {
+          "case_id": "V08",
+          "song_id": "Q2023T04",
+          "title": "Time & Place",
+          "function_es": "La promesa se vuelve humo consumido por quien la pronuncia.",
+          "modality_es": "Comparación y acusación figuradas, no consumo literal acreditado.",
+          "evidence_ids": [
+            "Q2023T04L015",
+            "Q2023T04L017",
+            "Q2023T04L018"
+          ]
+        }
+      },
+      "reading_limit_es": "La trayectoria seleccionada distingue verdad irritante, secreto de pareja, certeza atribuida a otro, silencio punitivo, mentira solicitada, transparencia discutida, oferta desacreditada y promesa consumida. No son una sola desconfianza creciente."
+    },
+    {
+      "id": "ST06",
+      "title_es": "Remedio e intervención sobre el estado interno",
+      "cases_by_album": {
+        "qotsa1998": null,
+        "rated2000": {
+          "case_id": "M01",
+          "song_id": "Q2000T05",
+          "title": "Better Living Through Chemistry",
+          "function_es": "La prescripción que abre los ojos acaba bajo disputa por la mente.",
+          "modality_es": "Efecto atribuido; pregunta por alternativa; recuperación proclamada.",
+          "evidence_ids": [
+            "Q2000T05L001",
+            "Q2000T05L003",
+            "Q2000T05L020"
+          ]
+        },
+        "deaf2002": {
+          "case_id": "M02",
+          "song_id": "Q2002T13",
+          "title": "Song For The Deaf",
+          "function_es": "La palabra se menciona precisamente para negarle poder de cura.",
+          "modality_es": "Negación general del poder reparador del habla.",
+          "evidence_ids": [
+            "Q2002T13L022",
+            "Q2002T13L023"
+          ]
+        },
+        "lullabies2005": {
+          "case_id": "M03",
+          "song_id": "Q2005T02",
+          "title": "Medication",
+          "function_es": "La dosis colectiva se anuncia y el grupo afirma haberse transformado.",
+          "modality_es": "Intención colectiva futura y transformación identitaria relatada.",
+          "evidence_ids": [
+            "Q2005T02L001",
+            "Q2005T02L003",
+            "Q2005T02L011"
+          ]
+        },
+        "era2007": {
+          "case_id": "M04",
+          "song_id": "Q2007T09",
+          "title": "Suture Up Your Future",
+          "function_es": "Suturar el futuro ofrece una técnica figurada para olvidar y ser real.",
+          "modality_es": "Intención en futuro, finalidad de olvido y condición de autenticidad.",
+          "evidence_ids": [
+            "Q2007T09L001",
+            "Q2007T09L013",
+            "Q2007T09L021"
+          ]
+        },
+        "clockwork2013": {
+          "case_id": "M05",
+          "song_id": "Q2013T05",
+          "title": "My God Is the Sun",
+          "function_es": "La invocación pide sanar a otros con una fuerza semejante al fuego.",
+          "modality_es": "Petición o mandato de sanar; destinatarios plurales; efecto no relatado.",
+          "evidence_ids": [
+            "Q2013T05L004",
+            "Q2013T05L006",
+            "Q2013T05L008"
+          ]
+        },
+        "villains2017": {
+          "case_id": "M06",
+          "song_id": "Q2017T06",
+          "title": "Un-Reborn Again",
+          "function_es": "La fuente que promete juventud termina alojando ahogo.",
+          "modality_es": "Posibilidad y proximidad iniciales; visión metafórica de daño posterior.",
+          "evidence_ids": [
+            "Q2017T06L022",
+            "Q2017T06L028",
+            "Q2017T06L070"
+          ]
+        },
+        "roman2023": {
+          "case_id": "M07",
+          "song_id": "Q2023T01",
+          "title": "Obscenery",
+          "function_es": "Se niega la autoayuda mientras se acusa al otro de fabricar su dolor.",
+          "modality_es": "Rechazo del remedio y acusación; causa del sufrimiento no verificada.",
+          "evidence_ids": [
+            "Q2023T01L027",
+            "Q2023T01L028",
+            "Q2023T01L031"
+          ]
+        }
+      },
+      "reading_limit_es": "Prescribir, negar, desear, reparar, invocar y descubrir el coste del remedio no tienen el mismo estatuto. La madurez no se deduce de que la metáfora del tratamiento se vuelva más visible o cambie de vocabulario."
+    }
+  ]
+}

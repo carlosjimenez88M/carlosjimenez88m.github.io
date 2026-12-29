@@ -1,0 +1,48 @@
+{
+  "scope": "Full verified catalogue; one song per row, no title/year input. Native embeddings and normalized prefixes.",
+  "receipts": [
+    {
+      "model": "text-embedding-3-small",
+      "view": "full",
+      "dimensions": 1536,
+      "items": 88,
+      "tokens": 22210,
+      "estimated_usd": 0.0004442
+    },
+    {
+      "model": "text-embedding-3-small",
+      "view": "unique_lines",
+      "dimensions": 1536,
+      "items": 88,
+      "tokens": 16096,
+      "estimated_usd": 0.00032192
+    },
+    {
+      "model": "text-embedding-3-large",
+      "view": "full",
+      "dimensions": 3072,
+      "items": 88,
+      "tokens": 22210,
+      "estimated_usd": 0.0028873
+    },
+    {
+      "model": "text-embedding-3-large",
+      "view": "unique_lines",
+      "dimensions": 3072,
+      "items": 88,
+      "tokens": 16096,
+      "estimated_usd": 0.00209248
+    }
+  ],
+  "blocks": 513,
+  "budget": {
+    "ceiling_usd": 5.0,
+    "accounted_usd": 0.0156351,
+    "unsettled_reserved_usd": 0,
+    "requests": 24,
+    "successful": 23,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

@@ -1,0 +1,1859 @@
+{
+  "selection": "post_hoc_diagnostic_after_observing_length_dispersion_association",
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "windows": [
+    {
+      "seed": 17,
+      "song_id": "Q1998T01",
+      "start_word_0based": 71,
+      "words": 50,
+      "text_sha256": "3696ec15ea7866fc46e23956ce396fa1424877966cb88638b5b9f729bbe64c62"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T02",
+      "start_word_0based": 54,
+      "words": 50,
+      "text_sha256": "82138f8d93b376c63eef94eb9f1ddde78b5e8b06398fd801378bd83ed838e17e"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T03",
+      "start_word_0based": 7,
+      "words": 50,
+      "text_sha256": "6c3947378951b7eca7b6226faa280a6b81b4a961603b9099c5dd180f2719ec68"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T04",
+      "start_word_0based": 7,
+      "words": 50,
+      "text_sha256": "e935a45ad8706d1e4d7beceac1bc2c1dac143075cb667b7d25f7fec2a7871c46"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T05",
+      "start_word_0based": 59,
+      "words": 50,
+      "text_sha256": "0ed6831ba8f1fc85e7d131fea6d8494a7b088da7cb0604415b3ba2637b6d8d4f"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T06",
+      "start_word_0based": 67,
+      "words": 50,
+      "text_sha256": "3f4ec14b2fa7fea69afb194e606e8e46868ba3bc19eadedb6f057c39455c6a01"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T07",
+      "start_word_0based": 78,
+      "words": 50,
+      "text_sha256": "500232f5f78d41b596c10560f9fa369e09e9c937a197be3003289452c95c2f01"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T09",
+      "start_word_0based": 20,
+      "words": 50,
+      "text_sha256": "f1d35a6b913a4830fa626f9ed0625b1d713d78dd0be63aaa70a69a04abb107b8"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T10",
+      "start_word_0based": 0,
+      "words": 50,
+      "text_sha256": "234ddfd8d621b87616804f8e7183cb0d22332539717c9c0d9459ffc4e63ac3e7"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q1998T11",
+      "start_word_0based": 33,
+      "words": 50,
+      "text_sha256": "db3f89514a6b4e6d5ac3fcd6e5be35160be2a46592ca3e49d10aa7263114af70"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T01",
+      "start_word_0based": 31,
+      "words": 50,
+      "text_sha256": "da250920a4500a311f1d2fab64a73a41413d778611d642206d1a7ae3f57f81ce"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T02",
+      "start_word_0based": 49,
+      "words": 50,
+      "text_sha256": "bb9e68635d33fb3fbc3d2f12ac5a4511958d620c0e922440a13f0571369569b1"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T03",
+      "start_word_0based": 94,
+      "words": 50,
+      "text_sha256": "7e738c7b4a7245727131ab9c6ca1a018aff2d709467d636173a3db1d53e56f39"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T04",
+      "start_word_0based": 78,
+      "words": 50,
+      "text_sha256": "c1472d4e0a07aca441b966bd48983b2a5cf805a25708ccf7056b99e0509bb7ff"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T05",
+      "start_word_0based": 39,
+      "words": 50,
+      "text_sha256": "c9b33ef1e97fd2b94a5aa6b9df64d5b2c63f607a3f247c163c535b5ad291610b"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T06",
+      "start_word_0based": 86,
+      "words": 50,
+      "text_sha256": "525f993ba677785f13b699f5b2003ea592acbdc879261f9c7c120986fb4863cc"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T07",
+      "start_word_0based": 6,
+      "words": 50,
+      "text_sha256": "792266bebb93e0e5d373846ea3f638ea2ca5a19b1adeb64151ff9cb878c5e156"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T08",
+      "start_word_0based": 89,
+      "words": 50,
+      "text_sha256": "75b817b9480489c745ce10e5a0783a0260989376dc72c7a60186225b3404f461"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T09",
+      "start_word_0based": 3,
+      "words": 50,
+      "text_sha256": "8a5e46abbfa12cbc1a81c54fc61f042a3dd5ca0a50734db6bae667566bac163a"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2000T11",
+      "start_word_0based": 0,
+      "words": 50,
+      "text_sha256": "4ec4aaa5deaa7f7b734907af3f794559b35586c6070773cadb3e2b3419bed0ae"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T01",
+      "start_word_0based": 67,
+      "words": 50,
+      "text_sha256": "db0b1fc652d2eefa65a8bac2e1c1bc857098a1b4c980ad4fa78d330f380307fb"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T02",
+      "start_word_0based": 22,
+      "words": 50,
+      "text_sha256": "9e30f9ff17fc39b3378352daf75c2a99cd704baffc308dc170dcc55731653b1a"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T03",
+      "start_word_0based": 36,
+      "words": 50,
+      "text_sha256": "284c983657a50b8fad1a5f8d96316d0e620089cc2092f2ede006d215b8de8b96"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T04",
+      "start_word_0based": 21,
+      "words": 50,
+      "text_sha256": "fb177bf90ef1238566dbcf7b614d2d8a3adc9b76d1f2caa08a853fa971cad75c"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T05",
+      "start_word_0based": 26,
+      "words": 50,
+      "text_sha256": "9bb1e726d1d3bfd9000abdd987abf0e6b7712c8a1f83ec84dc3cfe505842f9c1"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T06",
+      "start_word_0based": 2,
+      "words": 50,
+      "text_sha256": "2d71f2b4fb299508c716fa17bd63db97a6f5cdb1a73718c9170befb8a4dc13b2"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T07",
+      "start_word_0based": 51,
+      "words": 50,
+      "text_sha256": "58b519d8eb6f043259e4fb7a109585b6f989b33d57dd525e9af480cd6dc7c500"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T08",
+      "start_word_0based": 124,
+      "words": 50,
+      "text_sha256": "ad4a78ddf1c65c2874de2b4d9c09c9458744dc8a375f8a58863f501f26437563"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T09",
+      "start_word_0based": 80,
+      "words": 50,
+      "text_sha256": "424f89bbd4c1f2f4525dcdcfef8be498fd8ef47dbe35c77d6e3b9bddc82be4d0"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T10",
+      "start_word_0based": 113,
+      "words": 50,
+      "text_sha256": "a7cd87a226a2318b0dccc2ad1d817f10e44bb4cda16e9f6dd1fc9c0530eda9f5"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T11",
+      "start_word_0based": 50,
+      "words": 50,
+      "text_sha256": "3fb4cab430454d75b0eb53a35abb64fbec9efd0d2d0ae4a8a053beb73df216a3"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T12",
+      "start_word_0based": 5,
+      "words": 50,
+      "text_sha256": "230ca5764a0c59e80fa2ac346f03b49f783042f5ba8b0418ec4330ab52c399b3"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T13",
+      "start_word_0based": 94,
+      "words": 50,
+      "text_sha256": "7989837445ed94a3abfab8ec8ffe940cabc17547ff851dba8d10e04b21e14b0c"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2002T14",
+      "start_word_0based": 66,
+      "words": 50,
+      "text_sha256": "37f7d60c6c41be63fa3d4843ddf61a3f2e50ad47141689e330f37abd488ce008"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T01",
+      "start_word_0based": 39,
+      "words": 50,
+      "text_sha256": "62e62c44ec9f8e21f5add54f91cd705c620f44fb5b6effed4513dbe2263d6b44"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T02",
+      "start_word_0based": 24,
+      "words": 50,
+      "text_sha256": "32e5ec8cc3e7ba1d5159744e9b2bcfbc6ef05f560c426e8474aee468858bb26c"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T03",
+      "start_word_0based": 43,
+      "words": 50,
+      "text_sha256": "2091a796522b3b6a382274de51c60caa8dda5f5ce31d67b43ec0d36b84edbc55"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T04",
+      "start_word_0based": 0,
+      "words": 50,
+      "text_sha256": "b5dfe471d74f549d2fb7eaa54ab654a1f128af197a6f4e27571ee6cef44f9430"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T05",
+      "start_word_0based": 71,
+      "words": 50,
+      "text_sha256": "ee6f7c2ab7ae7b0d7101a6537de726f9ac1f4b93decde491a26a309d5898a95f"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T06",
+      "start_word_0based": 29,
+      "words": 50,
+      "text_sha256": "5ef55520629fbf26c2fa91b5cc9c60b72b7c1f222045eaa939afad909b6682f9"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T07",
+      "start_word_0based": 43,
+      "words": 50,
+      "text_sha256": "ff3c7811e5c8eec2fa68ea467ac511abdb03417bc7ee384157106eb04bf5b3be"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T08",
+      "start_word_0based": 20,
+      "words": 50,
+      "text_sha256": "1bc97ee2addd2f067558dea540d4f51f9d50b6187dc62bb6c0c7f183499d3dcd"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T09",
+      "start_word_0based": 49,
+      "words": 50,
+      "text_sha256": "ca4a03cd164fdecdfb74a80d75a4af79da7598262be2d4255ca2db5be0ed2fb2"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T10",
+      "start_word_0based": 44,
+      "words": 50,
+      "text_sha256": "9ef74e9d1b89f23af1aaf016235088e6527c5f3078b17c4b977374f2277e0c2b"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T11",
+      "start_word_0based": 57,
+      "words": 50,
+      "text_sha256": "73b53983ae571a22eb8d6b08529fd0e42e0c29323bc710329d2e4bf96ba79855"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T12",
+      "start_word_0based": 90,
+      "words": 50,
+      "text_sha256": "e2ff1d862e8656f4bca2e30a249381236514851e0dd4a98fc68c3e216d31a396"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T13",
+      "start_word_0based": 25,
+      "words": 50,
+      "text_sha256": "c239ea81b5a398fb42fcd240901022308f3d8b24a7dbfd2a3484d57b672c6870"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2005T14",
+      "start_word_0based": 52,
+      "words": 50,
+      "text_sha256": "fe2afbb1860659afb01f030dd1cbd5ed03c563aded6941220bccc4efad4ba153"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T01",
+      "start_word_0based": 62,
+      "words": 50,
+      "text_sha256": "f80db7c6c642a5fa90c49c7952c3f1c0312b1e7b81a9609e846b346eb5670107"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T02",
+      "start_word_0based": 192,
+      "words": 50,
+      "text_sha256": "dd935bba7911d2fdb96e6ca7b76ba791fbd9ff7ad87d1604dfa099e5a34e9079"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T03",
+      "start_word_0based": 56,
+      "words": 50,
+      "text_sha256": "0c8f13833e6cb44ef85f9a58fc0c778bbe3a3ac9a050ee00be00934331821c2c"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T04",
+      "start_word_0based": 28,
+      "words": 50,
+      "text_sha256": "933a927b808489c856b50b7658dca4882180aaa06e2abc485569bfd4d9ce6b8d"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T05",
+      "start_word_0based": 75,
+      "words": 50,
+      "text_sha256": "6d14e5fd5ef53bd19a784184566796ff10d28cef728c3620cca8528aa7aa4fe3"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T06",
+      "start_word_0based": 39,
+      "words": 50,
+      "text_sha256": "617bf2efbe1e4d3ea94d70f72e01884aa500dda3ad36b0a9a8a60c14eea28ad5"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T07",
+      "start_word_0based": 151,
+      "words": 50,
+      "text_sha256": "e0f1bf68b76daf47781c277d56120d271062f37fa4c7c8db09ea2c12f213fbbc"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T08",
+      "start_word_0based": 23,
+      "words": 50,
+      "text_sha256": "e592bf6e82b6a72a78cd3dabc90347ff4e83fb67d3cb1083454a119e0e5c1ca0"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T09",
+      "start_word_0based": 37,
+      "words": 50,
+      "text_sha256": "bf3e690edebd4aec76c6feebc02e3c649594c40aa73aaa01b0ef61e22c7087d0"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T10",
+      "start_word_0based": 18,
+      "words": 50,
+      "text_sha256": "856fd13b3062273885b8ce9509bcb1e499c84ed9de9f162ca7e127d4cbec8053"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2007T11",
+      "start_word_0based": 43,
+      "words": 50,
+      "text_sha256": "17d71ffaaed4929494e6acafe612faca6a5fb2b617ecd97056e156aa6bcb3980"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T01",
+      "start_word_0based": 97,
+      "words": 50,
+      "text_sha256": "72d9eceebf9f21ea65d4da56fde26c6943de0944059a8dc41c90ba8375639ac9"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T02",
+      "start_word_0based": 39,
+      "words": 50,
+      "text_sha256": "29d0e6ee0bb343428b5c1f08bd19d5f2d36f27ff423e078e596cab484e06bc4a"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T03",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "1b84957e138e3861a8188ed39eea5b1c1542efd077c4f0e0b53c5f7b6314cbcf"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T04",
+      "start_word_0based": 126,
+      "words": 50,
+      "text_sha256": "74216143bc2677d340f83d784995cc488999045f4c4f6324caa912d59acaa6c0"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T05",
+      "start_word_0based": 67,
+      "words": 50,
+      "text_sha256": "bb63c2c252a47f5eee7939d3aa55317299341c138e48f00f2b5ae9ea65324a86"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T06",
+      "start_word_0based": 77,
+      "words": 50,
+      "text_sha256": "e694263883ce6a8d60d8d967fd0ecc86ab6c35b7fac4eee434698cd483323240"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T07",
+      "start_word_0based": 64,
+      "words": 50,
+      "text_sha256": "02a819acef8d85bb02cceca3c312c96b756c194fac35518d3fdefc1b77431711"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T08",
+      "start_word_0based": 150,
+      "words": 50,
+      "text_sha256": "85e3e02f2972540db5ac1605f65439163477c258e4aa2e3dc6c6daf013f562e1"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T09",
+      "start_word_0based": 56,
+      "words": 50,
+      "text_sha256": "8ffbd4bd135b0c87a47529477ed6053a788e44cb7c3958a0e655a5b8879887b4"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2013T10",
+      "start_word_0based": 19,
+      "words": 50,
+      "text_sha256": "34c341b93cded8442661d82299fbebb24585ca9e2a2cbe8c1c6d8cc439b1e7ff"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T01",
+      "start_word_0based": 144,
+      "words": 50,
+      "text_sha256": "9201ed2712b5d163cff1279a02ed60eca0d86b880c25b90ea2ea893cbf942e51"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T02",
+      "start_word_0based": 41,
+      "words": 50,
+      "text_sha256": "86dbf2418fc6728c9a2bc3af36d13d5aa6e639f8148e5b919dae0ee876e5a502"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T03",
+      "start_word_0based": 153,
+      "words": 50,
+      "text_sha256": "36622a4f70343d02421944ac566f203a6bf55861f88113f56b86b0c9faa7cbe1"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T04",
+      "start_word_0based": 49,
+      "words": 50,
+      "text_sha256": "5a2b367eb738f5ea29f02df10e142731de01e8bb32c0abaebe054c2fab00d715"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T05",
+      "start_word_0based": 93,
+      "words": 50,
+      "text_sha256": "abb63088f800a790a03c45c3283bf5bb1d4c3ceaba24f39d240a5cee4b52b879"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T06",
+      "start_word_0based": 273,
+      "words": 50,
+      "text_sha256": "cb931014a39eef1b9fc3075077d0be30b487f1d07ebcf0d3793e05b16fe0cf33"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T07",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "d679c14e6535ba5e6a0c392482a9f6b203da9a79bdf9350607015242063b83a7"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T08",
+      "start_word_0based": 88,
+      "words": 50,
+      "text_sha256": "e1df25f153acce1729e9128eb2d5392d6624efccee756a4a1f9b09ef04d2c195"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2017T09",
+      "start_word_0based": 107,
+      "words": 50,
+      "text_sha256": "812e36654f2df0548445334a0b502c9116565152372b577ce092f454603cbd40"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T01",
+      "start_word_0based": 52,
+      "words": 50,
+      "text_sha256": "97047b8624a3b90be2fd3f50b394df50c0e6176414408f339d1b078b5e9cfb6d"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T02",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "110052f09e5a42db242306285eb6edfd6ccd21b6b15a23678953447762e8a7a3"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T03",
+      "start_word_0based": 69,
+      "words": 50,
+      "text_sha256": "a0240484349d1f62bff8f577e98fe37691a0da2a75172a5b81ba1caca28da1fa"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T04",
+      "start_word_0based": 48,
+      "words": 50,
+      "text_sha256": "27f08539224af34809eb1c9960100a45f44fc4066fe48b4ad0f44aed7a0a7450"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T05",
+      "start_word_0based": 144,
+      "words": 50,
+      "text_sha256": "1df9b06c6c34ef8ecbd1e92f3bd6d91eab2f4295e2c5458802240b3fd4232c02"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T06",
+      "start_word_0based": 69,
+      "words": 50,
+      "text_sha256": "ba89dcbafc7f336d7a85d81b73a82df8a4df76e1840d991267ccc0758952cc0a"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T07",
+      "start_word_0based": 315,
+      "words": 50,
+      "text_sha256": "b23062616d6a3ec99aff49dec71059c8c08a1a9194253ff126527bb0cf988b7e"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T08",
+      "start_word_0based": 11,
+      "words": 50,
+      "text_sha256": "affdb559c2deac7390e6c3b6c258888cd9c92c2a3d5ec1bf6e46b73485bfc6fe"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T09",
+      "start_word_0based": 103,
+      "words": 50,
+      "text_sha256": "b12a0f454e20df094eb10141206370c03058d68df766592b135582e64fd4d7c1"
+    },
+    {
+      "seed": 17,
+      "song_id": "Q2023T10",
+      "start_word_0based": 294,
+      "words": 50,
+      "text_sha256": "a8f56ffa23cc7e98e2d4894d1627415ce8a14cdb472615f8c8dbd36a8af8c579"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T01",
+      "start_word_0based": 8,
+      "words": 50,
+      "text_sha256": "5d9800a5063887fcf0114589e79f3d43ac557f1a44ba163be8d898540008b052"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T02",
+      "start_word_0based": 50,
+      "words": 50,
+      "text_sha256": "62ba7efad6b4ed55b2bb474a10b22559bb0ef9b7e70e3677cc45c25c986655d9"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T03",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "c45c5cb70487b72152a3040c8ba561e268798651e04c6f972aa4ec5bc3d7b159"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T04",
+      "start_word_0based": 21,
+      "words": 50,
+      "text_sha256": "b0f8dc35461e4a1f8cc3ca927c163376847a610eb3ac95cf10cd5a2f88a43004"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T05",
+      "start_word_0based": 56,
+      "words": 50,
+      "text_sha256": "4d4a2d7eb97e2e0fd8f15c962ac2482b58ec1c0a9021882ac4896300dcb8354b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T06",
+      "start_word_0based": 103,
+      "words": 50,
+      "text_sha256": "19fa58a346ec97af9cc8e7ae987b1a2f9be12cf593e5c97693af683ae441b263"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T07",
+      "start_word_0based": 8,
+      "words": 50,
+      "text_sha256": "0e2778776f669fe8e875ef723da288f8f8eefa46b95eb2a39023283745737e4b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T09",
+      "start_word_0based": 38,
+      "words": 50,
+      "text_sha256": "5c1a8a70cfc47c3abebb88b2c31c05d977d0f67e98a3cd5146b4b36af9da74d8"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T10",
+      "start_word_0based": 2,
+      "words": 50,
+      "text_sha256": "467d92c419c8ae1afbb2599c50dde3a43d7175e2515ee9b1c43c3b34febaef6d"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q1998T11",
+      "start_word_0based": 14,
+      "words": 50,
+      "text_sha256": "9c433e8003c2058607928ae33bbafba1befe4200ecb45e986207db29d287e82e"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T01",
+      "start_word_0based": 35,
+      "words": 50,
+      "text_sha256": "51bc927f062ac473e8f17fa4d6e358b3ecf7a242b45205af2de612cb932b352e"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T02",
+      "start_word_0based": 125,
+      "words": 50,
+      "text_sha256": "1f35a1ae2f685f7bb72cfb52f652401d1dfd2d93a26cee3668c7060a23a9cd18"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T03",
+      "start_word_0based": 75,
+      "words": 50,
+      "text_sha256": "e087f9710f47ef77dcf960e7c000b7e6dff081d2cdc2a1e835f5c24656cd8e13"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T04",
+      "start_word_0based": 140,
+      "words": 50,
+      "text_sha256": "f175c3ab31984df65ce18d2fc96b0504c8361dc9891f23511778996901be97d1"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T05",
+      "start_word_0based": 44,
+      "words": 50,
+      "text_sha256": "69429f21dd25f6fa158e487dc3f94105ce373bb5a31ac4198685a58c167a0586"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T06",
+      "start_word_0based": 111,
+      "words": 50,
+      "text_sha256": "d6d96e098538bb4e3501f44f880956268c14be56b8062d14b62772e46c1c474b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T07",
+      "start_word_0based": 33,
+      "words": 50,
+      "text_sha256": "68002a56097c4c03de9c592b60f078d40bc1f1fa61f1fcd888ad7926a103bc9a"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T08",
+      "start_word_0based": 15,
+      "words": 50,
+      "text_sha256": "04a7506e67223786a38cbe227d20bbbabdb288dd9b97741b22410fedf4f561c8"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T09",
+      "start_word_0based": 61,
+      "words": 50,
+      "text_sha256": "a5c752eabfa6125d8e9bed1e0db294208ab5b9ec238548b3e0fb382475dcce1d"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2000T11",
+      "start_word_0based": 25,
+      "words": 50,
+      "text_sha256": "63aad3b6894f3b3d70aa674f29f27f1a6131521762a25fc145dc4793183b2e70"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T01",
+      "start_word_0based": 57,
+      "words": 50,
+      "text_sha256": "051b5aa783a99fb8eab530fb208ab0c75a1b3642f90aebd72b005aa7556c601f"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T02",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "292c9d66fd1e491ddfa284d67492d3099f19cd042af3553196a1117bee6977a2"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T03",
+      "start_word_0based": 18,
+      "words": 50,
+      "text_sha256": "3dd060c12ce485180046b320bfb41b6d8324a78da02712a9888de11ded2f2128"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T04",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "8334e3926940730d0a0fff0a3157d99083a1e4e98a7001aa00edbc4d827f7d99"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T05",
+      "start_word_0based": 132,
+      "words": 50,
+      "text_sha256": "ed777b37821b742a07b3c804208bff9c95fd0f2588d048dd74fd6d941a5c88b1"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T06",
+      "start_word_0based": 16,
+      "words": 50,
+      "text_sha256": "a84419a0ac3eaae89810c1dc9898d36af746d9710cb0fbe2dcce247dea303d5c"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T07",
+      "start_word_0based": 29,
+      "words": 50,
+      "text_sha256": "453a288fccb97f62aa52e2c3ab821dba46120e4b8128f3f4a3c09d6441097401"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T08",
+      "start_word_0based": 102,
+      "words": 50,
+      "text_sha256": "6531674fa357e806c8c3e3b8e5696a03408065ebef3c1eca567781db05672ff8"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T09",
+      "start_word_0based": 64,
+      "words": 50,
+      "text_sha256": "3ed0e57db928e91268f1e78e97379dffb295a1f87fb1e06562f81a3ecf4e568c"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T10",
+      "start_word_0based": 60,
+      "words": 50,
+      "text_sha256": "522cd5ab8d0903a18a8d1edb4c6d8c28a12e0d062f4702d3dc51cc824dc72b3e"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T11",
+      "start_word_0based": 54,
+      "words": 50,
+      "text_sha256": "576ca5f78a2931d460054a937a12db42f64ccc9ae2827121ea0245005edc4202"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T12",
+      "start_word_0based": 30,
+      "words": 50,
+      "text_sha256": "eca79de6ac06f50cbdc290b5b70225c9ec9e4ba5f8b220e3950dac72cedcd405"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T13",
+      "start_word_0based": 13,
+      "words": 50,
+      "text_sha256": "a4e1c929ef47021cf0303a263308066f102205d4890a85b22602bca63de5b6f7"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2002T14",
+      "start_word_0based": 65,
+      "words": 50,
+      "text_sha256": "34cea2071debf29624e3321572bdc2b8771af3b87be297f6ed3eb970122a60b8"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T01",
+      "start_word_0based": 47,
+      "words": 50,
+      "text_sha256": "5da76be5b96d08653ee409d3a4e50c4718d99948cc3a36ea3c52ec5ec4adc261"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T02",
+      "start_word_0based": 2,
+      "words": 50,
+      "text_sha256": "82e3343606f15987e9f43e8cf534f70c752b984f45a2306ef500eb7c51ea38d4"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T03",
+      "start_word_0based": 76,
+      "words": 50,
+      "text_sha256": "def28f9eb8095fd6c483554e503b0d9f8245f0c04602acbb3c04e2d020235b8b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T04",
+      "start_word_0based": 110,
+      "words": 50,
+      "text_sha256": "8dedb0893dc3f962bc1e28e80ea4d2327e46ba147fe43b59d9134ecb1030343d"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T05",
+      "start_word_0based": 28,
+      "words": 50,
+      "text_sha256": "e88d7676264aa3bfb0d0385e1845a9100f2c2874039ef16401749740f1a128c8"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T06",
+      "start_word_0based": 103,
+      "words": 50,
+      "text_sha256": "f6ff69509ce9131fce717112208d4ad6584eac1035aee336b432dfd862ce1ab2"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T07",
+      "start_word_0based": 14,
+      "words": 50,
+      "text_sha256": "dbf5bdc0f4227b66c6e4173e7ad471ac1361ce9a4438a514814214d16710384a"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T08",
+      "start_word_0based": 96,
+      "words": 50,
+      "text_sha256": "0676dc8640e763f8163949402897c4c83c9c7f641d01b34d3e70098a19a928a2"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T09",
+      "start_word_0based": 60,
+      "words": 50,
+      "text_sha256": "1f67633d8d6a08d59271c11243e8dd0bc7a384adaa8d514e4434723c597a03ae"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T10",
+      "start_word_0based": 34,
+      "words": 50,
+      "text_sha256": "562a043345e342ef540908ad5a9051e8e653c7da2ff45faf0b5f29190a79b784"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T11",
+      "start_word_0based": 9,
+      "words": 50,
+      "text_sha256": "25ab6fed5f457b2e7678f2cef97e28161cbb2dff8c3da3feec703671c011aa3c"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T12",
+      "start_word_0based": 154,
+      "words": 50,
+      "text_sha256": "bf5d2608f8cba126eb0b6f1f767f23cf4765c420eb3687af643bc4999e14f850"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T13",
+      "start_word_0based": 80,
+      "words": 50,
+      "text_sha256": "0461621721c1188963929bff0436b6a4f814bc690cdd1a6f50d13e529397d297"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2005T14",
+      "start_word_0based": 104,
+      "words": 50,
+      "text_sha256": "9d4bf9684a8be53f0a7bcbb3ab1bcde2cdaffefee955ec9b1bc3327a8dbdf8bf"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T01",
+      "start_word_0based": 58,
+      "words": 50,
+      "text_sha256": "e20a0b1992c4a01752ae33a64bda900ecc0985983b7e88844d3d0f8f0baba92a"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T02",
+      "start_word_0based": 162,
+      "words": 50,
+      "text_sha256": "fee998c9512d62a93f52d95962258ad12c2d50882035c6baa8653789eb111983"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T03",
+      "start_word_0based": 194,
+      "words": 50,
+      "text_sha256": "76276443350b2c2002aa53104760fd970efafbf89687112d42b4ff17670f7873"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T04",
+      "start_word_0based": 6,
+      "words": 50,
+      "text_sha256": "c067051da112bfd649a15dab9c5900d293bf07dd9b3e460cbf6b6d4e11962c42"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T05",
+      "start_word_0based": 80,
+      "words": 50,
+      "text_sha256": "31c3e2637fecf11f0da17d6cfdb4054a35d3e2fb4b4f207a040b0567953f82b1"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T06",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "48e5b9e1898d680e22fc048f97caa1fdcda6f1affd6731293dffe67a7d632a53"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T07",
+      "start_word_0based": 93,
+      "words": 50,
+      "text_sha256": "c2dfa3121ee05015363e040791a319d460b5618c282680f53ba8e17224180867"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T08",
+      "start_word_0based": 4,
+      "words": 50,
+      "text_sha256": "1bd580850f08dea8f8d6706479f457880d07c5011d96f0358b8a612e5044029b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T09",
+      "start_word_0based": 83,
+      "words": 50,
+      "text_sha256": "831500b06c44959116af6751171835012104f1863b1828b1a92e9772cdc90f8e"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T10",
+      "start_word_0based": 7,
+      "words": 50,
+      "text_sha256": "a1a3173478dad136c3d6b15a2244fc02abed79cbfcb29bb21500279000972346"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2007T11",
+      "start_word_0based": 50,
+      "words": 50,
+      "text_sha256": "e905ba79410872ebf829b474f6a5a68347a9db68d393fc0b711b4a0364ed8920"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T01",
+      "start_word_0based": 77,
+      "words": 50,
+      "text_sha256": "2ba038eb84c05d1717845f34cfb065cb0288b46d022b5ebab36b42601155a411"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T02",
+      "start_word_0based": 134,
+      "words": 50,
+      "text_sha256": "97370c3aca33f3af53178266b3f57d9a8c7e9af1d31950fe8eb2b81f664c0c9b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T03",
+      "start_word_0based": 69,
+      "words": 50,
+      "text_sha256": "edc28b6eb939af29a6011a2cf9e7cbf2836c87ed03eecdb11083da49239a401f"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T04",
+      "start_word_0based": 54,
+      "words": 50,
+      "text_sha256": "8b3cc1dafa066ca711cd2c6857b42456bc494121ee6e09bd1b48b1b068afadf7"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T05",
+      "start_word_0based": 65,
+      "words": 50,
+      "text_sha256": "8af3f7af0af8aff89c1c1ffe2881b33ba0770f01726423c2ca285198c47a2cdc"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T06",
+      "start_word_0based": 40,
+      "words": 50,
+      "text_sha256": "da5d1df0a8a509ab7caeb02bd6ad6322e4d3793eb01fc0f207527070812de870"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T07",
+      "start_word_0based": 37,
+      "words": 50,
+      "text_sha256": "fac1308ecdf7b962c449b52fb10d416b955de43f19f362a09650985c97af67d6"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T08",
+      "start_word_0based": 168,
+      "words": 50,
+      "text_sha256": "184d97930242bd018d7c3c06c5b2dffefffc2ffbbe68596202f647b4672064c8"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T09",
+      "start_word_0based": 88,
+      "words": 50,
+      "text_sha256": "260c10d6dce681094879ae1df1022cc46ff344dca1167691d4a37f5bda023350"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2013T10",
+      "start_word_0based": 9,
+      "words": 50,
+      "text_sha256": "f3dfaada90ce4eb524167136df8e7b207941e1a5be4a4ab900ceb9d05dee7190"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T01",
+      "start_word_0based": 103,
+      "words": 50,
+      "text_sha256": "d75042d871061f35f336bb0d50da7b613216ba499eef7e9845dbde6ff666c55d"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T02",
+      "start_word_0based": 131,
+      "words": 50,
+      "text_sha256": "2804991ae872797c5ac082b68e3736a26f053b53a317f60d237176ec9ef7670c"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T03",
+      "start_word_0based": 43,
+      "words": 50,
+      "text_sha256": "f7a755a8341c7d7d08203b12e9ff4e33afb14bbf8042f41fae7c10a6c7b6a59a"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T04",
+      "start_word_0based": 101,
+      "words": 50,
+      "text_sha256": "d4a6ed8e991705139097cd63f8c07d7314228e89d6a80dc3dcd80aa0618ee407"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T05",
+      "start_word_0based": 23,
+      "words": 50,
+      "text_sha256": "98727881ebfc2cd6fee2cfc7da90cd2b079b5e2a1a4cdb0c739c30c47fdcde2b"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T06",
+      "start_word_0based": 229,
+      "words": 50,
+      "text_sha256": "0f2e5011909712a2a9e7c66c0ece12b8cfb43c4ce42aedfb49e214a76b6abef9"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T07",
+      "start_word_0based": 77,
+      "words": 50,
+      "text_sha256": "c12839480f7afe333938ea1ed8af4146680005860ab2942d86cf0a61d29af702"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T08",
+      "start_word_0based": 52,
+      "words": 50,
+      "text_sha256": "5fc2a3f8f0eed4cdcec06e86cc10dec9f84ffa8c8188e6156751dc6f25be9be0"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2017T09",
+      "start_word_0based": 38,
+      "words": 50,
+      "text_sha256": "e39221fe20152ef10e5c54bc66718d68f4b0c55cbb39be043ba3bd5b7324ce90"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T01",
+      "start_word_0based": 136,
+      "words": 50,
+      "text_sha256": "8c7998840136de8c9eda07cced49498b580b8bdbb63af4a26fa69498fc9f6196"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T02",
+      "start_word_0based": 63,
+      "words": 50,
+      "text_sha256": "7c524f3eaa3f62ae2b9225ce3a4e66dff2a1fdba34ca280fa549c643d4d05edb"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T03",
+      "start_word_0based": 88,
+      "words": 50,
+      "text_sha256": "cee3441b2917175e3acb720d7077e386c79a1c4eb286d40c138b7cb8a32b7fef"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T04",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "29731477853cd27bff5f67dd01dc4ce5a95b229a557ff1025e55a157c410d5d2"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T05",
+      "start_word_0based": 34,
+      "words": 50,
+      "text_sha256": "ee2f9dd722e8523d95b2aa826dd05256b58e1950c685304a367eef055344a0e2"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T06",
+      "start_word_0based": 107,
+      "words": 50,
+      "text_sha256": "1a89828187daf91ae4234755ba83378db3dbb49bc73133fc3fb8d6e1d0690819"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T07",
+      "start_word_0based": 214,
+      "words": 50,
+      "text_sha256": "fc0e194c4b03fa2e7f6102a210fcd0fc28844eb733f723f689d235e0bac152ad"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T08",
+      "start_word_0based": 68,
+      "words": 50,
+      "text_sha256": "0ef034a694a2c82ae88fd4fceb1f5db573424651383665aa8ed469daf9a20439"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T09",
+      "start_word_0based": 20,
+      "words": 50,
+      "text_sha256": "49828420daf484e3f7fb69cc1b87fda702120904c885ee66d4354b7dc1705e5a"
+    },
+    {
+      "seed": 42,
+      "song_id": "Q2023T10",
+      "start_word_0based": 101,
+      "words": 50,
+      "text_sha256": "990466e7e689ec1e281eb50e4e8d577d15dc8b1c369cbeafd3c536f1eeb08676"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T01",
+      "start_word_0based": 78,
+      "words": 50,
+      "text_sha256": "c61aab80b873bea0853e72097695d4e6369cae9bf284fa090bc850fe579bb597"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T02",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "f6e55460b393a852a8666c236879557aaf0eb6508d8d9170f5e22d7a6dcc1175"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T03",
+      "start_word_0based": 54,
+      "words": 50,
+      "text_sha256": "1a133d5ca195729eca89e92d356fcda4e920281e1da7ef29f9b478863d43940c"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T04",
+      "start_word_0based": 14,
+      "words": 50,
+      "text_sha256": "ce1ba66c715ef4fa5c7c7dcce1c5e3ea6bda90211c7c36273f2ae37620f6dd75"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T05",
+      "start_word_0based": 3,
+      "words": 50,
+      "text_sha256": "12848f7b27acae6f5e1ad791a832b3ffd15538486faab636273577f254693e87"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T06",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "4a346a94279e5d9b8c412e63609dd0c032361f847036eb1cd54fcfea62ccc79f"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T07",
+      "start_word_0based": 98,
+      "words": 50,
+      "text_sha256": "48390acba8e9cffd73fe89468b7f8a709c1271d5d1e56f0fca343d315a99b927"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T09",
+      "start_word_0based": 54,
+      "words": 50,
+      "text_sha256": "0c6c5be28334637344a8276ef59141637815c1af59e3a6beadb5ff3a0f86f7af"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T10",
+      "start_word_0based": 9,
+      "words": 50,
+      "text_sha256": "98d58d1c3c15263363e01b2a3cda33f655a33ef34bf0b833def8a12b1d85c19b"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q1998T11",
+      "start_word_0based": 34,
+      "words": 50,
+      "text_sha256": "59d893f717d3d0a2b50499a78d89dc333797d3fc0c30451d84768877b1ec551b"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T01",
+      "start_word_0based": 34,
+      "words": 50,
+      "text_sha256": "b08fe81e09b70d1630dad000a9c3a6f9ca2739d949894cacb0c7747874e73c1a"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T02",
+      "start_word_0based": 4,
+      "words": 50,
+      "text_sha256": "0960b32ecac74f307813fd59c388fd02d3945124aade196a380afafe4e2a330a"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T03",
+      "start_word_0based": 18,
+      "words": 50,
+      "text_sha256": "a33ec234537031ae02a9763501fae3f95a681fa9139988ae5388bd31198e5cc4"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T04",
+      "start_word_0based": 157,
+      "words": 50,
+      "text_sha256": "8fccfa830cdc9caf01cdcffa3ccecae9c78615e2cd281413486cd751fe8e4abe"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T05",
+      "start_word_0based": 42,
+      "words": 50,
+      "text_sha256": "309ba69b3dc58201953729820d85c31b84bd756e0cb2d9f1148baed0f9c88f7c"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T06",
+      "start_word_0based": 24,
+      "words": 50,
+      "text_sha256": "65bfc185b289d2e4e90b3b1579608ed233aec501720b1d5b64a2f6690cd804c4"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T07",
+      "start_word_0based": 55,
+      "words": 50,
+      "text_sha256": "146cc26335f3f706da90fd1d6642f1e72d0ed7edb33c19c6e6fb97bebcc0c3aa"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T08",
+      "start_word_0based": 102,
+      "words": 50,
+      "text_sha256": "25e9a046d57bd4903734fd1bf8de644f3983bc66306dfc33f1a911f8bbe0f8e1"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T09",
+      "start_word_0based": 14,
+      "words": 50,
+      "text_sha256": "e16b147b862fb14c26e5b866dbeb231bc27ed3d1b63f329b118ed037d88deb1e"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2000T11",
+      "start_word_0based": 40,
+      "words": 50,
+      "text_sha256": "dac1105ff3b65f05e054fe1033adb649f0fa60a6b95dbe6dbb4be7560d9e2b9f"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T01",
+      "start_word_0based": 22,
+      "words": 50,
+      "text_sha256": "8a2b6ca2d70998085a409972c0029e78e9c78f127997dd703ac30a91e77111dc"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T02",
+      "start_word_0based": 6,
+      "words": 50,
+      "text_sha256": "bc19115ed9634f7fa0acc16a7528747160b0c65295e04f4c547ecd53dc504336"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T03",
+      "start_word_0based": 20,
+      "words": 50,
+      "text_sha256": "2a4d5348b79474403967725ae5f685c966bca58def4b7394f279218bb7f9850e"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T04",
+      "start_word_0based": 3,
+      "words": 50,
+      "text_sha256": "d5ebbba71fe70f879dd4882b8ec2e47ed971ba7070bd3b6c9e5d0506a8f51010"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T05",
+      "start_word_0based": 140,
+      "words": 50,
+      "text_sha256": "d20a359dcce65235cdab0ae09daeca26168563e54173cb5191445572987dd5c3"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T06",
+      "start_word_0based": 11,
+      "words": 50,
+      "text_sha256": "984187c7967d57a8b5cac3a547d6d8d5331ea8c0c8db51c05650fffb21f69c15"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T07",
+      "start_word_0based": 34,
+      "words": 50,
+      "text_sha256": "35a1716787d79038b5723c886392a97b9f8958f93fcd2cae0e8d117987c0300f"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T08",
+      "start_word_0based": 92,
+      "words": 50,
+      "text_sha256": "826589a3c6b9bf24809d3906164e416a2f41876eadbd823459d1181000f5d92c"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T09",
+      "start_word_0based": 67,
+      "words": 50,
+      "text_sha256": "3784662a4e219f2460220c6c470b7cb957ee64589e174035d3ad8aca08ef88f7"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T10",
+      "start_word_0based": 15,
+      "words": 50,
+      "text_sha256": "cd31aa0cc484c3785eea04da25be84f3fc94fd85bf8cf114fa20f12d0b717bea"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T11",
+      "start_word_0based": 50,
+      "words": 50,
+      "text_sha256": "3fb4cab430454d75b0eb53a35abb64fbec9efd0d2d0ae4a8a053beb73df216a3"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T12",
+      "start_word_0based": 24,
+      "words": 50,
+      "text_sha256": "091121ccb201028ffe57aa897e3aac2dc530c3fabceb3d6e5b545a59490ed191"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T13",
+      "start_word_0based": 106,
+      "words": 50,
+      "text_sha256": "ab3e685d72db1a6ccb59ef051263df10fe12e6eb2c5baf422268827ccd1b27e7"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2002T14",
+      "start_word_0based": 91,
+      "words": 50,
+      "text_sha256": "471c460dc140e2823d06716d60d23c91db2093a2f02e23f4a27f524a0db23920"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T01",
+      "start_word_0based": 31,
+      "words": 50,
+      "text_sha256": "947a4af23938320cf158c508036c8036afc0edbe748c957b5c17cc50a335e00d"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T02",
+      "start_word_0based": 12,
+      "words": 50,
+      "text_sha256": "1d109bb5c2d936df4aa9664c85ecc1739373f61342cdc7ab6c6266b8d1d9fdac"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T03",
+      "start_word_0based": 28,
+      "words": 50,
+      "text_sha256": "f8c2d78f880bb247be98f5f7ed29c0abd49d5bf383e452bbad3e35fe5204d1d5"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T04",
+      "start_word_0based": 107,
+      "words": 50,
+      "text_sha256": "688089baea314195cb54a457629ddd90aed2fc4b93a2478072ad173c15734176"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T05",
+      "start_word_0based": 44,
+      "words": 50,
+      "text_sha256": "ec6898b1c18fe1d9fceb4a4795813f91aef6286d2f6033f78ca316091874785a"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T06",
+      "start_word_0based": 18,
+      "words": 50,
+      "text_sha256": "f543461855d7aade253048b6e477100818897f2c32c0c9d27834fb345cbcbe79"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T07",
+      "start_word_0based": 17,
+      "words": 50,
+      "text_sha256": "2919cb21e20619c1f68757255cfd764bdb6443dad2a4927a477d260d22aae0de"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T08",
+      "start_word_0based": 119,
+      "words": 50,
+      "text_sha256": "f3f9208b0f7d11c81c1ebb8543285a61cfb9e2a2220377d73ec9ff83328f293e"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T09",
+      "start_word_0based": 68,
+      "words": 50,
+      "text_sha256": "d43f6945e90da0ab690cec38a34e9570ed8f821ffe0e27d8a1e405d476024747"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T10",
+      "start_word_0based": 1,
+      "words": 50,
+      "text_sha256": "24654736d737d5fc143dcd6c81c70bb360cb45043eb8a36b2831b998a6a20543"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T11",
+      "start_word_0based": 99,
+      "words": 50,
+      "text_sha256": "d09efc1e8af00280afa6b4c11779b8ea987b6bcaa0530a12d426c0a8937bfa7c"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T12",
+      "start_word_0based": 23,
+      "words": 50,
+      "text_sha256": "f559303b8ed6bc05b340cedd6d5eb2e59a2cf3448ea374bde51f5af426966bb2"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T13",
+      "start_word_0based": 142,
+      "words": 50,
+      "text_sha256": "43b0f6669e33a0f48e5961bb629c1f1f5bedd5ee897353f702874006b7457578"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2005T14",
+      "start_word_0based": 8,
+      "words": 50,
+      "text_sha256": "2fa456178b5759569d6a8f27512c0bc5cb1180e77e507a2606c7de2ddff13eba"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T01",
+      "start_word_0based": 4,
+      "words": 50,
+      "text_sha256": "a4147aaa242c122735eafb4a90068bfb98a26da0ade700126f1d7f716930b7c2"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T02",
+      "start_word_0based": 141,
+      "words": 50,
+      "text_sha256": "cea2a2004c08914d797ca47c40c99f9bde028acff344a5f0b7657e3ee27df120"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T03",
+      "start_word_0based": 38,
+      "words": 50,
+      "text_sha256": "71bd402770dfda7fb60c2b4d1d09ab357675e428f3458f25ea355aa3fe4a0bdd"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T04",
+      "start_word_0based": 31,
+      "words": 50,
+      "text_sha256": "c134feeabd9f5c843a9766d9d90b0e7a2a6085eca1efa81d4483556570ca6d7e"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T05",
+      "start_word_0based": 48,
+      "words": 50,
+      "text_sha256": "41b18a27ae537c69cd84fc129de92813d7110a784faff4407e6049a9527af79b"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T06",
+      "start_word_0based": 7,
+      "words": 50,
+      "text_sha256": "39278ff7a2a218db1492f227e566040794eb16f000244fd0d2627d0f42b55c21"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T07",
+      "start_word_0based": 69,
+      "words": 50,
+      "text_sha256": "db321397be3bcde45e72fa47dbeeb858b3b7e11d91beeae8c7a4667e91030b67"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T08",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "e0eda0c4c779096ec86b028f190a009d78e89c1412c1d6a2191929b1bb1f2bc3"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T09",
+      "start_word_0based": 79,
+      "words": 50,
+      "text_sha256": "444f6ad791c217e416739323ba3d7c512bfae675adc86f3189b7c972a413fd6e"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T10",
+      "start_word_0based": 44,
+      "words": 50,
+      "text_sha256": "7ed33ca2253b356a2b9d9ed4200a3ea0011616f225933a79d768f4826200f3d2"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2007T11",
+      "start_word_0based": 63,
+      "words": 50,
+      "text_sha256": "a04d4d490c550d221812472a8a82a61906c7dcf55c5a92af31fc811386c109ab"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T01",
+      "start_word_0based": 6,
+      "words": 50,
+      "text_sha256": "f5dc70787b83fe50eca8126abbd78b71856a2a057e63a09ada67eddb20e5288f"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T02",
+      "start_word_0based": 6,
+      "words": 50,
+      "text_sha256": "6a83b216852278e36b0b8958a961c64b10505d016b97dca6c17fdb5943e0477a"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T03",
+      "start_word_0based": 32,
+      "words": 50,
+      "text_sha256": "1b84957e138e3861a8188ed39eea5b1c1542efd077c4f0e0b53c5f7b6314cbcf"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T04",
+      "start_word_0based": 96,
+      "words": 50,
+      "text_sha256": "d4dd232db0f9480c427c0057d22137ce15dc432e61bf4f3a42ca32381bc38c99"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T05",
+      "start_word_0based": 27,
+      "words": 50,
+      "text_sha256": "a24f7fd65e3f4e36bc551086843807cd5beb4f7f2bc2e43f4c65c83199e8ecc0"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T06",
+      "start_word_0based": 22,
+      "words": 50,
+      "text_sha256": "aac73657f30ceb7715b4008ed2c6254e286624536fc03aee850c8674d1d4a213"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T07",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "f627db3cf8b7c50b7ff5e43404a167b9cea694bcdf5e5871b1e57a6b08692bb0"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T08",
+      "start_word_0based": 43,
+      "words": 50,
+      "text_sha256": "c78770b68e37ba3a477a8ea9a0267285c6b44a85c0b6bcb4b6c2889a93f2536c"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T09",
+      "start_word_0based": 221,
+      "words": 50,
+      "text_sha256": "81c357ecd948d3f888eb08a7a9ed9ecb22a814e55133700d09fd0e5605036bd2"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2013T10",
+      "start_word_0based": 80,
+      "words": 50,
+      "text_sha256": "e4a9272f7e85c61fcbf1cb330eff20c57b5601d80df1d51c0a1cb6c0998ad1d5"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T01",
+      "start_word_0based": 181,
+      "words": 50,
+      "text_sha256": "14b5b0afbd05f6b0c6951601bd7ce83e7ab8f781235bf2304746a765caf71796"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T02",
+      "start_word_0based": 34,
+      "words": 50,
+      "text_sha256": "b8376a9dbdc49c44ff3717ceef16e297c90263a19f6fa96ebb6370acca065f81"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T03",
+      "start_word_0based": 229,
+      "words": 50,
+      "text_sha256": "88afeb9e4172675fc9cc1db526ea5f35eae12fd575da95f3d87b67dc8557a195"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T04",
+      "start_word_0based": 45,
+      "words": 50,
+      "text_sha256": "492aeaffae951e7cf9765f165ba4077aada87e153f2970488984e2fdae086ff8"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T05",
+      "start_word_0based": 8,
+      "words": 50,
+      "text_sha256": "8c172c69da0d46d9eb4ea61ab04a1c2ff0b5399037f323c0c064b56a2aac9361"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T06",
+      "start_word_0based": 151,
+      "words": 50,
+      "text_sha256": "603c8b87a5946251907e64ba796a827bac795ef8923847732f8dc22ae10706c9"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T07",
+      "start_word_0based": 70,
+      "words": 50,
+      "text_sha256": "a9f98a48c4e9468803d952d893c408cbaef495659a3c0e8ea36ade19f4d93420"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T08",
+      "start_word_0based": 97,
+      "words": 50,
+      "text_sha256": "4df3d70fa71cc66a7db87ddf178c09fde7d3c8e75e319e6c7baf0377aecd6fc4"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2017T09",
+      "start_word_0based": 122,
+      "words": 50,
+      "text_sha256": "af3a9328897013e8d23a0fe2ab5a2260fde77798f1c499b8e2e06ccf6eff78bb"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T01",
+      "start_word_0based": 11,
+      "words": 50,
+      "text_sha256": "3bb47810769540a275e77b5ab6fd5cff9690c1c3f1100ac5becdaa19d9e1ba01"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T02",
+      "start_word_0based": 65,
+      "words": 50,
+      "text_sha256": "5437a9de429852e3f1c084e81591edc1a71b4d653f7342a469a9f3f840496720"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T03",
+      "start_word_0based": 4,
+      "words": 50,
+      "text_sha256": "cb61da327832a001f83cb5279cfc8a15dcf625449f619d9290b1549831e12858"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T04",
+      "start_word_0based": 70,
+      "words": 50,
+      "text_sha256": "1ef3f50818db1827914b883f382cdaae70430d1aee8ab14be7245e9810430228"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T05",
+      "start_word_0based": 53,
+      "words": 50,
+      "text_sha256": "13c44d97e0695005c810994b41b385f5ba8c243da171d302c2a9d876091b87c0"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T06",
+      "start_word_0based": 69,
+      "words": 50,
+      "text_sha256": "ba89dcbafc7f336d7a85d81b73a82df8a4df76e1840d991267ccc0758952cc0a"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T07",
+      "start_word_0based": 71,
+      "words": 50,
+      "text_sha256": "c29ee068cb4578c9f18818adcd9e1418082c41bc5e9291ea12ebe8844f813792"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T08",
+      "start_word_0based": 15,
+      "words": 50,
+      "text_sha256": "46208f69c7f41e488f4d246213959caa1b4610335743dcf588b425c2b88d2d87"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T09",
+      "start_word_0based": 118,
+      "words": 50,
+      "text_sha256": "19e38f71d88e7a6281a58dd82edd0ff84335c9c000a6acfca75c026503bad9c0"
+    },
+    {
+      "seed": 73,
+      "song_id": "Q2023T10",
+      "start_word_0based": 117,
+      "words": 50,
+      "text_sha256": "1bb59c0ee9d3f13e4171c20f1059a93eb71fe0af2fc2802224b055b15a02b08e"
+    }
+  ],
+  "limitation": "Equal word count, not equal token count; contiguous fragments do not represent complete arcs."
+}

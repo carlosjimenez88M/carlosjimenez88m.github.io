@@ -1,0 +1,58 @@
+{
+  "schema": "qotsa-independent-three-pass-v1",
+  "requested": "Three successive independent read/critique/revise cycles",
+  "starting_sha256": "975145a0d795a5ef63aee9199d8133365512d158b3b94280247d3e51c5c2139e",
+  "passes": [
+    {
+      "pass": 1,
+      "reviewer": "qotsa_independent_pass_one",
+      "input_sha256": "975145a0d795a5ef63aee9199d8133365512d158b3b94280247d3e51c5c2139e",
+      "output_sha256": "27285d46089b43f42f8f80c9599a767b6bcca919193f60c80c3cd18d309ffd76",
+      "review_file": "independent-pass-1.es.md",
+      "implemented": [
+        "Adversarial passage on identity and worship after figurative rupture in Made to Parade",
+        "Counterresults for E5 and both lexical references; conclusion scoped to small/large",
+        "Historical antecedent Go With the Flow2002 and positive continuity of trace operations"
+      ],
+      "additional_api_calls": 0,
+      "map_correction": {
+        "added_node": "Q2023T05.P3b",
+        "source_lines": [
+          "Q2023T05L028",
+          "Q2023T05L029",
+          "Q2023T05L030"
+        ],
+        "current_nodes": 41,
+        "current_edges": 33
+      }
+    },
+    {
+      "pass": 2,
+      "reviewer": "qotsa_independent_pass_two",
+      "input_sha256": "27285d46089b43f42f8f80c9599a767b6bcca919193f60c80c3cd18d309ffd76",
+      "output_sha256": "0973550d0c3098baf5d6eddfffeb8e5836bd9dc494e85ed603d3867604e062b5",
+      "review_file": "independent-pass-2.es.md",
+      "implemented": [
+        "Fortress as explicit shared-case bridge from literary roles/condition to measured comparison",
+        "Relative differentiation in all12 small/large configurations, with exact early/late large example",
+        "Removed duplicated Fortress result from persistence paragraph"
+      ],
+      "additional_api_calls": 0
+    },
+    {
+      "pass": 3,
+      "reviewer": "qotsa_independent_pass_three",
+      "input_sha256": "0973550d0c3098baf5d6eddfffeb8e5836bd9dc494e85ed603d3867604e062b5",
+      "output_sha256": "2c544aa68748203703c419d2d925733432b1ecad9daac75eed7d1d2be379ac8c",
+      "review_file": "independent-pass-3.es.md",
+      "implemented": [
+        "Positive explicit statement of the localized historical evolution in conclusions",
+        "Figure caption starts from zero-line and same-window return comparison",
+        "Clarified that geometric percentages refer to planes from the two wording sets"
+      ],
+      "additional_api_calls": 0
+    }
+  ],
+  "additional_api_calls": 0,
+  "complete": true
+}

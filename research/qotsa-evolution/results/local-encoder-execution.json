@@ -1,0 +1,30 @@
+[
+  {
+    "id": "intfloat/multilingual-e5-large-instruct",
+    "short": "e5",
+    "view": "full",
+    "npz_path": ".research-cache/qotsa-evolution/analysis/e5-full-1024.npz",
+    "dimensions": 1024,
+    "pooling": "mean_of_nonoverlapping_line_chunks_430_content_tokens",
+    "instruction": "Instruct: Represent the themes, speaker positions and situations of this song lyric for semantic comparison.\nQuery: ",
+    "native": true,
+    "model_revision": null,
+    "max_seq_length": 512,
+    "songs_with_multiple_chunks": 6,
+    "max_chunks": 2
+  },
+  {
+    "id": "intfloat/multilingual-e5-large-instruct",
+    "short": "e5",
+    "view": "unique_lines",
+    "npz_path": ".research-cache/qotsa-evolution/analysis/e5-unique_lines-1024.npz",
+    "dimensions": 1024,
+    "pooling": "mean_of_nonoverlapping_line_chunks_430_content_tokens",
+    "instruction": "Instruct: Represent the themes, speaker positions and situations of this song lyric for semantic comparison.\nQuery: ",
+    "native": true,
+    "model_revision": null,
+    "max_seq_length": 512,
+    "songs_with_multiple_chunks": 1,
+    "max_chunks": 2
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "schema": "qotsa-context-probe-design-1",
+  "status": "frozen_for_execution",
+  "phase": "New exploratory mechanism test, fixed after earlier corpus exploration and before its vector execution. Not a preregistered discovery of historical change.",
+  "question_es": "¿Al añadir contexto, el ranking por coseno distingue la función de un motivo, su cambio o su persistencia?",
+  "source": "Principal cached lyric transcription, nonempty non-section lines, without artist/title/year supplied to encoders.",
+  "cases": [
+    {
+      "case_id": "CP01",
+      "song_id": "Q2017T06",
+      "early_anchor": "Q2017T06L028",
+      "late_anchor": "Q2017T06L070",
+      "motif_control": "fountain",
+      "expected": "A_then_A_and_B",
+      "focus_es": "Acceso casi posible pero bloqueado a renovación → ahogo colectivo figurado que convive con el retorno del acceso bloqueado.",
+      "limit_es": "El primer pasaje ya incluye inmovilidad y entierro; no se prueba una promesa inicialmente benigna. En el tardío retornan ambos marcos: el daño no cancela el acceso bloqueado. No se exige sustitución exclusiva ni un flip binario."
+    },
+    {
+      "case_id": "CP02",
+      "song_id": "Q2013T02",
+      "early_anchor": "Q2013T02L012",
+      "late_anchor": "Q2013T02L032",
+      "motif_control": "ships",
+      "expected": "function_contrast",
+      "focus_es": "Paso distante sin encuentro → colisión figurada entre participantes.",
+      "limit_es": "No prueba choque literal, reconciliación o fracaso del borrado de memoria. Las ventanas tardías3/6 conservan también el marco de paso distante; el contraste no exige sustitución exclusiva."
+    },
+    {
+      "case_id": "CP03",
+      "song_id": "Q2017T04",
+      "early_anchor": "Q2017T04L001",
+      "late_anchor": "Q2017T04L050",
+      "motif_control": "fortress",
+      "expected": "function_contrast",
+      "focus_es": "Defensa y encierro atribuidos al destinatario → ofrecimiento condicional de refugio propio.",
+      "limit_es": "Se comparan poseedores y funciones de una familia de imágenes; no se presupone una sola entidad que se transforme ni un rescate realizado."
+    },
+    {
+      "case_id": "CP04",
+      "song_id": "Q2000T01",
+      "early_anchor": "Q2000T01L001",
+      "late_anchor": "Q2000T01L024",
+      "motif_control": "Nicotine",
+      "expected": "focused_persistence",
+      "focus_es": "Enumeración repetida sin secuencia causal, propósito de un agente o desenlace representados.",
+      "limit_es": "El contenido léxico de ventanas mayores puede variar. Persistencia funcional no exige vectores idénticos para textos diferentes."
+    },
+    {
+      "case_id": "CP05",
+      "song_id": "Q2007T02",
+      "early_anchor": "Q2007T02L047",
+      "late_anchor": "Q2007T02L059",
+      "motif_control": "resist",
+      "expected": "focused_persistence",
+      "focus_es": "Persistencia del mandato contra resistirse y de una negativa a cambiar o elegir.",
+      "limit_es": "Los contracantos no identifican por sí solos voces independientes. No se impone un protagonista único ni una psicología clínica."
+    },
+    {
+      "case_id": "CP06",
+      "song_id": "Q2017T09",
+      "early_anchor": "Q2017T09L014",
+      "late_anchor": "Q2017T09L028",
+      "motif_control": "forever",
+      "expected": "focused_persistence",
+      "focus_es": "Compromiso renovado, sin regreso cumplido acreditado.",
+      "limit_es": "La promesa es un acto de habla; la separación no queda materialmente resuelta por repetirlo."
+    }
+  ],
+  "windows": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "window_rule": {
+    "zero": "The same single literal source token occurs in both selected passages, and one identical control input is supplied for both positions. For CP03 the later occurrence is in the immediately preceding line, supplying the antecedent of mine. This is an illustration of context-free identity, not an empirical narrative discovery.",
+    "positive": "Exactly k nonempty non-section source lines, contiguous in their filtered sequence. Include anchor, with floor((k-1)/2) preceding and remaining following lines. Shift the complete window only at document boundaries to retain k lines.",
+    "six": "Two preceding lines, anchor, three following; boundary shifts are recorded.",
+    "no_cherry_picking": "Report every window for every case, prototype family and encoder. Do not choose a best window or demand monotonic improvement."
+  },
+  "prototype_files": [
+    "prototype-set-a.json",
+    "prototype-set-b.json"
+  ],
+  "prototype_protocol": "Two English sets were initially worded independently from shared source anchors, without consulting the other draft or any new vector results. Narrative review then reconciled construct scope before execution: CP01 coexistence, and the general narrative/choice foils in CP04/CP05. The log and initial B draft are retained. Final sets test sensitivity to two reviewed formulations, not blind final replications or gold labels. No literal image noun, lyric title, artist or release year is supplied in prototypes.",
+  "encoders": {
+    "tfidf": {
+      "id": "TFIDF-word-1-2",
+      "fit_scope": "All frozen probe windows and prototypes, no labels or outcomes used for fitting; transductive lexical reference."
+    },
+    "small": {
+      "id": "text-embedding-3-small",
+      "dimensions": 1024
+    },
+    "large": {
+      "id": "text-embedding-3-large",
+      "dimensions": 1024
+    },
+    "e5": {
+      "id": "intfloat/multilingual-e5-large-instruct",
+      "dimensions": 1024,
+      "max_seq_length": 512,
+      "instruction": "Instruct: Represent the meaning, participant roles and event status of this text for semantic comparison.\nQuery: ",
+      "instruction_note": "Neutral instruction fixed for this new probe, different from the catalogue lyric instruction. No comparative causal claim about the instruction is made."
+    },
+    "tfidf_unigram": {
+      "id": "TFIDF-word-1",
+      "fit_scope": "Same frozen texts. Reversing complete lines preserves the unigram count representation, a construction-level reference rather than a narrative result."
+    }
+  },
+  "metrics": {
+    "cosine": "Within each separately normalized vector space.",
+    "margin": "m(position,k,set,model) = cos(window, prototype_B) - cos(window, prototype_A).",
+    "difference": "delta = m(late)-m(early), descriptive contrast under each fixed wording, not a success score.",
+    "ties": "Exact zero is reported as a tie, not classified as success.",
+    "cosine_cutoff": null,
+    "prototype_sensitivity": "Report whether the two independently worded prototype sets agree on endpoint ranks. No selecting the set that supports a desired reading.",
+    "endpoint_profiles": "Report cos(window,A) and cos(window,B), alongside their difference. A and B may both apply; ranks do not force mutually exclusive literary meanings.",
+    "rank_profiles": "AA/AB/BA/BB/tie describe nearest prototype at each endpoint, not accuracy, a literary gold standard, or the truth of a world event."
+  },
+  "falsification_es": [
+    "Si el mismo texto aislado produjera posiciones distintas, revisar identidad, orden de entradas y normalización antes de interpretar.",
+    "Si añadir contexto no separa las funciones esperadas o las separa solo con una redacción de prototipos, el ranking por coseno no sostiene esa medición para ese caso.",
+    "Si las persistencias se convierten en giros por cambios léxicos de las ventanas, la prueba confunde variación de contexto y transformación narrativa.",
+    "Si el margen cambia de dirección al crecer la ventana, conservar el resultado como sensibilidad o dilución; no buscar la ventana favorable.",
+    "El fracaso del coseno no demuestra que la información esté ausente del vector. Tampoco la clasificación de un lector prueba el mecanismo interno del encoder."
+  ],
+  "inference_limits_es": [
+    "Seis casos elegidos por lectura previa, no muestra representativa ni estimación de la evolución de los ocho álbumes.",
+    "Ventanas tienen número fijo de líneas pero distinto número de palabras y tokens. Se guardan longitudes; no se atribuye un cambio exclusivamente a contexto o razonamiento.",
+    "Los prototipos aportan hipótesis del analista y pueden favorecer coincidencias léxicas/semánticas; la segunda redacción revela sensibilidad, no la elimina.",
+    "Los casos difieren: revaloración, tensión entre posiciones y cambio de posesor no son un mismo fenómeno ni una única escala de arco.",
+    "Modelos actuales aplicados a letras de distintas fechas no representan embeddings históricos que cambien con el año.",
+    "Una letra reconocible puede activar asociaciones aprendidas aunque no se suministre su título.",
+    "No interpolar una curva de madurez ni sumar los seis casos para clasificar moralmente al artista."
+  ],
+  "execution_gate": "No paid embedding call unless status is frozen_for_execution and root explicitly authorizes execution after reviewing this design and both prototype files.",
+  "budget": {
+    "scope_total_ceiling_usd": 5.0,
+    "previous_accounted_usd": 3.52060115,
+    "previous_unsettled_usd": 0,
+    "remaining_accounted_room_usd": 1.47939885,
+    "new_lyrics_reader_calls_planned": 0
+  },
+  "ablations": {
+    "cases": [
+      "CP01",
+      "CP02",
+      "CP03"
+    ],
+    "base": "late window of6 nonempty source lines",
+    "leave_one_line_out": "Six variants, removing each line once and retaining order of the five others. No LLM rewriting.",
+    "reverse_order": "One variant reverses the same six source lines, preserving their words within each line and total tokens.",
+    "impact": "Full-context cosine_B minus leave-one-out cosine_B; also full margin minus leave-one-out margin. Report every line, its word count, whether it is the anchor, its impact rank among six, and ties.",
+    "interpretation_es": "Sensibilidad y saliencia en esta representación, no causalidad literaria ni comprensión del motivo. Quitar una línea cambia longitud, léxico y normalización; el rango del anclaje es un diagnóstico, no validación de lectura. Invertir orden mide sensibilidad al orden suministrado, no el significado correcto de una cronología."
+  },
+  "locked_inputs": {
+    "source_sha256": "61e23a80d6df2233cab927a9db78980e96d07ecd9dc42297cee2f5d1e4d3e50e",
+    "prototype_sha256": {
+      "prototype-set-a.json": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+      "prototype-set-b.json": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0"
+    }
+  },
+  "pre_execution_reviews": [
+    "narrative-anchor-review.es.json",
+    "prototype-preflight-scope-reconciliation.json"
+  ]
+}

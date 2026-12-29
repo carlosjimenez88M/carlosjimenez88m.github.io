@@ -1,0 +1,52 @@
+{
+  "schema": "qotsa-subtopic-figures-v1",
+  "n_main_figures": 4,
+  "n_mobile_variants": 4,
+  "inputs": [
+    {
+      "file": "results/subtopic-close-readings.es.json",
+      "sha256": "8b470325f389e8b5c647b968bc0f5c97235c53e6460f019a277a993b1cad663b"
+    },
+    {
+      "file": "results/subtopic-analysis.json",
+      "sha256": "48f3047294a7a6b0612b20cf8b2972c48f3837f04d92f0fca123ae37e31f2c67"
+    },
+    {
+      "file": "results/subtopic-method-audit.es.json",
+      "sha256": "ecf5fb717a5594a5ed4784368227b6ef8d0275eb5a27f8e275f240877ccdd0f7"
+    },
+    {
+      "file": "results/songs.json",
+      "sha256": "cd661eb2fcf57cacd8c88d95f147a3aa1ff148edaeb74ad1363ed4b576a26ad8"
+    },
+    {
+      "file": "subtopic-rubric.json",
+      "sha256": "c04d78594c501f6b606de7d4a1afac5824f622dbf8854a529f3d0fb19f8bc675"
+    },
+    {
+      "file": "albums.json",
+      "sha256": "480b84ee8b0cc0ea61ea7e8369dd0d1fc8e1064429669fd4d91e07fb5d394557"
+    },
+    {
+      "file": "subtopic_story_figures.py",
+      "sha256": "c208f6f5fd606e896cb388c99af619205fd964b054ea9803d73266406a884ece"
+    }
+  ],
+  "warning_es": "Los casos editoriales y el censo de lecturas son unidades distintas; no se derivan frecuencias de los primeros.",
+  "address_validation": {
+    "references": 86,
+    "unique_references": 73,
+    "validation": "catalogue_ids_years_albums_and_prepared_addresses_only",
+    "line_id_index_sha256": "068f16ba0f09206f840851835101a5d048d8d7507ebce217a0195a9fe5977805"
+  },
+  "artifacts": [
+    "subtopic-evolution-map.svg",
+    "subtopic-evolution-map-mobile.svg",
+    "subtopic-close-comparisons.svg",
+    "subtopic-close-comparisons-mobile.svg",
+    "subtopic-prevalence.svg",
+    "subtopic-prevalence-mobile.svg",
+    "subtopic-remedy-audit.svg",
+    "subtopic-remedy-audit-mobile.svg"
+  ]
+}

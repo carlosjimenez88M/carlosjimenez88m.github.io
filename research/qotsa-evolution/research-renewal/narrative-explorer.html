@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Lo que vuelve y lo que cambia · laboratorio QOTSA</title>
+  <link rel="stylesheet" href="narrative-explorer.css">
+  <script src="narrative-explorer.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Laboratorio de lectura · resultados guardados</p>
+    <h1>¿Qué cambia cuando vuelve una imagen?</h1>
+    <p class="intro">Mantén el caso. Cambia el contexto y observa qué comparación cambia con él. El encoder calcula afinidades; la lectura decide qué relación merece contrastarse.</p>
+  </header>
+  <p id="load-status" role="status">Cargando el experimento guardado…</p>
+  <div id="experiment" hidden>
+    <section class="controls" aria-label="Condiciones del experimento">
+      <label class="case-control">Canción<select id="case" aria-label="Canción"></select></label>
+      <label>Representación<select id="encoder" aria-label="Representación"></select></label>
+      <label>Descripciones<select id="wording" aria-label="Descripciones"><option value="A">Redacción I</option><option value="B">Redacción II</option></select></label>
+      <label>Contexto<select id="window" aria-label="Contexto"><option value="0">Palabra aislada</option><option value="1">1 línea</option><option value="3">3 líneas</option><option value="6" selected>6 líneas</option></select></label>
+    </section>
+    <section class="reading" aria-labelledby="case-question">
+      <h2 id="case-question"></h2>
+      <div class="source-story">
+        <div><span class="position early">Primer pasaje</span><p id="early-reading"></p><code id="early-anchor"></code></div>
+        <span class="story-arrow" aria-hidden="true">→</span>
+        <div><span class="position late">Retorno</span><p id="late-reading"></p><code id="late-anchor"></code></div>
+      </div>
+      <p id="reading-limit" class="qualification"></p>
+    </section>
+    <section class="profiles" aria-label="Descripciones que se comparan con los extractos">
+      <div><span class="profile-badge">A</span><h3 id="label-A"></h3><details><summary>Descripción codificada en inglés</summary><p id="prototype-A" lang="en"></p></details></div>
+      <div><span class="profile-badge">B</span><h3 id="label-B"></h3><details><summary>Descripción codificada en inglés</summary><p id="prototype-B" lang="en"></p></details></div>
+    </section>
+    <p class="encoding-rule"><strong>Cada ventana se vuelve a codificar.</strong> No promediamos sus vectores de una línea para producir los de tres o seis. Las descripciones A y B se codifican por separado.</p>
+    <p class="chart-key"><span class="early">● Primer pasaje</span> &nbsp; <span class="late">● Retorno</span> &nbsp; Puntos tenues: las otras ventanas del mismo caso.</p>
+    <section class="charts" aria-label="Mediciones de afinidad">
+      <div class="chart-card"><h2>1. Dos afinidades, un pasaje</h2><p>Las coordenadas son cosenos con A y B. La flecha conecta primer pasaje y retorno; este plano no es una proyección del espacio de embeddings.</p><div id="affinity-plot"></div></div>
+      <div class="chart-card"><h2>2. ¿Qué ocurre al ampliar?</h2><p>El eje horizontal cambia la entrada al modelo: palabra, una, tres o seis líneas. No representa tiempo de la historia.</p><div id="context-plot"></div></div>
+    </section>
+    <p id="numeric-reading" class="numeric-reading" aria-live="polite"></p>
+    <p class="measure-limit">Un margen B−A ordena estas dos descripciones; no mide probabilidad, verdad o proporción de significado. A y B pueden coexistir. Las escalas de los encoders no están calibradas entre sí.</p>
+    <details class="inspection" id="ablation-panel">
+      <summary>3. Retirar una línea: ¿qué comparación pierde más?</summary>
+      <p>Siempre se parte del retorno de seis líneas y se retira una sola, conservando las otras cinco. Cambian palabras, longitud y normalización; no se mide atención ni causalidad neuronal.</p>
+      <label class="inline-control">Mostrar impacto en<select id="ablation-metric"><option value="impact_margin">Contraste B−A</option><option value="impact_cos_B">Afinidad con B</option></select></label>
+      <div id="ablation-plot"></div><div id="line-guide"></div>
+    </details>
+    <details class="inspection" id="reader-panel">
+      <summary>4. Otro instrumento: lo que juzgan GPT y Claude</summary>
+      <p>Estos lectores recibieron los extractos y las descripciones, <strong>no los vectores</strong>. Se les permitió apoyar ambos perfiles. La existencia de una cita no acredita por sí sola la interpretación.</p>
+      <div id="reader-results"></div>
+    </details>
+    <details class="inspection">
+      <summary>Entradas, límites y procedencia</summary>
+      <p id="model-id"></p><p id="window-ids"></p>
+      <p>Estos seis casos fueron elegidos por lectura previa: tres diferencias y tres persistencias. Los dos juegos de descripciones se revisaron antes de esta medición. Son contrastes de sensibilidad, no réplicas ciegas ni etiquetas de verdad.</p>
+      <p>Se conservaron todos los modelos, tamaños, descripciones y eliminaciones. Las paráfrasis visibles orientan la inspección; no fueron entradas del encoder. No se muestran letras completas.</p>
+      <p><a href="narrative-explorer.json">Datos de esta vista</a> · <a href="../metodos.html" target="_top">Métodos completos</a></p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,648 @@
+{
+  "study": {
+    "songs": 54,
+    "lyrical_songs": 53,
+    "blocks": 369,
+    "unique_blocks": 363,
+    "repeat_occurrences": 6,
+    "albums": [
+      {
+        "id": "beatles1964",
+        "title": "A Hard Day's Night",
+        "artist": "The Beatles",
+        "year": 1964
+      },
+      {
+        "id": "beatles1969",
+        "title": "Abbey Road",
+        "artist": "The Beatles",
+        "year": 1969
+      },
+      {
+        "id": "metallica1986",
+        "title": "Master of Puppets",
+        "artist": "Metallica",
+        "year": 1986
+      },
+      {
+        "id": "maluma2019",
+        "title": "11:11",
+        "artist": "Maluma",
+        "year": 2019
+      }
+    ]
+  },
+  "annotation_validation": {
+    "openai": {
+      "n": 53,
+      "valid": 49,
+      "invalid": 4,
+      "error_types": {
+        "invalid_stance": 2,
+        "motif_label": 1,
+        "step_count": 1
+      }
+    },
+    "anthropic": {
+      "n": 53,
+      "valid": 42,
+      "invalid": 11,
+      "error_types": {
+        "invalid_support_ids": 6,
+        "motif_label": 5,
+        "step_count": 2
+      }
+    }
+  },
+  "provider_agreement": {
+    "arc": {
+      "n_songs": 53,
+      "agree": 39,
+      "rate": 0.7358490566037735,
+      "ineligible_pairs": 0
+    },
+    "stance": {
+      "n_songs": 51,
+      "agree": 21,
+      "rate": 0.4117647058823529,
+      "ineligible_pairs": 2
+    },
+    "voice": {
+      "n_songs": 53,
+      "agree": 37,
+      "rate": 0.6981132075471698,
+      "ineligible_pairs": 0
+    }
+  },
+  "album_song_internal_arc_labels": [
+    {
+      "album_id": "beatles1964",
+      "title": "A Hard Day's Night",
+      "artist": "The Beatles",
+      "year": 1964,
+      "tracks": 13,
+      "lyrical_tracks": 13,
+      "arc_labels_within_songs": {
+        "openai": {
+          "contrast": 1,
+          "qualification": 2,
+          "repetition": 10
+        },
+        "anthropic": {
+          "qualification": 1,
+          "repetition": 12
+        }
+      }
+    },
+    {
+      "album_id": "beatles1969",
+      "title": "Abbey Road",
+      "artist": "The Beatles",
+      "year": 1969,
+      "tracks": 17,
+      "lyrical_tracks": 17,
+      "arc_labels_within_songs": {
+        "openai": {
+          "qualification": 1,
+          "repetition": 13,
+          "turn": 1,
+          "unresolved": 2
+        },
+        "anthropic": {
+          "repetition": 16,
+          "turn": 1
+        }
+      }
+    },
+    {
+      "album_id": "metallica1986",
+      "title": "Master of Puppets",
+      "artist": "Metallica",
+      "year": 1986,
+      "tracks": 8,
+      "lyrical_tracks": 7,
+      "arc_labels_within_songs": {
+        "openai": {
+          "contrast": 3,
+          "repetition": 4
+        },
+        "anthropic": {
+          "contrast": 1,
+          "repetition": 5,
+          "turn": 1
+        }
+      }
+    },
+    {
+      "album_id": "maluma2019",
+      "title": "11:11",
+      "artist": "Maluma",
+      "year": 2019,
+      "tracks": 16,
+      "lyrical_tracks": 16,
+      "arc_labels_within_songs": {
+        "openai": {
+          "contrast": 3,
+          "qualification": 2,
+          "repetition": 11
+        },
+        "anthropic": {
+          "contrast": 1,
+          "repetition": 14,
+          "unresolved": 1
+        }
+      }
+    }
+  ],
+  "rag": {
+    "responses": 48,
+    "policy_conditions": 24,
+    "provider_results": {
+      "openai": {
+        "n": 24,
+        "parseable": 24,
+        "unparsed": 0,
+        "with_citations": 24,
+        "citations_present_in_exposure": 24,
+        "out_of_contract_relation": 1
+      },
+      "anthropic": {
+        "n": 24,
+        "parseable": 11,
+        "unparsed": 13,
+        "with_citations": 11,
+        "citations_present_in_exposure": 11,
+        "out_of_contract_relation": 0
+      }
+    },
+    "paired_parseable_conditions": 11,
+    "relation_agreement": {
+      "agree": 3,
+      "n": 11
+    },
+    "continuity_agreement": {
+      "agree": 5,
+      "n": 11
+    },
+    "policies": {
+      "bm25": {
+        "n_conditions": 8,
+        "expanded": 0,
+        "mean_context_bytes": 890.75,
+        "mean_context_budget_bytes": 900.0
+      },
+      "dense": {
+        "n_conditions": 8,
+        "expanded": 0,
+        "mean_context_bytes": 886.75,
+        "mean_context_budget_bytes": 900.0
+      },
+      "ordered_rag": {
+        "n_conditions": 8,
+        "expanded": 7,
+        "mean_context_bytes": 1274.5,
+        "mean_context_budget_bytes": 1337.5
+      }
+    },
+    "focus_track_retrieval": {
+      "track": "And I Love Her",
+      "position": 5,
+      "contexts": 6,
+      "retrieved_contexts": 1,
+      "by_question": {
+        "motif_change": 0,
+        "single_voice_counterevidence": 1
+      }
+    },
+    "cross_track_candidate_claims": 25
+  },
+  "harness": [
+    {
+      "provider": "openai",
+      "split": "dev",
+      "policy": "full",
+      "n": 8,
+      "relation_accuracy": 1.0,
+      "speaker_accuracy": 1.0,
+      "sufficient_accuracy": 1.0,
+      "earlier_stance_accuracy": 1.0,
+      "later_stance_accuracy": 0.875,
+      "required_address_complete": 1.0
+    },
+    {
+      "provider": "openai",
+      "split": "dev",
+      "policy": "dense",
+      "n": 8,
+      "relation_accuracy": 0.5,
+      "speaker_accuracy": 0.75,
+      "sufficient_accuracy": 0.75,
+      "earlier_stance_accuracy": 0.75,
+      "later_stance_accuracy": 0.5,
+      "required_address_complete": 0.625
+    },
+    {
+      "provider": "openai",
+      "split": "test",
+      "policy": "full",
+      "n": 8,
+      "relation_accuracy": 0.625,
+      "speaker_accuracy": 0.875,
+      "sufficient_accuracy": 0.75,
+      "earlier_stance_accuracy": 0.875,
+      "later_stance_accuracy": 0.875,
+      "required_address_complete": 0.875
+    },
+    {
+      "provider": "openai",
+      "split": "test",
+      "policy": "dense",
+      "n": 8,
+      "relation_accuracy": 0.625,
+      "speaker_accuracy": 1.0,
+      "sufficient_accuracy": 0.625,
+      "earlier_stance_accuracy": 1.0,
+      "later_stance_accuracy": 1.0,
+      "required_address_complete": 0.625
+    },
+    {
+      "provider": "anthropic",
+      "split": "dev",
+      "policy": "full",
+      "n": 8,
+      "relation_accuracy": 1.0,
+      "speaker_accuracy": 1.0,
+      "sufficient_accuracy": 1.0,
+      "earlier_stance_accuracy": 1.0,
+      "later_stance_accuracy": 1.0,
+      "required_address_complete": 1.0
+    },
+    {
+      "provider": "anthropic",
+      "split": "dev",
+      "policy": "dense",
+      "n": 8,
+      "relation_accuracy": 0.625,
+      "speaker_accuracy": 0.625,
+      "sufficient_accuracy": 0.625,
+      "earlier_stance_accuracy": 0.625,
+      "later_stance_accuracy": 0.625,
+      "required_address_complete": 0.625
+    },
+    {
+      "provider": "anthropic",
+      "split": "test",
+      "policy": "full",
+      "n": 8,
+      "relation_accuracy": 1.0,
+      "speaker_accuracy": 1.0,
+      "sufficient_accuracy": 1.0,
+      "earlier_stance_accuracy": 1.0,
+      "later_stance_accuracy": 1.0,
+      "required_address_complete": 1.0
+    },
+    {
+      "provider": "anthropic",
+      "split": "test",
+      "policy": "dense",
+      "n": 8,
+      "relation_accuracy": 0.625,
+      "speaker_accuracy": 1.0,
+      "sufficient_accuracy": 0.625,
+      "earlier_stance_accuracy": 1.0,
+      "later_stance_accuracy": 1.0,
+      "required_address_complete": 0.625
+    }
+  ],
+  "recognition_probe": {
+    "openai": {
+      "n": 8,
+      "exact_identifications": 5,
+      "wrong_or_unknown": 3
+    },
+    "anthropic": {
+      "n": 8,
+      "exact_identifications": 6,
+      "wrong_or_unknown": 2
+    }
+  },
+  "embeddings": {
+    "small": {
+      "dimensions": 1024,
+      "embedded_unique_blocks": 363,
+      "pc1": 0.10498141497373581,
+      "pc2": 0.04883800819516182,
+      "pc3": 0.030021950602531433,
+      "first_2_cumulative": 0.15381942689418793,
+      "first_3_cumulative": 0.18384137749671936,
+      "first_10_cumulative": 0.3289175033569336
+    },
+    "large": {
+      "dimensions": 1024,
+      "embedded_unique_blocks": 363,
+      "pc1": 0.11674810200929642,
+      "pc2": 0.05602253973484039,
+      "pc3": 0.03351924940943718,
+      "first_2_cumulative": 0.1727706491947174,
+      "first_3_cumulative": 0.20628990232944489,
+      "first_10_cumulative": 0.35262465476989746
+    },
+    "cross_model": {
+      "pairwise_cosine_spearman": 0.8940450859968214,
+      "mean_neighbor_overlap_at_10": 0.6672176308539944,
+      "album_neighborhoods": {
+        "small": {
+          "same_album_neighbor_rate_at_10": 0.8542699724517907,
+          "random_expected_rate": 0.30057988219716
+        },
+        "large": {
+          "same_album_neighbor_rate_at_10": 0.8892561983471073,
+          "random_expected_rate": 0.30057988219716
+        }
+      }
+    },
+    "anchor_song": "And I Love Her",
+    "anchor_neighbors": {
+      "small": {
+        "beatles1969": [
+          {
+            "song_id": "S015",
+            "position": 2,
+            "title": "Something",
+            "similarity": 0.6508864017187099,
+            "block_id": "S015:B002"
+          },
+          {
+            "song_id": "S021",
+            "position": 8,
+            "title": "Because",
+            "similarity": 0.6259971044345254,
+            "block_id": "S021:B002"
+          },
+          {
+            "song_id": "S029",
+            "position": 16,
+            "title": "The End",
+            "similarity": 0.5809505212903732,
+            "block_id": "S029:B003"
+          },
+          {
+            "song_id": "S030",
+            "position": 17,
+            "title": "Her Majesty",
+            "similarity": 0.5093080261641025,
+            "block_id": "S030:B001"
+          },
+          {
+            "song_id": "S027",
+            "position": 14,
+            "title": "Golden Slumbers",
+            "similarity": 0.5010669020805254,
+            "block_id": "S027:B002"
+          }
+        ],
+        "metallica1986": [
+          {
+            "song_id": "S032",
+            "position": 2,
+            "title": "Master of Puppets",
+            "similarity": 0.5075690760031943,
+            "block_id": "S032:B001"
+          },
+          {
+            "song_id": "S034",
+            "position": 4,
+            "title": "Welcome Home (Sanitarium)",
+            "similarity": 0.4815331391840351,
+            "block_id": "S034:B001"
+          },
+          {
+            "song_id": "S038",
+            "position": 8,
+            "title": "Damage, Inc.",
+            "similarity": 0.44527144117277984,
+            "block_id": "S038:B006"
+          },
+          {
+            "song_id": "S036",
+            "position": 6,
+            "title": "Leper Messiah",
+            "similarity": 0.4299931155349458,
+            "block_id": "S036:B002"
+          },
+          {
+            "song_id": "S035",
+            "position": 5,
+            "title": "Disposable Heroes",
+            "similarity": 0.4235475729031675,
+            "block_id": "S035:B009"
+          }
+        ],
+        "maluma2019": [
+          {
+            "song_id": "S044",
+            "position": 6,
+            "title": "Me Enamoré de Ti",
+            "similarity": 0.544019325702148,
+            "block_id": "S044:B008"
+          },
+          {
+            "song_id": "S049",
+            "position": 11,
+            "title": "Te Quiero",
+            "similarity": 0.49620492671130045,
+            "block_id": "S049:B012"
+          },
+          {
+            "song_id": "S042",
+            "position": 4,
+            "title": "Dispuesto",
+            "similarity": 0.492220504465841,
+            "block_id": "S042:B007"
+          },
+          {
+            "song_id": "S047",
+            "position": 9,
+            "title": "Dinero Tiene Cualquiera",
+            "similarity": 0.47794092934642407,
+            "block_id": "S047:B006"
+          },
+          {
+            "song_id": "S051",
+            "position": 13,
+            "title": "Tu Vecina",
+            "similarity": 0.45977376231608624,
+            "block_id": "S051:B005"
+          }
+        ]
+      },
+      "large": {
+        "beatles1969": [
+          {
+            "song_id": "S015",
+            "position": 2,
+            "title": "Something",
+            "similarity": 0.677520374151033,
+            "block_id": "S015:B002"
+          },
+          {
+            "song_id": "S021",
+            "position": 8,
+            "title": "Because",
+            "similarity": 0.644580266768227,
+            "block_id": "S021:B002"
+          },
+          {
+            "song_id": "S027",
+            "position": 14,
+            "title": "Golden Slumbers",
+            "similarity": 0.5844470365945349,
+            "block_id": "S027:B002"
+          },
+          {
+            "song_id": "S017",
+            "position": 4,
+            "title": "Oh! Darling",
+            "similarity": 0.5675408176762926,
+            "block_id": "S017:B001"
+          },
+          {
+            "song_id": "S029",
+            "position": 16,
+            "title": "The End",
+            "similarity": 0.5664337236302345,
+            "block_id": "S029:B003"
+          }
+        ],
+        "metallica1986": [
+          {
+            "song_id": "S034",
+            "position": 4,
+            "title": "Welcome Home (Sanitarium)",
+            "similarity": 0.4735813471257455,
+            "block_id": "S034:B001"
+          },
+          {
+            "song_id": "S032",
+            "position": 2,
+            "title": "Master of Puppets",
+            "similarity": 0.44403517554366156,
+            "block_id": "S032:B001"
+          },
+          {
+            "song_id": "S035",
+            "position": 5,
+            "title": "Disposable Heroes",
+            "similarity": 0.3892247844534839,
+            "block_id": "S035:B008"
+          },
+          {
+            "song_id": "S036",
+            "position": 6,
+            "title": "Leper Messiah",
+            "similarity": 0.3767418851354973,
+            "block_id": "S036:B005"
+          },
+          {
+            "song_id": "S038",
+            "position": 8,
+            "title": "Damage, Inc.",
+            "similarity": 0.3471272285869431,
+            "block_id": "S038:B006"
+          }
+        ],
+        "maluma2019": [
+          {
+            "song_id": "S044",
+            "position": 6,
+            "title": "Me Enamoré de Ti",
+            "similarity": 0.5134778376801262,
+            "block_id": "S044:B008"
+          },
+          {
+            "song_id": "S047",
+            "position": 9,
+            "title": "Dinero Tiene Cualquiera",
+            "similarity": 0.46823657530970386,
+            "block_id": "S047:B007"
+          },
+          {
+            "song_id": "S042",
+            "position": 4,
+            "title": "Dispuesto",
+            "similarity": 0.45056478112485443,
+            "block_id": "S042:B007"
+          },
+          {
+            "song_id": "S045",
+            "position": 7,
+            "title": "Extrañándote",
+            "similarity": 0.43606172659993414,
+            "block_id": "S045:B003"
+          },
+          {
+            "song_id": "S051",
+            "position": 13,
+            "title": "Tu Vecina",
+            "similarity": 0.4335106295351171,
+            "block_id": "S051:B007"
+          }
+        ]
+      }
+    }
+  },
+  "api_usage": {
+    "gpt-5.4-mini": {
+      "requests": 118,
+      "settled": 117,
+      "rejected": 0,
+      "not_transmitted": 1,
+      "unknown": 0,
+      "estimated_cost_usd": 0.14427824999999986
+    },
+    "gemini-2.5-flash": {
+      "requests": 2,
+      "settled": 0,
+      "rejected": 1,
+      "not_transmitted": 1,
+      "unknown": 0,
+      "estimated_cost_usd": 0.0
+    },
+    "claude-haiku-4-5-20251001": {
+      "requests": 117,
+      "settled": 117,
+      "rejected": 0,
+      "not_transmitted": 0,
+      "unknown": 0,
+      "estimated_cost_usd": 0.2557269999999999
+    },
+    "text-embedding-3-small": {
+      "requests": 9,
+      "settled": 9,
+      "rejected": 0,
+      "not_transmitted": 0,
+      "unknown": 0,
+      "estimated_cost_usd": 0.00043054
+    },
+    "text-embedding-3-large": {
+      "requests": 6,
+      "settled": 6,
+      "rejected": 0,
+      "not_transmitted": 0,
+      "unknown": 0,
+      "estimated_cost_usd": 0.0024183900000000003
+    }
+  },
+  "interpretation_limits": [
+    "Purposive four-album case study; album, artist, language, genre and period are confounded.",
+    "Lyrics only; embeddings and paraphrased annotations do not measure sound or aesthetic meaning.",
+    "One generator model per provider; provider agreement is not independent human validation.",
+    "Song-internal arc labels are annotations; cross-song relations are model-proposed RAG claims without lyric-level gold labels.",
+    "The authored held-out harness has two test families and tests synthetic controls, not music interpretation.",
+    "A source address can be correct while its paraphrase or claimed relation is unsupported."
+  ],
+  "artifact_audit": [
+    "Recomputed citation coverage only for parseable answers; the original rag.json flag used all([]), which reports an empty citation list as true.",
+    "Fifteen of 106 song annotations fail at least one full-schema check; field agreement uses only pairs whose compared field is in its allowed vocabulary."
+  ]
+}

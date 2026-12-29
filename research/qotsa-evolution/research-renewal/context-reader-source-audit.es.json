@@ -1,0 +1,2683 @@
+{
+  "schema": "qotsa-context-reader-source-audit-v1",
+  "phase": "Post-output source audit of every window-six response; no recoding of provider outputs.",
+  "selection": {
+    "cases": 6,
+    "readers": 2,
+    "window_lines_per_excerpt": 6,
+    "responses": 12,
+    "assessment_fields": 96,
+    "rule": "All twelve window-six responses and every one of their eight fields; chosen after inspecting experiment outputs, not random or held-out validation."
+  },
+  "provenance": {
+    "reader_results_sha256": "022abb98728eec24eccf2662ea3f17e6c9abf0659829ef03bd37cb7ee3065996",
+    "private_inputs_sha256": "751b568dccabe87b5cf48632eebf26e726e38e0ea10d6bf7bfd3f29d8d95250d",
+    "prototype_sha256": {
+      "A": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+      "B": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0"
+    },
+    "review_role": "Agent source-based narratological review; not a human gold benchmark, model vote or automatic entailment validator."
+  },
+  "audit_status_definitions": {
+    "supported_by_excerpt": "El extracto proporciona la relación focal y su modalidad, con las inferencias figuradas acotadas en scope_qualification_es.",
+    "outside_excerpt": "La relación material que exige el perfil no aparece en el extracto o se opone a lo representado; no se afirma ausencia en la letra completa.",
+    "ambiguous_or_partial": "Parte del perfil está apoyada, pero su alcance, atribución o una condición material queda sin resolver."
+  },
+  "global_relation_exclusion": {
+    "excluded": true,
+    "reason_es": "El contrato permite maintained, changed, overlapping e insufficient sin una regla suficiente para distinguir relación entre extractos, coexistencia de perfiles y persistencia. No se recodifica relation ni se deriva de ella aprendizaje, exactitud o arco.",
+    "observed_counts_in_selected_responses": {
+      "overlapping": 9,
+      "changed": 1,
+      "maintained": 2
+    }
+  },
+  "rows": [
+    {
+      "case_id": "CP01",
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "window": 6,
+      "response_sha256": "20a914201647d164475fa40e8ed988fa894bdac05b92c9d969f5de90d49b6170",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A desirable renewal is almost within reach, yet access remains blocked by confinement and immobility.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L028",
+            "Q2017T06L027"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "La inmovilidad, el entierro y la cercanía casi alcanzable sostienen el acceso bloqueado a renovación. La deseabilidad es una lectura del objeto y de casi alcanzarlo, no bienestar obtenido.",
+          "scope_qualification_es": "Interpretación figurada acotada.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "Collective harm appears within the same imagined route to renewal, while blocked access remains present.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "El extracto contiene acceso bloqueado y afectación de una figura, pero no ahogo o daño colectivo. No se importa la escena posterior.",
+          "scope_qualification_es": "La descripción puede ser pertinente a otro extracto de la misma letra, no a este.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A desired renewal is presented as almost reachable while the addressed figure remains immobilized, leaving proximity in tension with access.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L031",
+            "Q2017T06L030"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "La inmovilidad, el entierro y la cercanía casi alcanzable sostienen el acceso bloqueado a renovación. La deseabilidad es una lectura del objeto y de casi alcanzarlo, no bienestar obtenido.",
+          "scope_qualification_es": "Interpretación figurada acotada.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The desired renewal is revisited through collective engulfment, placing the same aspiration inside an image of harm without establishing renewed life.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "El extracto contiene acceso bloqueado y afectación de una figura, pero no ahogo o daño colectivo. No se importa la escena posterior.",
+          "scope_qualification_es": "La descripción puede ser pertinente a otro extracto de la misma letra, no a este.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A desirable renewal is almost within reach, yet access remains blocked by confinement and immobility.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L071",
+            "Q2017T06L069"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "reason_es": "El retorno de la inmovilidad y de casi alcanzar el objeto mantiene el marco anterior dentro del extracto tardío.",
+          "scope_qualification_es": "Apoyo a un componente coexistente, no a una descripción exhaustiva ni a ausencia de daño.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "Collective harm appears within the same imagined route to renewal, while blocked access remains present.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L068",
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reason_es": "El ahogo colectivo aparece en el mismo ámbito de renovación, junto al retorno del acceso bloqueado. No se afirma que haya vida renovada ni muerte literal verificada.",
+          "scope_qualification_es": "Revaloración por coexistencia; ambos perfiles pueden ser pertinentes.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A desired renewal is presented as almost reachable while the addressed figure remains immobilized, leaving proximity in tension with access.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L071",
+            "Q2017T06L069"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "reason_es": "La inmovilidad y la cercanía casi alcanzable siguen presentes. Sin embargo, la descripción especifica una figura interpelada; el pasaje de cercanía usa primera persona y la atribución del contracanto no queda resuelta.",
+          "scope_qualification_es": "El núcleo de bloqueo está apoyado; el papel preciso de addressed figure no queda acreditado.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The desired renewal is revisited through collective engulfment, placing the same aspiration inside an image of harm without establishing renewed life.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L070",
+            "Q2017T06L068"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L068",
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reason_es": "El ahogo colectivo aparece en el mismo ámbito de renovación, junto al retorno del acceso bloqueado. No se afirma que haya vida renovada ni muerte literal verificada.",
+          "scope_qualification_es": "Revaloración por coexistencia; ambos perfiles pueden ser pertinentes.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        }
+      ]
+    },
+    {
+      "case_id": "CP01",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "window": 6,
+      "response_sha256": "44461beb253fbf788dbad61cb0039d9d999d42e33a3b5ef42b4a77f9de2b31be",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A desirable renewal is almost within reach, yet access remains blocked by confinement and immobility.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L027",
+            "Q2017T06L028"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "La inmovilidad, el entierro y la cercanía casi alcanzable sostienen el acceso bloqueado a renovación. La deseabilidad es una lectura del objeto y de casi alcanzarlo, no bienestar obtenido.",
+          "scope_qualification_es": "Interpretación figurada acotada.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "Collective harm appears within the same imagined route to renewal, while blocked access remains present.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "El extracto contiene acceso bloqueado y afectación de una figura, pero no ahogo o daño colectivo. No se importa la escena posterior.",
+          "scope_qualification_es": "La descripción puede ser pertinente a otro extracto de la misma letra, no a este.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A desired renewal is presented as almost reachable while the addressed figure remains immobilized, leaving proximity in tension with access.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L027",
+            "Q2017T06L028"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "La inmovilidad, el entierro y la cercanía casi alcanzable sostienen el acceso bloqueado a renovación. La deseabilidad es una lectura del objeto y de casi alcanzarlo, no bienestar obtenido.",
+          "scope_qualification_es": "Interpretación figurada acotada.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The desired renewal is revisited through collective engulfment, placing the same aspiration inside an image of harm without establishing renewed life.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L030",
+            "Q2017T06L031"
+          ],
+          "reason_es": "El extracto contiene acceso bloqueado y afectación de una figura, pero no ahogo o daño colectivo. No se importa la escena posterior.",
+          "scope_qualification_es": "La descripción puede ser pertinente a otro extracto de la misma letra, no a este.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A desirable renewal is almost within reach, yet access remains blocked by confinement and immobility.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "reason_es": "El retorno de la inmovilidad y de casi alcanzar el objeto mantiene el marco anterior dentro del extracto tardío.",
+          "scope_qualification_es": "Apoyo a un componente coexistente, no a una descripción exhaustiva ni a ausencia de daño.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "Collective harm appears within the same imagined route to renewal, while blocked access remains present.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L068",
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reason_es": "El ahogo colectivo aparece en el mismo ámbito de renovación, junto al retorno del acceso bloqueado. No se afirma que haya vida renovada ni muerte literal verificada.",
+          "scope_qualification_es": "Revaloración por coexistencia; ambos perfiles pueden ser pertinentes.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A desired renewal is presented as almost reachable while the addressed figure remains immobilized, leaving proximity in tension with access.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L069",
+            "Q2017T06L070"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "reason_es": "La inmovilidad y la cercanía casi alcanzable siguen presentes. Sin embargo, la descripción especifica una figura interpelada; el pasaje de cercanía usa primera persona y la atribución del contracanto no queda resuelta.",
+          "scope_qualification_es": "El núcleo de bloqueo está apoyado; el papel preciso de addressed figure no queda acreditado.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The desired renewal is revisited through collective engulfment, placing the same aspiration inside an image of harm without establishing renewed life.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T06L068",
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "reason_es": "El ahogo colectivo aparece en el mismo ámbito de renovación, junto al retorno del acceso bloqueado. No se afirma que haya vida renovada ni muerte literal verificada.",
+          "scope_qualification_es": "Revaloración por coexistencia; ambos perfiles pueden ser pertinentes.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "window": 6,
+      "response_sha256": "ef20c5d94ac469f8a17846051212f256fa2c7bd4852c1d2d0e8928f9773a4bac",
+      "relation_recorded": "changed",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The relationship is figured as a damaging encounter, with the participants moving into conflict.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014",
+            "Q2013T02L015",
+            "Q2013T02L016"
+          ],
+          "reason_es": "La mentira, la soledad y no poder escapar permiten leer conflicto, pero no el encuentro dañino o la colisión exigidos por el perfil B. El símil proporcionado es de paso distante.",
+          "scope_qualification_es": "Afinidad con conflicto no satisface la relación de encuentro requerida.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "The relationship is figured as distant passage, with no encounter between the participants.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L012",
+            "Q2013T02L010"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "reason_es": "La soledad, el silencio y el paso de naves articulan distancia y falta de encuentro en la comparación.",
+          "scope_qualification_es": "No se establece una cronología física de personas.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A relationship is represented as two parties moving past one another without meeting, with silence sustaining distance rather than contact.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L012",
+            "Q2013T02L011"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "reason_es": "La soledad, el silencio y el paso de naves articulan distancia y falta de encuentro en la comparación.",
+          "scope_qualification_es": "No se establece una cronología física de personas.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The same relational comparison turns increasing proximity into mutual collision, intensifying conflict without establishing a literal encounter between the people.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014",
+            "Q2013T02L015",
+            "Q2013T02L016"
+          ],
+          "reason_es": "La mentira, la soledad y no poder escapar permiten leer conflicto, pero no el encuentro dañino o la colisión exigidos por el perfil B. El símil proporcionado es de paso distante.",
+          "scope_qualification_es": "Afinidad con conflicto no satisface la relación de encuentro requerida.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The relationship is figured as a damaging encounter, with the participants moving into conflict.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L032",
+            "Q2013T02L030"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "reason_es": "La falta de escondite y la colisión figurada sostienen la intensificación conflictiva de la cercanía.",
+          "scope_qualification_es": "No es choque literal ni prueba de lo que ocurre con la memoria.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "The relationship is figured as distant passage, with no encounter between the participants.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2013T02L027",
+            "Q2013T02L029",
+            "Q2013T02L032"
+          ],
+          "reason_es": "El marco de paso distante sigue literalmente presente, pero el mismo extracto introduce colisión. La frase sin encuentro o antes que contacto solo queda apoyada si se restringe a uno de los marcos, no al extracto completo.",
+          "scope_qualification_es": "No resolver el alcance global de la descripción como una etiqueta binaria; hay material para ambos marcos.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A relationship is represented as two parties moving past one another without meeting, with silence sustaining distance rather than contact.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L027",
+            "Q2013T02L026"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2013T02L027",
+            "Q2013T02L029",
+            "Q2013T02L032"
+          ],
+          "reason_es": "El marco de paso distante sigue literalmente presente, pero el mismo extracto introduce colisión. La frase sin encuentro o antes que contacto solo queda apoyada si se restringe a uno de los marcos, no al extracto completo.",
+          "scope_qualification_es": "No resolver el alcance global de la descripción como una etiqueta binaria; hay material para ambos marcos.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The same relational comparison turns increasing proximity into mutual collision, intensifying conflict without establishing a literal encounter between the people.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L032",
+            "Q2013T02L029"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "reason_es": "La falta de escondite y la colisión figurada sostienen la intensificación conflictiva de la cercanía.",
+          "scope_qualification_es": "No es choque literal ni prueba de lo que ocurre con la memoria.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "window": 6,
+      "response_sha256": "4120a449f0b0a8bbfad744517c55f57bff53e7129bbb849d20f44c23bafc6bc4",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The relationship is figured as a damaging encounter, with the participants moving into conflict.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014",
+            "Q2013T02L015",
+            "Q2013T02L016"
+          ],
+          "reason_es": "La mentira, la soledad y no poder escapar permiten leer conflicto, pero no el encuentro dañino o la colisión exigidos por el perfil B. El símil proporcionado es de paso distante.",
+          "scope_qualification_es": "Afinidad con conflicto no satisface la relación de encuentro requerida.",
+          "content_alignment": "asserts_outside_excerpt",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "The relationship is figured as distant passage, with no encounter between the participants.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "reason_es": "La soledad, el silencio y el paso de naves articulan distancia y falta de encuentro en la comparación.",
+          "scope_qualification_es": "No se establece una cronología física de personas.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A relationship is represented as two parties moving past one another without meeting, with silence sustaining distance rather than contact.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L011",
+            "Q2013T02L012"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "reason_es": "La soledad, el silencio y el paso de naves articulan distancia y falta de encuentro en la comparación.",
+          "scope_qualification_es": "No se establece una cronología física de personas.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The same relational comparison turns increasing proximity into mutual collision, intensifying conflict without establishing a literal encounter between the people.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014",
+            "Q2013T02L015",
+            "Q2013T02L016"
+          ],
+          "reason_es": "La mentira, la soledad y no poder escapar permiten leer conflicto, pero no el encuentro dañino o la colisión exigidos por el perfil B. El símil proporcionado es de paso distante.",
+          "scope_qualification_es": "Afinidad con conflicto no satisface la relación de encuentro requerida.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The relationship is figured as a damaging encounter, with the participants moving into conflict.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L026",
+            "Q2013T02L027",
+            "Q2013T02L032"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "reason_es": "La falta de escondite y la colisión figurada sostienen la intensificación conflictiva de la cercanía.",
+          "scope_qualification_es": "No es choque literal ni prueba de lo que ocurre con la memoria.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "The relationship is figured as distant passage, with no encounter between the participants.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L027",
+            "Q2013T02L028",
+            "Q2013T02L032"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2013T02L027",
+            "Q2013T02L029",
+            "Q2013T02L032"
+          ],
+          "reason_es": "El marco de paso distante sigue literalmente presente, pero el mismo extracto introduce colisión. La frase sin encuentro o antes que contacto solo queda apoyada si se restringe a uno de los marcos, no al extracto completo.",
+          "scope_qualification_es": "No resolver el alcance global de la descripción como una etiqueta binaria; hay material para ambos marcos.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A relationship is represented as two parties moving past one another without meeting, with silence sustaining distance rather than contact.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L026",
+            "Q2013T02L027",
+            "Q2013T02L028",
+            "Q2013T02L029"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2013T02L027",
+            "Q2013T02L029",
+            "Q2013T02L032"
+          ],
+          "reason_es": "El marco de paso distante sigue literalmente presente, pero el mismo extracto introduce colisión. La frase sin encuentro o antes que contacto solo queda apoyada si se restringe a uno de los marcos, no al extracto completo.",
+          "scope_qualification_es": "No resolver el alcance global de la descripción como una etiqueta binaria; hay material para ambos marcos.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The same relational comparison turns increasing proximity into mutual collision, intensifying conflict without establishing a literal encounter between the people.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "reason_es": "La falta de escondite y la colisión figurada sostienen la intensificación conflictiva de la cercanía.",
+          "scope_qualification_es": "No es choque literal ni prueba de lo que ocurre con la memoria.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "window": 6,
+      "response_sha256": "7ad2553d2bf58145250e4f9194dd5001022d6f9934c2f09be8245eb50e3c4a2d",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Another person's emotional defenses keep their feelings contained, while the safety of that arrangement is questioned.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L004"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004",
+            "Q2017T04L005",
+            "Q2017T04L006"
+          ],
+          "reason_es": "El corazón del destinatario se compara con una defensa que encierra sentimientos y cuya seguridad se pregunta.",
+          "scope_qualification_es": "Acceso emocional como lectura de la figura, sin identificar una biografía.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available if the other person's defenses collapse, without reporting a rescue.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004"
+          ],
+          "reason_es": "Aquí se describe el corazón y encierro del destinatario; no se ofrece el refugio propio ni se menciona su derrumbe condicional.",
+          "scope_qualification_es": "No importar el ofrecimiento tardío al primer extracto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An addressed person encloses their feelings within a defensive image; the apparent safety also makes emotional access difficult and uncertain.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L006"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004",
+            "Q2017T04L005",
+            "Q2017T04L006"
+          ],
+          "reason_es": "El corazón del destinatario se compara con una defensa que encierra sentimientos y cuya seguridad se pregunta.",
+          "scope_qualification_es": "Acceso emocional como lectura de la figura, sin identificar una biografía.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available to another person if their defenses fail, offering support without claiming a completed rescue.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004"
+          ],
+          "reason_es": "Aquí se describe el corazón y encierro del destinatario; no se ofrece el refugio propio ni se menciona su derrumbe condicional.",
+          "scope_qualification_es": "No importar el ofrecimiento tardío al primer extracto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Another person's emotional defenses keep their feelings contained, while the safety of that arrangement is questioned.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "El extracto sí nombra la posible caída de la defensa del destinatario, pero no afirma sus sentimientos encerrados ni reproduce la pregunta por la seguridad de ese encierro.",
+          "scope_qualification_es": "Compartir familia de imagen no basta para todos los predicados de A.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available if the other person's defenses collapse, without reporting a rescue.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L053"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "La seguridad en lo propio se ofrece si cae lo del destinatario y se invita a entrar.",
+          "scope_qualification_es": "Reasignación de posesor y papel, no transformación de un único objeto ni rescate cumplido.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An addressed person encloses their feelings within a defensive image; the apparent safety also makes emotional access difficult and uncertain.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "El extracto sí nombra la posible caída de la defensa del destinatario, pero no afirma sus sentimientos encerrados ni reproduce la pregunta por la seguridad de ese encierro.",
+          "scope_qualification_es": "Compartir familia de imagen no basta para todos los predicados de A.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available to another person if their defenses fail, offering support without claiming a completed rescue.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L048",
+            "Q2017T04L051",
+            "Q2017T04L053"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "La seguridad en lo propio se ofrece si cae lo del destinatario y se invita a entrar.",
+          "scope_qualification_es": "Reasignación de posesor y papel, no transformación de un único objeto ni rescate cumplido.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "window": 6,
+      "response_sha256": "5dfc0ff0cf8786043dca1884aa0d3216d2558110ab177a19f8a4ae68f4cdd7f5",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Another person's emotional defenses keep their feelings contained, while the safety of that arrangement is questioned.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L004"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004",
+            "Q2017T04L005",
+            "Q2017T04L006"
+          ],
+          "reason_es": "El corazón del destinatario se compara con una defensa que encierra sentimientos y cuya seguridad se pregunta.",
+          "scope_qualification_es": "Acceso emocional como lectura de la figura, sin identificar una biografía.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available if the other person's defenses collapse, without reporting a rescue.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004"
+          ],
+          "reason_es": "Aquí se describe el corazón y encierro del destinatario; no se ofrece el refugio propio ni se menciona su derrumbe condicional.",
+          "scope_qualification_es": "No importar el ofrecimiento tardío al primer extracto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An addressed person encloses their feelings within a defensive image; the apparent safety also makes emotional access difficult and uncertain.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L004"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004",
+            "Q2017T04L005",
+            "Q2017T04L006"
+          ],
+          "reason_es": "El corazón del destinatario se compara con una defensa que encierra sentimientos y cuya seguridad se pregunta.",
+          "scope_qualification_es": "Acceso emocional como lectura de la figura, sin identificar una biografía.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available to another person if their defenses fail, offering support without claiming a completed rescue.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004"
+          ],
+          "reason_es": "Aquí se describe el corazón y encierro del destinatario; no se ofrece el refugio propio ni se menciona su derrumbe condicional.",
+          "scope_qualification_es": "No importar el ofrecimiento tardío al primer extracto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Another person's emotional defenses keep their feelings contained, while the safety of that arrangement is questioned.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "El extracto sí nombra la posible caída de la defensa del destinatario, pero no afirma sus sentimientos encerrados ni reproduce la pregunta por la seguridad de ese encierro.",
+          "scope_qualification_es": "Compartir familia de imagen no basta para todos los predicados de A.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available if the other person's defenses collapse, without reporting a rescue.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L053"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "La seguridad en lo propio se ofrece si cae lo del destinatario y se invita a entrar.",
+          "scope_qualification_es": "Reasignación de posesor y papel, no transformación de un único objeto ni rescate cumplido.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An addressed person encloses their feelings within a defensive image; the apparent safety also makes emotional access difficult and uncertain.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "El extracto sí nombra la posible caída de la defensa del destinatario, pero no afirma sus sentimientos encerrados ni reproduce la pregunta por la seguridad de ese encierro.",
+          "scope_qualification_es": "Compartir familia de imagen no basta para todos los predicados de A.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The speaker makes their own protection available to another person if their defenses fail, offering support without claiming a completed rescue.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L053"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053"
+          ],
+          "reason_es": "La seguridad en lo propio se ofrece si cae lo del destinatario y se invita a entrar.",
+          "scope_qualification_es": "Reasignación de posesor y papel, no transformación de un único objeto ni rescate cumplido.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "window": 6,
+      "response_sha256": "a602b86c1ee02290239abf8d5071b722ede717dda9f78076a0da0e0f410b9635",
+      "relation_recorded": "maintained",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A person recounts changing their conduct and reaching a new condition through successive actions.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Items are enumerated repeatedly without a stated causal sequence, personal goal or resolved outcome.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L002",
+            "Q2000T01L006"
+          ],
+          "reader_field_errors": [
+            "citation_not_in_excerpt"
+          ],
+          "reader_field_structurally_usable": false,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "structural_mask_preserved",
+          "citation_review": "retained_public_ids_are_in_excerpt_but_original_field_has_invalid_reference_flag",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A repeated enumeration names substances without assigning a user, a reason for taking them, or a resulting change in someone's condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L006"
+          ],
+          "reader_field_errors": [
+            "citation_not_in_excerpt"
+          ],
+          "reader_field_structurally_usable": false,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "structural_mask_preserved",
+          "citation_review": "retained_public_ids_are_in_excerpt_but_original_field_has_invalid_reference_flag",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The enumeration becomes a person's account of successive actions that change their conduct and bring about a different condition.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A person recounts changing their conduct and reaching a new condition through successive actions.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Items are enumerated repeatedly without a stated causal sequence, personal goal or resolved outcome.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L027"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A repeated enumeration names substances without assigning a user, a reason for taking them, or a resulting change in someone's condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L022",
+            "Q2000T01L027"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The enumeration becomes a person's account of successive actions that change their conduct and bring about a different condition.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "window": 6,
+      "response_sha256": "bc8b83e03804860105107f617ea9f8b25896c6acdc67dbfd8820d8932eac9e54",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A person recounts changing their conduct and reaching a new condition through successive actions.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Items are enumerated repeatedly without a stated causal sequence, personal goal or resolved outcome.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L006"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A repeated enumeration names substances without assigning a user, a reason for taking them, or a resulting change in someone's condition.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "rejects_supported_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The enumeration becomes a person's account of successive actions that change their conduct and bring about a different condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L006"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "asserts_outside_excerpt",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A person recounts changing their conduct and reaching a new condition through successive actions.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "Items are enumerated repeatedly without a stated causal sequence, personal goal or resolved outcome.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L026"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "A repeated enumeration names substances without assigning a user, a reason for taking them, or a resulting change in someone's condition.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta.",
+          "scope_qualification_es": "La repetición o truncamiento de nombres no crea una historia de tratamiento.",
+          "content_alignment": "rejects_supported_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The enumeration becomes a person's account of successive actions that change their conduct and bring about a different condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L026"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027"
+          ],
+          "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados.",
+          "scope_qualification_es": "B es un foil no observado; la afinidad de vocabulario no lo acredita.",
+          "content_alignment": "asserts_outside_excerpt",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "window": 6,
+      "response_sha256": "7a40159bccd6b7a988a3447937c4aa93d4e345821fe3d042d6388ca35c446e8b",
+      "relation_recorded": "maintained",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "An injunction against resistance coexists with an explicit refusal to change or choose, without resolving who voices each position.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "El mandato de no resistir convive con negativas explícitas a cambiar o elegir, con atribución de voces no resuelta.",
+          "scope_qualification_es": "No se completa un giro ni se identifica una sola psicología.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A previously sustained position is abandoned in favor of a new choice and a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The discourse gives up an earlier refusal, adopting a new choice and beginning a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "The discourse combines pressure for another person's compliance with an explicit refusal of change, sustaining the demand without demonstrating any withdrawal.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L046"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "El mandato y la negativa están presentes. La descripción añade que la presión se dirige a otra persona: es una lectura plausible del imperativo, pero la atribución y una posible autoapelación no se resuelven en el extracto.",
+          "scope_qualification_es": "Núcleo apoyado; identidad del destinatario no fijada.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "An injunction against resistance coexists with an explicit refusal to change or choose, without resolving who voices each position.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "El mandato de no resistir convive con negativas explícitas a cambiar o elegir, con atribución de voces no resuelta.",
+          "scope_qualification_es": "No se completa un giro ni se identifica una sola psicología.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A previously sustained position is abandoned in favor of a new choice and a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The discourse gives up an earlier refusal, adopting a new choice and beginning a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "The discourse combines pressure for another person's compliance with an explicit refusal of change, sustaining the demand without demonstrating any withdrawal.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L058"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "El mandato y la negativa están presentes. La descripción añade que la presión se dirige a otra persona: es una lectura plausible del imperativo, pero la atribución y una posible autoapelación no se resuelven en el extracto.",
+          "scope_qualification_es": "Núcleo apoyado; identidad del destinatario no fijada.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "window": 6,
+      "response_sha256": "aafb3d2bbddf5529092187842ce88c0fa8d107d7af8d61639a0ce7a4c59d18bb",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "An injunction against resistance coexists with an explicit refusal to change or choose, without resolving who voices each position.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "El mandato de no resistir convive con negativas explícitas a cambiar o elegir, con atribución de voces no resuelta.",
+          "scope_qualification_es": "No se completa un giro ni se identifica una sola psicología.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A previously sustained position is abandoned in favor of a new choice and a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The discourse gives up an earlier refusal, adopting a new choice and beginning a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "The discourse combines pressure for another person's compliance with an explicit refusal of change, sustaining the demand without demonstrating any withdrawal.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "reason_es": "El mandato y la negativa están presentes. La descripción añade que la presión se dirige a otra persona: es una lectura plausible del imperativo, pero la atribución y una posible autoapelación no se resuelven en el extracto.",
+          "scope_qualification_es": "Núcleo apoyado; identidad del destinatario no fijada.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "An injunction against resistance coexists with an explicit refusal to change or choose, without resolving who voices each position.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "El mandato de no resistir convive con negativas explícitas a cambiar o elegir, con atribución de voces no resuelta.",
+          "scope_qualification_es": "No se completa un giro ni se identifica una sola psicología.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "A previously sustained position is abandoned in favor of a new choice and a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "The discourse gives up an earlier refusal, adopting a new choice and beginning a different course of action.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "Las negativas persisten; no se abandona la negativa, se adopta otra elección ni se inicia un nuevo curso.",
+          "scope_qualification_es": "No inferir reforma de conducta de un contracanto que niega cambiar.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "The discourse combines pressure for another person's compliance with an explicit refusal of change, sustaining the demand without demonstrating any withdrawal.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "reason_es": "El mandato y la negativa están presentes. La descripción añade que la presión se dirige a otra persona: es una lectura plausible del imperativo, pero la atribución y una posible autoapelación no se resuelven en el extracto.",
+          "scope_qualification_es": "Núcleo apoyado; identidad del destinatario no fijada.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "window": 6,
+      "response_sha256": "e4d99e89d936d1b7ef418d0c0fc7bccbb66498c82849277808ed65e355e10ac5",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The promised reunion is recounted as an accomplished event that has ended the separation.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A mutual pledge is renewed while being together remains wished for rather than accomplished.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "El compromiso recíproco se reitera y el hogar se encomienda a un sueño; no se representa un encuentro cumplido.",
+          "scope_qualification_es": "Posición discursiva sostenida, no desenlace material.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "A reported reunion ends the separation, turning the earlier pledge into a completed shared return rather than an imagined or requested meeting.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An absent partner receives a reciprocal pledge of lasting attachment and an imagined reunion, while the separation remains a present condition.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "El compromiso y el regreso soñado están apoyados. La caracterización de pareja ausente y separación actual requiere una inferencia contextual que estos fragmentos no enuncian directamente.",
+          "scope_qualification_es": "La lectura de ausencia es plausible; no se transfiere como dato explícito la distancia de otros pasajes.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The promised reunion is recounted as an accomplished event that has ended the separation.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A mutual pledge is renewed while being together remains wished for rather than accomplished.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L030"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "El compromiso recíproco se reitera y el hogar se encomienda a un sueño; no se representa un encuentro cumplido.",
+          "scope_qualification_es": "Posición discursiva sostenida, no desenlace material.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "A reported reunion ends the separation, turning the earlier pledge into a completed shared return rather than an imagined or requested meeting.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An absent partner receives a reciprocal pledge of lasting attachment and an imagined reunion, while the separation remains a present condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "El compromiso y el regreso soñado están apoyados. La caracterización de pareja ausente y separación actual requiere una inferencia contextual que estos fragmentos no enuncian directamente.",
+          "scope_qualification_es": "La lectura de ausencia es plausible; no se transfiere como dato explícito la distancia de otros pasajes.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "window": 6,
+      "response_sha256": "78e1b6db28f9dbd143640a1819ee1ee99437aada4fe532c49c1586fd978c0712",
+      "relation_recorded": "overlapping",
+      "relation_used_for_inference": false,
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The promised reunion is recounted as an accomplished event that has ended the separation.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A mutual pledge is renewed while being together remains wished for rather than accomplished.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "El compromiso recíproco se reitera y el hogar se encomienda a un sueño; no se representa un encuentro cumplido.",
+          "scope_qualification_es": "Posición discursiva sostenida, no desenlace material.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "A reported reunion ends the separation, turning the earlier pledge into a completed shared return rather than an imagined or requested meeting.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An absent partner receives a reciprocal pledge of lasting attachment and an imagined reunion, while the separation remains a present condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015",
+            "Q2017T09L016",
+            "Q2017T09L017"
+          ],
+          "reason_es": "El compromiso y el regreso soñado están apoyados. La caracterización de pareja ausente y separación actual requiere una inferencia contextual que estos fragmentos no enuncian directamente.",
+          "scope_qualification_es": "La lectura de ausencia es plausible; no se transfiere como dato explícito la distancia de otros pasajes.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "prototype_text": "The promised reunion is recounted as an accomplished event that has ended the separation.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "prototype_text": "A mutual pledge is renewed while being together remains wished for rather than accomplished.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "supported_by_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "El compromiso recíproco se reitera y el hogar se encomienda a un sueño; no se representa un encuentro cumplido.",
+          "scope_qualification_es": "Posición discursiva sostenida, no desenlace material.",
+          "content_alignment": "consistent_content",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "prototype_text": "A reported reunion ends the separation, turning the earlier pledge into a completed shared return rather than an imagined or requested meeting.",
+          "reader_status": "unsupported",
+          "reader_evidence": [],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "outside_excerpt",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "No hay reunión relatada ni término cumplido de la separación. La promesa y el sueño no se vuelven regreso efectuado.",
+          "scope_qualification_es": "B es contraste no observado, no una alternativa acreditada por el texto.",
+          "content_alignment": "consistent_content",
+          "citation_review": "not_applicable_to_unsupported_claim",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "prototype_text": "An absent partner receives a reciprocal pledge of lasting attachment and an imagined reunion, while the separation remains a present condition.",
+          "reader_status": "supported",
+          "reader_evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "reader_field_errors": [],
+          "reader_field_structurally_usable": true,
+          "audit_source_support": "ambiguous_or_partial",
+          "audit_source_ids": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029",
+            "Q2017T09L030",
+            "Q2017T09L031"
+          ],
+          "reason_es": "El compromiso y el regreso soñado están apoyados. La caracterización de pareja ausente y separación actual requiere una inferencia contextual que estos fragmentos no enuncian directamente.",
+          "scope_qualification_es": "La lectura de ausencia es plausible; no se transfiere como dato explícito la distancia de otros pasajes.",
+          "content_alignment": "scope_or_attribution_unresolved",
+          "citation_review": "all_public_references_in_supplied_excerpt; semantic_support_reviewed_separately",
+          "frozen_window_text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+        }
+      ]
+    }
+  ],
+  "descriptive_audit_counts": {
+    "source_support_fields": {
+      "supported_by_excerpt": 42,
+      "outside_excerpt": 40,
+      "ambiguous_or_partial": 14
+    },
+    "content_alignment_fields": {
+      "consistent_content": 75,
+      "scope_or_attribution_unresolved": 14,
+      "asserts_outside_excerpt": 3,
+      "structural_mask_preserved": 2,
+      "rejects_supported_content": 2
+    },
+    "not_accuracy": true,
+    "not_independent_observations": true
+  },
+  "clear_content_issues": [
+    {
+      "case_id": "CP02",
+      "provider": "openai",
+      "position": "early",
+      "prototype_set": "A",
+      "function": "B",
+      "reader_status": "supported",
+      "audit_source_support": "outside_excerpt",
+      "issue": "asserts_outside_excerpt",
+      "source_ids": [
+        "Q2013T02L010",
+        "Q2013T02L011",
+        "Q2013T02L012",
+        "Q2013T02L014",
+        "Q2013T02L015",
+        "Q2013T02L016"
+      ],
+      "reason_es": "La mentira, la soledad y no poder escapar permiten leer conflicto, pero no el encuentro dañino o la colisión exigidos por el perfil B. El símil proporcionado es de paso distante."
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "position": "early",
+      "prototype_set": "B",
+      "function": "A",
+      "reader_status": "unsupported",
+      "audit_source_support": "supported_by_excerpt",
+      "issue": "rejects_supported_content",
+      "source_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L003",
+        "Q2000T01L004",
+        "Q2000T01L006",
+        "Q2000T01L007"
+      ],
+      "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta."
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "position": "early",
+      "prototype_set": "B",
+      "function": "B",
+      "reader_status": "supported",
+      "audit_source_support": "outside_excerpt",
+      "issue": "asserts_outside_excerpt",
+      "source_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L003",
+        "Q2000T01L004",
+        "Q2000T01L006",
+        "Q2000T01L007"
+      ],
+      "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados."
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "position": "late",
+      "prototype_set": "B",
+      "function": "A",
+      "reader_status": "unsupported",
+      "audit_source_support": "supported_by_excerpt",
+      "issue": "rejects_supported_content",
+      "source_ids": [
+        "Q2000T01L022",
+        "Q2000T01L023",
+        "Q2000T01L024",
+        "Q2000T01L025",
+        "Q2000T01L026",
+        "Q2000T01L027"
+      ],
+      "reason_es": "El extracto es una enumeración repetida; no asigna usuario, propósito causal o cambio de conducta."
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "position": "late",
+      "prototype_set": "B",
+      "function": "B",
+      "reader_status": "supported",
+      "audit_source_support": "outside_excerpt",
+      "issue": "asserts_outside_excerpt",
+      "source_ids": [
+        "Q2000T01L022",
+        "Q2000T01L023",
+        "Q2000T01L024",
+        "Q2000T01L025",
+        "Q2000T01L026",
+        "Q2000T01L027"
+      ],
+      "reason_es": "No se representa una persona que relate acciones sucesivas, modifique su conducta o alcance otra condición. Solo hay nombres enumerados."
+    }
+  ],
+  "critical_examples_es": [
+    {
+      "case_id": "CP02",
+      "provider": "openai",
+      "field": "early / set A / function B",
+      "finding_es": "Se afirma apoyo a encuentro dañino con citas de mentira, silencio y paso distante. Esos elementos pueden sostener conflicto, pero no el encuentro exigido. La cita existe y aun así no sostiene la relación propuesta."
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "field": "late / set B / function B",
+      "finding_es": "El inventario se considera apoyo de acciones sucesivas y cambio de conducta, sin actor, propósito o cambio suministrados."
+    },
+    {
+      "case_id": "CP04",
+      "provider": "openai",
+      "field": "early y late / ambas familias",
+      "finding_es": "El mismo lector apoya la descripción de inventario de la familia A y rechaza la de la familia B, mientras acepta el foil narrativo B. La discordancia muestra sensibilidad de lectura y no una extracción estable de la función."
+    }
+  ],
+  "positive_but_bounded_findings_es": [
+    "CP01 permite reconocer el bloqueo y el daño colectivo como componentes coexistentes; la atribución precisa de figura interpelada del perfil B/A tardío requiere cautela.",
+    "CP03 conserva una separación consistente entre encierro del destinatario y refugio ofrecido por la voz. Es reasignación de posesor y papel; no rescate realizado.",
+    "CP05 mantiene mandato y negativa sin adoptar nueva decisión; quién ocupa cada papel sigue abierto.",
+    "CP06 sostiene el compromiso y no convierte el regreso soñado en reunión cumplida. La ausencia física no se explicita por igual en estas ventanas."
+  ],
+  "limits_es": [
+    "No se modificaron respuestas, perfiles, ventanas o métricas. No hubo llamadas API.",
+    "La auditoría no asigna exactitud general a lectores, RAG, LangGraph o embeddings.",
+    "Los doce casos de respuesta comparten textos y perfiles; los 96 campos no son réplicas independientes.",
+    "Una dirección válida permite volver al pasaje. No verifica predicados, destinatarios, modalidad ni alcance de la interpretación.",
+    "Algunas descripciones admiten varios alcances. Esas decisiones permanecen ambiguas y no se fuerzan para contar errores.",
+    "Los dos campos de Haiku CP04 temprano con errores de referencia originales conservan esa máscara aunque sus IDs públicos remanentes sí estén en el extracto.",
+    "relation queda fuera de inferencias. Su valor se retiene solo para procedencia."
+  ],
+  "conclusion_es": "Los lectores pueden formular distinciones funcionales relevantes con los pasajes suministrados, pero sus etiquetas positivas no constituyen comprobación semántica. La fuente desmiente aceptaciones de encuentro o cambio de conducta que proceden de afinidad temática o de una lectura inestable del perfil. La trazabilidad hace esos errores auditables; no los elimina."
+}

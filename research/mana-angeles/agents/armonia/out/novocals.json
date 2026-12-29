@@ -1,0 +1,366 @@
+{
+ "agree_novocals_vs_fullmix_B3": {
+  "Perro": 0.831,
+  "Selva": 0.931,
+  "Hundido": 0.959,
+  "Reloj": 0.907,
+  "Dejame": 0.874
+ },
+ "agree_novocals_vs_essentia": {
+  "Perro": 0.545,
+  "Selva": 0.642,
+  "Hundido": 0.81,
+  "Reloj": 0.734,
+  "Dejame": 0.626
+ },
+ "H1_primary_window16_NV_LTM": {
+  "obs": -0.113,
+  "null_mean": 0.0062,
+  "z": -0.89,
+  "p_one_sided": 0.8104,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   -0.3872,
+   0.138
+  ]
+ },
+ "H1_window16_NV_changes": {
+  "obs": -0.0237,
+  "null_mean": 0.0007,
+  "z": -1.04,
+  "p_one_sided": 0.8522,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   -0.0708,
+   0.0208
+  ]
+ },
+ "EXPL_last4_NV_LTM": {
+  "obs": 0.5219,
+  "null_mean": -0.0017,
+  "z": 2.06,
+  "p_one_sided": 0.0329,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   -0.0378,
+   0.9446
+  ]
+ },
+ "EXPL_last4_NV_changes": {
+  "obs": 0.0722,
+  "null_mean": 0.0001,
+  "z": 1.65,
+  "p_one_sided": 0.0767,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   -0.0167,
+   0.15
+  ]
+ },
+ "EXPL_HR_chorus_vs_verse_NV": {
+  "Perro": {
+   "chorus_minus_verse_changes_per4": 0.354,
+   "p_two_sided": 0.0476
+  },
+  "Selva": {
+   "chorus_minus_verse_changes_per4": 0.592,
+   "p_two_sided": 0.104
+  },
+  "Hundido": {
+   "chorus_minus_verse_changes_per4": -0.026,
+   "p_two_sided": 0.787
+  },
+  "Reloj": {
+   "chorus_minus_verse_changes_per4": 0.447,
+   "p_two_sided": 0.0124
+  },
+  "Dejame": {
+   "chorus_minus_verse_changes_per4": -0.398,
+   "p_two_sided": 0.0056
+  },
+  "pooled_mean": {
+   "obs": 0.194,
+   "p_one_sided": 0.0266
+  }
+ },
+ "HR_by_section_NV": {
+  "Perro": {
+   "verse": 0.656,
+   "chorus": 1.011,
+   "instr": 0.87
+  },
+  "Selva": {
+   "verse": 0.571,
+   "chorus": 1.163,
+   "instr": 0.6
+  },
+  "Hundido": {
+   "verse": 0.948,
+   "chorus": 0.922,
+   "instr": 0.922
+  },
+  "Reloj": {
+   "verse": 0.386,
+   "chorus": 0.833,
+   "instr": 0.305
+  },
+  "Dejame": {
+   "verse": 0.677,
+   "chorus": 0.279,
+   "instr": 0.26
+  }
+ },
+ "selva_NV_degree_share": {
+  "verse": [
+   [
+    "i",
+    38
+   ],
+   [
+    "bVII",
+    16
+   ],
+   [
+    "bIII",
+    13
+   ],
+   [
+    "I",
+    5
+   ],
+   [
+    "iv",
+    4
+   ],
+   [
+    "bvii",
+    1
+   ]
+  ],
+  "chorus": [
+   [
+    "i",
+    99
+   ],
+   [
+    "bVII",
+    66
+   ],
+   [
+    "bIII",
+    18
+   ],
+   [
+    "bVI",
+    7
+   ],
+   [
+    "IV",
+    4
+   ],
+   [
+    "bvi",
+    1
+   ]
+  ],
+  "instr": [
+   [
+    "i",
+    183
+   ],
+   [
+    "bVII",
+    50
+   ],
+   [
+    "bVI",
+    24
+   ],
+   [
+    "I",
+    15
+   ],
+   [
+    "bIII",
+    13
+   ],
+   [
+    "V",
+    5
+   ]
+  ]
+ },
+ "selva_NV_stanza_runs": [
+  [
+   0,
+   false,
+   "I iv i bVII"
+  ],
+  [
+   1,
+   false,
+   "bvii i bVII"
+  ],
+  [
+   2,
+   true,
+   "i bVI bVII i"
+  ],
+  [
+   3,
+   true,
+   "i"
+  ],
+  [
+   4,
+   true,
+   "bVII bVI i bIII bVII i"
+  ],
+  [
+   5,
+   true,
+   "i bVII bvi i bIII bVII i"
+  ],
+  [
+   6,
+   false,
+   "i iv i bVII"
+  ],
+  [
+   7,
+   false,
+   "bIII bVII"
+  ],
+  [
+   8,
+   false,
+   "bVII i"
+  ],
+  [
+   9,
+   true,
+   "bVII IV i bVII"
+  ],
+  [
+   10,
+   true,
+   "i"
+  ],
+  [
+   11,
+   true,
+   "bVII bVI i bIII bVII i"
+  ],
+  [
+   12,
+   true,
+   "bVII bVI i bIII bVII i"
+  ],
+  [
+   13,
+   true,
+   "bVII i bVII"
+  ],
+  [
+   14,
+   true,
+   "V i"
+  ],
+  [
+   15,
+   true,
+   "i bVII bVI i bIII bVII i"
+  ],
+  [
+   16,
+   true,
+   "i bVII bVI i bIII bVII i"
+  ],
+  [
+   17,
+   true,
+   "i bVII bVI i bIII bVII i"
+  ],
+  [
+   18,
+   true,
+   "i bVII i bIII bVII i"
+  ]
+ ],
+ "H0_deg_by_section_NV": {
+  "Perro": {
+   "verse": {
+    "H0": 2.65,
+    "distinct": 8
+   },
+   "chorus": {
+    "H0": 2.61,
+    "distinct": 7
+   },
+   "instr": {
+    "H0": 3.33,
+    "distinct": 14
+   }
+  },
+  "Selva": {
+   "verse": {
+    "H0": 1.82,
+    "distinct": 4
+   },
+   "chorus": {
+    "H0": 2.03,
+    "distinct": 6
+   },
+   "instr": {
+    "H0": 2.82,
+    "distinct": 11
+   }
+  },
+  "Hundido": {
+   "verse": {
+    "H0": 2.12,
+    "distinct": 5
+   },
+   "chorus": {
+    "H0": 2.23,
+    "distinct": 7
+   },
+   "instr": {
+    "H0": 2.2,
+    "distinct": 7
+   }
+  },
+  "Reloj": {
+   "verse": {
+    "H0": 2.91,
+    "distinct": 10
+   },
+   "chorus": {
+    "H0": 2.91,
+    "distinct": 9
+   },
+   "instr": {
+    "H0": 2.05,
+    "distinct": 5
+   }
+  },
+  "Dejame": {
+   "verse": {
+    "H0": 2.12,
+    "distinct": 5
+   },
+   "chorus": {
+    "H0": 2.15,
+    "distinct": 5
+   },
+   "instr": {
+    "H0": 2.23,
+    "distinct": 6
+   }
+  }
+ },
+ "text_novelty_vs_harm_inside_NV": {
+  "r": -0.061,
+  "p": 0.6837
+ }
+}

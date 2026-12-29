@@ -1,0 +1,64 @@
+{
+  "schema": "qotsa-new-notebook-qa-20261029-v1",
+  "date": "2026-10-29",
+  "notebook": "analisis-qotsa-es.ipynb",
+  "notebook_sha256": "331704043b6b6270df9ba0f9879d646707e73681b14da6413158a11ef1a66b3f",
+  "builder_sha256": "69d6f58669120fb88eb9dfd2645f17cf01c765bdd43ebecdacba5c98735ce587",
+  "code_cells_executed": 16,
+  "execution_counts_sequential": true,
+  "cells_with_error": 0,
+  "all_code_cells_have_outputs": true,
+  "embedded_svg_outputs": 14,
+  "new_census_figure_embedded": true,
+  "network_guard": "Python audit hook rejects socket.connect, socket.connect_ex and socket.bind",
+  "network_operations_attempted_during_build": 0,
+  "api_calls": 0,
+  "new_census": {
+    "albums": 8,
+    "subtopics": 6,
+    "album_subtopic_cells": 48,
+    "song_reader_subtopic_states_recomputed": 1056,
+    "present_states_only": true,
+    "both_union_and_both_types_of_disagreement_verified": true
+  },
+  "st06_secondary_audit": {
+    "songs": 19,
+    "strict_supported_2017": 3,
+    "strict_supported_2023": 3,
+    "borderline_2017": 2,
+    "borderline_2023": 3,
+    "does_not_recode_originals": true,
+    "does_not_validate_remaining_69_songs": true
+  },
+  "same_winner_different_margin": {
+    "rows": 4,
+    "encoders": [
+      "small",
+      "large"
+    ],
+    "prototype_sets": [
+      "A",
+      "B"
+    ],
+    "window_lines": 6,
+    "early_and_late_margin_negative": true,
+    "late_minus_early_positive": true,
+    "duplicate_section": false,
+    "separate_cosines_displayed": true
+  },
+  "input_sha256": {
+    "subtopic-analysis.json": "48f3047294a7a6b0612b20cf8b2972c48f3837f04d92f0fca123ae37e31f2c67",
+    "subtopic-readings.json": "a09c4d454361ba7ce26a37be130ac27157481d987923f25d3ad97339abf60c0b",
+    "subtopic-method-audit.es.json": "ecf5fb717a5594a5ed4784368227b6ef8d0275eb5a27f8e275f240877ccdd0f7"
+  },
+  "visual_sha256": "d34168d457963e5782d2afcb9dbce94b7bcc4a63be47e670ca953a198db3eb9d",
+  "passed": true,
+  "final_atlas_embedded_sha256": "18dc0dfc26000705a8c843c0a87d2048afa610c8ce2e96a7cd79d3598b31fa10",
+  "scope_intersections_verified": {
+    "atlas_maps_shared": 5,
+    "atlas_maps_distinct": 15,
+    "maps_probe_shared": [
+      "Fortress"
+    ]
+  }
+}

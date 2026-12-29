@@ -1,0 +1,770 @@
+{
+  "timeline": {
+    "ST01": [
+      {
+        "year": 1998,
+        "n": 10,
+        "both": 4,
+        "either": 8,
+        "openai": 5,
+        "anthropic": 7
+      },
+      {
+        "year": 2000,
+        "n": 10,
+        "both": 2,
+        "either": 5,
+        "openai": 2,
+        "anthropic": 5
+      },
+      {
+        "year": 2002,
+        "n": 14,
+        "both": 8,
+        "either": 9,
+        "openai": 8,
+        "anthropic": 9
+      },
+      {
+        "year": 2005,
+        "n": 14,
+        "both": 8,
+        "either": 12,
+        "openai": 9,
+        "anthropic": 11
+      },
+      {
+        "year": 2007,
+        "n": 11,
+        "both": 3,
+        "either": 8,
+        "openai": 4,
+        "anthropic": 7
+      },
+      {
+        "year": 2013,
+        "n": 10,
+        "both": 4,
+        "either": 6,
+        "openai": 5,
+        "anthropic": 5
+      },
+      {
+        "year": 2017,
+        "n": 9,
+        "both": 7,
+        "either": 7,
+        "openai": 7,
+        "anthropic": 7
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "both": 3,
+        "either": 7,
+        "openai": 4,
+        "anthropic": 6
+      }
+    ],
+    "ST02": [
+      {
+        "year": 1998,
+        "n": 10,
+        "both": 0,
+        "either": 1,
+        "openai": 0,
+        "anthropic": 1
+      },
+      {
+        "year": 2000,
+        "n": 10,
+        "both": 0,
+        "either": 1,
+        "openai": 0,
+        "anthropic": 1
+      },
+      {
+        "year": 2002,
+        "n": 14,
+        "both": 0,
+        "either": 1,
+        "openai": 0,
+        "anthropic": 1
+      },
+      {
+        "year": 2005,
+        "n": 14,
+        "both": 0,
+        "either": 2,
+        "openai": 1,
+        "anthropic": 1
+      },
+      {
+        "year": 2007,
+        "n": 11,
+        "both": 1,
+        "either": 3,
+        "openai": 1,
+        "anthropic": 3
+      },
+      {
+        "year": 2013,
+        "n": 10,
+        "both": 2,
+        "either": 3,
+        "openai": 2,
+        "anthropic": 3
+      },
+      {
+        "year": 2017,
+        "n": 9,
+        "both": 4,
+        "either": 6,
+        "openai": 4,
+        "anthropic": 6
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "both": 1,
+        "either": 1,
+        "openai": 1,
+        "anthropic": 1
+      }
+    ],
+    "ST03": [
+      {
+        "year": 1998,
+        "n": 10,
+        "both": 0,
+        "either": 4,
+        "openai": 0,
+        "anthropic": 4
+      },
+      {
+        "year": 2000,
+        "n": 10,
+        "both": 0,
+        "either": 2,
+        "openai": 0,
+        "anthropic": 2
+      },
+      {
+        "year": 2002,
+        "n": 14,
+        "both": 4,
+        "either": 6,
+        "openai": 4,
+        "anthropic": 6
+      },
+      {
+        "year": 2005,
+        "n": 14,
+        "both": 2,
+        "either": 6,
+        "openai": 2,
+        "anthropic": 6
+      },
+      {
+        "year": 2007,
+        "n": 11,
+        "both": 2,
+        "either": 4,
+        "openai": 2,
+        "anthropic": 4
+      },
+      {
+        "year": 2013,
+        "n": 10,
+        "both": 2,
+        "either": 9,
+        "openai": 3,
+        "anthropic": 8
+      },
+      {
+        "year": 2017,
+        "n": 9,
+        "both": 2,
+        "either": 4,
+        "openai": 3,
+        "anthropic": 3
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "both": 1,
+        "either": 7,
+        "openai": 1,
+        "anthropic": 7
+      }
+    ],
+    "ST04": [
+      {
+        "year": 1998,
+        "n": 10,
+        "both": 2,
+        "either": 6,
+        "openai": 2,
+        "anthropic": 6
+      },
+      {
+        "year": 2000,
+        "n": 10,
+        "both": 2,
+        "either": 6,
+        "openai": 2,
+        "anthropic": 6
+      },
+      {
+        "year": 2002,
+        "n": 14,
+        "both": 7,
+        "either": 11,
+        "openai": 7,
+        "anthropic": 11
+      },
+      {
+        "year": 2005,
+        "n": 14,
+        "both": 7,
+        "either": 10,
+        "openai": 7,
+        "anthropic": 10
+      },
+      {
+        "year": 2007,
+        "n": 11,
+        "both": 8,
+        "either": 11,
+        "openai": 8,
+        "anthropic": 11
+      },
+      {
+        "year": 2013,
+        "n": 10,
+        "both": 8,
+        "either": 9,
+        "openai": 8,
+        "anthropic": 9
+      },
+      {
+        "year": 2017,
+        "n": 9,
+        "both": 4,
+        "either": 8,
+        "openai": 4,
+        "anthropic": 8
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "both": 7,
+        "either": 10,
+        "openai": 8,
+        "anthropic": 9
+      }
+    ],
+    "ST05": [
+      {
+        "year": 1998,
+        "n": 10,
+        "both": 1,
+        "either": 6,
+        "openai": 2,
+        "anthropic": 5
+      },
+      {
+        "year": 2000,
+        "n": 10,
+        "both": 0,
+        "either": 5,
+        "openai": 0,
+        "anthropic": 5
+      },
+      {
+        "year": 2002,
+        "n": 14,
+        "both": 1,
+        "either": 7,
+        "openai": 1,
+        "anthropic": 7
+      },
+      {
+        "year": 2005,
+        "n": 14,
+        "both": 1,
+        "either": 4,
+        "openai": 2,
+        "anthropic": 3
+      },
+      {
+        "year": 2007,
+        "n": 11,
+        "both": 2,
+        "either": 6,
+        "openai": 2,
+        "anthropic": 6
+      },
+      {
+        "year": 2013,
+        "n": 10,
+        "both": 2,
+        "either": 4,
+        "openai": 3,
+        "anthropic": 3
+      },
+      {
+        "year": 2017,
+        "n": 9,
+        "both": 3,
+        "either": 4,
+        "openai": 3,
+        "anthropic": 4
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "both": 2,
+        "either": 7,
+        "openai": 2,
+        "anthropic": 7
+      }
+    ],
+    "ST06": [
+      {
+        "year": 1998,
+        "n": 10,
+        "both": 2,
+        "either": 5,
+        "openai": 2,
+        "anthropic": 5
+      },
+      {
+        "year": 2000,
+        "n": 10,
+        "both": 2,
+        "either": 6,
+        "openai": 2,
+        "anthropic": 6
+      },
+      {
+        "year": 2002,
+        "n": 14,
+        "both": 4,
+        "either": 10,
+        "openai": 4,
+        "anthropic": 10
+      },
+      {
+        "year": 2005,
+        "n": 14,
+        "both": 2,
+        "either": 7,
+        "openai": 2,
+        "anthropic": 7
+      },
+      {
+        "year": 2007,
+        "n": 11,
+        "both": 2,
+        "either": 5,
+        "openai": 2,
+        "anthropic": 5
+      },
+      {
+        "year": 2013,
+        "n": 10,
+        "both": 2,
+        "either": 8,
+        "openai": 3,
+        "anthropic": 7
+      },
+      {
+        "year": 2017,
+        "n": 9,
+        "both": 3,
+        "either": 6,
+        "openai": 3,
+        "anthropic": 6
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "both": 5,
+        "either": 10,
+        "openai": 6,
+        "anthropic": 9
+      }
+    ]
+  },
+  "pairs": {
+    "ST01:ST02": {
+      "openai": {
+        "both": 8,
+        "either": 45,
+        "left": 44,
+        "right": 9,
+        "independent_expected_both": 4.5
+      },
+      "anthropic": {
+        "both": 12,
+        "either": 62,
+        "left": 57,
+        "right": 17,
+        "independent_expected_both": 11.011363636363637
+      },
+      "shared_songs": [
+        "Q2013T07",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2017T07",
+        "Q2017T09",
+        "Q2023T08"
+      ]
+    },
+    "ST01:ST03": {
+      "openai": {
+        "both": 8,
+        "either": 51,
+        "left": 44,
+        "right": 15,
+        "independent_expected_both": 7.5
+      },
+      "anthropic": {
+        "both": 24,
+        "either": 73,
+        "left": 57,
+        "right": 40,
+        "independent_expected_both": 25.90909090909091
+      },
+      "shared_songs": [
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T12",
+        "Q2005T06",
+        "Q2007T06",
+        "Q2013T09",
+        "Q2017T07"
+      ]
+    },
+    "ST01:ST04": {
+      "openai": {
+        "both": 25,
+        "either": 65,
+        "left": 44,
+        "right": 46,
+        "independent_expected_both": 23.0
+      },
+      "anthropic": {
+        "both": 44,
+        "either": 83,
+        "left": 57,
+        "right": 70,
+        "independent_expected_both": 45.34090909090909
+      },
+      "shared_songs": [
+        "Q1998T05",
+        "Q2000T02",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T12",
+        "Q2005T07",
+        "Q2005T08",
+        "Q2005T09",
+        "Q2005T13",
+        "Q2007T04",
+        "Q2007T06",
+        "Q2013T02",
+        "Q2013T07",
+        "Q2013T09",
+        "Q2017T03",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2023T07",
+        "Q2023T10"
+      ]
+    },
+    "ST01:ST05": {
+      "openai": {
+        "both": 10,
+        "either": 49,
+        "left": 44,
+        "right": 15,
+        "independent_expected_both": 7.5
+      },
+      "anthropic": {
+        "both": 25,
+        "either": 72,
+        "left": 57,
+        "right": 40,
+        "independent_expected_both": 25.90909090909091
+      },
+      "shared_songs": [
+        "Q1998T09",
+        "Q2005T11",
+        "Q2013T04",
+        "Q2017T03",
+        "Q2017T05",
+        "Q2017T07"
+      ]
+    },
+    "ST01:ST06": {
+      "openai": {
+        "both": 14,
+        "either": 54,
+        "left": 44,
+        "right": 24,
+        "independent_expected_both": 12.0
+      },
+      "anthropic": {
+        "both": 33,
+        "either": 79,
+        "left": 57,
+        "right": 55,
+        "independent_expected_both": 35.625
+      },
+      "shared_songs": [
+        "Q1998T05",
+        "Q1998T09",
+        "Q2002T02",
+        "Q2002T09",
+        "Q2002T10",
+        "Q2002T12",
+        "Q2007T06",
+        "Q2013T02",
+        "Q2017T05",
+        "Q2017T09",
+        "Q2023T08",
+        "Q2023T10"
+      ]
+    },
+    "ST02:ST03": {
+      "openai": {
+        "both": 2,
+        "either": 22,
+        "left": 9,
+        "right": 15,
+        "independent_expected_both": 1.5340909090909092
+      },
+      "anthropic": {
+        "both": 9,
+        "either": 48,
+        "left": 17,
+        "right": 40,
+        "independent_expected_both": 7.7272727272727275
+      },
+      "shared_songs": [
+        "Q2017T07"
+      ]
+    },
+    "ST02:ST04": {
+      "openai": {
+        "both": 5,
+        "either": 50,
+        "left": 9,
+        "right": 46,
+        "independent_expected_both": 4.704545454545454
+      },
+      "anthropic": {
+        "both": 14,
+        "either": 73,
+        "left": 17,
+        "right": 70,
+        "independent_expected_both": 13.522727272727273
+      },
+      "shared_songs": [
+        "Q2007T10",
+        "Q2013T07",
+        "Q2017T04",
+        "Q2017T05"
+      ]
+    },
+    "ST02:ST05": {
+      "openai": {
+        "both": 2,
+        "either": 22,
+        "left": 9,
+        "right": 15,
+        "independent_expected_both": 1.5340909090909092
+      },
+      "anthropic": {
+        "both": 6,
+        "either": 51,
+        "left": 17,
+        "right": 40,
+        "independent_expected_both": 7.7272727272727275
+      },
+      "shared_songs": [
+        "Q2017T05",
+        "Q2017T07"
+      ]
+    },
+    "ST02:ST06": {
+      "openai": {
+        "both": 4,
+        "either": 29,
+        "left": 9,
+        "right": 24,
+        "independent_expected_both": 2.4545454545454546
+      },
+      "anthropic": {
+        "both": 9,
+        "either": 63,
+        "left": 17,
+        "right": 55,
+        "independent_expected_both": 10.625
+      },
+      "shared_songs": [
+        "Q2013T05",
+        "Q2017T05",
+        "Q2017T09",
+        "Q2023T08"
+      ]
+    },
+    "ST03:ST04": {
+      "openai": {
+        "both": 10,
+        "either": 51,
+        "left": 15,
+        "right": 46,
+        "independent_expected_both": 7.840909090909091
+      },
+      "anthropic": {
+        "both": 33,
+        "either": 77,
+        "left": 40,
+        "right": 70,
+        "independent_expected_both": 31.818181818181817
+      },
+      "shared_songs": [
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T12",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2013T03",
+        "Q2013T09"
+      ]
+    },
+    "ST03:ST05": {
+      "openai": {
+        "both": 4,
+        "either": 26,
+        "left": 15,
+        "right": 15,
+        "independent_expected_both": 2.5568181818181817
+      },
+      "anthropic": {
+        "both": 15,
+        "either": 65,
+        "left": 40,
+        "right": 40,
+        "independent_expected_both": 18.181818181818183
+      },
+      "shared_songs": [
+        "Q2017T07",
+        "Q2023T09"
+      ]
+    },
+    "ST03:ST06": {
+      "openai": {
+        "both": 7,
+        "either": 32,
+        "left": 15,
+        "right": 24,
+        "independent_expected_both": 4.090909090909091
+      },
+      "anthropic": {
+        "both": 24,
+        "either": 71,
+        "left": 40,
+        "right": 55,
+        "independent_expected_both": 25.0
+      },
+      "shared_songs": [
+        "Q2002T09",
+        "Q2002T12",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2017T06",
+        "Q2023T09"
+      ]
+    },
+    "ST04:ST05": {
+      "openai": {
+        "both": 8,
+        "either": 53,
+        "left": 46,
+        "right": 15,
+        "independent_expected_both": 7.840909090909091
+      },
+      "anthropic": {
+        "both": 33,
+        "either": 77,
+        "left": 70,
+        "right": 40,
+        "independent_expected_both": 31.818181818181817
+      },
+      "shared_songs": [
+        "Q2007T03",
+        "Q2013T08",
+        "Q2017T03",
+        "Q2017T05"
+      ]
+    },
+    "ST04:ST06": {
+      "openai": {
+        "both": 14,
+        "either": 56,
+        "left": 46,
+        "right": 24,
+        "independent_expected_both": 12.545454545454545
+      },
+      "anthropic": {
+        "both": 45,
+        "either": 80,
+        "left": 70,
+        "right": 55,
+        "independent_expected_both": 43.75
+      },
+      "shared_songs": [
+        "Q1998T05",
+        "Q2002T02",
+        "Q2002T09",
+        "Q2002T12",
+        "Q2005T02",
+        "Q2005T03",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2013T02",
+        "Q2017T05",
+        "Q2023T01",
+        "Q2023T10"
+      ]
+    },
+    "ST05:ST06": {
+      "openai": {
+        "both": 5,
+        "either": 34,
+        "left": 15,
+        "right": 24,
+        "independent_expected_both": 4.090909090909091
+      },
+      "anthropic": {
+        "both": 27,
+        "either": 68,
+        "left": 40,
+        "right": 55,
+        "independent_expected_both": 25.0
+      },
+      "shared_songs": [
+        "Q1998T09",
+        "Q2017T05",
+        "Q2023T05",
+        "Q2023T09"
+      ]
+    }
+  }
+}

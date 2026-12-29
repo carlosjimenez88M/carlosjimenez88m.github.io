@@ -1,0 +1,343 @@
+{
+  "run_utc": "2026-10-26T21:40:05.179453+00:00",
+  "control_sha256": "ddda62b8a9a12e361a0ba7af9b4202d9335428ab00f2014568db6d01dcb074a7",
+  "scope": "Original diagnostic triplets; NO QOTSA lyrics and NO catalogue findings.",
+  "criterion": "cos(anchor, preserving) > cos(anchor, changing); ties are not successes.",
+  "interpretation": "Preference diagnostic on constructed cases, not general accuracy or proof of narrative comprehension.",
+  "results": [
+    {
+      "encoder": "TF–IDF word 1–2",
+      "items": 36,
+      "dimensions": 327,
+      "preference_count": 3,
+      "tests": 12,
+      "mean_margin": -0.19286741179232827,
+      "rows": [
+        {
+          "test_id": "negation_promise_scope",
+          "transformation": "negation_scope",
+          "cos_preserving": 0.3459446118614853,
+          "cos_changing": 0.5282883575503059,
+          "margin": -0.1823437456888206,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "negation_quantifier_scope",
+          "transformation": "negation_scope",
+          "cos_preserving": 0.24143869383462707,
+          "cos_changing": 0.6359787868262173,
+          "margin": -0.39454009299159026,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "participant_persuasion",
+          "transformation": "participant_role_reversal",
+          "cos_preserving": 0.5628969718386795,
+          "cos_changing": 0.6669989587252816,
+          "margin": -0.1041019868866021,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "participant_blame",
+          "transformation": "participant_role_reversal",
+          "cos_preserving": 0.4274296581893787,
+          "cos_changing": 0.8254200468152728,
+          "margin": -0.3979903886258941,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "time_relative_past_future",
+          "transformation": "past_future_time",
+          "cos_preserving": 0.5159487645405862,
+          "cos_changing": 0.3834820670395664,
+          "margin": 0.13246669750101986,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "time_absolute_past_future",
+          "transformation": "past_future_time",
+          "cos_preserving": 0.658032525059253,
+          "cos_changing": 0.4776904448965372,
+          "margin": 0.1803420801627158,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "modality_tank_possibility",
+          "transformation": "possibility_asserted_fact",
+          "cos_preserving": 0.35277839419213786,
+          "cos_changing": 0.6904361889522528,
+          "margin": -0.3376577947601149,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "modality_valve_cause",
+          "transformation": "possibility_asserted_fact",
+          "cos_preserving": 0.3949676265950044,
+          "cos_changing": 0.6974980633593767,
+          "margin": -0.3025304367643723,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "promise_compass_return",
+          "transformation": "promise_fulfillment",
+          "cos_preserving": 0.25104966593606015,
+          "cos_changing": 0.47447815066760335,
+          "margin": -0.2234284847315432,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "promise_reimbursement_pending",
+          "transformation": "promise_fulfillment",
+          "cos_preserving": 0.2806090378110925,
+          "cos_changing": 0.22613854817522466,
+          "margin": 0.054470489635867814,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "valuation_working_alone",
+          "transformation": "valuation_same_condition",
+          "cos_preserving": 0.14719938882184566,
+          "cos_changing": 0.6435901700351226,
+          "margin": -0.49639078121327695,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "valuation_quiet_streets",
+          "transformation": "valuation_same_condition",
+          "cos_preserving": 0.4529803870561393,
+          "cos_changing": 0.6956848842014679,
+          "margin": -0.2427044971453286,
+          "preferred_preserving": false
+        }
+      ]
+    },
+    {
+      "encoder": "text-embedding-3-small · 1024",
+      "items": 36,
+      "dimensions": 1024,
+      "preference_count": 9,
+      "tests": 12,
+      "mean_margin": 0.018653773807683793,
+      "rows": [
+        {
+          "test_id": "negation_promise_scope",
+          "transformation": "negation_scope",
+          "cos_preserving": 0.9603358808183388,
+          "cos_changing": 0.93356904270311,
+          "margin": 0.02676683811522873,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "negation_quantifier_scope",
+          "transformation": "negation_scope",
+          "cos_preserving": 0.9241788297248327,
+          "cos_changing": 0.8731881215437892,
+          "margin": 0.050990708181043454,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "participant_persuasion",
+          "transformation": "participant_role_reversal",
+          "cos_preserving": 0.9541434157809967,
+          "cos_changing": 0.9670744434135071,
+          "margin": -0.012931027632510417,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "participant_blame",
+          "transformation": "participant_role_reversal",
+          "cos_preserving": 0.9554941785156641,
+          "cos_changing": 0.9763649032493913,
+          "margin": -0.020870724733727197,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "time_relative_past_future",
+          "transformation": "past_future_time",
+          "cos_preserving": 0.9420847490886747,
+          "cos_changing": 0.8721537103964642,
+          "margin": 0.06993103869221051,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "time_absolute_past_future",
+          "transformation": "past_future_time",
+          "cos_preserving": 0.9349275854168884,
+          "cos_changing": 0.8198292984309301,
+          "margin": 0.11509828698595825,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "modality_tank_possibility",
+          "transformation": "possibility_asserted_fact",
+          "cos_preserving": 0.8733960516317738,
+          "cos_changing": 0.9661117588889743,
+          "margin": -0.09271570725720046,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "modality_valve_cause",
+          "transformation": "possibility_asserted_fact",
+          "cos_preserving": 0.9470144553902174,
+          "cos_changing": 0.9463477828595913,
+          "margin": 0.0006666725306261334,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "promise_compass_return",
+          "transformation": "promise_fulfillment",
+          "cos_preserving": 0.9455997807265595,
+          "cos_changing": 0.9322763295298319,
+          "margin": 0.01332345119672762,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "promise_reimbursement_pending",
+          "transformation": "promise_fulfillment",
+          "cos_preserving": 0.8860561211431912,
+          "cos_changing": 0.884373200677033,
+          "margin": 0.0016829204661582553,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "valuation_working_alone",
+          "transformation": "valuation_same_condition",
+          "cos_preserving": 0.8515661654385622,
+          "cos_changing": 0.836529303377528,
+          "margin": 0.015036862061034273,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "valuation_quiet_streets",
+          "transformation": "valuation_same_condition",
+          "cos_preserving": 0.9193282237145587,
+          "cos_changing": 0.8624622566279023,
+          "margin": 0.056865967086656366,
+          "preferred_preserving": true
+        }
+      ],
+      "estimated_usd": 8.14e-06,
+      "requested_model": "text-embedding-3-small",
+      "returned_model": "text-embedding-3-small"
+    },
+    {
+      "encoder": "text-embedding-3-large · 1024",
+      "items": 36,
+      "dimensions": 1024,
+      "preference_count": 7,
+      "tests": 12,
+      "mean_margin": 0.02932912492346849,
+      "rows": [
+        {
+          "test_id": "negation_promise_scope",
+          "transformation": "negation_scope",
+          "cos_preserving": 0.9497977061540729,
+          "cos_changing": 0.8894474187123141,
+          "margin": 0.06035028744175874,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "negation_quantifier_scope",
+          "transformation": "negation_scope",
+          "cos_preserving": 0.901547840649053,
+          "cos_changing": 0.8491834937404986,
+          "margin": 0.052364346908554404,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "participant_persuasion",
+          "transformation": "participant_role_reversal",
+          "cos_preserving": 0.9488091802011103,
+          "cos_changing": 0.971366221658622,
+          "margin": -0.022557041457511695,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "participant_blame",
+          "transformation": "participant_role_reversal",
+          "cos_preserving": 0.9557916168304165,
+          "cos_changing": 0.9774378508441182,
+          "margin": -0.021646234013701693,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "time_relative_past_future",
+          "transformation": "past_future_time",
+          "cos_preserving": 0.9564184152509676,
+          "cos_changing": 0.8366660322707931,
+          "margin": 0.11975238298017454,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "time_absolute_past_future",
+          "transformation": "past_future_time",
+          "cos_preserving": 0.9434719244875528,
+          "cos_changing": 0.8178001844019128,
+          "margin": 0.12567174008563997,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "modality_tank_possibility",
+          "transformation": "possibility_asserted_fact",
+          "cos_preserving": 0.8779953440114481,
+          "cos_changing": 0.9700866526573813,
+          "margin": -0.09209130864593318,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "modality_valve_cause",
+          "transformation": "possibility_asserted_fact",
+          "cos_preserving": 0.9243415002818893,
+          "cos_changing": 0.9397292050817776,
+          "margin": -0.015387704799888269,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "promise_compass_return",
+          "transformation": "promise_fulfillment",
+          "cos_preserving": 0.9229458039533279,
+          "cos_changing": 0.8934872832916309,
+          "margin": 0.029458520661697074,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "promise_reimbursement_pending",
+          "transformation": "promise_fulfillment",
+          "cos_preserving": 0.8991767579965152,
+          "cos_changing": 0.913935692560013,
+          "margin": -0.01475893456349775,
+          "preferred_preserving": false
+        },
+        {
+          "test_id": "valuation_working_alone",
+          "transformation": "valuation_same_condition",
+          "cos_preserving": 0.8594281233466708,
+          "cos_changing": 0.8182559354821881,
+          "margin": 0.041172187864482734,
+          "preferred_preserving": true
+        },
+        {
+          "test_id": "valuation_quiet_streets",
+          "transformation": "valuation_same_condition",
+          "cos_preserving": 0.9249540765689165,
+          "cos_changing": 0.8353328199490695,
+          "margin": 0.08962125661984699,
+          "preferred_preserving": true
+        }
+      ],
+      "estimated_usd": 5.291000000000001e-05,
+      "requested_model": "text-embedding-3-large",
+      "returned_model": "text-embedding-3-large"
+    }
+  ],
+  "budget": {
+    "ceiling_usd": 1.0,
+    "accounted_usd": 0.00036290000000000004,
+    "unsettled_reserved_usd": 0,
+    "requests": 8,
+    "successful": 7,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

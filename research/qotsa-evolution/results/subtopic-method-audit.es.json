@@ -1,0 +1,1544 @@
+{
+  "schema": "qotsa-subtopic-method-audit-es-1",
+  "fecha_corte": "2026-10-26",
+  "estado": "rubrica_congelada_censo_cerrado_auditoria_semantica_exploratoria_de_19_canciones",
+  "alcance": {
+    "albumes": 8,
+    "pistas_del_programa_definido": 90,
+    "canciones_con_letra": 88,
+    "instrumentales_excluidos_del_denominador_lirico": 2,
+    "lectores": 2,
+    "lecturas_de_cancion_previstas": 176,
+    "subtemas_por_lectura": 6,
+    "juicios_de_subtema_previstos": 1056,
+    "comparaciones_emparejadas_de_estado_previstas": 528,
+    "unidad": "Una canción completa; no un verso, un estribillo, una consulta ni una ejecución del modelo.",
+    "cuota_de_subtemas_presentes": null,
+    "canciones_por_album": [
+      {
+        "album_id": "qotsa1998",
+        "anio": 1998,
+        "n": 10
+      },
+      {
+        "album_id": "rated2000",
+        "anio": 2000,
+        "n": 10
+      },
+      {
+        "album_id": "deaf2002",
+        "anio": 2002,
+        "n": 14
+      },
+      {
+        "album_id": "lullabies2005",
+        "anio": 2005,
+        "n": 14
+      },
+      {
+        "album_id": "era2007",
+        "anio": 2007,
+        "n": 11
+      },
+      {
+        "album_id": "clockwork2013",
+        "anio": 2013,
+        "n": 10
+      },
+      {
+        "album_id": "villains2017",
+        "anio": 2017,
+        "n": 9
+      },
+      {
+        "album_id": "roman2023",
+        "anio": 2023,
+        "n": 10
+      }
+    ],
+    "tiempo": "Años de publicación, no de composición. Ocho observaciones irregulares: no hay medición anual entre discos ni datos líricos posteriores a 2023 dentro de este estrato."
+  },
+  "trazabilidad": {
+    "rubrica": "research/qotsa-evolution/subtopic-rubric.json",
+    "rubrica_sha256": "c04d78594c501f6b606de7d4a1afac5824f622dbf8854a529f3d0fb19f8bc675",
+    "corpus_privado": ".research-cache/qotsa-evolution/prepared-songs.json",
+    "corpus_privado_sha256": "61e23a80d6df2233cab927a9db78980e96d07ecd9dc42297cee2f5d1e4d3e50e",
+    "antecedente_cuantitativo": "research/qotsa-evolution/results/album-transition-audit.json",
+    "antecedente_de_cegamiento": "research/qotsa-evolution/results/metadata-blinding-audit.json",
+    "lecturas_nuevas": "research/qotsa-evolution/results/subtopic-readings.json",
+    "lecturas_iniciales_sanitizadas": "research/qotsa-evolution/results/subtopic-readings-initial.json",
+    "nota": "La corrida completa tiene 176 lecturas y 1056 estados utilizables. Un mecanismo ST02 de Haiku en Q2013T05 queda excluido por enum inválido; no se excluyen su estado ni sus otras celdas. La auditoría de 19 canciones no recodifica los resultados primarios.",
+    "sin_apis_en_esta_auditoria": true,
+    "sin_exportar_letras": true,
+    "lecturas_nuevas_sha256": "a09c4d454361ba7ce26a37be130ac27157481d987923f25d3ad97339abf60c0b",
+    "analisis_nuevo_sha256": "48f3047294a7a6b0612b20cf8b2972c48f3837f04d92f0fca123ae37e31f2c67"
+  },
+  "diagnostico_de_la_medicion_anterior": [
+    {
+      "problema": "Selección competitiva de temas amplios",
+      "evidencia": "La primera rúbrica solicitaba como máximo tres temas, dos cuando fuera posible. Mini conservó 70 respuestas de tres, 12 de dos y seis de cuatro; Haiku, 46 de tres, 41 de dos y una de uno. No se recortaron las seis excepciones a posteriori.",
+      "consecuencia": "La no selección no demuestra ausencia semántica. Tampoco cabe llamar tres al máximo observado. Las frecuencias describen elecciones bajo esa instrucción, con competencia entre etiquetas."
+    },
+    {
+      "problema": "Tema amplio no identifica objeto ni función",
+      "evidencia": "Vínculo puede incluir deseo, posesión, cuidado, ausencia o rastros materiales. Una misma etiqueta amplia permite actos relacionales incompatibles.",
+      "consecuencia": "Los recuentos amplios no bastan para decir qué cambia dentro del vínculo. Hace falta una relación operacional más estrecha, identificable en pasajes."
+    },
+    {
+      "problema": "Consecuencias de toda la canción se repartían entre temas",
+      "evidencia": "La descomposición anterior asigna el indicador global de consecuencias a las categorías seleccionadas, repartiendo el peso de cada canción; no localiza qué consecuencia corresponde a cada tema.",
+      "consecuencia": "Un aporte intratema es una diferencia descriptiva entre grupos con la misma etiqueta. No demuestra que ese tema haya adquirido una consecuencia concreta ni que la composición temática cause el cambio."
+    },
+    {
+      "problema": "Casos editoriales elegidos después de ver datos",
+      "evidencia": "Las lecturas cercanas y puentes geométricos se eligieron tras explorar el catálogo y sus resultados.",
+      "consecuencia": "Pueden explicar mecanismos y refutar narraciones demasiado simples. No estiman por sí solos frecuencia, ausencia, cronología de aparición ni prevalencia en todo el catálogo."
+    }
+  ],
+  "que_sostienen_los_resultados_previos": [
+    {
+      "afirmacion_acotada": "Ambos lectores aumentan sus selecciones de identidad de 2005 a 2007 y las reducen de 2013 a 2017.",
+      "recuentos": {
+        "identidad_2005_2007": {
+          "openai": [
+            "4/14",
+            "7/11"
+          ],
+          "anthropic": [
+            "2/14",
+            "6/11"
+          ]
+        },
+        "identidad_2013_2017": {
+          "openai": [
+            "6/10",
+            "3/9"
+          ],
+          "anthropic": [
+            "6/10",
+            "3/9"
+          ]
+        }
+      },
+      "limite": "Selecciones competitivas de identidad, no medida de autenticidad personal ni curva de madurez. Los sentidos permanecen al excluir en ambos lectores las seis letras que excedieron la cuota."
+    },
+    {
+      "afirmacion_acotada": "Entre 2017 y 2023 crecen las selecciones de pérdida, mientras las de finitud no crecen.",
+      "recuentos": {
+        "perdida": {
+          "openai": [
+            "3/9",
+            "5/10"
+          ],
+          "anthropic": [
+            "1/9",
+            "4/10"
+          ]
+        },
+        "finitud": {
+          "openai": [
+            "2/9",
+            "2/10"
+          ],
+          "anthropic": [
+            "2/9",
+            "1/10"
+          ]
+        }
+      },
+      "limite": "Esto no demuestra que la finitud desaparezca ni que nazca la pérdida en 2023. Hay casos de ambos asuntos en discos anteriores."
+    },
+    {
+      "afirmacion_acotada": "La comparación agregada de consecuencias es sensible a incluir el disco de 2023.",
+      "datos": {
+        "primeros_cuatro_vs_ultimos_cuatro_delta_pp": {
+          "openai": 19.4136401231,
+          "anthropic": 16.1349316945
+        },
+        "primeros_cuatro_vs_siguientes_tres_sin_2023_delta_pp": {
+          "openai": 15.1387329886,
+          "anthropic": 3.9009052198
+        },
+        "consecuencias_2023": {
+          "openai": "10/10",
+          "anthropic": "10/10"
+        }
+      },
+      "limite": "Sensibilidad posterior con las mismas siete categorías y pesos iguales por álbum, no prueba causal. La magnitud de Haiku depende especialmente del cierre de 2023. Al omitirlo, el tema escape de mini conserva solo dos canciones de soporte tardío, por debajo del umbral original de tres."
+    }
+  ],
+  "diseno_secundario": {
+    "estatus_inferencial": "Exploratorio, posterior a la inspección del corpus y de los resultados amplios. La fijación antes de esta corrida no lo vuelve prerregistrado ni una validación externa.",
+    "pregunta": "Para seis relaciones concretas, ¿qué canciones ofrecen soporte, con qué función y con qué desarrollo dentro de la letra? Después, ¿cómo se distribuyen esas lecturas entre discos?",
+    "subtemas": [
+      {
+        "id": "ST01",
+        "etiqueta": "Posesión y retención del vínculo",
+        "contraste": "Retener, reclamar o forzar reconocimiento frente a reconocer explícitamente la imposibilidad o improcedencia de poseer."
+      },
+      {
+        "id": "ST02",
+        "etiqueta": "Amparo y protección ofrecidos",
+        "contraste": "Ofrecer refugio o interponerse ante riesgo frente a protección condicional, endeudante o capturadora. Pedir ayuda para sí mismo no satisface esta definición."
+      },
+      {
+        "id": "ST03",
+        "etiqueta": "Rastros del vínculo: conservar, borrar o revivir",
+        "contraste": "Conservar o repetir una huella sensorial/material frente a borrarla o padecer su retorno. Ausencia general no basta."
+      },
+      {
+        "id": "ST04",
+        "etiqueta": "Credibilidad, secreto y promesa",
+        "contraste": "Garantizar, ocultar o pedir engaño frente a retirar confianza o impugnar una declaración. Ignorancia general no basta."
+      },
+      {
+        "id": "ST05",
+        "etiqueta": "El yo y el éxito como intercambio o precio",
+        "contraste": "Tratar identidad, reconocimiento o ascenso como mercancía, deuda o precio frente a rechazar o revisar ese intercambio. Una mención de oro no basta."
+      },
+      {
+        "id": "ST06",
+        "etiqueta": "Remedio e intervención sobre el estado interno",
+        "contraste": "Prescribir, buscar o intentar una intervención que altere un estado frente a negarla, cuestionarla o señalar su coste. Malestar o consumo solos no bastan."
+      }
+    ],
+    "tres_ejes_separados": {
+      "estado": "absent, ambiguous o present para cada relación; las seis se juzgan independientemente. Un cero es no detección según esta regla, no ausencia de todo sentido relacionado.",
+      "mecanismo": "Un enum específico por subtema cuando está presente; mixed solo si hay funciones distintas sustentadas. Present no significa aprobación de la postura, ni desenlace cumplido.",
+      "desarrollo": "kept, attempted, reported_change, revaluation o unclear dentro de esta canción y para este subtema. No ordenan calidad, complejidad o madurez."
+    },
+    "cegamiento": "No se suministran año, título, artista, biografía o ruta. Cada línea lleva dirección opaca antes de la consulta; se remapea después. La familiaridad con la letra y los intersticios de radio incluidos en la transcripción aún pueden permitir reconocimiento. No es garantía de ignorancia del contexto.",
+    "repeticion": "La letra completa conserva repeticiones y orden. Cada canción aporta como máximo una presencia por subtema. La repetición puede influir en el juicio, aunque no multiplique el recuento; se distingue ese efecto del peso estadístico.",
+    "narrador": "No igualar autor, cantante, narrador, destinatario y voz de radio. No dar continuidad biográfica a dos canciones. El pronombre you o una pregunta no prueba otra perspectiva independiente."
+  },
+  "protocolo_de_agregacion": [
+    "Exigir las 88 canciones por cada lector y las seis celdas por lectura: 176 filas y 1056 celdas. Verificar unicidad por canción/lector/subtema y estado final del manifiesto; no publicar porcentajes de la corrida progresiva.",
+    "Validar por celda los enums, las direcciones realmente expuestas a esa consulta y las reglas cruzadas. No convertir una celda inválida en absent ni perder toda la canción por un campo reparable.",
+    "Por álbum, lector y subtema, conservar P=present, U=ambiguous, A=absent y M=inválido/faltante con N completo. P+U+A+M=N. Mostrar P/N y U/N separadamente; los seis subtemas no deben sumar uno.",
+    "El intervalo [P/N,(P+U)/N] es una envolvente de clasificación si se reconsideran ambiguos, no un intervalo de credibilidad ni de confianza. Si queda M, informar además el extremo conservador (P+U+M)/N y la causa.",
+    "Mecanismo y desarrollo se tabulan solo para presentes y se explicita su denominador P. Puede mostrarse también P con mecanismo dado dividido por N, nombrándolo frecuencia conjunta. No sumar unclear asignado por defecto a ausentes como si fuera incertidumbre narrativa observada.",
+    "Comparar lectores mediante matriz de estados, intersección y desacuerdos identificados, sin voto de verdad. Una mayoría de dos no existe; el acuerdo no convierte a los modelos en lectores independientes de sesgos compartidos.",
+    "Calcular las siete diferencias adyacentes P_siguiente/N_siguiente−P_previo/N_previo por lector, junto a cambios de U. Con N entre nueve y catorce, una canción mueve entre 7.1 y 11.1 puntos porcentuales. No interpolar frecuencia anual.",
+    "Los recuentos describen el catálogo definido, no una muestra aleatoria de todas las obras posibles. Un bootstrap de canciones puede diagnosticar dependencia de casos, pero no da error de muestreo del catálogo completo ni corrige error de clasificación.",
+    "Para una comparación de ventanas, fijar categorías y pesos antes del cálculo, conservar ambos lectores y sensibilidad a cada álbum. No reinterpretar la descomposición descriptiva como efecto de maduración ni como evolución continua de un personaje."
+  ],
+  "auditoria_de_reparaciones": {
+    "normalizacion_estructural_admisible": "Si un modelo devolvió el ID literal seguido de palabras de la letra, extraer únicamente el primer ID expuesto verificable, conservar el recibo privado y registrar el cambio. Retirar el sufijo textual de toda proyección pública. Esto no permite reinterpretar estado, mecanismo o desarrollo.",
+    "reparacion_semantica": "Un mecanismo específico con status ambiguous contradice el contrato y no debe mapearse a unclear sin una nueva respuesta trazable o una máscara explícita. Conservar la salida inicial y enumerar qué celdas cambiaron entre original y reparación.",
+    "controles": [
+      "Ningún ID de otra canción, inventado, vacío o perteneciente solo a un separador/etiqueta de sección puede sostener una relación.",
+      "Present y ambiguous requieren soporte; absent exige evidence=[], mechanism=none y development=unclear; ambiguous exige mecanismo y desarrollo unclear.",
+      "Reported_change y revaluation requieren dos direcciones distintas y revisión de que sostienen los dos momentos, no solo que cumplen el formato.",
+      "Un ID válido comprueba localización, no adecuación semántica de la inferencia.",
+      "Publicar número de respuestas reparadas y cambios de estado; no presentar la respuesta final como una única lectura espontánea sin reintentos."
+    ]
+  },
+  "casos_de_frontera_para_revision_local": [
+    {
+      "subtema": "ST01",
+      "song_id": "Q2002T08",
+      "titulo": "Go With the Flow",
+      "pasajes": [
+        "Q2002T08L001",
+        "Q2002T08L002",
+        "Q2002T08L003",
+        "Q2002T08L004"
+      ],
+      "criterio": "Reconocer que no se puede hacer permanecer a otra persona conserva la relación de retención explícitamente negada. No confundir presencia del subtema con aprobación de posesión."
+    },
+    {
+      "subtema": "ST01",
+      "song_id": "Q2005T04",
+      "titulo": "Tangled Up in Plaid",
+      "pasajes": [
+        "Q2005T04L024",
+        "Q2005T04L025",
+        "Q2005T04L026",
+        "Q2005T04L027",
+        "Q2005T04L028",
+        "Q2005T04L029"
+      ],
+      "criterio": "El deseo de conservar a alguien y la exigencia de libertad contrastan dentro de la letra. No atribuir una liberación realizada sin atender al resto y al retorno de la amenaza."
+    },
+    {
+      "subtema": "ST02",
+      "song_id": "Q2007T10",
+      "titulo": "River in the Road",
+      "pasajes": [
+        "Q2007T10L003",
+        "Q2007T10L004",
+        "Q2007T10L005",
+        "Q2007T10L016",
+        "Q2007T10L017"
+      ],
+      "criterio": "Interponerse para que otro escape es una oferta protectora anterior a 2017; la condición y la venganza final impiden equipararla a un cuidado benigno cumplido."
+    },
+    {
+      "subtema": "ST02",
+      "song_id": "Q2017T04",
+      "titulo": "Fortress",
+      "pasajes": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L017",
+        "Q2017T04L024",
+        "Q2017T04L032",
+        "Q2017T04L040"
+      ],
+      "criterio": "Contrastar defensa y oferta de refugio sin suponer que todas las fortalezas tienen el mismo poseedor. El ofrecimiento no demuestra rescate externo."
+    },
+    {
+      "subtema": "ST02",
+      "song_id": "Q2017T07",
+      "titulo": "Hideaway",
+      "pasajes": [
+        "Q2017T07L017",
+        "Q2017T07L018",
+        "Q2017T07L019",
+        "Q2017T07L020",
+        "Q2017T07L032",
+        "Q2017T07L033",
+        "Q2017T07L034"
+      ],
+      "criterio": "El lenguaje de seguridad convive con presa y deuda: el mismo subtema puede incluir captura. Es un contraejemplo a interpretar toda protección como progreso moral."
+    },
+    {
+      "subtema": "ST02",
+      "song_id": "Q2000T08",
+      "titulo": "In the Fade",
+      "pasajes": [
+        "Q2000T08L007"
+      ],
+      "criterio": "Desear el abrazo para sí no es ofrecer protección a otro. La dirección de la relación forma parte de la definición."
+    },
+    {
+      "subtema": "ST03",
+      "song_id": "Q2005T06",
+      "titulo": "In My Head",
+      "pasajes": [
+        "Q2005T06L005",
+        "Q2005T06L006",
+        "Q2005T06L007",
+        "Q2005T06L008"
+      ],
+      "criterio": "La reproducción de una canción funciona como soporte de presencia; no es solo mención de ausencia."
+    },
+    {
+      "subtema": "ST03",
+      "song_id": "Q2023T09",
+      "titulo": "Emotion Sickness",
+      "pasajes": [
+        "Q2023T09L020",
+        "Q2023T09L021",
+        "Q2023T09L022"
+      ],
+      "criterio": "El perfume y su eliminación proyectada permiten estudiar una huella material. El futuro/intención de borrado no prueba eliminación ya realizada."
+    },
+    {
+      "subtema": "ST03",
+      "song_id": "Q2013T02",
+      "titulo": "I Sat by the Ocean",
+      "pasajes": [
+        "Q2013T02L001",
+        "Q2013T02L002",
+        "Q2013T02L003"
+      ],
+      "criterio": "Querer borrar a alguien mediante una poción no identifica por sí mismo un soporte sensorial/material de memoria. Puede sostener ST06 sin satisfacer automáticamente ST03."
+    },
+    {
+      "subtema": "ST04",
+      "song_id": "Q2000T02",
+      "titulo": "The Lost Art of Keeping a Secret",
+      "pasajes": [
+        "Q2000T02L001",
+        "Q2000T02L009",
+        "Q2000T02L013",
+        "Q2000T02L020",
+        "Q2000T02L032",
+        "Q2000T02L035"
+      ],
+      "criterio": "Secreto, mentira y promesa permiten contrastar funciones de credibilidad sin depender de una biografía."
+    },
+    {
+      "subtema": "ST04",
+      "song_id": "Q2007T08",
+      "titulo": "3's & 7's",
+      "pasajes": [
+        "Q2007T08L001",
+        "Q2007T08L002",
+        "Q2007T08L003",
+        "Q2007T08L009",
+        "Q2007T08L011"
+      ],
+      "criterio": "Pedir una mentira frente a una verdad dolorosa no equivale a acusar sin más a otro de mentir. El mecanismo debe respetar quién pide y para qué."
+    },
+    {
+      "subtema": "ST04",
+      "song_id": "Q2013T05",
+      "titulo": "My God Is the Sun",
+      "pasajes": [
+        "Q2013T05L011",
+        "Q2013T05L012"
+      ],
+      "criterio": "No saber la hora no pone por sí mismo una palabra o promesa en cuestión: límite del conocimiento no es credibilidad."
+    },
+    {
+      "subtema": "ST05",
+      "song_id": "Q2007T03",
+      "titulo": "I'm Designer",
+      "pasajes": [
+        "Q2007T03L001",
+        "Q2007T03L008",
+        "Q2007T03L015",
+        "Q2007T03L020",
+        "Q2007T03L037",
+        "Q2007T03L044"
+      ],
+      "criterio": "Identidad y valor se formulan como venta e intercambio. Eso describe una relación textual, no un contrato laboral del autor."
+    },
+    {
+      "subtema": "ST05",
+      "song_id": "Q2023T05",
+      "titulo": "Made to Parade",
+      "pasajes": [
+        "Q2023T05L001",
+        "Q2023T05L012",
+        "Q2023T05L025",
+        "Q2023T05L026",
+        "Q2023T05L032",
+        "Q2023T05L036"
+      ],
+      "criterio": "Separar recompensa futura condicionada, ruptura retrospectiva declarada y coste de entregar años. Una declaración de cambio no documenta cada paso del proceso ni una salida biográfica."
+    },
+    {
+      "subtema": "ST05",
+      "song_id": "Q1998T11",
+      "titulo": "I Was a Teenage Hand Model",
+      "pasajes": [
+        "Q1998T11L003",
+        "Q1998T11L004",
+        "Q1998T11L006",
+        "Q1998T11L007"
+      ],
+      "criterio": "La paciencia de Job admite una referencia bíblica; no usar la palabra como prueba de empleo. Expectativas ajenas tampoco establecen solas un intercambio o precio."
+    },
+    {
+      "subtema": "ST05",
+      "song_id": "Q2002T01",
+      "titulo": "You Think I Ain't Worth a Dollar, But I Feel Like a Millionaire",
+      "pasajes": [],
+      "criterio": "El título no se expone al lector y no sustituye evidencia del cuerpo de la letra. Auditar que ningún juicio use el precio del título o el contexto recordado como soporte."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2000T05",
+      "titulo": "Better Living Through Chemistry",
+      "pasajes": [
+        "Q2000T05L001",
+        "Q2000T05L002",
+        "Q2000T05L003",
+        "Q2000T05L004",
+        "Q2000T05L014",
+        "Q2000T05L020"
+      ],
+      "criterio": "La intervención está nombrada; distinguir la prescripción, la pregunta por el suministro y el efecto afirmado. No convertir la metáfora en historia clínica."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2007T09",
+      "titulo": "Suture Up Your Future",
+      "pasajes": [
+        "Q2007T09L001",
+        "Q2007T09L005",
+        "Q2007T09L007",
+        "Q2007T09L017",
+        "Q2007T09L019",
+        "Q2007T09L030"
+      ],
+      "criterio": "Una reparación metafórica puede satisfacer intervención; un proyecto de suturar o enterrar no se vuelve curación completada por una imagen optimista."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2002T13",
+      "titulo": "Song for the Deaf",
+      "pasajes": [
+        "Q2002T13L022",
+        "Q2002T13L023"
+      ],
+      "criterio": "La cura por hablar está explícitamente negada. La relación remedio/estado sigue siendo objeto de la letra aunque se rechace su eficacia."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2023T01",
+      "titulo": "Obscenery",
+      "pasajes": [
+        "Q2023T01L027",
+        "Q2023T01L028",
+        "Q2023T01L031"
+      ],
+      "criterio": "Negar la autoayuda permite estudiar intervención cuestionada. No demuestra por qué se produjo el malestar ni la inutilidad de toda ayuda real."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2023T09",
+      "titulo": "Emotion Sickness",
+      "pasajes": [
+        "Q2023T09L003",
+        "Q2023T09L004",
+        "Q2023T09L034",
+        "Q2023T09L035",
+        "Q2023T09L036"
+      ],
+      "criterio": "La dosis puede nombrar el propio malestar y la fiebre cambia, pero no se identifica sin más una intervención que produzca mejoría. No confundir cambio de estado con remedio ni afirmar causalidad entre dos líneas."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2000T01",
+      "titulo": "Feel Good Hit of the Summer",
+      "pasajes": [],
+      "criterio": "Un inventario de sustancias no satisface automáticamente el nexo intervención/cambio interno exigido. El título tampoco aporta el nexo oculto al lector."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2007T02",
+      "titulo": "Sick, Sick, Sick",
+      "pasajes": [
+        "Q2007T02L003",
+        "Q2007T02L011",
+        "Q2007T02L012"
+      ],
+      "criterio": "Enfermedad y gusto por el riesgo no bastan para identificar remedio. Revisar el resto antes de clasificar; este pasaje es un control de palabras clave, no una ausencia oro."
+    },
+    {
+      "subtema": "ST06",
+      "song_id": "Q2007T06",
+      "titulo": "Battery Acid",
+      "pasajes": [
+        "Q2007T06L008",
+        "Q2007T06L010",
+        "Q2007T06L023",
+        "Q2007T06L026",
+        "Q2007T06L028",
+        "Q2007T06L029"
+      ],
+      "criterio": "Química, dosis y alteración pueden representar dominación o una figura agresora. Exigir la relación definida, no inferir droga literal ni tratamiento por proximidad léxica."
+    }
+  ],
+  "revision_posterior_planificada": [
+    "Corrida cerrada: comprobar procedencia de reparaciones, adecuación semántica y denominadores. La cobertura completa no garantiza seis relaciones correctamente detectadas.",
+    "Examinar desacuerdos y una selección estratificada de acuerdos presentes; incluir controles de ausencia cercanos a cada definición. La muestra editorial de revisión se declarará como tal, no como validación de todo el censo.",
+    "Para cada caso narrativo fuerte, identificar actor, destinatario, objeto, modalidad, punto inicial y punto posterior. Usar al menos un contraejemplo que pudiera invalidar la lectura fácil.",
+    "Distinguir cambios en fracción de canciones, cambios de mecanismo entre canciones y desarrollo dentro de una canción. Ninguno sustituye a los otros.",
+    "Si se superponen etiquetas en geometrías de embeddings, declarar que son etiquetas exploratorias de lectores sobre un espacio ya calculado. Vecindad, convergencia en proyección y arco argumental siguen siendo objetos diferentes."
+  ],
+  "advertencia_final": "El nuevo censo elimina la cuota competitiva para estas seis relaciones y localiza evidencia. No convierte la taxonomía en exhaustiva de toda la obra, a los lectores en verdad semántica, ni a la secuencia de discos en una escala psicológica de madurez.",
+  "cierre_de_corrida": {
+    "filas": 176,
+    "estados_utilizables": 1056,
+    "campos_excluidos": [
+      {
+        "song_id": "Q2013T05",
+        "provider": "anthropic",
+        "subtopic_id": "ST02",
+        "field": "mechanism",
+        "action": "excluded_from_mechanism_counts"
+      }
+    ],
+    "cambios_de_estado_tras_reparacion": 29,
+    "lecturas_antes_faltantes_o_no_interpretables": [
+      {
+        "song_id": "Q2005T06",
+        "provider": "openai",
+        "initial_missing_or_unparseable": true
+      },
+      {
+        "song_id": "Q2013T10",
+        "provider": "openai",
+        "initial_missing_or_unparseable": true
+      }
+    ],
+    "advertencia": "Las reparaciones cambiaron juicios además de estructura. No se describen como simples correcciones de formato. Acuerdo de estado no equivale a exactitud semántica.",
+    "referencias_vacias_excluidas": [
+      {
+        "song_id": "Q1998T05",
+        "provider": "openai",
+        "subtopic_id": "ST06",
+        "field": "evidence",
+        "address": "Q1998T05L007",
+        "action": "excluded_as_empty_or_section_only_source"
+      },
+      {
+        "song_id": "Q2002T08",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "field": "evidence",
+        "address": "Q2002T08L005",
+        "action": "excluded_as_empty_or_section_only_source"
+      }
+    ],
+    "acuerdos_de_estado": 364,
+    "pares_de_estado": 528,
+    "proporcion_de_acuerdo": 0.6893939393939394
+  },
+  "auditoria_semantica_ST06_dos_albumes": {
+    "estado": "completa_19_letras_revisadas_localmente",
+    "seleccion": "Dos discos elegidos después de observar aumento en los dos lectores. Se revisó cada letra completa de ambos, incluidas las ausencias; no es evaluación aleatoria ni validación de todos los subtemas.",
+    "criterio_apoyo_estricto": "Intervención o clase de remedio identificada y relación explícita con modificación de estado interno, incluso si se pide, se niega o fracasa. No requiere eficacia ni literalidad clínica.",
+    "criterio_frontera": "Relación plausible pero no suficientemente delimitada frente a otra operación: refugio, posesión, liberación laboral, toxicidad erótica o cambio de estado sin medio identificable.",
+    "criterio_no_sostenido": "Los pasajes y el resto de la letra describen estado, dolor, daño, deseo o postura, sin la relación de intervención requerida.",
+    "no_es_gold": true,
+    "no_recodifica_primarios": true,
+    "no_llamadas_API": true,
+    "resumen_por_album": [
+      {
+        "year": 2017,
+        "n": 9,
+        "audit": {
+          "supported": 3,
+          "borderline": 2,
+          "unsupported": 4
+        },
+        "readers": {
+          "openai": {
+            "present": 3,
+            "ambiguous": 0,
+            "absent": 6
+          },
+          "anthropic": {
+            "present": 6,
+            "ambiguous": 0,
+            "absent": 3
+          }
+        },
+        "strict_supported_fraction": 0.3333333333333333,
+        "including_all_borderline_fraction": 0.5555555555555556
+      },
+      {
+        "year": 2023,
+        "n": 10,
+        "audit": {
+          "supported": 3,
+          "borderline": 3,
+          "unsupported": 4
+        },
+        "readers": {
+          "openai": {
+            "present": 6,
+            "ambiguous": 1,
+            "absent": 3
+          },
+          "anthropic": {
+            "present": 9,
+            "ambiguous": 0,
+            "absent": 1
+          }
+        },
+        "strict_supported_fraction": 0.3,
+        "including_all_borderline_fraction": 0.6
+      }
+    ],
+    "casos": [
+      {
+        "song_id": "Q2017T01",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Feet Don't Fail Me",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2017T01L018",
+          "Q2017T01L027"
+        ],
+        "audit_qualifying_passages": [
+          "Q2017T01L002",
+          "Q2017T01L003",
+          "Q2017T01L021"
+        ],
+        "reason_es": "Forzarse a seguir y oscilar entre placer y agonía describen actividad y estados; no identifican remedio dirigido a un estado interno. La aguja inicia movimiento musical/corporal, no prueba una intervención terapéutica o un objetivo interno.",
+        "comparison_with_readers_es": "Haiku convierte persistencia y rango emocional en alteración buscada; mini conserva ausencia.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "unclear",
+            "development": "kept",
+            "evidence": [
+              "Q2017T01L018",
+              "Q2017T01L027"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T02",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "The Way You Used To Do",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2017T02L016",
+          "Q2017T02L017",
+          "Q2017T02L040"
+        ],
+        "audit_qualifying_passages": [],
+        "reason_es": "La enfermedad o fiebre caracterizan el amor y se pide contacto; no se establece que ese contacto intervenga para modificar el malestar. No basta la metáfora médica.",
+        "comparison_with_readers_es": "Ambos ausentes son compatibles con la frontera estricta.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T03",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Domesticated Animals",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2017T03L019",
+          "Q2017T03L020",
+          "Q2017T03L023",
+          "Q2017T03L043"
+        ],
+        "audit_qualifying_passages": [],
+        "reason_es": "Domesticación y consumo figurado pertenecen a control y obediencia. No hay una relación explícita entre una intervención identificada y la alteración de un estado interno.",
+        "comparison_with_readers_es": "Ambos ausentes son compatibles con la definición; no convertir beber una imagen en remedio.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T04",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Fortress",
+        "subtopic": "ST06",
+        "audit_support": "borderline",
+        "audit_evidence": [
+          "Q2017T04L007",
+          "Q2017T04L008",
+          "Q2017T04L032",
+          "Q2017T04L038"
+        ],
+        "audit_qualifying_passages": [
+          "Q2017T04L023",
+          "Q2017T04L024"
+        ],
+        "reason_es": "El miedo y una oferta de refugio pueden leerse como ayuda emocional. Sin embargo, la letra no identifica explícitamente ese refugio como intervención sobre el estado interno: el vínculo de protección ST02 es mucho más directo.",
+        "comparison_with_readers_es": "Ambos ausentes en ST06; no recodificar automáticamente toda protección como remedio. Es frontera, no apoyo estricto ni error probado.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T05",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Head Like A Haunted House",
+        "subtopic": "ST06",
+        "audit_support": "supported",
+        "audit_evidence": [
+          "Q2017T05L001",
+          "Q2017T05L003",
+          "Q2017T05L016",
+          "Q2017T05L033",
+          "Q2017T05L034"
+        ],
+        "audit_qualifying_passages": [
+          "Q2017T05L035",
+          "Q2017T05L036"
+        ],
+        "reason_es": "La cabeza, el diagnóstico y las órdenes de ingerir se articulan en un escenario de alteración prescrita. El carácter grotesco impide asumir tratamiento literal o mejoría; las órdenes sí distinguen la relación de un inventario de sustancias.",
+        "comparison_with_readers_es": "Ambos presentes. El estado está respaldado; kept frente a attempted expresa un desacuerdo sobre desarrollo, sin desenlace curativo probado.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "kept",
+            "evidence": [
+              "Q2017T05L003",
+              "Q2017T05L016",
+              "Q2017T05L034"
+            ],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "attempted",
+            "evidence": [
+              "Q2017T05L016",
+              "Q2017T05L033",
+              "Q2017T05L034"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T06",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Un-Reborn Again",
+        "subtopic": "ST06",
+        "audit_support": "supported",
+        "audit_evidence": [
+          "Q2017T06L013",
+          "Q2017T06L014",
+          "Q2017T06L078",
+          "Q2017T06L079"
+        ],
+        "audit_qualifying_passages": [
+          "Q2017T06L070"
+        ],
+        "reason_es": "Se pide atención con instrumental y se busca un lugar para enterrar el dolor mediante una oferta de agua figurada. Intervención y objetivo están identificados; la escena de ahogo impide afirmar eficacia de la fuente.",
+        "comparison_with_readers_es": "Ambos presentes e intentados; los mecanismos de reparación y alteración propia no son equivalentes. No es rejuvenecimiento realizado.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "healing_or_metaphorical_repair",
+            "development": "attempted",
+            "evidence": [
+              "Q2017T06L078",
+              "Q2017T06L079",
+              "Q2017T06L082"
+            ],
+            "counterevidence": [
+              "Q2017T06L033"
+            ]
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "self_directed_alteration",
+            "development": "attempted",
+            "evidence": [
+              "Q2017T06L078",
+              "Q2017T06L079",
+              "Q2017T06L033"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T07",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Hideaway",
+        "subtopic": "ST06",
+        "audit_support": "borderline",
+        "audit_evidence": [
+          "Q2017T07L018",
+          "Q2017T07L019",
+          "Q2017T07L020",
+          "Q2017T07L021",
+          "Q2017T07L023"
+        ],
+        "audit_qualifying_passages": [
+          "Q2017T07L032",
+          "Q2017T07L040"
+        ],
+        "reason_es": "La captura y el amor prometido pueden sugerir una modificación del sentir, pero no queda delimitada una intervención para aliviar o alterar el estado, frente a una relación posesiva. La deuda y la pregunta final contradicen cualquier cura benigna.",
+        "comparison_with_readers_es": "Haiku toma sentir amor como alteración prescrita; mini ausente. Se conserva como frontera, sin identificar promesa de sentir con remedio.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "attempted",
+            "evidence": [
+              "Q2017T07L020",
+              "Q2017T07L021",
+              "Q2017T07L034"
+            ],
+            "counterevidence": [
+              "Q2017T07L040"
+            ]
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T08",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "The Evil Has Landed",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2017T08L007",
+          "Q2017T08L011",
+          "Q2017T08L043",
+          "Q2017T08L044",
+          "Q2017T08L045"
+        ],
+        "audit_qualifying_passages": [],
+        "reason_es": "Invitación a vivir, opción de beber y orden genérica de soltar no establecen un nexo de intervención y cambio interno. La imagen de corrosión no vuelve todo movimiento posterior una reparación.",
+        "comparison_with_readers_es": "Haiku sobreextiende self_directed_alteration; mini ausente.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "self_directed_alteration",
+            "development": "attempted",
+            "evidence": [
+              "Q2017T08L007",
+              "Q2017T08L011",
+              "Q2017T08L045"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2017T09",
+        "album_id": "villains2017",
+        "year": 2017,
+        "title": "Villains Of Circumstance",
+        "subtopic": "ST06",
+        "audit_support": "supported",
+        "audit_evidence": [
+          "Q2017T09L019",
+          "Q2017T09L024",
+          "Q2017T09L025"
+        ],
+        "audit_qualifying_passages": [],
+        "reason_es": "Se niega explícitamente una cura para el dolor y se pide salvación. La intervención es objeto de la letra aunque no se disponga de ella; no implica que se complete una cura.",
+        "comparison_with_readers_es": "Ambos presentes y remedio negado/costoso. El desacuerdo unclear/kept no prueba desarrollo entre estados.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "unclear",
+            "evidence": [
+              "Q2017T09L019",
+              "Q2017T09L024"
+            ],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "kept",
+            "evidence": [
+              "Q2017T09L019",
+              "Q2017T09L025"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T01",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Obscenery",
+        "subtopic": "ST06",
+        "audit_support": "supported",
+        "audit_evidence": [
+          "Q2023T01L003",
+          "Q2023T01L027",
+          "Q2023T01L028",
+          "Q2023T01L031"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T01L017",
+          "Q2023T01L032"
+        ],
+        "reason_es": "Se rechazan una intervención corporal y la autoayuda frente a un malestar emocional nombrado. Es un remedio discutido, no una receta eficaz ni una explicación causal de ese malestar.",
+        "comparison_with_readers_es": "Ambos presentes, pero Haiku cita sexualidad/guillotina en vez de las líneas explícitas de intervención. El estado plausible no valida las direcciones que eligió.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "unclear",
+            "evidence": [
+              "Q2023T01L027",
+              "Q2023T01L031",
+              "Q2023T01L045"
+            ],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "kept",
+            "evidence": [
+              "Q2023T01L017",
+              "Q2023T01L032"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T02",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Paper Machete",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2023T02L018",
+          "Q2023T02L021",
+          "Q2023T02L022"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T02L008",
+          "Q2023T02L009",
+          "Q2023T02L016",
+          "Q2023T02L017"
+        ],
+        "reason_es": "La enfermedad pone en cuestión votos y el amor se declara muerto; no aparece una intervención para modificar el estado. Moldear verdad o presentarse limpio pertenece aquí a credibilidad e imagen, no basta como remedio interno.",
+        "comparison_with_readers_es": "Mini sobreextiende rejected_failed_or_costly_remedy; Haiku ausente.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "unclear",
+            "evidence": [
+              "Q2023T02L018",
+              "Q2023T02L021",
+              "Q2023T02L022"
+            ],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T03",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Negative Space",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2023T03L004",
+          "Q2023T03L006",
+          "Q2023T03L013",
+          "Q2023T03L014"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T03L018",
+          "Q2023T03L021"
+        ],
+        "reason_es": "Hay dolor, desorientación y deseo de volver, pero no un medio identificado para modificar ese estado. Rechazar declaraciones de amor no constituye por sí solo un tratamiento fallido.",
+        "comparison_with_readers_es": "Haiku confunde estado doloroso y salida deseada con remedio; mini ausente con una frontera localizada.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": [
+              "Q2023T03L013"
+            ]
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "kept",
+            "evidence": [
+              "Q2023T03L013",
+              "Q2023T03L006",
+              "Q2023T03L014"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T04",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Time & Place",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2023T04L010",
+          "Q2023T04L011",
+          "Q2023T04L016"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T04L018"
+        ],
+        "reason_es": "Se representan vacío, dolor y autodestrucción; no una intervención para cambiarlos. La inhalación figurada de promesas no establece remedio ni una relación terapéutica.",
+        "comparison_with_readers_es": "Haiku presente con mecanismo unclear no demuestra relación. Mini ausente.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "unclear",
+            "development": "kept",
+            "evidence": [
+              "Q2023T04L010",
+              "Q2023T04L011",
+              "Q2023T04L016"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T05",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Made to Parade",
+        "subtopic": "ST06",
+        "audit_support": "borderline",
+        "audit_evidence": [
+          "Q2023T05L023",
+          "Q2023T05L025",
+          "Q2023T05L026",
+          "Q2023T05L038",
+          "Q2023T05L039",
+          "Q2023T05L040"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T05L032",
+          "Q2023T05L033",
+          "Q2023T05L034",
+          "Q2023T05L035"
+        ],
+        "reason_es": "Cortar cadenas y sentirse joven permiten leer alivio figurado, pero el objeto más explícito es el precio de la subordinación laboral. No está claro que la liberación sea un remedio sobre un estado interno ni que binge/purge nombre una intervención enlazada a ese cambio.",
+        "comparison_with_readers_es": "Ambos presentes y mismo mecanismo, pero su evidencia no basta para rejected_failed_or_costly_remedy. La ruptura declarada no se debe borrar: es más directa en ST05 que en ST06.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "attempted",
+            "evidence": [
+              "Q2023T05L025",
+              "Q2023T05L026",
+              "Q2023T05L023"
+            ],
+            "counterevidence": [
+              "Q2023T05L038",
+              "Q2023T05L039"
+            ]
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "reported_change",
+            "evidence": [
+              "Q2023T05L025",
+              "Q2023T05L026",
+              "Q2023T05L023"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T06",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Carnavoyeur",
+        "subtopic": "ST06",
+        "audit_support": "unsupported",
+        "audit_evidence": [
+          "Q2023T06L012",
+          "Q2023T06L013",
+          "Q2023T06L014",
+          "Q2023T06L023"
+        ],
+        "audit_qualifying_passages": [],
+        "reason_es": "Aceptar un límite y sonreír describe una postura ante lo inevitable. La sonrisa no se presenta como procedimiento para alterar un estado; no se debe volver terapia cualquier respuesta a la finitud.",
+        "comparison_with_readers_es": "Haiku convierte aceptación en self_directed_alteration; mini ausente.",
+        "reader_judgments": {
+          "openai": {
+            "status": "absent",
+            "mechanism": "none",
+            "development": "unclear",
+            "evidence": [],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "self_directed_alteration",
+            "development": "kept",
+            "evidence": [
+              "Q2023T06L014",
+              "Q2023T06L023"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T07",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "What The Peephole Say",
+        "subtopic": "ST06",
+        "audit_support": "supported",
+        "audit_evidence": [
+          "Q2023T07L003",
+          "Q2023T07L004",
+          "Q2023T07L010"
+        ],
+        "audit_qualifying_passages": [],
+        "reason_es": "Se identifica un lavado figurado de la mente cuyo efecto no elimina los pensamientos. El fracaso de una intervención, no su eficacia, satisface la definición; el rechazo deliberado de escuchar añade contexto.",
+        "comparison_with_readers_es": "Haiku presente y mini ambiguo. La sintaxis admite ambigüedad de quién lava o del sentido del lavado, pero intervención y pensamientos están explícitamente vinculados.",
+        "reader_judgments": {
+          "openai": {
+            "status": "ambiguous",
+            "mechanism": "unclear",
+            "development": "unclear",
+            "evidence": [
+              "Q2023T07L003",
+              "Q2023T07L004"
+            ],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "kept",
+            "evidence": [
+              "Q2023T07L004",
+              "Q2023T07L003",
+              "Q2023T07L010"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T08",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Sicily",
+        "subtopic": "ST06",
+        "audit_support": "borderline",
+        "audit_evidence": [
+          "Q2023T08L015",
+          "Q2023T08L024",
+          "Q2023T08L026",
+          "Q2023T08L028"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T08L017",
+          "Q2023T08L018"
+        ],
+        "reason_es": "La petición de no rescatar al hablante se formula dentro de una escena erótica; enfermedad y veneno representan el vínculo. El rescate negado puede acercarse a ST06, pero los pasajes de veneno citados por los lectores no identifican una intervención dirigida a cambiar el estado interno.",
+        "comparison_with_readers_es": "Ambos presentes con remedio fallido/costoso; las direcciones elegidas sostienen daño más que remedio. No deducir medicamento o tratamiento de los labios envenenados.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "kept",
+            "evidence": [
+              "Q2023T08L024",
+              "Q2023T08L026",
+              "Q2023T08L028"
+            ],
+            "counterevidence": [
+              "Q2023T08L015"
+            ]
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "rejected_failed_or_costly_remedy",
+            "development": "kept",
+            "evidence": [
+              "Q2023T08L026",
+              "Q2023T08L028"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T09",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Emotion Sickness",
+        "subtopic": "ST06",
+        "audit_support": "borderline",
+        "audit_evidence": [
+          "Q2023T09L003",
+          "Q2023T09L004",
+          "Q2023T09L034",
+          "Q2023T09L035",
+          "Q2023T09L036"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T09L020",
+          "Q2023T09L021"
+        ],
+        "reason_es": "La dosis nombra el malestar; la fiebre cede y aparece una imagen de interruptor. No se identifica una prescripción o un medio claramente enlazado a la mejoría. La eliminación futura del perfume es una intervención sobre una huella externa, más directa para ST03.",
+        "comparison_with_readers_es": "Ambos presentes, prescribed_alteration y reported_change: hay cambio de estado afirmado, pero no soporte de prescripción. Consenso de mecanismos no equivale a nexo textual probado.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "reported_change",
+            "evidence": [
+              "Q2023T09L003",
+              "Q2023T09L004",
+              "Q2023T09L035"
+            ],
+            "counterevidence": []
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "reported_change",
+            "evidence": [
+              "Q2023T09L003",
+              "Q2023T09L004",
+              "Q2023T09L036"
+            ],
+            "counterevidence": []
+          }
+        }
+      },
+      {
+        "song_id": "Q2023T10",
+        "album_id": "roman2023",
+        "year": 2023,
+        "title": "Straight Jacket Fitting",
+        "subtopic": "ST06",
+        "audit_support": "supported",
+        "audit_evidence": [
+          "Q2023T10L073",
+          "Q2023T10L074",
+          "Q2023T10L075",
+          "Q2023T10L076"
+        ],
+        "audit_qualifying_passages": [
+          "Q2023T10L048",
+          "Q2023T10L049"
+        ],
+        "reason_es": "El cierre pide curación frente al malestar; la intervención está tematizada aunque su procedimiento quede abierto. Pedirla no demuestra efecto conseguido. Liberar demonios introduce otra fórmula figurada que también requiere atender a su modalidad.",
+        "comparison_with_readers_es": "Ambos presentes e intentados. Es apoyo claro a remedio solicitado, no a aumento de curaciones cumplidas.",
+        "reader_judgments": {
+          "openai": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "attempted",
+            "evidence": [
+              "Q2023T10L072",
+              "Q2023T10L074",
+              "Q2023T10L075",
+              "Q2023T10L076"
+            ],
+            "counterevidence": [
+              "Q2023T10L073"
+            ]
+          },
+          "anthropic": {
+            "status": "present",
+            "mechanism": "prescribed_alteration",
+            "development": "attempted",
+            "evidence": [
+              "Q2023T10L074",
+              "Q2023T10L075",
+              "Q2023T10L076"
+            ],
+            "counterevidence": []
+          }
+        }
+      }
+    ],
+    "conclusion_es": "Las anotaciones primarias aumentan de 3/9 a 6/10 en mini y de 6/9 a 9/10 en Haiku. Esta revisión estricta encuentra tres apoyos claros en cada disco: 3/9 frente a 3/10. Sus funciones son distintas, pero el aumento no queda sostenido como presencia estricta de remedios. Las fronteras no se fuerzan a ausencia: incluirlas todas daría 5/9 y 6/10. Es un diagnóstico de sensibilidad a la interpretación, no una estimación corregida, un intervalo estadístico ni una conclusión sobre las otras 69 canciones.",
+    "hallazgo_funcional_es": "En 2017 conviven orden de ingerir, búsqueda de alivio y negación de una cura; en 2023 se impugna la autoayuda, se recuerda un lavado mental fallido y se solicita curación. No es una secuencia que vaya de consumo inmaduro a recuperación cumplida."
+  },
+  "otras_fronteras_auditadas": [
+    {
+      "song_id": "Q2013T05",
+      "subtopic": "ST02",
+      "title": "My God Is the Sun",
+      "audit_support": "unsupported",
+      "audit_evidence": [
+        "Q2013T05L006",
+        "Q2013T05L007",
+        "Q2013T05L008",
+        "Q2013T05L017",
+        "Q2013T05L019"
+      ],
+      "reason_es": "La invocación a curar con fuego permite ST06, pero no identifica refugio, interposición, amenaza o vulnerabilidad ante la que se ofrezca protección. Mini protective_interposition no está apoyado; el mecanismo de Haiku pertenece además al enum ST06 y ya está enmascarado. El acuerdo de estados no repara la relación faltante.",
+      "reader_judgments": {
+        "openai": {
+          "id": "ST02",
+          "status": "present",
+          "evidence": [
+            "Q2013T05L006",
+            "Q2013T05L008",
+            "Q2013T05L017",
+            "Q2013T05L019"
+          ],
+          "counterevidence": [],
+          "mechanism": "protective_interposition",
+          "development": "kept"
+        },
+        "anthropic": {
+          "id": "ST02",
+          "status": "present",
+          "evidence": [
+            "Q2013T05L006",
+            "Q2013T05L008",
+            "Q2013T05L007"
+          ],
+          "counterevidence": [],
+          "mechanism": "healing_or_metaphorical_repair",
+          "development": "kept"
+        }
+      }
+    },
+    {
+      "song_id": "Q2023T09",
+      "subtopic": "ST03",
+      "title": "Emotion Sickness",
+      "audit_support": "supported",
+      "audit_evidence": [
+        "Q2023T09L020",
+        "Q2023T09L021",
+        "Q2023T09L022"
+      ],
+      "reason_es": "El perfume y su eliminación proyectada dan soporte a una huella sensorial del vínculo. El futuro no certifica eliminación cumplida: attempted es más directo que un estado ya resuelto; kept puede indicar postura mantenida, pero no debe redactarse como borrado conseguido.",
+      "reader_judgments": {
+        "openai": {
+          "id": "ST03",
+          "status": "present",
+          "evidence": [
+            "Q2023T09L020",
+            "Q2023T09L021",
+            "Q2023T09L022"
+          ],
+          "counterevidence": [],
+          "mechanism": "erasing_or_discarding",
+          "development": "kept"
+        },
+        "anthropic": {
+          "id": "ST03",
+          "status": "present",
+          "evidence": [
+            "Q2023T09L020",
+            "Q2023T09L021",
+            "Q2023T09L022"
+          ],
+          "counterevidence": [],
+          "mechanism": "erasing_or_discarding",
+          "development": "attempted"
+        }
+      }
+    },
+    {
+      "song_id": "Q2023T08",
+      "subtopic": "ST05",
+      "title": "Sicily",
+      "audit_support": "borderline",
+      "audit_evidence": [
+        "Q2023T08L001",
+        "Q2023T08L003",
+        "Q2023T08L005",
+        "Q2023T08L014",
+        "Q2023T08L015"
+      ],
+      "reason_es": "Objetificación, uso dirigido y libra de carne permiten una lectura de valor o deuda figurada dentro de la relación erótica. No hay transacción económica literal ni coste de carrera establecido. Haiku presente y mini ausente muestran una frontera defendible: citar la objetificación y la deuda idiomática, no deducir venta de cuerpo o biografía.",
+      "reader_judgments": {
+        "openai": {
+          "id": "ST05",
+          "status": "absent",
+          "evidence": [],
+          "counterevidence": [
+            "Q2023T08L005",
+            "Q2023T08L014"
+          ],
+          "mechanism": "none",
+          "development": "unclear"
+        },
+        "anthropic": {
+          "id": "ST05",
+          "status": "present",
+          "evidence": [
+            "Q2023T08L001",
+            "Q2023T08L003",
+            "Q2023T08L005"
+          ],
+          "counterevidence": [],
+          "mechanism": "self_as_merchandise",
+          "development": "kept"
+        }
+      }
+    }
+  ],
+  "revision_cruzada_editorial": {
+    "alcance": "Las fronteras de ST06 en 2017/2023 y los tres casos extra se comunicaron al agente de lectura narrativa, que no señaló un error concreto y conservará las mismas cautelas en sus casos.",
+    "cautela": "Coordinación editorial sobre una rúbrica y corpus compartidos. No es un tercer voto independiente, una etiqueta oro ni validación estadística adicional."
+  }
+}

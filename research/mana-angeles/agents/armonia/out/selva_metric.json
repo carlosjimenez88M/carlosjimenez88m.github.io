@@ -1,0 +1,72 @@
+{
+ "Perro": {
+  "rho_aligned_norep": 0.337,
+  "rho_block_norep": 0.131,
+  "p_aligned_norep": 0.0631,
+  "rho_text_vs_block": 0.168,
+  "rho_text_vs_aligned": 0.578,
+  "p_aligned_circshift_two_sided": 0.0033,
+  "textcopies_block_mean": 0.749,
+  "textcopies_aligned_mean": 0.954,
+  "otherpairs_block_mean": 0.739,
+  "otherpairs_aligned_mean": 0.8,
+  "n_pairs": 66,
+  "n_copy_pairs": 10
+ },
+ "Selva": {
+  "rho_aligned_norep": 0.304,
+  "rho_block_norep": -0.416,
+  "p_aligned_norep": 0.0997,
+  "rho_text_vs_block": -0.311,
+  "rho_text_vs_aligned": 0.388,
+  "p_aligned_circshift_two_sided": 0.0133,
+  "textcopies_block_mean": 0.771,
+  "textcopies_aligned_mean": 0.898,
+  "otherpairs_block_mean": 0.758,
+  "otherpairs_aligned_mean": 0.793,
+  "n_pairs": 171,
+  "n_copy_pairs": 15
+ },
+ "Hundido": {
+  "rho_aligned_norep": 0.092,
+  "rho_block_norep": 0.255,
+  "p_aligned_norep": 0.4286,
+  "rho_text_vs_block": 0.268,
+  "rho_text_vs_aligned": 0.113,
+  "p_aligned_circshift_two_sided": 0.2824,
+  "textcopies_block_mean": 0.627,
+  "textcopies_aligned_mean": 0.775,
+  "otherpairs_block_mean": 0.594,
+  "otherpairs_aligned_mean": 0.679,
+  "n_pairs": 153,
+  "n_copy_pairs": 3
+ },
+ "Reloj": {
+  "rho_aligned_norep": 0.314,
+  "rho_block_norep": -0.171,
+  "p_aligned_norep": 0.0698,
+  "rho_text_vs_block": -0.136,
+  "rho_text_vs_aligned": 0.405,
+  "p_aligned_circshift_two_sided": 0.0399,
+  "textcopies_block_mean": 0.618,
+  "textcopies_aligned_mean": 0.886,
+  "otherpairs_block_mean": 0.609,
+  "otherpairs_aligned_mean": 0.723,
+  "n_pairs": 45,
+  "n_copy_pairs": 3
+ },
+ "Dejame": {
+  "rho_aligned_norep": 0.405,
+  "rho_block_norep": 0.181,
+  "p_aligned_norep": 0.0266,
+  "rho_text_vs_block": 0.209,
+  "rho_text_vs_aligned": 0.468,
+  "p_aligned_circshift_two_sided": 0.0233,
+  "textcopies_block_mean": 0.811,
+  "textcopies_aligned_mean": 0.938,
+  "otherpairs_block_mean": 0.793,
+  "otherpairs_aligned_mean": 0.842,
+  "n_pairs": 45,
+  "n_copy_pairs": 2
+ }
+}

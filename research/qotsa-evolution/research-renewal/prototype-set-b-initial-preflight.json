@@ -1,0 +1,51 @@
+{
+  "schema": "qotsa-context-prototype-set-1",
+  "set_id": "B",
+  "phase": "Prospective independent wording before the context probe outputs are inspected",
+  "independence_note": "Written from the supplied source anchors and their source context. The author did not inspect prototype set A or any context-probe result. A and B are opaque function labels inside each case, not readers, sentiments or quality scores.",
+  "interpretive_note": "CP01 preserves the already negative early setting: imagined renewal is almost reachable while the figure is immobilized. CP03 compares a family of images and different possessors, not a demonstrated transformation of one literal object. CP05 preserves uncertainty about simultaneous voices.",
+  "cases": [
+    {
+      "case_id": "CP01",
+      "prototypes": {
+        "A": "A desired renewal is presented as almost reachable while the addressed figure remains immobilized, leaving proximity in tension with access.",
+        "B": "The desired renewal is revisited through collective engulfment, placing the same aspiration inside an image of harm without establishing renewed life."
+      }
+    },
+    {
+      "case_id": "CP02",
+      "prototypes": {
+        "A": "A relationship is represented as two parties moving past one another without meeting, with silence sustaining distance rather than contact.",
+        "B": "The same relational comparison turns increasing proximity into mutual collision, intensifying conflict without establishing a literal encounter between the people."
+      }
+    },
+    {
+      "case_id": "CP03",
+      "prototypes": {
+        "A": "An addressed person encloses their feelings within a defensive image; the apparent safety also makes emotional access difficult and uncertain.",
+        "B": "The speaker makes their own protection available to another person if their defenses fail, offering support without claiming a completed rescue."
+      }
+    },
+    {
+      "case_id": "CP04",
+      "prototypes": {
+        "A": "A repeated enumeration names substances without assigning a user, a reason for taking them, or a resulting change in someone's condition.",
+        "B": "A speaker explains using these substances to recover from distress and reports that the treatment produced a lasting improvement."
+      }
+    },
+    {
+      "case_id": "CP05",
+      "prototypes": {
+        "A": "The discourse combines pressure for another person's compliance with an explicit refusal of change, sustaining the demand without demonstrating any withdrawal.",
+        "B": "The discourse reverses its demand for compliance, recognizes the other's independent choice, and commits the speaker to changing their own conduct."
+      }
+    },
+    {
+      "case_id": "CP06",
+      "prototypes": {
+        "A": "An absent partner receives a reciprocal pledge of lasting attachment and an imagined reunion, while the separation remains a present condition.",
+        "B": "A reported reunion ends the separation, turning the earlier pledge into a completed shared return rather than an imagined or requested meeting."
+      }
+    }
+  ]
+}

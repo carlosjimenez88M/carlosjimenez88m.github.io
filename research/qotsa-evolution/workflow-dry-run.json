@@ -1,0 +1,170 @@
+{
+  "mode": "dry_run_public_metadata_only",
+  "status": "needs_verified_lyrics",
+  "cutoff_date": "2026-10-26",
+  "coverage": {
+    "albums": 8,
+    "track_records": 90,
+    "instrumental_candidates": 2,
+    "candidate_lyrical_records": 88,
+    "lyrics_acquired": 0,
+    "verified_lyrics_in_manifest": 0,
+    "confirmed_instrumentals": 0,
+    "unresolved_instrumental_candidates": 2,
+    "release_years": [
+      1998,
+      2000,
+      2002,
+      2005,
+      2007,
+      2013,
+      2017,
+      2023
+    ],
+    "exact_release_dates_documented": 4,
+    "credit_records_unresolved": 90,
+    "instrumental_candidates_are_not_confirmed_exclusions": true,
+    "verification_scope": "Public manifest declarations only; lyric text was not read"
+  },
+  "provider_readiness": [
+    {
+      "provider": "openai",
+      "configured_in_saved_inventory": true,
+      "inventory_http_status": 200,
+      "listed_model_count": 16,
+      "observed_readiness": "original_probe_succeeded_not_corpus_validated",
+      "successful_original_probes": [
+        {
+          "model": "text-embedding-3-small",
+          "returned_dimensions": 1024
+        },
+        {
+          "model": "text-embedding-3-large",
+          "returned_dimensions": 1024
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "returned_dimensions": null
+        }
+      ],
+      "unsuccessful_original_probes": [],
+      "corpus_processing_validated": false,
+      "checked_live_in_this_run": false
+    },
+    {
+      "provider": "anthropic",
+      "configured_in_saved_inventory": true,
+      "inventory_http_status": 200,
+      "listed_model_count": 14,
+      "observed_readiness": "original_probe_succeeded_not_corpus_validated",
+      "successful_original_probes": [
+        {
+          "model": "claude-haiku-4-5-20251001",
+          "returned_dimensions": null
+        }
+      ],
+      "unsuccessful_original_probes": [],
+      "corpus_processing_validated": false,
+      "checked_live_in_this_run": false
+    },
+    {
+      "provider": "gemini",
+      "configured_in_saved_inventory": true,
+      "inventory_http_status": 200,
+      "listed_model_count": 25,
+      "observed_readiness": "saved_probe_rejected_no_retry_performed",
+      "successful_original_probes": [],
+      "unsuccessful_original_probes": [
+        {
+          "model": "gemini-embedding-2",
+          "http_status": 429,
+          "reused_saved_status": true
+        }
+      ],
+      "corpus_processing_validated": false,
+      "checked_live_in_this_run": false
+    },
+    {
+      "provider": "genius",
+      "configured_in_saved_inventory": true,
+      "inventory_http_status": 200,
+      "listed_model_count": 0,
+      "observed_readiness": "metadata_search_only_no_lyrics_endpoint",
+      "successful_original_probes": [],
+      "unsuccessful_original_probes": [],
+      "corpus_processing_validated": false,
+      "checked_live_in_this_run": false
+    }
+  ],
+  "manifest_issues": [],
+  "readiness_issues": [],
+  "trace": [
+    {
+      "node": "audit_manifest",
+      "outcome": "metadata_consistent",
+      "details": {
+        "albums": 8,
+        "tracks": 90,
+        "lyrics_acquired": 0,
+        "verified_lyrics_in_manifest": 0,
+        "issues": []
+      }
+    },
+    {
+      "node": "audit_provider_readiness",
+      "outcome": "saved_evidence_audited",
+      "details": {
+        "providers": 4,
+        "live_requests": 0,
+        "scope": "Availability evidence only; not musical evidence",
+        "issues": []
+      }
+    },
+    {
+      "node": "gate_lyrics",
+      "outcome": "stop",
+      "details": {
+        "reason": "No verified lyric records: no semantic or narrative analysis may run",
+        "verified_lyrics_in_manifest": 0,
+        "instrumental_candidates_unresolved": 2,
+        "next": "END"
+      }
+    }
+  ],
+  "executed_nodes": [
+    "audit_manifest",
+    "audit_provider_readiness",
+    "gate_lyrics"
+  ],
+  "input_hashes": {
+    "albums.json": "480b84ee8b0cc0ea61ea7e8369dd0d1fc8e1064429669fd4d91e07fb5d394557",
+    "release-boundary.json": "307badf7702f18757d665a976ddd4570753ccd033ca48e5b76ad9fecf2d570ce",
+    "provider-inventory.json": "343b2d6b42d2df385b74ff73237f08fa3c6d36eee458d56aa1050524f3aa7878",
+    "provider-probes.json": "8b159ae1deb64798d53ee5d2384cce9ec96f4dbdfa6811f91ebc4e64024b5210"
+  },
+  "gate_passed": false,
+  "blocked_analyses": [
+    "lyric_segmentation_and_repeat_sensitivity",
+    "embedding_generation_and_tfidf_lsa_baselines",
+    "original_space_geometry_pca_and_umap",
+    "global_bertopic_and_topics_over_time",
+    "within_topic_stance_and_narrative_readings",
+    "cross_encoder_rsa_neighbors_and_cka",
+    "retrieval_and_controlled_context_ablations",
+    "empirical_figures_notebook_and_article_findings"
+  ],
+  "planned_analysis_contracts": [
+    "lyric_segmentation_and_repeat_sensitivity",
+    "embedding_generation_and_tfidf_lsa_baselines",
+    "original_space_geometry_pca_and_umap",
+    "global_bertopic_and_topics_over_time",
+    "within_topic_stance_and_narrative_readings",
+    "cross_encoder_rsa_neighbors_and_cka",
+    "retrieval_and_controlled_context_ablations",
+    "empirical_figures_notebook_and_article_findings"
+  ],
+  "analysis_executed": false,
+  "lyric_text_read": false,
+  "api_calls_made": 0,
+  "analysis_implementation": "not_implemented_contracts_only"
+}

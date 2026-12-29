@@ -1,0 +1,50 @@
+[
+  {
+    "file": "subtopic-evolution-map.svg",
+    "title": "Lo que vuelve cambia de función",
+    "caption_es": "Mapa editorial de tres hilos y pasajes seleccionados, distinto del censo de las seis categorías. Un caso documentado no mide prevalencia; un hueco significa que aquí no se eligió pasaje, no que el asunto esté ausente. Las líneas punteadas guían la lectura del hilo: no conectan a un mismo personaje, no representan canciones que migren de un álbum a otro ni prueban causalidad. Filas con separación por legibilidad y en orden de lanzamiento, sin estimar años intermedios. Los colores distinguen hilos, no lectores ni grados de madurez.",
+    "mobile": false
+  },
+  {
+    "file": "subtopic-evolution-map-mobile.svg",
+    "title": "Lo que vuelve cambia de función",
+    "caption_es": "Mapa editorial de tres hilos y pasajes seleccionados, distinto del censo de las seis categorías. Un caso documentado no mide prevalencia; un hueco significa que aquí no se eligió pasaje, no que el asunto esté ausente. Las líneas punteadas guían la lectura del hilo: no conectan a un mismo personaje, no representan canciones que migren de un álbum a otro ni prueban causalidad. Filas con separación por legibilidad y en orden de lanzamiento, sin estimar años intermedios. Los colores distinguen hilos, no lectores ni grados de madurez.",
+    "mobile": true
+  },
+  {
+    "file": "subtopic-close-comparisons.svg",
+    "title": "La diferencia está en lo que se intenta hacer",
+    "caption_es": "Comparaciones editoriales de pasajes nuevos, con referencias de línea y modalidades explícitas. Se contrasta la función del motivo; no se estima con estos casos un promedio del álbum ni un avance moral de la banda. Ofrecer, pedir, prometer o preparar una acción no equivale a que se cumpla; un cambio declarado pertenece a la voz del texto. Los colores distinguen los dos lados de cada comparación, no lectores ni puntuaciones.",
+    "mobile": false
+  },
+  {
+    "file": "subtopic-close-comparisons-mobile.svg",
+    "title": "La diferencia está en lo que se intenta hacer",
+    "caption_es": "Comparaciones editoriales de pasajes nuevos, con referencias de línea y modalidades explícitas. Se contrasta la función del motivo; no se estima con estos casos un promedio del álbum ni un avance moral de la banda. Ofrecer, pedir, prometer o preparar una acción no equivale a que se cumpla; un cambio declarado pertenece a la voz del texto. Los colores distinguen los dos lados de cada comparación, no lectores ni puntuaciones.",
+    "mobile": true
+  },
+  {
+    "file": "subtopic-prevalence.svg",
+    "title": "Qué anotaron los lectores en cada disco",
+    "caption_es": "Censo de una pasada exploratoria sin cupo: se anotaron seis subtemas en cada una de las 88 letras. P = clasificada presente; U = juicio ambiguo. El color muestra anotaciones P/N, con N igual a las letras elegibles del álbum; U queda fuera del numerador. No hay lecturas faltantes. Cada P es un juicio del modelo. La revisión de pasajes detectó sobreinclusión, incluso compartida. A y B se mantienen separados; sus coincidencias no verifican la interpretación. Las categorías se fijaron después de explorar el catálogo: estas cifras no estiman la prevalencia real de sus sentidos.",
+    "mobile": false
+  },
+  {
+    "file": "subtopic-prevalence-mobile.svg",
+    "title": "Qué anotaron los lectores en cada disco",
+    "caption_es": "Censo de una pasada exploratoria sin cupo: se anotaron seis subtemas en cada una de las 88 letras. P = clasificada presente; U = juicio ambiguo. El color muestra anotaciones P/N, con N igual a las letras elegibles del álbum; U queda fuera del numerador. No hay lecturas faltantes. Cada P es un juicio del modelo. La revisión de pasajes detectó sobreinclusión, incluso compartida. A y B se mantienen separados; sus coincidencias no verifican la interpretación. Las categorías se fijaron después de explorar el catálogo: estas cifras no estiman la prevalencia real de sus sentidos.",
+    "mobile": true
+  },
+  {
+    "file": "subtopic-remedy-audit.svg",
+    "title": "Cuando crece la etiqueta, ¿crece también su apoyo?",
+    "caption_es": "ST06: remedio o intervención dirigida a modificar un estado interno, incluso pedida, negada o fallida. Izquierda: anotaciones P originales; derecha: revisión posterior de las 19 letras de dos discos elegidos tras observar el aumento. Apoyo claro, frontera y no sostenido son clases de esta lectura interpretativa; la frontera conserva su propia categoría. Se encontraron tres apoyos claros en cada disco, con funciones distintas. No se recodifican los primarios ni se evalúan las otras 69 letras. Las barras representan fracciones sobre N, sin intervalos estadísticos.",
+    "mobile": false
+  },
+  {
+    "file": "subtopic-remedy-audit-mobile.svg",
+    "title": "Cuando crece la etiqueta, ¿crece también su apoyo?",
+    "caption_es": "ST06: remedio o intervención dirigida a modificar un estado interno, incluso pedida, negada o fallida. Izquierda: anotaciones P originales; derecha: revisión posterior de las 19 letras de dos discos elegidos tras observar el aumento. Apoyo claro, frontera y no sostenido son clases de esta lectura interpretativa; la frontera conserva su propia categoría. Se encontraron tres apoyos claros en cada disco, con funciones distintas. No se recodifican los primarios ni se evalúan las otras 69 letras. Las barras representan fracciones sobre N, sin intervalos estadísticos.",
+    "mobile": true
+  }
+]

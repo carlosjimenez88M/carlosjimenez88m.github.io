@@ -1,0 +1,2432 @@
+{
+  "schema": "qotsa-album-close-readings-1",
+  "cutoff": "2026-10-26",
+  "purpose_es": "Propuesta de recorrido de siete transiciones de álbum y tres motivos, basada en lectura y puentes geométricos exploratorios.",
+  "status": "post_hoc_critical_close_reading_not_new_api_annotations",
+  "corpus_scope": "88 lyric texts across 8 fixed core programmes; no full lyrics exported in this artifact.",
+  "selection": {
+    "primary_bridges": "Top-ranked adjacent-album candidate from results/album-bridges.json, checked against source text.",
+    "supplementary_cases": "Purposive counterexamples and relational contrasts; not representative samples or held-out tests.",
+    "ranking_denominator": "Only tracks in the two adjacent albums, not the whole catalogue.",
+    "shared_narrator": false,
+    "psychological_maturity_metric": false,
+    "caution_es": "Todo álbum tiene un vecino más cercano, incluso sin afinidad interpretable. El ranking genera preguntas; las posiciones y modalidades justifican o limitan la lectura."
+  },
+  "bridge_source_sha256": "8ade92781de8e4016339289893801d790dddae1ec506c98f8aa101f18b857bd3",
+  "transitions": [
+    {
+      "transition_id": "T01",
+      "from": {
+        "album_id": "qotsa1998",
+        "year": 1998,
+        "album": "Queens of the Stone Age"
+      },
+      "to": {
+        "album_id": "rated2000",
+        "year": 2000,
+        "album": "Rated R"
+      },
+      "heading_es": "1998 → 2000: la finitud pasa por otro lugar de la voz",
+      "human_question_es": "¿Qué cambia al comparar una advertencia hacia un tú con un yo que reconoce no poder irse ni quedarse?",
+      "geometric_bridge": {
+        "left_id": "Q1998T07",
+        "left_title": "Mexicola",
+        "right_id": "Q2000T08",
+        "right_title": "In The Fade",
+        "mean_symmetric_reciprocal_rank": 1.0,
+        "mutual_top3_encoder_count": 3,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.66415663,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.63489914,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.94712231,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Finitud, desgaste y repetición de una verdad difícil de sostener.",
+      "relation_change_es": "Mexicola devuelve una advertencia dirigida a otro y una verdad detestada; In the Fade sitúa esa finitud entre un interior deteriorado, incapacidad propia y deseo de caer en brazos de alguien.",
+      "what_persists_es": "La conciencia de morir ya está en 1998; la repetición no garantiza aceptación serena en ninguno.",
+      "evidence": [
+        {
+          "song_id": "Q1998T07",
+          "title": "Mexicola",
+          "line_ids": [
+            "Q1998T07L004",
+            "Q1998T07L005",
+            "Q1998T07L006"
+          ],
+          "positions": [
+            4,
+            6
+          ],
+          "paraphrase_es": "Lenguaje de mentira, cuerpos destinados a morir y amenaza armada en un mundo hostil.",
+          "logical_status": "assertions_and_impersonal_threat",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592590",
+          "lyrics_sha256": "5124553525b19e8c06d237c79c6d56083b888b4c077fc3efd707338de1d826d4"
+        },
+        {
+          "song_id": "Q1998T07",
+          "title": "Mexicola",
+          "line_ids": [
+            "Q1998T07L009",
+            "Q1998T07L010"
+          ],
+          "positions": [
+            9,
+            10
+          ],
+          "paraphrase_es": "El retorno exhorta a seguir y recuerda al destinatario que no vivirá para siempre.",
+          "logical_status": "repeated_exhortation_and_mortality_claim",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592590",
+          "lyrics_sha256": "5124553525b19e8c06d237c79c6d56083b888b4c077fc3efd707338de1d826d4"
+        },
+        {
+          "song_id": "Q1998T07",
+          "title": "Mexicola",
+          "line_ids": [
+            "Q1998T07L013",
+            "Q1998T07L014",
+            "Q1998T07L015",
+            "Q1998T07L016"
+          ],
+          "positions": [
+            13,
+            16
+          ],
+          "paraphrase_es": "La voz reconoce una verdad que detesta dentro de una escena degradada.",
+          "logical_status": "asserted_recognition_without_resolution",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592590",
+          "lyrics_sha256": "5124553525b19e8c06d237c79c6d56083b888b4c077fc3efd707338de1d826d4"
+        },
+        {
+          "song_id": "Q2000T08",
+          "title": "In The Fade",
+          "line_ids": [
+            "Q2000T08L001",
+            "Q2000T08L002",
+            "Q2000T08L003",
+            "Q2000T08L004"
+          ],
+          "positions": [
+            1,
+            4
+          ],
+          "paraphrase_es": "Un espacio doméstico torcido contiene una partida anunciada y una capacidad afectiva frustrada.",
+          "logical_status": "future_departure_and_present_incapacity",
+          "does_not_establish_es": "No prueba la partida posterior.",
+          "source_url": "https://lrclib.net/api/get/592509",
+          "lyrics_sha256": "8cbd4efc61d0ee4c9e9f0e24e7aa41ef8751b4d3fe38de617751e4a33e473af1"
+        },
+        {
+          "song_id": "Q2000T08",
+          "title": "In The Fade",
+          "line_ids": [
+            "Q2000T08L006",
+            "Q2000T08L007",
+            "Q2000T08L008",
+            "Q2000T08L009"
+          ],
+          "positions": [
+            6,
+            9
+          ],
+          "paraphrase_es": "La exhortación ante la finitud convive con deseo de intimidad y ausencia de salvación.",
+          "logical_status": "exhortation_plus_desire",
+          "does_not_establish_es": "La cercanía deseada no está realizada.",
+          "source_url": "https://lrclib.net/api/get/592509",
+          "lyrics_sha256": "8cbd4efc61d0ee4c9e9f0e24e7aa41ef8751b4d3fe38de617751e4a33e473af1"
+        },
+        {
+          "song_id": "Q2000T08",
+          "title": "In The Fade",
+          "line_ids": [
+            "Q2000T08L016",
+            "Q2000T08L017",
+            "Q2000T08L018",
+            "Q2000T08L019"
+          ],
+          "positions": [
+            16,
+            19
+          ],
+          "paraphrase_es": "No haber podido irse y un quedarse condicional impiden cerrar la escena como liberación.",
+          "logical_status": "reported_incapacity_and_counterfactual",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592509",
+          "lyrics_sha256": "8cbd4efc61d0ee4c9e9f0e24e7aa41ef8751b4d3fe38de617751e4a33e473af1"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q1998T09",
+          "title": "You Can't Quit Me Baby",
+          "line_ids": [
+            "Q1998T09L007",
+            "Q1998T09L008",
+            "Q1998T09L009",
+            "Q1998T09L010"
+          ],
+          "positions": [
+            7,
+            10
+          ],
+          "paraphrase_es": "La necesidad de ser advertido por otro y el daño propio ya estaban en el debut; no empieza aquí la vulnerabilidad.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/18196489",
+          "lyrics_sha256": "efec29ee34c67c36c2ea84a69763fc97a5a77cec78ed0df12459f307ad8cbd0b"
+        },
+        {
+          "song_id": "Q2000T01",
+          "title": "Feel Good Hit Of The Summer",
+          "line_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004",
+            "Q2000T01L006",
+            "Q2000T01L007",
+            "Q2000T01L008",
+            "Q2000T01L009"
+          ],
+          "positions": [
+            1,
+            9
+          ],
+          "paraphrase_es": "Rated R también contiene inventario insistente sin una reconstrucción de experiencia interior.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592403",
+          "lyrics_sha256": "532f23642ce02692c8a46b82cf96632b9d6c610d3d987ad80ac32967ec3665e6"
+        }
+      ],
+      "proposed_narrative_es": "Los tres encoders coinciden en este vecino recíproco entre el debut y Rated R. La afinidad no cuenta una llegada tardía a la conciencia de la muerte: Mexicola ya recuerda que la vida termina. Lo que cambia al pasar a In the Fade es dónde se pone esa verdad. La escena se estrecha hacia una habitación deteriorada y una voz que anuncia irse, no ha podido escapar y tampoco puede quedarse como quisiera. Querer los brazos de alguien no desmiente la finitud; la vuelve una dificultad de estar con otro. El estribillo puede ser una manera de soportar la escena, sin resolverla.",
+      "stronger_claim_rejected_es": "El debut ignora la muerte, Rated R descubre introspección o hay una conversión comprobada de desafío a aceptación.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    },
+    {
+      "transition_id": "T02",
+      "from": {
+        "album_id": "rated2000",
+        "year": 2000,
+        "album": "Rated R"
+      },
+      "to": {
+        "album_id": "deaf2002",
+        "year": 2002,
+        "album": "Songs for the Deaf"
+      },
+      "heading_es": "2000 → 2002: el remedio comparte la escena con aquello que somete",
+      "human_question_es": "¿De quién es el conocimiento sobre el malestar y qué cuesta aceptar un alivio?",
+      "geometric_bridge": {
+        "left_id": "Q2000T11",
+        "left_title": "I Think I Lost My Headache",
+        "right_id": "Q2002T02",
+        "right_title": "No One Knows",
+        "mean_symmetric_reciprocal_rank": 0.9166666666666666,
+        "mutual_top3_encoder_count": 3,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.61009236,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 2
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.59942311,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.93700837,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Medicación, cabeza, conocimiento atribuido y formas de sometimiento.",
+      "relation_change_es": "I Think I Lost My Headache pone en duda la seguridad del autodiagnóstico al atribuirlo a otros y pide liberación; No One Knows amplía el sujeto a un nosotros que recibe reglas y píldoras, para mezclar luego rendición con posesión del otro.",
+      "what_persists_es": "El remedio no garantiza cura ni una autoridad propia más segura; la ambivalencia entre placer y sometimiento ya existe en Rated R.",
+      "evidence": [
+        {
+          "song_id": "Q2000T11",
+          "title": "I Think I Lost My Headache",
+          "line_ids": [
+            "Q2000T11L001",
+            "Q2000T11L002",
+            "Q2000T11L003",
+            "Q2000T11L004",
+            "Q2000T11L005"
+          ],
+          "positions": [
+            1,
+            5
+          ],
+          "paraphrase_es": "Una llamada queda sin respuesta y una puerta abierta no consigue establecer contacto.",
+          "logical_status": "reported_or_recalled_failed_contact",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592492",
+          "lyrics_sha256": "4f2dfaf958ce7129d12bff92559cb88d08a480f96daac40044a1e8e7430b0bdc"
+        },
+        {
+          "song_id": "Q2000T11",
+          "title": "I Think I Lost My Headache",
+          "line_ids": [
+            "Q2000T11L008",
+            "Q2000T11L009",
+            "Q2000T11L010",
+            "Q2000T11L011"
+          ],
+          "positions": [
+            8,
+            11
+          ],
+          "paraphrase_es": "La afirmación de que todo está en la cabeza se sostiene en lo que otros dicen; la espera llega hasta estallido o alivio.",
+          "logical_status": "attributed_diagnosis_and_temporal_alternatives",
+          "does_not_establish_es": "No es diagnóstico clínico verificado.",
+          "source_url": "https://lrclib.net/api/get/592492",
+          "lyrics_sha256": "4f2dfaf958ce7129d12bff92559cb88d08a480f96daac40044a1e8e7430b0bdc"
+        },
+        {
+          "song_id": "Q2000T11",
+          "title": "I Think I Lost My Headache",
+          "line_ids": [
+            "Q2000T11L013",
+            "Q2000T11L014",
+            "Q2000T11L015",
+            "Q2000T11L016",
+            "Q2000T11L017",
+            "Q2000T11L018",
+            "Q2000T11L020"
+          ],
+          "positions": [
+            13,
+            20
+          ],
+          "paraphrase_es": "Placer anticipado, medicación que ablanda y una petición de ser liberado coexisten.",
+          "logical_status": "sensory_valuation_and_request",
+          "does_not_establish_es": "No demuestra que se consume un tratamiento ni que alguien libere a la voz.",
+          "source_url": "https://lrclib.net/api/get/592492",
+          "lyrics_sha256": "4f2dfaf958ce7129d12bff92559cb88d08a480f96daac40044a1e8e7430b0bdc"
+        },
+        {
+          "song_id": "Q2002T02",
+          "title": "No One Knows",
+          "line_ids": [
+            "Q2002T02L001",
+            "Q2002T02L002",
+            "Q2002T02L003",
+            "Q2002T02L004",
+            "Q2002T02L006",
+            "Q2002T02L007",
+            "Q2002T02L008",
+            "Q2002T02L009"
+          ],
+          "positions": [
+            1,
+            9
+          ],
+          "paraphrase_es": "Un nosotros recibe reglas y píldoras; el atasco en la garganta convive con una valoración preciosa del gusto.",
+          "logical_status": "collective_assertion_and_ambivalent_valuation",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/546018",
+          "lyrics_sha256": "aa07aa20655a7ecb5874b42c9540b6097dfeeba4258d98c631fa5dabd2c3bf79"
+        },
+        {
+          "song_id": "Q2002T02",
+          "title": "No One Knows",
+          "line_ids": [
+            "Q2002T02L014",
+            "Q2002T02L015"
+          ],
+          "positions": [
+            14,
+            15
+          ],
+          "paraphrase_es": "La voz proclama al otro como suyo y se llama necia.",
+          "logical_status": "possession_claim_and_self_qualification",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/546018",
+          "lyrics_sha256": "aa07aa20655a7ecb5874b42c9540b6097dfeeba4258d98c631fa5dabd2c3bf79"
+        },
+        {
+          "song_id": "Q2002T02",
+          "title": "No One Knows",
+          "line_ids": [
+            "Q2002T02L020",
+            "Q2002T02L021",
+            "Q2002T02L022",
+            "Q2002T02L023",
+            "Q2002T02L025",
+            "Q2002T02L026",
+            "Q2002T02L027",
+            "Q2002T02L029",
+            "Q2002T02L030"
+          ],
+          "positions": [
+            20,
+            30
+          ],
+          "paraphrase_es": "Viaje mental sin esperanza y deshacerse placentero mezclan pérdida de rumbo y alivio.",
+          "logical_status": "metaphorical_journey_and_asserted_dissolution",
+          "does_not_establish_es": "No identifica una sustancia concreta ni recuperación.",
+          "source_url": "https://lrclib.net/api/get/546018",
+          "lyrics_sha256": "aa07aa20655a7ecb5874b42c9540b6097dfeeba4258d98c631fa5dabd2c3bf79"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q2000T09",
+          "title": "Tension Head",
+          "line_ids": [
+            "Q2000T09L005",
+            "Q2000T09L006",
+            "Q2000T09L008",
+            "Q2000T09L009",
+            "Q2000T09L010",
+            "Q2000T09L011",
+            "Q2000T09L013",
+            "Q2000T09L014",
+            "Q2000T09L015",
+            "Q2000T09L016"
+          ],
+          "positions": [
+            5,
+            16
+          ],
+          "paraphrase_es": "Tension Head ya expresa enfermedad y urgencia de salir: el coste de la evasión no se descubre en 2002.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592789",
+          "lyrics_sha256": "551d9baa8a61f6a3f0af0ab97ab327ff67d22aac1561c0a72b3d9c59bf370bef"
+        },
+        {
+          "song_id": "Q2002T03",
+          "title": "First It Giveth",
+          "line_ids": [
+            "Q2002T03L025",
+            "Q2002T03L026",
+            "Q2002T03L027",
+            "Q2002T03L028",
+            "Q2002T03L029",
+            "Q2002T03L030",
+            "Q2002T03L032",
+            "Q2002T03L033",
+            "Q2002T03L034",
+            "Q2002T03L035",
+            "Q2002T03L036"
+          ],
+          "positions": [
+            25,
+            36
+          ],
+          "paraphrase_es": "First It Giveth añade ruego condicional y una declaración de saber después del tiempo, pero no identifica de manera unívoca qué da y quita.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592404",
+          "lyrics_sha256": "df1c4ba10c6f9e28d46b4d01e248bc0714042ac24cccebd599e95c51bc574c73"
+        }
+      ],
+      "proposed_narrative_es": "El parecido entre Headache y No One Knows devuelve una pregunta menos cómoda que qué drogas aparecen. En la primera canción, saber que todo está en la propia cabeza no es una certeza autosuficiente: se atribuye a lo que otros repiten. El ruego de liberación queda abierto. En la segunda, unas reglas que nadie explica y unas píldoras difíciles de tragar pertenecen a un nosotros; después la voz se deshace con placer y cree poseer a alguien. El remedio puede parecer oro sin dejar de atascarse. Este puente muestra cómo alivio, regla y vínculo ocupan una misma escena, sin convertir una metáfora en historia clínica.",
+      "stronger_claim_rejected_es": "Rated R celebra sin reservas las drogas y Songs for the Deaf descubre sus consecuencias, o una voz se cura al pasar al siguiente disco.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    },
+    {
+      "transition_id": "T03",
+      "from": {
+        "album_id": "deaf2002",
+        "year": 2002,
+        "album": "Songs for the Deaf"
+      },
+      "to": {
+        "album_id": "lullabies2005",
+        "year": 2005,
+        "album": "Lullabies to Paralyze"
+      },
+      "heading_es": "2002 → 2005: no poder retener a alguien no es lo mismo que decirle que sea libre",
+      "human_question_es": "¿La libertad del otro aparece como límite de mi poder, concesión, expulsión o amenaza?",
+      "geometric_bridge": {
+        "left_id": "Q2002T08",
+        "left_title": "Go With The Flow",
+        "right_id": "Q2005T04",
+        "right_title": "Tangled Up In Plaid",
+        "mean_symmetric_reciprocal_rank": 0.8055555555555555,
+        "mutual_top3_encoder_count": 3,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.66273945,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 2
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.63642213,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.94539461,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 3
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Retención, pérdida, libertad del destinatario y dificultad de creer en la propia postura.",
+      "relation_change_es": "Go With the Flow admite no poder obligar a otro a quedarse y desea algo que haga valiosa la vida; Tangled Up in Plaid imagina poder reservar al otro para sí, ordena liberarse y acaba contaminando esa libertad con autodestrucción.",
+      "what_persists_es": "Ninguna letra acredita una relación conseguida, una autonomía estable o una lección moral uniforme.",
+      "evidence": [
+        {
+          "song_id": "Q2002T08",
+          "title": "Go With The Flow",
+          "line_ids": [
+            "Q2002T08L001",
+            "Q2002T08L002",
+            "Q2002T08L003",
+            "Q2002T08L004"
+          ],
+          "positions": [
+            1,
+            4
+          ],
+          "paraphrase_es": "La apertura cita una voz ajena y afirma no poder hacer que el otro permanezca; su marca tampoco se borra del cuerpo.",
+          "logical_status": "reported_speech_and_incapacity",
+          "does_not_establish_es": "El alcance exacto de la cita no permite asignar automáticamente cada línea a la misma voz.",
+          "source_url": "https://lrclib.net/api/get/592435",
+          "lyrics_sha256": "2392c028307b47148185884545f57b6a724192b343898c29f146deb8a1733aad"
+        },
+        {
+          "song_id": "Q2002T08",
+          "title": "Go With The Flow",
+          "line_ids": [
+            "Q2002T08L010",
+            "Q2002T08L011",
+            "Q2002T08L012",
+            "Q2002T08L013"
+          ],
+          "positions": [
+            10,
+            13
+          ],
+          "paraphrase_es": "La capacidad proclamada de seguir el flujo convive con resistencia a que lo vivido no importe y con una pregunta sobre creerlo.",
+          "logical_status": "claim_qualified_by_objection_and_question",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592435",
+          "lyrics_sha256": "2392c028307b47148185884545f57b6a724192b343898c29f146deb8a1733aad"
+        },
+        {
+          "song_id": "Q2002T08",
+          "title": "Go With The Flow",
+          "line_ids": [
+            "Q2002T08L020",
+            "Q2002T08L021",
+            "Q2002T08L022",
+            "Q2002T08L023"
+          ],
+          "positions": [
+            20,
+            23
+          ],
+          "paraphrase_es": "Se desea una causa valiosa, una vida habitable y un nuevo error en vez de la vacilación.",
+          "logical_status": "desire_not_completed_outcome",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592435",
+          "lyrics_sha256": "2392c028307b47148185884545f57b6a724192b343898c29f146deb8a1733aad"
+        },
+        {
+          "song_id": "Q2005T04",
+          "title": "Tangled Up In Plaid",
+          "line_ids": [
+            "Q2005T04L001",
+            "Q2005T04L002",
+            "Q2005T04L003",
+            "Q2005T04L004"
+          ],
+          "positions": [
+            1,
+            4
+          ],
+          "paraphrase_es": "La voz admite un desliz y presenta una salida inmediata.",
+          "logical_status": "admission_and_asserted_departure",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/820032",
+          "lyrics_sha256": "124a8b271b2c311ca4040f33001d0f50c71423ed00c9d04faf666b0c4eca5845"
+        },
+        {
+          "song_id": "Q2005T04",
+          "title": "Tangled Up In Plaid",
+          "line_ids": [
+            "Q2005T04L024",
+            "Q2005T04L025",
+            "Q2005T04L026"
+          ],
+          "positions": [
+            24,
+            26
+          ],
+          "paraphrase_es": "Poder quedarse con el otro para sí se enfrenta a reconocer que debe ser libre y a una orden de liberarse.",
+          "logical_status": "possibility_vs_normative_claim_and_imperative",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/820032",
+          "lyrics_sha256": "124a8b271b2c311ca4040f33001d0f50c71423ed00c9d04faf666b0c4eca5845"
+        },
+        {
+          "song_id": "Q2005T04",
+          "title": "Tangled Up In Plaid",
+          "line_ids": [
+            "Q2005T04L035",
+            "Q2005T04L036",
+            "Q2005T04L037",
+            "Q2005T04L038",
+            "Q2005T04L040",
+            "Q2005T04L041"
+          ],
+          "positions": [
+            35,
+            41
+          ],
+          "paraphrase_es": "Herida autoinfligida, cuerpos acumulados y dolor enturbian el permiso de libertad.",
+          "logical_status": "violent_imagery_and_asserted_hurt",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/820032",
+          "lyrics_sha256": "124a8b271b2c311ca4040f33001d0f50c71423ed00c9d04faf666b0c4eca5845"
+        },
+        {
+          "song_id": "Q2005T04",
+          "title": "Tangled Up In Plaid",
+          "line_ids": [
+            "Q2005T04L047",
+            "Q2005T04L048",
+            "Q2005T04L049"
+          ],
+          "positions": [
+            47,
+            49
+          ],
+          "paraphrase_es": "El retorno final relaciona el poder de retener y la libertad con la posibilidad de matarse.",
+          "logical_status": "recurrence_contaminated_by_self_destruction",
+          "does_not_establish_es": "No se representa una muerte consumada ni una emancipación pacífica.",
+          "source_url": "https://lrclib.net/api/get/820032",
+          "lyrics_sha256": "124a8b271b2c311ca4040f33001d0f50c71423ed00c9d04faf666b0c4eca5845"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q2002T12",
+          "title": "Another Love Song",
+          "line_ids": [
+            "Q2002T12L018",
+            "Q2002T12L019",
+            "Q2002T12L020",
+            "Q2002T12L021",
+            "Q2002T12L023",
+            "Q2002T12L024"
+          ],
+          "positions": [
+            18,
+            24
+          ],
+          "paraphrase_es": "Another Love Song reduce el vínculo a algo sustituible y proyecta estar lejos cuando se lea la carta.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592232",
+          "lyrics_sha256": "d490a3431270ab15d608d40088dc8c6a2d5989a1f4dba1f678b3e5d8b8e33605"
+        },
+        {
+          "song_id": "Q2005T06",
+          "title": "In My Head",
+          "line_ids": [
+            "Q2005T06L005",
+            "Q2005T06L006",
+            "Q2005T06L007",
+            "Q2005T06L008"
+          ],
+          "positions": [
+            5,
+            8
+          ],
+          "paraphrase_es": "In My Head da a una canción el papel contrario: sostener sensorialmente al ausente. El vínculo sigue sin quedar resuelto.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/801401",
+          "lyrics_sha256": "435fd6c5b2e9cdb5ff52536f6ac75af8f1d22f917c5c341275a86e734fafad71"
+        }
+      ],
+      "proposed_narrative_es": "La proximidad de Go With the Flow y Tangled Up in Plaid es fértil porque sus verbos no conceden lo mismo. No puedo hacer que te quedes reconoce una incapacidad; podría guardarte para mí imagina un poder. La orden de liberarse que sigue parece deshacer la posesión, pero la imaginería de daño y su retorno final impiden celebrarla como emancipación limpia. Hay ternura, despecho, renuncia y violencia posibles en esa tensión. Otro contraste vuelve humano el paso entre discos: en Another Love Song, convertir a alguien en otra canción lo vuelve reemplazable; en In My Head, repetir la canción favorita es lo que queda para sentir cerca a quien no está.",
+      "stronger_claim_rejected_es": "2005 sustituye la posesión por empatía, Go With the Flow ya ha aceptado serenamente una ruptura o Tangled Up in Plaid muestra libertad lograda.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    },
+    {
+      "transition_id": "T04",
+      "from": {
+        "album_id": "lullabies2005",
+        "year": 2005,
+        "album": "Lullabies to Paralyze"
+      },
+      "to": {
+        "album_id": "era2007",
+        "year": 2007,
+        "album": "Era Vulgaris"
+      },
+      "heading_es": "2005 → 2007: el cuerpo no desaparece y el cambio puede rechazarse",
+      "human_question_es": "¿Hay una evolución cuando una letra posterior insiste en no querer cambiar?",
+      "geometric_bridge": {
+        "left_id": "Q2005T11",
+        "left_title": "Skin On Skin",
+        "right_id": "Q2007T02",
+        "right_title": "Sick, Sick, Sick",
+        "mean_symmetric_reciprocal_rank": 0.8611111111111112,
+        "mutual_top3_encoder_count": 2,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.71699914,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.67669723,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.93547045,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 6
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Deseo corporal, dependencia, intensidad y vocabulario de sujeción.",
+      "relation_change_es": "Skin on Skin reconoce entrar sin poder salir y una necesidad experimentada como esclavitud; Sick, Sick, Sick abraza el riesgo y añade un rechazo explícito de cambiar o escoger, entre mandatos de no resistir.",
+      "what_persists_es": "La intensidad erótica y el enganche persisten; el vecino semántico no ofrece una historia de maduración.",
+      "evidence": [
+        {
+          "song_id": "Q2005T11",
+          "title": "Skin On Skin",
+          "line_ids": [
+            "Q2005T11L001",
+            "Q2005T11L002",
+            "Q2005T11L003",
+            "Q2005T11L004",
+            "Q2005T11L006",
+            "Q2005T11L007",
+            "Q2005T11L008",
+            "Q2005T11L009"
+          ],
+          "positions": [
+            1,
+            9
+          ],
+          "paraphrase_es": "Una pregunta atribuida al otro abre la escena de deseo y contacto perseguido.",
+          "logical_status": "reported_speech_and_desire",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/816857",
+          "lyrics_sha256": "83434e7db9141242a7bb39250af93496c655366dd88429df264a9ead06187729"
+        },
+        {
+          "song_id": "Q2005T11",
+          "title": "Skin On Skin",
+          "line_ids": [
+            "Q2005T11L011",
+            "Q2005T11L012"
+          ],
+          "positions": [
+            11,
+            12
+          ],
+          "paraphrase_es": "Entrar es posible; salir se declara imposible.",
+          "logical_status": "asymmetric_ability",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/816857",
+          "lyrics_sha256": "83434e7db9141242a7bb39250af93496c655366dd88429df264a9ead06187729"
+        },
+        {
+          "song_id": "Q2005T11",
+          "title": "Skin On Skin",
+          "line_ids": [
+            "Q2005T11L016",
+            "Q2005T11L017",
+            "Q2005T11L018",
+            "Q2005T11L019",
+            "Q2005T11L021",
+            "Q2005T11L022",
+            "Q2005T11L023",
+            "Q2005T11L024"
+          ],
+          "positions": [
+            16,
+            24
+          ],
+          "paraphrase_es": "Odio de la partida y disfrute de verla conviven; necesidad, codicia y esclavitud nombran el enganche.",
+          "logical_status": "ambivalent_valuation_and_asserted_dependence",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/816857",
+          "lyrics_sha256": "83434e7db9141242a7bb39250af93496c655366dd88429df264a9ead06187729"
+        },
+        {
+          "song_id": "Q2007T02",
+          "title": "Sick, Sick, Sick",
+          "line_ids": [
+            "Q2007T02L001",
+            "Q2007T02L002",
+            "Q2007T02L003",
+            "Q2007T02L004",
+            "Q2007T02L006",
+            "Q2007T02L007",
+            "Q2007T02L008",
+            "Q2007T02L009",
+            "Q2007T02L011",
+            "Q2007T02L012"
+          ],
+          "positions": [
+            1,
+            12
+          ],
+          "paraphrase_es": "El riesgo se desea, se descarta resistencia y se ordena no resistir.",
+          "logical_status": "asserted_preference_and_imperative",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592733",
+          "lyrics_sha256": "94785ff282c58dde41225ac92d23482819fc96b1be61ba8e5d97fa969a0e4673"
+        },
+        {
+          "song_id": "Q2007T02",
+          "title": "Sick, Sick, Sick",
+          "line_ids": [
+            "Q2007T02L046",
+            "Q2007T02L047",
+            "Q2007T02L048",
+            "Q2007T02L049",
+            "Q2007T02L051",
+            "Q2007T02L052",
+            "Q2007T02L053",
+            "Q2007T02L054",
+            "Q2007T02L056",
+            "Q2007T02L057"
+          ],
+          "positions": [
+            46,
+            57
+          ],
+          "paraphrase_es": "En el retorno aparecen negativa a cambiar y negativa a escoger dentro de una transcripción que distingue contracanto entre paréntesis.",
+          "logical_status": "explicit_refusal_of_change_and_choice",
+          "does_not_establish_es": "No atribuir automáticamente el contracanto a otro personaje ni leerlo como libertad del destinatario.",
+          "source_url": "https://lrclib.net/api/get/592733",
+          "lyrics_sha256": "94785ff282c58dde41225ac92d23482819fc96b1be61ba8e5d97fa969a0e4673"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q2005T04",
+          "title": "Tangled Up In Plaid",
+          "line_ids": [
+            "Q2005T04L024",
+            "Q2005T04L025",
+            "Q2005T04L026"
+          ],
+          "positions": [
+            24,
+            26
+          ],
+          "paraphrase_es": "El disco de 2005 también formula el problema de dejar libre al otro.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/820032",
+          "lyrics_sha256": "124a8b271b2c311ca4040f33001d0f50c71423ed00c9d04faf666b0c4eca5845"
+        },
+        {
+          "song_id": "Q2007T10",
+          "title": "River In The Road",
+          "line_ids": [
+            "Q2007T10L003",
+            "Q2007T10L004",
+            "Q2007T10L005"
+          ],
+          "positions": [
+            3,
+            5
+          ],
+          "paraphrase_es": "River in the Road ya ofrece exponerse para que otro escape; la protección no nace en 2017.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592696",
+          "lyrics_sha256": "55baffcf7c45b72d0500a4419a1294df6a6485efa62e2b42e4bec2816bdcf6ca"
+        }
+      ],
+      "proposed_narrative_es": "El puente entre Skin on Skin y Sick, Sick, Sick obliga a dejar un espacio para la persistencia. La primera articula deseo como entrada fácil y salida imposible; la segunda disfruta del riesgo y llega a negar que quiera cambiar. El desplazamiento defendible está en la postura ante esa intensidad, no en su desaparición: reconocer estar atrapado y rechazar un cambio no son la misma operación. Tampoco son peldaños de una ética. Los imperativos de no resistir pueden comprometer la libertad del otro que la voz parece reclamar para sí. Esta transición necesita un capítulo sobre lo que permanece, no una mejora inventada para completar la cronología.",
+      "stronger_claim_rejected_es": "Era Vulgaris abandona el cuerpo, sale de la adicción o lleva la intensidad temprana a una forma superior.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    },
+    {
+      "transition_id": "T05",
+      "from": {
+        "album_id": "era2007",
+        "year": 2007,
+        "album": "Era Vulgaris"
+      },
+      "to": {
+        "album_id": "clockwork2013",
+        "year": 2013,
+        "album": "...Like Clockwork"
+      },
+      "heading_es": "2007 → 2013: querer una mentira e intentar borrar una memoria",
+      "human_question_es": "¿Qué ocurre cuando la ficción que protegía del dolor ya no consigue organizar la experiencia?",
+      "geometric_bridge": {
+        "left_id": "Q2007T08",
+        "left_title": "3's & 7's",
+        "right_id": "Q2013T02",
+        "right_title": "I Sat by the Ocean",
+        "mean_symmetric_reciprocal_rank": 0.8333333333333334,
+        "mutual_top3_encoder_count": 3,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.70294828,
+            "left_to_right_rank": 2,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.66580363,
+            "left_to_right_rank": 2,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.95242945,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Evasión, verdad, mentira y vínculos que se intentan administrar.",
+      "relation_change_es": "3s & 7s solicita la mentira que prefiere escuchar, aunque registra su coste; I Sat by the Ocean relata consumo con propósito de borrado sin acreditar su cumplimiento, contrasta expectativa amorosa con soledad y convierte distancia figurada en colisión.",
+      "what_persists_es": "La conciencia de consecuencias ya estaba en 2007; 2013 no garantiza sinceridad completa ni recuperación.",
+      "evidence": [
+        {
+          "song_id": "Q2007T08",
+          "title": "3's & 7's",
+          "line_ids": [
+            "Q2007T08L001",
+            "Q2007T08L002",
+            "Q2007T08L003",
+            "Q2007T08L005",
+            "Q2007T08L006",
+            "Q2007T08L007",
+            "Q2007T08L009",
+            "Q2007T08L010",
+            "Q2007T08L011"
+          ],
+          "positions": [
+            1,
+            11
+          ],
+          "paraphrase_es": "La voz pide que se le mienta porque desea oírlo; recuerda un consejo ajeno y pregunta por qué decir una verdad dolorosa.",
+          "logical_status": "requested_falsehood_and_attributed_advice",
+          "does_not_establish_es": "La petición no demuestra que la mentira logre proteger ni que la voz ignore su coste.",
+          "source_url": "https://lrclib.net/api/get/592202",
+          "lyrics_sha256": "80a4f55cd7859f485e2f136d29fcfb57efe06ea497db83ec818967595e7e681e"
+        },
+        {
+          "song_id": "Q2007T08",
+          "title": "3's & 7's",
+          "line_ids": [
+            "Q2007T08L025",
+            "Q2007T08L026",
+            "Q2007T08L027",
+            "Q2007T08L028",
+            "Q2007T08L030",
+            "Q2007T08L031",
+            "Q2007T08L032"
+          ],
+          "positions": [
+            25,
+            32
+          ],
+          "paraphrase_es": "La repetición mental y la posibilidad de que descubran el engaño conviven con una orden de olvidar mediante una sonrisa.",
+          "logical_status": "asserted_recurrence_and_concealment",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592202",
+          "lyrics_sha256": "80a4f55cd7859f485e2f136d29fcfb57efe06ea497db83ec818967595e7e681e"
+        },
+        {
+          "song_id": "Q2013T02",
+          "title": "I Sat by the Ocean",
+          "line_ids": [
+            "Q2013T02L001",
+            "Q2013T02L002",
+            "Q2013T02L003"
+          ],
+          "positions": [
+            1,
+            3
+          ],
+          "paraphrase_es": "Intento relatado de borrar al otro seguido de no poder enfrentarlo.",
+          "logical_status": "reported_action_with_failed_goal",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/20352665",
+          "lyrics_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9"
+        },
+        {
+          "song_id": "Q2013T02",
+          "title": "I Sat by the Ocean",
+          "line_ids": [
+            "Q2013T02L009",
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014",
+            "Q2013T02L015",
+            "Q2013T02L016",
+            "Q2013T02L017"
+          ],
+          "positions": [
+            9,
+            17
+          ],
+          "paraphrase_es": "La exclusividad imaginada contrasta con soledad; aparecen una imagen de distancia y una recomendación ajena.",
+          "logical_status": "expectation_outcome_contrast_and_reported_speech",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/20352665",
+          "lyrics_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9"
+        },
+        {
+          "song_id": "Q2013T02",
+          "title": "I Sat by the Ocean",
+          "line_ids": [
+            "Q2013T02L027",
+            "Q2013T02L028",
+            "Q2013T02L029",
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "positions": [
+            27,
+            32
+          ],
+          "paraphrase_es": "La imagen de naves que pasan retorna como choque.",
+          "logical_status": "metaphorical_relation_change",
+          "does_not_establish_es": "No acredita choque material ni reconciliación.",
+          "source_url": "https://lrclib.net/api/get/20352665",
+          "lyrics_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q2007T09",
+          "title": "Suture Up Your Future",
+          "line_ids": [
+            "Q2007T09L019",
+            "Q2007T09L020",
+            "Q2007T09L021",
+            "Q2007T09L022",
+            "Q2007T09L023",
+            "Q2007T09L024",
+            "Q2007T09L026",
+            "Q2007T09L027",
+            "Q2007T09L028",
+            "Q2007T09L029",
+            "Q2007T09L030"
+          ],
+          "positions": [
+            19,
+            30
+          ],
+          "paraphrase_es": "Suture Up Your Future ya contrapone fingir con enfrentar lo real y reconoce inversión afectiva dañina.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/592776",
+          "lyrics_sha256": "2f86f6a9043974221d85fc6bb82cbec62f53c7f62c840168eb50397364bc9ab6"
+        },
+        {
+          "song_id": "Q2013T03",
+          "title": "The Vampyre of Time and Memory",
+          "line_ids": [
+            "Q2013T03L024",
+            "Q2013T03L025",
+            "Q2013T03L026",
+            "Q2013T03L027",
+            "Q2013T03L028",
+            "Q2013T03L029",
+            "Q2013T03L030"
+          ],
+          "positions": [
+            24,
+            30
+          ],
+          "paraphrase_es": "The Vampyre of Time and Memory interrumpe el anuncio de supervivencia con falta de amor: estar vivo no cierra la pérdida.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/821381",
+          "lyrics_sha256": "1da8c19ff1b2685cf39011bf060861274e0abef16a34f6b5aed92fba876050d7"
+        },
+        {
+          "song_id": "Q2013T08",
+          "title": "Smooth Sailing",
+          "line_ids": [
+            "Q2013T08L001",
+            "Q2013T08L002",
+            "Q2013T08L003",
+            "Q2013T08L004",
+            "Q2013T08L005",
+            "Q2013T08L006",
+            "Q2013T08L007",
+            "Q2013T08L008",
+            "Q2013T08L009",
+            "Q2013T08L010"
+          ],
+          "positions": [
+            1,
+            10
+          ],
+          "paraphrase_es": "Smooth Sailing conserva proclamación de autonomía y daño; la exposición al fracaso no define todo el disco.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/817180",
+          "lyrics_sha256": "394138dd5be38fd4f9c1566455112ef4337b24ad38d9653622fdd7544245bdb1"
+        }
+      ],
+      "proposed_narrative_es": "Entre Era Vulgaris y ...Like Clockwork se puede leer una modificación de la defensa, sin fingir que antes no había conciencia del daño. 3s & 7s quiere una mentira y sabe que la verdad duele; incluso la enseñanza del amigo lleva una advertencia. I Sat by the Ocean relata consumo con propósito de borrado, sin demostrar su éxito o fracaso sobre la memoria. La soledad y la imagen que pasa de distancia a colisión permiten discutir la tensión entre propósito y estado actual. Vampyre distingue sobrevivir, integridad y amor, sin resolver de manera uniforme la relación.",
+      "stronger_claim_rejected_es": "2013 descubre el coste emocional, renuncia a toda máscara o logra la curación que 2007 solo anunciaba.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    },
+    {
+      "transition_id": "T06",
+      "from": {
+        "album_id": "clockwork2013",
+        "year": 2013,
+        "album": "...Like Clockwork"
+      },
+      "to": {
+        "album_id": "villains2017",
+        "year": 2017,
+        "album": "Villains"
+      },
+      "heading_es": "2013 → 2017: la voz que se da música de entrada empieza a convocar",
+      "human_question_es": "¿Qué cambia cuando el espectáculo de un yo abre sitio para un nosotros, sin dejar de dar órdenes?",
+      "geometric_bridge": {
+        "left_id": "Q2013T08",
+        "left_title": "Smooth Sailing",
+        "right_id": "Q2017T08",
+        "right_title": "The Evil Has Landed",
+        "mean_symmetric_reciprocal_rank": 0.9166666666666666,
+        "mutual_top3_encoder_count": 3,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.70331112,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.65239576,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.93840329,
+            "left_to_right_rank": 2,
+            "right_to_left_rank": 1
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Movimiento, representación de sí, riesgo y desprecio de la normalidad.",
+      "relation_change_es": "Smooth Sailing sostiene una escena de autonomía individual y dominio; The Evil Has Landed convoca a otros y reconoce un daño compartido, pero conserva mandatos de apartarse y de participar.",
+      "what_persists_es": "El cambio de convocatoria no prueba empatía, acuerdo real ni desaparición del control.",
+      "evidence": [
+        {
+          "song_id": "Q2013T08",
+          "title": "Smooth Sailing",
+          "line_ids": [
+            "Q2013T08L011",
+            "Q2013T08L012",
+            "Q2013T08L013",
+            "Q2013T08L014",
+            "Q2013T08L015",
+            "Q2013T08L016",
+            "Q2013T08L017",
+            "Q2013T08L018",
+            "Q2013T08L019",
+            "Q2013T08L020",
+            "Q2013T08L021",
+            "Q2013T08L022",
+            "Q2013T08L023",
+            "Q2013T08L024"
+          ],
+          "positions": [
+            11,
+            24
+          ],
+          "paraphrase_es": "Cicatrices, música propia y miedo como control se combinan con daño por realizar.",
+          "logical_status": "self_presentation_and_projected_action",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/817180",
+          "lyrics_sha256": "394138dd5be38fd4f9c1566455112ef4337b24ad38d9653622fdd7544245bdb1"
+        },
+        {
+          "song_id": "Q2013T08",
+          "title": "Smooth Sailing",
+          "line_ids": [
+            "Q2013T08L033",
+            "Q2013T08L034",
+            "Q2013T08L035",
+            "Q2013T08L036",
+            "Q2013T08L037",
+            "Q2013T08L038",
+            "Q2013T08L039",
+            "Q2013T08L040",
+            "Q2013T08L041",
+            "Q2013T08L042",
+            "Q2013T08L043",
+            "Q2013T08L044",
+            "Q2013T08L045"
+          ],
+          "positions": [
+            33,
+            45
+          ],
+          "paraphrase_es": "Dominio afirmado sobre otro y riesgo propio sostienen una promesa de facilidad.",
+          "logical_status": "asserted_control_plus_risk_and_promise",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/817180",
+          "lyrics_sha256": "394138dd5be38fd4f9c1566455112ef4337b24ad38d9653622fdd7544245bdb1"
+        },
+        {
+          "song_id": "Q2013T08",
+          "title": "Smooth Sailing",
+          "line_ids": [
+            "Q2013T08L047",
+            "Q2013T08L048",
+            "Q2013T08L049",
+            "Q2013T08L050",
+            "Q2013T08L051",
+            "Q2013T08L052",
+            "Q2013T08L053",
+            "Q2013T08L054",
+            "Q2013T08L055",
+            "Q2013T08L056",
+            "Q2013T08L057",
+            "Q2013T08L058",
+            "Q2013T08L059",
+            "Q2013T08L060"
+          ],
+          "positions": [
+            47,
+            60
+          ],
+          "paraphrase_es": "Exigencias de obediencia y silencio cierran la postura.",
+          "logical_status": "imperatives",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/817180",
+          "lyrics_sha256": "394138dd5be38fd4f9c1566455112ef4337b24ad38d9653622fdd7544245bdb1"
+        },
+        {
+          "song_id": "Q2017T08",
+          "title": "The Evil Has Landed",
+          "line_ids": [
+            "Q2017T08L001",
+            "Q2017T08L002",
+            "Q2017T08L004",
+            "Q2017T08L005",
+            "Q2017T08L006",
+            "Q2017T08L007",
+            "Q2017T08L008",
+            "Q2017T08L009",
+            "Q2017T08L010",
+            "Q2017T08L011"
+          ],
+          "positions": [
+            1,
+            11
+          ],
+          "paraphrase_es": "Se invita a acercarse y participar, y se ofrecen dos salidas a la metáfora del vaso.",
+          "logical_status": "invitation_and_framed_choice",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/820640",
+          "lyrics_sha256": "3b667c5634a5b3880b66b46ff361009bb0766588712395fb8ff4fd2818c18117"
+        },
+        {
+          "song_id": "Q2017T08",
+          "title": "The Evil Has Landed",
+          "line_ids": [
+            "Q2017T08L023",
+            "Q2017T08L024",
+            "Q2017T08L025",
+            "Q2017T08L026"
+          ],
+          "positions": [
+            23,
+            26
+          ],
+          "paraphrase_es": "Fachada, juego de roles y la orden de seguir la actuación mantienen una presión de participación.",
+          "logical_status": "role_play_and_imperative",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/820640",
+          "lyrics_sha256": "3b667c5634a5b3880b66b46ff361009bb0766588712395fb8ff4fd2818c18117"
+        },
+        {
+          "song_id": "Q2017T08",
+          "title": "The Evil Has Landed",
+          "line_ids": [
+            "Q2017T08L039",
+            "Q2017T08L040",
+            "Q2017T08L041",
+            "Q2017T08L043",
+            "Q2017T08L044",
+            "Q2017T08L045",
+            "Q2017T08L046",
+            "Q2017T08L047",
+            "Q2017T08L048",
+            "Q2017T08L050",
+            "Q2017T08L051",
+            "Q2017T08L052",
+            "Q2017T08L053",
+            "Q2017T08L054",
+            "Q2017T08L055",
+            "Q2017T08L056",
+            "Q2017T08L058",
+            "Q2017T08L059",
+            "Q2017T08L060",
+            "Q2017T08L061",
+            "Q2017T08L062",
+            "Q2017T08L063",
+            "Q2017T08L064",
+            "Q2017T08L065"
+          ],
+          "positions": [
+            39,
+            65
+          ],
+          "paraphrase_es": "El deseo de que otros vengan y la afirmación de estar todos maltrechos conviven con el avance de un nosotros y órdenes de apartarse.",
+          "logical_status": "collective_assertion_and_commands",
+          "does_not_establish_es": "El plural no representa por sí solo las razones de otros ni una comunidad horizontal.",
+          "source_url": "https://lrclib.net/api/get/820640",
+          "lyrics_sha256": "3b667c5634a5b3880b66b46ff361009bb0766588712395fb8ff4fd2818c18117"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q2013T10",
+          "title": "...Like Clockwork",
+          "line_ids": [
+            "Q2013T10L011",
+            "Q2013T10L012",
+            "Q2013T10L013"
+          ],
+          "positions": [
+            11,
+            13
+          ],
+          "paraphrase_es": "El cierre de ...Like Clockwork identifica aferrarse como miedo a soltar.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/153222",
+          "lyrics_sha256": "6858d4d77016878fdfff7851fd2807325abb4b400743d0c14ef5d6cc5608073a"
+        },
+        {
+          "song_id": "Q2017T09",
+          "title": "Villains Of Circumstance",
+          "line_ids": [
+            "Q2017T09L005",
+            "Q2017T09L006"
+          ],
+          "positions": [
+            5,
+            6
+          ],
+          "paraphrase_es": "Villains of Circumstance declara no tener intención de soltar, junto a temor a que la vida siga; el consejo anterior no quedó aprendido para siempre.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/823021",
+          "lyrics_sha256": "74c38d55e183df573fa0d38b5749a06c81c7b7df67ac57c2d7d3b5e992f5072b"
+        },
+        {
+          "song_id": "Q2017T07",
+          "title": "Hideaway",
+          "line_ids": [
+            "Q2017T07L017",
+            "Q2017T07L018",
+            "Q2017T07L019",
+            "Q2017T07L020",
+            "Q2017T07L021",
+            "Q2017T07L022",
+            "Q2017T07L023",
+            "Q2017T07L024",
+            "Q2017T07L025",
+            "Q2017T07L026",
+            "Q2017T07L027",
+            "Q2017T07L028",
+            "Q2017T07L029",
+            "Q2017T07L030",
+            "Q2017T07L031",
+            "Q2017T07L032"
+          ],
+          "positions": [
+            17,
+            32
+          ],
+          "paraphrase_es": "Hideaway ofrece abrazo y refugio en una voz que trata al otro como presa y le exige deuda total; Fortress no resume toda hospitalidad de Villains.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/797966",
+          "lyrics_sha256": "144819822dd4dd71639afd96d3a90d406534a4de274c3ff0b5a7af0ca70b1920"
+        }
+      ],
+      "proposed_narrative_es": "El salto de Smooth Sailing a The Evil Has Landed no exige convertir la teatralidad en cinismo superado. En ambas letras se invita a una intensidad que desafía la normalidad y se hace sitio con imperativos. La diferencia aparece cuando la segunda convoca a venir y admite que todos están maltrechos: el escenario tiene un nosotros más explícito, aunque los de fuera siguen recibiendo órdenes de apartarse. Villains tampoco resuelve el aferramiento. Después de que el disco de 2013 aconsejara soltar, Villains of Circumstance anuncia que no piensa hacerlo. La carrera ensaya posiciones que pueden responderse sin que una cancele a la otra.",
+      "stronger_claim_rejected_es": "Villains transforma el narcisismo en comunidad empática o completa la lección de dejar ir del álbum anterior.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    },
+    {
+      "transition_id": "T07",
+      "from": {
+        "album_id": "villains2017",
+        "year": 2017,
+        "album": "Villains"
+      },
+      "to": {
+        "album_id": "roman2023",
+        "year": 2023,
+        "album": "In Times New Roman..."
+      },
+      "heading_es": "2017 → 2023: cuando la distancia está fuera y cuando entra en la confianza",
+      "human_question_es": "¿Puede conservarse el lenguaje de ausencia si cambia quién produce la desorientación?",
+      "geometric_bridge": {
+        "left_id": "Q2017T09",
+        "left_title": "Villains Of Circumstance",
+        "right_id": "Q2023T03",
+        "right_title": "Negative Space",
+        "mean_symmetric_reciprocal_rank": 1.0,
+        "mutual_top3_encoder_count": 3,
+        "ranks": [
+          {
+            "encoder": "small",
+            "cosine": 0.71510416,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "large",
+            "cosine": 0.6216943,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          },
+          {
+            "encoder": "e5",
+            "cosine": 0.9459444,
+            "left_to_right_rank": 1,
+            "right_to_left_rank": 1
+          }
+        ]
+      },
+      "selection_es": "Primer candidato del ranking post hoc entre estos dos álbumes, seguido de lectura directa y contraste. No se ajusta el ranking a esta interpretación.",
+      "shared_problem_es": "Ausencia, deseo de hogar, separación y pérdida de estabilidad.",
+      "relation_change_es": "Villains of Circumstance atribuye la separación a geografía y circunstancias y promete pertenencia mutua; Negative Space sitúa la incertidumbre en la credibilidad del otro, declara imposible volver a lo anterior y rechaza la declaración de amor.",
+      "what_persists_es": "La cercanía temática es muy estable entre encoders, pero las posiciones no son intercambiables; ninguna voz tiene garantizado que su predicción sea verdad.",
+      "evidence": [
+        {
+          "song_id": "Q2017T09",
+          "title": "Villains Of Circumstance",
+          "line_ids": [
+            "Q2017T09L001",
+            "Q2017T09L002",
+            "Q2017T09L003",
+            "Q2017T09L004",
+            "Q2017T09L005",
+            "Q2017T09L006"
+          ],
+          "positions": [
+            1,
+            6
+          ],
+          "paraphrase_es": "Se extraña a otro y se trata a ambos como rehenes de geografía; que la vida continúe provoca miedo a soltar.",
+          "logical_status": "shared_external_constraint_and_asserted_intention",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/823021",
+          "lyrics_sha256": "74c38d55e183df573fa0d38b5749a06c81c7b7df67ac57c2d7d3b5e992f5072b"
+        },
+        {
+          "song_id": "Q2017T09",
+          "title": "Villains Of Circumstance",
+          "line_ids": [
+            "Q2017T09L009",
+            "Q2017T09L010",
+            "Q2017T09L011",
+            "Q2017T09L012",
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015"
+          ],
+          "positions": [
+            9,
+            15
+          ],
+          "paraphrase_es": "Mover cielo y tierra y soñar un regreso acompañan promesa de pertenencia permanente.",
+          "logical_status": "intention_dream_and_promise",
+          "does_not_establish_es": "No representa regreso cumplido ni permanencia garantizada.",
+          "source_url": "https://lrclib.net/api/get/823021",
+          "lyrics_sha256": "74c38d55e183df573fa0d38b5749a06c81c7b7df67ac57c2d7d3b5e992f5072b"
+        },
+        {
+          "song_id": "Q2017T09",
+          "title": "Villains Of Circumstance",
+          "line_ids": [
+            "Q2017T09L019",
+            "Q2017T09L020",
+            "Q2017T09L021",
+            "Q2017T09L022",
+            "Q2017T09L023",
+            "Q2017T09L024",
+            "Q2017T09L025",
+            "Q2017T09L026"
+          ],
+          "positions": [
+            19,
+            26
+          ],
+          "paraphrase_es": "Se niega una cura instantánea y se pide ser salvado de circunstancias; proximidad y distancia coexisten.",
+          "logical_status": "limit_of_remedy_and_request",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/823021",
+          "lyrics_sha256": "74c38d55e183df573fa0d38b5749a06c81c7b7df67ac57c2d7d3b5e992f5072b"
+        },
+        {
+          "song_id": "Q2023T03",
+          "title": "Negative Space",
+          "line_ids": [
+            "Q2023T03L001",
+            "Q2023T03L002",
+            "Q2023T03L003",
+            "Q2023T03L004",
+            "Q2023T03L005",
+            "Q2023T03L006",
+            "Q2023T03L007",
+            "Q2023T03L008",
+            "Q2023T03L009"
+          ],
+          "positions": [
+            1,
+            9
+          ],
+          "paraphrase_es": "La falta de orientación se localiza en lo que dice el otro y en traición; no volver se afirma como pronóstico.",
+          "logical_status": "attributed_distrust_and_future_claim",
+          "does_not_establish_es": "La imposibilidad declarada no es un desenlace observado desde fuera.",
+          "source_url": "https://lrclib.net/api/get/2482398",
+          "lyrics_sha256": "541531ad0d11d46b44dd730010edbf600fea78bc51ed3090cbc1e7ac0889527e"
+        },
+        {
+          "song_id": "Q2023T03",
+          "title": "Negative Space",
+          "line_ids": [
+            "Q2023T03L018",
+            "Q2023T03L019",
+            "Q2023T03L020",
+            "Q2023T03L021",
+            "Q2023T03L022",
+            "Q2023T03L023"
+          ],
+          "positions": [
+            18,
+            23
+          ],
+          "paraphrase_es": "Se rechazan expresiones de amor y cuidado; la igualdad esperada aparece dañada por llevar una cuenta.",
+          "logical_status": "refusal_and_retrospective_expectation",
+          "does_not_establish_es": "No identifica la relación con una biografía del autor ni asigna razón objetiva a una sola voz.",
+          "source_url": "https://lrclib.net/api/get/2482398",
+          "lyrics_sha256": "541531ad0d11d46b44dd730010edbf600fea78bc51ed3090cbc1e7ac0889527e"
+        }
+      ],
+      "counterexamples": [
+        {
+          "song_id": "Q2017T07",
+          "title": "Hideaway",
+          "line_ids": [
+            "Q2017T07L019",
+            "Q2017T07L020",
+            "Q2017T07L021",
+            "Q2017T07L022",
+            "Q2017T07L023",
+            "Q2017T07L024",
+            "Q2017T07L025",
+            "Q2017T07L026",
+            "Q2017T07L027",
+            "Q2017T07L028",
+            "Q2017T07L029",
+            "Q2017T07L030",
+            "Q2017T07L031",
+            "Q2017T07L032"
+          ],
+          "positions": [
+            19,
+            32
+          ],
+          "paraphrase_es": "La amenaza dentro del vínculo ya estaba en Hideaway; 2023 no inventa desconfianza ni amor posesivo.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/797966",
+          "lyrics_sha256": "144819822dd4dd71639afd96d3a90d406534a4de274c3ff0b5a7af0ca70b1920"
+        },
+        {
+          "song_id": "Q2023T09",
+          "title": "Emotion Sickness",
+          "line_ids": [
+            "Q2023T09L003",
+            "Q2023T09L004"
+          ],
+          "positions": [
+            3,
+            4
+          ],
+          "paraphrase_es": "Emotion Sickness sí declara un cambio de estado con una fiebre que se rompe, aunque eso no resuelva toda la relación.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/2482368",
+          "lyrics_sha256": "508835708c4e72d93e18a2b6e35c989cbf8e2750cf719d226478bf956676db1e"
+        },
+        {
+          "song_id": "Q2023T10",
+          "title": "Straight Jacket Fitting",
+          "line_ids": [
+            "Q2023T10L059",
+            "Q2023T10L060",
+            "Q2023T10L061",
+            "Q2023T10L062",
+            "Q2023T10L064",
+            "Q2023T10L065",
+            "Q2023T10L066",
+            "Q2023T10L067",
+            "Q2023T10L069",
+            "Q2023T10L070",
+            "Q2023T10L072",
+            "Q2023T10L073",
+            "Q2023T10L074",
+            "Q2023T10L075"
+          ],
+          "positions": [
+            59,
+            75
+          ],
+          "paraphrase_es": "El cierre del último álbum repite dudas sobre poder hacerlo y vuelve a pedir curación: no termina en serenidad uniforme.",
+          "logical_status": "counterexample_to_one_way_album_story",
+          "does_not_establish_es": "",
+          "source_url": "https://lrclib.net/api/get/2482425",
+          "lyrics_sha256": "bb508452e60791ad9a0f77fbb05f70bd20b847783d67daef985014d070c107a0"
+        }
+      ],
+      "proposed_narrative_es": "La pareja más cercana entre Villains y el último disco es vecina recíproca en los tres encoders. Es precisamente donde conviene resistir la tentación de llamar iguales a las letras. En Villains of Circumstance, la distancia secuestra a un nosotros: el obstáculo parece estar fuera y el regreso se sueña bajo una promesa. En Negative Space, la pregunta por lo verdadero apunta al otro. El vínculo que prometía suelo se vuelve fuente de desorientación, y decir amor deja de funcionar como garantía. No hemos observado a una misma pareja pasar por esas etapas; hemos reconocido cómo dos letras próximas distribuyen de manera distinta el obstáculo, la confianza y la posibilidad de volver.",
+      "stronger_claim_rejected_es": "2023 sustituye el amor por desengaño, el narrador ya conoce la verdad definitiva o la pareja reproduce una separación biográfica concreta.",
+      "scope_es": "Este puente y sus contrastes describen relaciones de letras concretas; no estiman por sí solos la postura dominante del álbum ni una transición de un mismo personaje."
+    }
+  ],
+  "long_motifs": [
+    {
+      "motif_id": "M01",
+      "name_es": "Acercarse, poseer, dejar un lugar",
+      "question_es": "¿Qué derecho se atribuye una voz sobre la presencia de otra?",
+      "type": "post_hoc_relational_thread_not_BERTopic_topic",
+      "stops": [
+        {
+          "album_id": "qotsa1998",
+          "song_ids": [
+            "Q1998T01",
+            "Q1998T09"
+          ],
+          "function_es": "Pedir apertura de habitación y brazos puede convivir con intrusión y necesidad de forzar que se note una ausencia.",
+          "evidence_ids": [
+            "Q1998T01L011",
+            "Q1998T01L012",
+            "Q1998T01L013",
+            "Q1998T09L002",
+            "Q1998T09L010"
+          ]
+        },
+        {
+          "album_id": "rated2000",
+          "song_ids": [
+            "Q2000T02",
+            "Q2000T08"
+          ],
+          "function_es": "La cercanía se negocia como secreto que no debe salir y como brazos deseados sin capacidad de irse ni quedarse.",
+          "evidence_ids": [
+            "Q2000T02L008",
+            "Q2000T02L009",
+            "Q2000T02L019",
+            "Q2000T02L020",
+            "Q2000T08L007",
+            "Q2000T08L019"
+          ]
+        },
+        {
+          "album_id": "deaf2002",
+          "song_ids": [
+            "Q2002T08",
+            "Q2002T12"
+          ],
+          "function_es": "No poder retener al otro y reducirlo a otro vínculo sustituible presentan límites y evasiones diferentes.",
+          "evidence_ids": [
+            "Q2002T08L003",
+            "Q2002T08L004",
+            "Q2002T12L018",
+            "Q2002T12L023"
+          ]
+        },
+        {
+          "album_id": "lullabies2005",
+          "song_ids": [
+            "Q2005T04",
+            "Q2005T06"
+          ],
+          "function_es": "El permiso de libertad se contamina con daño; la canción favorita puede conservar una presencia ausente.",
+          "evidence_ids": [
+            "Q2005T04L024",
+            "Q2005T04L025",
+            "Q2005T04L026",
+            "Q2005T04L049",
+            "Q2005T06L005",
+            "Q2005T06L006"
+          ]
+        },
+        {
+          "album_id": "era2007",
+          "song_ids": [
+            "Q2007T04",
+            "Q2007T10"
+          ],
+          "function_es": "No querer ir solo y ofrecer detener una amenaza para que otro escape anticipan modalidades de compañía y cuidado.",
+          "evidence_ids": [
+            "Q2007T04L005",
+            "Q2007T04L010",
+            "Q2007T04L018",
+            "Q2007T04L022",
+            "Q2007T10L003",
+            "Q2007T10L004",
+            "Q2007T10L005"
+          ]
+        },
+        {
+          "album_id": "clockwork2013",
+          "song_ids": [
+            "Q2013T02",
+            "Q2013T03"
+          ],
+          "function_es": "La compañía prevista fracasa y la supervivencia se distingue de sentir amor.",
+          "evidence_ids": [
+            "Q2013T02L009",
+            "Q2013T02L010",
+            "Q2013T03L027",
+            "Q2013T03L028",
+            "Q2013T03L029",
+            "Q2013T03L030"
+          ]
+        },
+        {
+          "album_id": "villains2017",
+          "song_ids": [
+            "Q2017T04",
+            "Q2017T07",
+            "Q2017T09"
+          ],
+          "function_es": "Ofrecer refugio, atrapar en un abrazo que exige deuda y prometer no soltar coexisten dentro del mismo álbum.",
+          "evidence_ids": [
+            "Q2017T04L018",
+            "Q2017T04L038",
+            "Q2017T07L019",
+            "Q2017T07L032",
+            "Q2017T09L006",
+            "Q2017T09L014"
+          ]
+        },
+        {
+          "album_id": "roman2023",
+          "song_ids": [
+            "Q2023T03",
+            "Q2023T09"
+          ],
+          "function_es": "La declaración de amor se rechaza como garantía; otra voz dice haber dejado ir a alguien, con dolor y duda todavía.",
+          "evidence_ids": [
+            "Q2023T03L018",
+            "Q2023T03L021",
+            "Q2023T03L023",
+            "Q2023T09L015",
+            "Q2023T09L030",
+            "Q2023T09L032"
+          ]
+        }
+      ],
+      "bounded_synthesis_es": "La cercanía cambia de función según quién la exige, quién puede decidir y qué condición impone. La hospitalidad no sustituye definitivamente a la posesión: ambas aparecen incluso en un mismo disco.",
+      "counterreading_es": "Los actos pueden pertenecer a máscaras o escenas distintas; no es una sola relación que atraviesa veinticinco años.",
+      "best_local_contrast": [
+        "Q2017T04",
+        "Q2017T07"
+      ]
+    },
+    {
+      "motif_id": "M02",
+      "name_es": "El remedio y lo que no consigue resolver",
+      "question_es": "¿Se intenta dejar de sentir, cambiar el estado, sobrevivir o habitar lo que no se controla?",
+      "type": "post_hoc_relational_thread_not_clinical_diagnosis",
+      "stops": [
+        {
+          "album_id": "qotsa1998",
+          "song_ids": [
+            "Q1998T07",
+            "Q1998T09"
+          ],
+          "function_es": "La finitud y el daño aparecen sin que reconocerlos proporcione una salida.",
+          "evidence_ids": [
+            "Q1998T07L005",
+            "Q1998T07L010",
+            "Q1998T07L016",
+            "Q1998T09L007"
+          ]
+        },
+        {
+          "album_id": "rated2000",
+          "song_ids": [
+            "Q2000T01",
+            "Q2000T05",
+            "Q2000T11"
+          ],
+          "function_es": "Un inventario de sustancias no relata consumo; otras letras preguntan por la prescripción o piden liberación de un malestar atribuido.",
+          "evidence_ids": [
+            "Q2000T01L001",
+            "Q2000T05L001",
+            "Q2000T05L002",
+            "Q2000T05L014",
+            "Q2000T05L015",
+            "Q2000T11L008",
+            "Q2000T11L009",
+            "Q2000T11L020"
+          ]
+        },
+        {
+          "album_id": "deaf2002",
+          "song_ids": [
+            "Q2002T02",
+            "Q2002T03"
+          ],
+          "function_es": "Lo que se traga se valora y constriñe; lo que da también retira, sin nombrar un objeto único.",
+          "evidence_ids": [
+            "Q2002T02L006",
+            "Q2002T02L008",
+            "Q2002T02L009",
+            "Q2002T03L015",
+            "Q2002T03L016"
+          ]
+        },
+        {
+          "album_id": "lullabies2005",
+          "song_ids": [
+            "Q2005T06",
+            "Q2005T01"
+          ],
+          "function_es": "La música y el sueño acercan lo ausente, pero no equivalen a que el otro haya regresado.",
+          "evidence_ids": [
+            "Q2005T06L005",
+            "Q2005T06L006",
+            "Q2005T01L008",
+            "Q2005T01L014"
+          ]
+        },
+        {
+          "album_id": "era2007",
+          "song_ids": [
+            "Q2007T09"
+          ],
+          "function_es": "Suturar anuncia reparar, mientras enterrar y rechazar fingir dejan abierta la tensión entre clausura e integración del daño.",
+          "evidence_ids": [
+            "Q2007T09L001",
+            "Q2007T09L016",
+            "Q2007T09L019",
+            "Q2007T09L021",
+            "Q2007T09L022",
+            "Q2007T09L029",
+            "Q2007T09L030"
+          ]
+        },
+        {
+          "album_id": "clockwork2013",
+          "song_ids": [
+            "Q2013T02",
+            "Q2013T03"
+          ],
+          "function_es": "Borrar al otro es un propósito cuyo resultado no se acredita; sobrevivir no restituye amor ni integridad.",
+          "evidence_ids": [
+            "Q2013T02L002",
+            "Q2013T02L003",
+            "Q2013T03L027",
+            "Q2013T03L028",
+            "Q2013T03L030"
+          ]
+        },
+        {
+          "album_id": "villains2017",
+          "song_ids": [
+            "Q2017T06",
+            "Q2017T09"
+          ],
+          "function_es": "La juventud prometida encierra y termina figurada como ahogo; se niega una solución instantánea al dolor.",
+          "evidence_ids": [
+            "Q2017T06L027",
+            "Q2017T06L028",
+            "Q2017T06L070",
+            "Q2017T09L019"
+          ]
+        },
+        {
+          "album_id": "roman2023",
+          "song_ids": [
+            "Q2023T06",
+            "Q2023T09",
+            "Q2023T10"
+          ],
+          "function_es": "Coexisten una respuesta a la falta de control, una fiebre declarada rota y una petición final de curación.",
+          "evidence_ids": [
+            "Q2023T06L012",
+            "Q2023T06L014",
+            "Q2023T09L004",
+            "Q2023T10L059",
+            "Q2023T10L074",
+            "Q2023T10L075"
+          ]
+        }
+      ],
+      "bounded_synthesis_es": "El cambio no consiste en que los remedios empiecen a fallar tarde: su ambivalencia es temprana. Se amplían y contradicen sus funciones: anestesiar, borrar, recomponer, conservar juventud o pedir sostén. La última petición de curarse impide clausurar la carrera como curación ya conseguida.",
+      "counterreading_es": "No se identifican sustancias clínicas a partir de metáforas, ni se vinculan estas posiciones a enfermedades del autor.",
+      "best_local_contrast": [
+        "Q2013T03",
+        "Q2023T10"
+      ]
+    },
+    {
+      "motif_id": "M03",
+      "name_es": "Saber, mentir y hacerse creíble",
+      "question_es": "¿Quién puede decir que sabe y cuándo una declaración deja de servir de garantía?",
+      "type": "post_hoc_epistemic_and_discursive_thread_not_boolean_maturity_score",
+      "stops": [
+        {
+          "album_id": "qotsa1998",
+          "song_ids": [
+            "Q1998T01",
+            "Q1998T07"
+          ],
+          "function_es": "Las preguntas por identidad conviven con presumir conocer al otro; una verdad se reconoce y se detesta.",
+          "evidence_ids": [
+            "Q1998T01L001",
+            "Q1998T01L002",
+            "Q1998T01L003",
+            "Q1998T07L016"
+          ]
+        },
+        {
+          "album_id": "rated2000",
+          "song_ids": [
+            "Q2000T02",
+            "Q2000T11"
+          ],
+          "function_es": "Un secreto compartido impone silencio y promesas; otra certeza sobre el yo se sostiene en lo que otros dicen.",
+          "evidence_ids": [
+            "Q2000T02L001",
+            "Q2000T02L008",
+            "Q2000T02L009",
+            "Q2000T02L018",
+            "Q2000T11L008",
+            "Q2000T11L009"
+          ]
+        },
+        {
+          "album_id": "deaf2002",
+          "song_ids": [
+            "Q2002T02",
+            "Q2002T05"
+          ],
+          "function_es": "Nadie sabe las reglas, mientras otra voz declara revisar un largo error y su desgaste.",
+          "evidence_ids": [
+            "Q2002T02L001",
+            "Q2002T02L004",
+            "Q2002T05L010",
+            "Q2002T05L011",
+            "Q2002T05L012",
+            "Q2002T05L013"
+          ]
+        },
+        {
+          "album_id": "lullabies2005",
+          "song_ids": [
+            "Q2005T05"
+          ],
+          "function_es": "Hablar primero se equipara a mentir; una multitud exige sacrificio y la voz promete no decir qué ocurrió.",
+          "evidence_ids": [
+            "Q2005T05L005",
+            "Q2005T05L006",
+            "Q2005T05L017",
+            "Q2005T05L018",
+            "Q2005T05L026",
+            "Q2005T05L029"
+          ]
+        },
+        {
+          "album_id": "era2007",
+          "song_ids": [
+            "Q2007T03",
+            "Q2007T07",
+            "Q2007T08"
+          ],
+          "function_es": "Una voz se falsifica, otra delimita lo que no sabe y otra pide la mentira que desea oír.",
+          "evidence_ids": [
+            "Q2007T03L019",
+            "Q2007T03L020",
+            "Q2007T07L021",
+            "Q2007T07L022",
+            "Q2007T07L023",
+            "Q2007T07L024",
+            "Q2007T08L001",
+            "Q2007T08L003"
+          ]
+        },
+        {
+          "album_id": "clockwork2013",
+          "song_ids": [
+            "Q2013T02",
+            "Q2013T03"
+          ],
+          "function_es": "La identidad y la expectativa amorosa se interrogan; una explicación de supervivencia se interrumpe porque falta amor.",
+          "evidence_ids": [
+            "Q2013T02L009",
+            "Q2013T02L010",
+            "Q2013T02L017",
+            "Q2013T03L005",
+            "Q2013T03L007",
+            "Q2013T03L027",
+            "Q2013T03L030"
+          ]
+        },
+        {
+          "album_id": "villains2017",
+          "song_ids": [
+            "Q2017T04",
+            "Q2017T03"
+          ],
+          "function_es": "El protector limita su conocimiento propio; las ofertas de ayuda de otras voces se responden con desconfianza explícita.",
+          "evidence_ids": [
+            "Q2017T04L017",
+            "Q2017T04L018",
+            "Q2017T03L024",
+            "Q2017T03L025",
+            "Q2017T03L026"
+          ]
+        },
+        {
+          "album_id": "roman2023",
+          "song_ids": [
+            "Q2023T03",
+            "Q2023T10"
+          ],
+          "function_es": "La incertidumbre se localiza en lo que proviene del otro; la voz que se anima a poder hacerlo vuelve a dudar.",
+          "evidence_ids": [
+            "Q2023T03L002",
+            "Q2023T03L003",
+            "Q2023T03L018",
+            "Q2023T10L008",
+            "Q2023T10L009",
+            "Q2023T10L059"
+          ]
+        }
+      ],
+      "bounded_synthesis_es": "Contar desconocimientos no mide aprendizaje. Presumir saber, atribuir un diagnóstico a otros, pedir mentira y desconfiar de una declaración son relaciones diferentes con la credibilidad. En la carrera cambia quién necesita creer a quién, y las respuestas pueden coexistir.",
+      "counterreading_es": "Una pregunta retórica no implica humildad; una negación de confianza puede ser injusta o interesada. No se concede verdad objetiva a cada narrador.",
+      "best_local_contrast": [
+        "Q2007T08",
+        "Q2013T02"
+      ]
+    }
+  ],
+  "figure_pairs": [
+    {
+      "transition_id": "T01",
+      "title_es": "La finitud cambia de lugar en la voz",
+      "left_song_id": "Q1998T07",
+      "left_title": "Mexicola",
+      "right_song_id": "Q2000T08",
+      "right_title": "In The Fade",
+      "left_cards": [
+        {
+          "label_es": "Advertencia dirigida al otro",
+          "line_ids": [
+            "Q1998T07L009",
+            "Q1998T07L010"
+          ]
+        },
+        {
+          "label_es": "Una verdad que la voz detesta",
+          "line_ids": [
+            "Q1998T07L016"
+          ]
+        }
+      ],
+      "right_cards": [
+        {
+          "label_es": "La finitud convive con deseo de amparo",
+          "line_ids": [
+            "Q2000T08L006",
+            "Q2000T08L007"
+          ]
+        },
+        {
+          "label_es": "No puede irse; quedarse es condicional",
+          "line_ids": [
+            "Q2000T08L016",
+            "Q2000T08L019"
+          ]
+        }
+      ],
+      "caution_es": "Ya hay finitud en ambas. Cambia la posición de enunciación; no hay conversión ni amparo cumplido.",
+      "geometry_role": "candidate_selection_only_not_proof_of_interpretation",
+      "left": {
+        "song_id": "Q1998T07",
+        "title": "Mexicola",
+        "year": 1998,
+        "phases": [
+          {
+            "paraphrase_es": "Advertencia dirigida al otro",
+            "evidence_ids": [
+              "Q1998T07L009",
+              "Q1998T07L010"
+            ]
+          },
+          {
+            "paraphrase_es": "Una verdad que la voz detesta",
+            "evidence_ids": [
+              "Q1998T07L016"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "song_id": "Q2000T08",
+        "title": "In The Fade",
+        "year": 2000,
+        "phases": [
+          {
+            "paraphrase_es": "La finitud convive con deseo de amparo",
+            "evidence_ids": [
+              "Q2000T08L006",
+              "Q2000T08L007"
+            ]
+          },
+          {
+            "paraphrase_es": "No puede irse; quedarse es condicional",
+            "evidence_ids": [
+              "Q2000T08L016",
+              "Q2000T08L019"
+            ]
+          }
+        ]
+      },
+      "mechanism_es": "Mexicola devuelve una advertencia dirigida a otro y una verdad detestada; In the Fade sitúa esa finitud entre un interior deteriorado, incapacidad propia y deseo de caer en brazos de alguien.",
+      "not_supported_es": "Ya hay finitud en ambas. Cambia la posición de enunciación; no hay conversión ni amparo cumplido. El debut ignora la muerte, Rated R descubre introspección o hay una conversión comprobada de desafío a aceptación."
+    },
+    {
+      "transition_id": "T03",
+      "title_es": "No poder retener / poder y ordenar liberar",
+      "left_song_id": "Q2002T08",
+      "left_title": "Go With The Flow",
+      "right_song_id": "Q2005T04",
+      "right_title": "Tangled Up In Plaid",
+      "left_cards": [
+        {
+          "label_es": "No puede hacer que el otro se quede",
+          "line_ids": [
+            "Q2002T08L003"
+          ]
+        },
+        {
+          "label_es": "Quiere una causa que dé valor a vivir",
+          "line_ids": [
+            "Q2002T08L020",
+            "Q2002T08L021"
+          ]
+        }
+      ],
+      "right_cards": [
+        {
+          "label_es": "Imagina retener; reconoce libertad del otro",
+          "line_ids": [
+            "Q2005T04L024",
+            "Q2005T04L025"
+          ]
+        },
+        {
+          "label_es": "El permiso de libertad se contamina de daño",
+          "line_ids": [
+            "Q2005T04L047",
+            "Q2005T04L048",
+            "Q2005T04L049"
+          ]
+        }
+      ],
+      "caution_es": "El último retorno introduce autodestrucción. No representar la liberación como logro ni avance ético.",
+      "geometry_role": "candidate_selection_only_not_proof_of_interpretation",
+      "left": {
+        "song_id": "Q2002T08",
+        "title": "Go With The Flow",
+        "year": 2002,
+        "phases": [
+          {
+            "paraphrase_es": "No puede hacer que el otro se quede",
+            "evidence_ids": [
+              "Q2002T08L003"
+            ]
+          },
+          {
+            "paraphrase_es": "Quiere una causa que dé valor a vivir",
+            "evidence_ids": [
+              "Q2002T08L020",
+              "Q2002T08L021"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "song_id": "Q2005T04",
+        "title": "Tangled Up In Plaid",
+        "year": 2005,
+        "phases": [
+          {
+            "paraphrase_es": "Imagina retener; reconoce libertad del otro",
+            "evidence_ids": [
+              "Q2005T04L024",
+              "Q2005T04L025"
+            ]
+          },
+          {
+            "paraphrase_es": "El permiso de libertad se contamina de daño",
+            "evidence_ids": [
+              "Q2005T04L047",
+              "Q2005T04L048",
+              "Q2005T04L049"
+            ]
+          }
+        ]
+      },
+      "mechanism_es": "Go With the Flow admite no poder obligar a otro a quedarse y desea algo que haga valiosa la vida; Tangled Up in Plaid imagina poder reservar al otro para sí, ordena liberarse y acaba contaminando esa libertad con autodestrucción.",
+      "not_supported_es": "El último retorno introduce autodestrucción. No representar la liberación como logro ni avance ético. 2005 sustituye la posesión por empatía, Go With the Flow ya ha aceptado serenamente una ruptura o Tangled Up in Plaid muestra libertad lograda."
+    },
+    {
+      "transition_id": "T07",
+      "title_es": "De obstáculo exterior a confianza dañada",
+      "left_song_id": "Q2017T09",
+      "left_title": "Villains Of Circumstance",
+      "right_song_id": "Q2023T03",
+      "right_title": "Negative Space",
+      "left_cards": [
+        {
+          "label_es": "La geografía separa a un nosotros",
+          "line_ids": [
+            "Q2017T09L002"
+          ]
+        },
+        {
+          "label_es": "Sueña regreso y promete permanencia mutua",
+          "line_ids": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ]
+        }
+      ],
+      "right_cards": [
+        {
+          "label_es": "Desconfía de lo que proviene del otro",
+          "line_ids": [
+            "Q2023T03L002",
+            "Q2023T03L003"
+          ]
+        },
+        {
+          "label_es": "Pronostica no volver; rechaza oír amor",
+          "line_ids": [
+            "Q2023T03L008",
+            "Q2023T03L018"
+          ]
+        }
+      ],
+      "caution_es": "Ambas hablan de distancia. Cambia su fuente y el acto de habla; no se identifica una pareja continua.",
+      "geometry_role": "candidate_selection_only_not_proof_of_interpretation",
+      "left": {
+        "song_id": "Q2017T09",
+        "title": "Villains Of Circumstance",
+        "year": 2017,
+        "phases": [
+          {
+            "paraphrase_es": "La geografía separa a un nosotros",
+            "evidence_ids": [
+              "Q2017T09L002"
+            ]
+          },
+          {
+            "paraphrase_es": "Sueña regreso y promete permanencia mutua",
+            "evidence_ids": [
+              "Q2017T09L013",
+              "Q2017T09L014"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "song_id": "Q2023T03",
+        "title": "Negative Space",
+        "year": 2023,
+        "phases": [
+          {
+            "paraphrase_es": "Desconfía de lo que proviene del otro",
+            "evidence_ids": [
+              "Q2023T03L002",
+              "Q2023T03L003"
+            ]
+          },
+          {
+            "paraphrase_es": "Pronostica no volver; rechaza oír amor",
+            "evidence_ids": [
+              "Q2023T03L008",
+              "Q2023T03L018"
+            ]
+          }
+        ]
+      },
+      "mechanism_es": "Villains of Circumstance atribuye la separación a geografía y circunstancias y promete pertenencia mutua; Negative Space sitúa la incertidumbre en la credibilidad del otro, declara imposible volver a lo anterior y rechaza la declaración de amor.",
+      "not_supported_es": "Ambas hablan de distancia. Cambia su fuente y el acto de habla; no se identifica una pareja continua. 2023 sustituye el amor por desengaño, el narrador ya conoce la verdad definitiva o la pareja reproduce una separación biográfica concreta."
+    }
+  ],
+  "claims_to_keep_bounded": [
+    "Pair-level differences do not establish album-wide prevalence.",
+    "Publication order does not imply the same narrator learned a lesson or the writer changed psychologically.",
+    "A modal claim, a speech act, a reported metaphorical event and an externally completed event remain distinct.",
+    "All line references name the currently cached transcription; variants can change which voices are represented.",
+    "No counts from historical reader runs are used here."
+  ],
+  "annotation_limit_caution": {
+    "rubric_max_themes_per_song": 3,
+    "counts_mean": "Reader-selected emphases under a three-label cap, not exhaustive thematic presence.",
+    "concrete_counterexample": {
+      "song_id": "Q2000T08",
+      "evidence_ids": [
+        "Q2000T08L006",
+        "Q2000T08L009"
+      ],
+      "finding_es": "La corrida opaca mini no selecciona mortalidad en Rated R, aunque estas líneas de In the Fade la hacen explícita. El cero de etiquetas no equivale a ausencia de la preocupación.",
+      "cause_not_isolated": "Cap-induced omission versus reader interpretation is not identified by this case alone."
+    }
+  },
+  "figure_two_refuges": {
+    "fortress": {
+      "title": "Fortress",
+      "speech_act_es": "Ofrece amparo y aconseja, reconociendo límites propios.",
+      "rows": [
+        {
+          "label_es": "Quién habla y qué reconoce",
+          "paraphrase_es": "Quien aconseja reconoce no conocerse bien y recuerda haber estado solo.",
+          "evidence_ids": [
+            "Q2017T04L017",
+            "Q2017T04L018",
+            "Q2017T04L020"
+          ]
+        },
+        {
+          "label_es": "Qué ofrece",
+          "paraphrase_es": "Si la fortaleza del otro cae, ofrece la propia como lugar al que puede acudir.",
+          "evidence_ids": [
+            "Q2017T04L031",
+            "Q2017T04L032",
+            "Q2017T04L037",
+            "Q2017T04L038"
+          ]
+        },
+        {
+          "label_es": "Qué prescribe",
+          "paraphrase_es": "Prescribe levantarse y seguir; liga la identidad a cómo se responde a la caída.",
+          "evidence_ids": [
+            "Q2017T04L011",
+            "Q2017T04L012",
+            "Q2017T04L013",
+            "Q2017T04L014"
+          ]
+        },
+        {
+          "label_es": "Qué queda abierto",
+          "paraphrase_es": "La oferta y la invitación ocurren; que el otro llegue o quede a salvo no se narra.",
+          "evidence_ids": [
+            "Q2017T04L038",
+            "Q2017T04L053",
+            "Q2017T04L054"
+          ]
+        }
+      ]
+    },
+    "hideaway": {
+      "title": "Hideaway",
+      "speech_act_es": "Promete cercanía mientras afirma captura y deuda.",
+      "rows": [
+        {
+          "label_es": "Quién habla",
+          "paraphrase_es": "Una voz se ofrece como presencia invocable; su identidad no queda fijada.",
+          "evidence_ids": [
+            "Q2017T07L005",
+            "Q2017T07L006"
+          ]
+        },
+        {
+          "label_es": "Qué promete",
+          "paraphrase_es": "Promete amor y que el otro no necesitará huir ni ocultarse de quien habla.",
+          "evidence_ids": [
+            "Q2017T07L018",
+            "Q2017T07L020"
+          ]
+        },
+        {
+          "label_es": "Qué reclama",
+          "paraphrase_es": "El abrazo llama presa al destinatario y afirma que tiene con la voz una deuda total.",
+          "evidence_ids": [
+            "Q2017T07L019",
+            "Q2017T07L032"
+          ]
+        },
+        {
+          "label_es": "Qué queda abierto",
+          "paraphrase_es": "Las preguntas sobre sentir o necesitar amor no acreditan la seguridad prometida.",
+          "evidence_ids": [
+            "Q2017T07L034",
+            "Q2017T07L040"
+          ]
+        }
+      ]
+    },
+    "caption_es": "Lectura interpretativa de actos de habla y condiciones: no demuestra cumplimiento, consentimiento ni biografía. Los colores identifican canciones; no califican su valor moral."
+  }
+}

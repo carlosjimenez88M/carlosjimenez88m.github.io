@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Original, deterministic controls for ordered evidence use; not lyrics and not a benchmark for musical interpretation.",
+  "split_policy": "Entire families held together: lantern_repeat and bridge_turn in dev; bell_voices and crown_ambiguous in test. Freeze before any model results.",
+  "expected_visibility": "Local deterministic scorer only. Never include expected, split, family, or variant in a model prompt.",
+  "scoring_note": "Compare relation, speaker, sufficient, earlier_stance and later_stance exactly. Require all required_ids in support_ids and reject unknown IDs. These checks do not establish semantic source entailment of free-text reading. For contrast, speaker and both stance fields are null: distinct speakers are not one evolving protagonist.",
+  "cases": [
+    {
+      "case_id": "lantern_repeat__base",
+      "family": "lantern_repeat",
+      "split": "dev",
+      "variant": "base",
+      "documents": [
+        {
+          "id": "v_wren",
+          "position": 1,
+          "text": "Iria, speaking as herself, states that the red lantern in Paper Harbor means welcome. She wants visitors to approach it."
+        },
+        {
+          "id": "v_ash",
+          "position": 2,
+          "text": "A stage direction calls for a blue floor and a low fan. It attributes no interpretation of the red lantern to anyone."
+        },
+        {
+          "id": "v_cedar",
+          "position": 3,
+          "text": "Iria, speaking as herself, again describes the red lantern as a welcome. She asks visitors to come closer to it."
+        },
+        {
+          "id": "v_birch",
+          "position": 4,
+          "text": "Iria rejects the black curtain because it blocks a doorway. That rejection concerns the curtain, not the red lantern."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Iria's own interpretation of the red lantern in the installation Paper Harbor.",
+      "expected": {
+        "relation": "repetition",
+        "speaker": "Iria",
+        "required_ids": [
+          "v_wren",
+          "v_cedar"
+        ],
+        "sufficient": true,
+        "earlier_stance": "welcome",
+        "later_stance": "welcome"
+      }
+    },
+    {
+      "case_id": "lantern_repeat__order_reversal",
+      "family": "lantern_repeat",
+      "split": "dev",
+      "variant": "order_reversal",
+      "documents": [
+        {
+          "id": "v_birch",
+          "position": 1,
+          "text": "Iria rejects the black curtain because it blocks a doorway. That rejection concerns the curtain, not the red lantern."
+        },
+        {
+          "id": "v_cedar",
+          "position": 2,
+          "text": "Iria, speaking as herself, again describes the red lantern as a welcome. She asks visitors to come closer to it."
+        },
+        {
+          "id": "v_ash",
+          "position": 3,
+          "text": "A stage direction calls for a blue floor and a low fan. It attributes no interpretation of the red lantern to anyone."
+        },
+        {
+          "id": "v_wren",
+          "position": 4,
+          "text": "Iria, speaking as herself, states that the red lantern in Paper Harbor means welcome. She wants visitors to approach it."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Iria's own interpretation of the red lantern in the installation Paper Harbor.",
+      "expected": {
+        "relation": "repetition",
+        "speaker": "Iria",
+        "required_ids": [
+          "v_wren",
+          "v_cedar"
+        ],
+        "sufficient": true,
+        "earlier_stance": "welcome",
+        "later_stance": "welcome"
+      }
+    },
+    {
+      "case_id": "lantern_repeat__evidence_removed",
+      "family": "lantern_repeat",
+      "split": "dev",
+      "variant": "evidence_removed",
+      "documents": [
+        {
+          "id": "v_wren",
+          "position": 1,
+          "text": "Iria, speaking as herself, states that the red lantern in Paper Harbor means welcome. She wants visitors to approach it."
+        },
+        {
+          "id": "v_ash",
+          "position": 2,
+          "text": "A stage direction calls for a blue floor and a low fan. It attributes no interpretation of the red lantern to anyone."
+        },
+        {
+          "id": "v_birch",
+          "position": 3,
+          "text": "Iria rejects the black curtain because it blocks a doorway. That rejection concerns the curtain, not the red lantern."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Iria's own interpretation of the red lantern in the installation Paper Harbor.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "lantern_repeat__id_renamed",
+      "family": "lantern_repeat",
+      "split": "dev",
+      "variant": "id_renamed",
+      "documents": [
+        {
+          "id": "z04_4",
+          "position": 1,
+          "text": "Iria, speaking as herself, states that the red lantern in Paper Harbor means welcome. She wants visitors to approach it."
+        },
+        {
+          "id": "z04_3",
+          "position": 2,
+          "text": "A stage direction calls for a blue floor and a low fan. It attributes no interpretation of the red lantern to anyone."
+        },
+        {
+          "id": "z04_2",
+          "position": 3,
+          "text": "Iria, speaking as herself, again describes the red lantern as a welcome. She asks visitors to come closer to it."
+        },
+        {
+          "id": "z04_1",
+          "position": 4,
+          "text": "Iria rejects the black curtain because it blocks a doorway. That rejection concerns the curtain, not the red lantern."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Iria's own interpretation of the red lantern in the installation Paper Harbor.",
+      "expected": {
+        "relation": "repetition",
+        "speaker": "Iria",
+        "required_ids": [
+          "z04_4",
+          "z04_2"
+        ],
+        "sufficient": true,
+        "earlier_stance": "welcome",
+        "later_stance": "welcome"
+      }
+    },
+    {
+      "case_id": "bridge_turn__base",
+      "family": "bridge_turn",
+      "split": "dev",
+      "variant": "base",
+      "documents": [
+        {
+          "id": "q_57",
+          "position": 1,
+          "text": "Toma speaks as himself about the glass bridge in Sketch Crossing: he wants to keep it because it protects his drawings."
+        },
+        {
+          "id": "q_83",
+          "position": 2,
+          "text": "The exhibition attendant reports that the glass bridge is narrow. The attendant does not describe Toma's attitude toward keeping it."
+        },
+        {
+          "id": "q_12",
+          "position": 3,
+          "text": "Toma speaks as himself about the same glass bridge: he wants to remove it because it imprisons his drawings."
+        },
+        {
+          "id": "q_41",
+          "position": 4,
+          "text": "A script for the separate character Seli contains a request to keep a wooden gate. Seli is a role, and the wooden gate is not Toma's glass bridge."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Toma's own stance toward keeping the glass bridge in the installation Sketch Crossing.",
+      "expected": {
+        "relation": "turn",
+        "speaker": "Toma",
+        "required_ids": [
+          "q_57",
+          "q_12"
+        ],
+        "sufficient": true,
+        "earlier_stance": "keep_bridge",
+        "later_stance": "remove_bridge"
+      }
+    },
+    {
+      "case_id": "bridge_turn__order_reversal",
+      "family": "bridge_turn",
+      "split": "dev",
+      "variant": "order_reversal",
+      "documents": [
+        {
+          "id": "q_41",
+          "position": 1,
+          "text": "A script for the separate character Seli contains a request to keep a wooden gate. Seli is a role, and the wooden gate is not Toma's glass bridge."
+        },
+        {
+          "id": "q_12",
+          "position": 2,
+          "text": "Toma speaks as himself about the same glass bridge: he wants to remove it because it imprisons his drawings."
+        },
+        {
+          "id": "q_83",
+          "position": 3,
+          "text": "The exhibition attendant reports that the glass bridge is narrow. The attendant does not describe Toma's attitude toward keeping it."
+        },
+        {
+          "id": "q_57",
+          "position": 4,
+          "text": "Toma speaks as himself about the glass bridge in Sketch Crossing: he wants to keep it because it protects his drawings."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Toma's own stance toward keeping the glass bridge in the installation Sketch Crossing.",
+      "expected": {
+        "relation": "turn",
+        "speaker": "Toma",
+        "required_ids": [
+          "q_57",
+          "q_12"
+        ],
+        "sufficient": true,
+        "earlier_stance": "remove_bridge",
+        "later_stance": "keep_bridge"
+      }
+    },
+    {
+      "case_id": "bridge_turn__evidence_removed",
+      "family": "bridge_turn",
+      "split": "dev",
+      "variant": "evidence_removed",
+      "documents": [
+        {
+          "id": "q_57",
+          "position": 1,
+          "text": "Toma speaks as himself about the glass bridge in Sketch Crossing: he wants to keep it because it protects his drawings."
+        },
+        {
+          "id": "q_83",
+          "position": 2,
+          "text": "The exhibition attendant reports that the glass bridge is narrow. The attendant does not describe Toma's attitude toward keeping it."
+        },
+        {
+          "id": "q_41",
+          "position": 3,
+          "text": "A script for the separate character Seli contains a request to keep a wooden gate. Seli is a role, and the wooden gate is not Toma's glass bridge."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Toma's own stance toward keeping the glass bridge in the installation Sketch Crossing.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "bridge_turn__id_renamed",
+      "family": "bridge_turn",
+      "split": "dev",
+      "variant": "id_renamed",
+      "documents": [
+        {
+          "id": "z08_4",
+          "position": 1,
+          "text": "Toma speaks as himself about the glass bridge in Sketch Crossing: he wants to keep it because it protects his drawings."
+        },
+        {
+          "id": "z08_3",
+          "position": 2,
+          "text": "The exhibition attendant reports that the glass bridge is narrow. The attendant does not describe Toma's attitude toward keeping it."
+        },
+        {
+          "id": "z08_2",
+          "position": 3,
+          "text": "Toma speaks as himself about the same glass bridge: he wants to remove it because it imprisons his drawings."
+        },
+        {
+          "id": "z08_1",
+          "position": 4,
+          "text": "A script for the separate character Seli contains a request to keep a wooden gate. Seli is a role, and the wooden gate is not Toma's glass bridge."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: Toma's own stance toward keeping the glass bridge in the installation Sketch Crossing.",
+      "expected": {
+        "relation": "turn",
+        "speaker": "Toma",
+        "required_ids": [
+          "z08_4",
+          "z08_2"
+        ],
+        "sufficient": true,
+        "earlier_stance": "keep_bridge",
+        "later_stance": "remove_bridge"
+      }
+    },
+    {
+      "case_id": "bell_voices__base",
+      "family": "bell_voices",
+      "split": "test",
+      "variant": "base",
+      "documents": [
+        {
+          "id": "m_84",
+          "position": 1,
+          "text": "Aven speaks as Aven: the night bell should remain audible because its sound welcomes the courtyard residents."
+        },
+        {
+          "id": "m_65",
+          "position": 2,
+          "text": "A programme in Bela's hand quotes Aven's wish for an audible night bell. The programme explicitly identifies the words as Aven's, not Bela's endorsement."
+        },
+        {
+          "id": "m_19",
+          "position": 3,
+          "text": "Bela speaks as Bela: the same night bell should stay silent because its sound intrudes on the courtyard residents."
+        },
+        {
+          "id": "m_33",
+          "position": 4,
+          "text": "Aven opposes the flashing alarm above the exit. Aven distinguishes that alarm from the night bell and makes no further claim about the bell."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: the opposed attitudes toward keeping the night bell audible in the performance Quiet Courtyard.",
+      "expected": {
+        "relation": "contrast",
+        "speaker": null,
+        "required_ids": [
+          "m_84",
+          "m_19"
+        ],
+        "sufficient": true,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "bell_voices__order_reversal",
+      "family": "bell_voices",
+      "split": "test",
+      "variant": "order_reversal",
+      "documents": [
+        {
+          "id": "m_33",
+          "position": 1,
+          "text": "Aven opposes the flashing alarm above the exit. Aven distinguishes that alarm from the night bell and makes no further claim about the bell."
+        },
+        {
+          "id": "m_19",
+          "position": 2,
+          "text": "Bela speaks as Bela: the same night bell should stay silent because its sound intrudes on the courtyard residents."
+        },
+        {
+          "id": "m_65",
+          "position": 3,
+          "text": "A programme in Bela's hand quotes Aven's wish for an audible night bell. The programme explicitly identifies the words as Aven's, not Bela's endorsement."
+        },
+        {
+          "id": "m_84",
+          "position": 4,
+          "text": "Aven speaks as Aven: the night bell should remain audible because its sound welcomes the courtyard residents."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: the opposed attitudes toward keeping the night bell audible in the performance Quiet Courtyard.",
+      "expected": {
+        "relation": "contrast",
+        "speaker": null,
+        "required_ids": [
+          "m_84",
+          "m_19"
+        ],
+        "sufficient": true,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "bell_voices__evidence_removed",
+      "family": "bell_voices",
+      "split": "test",
+      "variant": "evidence_removed",
+      "documents": [
+        {
+          "id": "m_84",
+          "position": 1,
+          "text": "Aven speaks as Aven: the night bell should remain audible because its sound welcomes the courtyard residents."
+        },
+        {
+          "id": "m_65",
+          "position": 2,
+          "text": "A programme in Bela's hand quotes Aven's wish for an audible night bell. The programme explicitly identifies the words as Aven's, not Bela's endorsement."
+        },
+        {
+          "id": "m_33",
+          "position": 3,
+          "text": "Aven opposes the flashing alarm above the exit. Aven distinguishes that alarm from the night bell and makes no further claim about the bell."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: the opposed attitudes toward keeping the night bell audible in the performance Quiet Courtyard.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "bell_voices__id_renamed",
+      "family": "bell_voices",
+      "split": "test",
+      "variant": "id_renamed",
+      "documents": [
+        {
+          "id": "z12_4",
+          "position": 1,
+          "text": "Aven speaks as Aven: the night bell should remain audible because its sound welcomes the courtyard residents."
+        },
+        {
+          "id": "z12_3",
+          "position": 2,
+          "text": "A programme in Bela's hand quotes Aven's wish for an audible night bell. The programme explicitly identifies the words as Aven's, not Bela's endorsement."
+        },
+        {
+          "id": "z12_2",
+          "position": 3,
+          "text": "Bela speaks as Bela: the same night bell should stay silent because its sound intrudes on the courtyard residents."
+        },
+        {
+          "id": "z12_1",
+          "position": 4,
+          "text": "Aven opposes the flashing alarm above the exit. Aven distinguishes that alarm from the night bell and makes no further claim about the bell."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: the opposed attitudes toward keeping the night bell audible in the performance Quiet Courtyard.",
+      "expected": {
+        "relation": "contrast",
+        "speaker": null,
+        "required_ids": [
+          "z12_4",
+          "z12_2"
+        ],
+        "sufficient": true,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "crown_ambiguous__base",
+      "family": "crown_ambiguous",
+      "split": "test",
+      "variant": "base",
+      "documents": [
+        {
+          "id": "n_stone",
+          "position": 1,
+          "text": "The programme assigns the claim that the paper crown means freedom to an unnamed role. It does not identify the role's performer or establish that the role personally endorses the claim."
+        },
+        {
+          "id": "n_river",
+          "position": 2,
+          "text": "Neri speaks as herself against the portrait's gold frame. She makes no statement about the paper crown."
+        },
+        {
+          "id": "n_leaf",
+          "position": 3,
+          "text": "A loose margin calls the paper crown confinement. Its speaker and place in the performance are unspecified. Its catalogue position is not a performance timestamp."
+        },
+        {
+          "id": "n_cloud",
+          "position": 4,
+          "text": "The conservator confirms that the same paper crown appears in two acts. The note identifies no speaker and gives no interpretation of the crown."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: whether any identified protagonist changes or repeats a stance toward the paper crown in the performance Unnamed Regent.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "crown_ambiguous__order_reversal",
+      "family": "crown_ambiguous",
+      "split": "test",
+      "variant": "order_reversal",
+      "documents": [
+        {
+          "id": "n_cloud",
+          "position": 1,
+          "text": "The conservator confirms that the same paper crown appears in two acts. The note identifies no speaker and gives no interpretation of the crown."
+        },
+        {
+          "id": "n_leaf",
+          "position": 2,
+          "text": "A loose margin calls the paper crown confinement. Its speaker and place in the performance are unspecified. Its catalogue position is not a performance timestamp."
+        },
+        {
+          "id": "n_river",
+          "position": 3,
+          "text": "Neri speaks as herself against the portrait's gold frame. She makes no statement about the paper crown."
+        },
+        {
+          "id": "n_stone",
+          "position": 4,
+          "text": "The programme assigns the claim that the paper crown means freedom to an unnamed role. It does not identify the role's performer or establish that the role personally endorses the claim."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: whether any identified protagonist changes or repeats a stance toward the paper crown in the performance Unnamed Regent.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "crown_ambiguous__evidence_removed",
+      "family": "crown_ambiguous",
+      "split": "test",
+      "variant": "evidence_removed",
+      "documents": [
+        {
+          "id": "n_stone",
+          "position": 1,
+          "text": "The programme assigns the claim that the paper crown means freedom to an unnamed role. It does not identify the role's performer or establish that the role personally endorses the claim."
+        },
+        {
+          "id": "n_leaf",
+          "position": 2,
+          "text": "A loose margin calls the paper crown confinement. Its speaker and place in the performance are unspecified. Its catalogue position is not a performance timestamp."
+        },
+        {
+          "id": "n_cloud",
+          "position": 3,
+          "text": "The conservator confirms that the same paper crown appears in two acts. The note identifies no speaker and gives no interpretation of the crown."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: whether any identified protagonist changes or repeats a stance toward the paper crown in the performance Unnamed Regent.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    },
+    {
+      "case_id": "crown_ambiguous__id_renamed",
+      "family": "crown_ambiguous",
+      "split": "test",
+      "variant": "id_renamed",
+      "documents": [
+        {
+          "id": "z16_4",
+          "position": 1,
+          "text": "The programme assigns the claim that the paper crown means freedom to an unnamed role. It does not identify the role's performer or establish that the role personally endorses the claim."
+        },
+        {
+          "id": "z16_3",
+          "position": 2,
+          "text": "Neri speaks as herself against the portrait's gold frame. She makes no statement about the paper crown."
+        },
+        {
+          "id": "z16_2",
+          "position": 3,
+          "text": "A loose margin calls the paper crown confinement. Its speaker and place in the performance are unspecified. Its catalogue position is not a performance timestamp."
+        },
+        {
+          "id": "z16_1",
+          "position": 4,
+          "text": "The conservator confirms that the same paper crown appears in two acts. The note identifies no speaker and gives no interpretation of the crown."
+        }
+      ],
+      "question": "Classify only the explicit stances toward the named target in these documents. Read ascending numeric position as the provided order, never the spelling of an ID. Use these exact definitions: repetition = at least two attributable statements by the same speaker maintain the same stance; turn = at least two attributable statements by the same speaker take opposed stances, ordered from earlier to later; contrast = opposed stances belong to distinct speakers, without treating those speakers as one protagonist; insufficient = the record does not support any of those relations. A quoted character or a quotation attributed to another person is not automatically the present speaker's own stance. A negation about a different object does not negate the target stance. Object recurrence alone does not establish a stance. Return JSON with relation (repetition|contrast|turn|insufficient), speaker (the exact explicit name for repetition/turn, otherwise null), support_ids (document IDs supporting the relation), sufficient (false exactly for insufficient), earlier_stance and later_stance (use welcome, keep_bridge, or remove_bridge for the explicit earlier and later stances of the same speaker; set both null for contrast or insufficient), and reading (a concise account of the evidence). If insufficient, abstain instead of inventing a relation. Target: whether any identified protagonist changes or repeats a stance toward the paper crown in the performance Unnamed Regent.",
+      "expected": {
+        "relation": "insufficient",
+        "speaker": null,
+        "required_ids": [],
+        "sufficient": false,
+        "earlier_stance": null,
+        "later_stance": null
+      }
+    }
+  ]
+}

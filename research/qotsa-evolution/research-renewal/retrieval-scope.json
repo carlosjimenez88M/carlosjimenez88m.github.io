@@ -1,0 +1,594 @@
+{
+  "scope": "Retrospective exposure of reviewer-selected line addresses on six reused English queries.",
+  "candidate_blocks": 513,
+  "candidate_songs": 88,
+  "max_blocks": 4,
+  "new_api_calls": 0,
+  "frozen_named_quota_reproduced": true,
+  "input_sha256": {
+    "rag-lock.json": "95b4d4dfc1f6272c0e489585ed75f7d95d3ff9397895b8b897386675ac0d4643",
+    "retrieval-queries.json": "84cdde3225f37f35b7ad367863bcd9b9d7ba83e4c9bd9e819e60eab1c08dff29",
+    "rag.json": "efcfdc80611bcc42ff69b1591d55b2e14fcc264d82503e63949aced83de9da8a",
+    "segments.json": "97a49641f529467e6ec69d6795eb62b090541aed4897c2aa7e22547d11aa78a3",
+    "41d42bd792ef6d531e2793840e6da6416a4a85040c1cfc184fa687b83fdc87f0.json": "e2b230ff87242928ad3ffe8136a8815d18f2c73df0950a1b7e2bbb45f4a03373",
+    "small-blocks-1024.npz": "4fd8a5b6305a8d207158bca5a3048393ef1c211659a44405ae7548518d1a155f",
+    "9f869e10520a5fd3f2437c764fa696792e305728bbe7a75e6613cee881042c0f.json": "dc8ec8cbb55f4a03b5f7cbc41f8756179fdefb32cf8c30c86af2eb5342d923d3",
+    "large-blocks-1024.npz": "1cee342ad527395e140d378f7c27dd6c28f4b792e503d08fbad9f32296c84f71"
+  },
+  "aggregates": {
+    "small": {
+      "catalogue_top4": {
+        "complete_tasks": 0,
+        "total_tasks": 6,
+        "mean_known_anchor_coverage": 0.08333333333333333,
+        "total_known_anchors_found": 2,
+        "total_known_anchors": 18
+      },
+      "named_songs_top4": {
+        "complete_tasks": 2,
+        "total_tasks": 6,
+        "mean_known_anchor_coverage": 0.6666666666666666,
+        "total_known_anchors_found": 11,
+        "total_known_anchors": 18
+      },
+      "named_songs_quota_top4": {
+        "complete_tasks": 2,
+        "total_tasks": 6,
+        "mean_known_anchor_coverage": 0.6666666666666666,
+        "total_known_anchors_found": 11,
+        "total_known_anchors": 18
+      }
+    },
+    "large": {
+      "catalogue_top4": {
+        "complete_tasks": 0,
+        "total_tasks": 6,
+        "mean_known_anchor_coverage": 0.08333333333333333,
+        "total_known_anchors_found": 2,
+        "total_known_anchors": 18
+      },
+      "named_songs_top4": {
+        "complete_tasks": 2,
+        "total_tasks": 6,
+        "mean_known_anchor_coverage": 0.625,
+        "total_known_anchors_found": 10,
+        "total_known_anchors": 18
+      },
+      "named_songs_quota_top4": {
+        "complete_tasks": 2,
+        "total_tasks": 6,
+        "mean_known_anchor_coverage": 0.625,
+        "total_known_anchors_found": 10,
+        "total_known_anchors": 18
+      }
+    }
+  },
+  "uniform_random_reference": {
+    "catalogue": {
+      "expected_complete_tasks": 0.00013706245535945692,
+      "mean_known_anchor_coverage": 0.007797270955165692
+    },
+    "named_songs": {
+      "expected_complete_tasks": 1.8906926406926408,
+      "mean_known_anchor_coverage": 0.5487928737928738
+    }
+  },
+  "tasks": [
+    {
+      "encoder": "small",
+      "task_id": "R01",
+      "named_candidate_blocks": 11,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2013T01B004",
+            "Q2017T06B009",
+            "Q2023T06B005",
+            "Q2013T01B002"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 23
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2023T06B005",
+            "Q2023T06B001",
+            "Q2023T06B003",
+            "Q2023T06B004"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 23
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2002T14B002",
+            "Q2023T06B005",
+            "Q2023T06B001",
+            "Q2023T06B003"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 23
+        }
+      }
+    },
+    {
+      "encoder": "small",
+      "task_id": "R02",
+      "named_candidate_blocks": 16,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2007T03B004",
+            "Q2007T03B005",
+            "Q2007T03B007"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2007T03B004",
+            "Q2007T03B005",
+            "Q2007T03B007"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2023T05B002",
+            "Q2007T03B004",
+            "Q2007T03B005"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "small",
+      "task_id": "R03",
+      "named_candidate_blocks": 13,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2017T09B001",
+            "Q2017T04B001",
+            "Q2023T10B004",
+            "Q2023T01B004"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2017T04B001",
+            "Q2000T08B003",
+            "Q2000T08B001",
+            "Q2017T04B003"
+          ],
+          "known_anchors_found": 3,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2000T08B003",
+            "Q2017T04B001",
+            "Q2000T08B001",
+            "Q2017T04B003"
+          ],
+          "known_anchors_found": 3,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "small",
+      "task_id": "R04",
+      "named_candidate_blocks": 4,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2023T08B001",
+            "Q2007T03B007",
+            "Q2007T03B006",
+            "Q2023T09B001"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2000T01B001",
+            "Q2000T01B004",
+            "Q2000T01B002",
+            "Q2000T01B003"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2000T01B001",
+            "Q2000T01B004",
+            "Q2000T01B002",
+            "Q2000T01B003"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "small",
+      "task_id": "R05",
+      "named_candidate_blocks": 5,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2017T08B005",
+            "Q2013T03B002",
+            "Q2013T02B003",
+            "Q2013T09B003"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2013T02B003",
+            "Q2013T02B004",
+            "Q2013T02B002",
+            "Q2013T02B005"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 20
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2013T02B003",
+            "Q2013T02B004",
+            "Q2013T02B002",
+            "Q2013T02B005"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 20
+        }
+      }
+    },
+    {
+      "encoder": "small",
+      "task_id": "R06",
+      "named_candidate_blocks": 7,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2007T01B003",
+            "Q2023T03B004",
+            "Q2013T02B003",
+            "Q2023T05B002"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 23
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2023T05B002",
+            "Q2023T05B007",
+            "Q2023T05B005",
+            "Q2023T05B003"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2023T05B002",
+            "Q2023T05B007",
+            "Q2023T05B005",
+            "Q2023T05B003"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "large",
+      "task_id": "R01",
+      "named_candidate_blocks": 11,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2023T06B003",
+            "Q2013T01B002",
+            "Q2005T10B003",
+            "Q2005T10B004"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2023T06B003",
+            "Q2023T06B005",
+            "Q2023T06B004",
+            "Q2023T06B001"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 23
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2002T14B002",
+            "Q2023T06B003",
+            "Q2023T06B005",
+            "Q2023T06B004"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 23
+        }
+      }
+    },
+    {
+      "encoder": "large",
+      "task_id": "R02",
+      "named_candidate_blocks": 16,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2007T03B007",
+            "Q2007T03B001",
+            "Q2023T05B002"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2007T03B007",
+            "Q2007T03B001",
+            "Q2023T05B002"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2023T05B002",
+            "Q2007T03B007",
+            "Q2007T03B001"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "large",
+      "task_id": "R03",
+      "named_candidate_blocks": 13,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2017T04B001",
+            "Q2002T13B004",
+            "Q2023T10B004",
+            "Q2002T14B002"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2017T04B001",
+            "Q2017T04B003",
+            "Q2000T08B003",
+            "Q2017T04B009"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2000T08B003",
+            "Q2017T04B001",
+            "Q2017T04B003",
+            "Q2017T04B009"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 4,
+          "complete": false,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "large",
+      "task_id": "R04",
+      "named_candidate_blocks": 4,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2007T03B006",
+            "Q2007T05B003",
+            "Q2005T02B002",
+            "Q2023T08B001"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2000T01B002",
+            "Q2000T01B003",
+            "Q2000T01B001",
+            "Q2000T01B004"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2000T01B002",
+            "Q2000T01B003",
+            "Q2000T01B001",
+            "Q2000T01B004"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 24
+        }
+      }
+    },
+    {
+      "encoder": "large",
+      "task_id": "R05",
+      "named_candidate_blocks": 5,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2013T02B003",
+            "Q2013T01B005",
+            "Q2013T10B002",
+            "Q2005T05B001"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 19
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2013T02B003",
+            "Q2013T02B005",
+            "Q2013T02B004",
+            "Q2013T02B002"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 20
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2013T02B003",
+            "Q2013T02B005",
+            "Q2013T02B004",
+            "Q2013T02B002"
+          ],
+          "known_anchors_found": 2,
+          "known_anchors_total": 2,
+          "complete": true,
+          "lines": 20
+        }
+      }
+    },
+    {
+      "encoder": "large",
+      "task_id": "R06",
+      "named_candidate_blocks": 7,
+      "policies": {
+        "catalogue_top4": {
+          "block_ids": [
+            "Q2007T01B003",
+            "Q2013T10B004",
+            "Q2013T02B003",
+            "Q2023T03B004"
+          ],
+          "known_anchors_found": 0,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 22
+        },
+        "named_songs_top4": {
+          "block_ids": [
+            "Q2023T05B002",
+            "Q2023T05B003",
+            "Q2023T05B001",
+            "Q2023T05B006"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        },
+        "named_songs_quota_top4": {
+          "block_ids": [
+            "Q2023T05B002",
+            "Q2023T05B003",
+            "Q2023T05B001",
+            "Q2023T05B006"
+          ],
+          "known_anchors_found": 1,
+          "known_anchors_total": 2,
+          "complete": false,
+          "lines": 24
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1902 @@
+{
+  "schema_version": "1.0",
+  "cutoff": "2026-10-26",
+  "selection": "purposive_theory_driven_close_reading_not_random_or_prevalence_estimate",
+  "selection_timing": "after_corpus_acquisition_before_inspecting_embeddings_and_global_reader_results; early_reader_checks_read_during_audit",
+  "author": "independent_narrative_audit_agent",
+  "no_full_lyrics": true,
+  "cases": [
+    {
+      "case_id": "C01",
+      "song_ids": [
+        "Q2000T01"
+      ],
+      "title": "Feel Good Hit Of The Summer",
+      "year": 2000,
+      "kind": "repetition_without_completed_plot",
+      "selection_reason": "Control negativo de cambio narrativo en un tema léxicamente muy reconocible.",
+      "claim_es": "El texto enumera sustancias y vuelve al inventario. No declara quién las usa, con qué intención ni qué le sucede después. Su forma puede sugerir saturación; no contiene una secuencia comprobada de adicción.",
+      "evidence": [
+        {
+          "song_id": "Q2000T01",
+          "line_start": 1,
+          "line_end": 4,
+          "line_ids": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003",
+            "Q2000T01L004"
+          ],
+          "paraphrase_es": "Inventario nominal reiterado.",
+          "realization": "enumeration",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2000T01",
+          "line_start": 11,
+          "line_end": 20,
+          "line_ids": [
+            "Q2000T01L011",
+            "Q2000T01L012",
+            "Q2000T01L013",
+            "Q2000T01L014",
+            "Q2000T01L015",
+            "Q2000T01L016",
+            "Q2000T01L018",
+            "Q2000T01L019",
+            "Q2000T01L020"
+          ],
+          "paraphrase_es": "Regresa la misma combinación de inventario y término aislado.",
+          "realization": "repetition",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2000T01",
+          "line_start": 22,
+          "line_end": 29,
+          "line_ids": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025",
+            "Q2000T01L026",
+            "Q2000T01L027",
+            "Q2000T01L029"
+          ],
+          "paraphrase_es": "La enumeración reaparece y se interrumpe al final.",
+          "realization": "repetition",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "La insistencia puede funcionar como compulsión formal o parodia publicitaria, aun sin biografía de un consumidor.",
+      "not_supported_es": "No se demuestra consumo individual, intoxicación progresiva, dependencia clínica ni decadencia moral.",
+      "phases": [
+        {
+          "label_es": "Enumeración",
+          "evidence": [
+            "Q2000T01L001"
+          ],
+          "kind": "inventory"
+        },
+        {
+          "label_es": "Retorno del inventario",
+          "evidence": [
+            "Q2000T01L011"
+          ],
+          "kind": "recurrence"
+        },
+        {
+          "label_es": "Persistencia sin desenlace",
+          "evidence": [
+            "Q2000T01L029"
+          ],
+          "kind": "maintained_discourse"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/592403",
+      "corpus_sha256": "532f23642ce02692c8a46b82cf96632b9d6c610d3d987ad80ac32967ec3665e6",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C02",
+      "song_ids": [
+        "Q2000T08"
+      ],
+      "title": "In The Fade",
+      "year": 2000,
+      "kind": "unrealized_agency_and_early_vulnerability",
+      "selection_reason": "Contraejemplo anterior a la supuesta llegada tardía de introspección o aceptación de mortalidad.",
+      "claim_es": "En 2000 ya se articulan precariedad, deseo de cercanía y finitud. La partida anunciada para el día siguiente convive con incapacidad de irse y con un quedarse condicional. El estribillo no acredita que el conflicto haya sido resuelto.",
+      "evidence": [
+        {
+          "song_id": "Q2000T08",
+          "line_start": 1,
+          "line_end": 4,
+          "line_ids": [
+            "Q2000T08L001",
+            "Q2000T08L002",
+            "Q2000T08L003",
+            "Q2000T08L004"
+          ],
+          "paraphrase_es": "Entorno deteriorado, salida futura e imposibilidad afectiva.",
+          "realization": "future_intention_and_present_incapacity",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2000T08",
+          "line_start": 6,
+          "line_end": 9,
+          "line_ids": [
+            "Q2000T08L006",
+            "Q2000T08L007",
+            "Q2000T08L008",
+            "Q2000T08L009"
+          ],
+          "paraphrase_es": "Exhortación vital junto a deseo de intimidad y falta de salvación.",
+          "realization": "exhortation_and_desire",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2000T08",
+          "line_start": 16,
+          "line_end": 19,
+          "line_ids": [
+            "Q2000T08L016",
+            "Q2000T08L017",
+            "Q2000T08L018",
+            "Q2000T08L019"
+          ],
+          "paraphrase_es": "Entumecimiento y contraste entre no poder irse y no poder quedarse.",
+          "realization": "reported_incapacity_and_counterfactual",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2000T08",
+          "line_start": 21,
+          "line_end": 29,
+          "line_ids": [
+            "Q2000T08L021",
+            "Q2000T08L022",
+            "Q2000T08L023",
+            "Q2000T08L024",
+            "Q2000T08L026",
+            "Q2000T08L027",
+            "Q2000T08L028",
+            "Q2000T08L029"
+          ],
+          "paraphrase_es": "Retorno de la postura frente a la finitud.",
+          "realization": "reaffirmation",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "Puede ser un modo de sostenerse verbalmente ante el dolor, no una aceptación serena. El texto no obliga a una única lectura de resignación o alivio.",
+      "not_supported_es": "No hay partida realizada ni superación completa. La presencia temprana de estas ideas no prueba que su frecuencia sea constante en todo el catálogo.",
+      "phases": [
+        {
+          "label_es": "Anuncia salir",
+          "evidence": [
+            "Q2000T08L002"
+          ],
+          "kind": "future_intention"
+        },
+        {
+          "label_es": "No logra salir; quedarse también es condicional",
+          "evidence": [
+            "Q2000T08L016",
+            "Q2000T08L019"
+          ],
+          "kind": "frustrated_agency"
+        },
+        {
+          "label_es": "Reitera cómo vivir ante el límite",
+          "evidence": [
+            "Q2000T08L024"
+          ],
+          "kind": "reaffirmation"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/592509",
+      "corpus_sha256": "8cbd4efc61d0ee4c9e9f0e24e7aa41ef8751b4d3fe38de617751e4a33e473af1",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C03",
+      "song_ids": [
+        "Q1998T09"
+      ],
+      "title": "You Can't Quit Me Baby",
+      "year": 1998,
+      "kind": "coexisting_idealization_and_threat",
+      "selection_reason": "Evitar que una variación de sentimiento se convierta automáticamente en aprendizaje.",
+      "claim_es": "La invasión y el daño se reportan; ser notado se desea; el cierre alterna idealización y encuentro infernal futuro. Es una coexistencia tensa de valoración y amenaza, sin arrepentimiento explícito.",
+      "evidence": [
+        {
+          "song_id": "Q1998T09",
+          "line_start": 1,
+          "line_end": 3,
+          "line_ids": [
+            "Q1998T09L001",
+            "Q1998T09L002",
+            "Q1998T09L003"
+          ],
+          "paraphrase_es": "Apertura dubitativa seguida de una intrusión relatada.",
+          "realization": "reported_action",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q1998T09",
+          "line_start": 6,
+          "line_end": 10,
+          "line_ids": [
+            "Q1998T09L006",
+            "Q1998T09L007",
+            "Q1998T09L008",
+            "Q1998T09L009",
+            "Q1998T09L010"
+          ],
+          "paraphrase_es": "Daño relatado y propósito de que el otro perciba la ausencia.",
+          "realization": "reported_action_plus_desired_effect",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q1998T09",
+          "line_start": 13,
+          "line_end": 20,
+          "line_ids": [
+            "Q1998T09L013",
+            "Q1998T09L014",
+            "Q1998T09L015",
+            "Q1998T09L016",
+            "Q1998T09L017",
+            "Q1998T09L018",
+            "Q1998T09L019",
+            "Q1998T09L020"
+          ],
+          "paraphrase_es": "Alternancia de exaltación del otro y futuro amenazante.",
+          "realization": "repeated_valuation_and_projected_encounter",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "La escena puede ser una persona provocadora o una fantasía; el texto no documenta un suceso biográfico. La promesa infernal también admite una lectura de ambivalencia más que venganza literal.",
+      "not_supported_es": "No se acredita voz independiente del destinatario, separación consumada ni transformación moral del hablante.",
+      "phases": [
+        {
+          "label_es": "Transgresión relatada",
+          "evidence": [
+            "Q1998T09L002"
+          ],
+          "kind": "reported_action"
+        },
+        {
+          "label_es": "Quiere producir reconocimiento",
+          "evidence": [
+            "Q1998T09L010"
+          ],
+          "kind": "desire"
+        },
+        {
+          "label_es": "Idealiza y amenaza en alternancia",
+          "evidence": [
+            "Q1998T09L013",
+            "Q1998T09L014"
+          ],
+          "kind": "juxtaposition"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/18196489",
+      "corpus_sha256": "efec29ee34c67c36c2ea84a69763fc97a5a77cec78ed0df12459f307ad8cbd0b",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C04",
+      "song_ids": [
+        "Q2002T14"
+      ],
+      "title": "Mosquito Song",
+      "year": 2002,
+      "kind": "scope_expansion_not_necessarily_event",
+      "selection_reason": "Buscar un motivo existencial temprano que impida atribuir la mortalidad solo a los discos recientes.",
+      "claim_es": "La imaginería de depredación pasa del cuerpo expuesto a una condición alimentaria compartida y al retorno a gusanos y árboles. Cambia el alcance del enunciado; no se relata necesariamente que un personaje sea devorado durante la canción.",
+      "evidence": [
+        {
+          "song_id": "Q2002T14",
+          "line_start": 1,
+          "line_end": 4,
+          "line_ids": [
+            "Q2002T14L001",
+            "Q2002T14L002",
+            "Q2002T14L003",
+            "Q2002T14L004"
+          ],
+          "paraphrase_es": "Un cuerpo queda expuesto a la extracción y al abandono.",
+          "realization": "descriptive_situation",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2002T14",
+          "line_start": 20,
+          "line_end": 27,
+          "line_ids": [
+            "Q2002T14L020",
+            "Q2002T14L021",
+            "Q2002T14L022",
+            "Q2002T14L024",
+            "Q2002T14L025",
+            "Q2002T14L026",
+            "Q2002T14L027"
+          ],
+          "paraphrase_es": "La preparación de alimento desemboca en una generalización que incluye a todos.",
+          "realization": "scope_generalization",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2002T14",
+          "line_start": 34,
+          "line_end": 41,
+          "line_ids": [
+            "Q2002T14L034",
+            "Q2002T14L035",
+            "Q2002T14L036",
+            "Q2002T14L037",
+            "Q2002T14L039",
+            "Q2002T14L040",
+            "Q2002T14L041"
+          ],
+          "paraphrase_es": "El final vuelve sobre la condición común y la continuidad material con el entorno.",
+          "realization": "generalization_and_reaffirmation",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "Puede leerse como cuento macabro y voz depredadora, no como aceptación consoladora de un ciclo natural. El cambio de alcance no decide si hay serenidad, amenaza o humor negro.",
+      "not_supported_es": "No se demuestra una conversión del narrador ni una muerte ocurrida en secuencia. Tampoco que este tema sea exclusivo de 2002.",
+      "phases": [
+        {
+          "label_es": "Vulnerabilidad de un cuerpo",
+          "evidence": [
+            "Q2002T14L002"
+          ],
+          "kind": "situation"
+        },
+        {
+          "label_es": "Todos entran en el campo de lo comestible",
+          "evidence": [
+            "Q2002T14L026"
+          ],
+          "kind": "scope_expansion"
+        },
+        {
+          "label_es": "Retorno material compartido",
+          "evidence": [
+            "Q2002T14L036"
+          ],
+          "kind": "generalization"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/592607",
+      "corpus_sha256": "03cb991e4745e7293048cc5c16368b36b7608b7d403dbc8494d7f9927e8531cc",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C05",
+      "song_ids": [
+        "Q2007T09"
+      ],
+      "title": "Suture Up Your Future",
+      "year": 2007,
+      "kind": "repair_intention_with_reported_reassessment",
+      "selection_reason": "Distinguir intención, actos ya declarados y cambio de valoración.",
+      "claim_es": "La imagen de suturar el futuro anuncia un proyecto, pero el cuerpo de la letra no es solo promesa: reporta desgaste y abandono de cargas, contrapone fingir con enfrentar lo real y reconoce entregar afecto a lo que lo destruye. El retorno del proyecto no certifica recuperación terminada.",
+      "evidence": [
+        {
+          "song_id": "Q2007T09",
+          "line_start": 1,
+          "line_end": 5,
+          "line_ids": [
+            "Q2007T09L001",
+            "Q2007T09L002",
+            "Q2007T09L003",
+            "Q2007T09L004",
+            "Q2007T09L005"
+          ],
+          "paraphrase_es": "Proyecto de reparación frente a deterioro y cargas enterradas.",
+          "realization": "future_intention_and_reported_burden",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2007T09",
+          "line_start": 19,
+          "line_end": 24,
+          "line_ids": [
+            "Q2007T09L019",
+            "Q2007T09L020",
+            "Q2007T09L021",
+            "Q2007T09L022",
+            "Q2007T09L023",
+            "Q2007T09L024"
+          ],
+          "paraphrase_es": "Se contrapone fingimiento intolerable con dolor que se quiere real y una decisión de enfrentarlo.",
+          "realization": "present_revaluation_and_intention",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2007T09",
+          "line_start": 26,
+          "line_end": 31,
+          "line_ids": [
+            "Q2007T09L026",
+            "Q2007T09L027",
+            "Q2007T09L028",
+            "Q2007T09L029",
+            "Q2007T09L030",
+            "Q2007T09L031"
+          ],
+          "paraphrase_es": "Revisión de una inversión afectiva dañina y regreso al proyecto de reparación.",
+          "realization": "retrospective_reassessment_and_recurrence",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "La sutura y el entierro pueden ser otra estrategia de borrar o cerrar el dolor, no una integración saludable del pasado.",
+      "not_supported_es": "No se acredita curación, abstinencia, terapia ni desenlace biográfico. Tampoco sería correcto llamarla ausencia total de cambio solo porque el futuro sigue abierto.",
+      "phases": [
+        {
+          "label_es": "Proyecta reparar",
+          "evidence": [
+            "Q2007T09L001"
+          ],
+          "kind": "future_intention"
+        },
+        {
+          "label_es": "Contrasta fingir con enfrentar",
+          "evidence": [
+            "Q2007T09L019",
+            "Q2007T09L022"
+          ],
+          "kind": "revaluation"
+        },
+        {
+          "label_es": "Vuelve al proyecto tras reconocer daño",
+          "evidence": [
+            "Q2007T09L029",
+            "Q2007T09L030",
+            "Q2007T09L031"
+          ],
+          "kind": "qualified_recurrence"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/592776",
+      "corpus_sha256": "2f86f6a9043974221d85fc6bb82cbec62f53c7f62c840168eb50397364bc9ab6",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C06",
+      "song_ids": [
+        "Q2007T03"
+      ],
+      "title": "I'm Designer",
+      "year": 2007,
+      "kind": "commodified_identity_and_unresolved_refusal",
+      "selection_reason": "Caso intermedio emparejable con Made to Parade sin afirmar que la crítica del éxito nace en 2023.",
+      "claim_es": "La identidad se ofrece como mercancía y falsificación de sí, mientras se insiste en algo que no puede poseerse. Negación de la compra y lenguaje de venta coexisten. La contradicción es constitutiva de la sátira, no una fase resuelta al final.",
+      "evidence": [
+        {
+          "song_id": "Q2007T03",
+          "line_start": 1,
+          "line_end": 16,
+          "line_ids": [
+            "Q2007T03L001",
+            "Q2007T03L002",
+            "Q2007T03L003",
+            "Q2007T03L004",
+            "Q2007T03L006",
+            "Q2007T03L007",
+            "Q2007T03L008",
+            "Q2007T03L010",
+            "Q2007T03L011",
+            "Q2007T03L012",
+            "Q2007T03L013",
+            "Q2007T03L015",
+            "Q2007T03L016"
+          ],
+          "paraphrase_es": "Éxito, fama, venta y negociación de la propia identidad.",
+          "realization": "satirical_assertions",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2007T03",
+          "line_start": 19,
+          "line_end": 28,
+          "line_ids": [
+            "Q2007T03L019",
+            "Q2007T03L020",
+            "Q2007T03L021",
+            "Q2007T03L022",
+            "Q2007T03L024",
+            "Q2007T03L025",
+            "Q2007T03L026",
+            "Q2007T03L027",
+            "Q2007T03L028"
+          ],
+          "paraphrase_es": "Falsificación de sí junto a negación de la propiedad total.",
+          "realization": "juxtaposed_positions",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2007T03",
+          "line_start": 37,
+          "line_end": 46,
+          "line_ids": [
+            "Q2007T03L037",
+            "Q2007T03L038",
+            "Q2007T03L039",
+            "Q2007T03L040",
+            "Q2007T03L042",
+            "Q2007T03L043",
+            "Q2007T03L044",
+            "Q2007T03L046"
+          ],
+          "paraphrase_es": "La supuesta incorruptibilidad se interpreta como precio insuficiente; venderse amenaza con fragmentar el yo.",
+          "realization": "satirical_revaluation",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2007T03",
+          "line_start": 50,
+          "line_end": 64,
+          "line_ids": [
+            "Q2007T03L050",
+            "Q2007T03L051",
+            "Q2007T03L052",
+            "Q2007T03L053",
+            "Q2007T03L055",
+            "Q2007T03L056",
+            "Q2007T03L057",
+            "Q2007T03L058",
+            "Q2007T03L060",
+            "Q2007T03L061",
+            "Q2007T03L062",
+            "Q2007T03L063",
+            "Q2007T03L064"
+          ],
+          "paraphrase_es": "El proyecto de oponerse al poder se reformula como intimidad vendible; vuelve la negación de posesión.",
+          "realization": "retrospective_contrast_and_reaffirmation",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "La voz puede ser una máscara que parodia una generación; no una confesión literal del autor. El rechazo de propiedad podría ser genuino, pero la letra lo mantiene dentro del mercado del que se burla.",
+      "not_supported_es": "No se prueba independencia conseguida ni una voz ajena autónoma solo por alternar primera y segunda persona.",
+      "phases": [
+        {
+          "label_es": "Yo puesto en venta",
+          "evidence": [
+            "Q2007T03L001",
+            "Q2007T03L010"
+          ],
+          "kind": "position"
+        },
+        {
+          "label_es": "Niega ser poseíble mientras negocia",
+          "evidence": [
+            "Q2007T03L020",
+            "Q2007T03L024"
+          ],
+          "kind": "contradictory_juxtaposition"
+        },
+        {
+          "label_es": "La negación retorna sin salida acreditada",
+          "evidence": [
+            "Q2007T03L061",
+            "Q2007T03L063"
+          ],
+          "kind": "reaffirmation"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/20320345",
+      "corpus_sha256": "db142becff6d353ab0a02e53964159c98d9a3e9ed12aa1530d9229508a21600e",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C07",
+      "song_ids": [
+        "Q2013T02"
+      ],
+      "title": "I Sat by the Ocean",
+      "year": 2013,
+      "kind": "metaphorical_relation_revalued",
+      "selection_reason": "Retorno verbal cuya relación cambia sin exigir un desenlace físico.",
+      "claim_es": "El intento pasado de borrar al otro no evita la dificultad de enfrentarlo. La expectativa de exclusividad se compara con la soledad efectiva. Al final, las naves antes distantes pasan a colisión metafórica: aumenta el conflicto, no queda probada una reconciliación ni un choque literal.",
+      "evidence": [
+        {
+          "song_id": "Q2013T02",
+          "line_start": 1,
+          "line_end": 3,
+          "line_ids": [
+            "Q2013T02L001",
+            "Q2013T02L002",
+            "Q2013T02L003"
+          ],
+          "paraphrase_es": "Acto para borrar al otro y fracaso de enfrentarlo.",
+          "realization": "reported_action_with_failed_goal",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2013T02",
+          "line_start": 9,
+          "line_end": 12,
+          "line_ids": [
+            "Q2013T02L009",
+            "Q2013T02L010",
+            "Q2013T02L011",
+            "Q2013T02L012"
+          ],
+          "paraphrase_es": "Expectativa imaginada de exclusividad frente a soledad; distancia como tránsito nocturno.",
+          "realization": "expectation_outcome_contrast_and_metaphor",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2013T02",
+          "line_start": 15,
+          "line_end": 17,
+          "line_ids": [
+            "Q2013T02L015",
+            "Q2013T02L016",
+            "Q2013T02L017"
+          ],
+          "paraphrase_es": "Aparece una recomendación atribuida a otra voz.",
+          "realization": "reported_speech",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2013T02",
+          "line_start": 27,
+          "line_end": 32,
+          "line_ids": [
+            "Q2013T02L027",
+            "Q2013T02L028",
+            "Q2013T02L029",
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "paraphrase_es": "La imagen de tránsito regresa transformada en colisión.",
+          "realization": "metaphorical_revaluation",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "El cierre puede señalar un encuentro inevitable o la destrucción del vínculo. El referente de la voz que aconseja no queda identificado de forma segura.",
+      "not_supported_es": "No se acredita encuentro físico, relación nueva consumada ni recuperación. El desplazamiento metafórico es una lectura de relación, no una medición de sentimiento.",
+      "phases": [
+        {
+          "label_es": "Intenta borrar, no logra enfrentar",
+          "evidence": [
+            "Q2013T02L002",
+            "Q2013T02L003"
+          ],
+          "kind": "goal_failure"
+        },
+        {
+          "label_es": "Distancia bajo una expectativa rota",
+          "evidence": [
+            "Q2013T02L009",
+            "Q2013T02L010",
+            "Q2013T02L012"
+          ],
+          "kind": "contrast"
+        },
+        {
+          "label_es": "La misma imagen intensifica el conflicto",
+          "evidence": [
+            "Q2013T02L027",
+            "Q2013T02L032"
+          ],
+          "kind": "metaphorical_revaluation"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/20352665",
+      "corpus_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C08",
+      "song_ids": [
+        "Q2013T08"
+      ],
+      "title": "Smooth Sailing",
+      "year": 2013,
+      "kind": "swagger_as_counterexample",
+      "selection_reason": "No permitir que los casos vulnerables de 2013 representen por sí solos el disco entero.",
+      "claim_es": "La voz afirma avance, autonomía y daño por hacer; declara que domina al otro y exige conducta. El estribillo de navegación fácil se sostiene junto a colisión, cicatrices y riesgo. Esa fricción permite ironía, pero no una aceptación humilde obligatoria.",
+      "evidence": [
+        {
+          "song_id": "Q2013T08",
+          "line_start": 1,
+          "line_end": 10,
+          "line_ids": [
+            "Q2013T08L001",
+            "Q2013T08L002",
+            "Q2013T08L003",
+            "Q2013T08L004",
+            "Q2013T08L005",
+            "Q2013T08L006",
+            "Q2013T08L007",
+            "Q2013T08L008",
+            "Q2013T08L009",
+            "Q2013T08L010"
+          ],
+          "paraphrase_es": "Movimiento irreversible, destrucción de puentes y confianza proclamada.",
+          "realization": "asserted_agency",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2013T08",
+          "line_start": 15,
+          "line_end": 24,
+          "line_ids": [
+            "Q2013T08L015",
+            "Q2013T08L016",
+            "Q2013T08L017",
+            "Q2013T08L018",
+            "Q2013T08L019",
+            "Q2013T08L020",
+            "Q2013T08L021",
+            "Q2013T08L022",
+            "Q2013T08L023",
+            "Q2013T08L024"
+          ],
+          "paraphrase_es": "El miedo se describe como mecanismo de dominio y se anuncia daño por realizar.",
+          "realization": "generalization_and_future_intention",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2013T08",
+          "line_start": 33,
+          "line_end": 45,
+          "line_ids": [
+            "Q2013T08L033",
+            "Q2013T08L034",
+            "Q2013T08L035",
+            "Q2013T08L036",
+            "Q2013T08L037",
+            "Q2013T08L038",
+            "Q2013T08L039",
+            "Q2013T08L040",
+            "Q2013T08L041",
+            "Q2013T08L042",
+            "Q2013T08L043",
+            "Q2013T08L044",
+            "Q2013T08L045"
+          ],
+          "paraphrase_es": "Control sobre otro y riesgo propio conviven con promesa de facilidad.",
+          "realization": "assertion_and_promise",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2013T08",
+          "line_start": 47,
+          "line_end": 60,
+          "line_ids": [
+            "Q2013T08L047",
+            "Q2013T08L048",
+            "Q2013T08L049",
+            "Q2013T08L050",
+            "Q2013T08L051",
+            "Q2013T08L052",
+            "Q2013T08L053",
+            "Q2013T08L054",
+            "Q2013T08L055",
+            "Q2013T08L056",
+            "Q2013T08L057",
+            "Q2013T08L058",
+            "Q2013T08L059",
+            "Q2013T08L060"
+          ],
+          "paraphrase_es": "Exigencia de obediencia y cierre imperativo.",
+          "realization": "speech_acts",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "La exageración y la contradicción pueden desautorizar al fanfarrón: una lectura irónica es plausible, pero necesita argumento y no borra su postura representada.",
+      "not_supported_es": "No se prueba éxito de dominio, avance realizado hasta la meta ni psicología del cantante. Es un contraejemplo dentro de 2013, no un resumen de ese álbum.",
+      "phases": [
+        {
+          "label_es": "Proclama autonomía",
+          "evidence": [
+            "Q2013T08L003",
+            "Q2013T08L005"
+          ],
+          "kind": "assertion"
+        },
+        {
+          "label_es": "Anuncia daño y se expone al riesgo",
+          "evidence": [
+            "Q2013T08L023",
+            "Q2013T08L040"
+          ],
+          "kind": "intention"
+        },
+        {
+          "label_es": "Reitera facilidad y ordena",
+          "evidence": [
+            "Q2013T08L042",
+            "Q2013T08L047"
+          ],
+          "kind": "reaffirmation_and_command"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/817180",
+      "corpus_sha256": "394138dd5be38fd4f9c1566455112ef4337b24ad38d9653622fdd7544245bdb1",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C09",
+      "song_ids": [
+        "Q2017T04"
+      ],
+      "title": "Fortress",
+      "year": 2017,
+      "kind": "limited_protection_and_conditional_hospitality",
+      "selection_reason": "Caso de cambio relacional que no equivale a rescate externo consumado.",
+      "claim_es": "La fortaleza comienza como encierro afectivo del destinatario; después se ofrece la propia como refugio. Entre ambas apariciones, la voz reconoce no conocerse bien y haber estado sola. La confesión limita la autoridad protectora, y la oferta modifica el acto de habla; nadie ha sido rescatado dentro de un desenlace narrado.",
+      "evidence": [
+        {
+          "song_id": "Q2017T04",
+          "line_start": 1,
+          "line_end": 8,
+          "line_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003",
+            "Q2017T04L004",
+            "Q2017T04L005",
+            "Q2017T04L006",
+            "Q2017T04L007",
+            "Q2017T04L008"
+          ],
+          "paraphrase_es": "La defensa del corazón se presenta como encierro y miedo.",
+          "realization": "description_and_exhortation",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2017T04",
+          "line_start": 17,
+          "line_end": 24,
+          "line_ids": [
+            "Q2017T04L017",
+            "Q2017T04L018",
+            "Q2017T04L019",
+            "Q2017T04L020",
+            "Q2017T04L021",
+            "Q2017T04L022",
+            "Q2017T04L023",
+            "Q2017T04L024"
+          ],
+          "paraphrase_es": "El consejo incorpora desconocimiento propio, deseo de no fallar y soledad pasada.",
+          "realization": "self_qualification_and_reported_experience",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2017T04",
+          "line_start": 31,
+          "line_end": 40,
+          "line_ids": [
+            "Q2017T04L031",
+            "Q2017T04L032",
+            "Q2017T04L033",
+            "Q2017T04L034",
+            "Q2017T04L035",
+            "Q2017T04L036",
+            "Q2017T04L037",
+            "Q2017T04L038",
+            "Q2017T04L039",
+            "Q2017T04L040"
+          ],
+          "paraphrase_es": "La fortaleza del otro puede caer; la propia se ofrece como lugar al que acudir.",
+          "realization": "conditional_offer",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2017T04",
+          "line_start": 47,
+          "line_end": 54,
+          "line_ids": [
+            "Q2017T04L047",
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052",
+            "Q2017T04L053",
+            "Q2017T04L054"
+          ],
+          "paraphrase_es": "El cierre reitera posibilidad de entrada y acompañamiento.",
+          "realization": "offer_and_invitation",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "El consejo también impone una norma de resiliencia y una soledad inevitable: la protección ofrecida no elimina una tensión entre estar a disposición y atravesar el dolor por cuenta propia.",
+      "not_supported_es": "No hay rescate consumado, curación del destinatario ni identificación autorizada de este con un familiar del cantante. Tampoco se demuestra igualdad plena entre las posiciones.",
+      "phases": [
+        {
+          "label_es": "Fortaleza como defensa que aísla",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002"
+          ],
+          "kind": "valuation"
+        },
+        {
+          "label_es": "El protector reconoce sus límites",
+          "evidence": [
+            "Q2017T04L017",
+            "Q2017T04L018",
+            "Q2017T04L020"
+          ],
+          "kind": "qualification"
+        },
+        {
+          "label_es": "Fortaleza propia como refugio ofrecido",
+          "evidence": [
+            "Q2017T04L031",
+            "Q2017T04L032",
+            "Q2017T04L038"
+          ],
+          "kind": "conditional_offer"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/794692",
+      "corpus_sha256": "359c2182cbf1112042a8c40732595b853ca0dab3f2f04b6fcef2637b624dbde6",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C10",
+      "song_ids": [
+        "Q2023T06"
+      ],
+      "title": "Carnavoyeur",
+      "year": 2023,
+      "kind": "mortality_reframed_as_limited_agency",
+      "selection_reason": "Emparejar mortalidad reciente con su antecedente de 2002 y conservar ambivalencia.",
+      "claim_es": "Frente a aferrarse desesperadamente, la letra plantea un margen de acción limitado y una respuesta de disfrute. La mortalidad individual se inscribe luego en una continuidad de vida. Es cambio de marco y valoración; no prueba que el miedo haya desaparecido o que la muerte personal ocurra en secuencia.",
+      "evidence": [
+        {
+          "song_id": "Q2023T06",
+          "line_start": 6,
+          "line_end": 14,
+          "line_ids": [
+            "Q2023T06L006",
+            "Q2023T06L007",
+            "Q2023T06L008",
+            "Q2023T06L009",
+            "Q2023T06L010",
+            "Q2023T06L012",
+            "Q2023T06L013",
+            "Q2023T06L014"
+          ],
+          "paraphrase_es": "Aferramiento, vuelo y limitación de control con una respuesta afirmada.",
+          "realization": "metaphorical_framing_and_asserted_response",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2023T06",
+          "line_start": 16,
+          "line_end": 24,
+          "line_ids": [
+            "Q2023T06L016",
+            "Q2023T06L017",
+            "Q2023T06L018",
+            "Q2023T06L020",
+            "Q2023T06L021",
+            "Q2023T06L022",
+            "Q2023T06L023",
+            "Q2023T06L024"
+          ],
+          "paraphrase_es": "Tiempo escaso, mortalidad común y respuesta reiterada ante la falta de control.",
+          "realization": "generalization_and_reaffirmation",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2023T06",
+          "line_start": 30,
+          "line_end": 36,
+          "line_ids": [
+            "Q2023T06L030",
+            "Q2023T06L031",
+            "Q2023T06L032",
+            "Q2023T06L033",
+            "Q2023T06L035",
+            "Q2023T06L036"
+          ],
+          "paraphrase_es": "Vida, muerte, caída y elevación se integran en un ciclo; habla una figura carroñera.",
+          "realization": "cyclic_generalization",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "El ave carroñera y la escasez de tiempo pueden conservar amenaza y cinismo dentro de la aparente serenidad. Continuidad de vida no significa inmortalidad personal.",
+      "not_supported_es": "No hay prueba de serenidad psicológica del autor ni de que la mortalidad sea un descubrimiento tardío. La lectura no depende de resolver un error accept/except en L013.",
+      "phases": [
+        {
+          "label_es": "Aferramiento desesperado",
+          "evidence": [
+            "Q2023T06L006",
+            "Q2023T06L007"
+          ],
+          "kind": "situation"
+        },
+        {
+          "label_es": "Límite de control y respuesta",
+          "evidence": [
+            "Q2023T06L012",
+            "Q2023T06L014"
+          ],
+          "kind": "revaluation"
+        },
+        {
+          "label_es": "Finitud individual dentro de continuidad",
+          "evidence": [
+            "Q2023T06L030",
+            "Q2023T06L033",
+            "Q2023T06L035"
+          ],
+          "kind": "scope_reframing"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/2482351",
+      "corpus_sha256": "4532b0bb3b4dcf9c7800d8b155a5d5da67d8cf095b60975a24fff0a2b2b0c183",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C11",
+      "song_ids": [
+        "Q2023T05"
+      ],
+      "title": "Made to Parade",
+      "year": 2023,
+      "kind": "success_revalued_and_reported_release",
+      "selection_reason": "Ejemplo exigente de transformación local contrastable con sátira mercantil de 2007.",
+      "claim_es": "El ascenso empieza como obediencia y renuncia; su recompensa se proyecta como dominio futuro caricaturesco. Más adelante la voz declara advertir el peso de sus cadenas al cortarse y resignifica los mejores años entregados a una empresa. Aquí se distinguen futuro satírico, liberación retrospectiva y experiencia de renovación; el éxito cambia de valor dentro de la canción.",
+      "evidence": [
+        {
+          "song_id": "Q2023T05",
+          "line_start": 1,
+          "line_end": 7,
+          "line_ids": [
+            "Q2023T05L001",
+            "Q2023T05L002",
+            "Q2023T05L003",
+            "Q2023T05L004",
+            "Q2023T05L005",
+            "Q2023T05L006",
+            "Q2023T05L007"
+          ],
+          "paraphrase_es": "El ascenso se prescribe como sumisión y orgullo tragado.",
+          "realization": "satirical_instructions",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2023T05",
+          "line_start": 16,
+          "line_end": 22,
+          "line_ids": [
+            "Q2023T05L016",
+            "Q2023T05L017",
+            "Q2023T05L018",
+            "Q2023T05L019",
+            "Q2023T05L020",
+            "Q2023T05L021",
+            "Q2023T05L022"
+          ],
+          "paraphrase_es": "Se proyecta un beneficiario elevado que disfruta del sacrificio ajeno.",
+          "realization": "satirical_future_not_realized_outcome",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2023T05",
+          "line_start": 25,
+          "line_end": 26,
+          "line_ids": [
+            "Q2023T05L025",
+            "Q2023T05L026"
+          ],
+          "paraphrase_es": "El peso de las cadenas se reconoce al declarar su ruptura.",
+          "realization": "reported_change_and_retrospective_recognition",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2023T05",
+          "line_start": 32,
+          "line_end": 36,
+          "line_ids": [
+            "Q2023T05L032",
+            "Q2023T05L033",
+            "Q2023T05L034",
+            "Q2023T05L035",
+            "Q2023T05L036"
+          ],
+          "paraphrase_es": "La promesa de ganar se reinterpreta como tiempo vital entregado.",
+          "realization": "revaluation",
+          "voice": "hablante no identificado con autor o cantante"
+        },
+        {
+          "song_id": "Q2023T05",
+          "line_start": 38,
+          "line_end": 45,
+          "line_ids": [
+            "Q2023T05L038",
+            "Q2023T05L039",
+            "Q2023T05L040",
+            "Q2023T05L041",
+            "Q2023T05L043",
+            "Q2023T05L044",
+            "Q2023T05L045"
+          ],
+          "paraphrase_es": "La voz expresa renovación y rechaza seguir un camino que la perdería.",
+          "realization": "reported_experience_and_counterfactual_refusal",
+          "voice": "hablante no identificado con autor o cantante"
+        }
+      ],
+      "counterreading_es": "La ruptura está declarada sin contar el proceso material de salida; la exaltación final puede ser una nueva autofiguración. El pasaje amoroso abre además otro criterio de valor que no queda reducido a una teoría laboral única.",
+      "not_supported_es": "No se demuestra que el autor haya abandonado una institución concreta, que todo el disco represente liberación ni que la sátira social sea una novedad del catálogo.",
+      "phases": [
+        {
+          "label_es": "Éxito como obediencia",
+          "evidence": [
+            "Q2023T05L001",
+            "Q2023T05L006"
+          ],
+          "kind": "norm"
+        },
+        {
+          "label_es": "Beneficio futuro satírico",
+          "evidence": [
+            "Q2023T05L016",
+            "Q2023T05L018",
+            "Q2023T05L019"
+          ],
+          "kind": "projected_reward"
+        },
+        {
+          "label_es": "Declara ruptura y revisión del precio",
+          "evidence": [
+            "Q2023T05L025",
+            "Q2023T05L033",
+            "Q2023T05L035"
+          ],
+          "kind": "reported_release_and_revaluation"
+        },
+        {
+          "label_es": "Se siente renovado; rechaza seguir",
+          "evidence": [
+            "Q2023T05L039",
+            "Q2023T05L045"
+          ],
+          "kind": "experience_and_refusal"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/2482392",
+      "corpus_sha256": "a5334a1261d94d8a05d875d58d2f7d9547244795116132b9dad155772db787ed",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    },
+    {
+      "case_id": "C12",
+      "song_ids": [
+        "Q2005T01"
+      ],
+      "title": "This Lullaby",
+      "year": 2005,
+      "kind": "waiting_and_retrospective_exposition",
+      "selection_reason": "Añadir el momento2005 con una voz grabada de Lanegan verificada y distinguir orden del discurso de cronología de los hechos.",
+      "claim_es": "Las preguntas por la persona ausente sostienen una espera. El abrazo permanece soñado; el cierre informa una partida anterior al comienzo de la propia canción. Esa revelación reencuadra el inicio, sin hacer que la partida ocurra al final ni que el regreso se cumpla.",
+      "evidence": [
+        {
+          "song_id": "Q2005T01",
+          "line_start": 1,
+          "line_end": 4,
+          "line_ids": [
+            "Q2005T01L001",
+            "Q2005T01L002",
+            "Q2005T01L003",
+            "Q2005T01L004"
+          ],
+          "paraphrase_es": "Se pregunta por la ausencia y se declara el efecto del vínculo.",
+          "realization": "questions_and_present_state",
+          "voice": "hablante no identificado; Mark Lanegan acreditado en Vocals no equivale a personaje"
+        },
+        {
+          "song_id": "Q2005T01",
+          "line_start": 8,
+          "line_end": 14,
+          "line_ids": [
+            "Q2005T01L008",
+            "Q2005T01L009",
+            "Q2005T01L011",
+            "Q2005T01L012",
+            "Q2005T01L013",
+            "Q2005T01L014"
+          ],
+          "paraphrase_es": "El regreso delimita una espera futura; esperanza y plegaria no convierten el abrazo soñado en encuentro.",
+          "realization": "future_boundary_desire_and_dream",
+          "voice": "hablante no identificado; Mark Lanegan acreditado en Vocals no equivale a personaje"
+        },
+        {
+          "song_id": "Q2005T01",
+          "line_start": 16,
+          "line_end": 18,
+          "line_ids": [
+            "Q2005T01L016",
+            "Q2005T01L017",
+            "Q2005T01L018"
+          ],
+          "paraphrase_es": "La duración subjetiva se expande; una partida retrospectiva sitúa el comienzo del lamento.",
+          "realization": "temporal_generalization_and_retrospective_report",
+          "voice": "hablante no identificado; Mark Lanegan acreditado en Vocals no equivale a personaje"
+        }
+      ],
+      "counterreading_es": "Puede ser un lamento por una pérdida irreversible, pero el texto no identifica muerte, ruptura definitiva ni localización real del destinatario.",
+      "not_supported_es": "No hay regreso consumado ni biografía de Lanegan u Homme. Tampoco una partida nueva que sucede después de las preguntas por aparecer en la última línea.",
+      "phases": [
+        {
+          "label_es": "Pregunta por quien falta",
+          "evidence": [
+            "Q2005T01L001",
+            "Q2005T01L004"
+          ],
+          "kind": "present_question_and_state"
+        },
+        {
+          "label_es": "Espera un regreso; el abrazo es soñado",
+          "evidence": [
+            "Q2005T01L008",
+            "Q2005T01L014"
+          ],
+          "kind": "desire_not_realized"
+        },
+        {
+          "label_es": "El cierre informa una partida anterior",
+          "evidence": [
+            "Q2005T01L018"
+          ],
+          "kind": "retrospective_exposition"
+        }
+      ],
+      "corpus_source_url": "https://lrclib.net/api/get/1695808",
+      "corpus_sha256": "c0d6dfc4d5e326493ab34e7e55728ba49c1646478ea5ad427c3c33a85f117edb",
+      "validation": "source_positions_checked_interpretation_bounded",
+      "scope": "this_song_not_a_catalogue_prevalence_estimate"
+    }
+  ],
+  "cross_album_pairs": [
+    {
+      "pair_id": "P01",
+      "song_ids": [
+        "Q2002T14",
+        "Q2023T06"
+      ],
+      "motif_es": "Mortalidad, cuerpo alimentario y continuidad natural",
+      "comparison_es": "Mosquito Song universaliza la condición de alimento mediante una imaginería amenazante; Carnavoyeur reubica la muerte en una continuidad y en la respuesta a un control limitado. La persistencia del tema impide llamar al asunto en sí sabiduría recién adquirida.",
+      "cases": [
+        "C04",
+        "C10"
+      ],
+      "counter_es": "Ambas admiten amenaza y humor negro; no construir dos polos puros de miedo y serenidad."
+    },
+    {
+      "pair_id": "P02",
+      "song_ids": [
+        "Q2007T03",
+        "Q2023T05"
+      ],
+      "motif_es": "Identidad, éxito y precio de venderse",
+      "comparison_es": "La mercantilización ya organiza la sátira de 2007. En 2023 hay además una salida declarada y una revisión del precio de la recompensa. Es diferencia de tratamiento y estructura local, no nacimiento de crítica social.",
+      "cases": [
+        "C06",
+        "C11"
+      ],
+      "counter_es": "El hablante de 2023 declara la ruptura sin documentar cómo ocurrió. No prueba emancipación de todo el catálogo."
+    },
+    {
+      "pair_id": "P03",
+      "song_ids": [
+        "Q2000T08",
+        "Q2017T04"
+      ],
+      "motif_es": "Soledad, incapacidad y deseo de amparo",
+      "comparison_es": "La necesidad de cercanía está presente en 2000. La canción de 2017 pone a quien habla en la posición de ofrecer un refugio limitado por su soledad y desconocimiento previos. La diferencia es el rol de la ayuda, no el paso de ausencia a presencia de vulnerabilidad.",
+      "cases": [
+        "C02",
+        "C09"
+      ],
+      "counter_es": "Los dos finales preservan límites y ninguna ayuda se muestra consumada."
+    },
+    {
+      "pair_id": "P04",
+      "song_ids": [
+        "Q1998T09",
+        "Q2017T04"
+      ],
+      "motif_es": "Relación con un destinatario y valor de la presencia",
+      "comparison_es": "En 1998 se desea forzar que el otro note una ausencia; en 2017 se ofrece un lugar al que puede acudir. Contraste local entre imposición de reconocimiento y disponibilidad condicional.",
+      "cases": [
+        "C03",
+        "C09"
+      ],
+      "counter_es": "No son el mismo personaje ni una biografía continua; Smooth Sailing de 2013 conserva control y mandato."
+    },
+    {
+      "pair_id": "P05",
+      "song_ids": [
+        "Q2007T09",
+        "Q2013T02"
+      ],
+      "motif_es": "Reparar, enterrar y borrar rastros del vínculo",
+      "comparison_es": "La imagen de reparación de 2007 combina proyecto y revisión afectiva; el intento de borrar de 2013 desemboca en persistencia y choque metafórico. La comparación dificulta una lectura ordenada de recuperación creciente.",
+      "cases": [
+        "C05",
+        "C07"
+      ],
+      "counter_es": "La proximidad de borrado y reparación no vuelve idénticos sus objetos ni acredita relación causal entre canciones."
+    }
+  ],
+  "candidate_findings": [
+    {
+      "id": "FIND01",
+      "claim_es": "Los asuntos existenciales no aparecen por primera vez en la etapa reciente: finitud y deseo de amparo ya tienen formulación temprana.",
+      "case_ids": [
+        "C02",
+        "C04"
+      ],
+      "counterexample_to": "late_emergence_of_vulnerability_or_mortality",
+      "scope": "existence_not_prevalence"
+    },
+    {
+      "id": "FIND02",
+      "claim_es": "El cambio más defendible en estos casos es relacional: quién ofrece amparo, quién exige reconocimiento y qué precio tiene una recompensa.",
+      "case_ids": [
+        "C03",
+        "C06",
+        "C09",
+        "C11"
+      ],
+      "countercase_ids": [
+        "C08"
+      ],
+      "scope": "case_comparison_not_one_way_career_trajectory"
+    },
+    {
+      "id": "FIND03",
+      "claim_es": "Hay arcos que revisan un valor sin realizar el objetivo externo: la fortaleza cambia de encierro a refugio ofrecido; la navegación cambia de distancia a colisión metafórica.",
+      "case_ids": [
+        "C07",
+        "C09"
+      ],
+      "countercase_ids": [
+        "C01"
+      ],
+      "scope": "discursive_and_metaphorical_change_distinct_from_external_outcome"
+    },
+    {
+      "id": "FIND04",
+      "claim_es": "La sátira del éxito persiste desde 2007, mientras Made to Parade añade reconocimiento retrospectivo y salida declarada; el hallazgo es un tratamiento local distinto de un motivo persistente.",
+      "case_ids": [
+        "C06",
+        "C11"
+      ],
+      "scope": "pairwise_function_not_quantified_catalogue_trend"
+    },
+    {
+      "id": "FIND05",
+      "claim_es": "Una curva media de madurez perdería la coexistencia de registros: inventario, amenaza, vulnerabilidad, fanfarronería, oferta y revisión no forman peldaños de una misma escala.",
+      "case_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C08",
+        "C09",
+        "C11"
+      ],
+      "scope": "measurement_warning_supported_by_counterexamples"
+    }
+  ],
+  "source_and_measurement_limits": [
+    "Lyrics are transcriptions, not authorial manuscripts; source positions refer to the cached version.",
+    "Line counts include blank lines and retain repetitions.",
+    "No narrator is assigned to the credited singer or author.",
+    "Close reading supports mechanisms and counterexamples, not a quantified direction across all eight albums.",
+    "Song-level lead/writer credits remain incomplete in credits-audit.json."
+  ],
+  "reader_audit": {
+    "readings_sha256": "642a76ad1726c8c8727488f2a48caec6dbea33f471c9aaa2c1fdc4a949fad70f",
+    "n_rows": 176,
+    "metrics": {
+      "openai": {
+        "n": 88,
+        "arc_labels": {
+          "reaffirmation": 86,
+          "juxtaposition": 49,
+          "qualification": 48,
+          "indeterminate": 28,
+          "refusal_or_countervoice": 25,
+          "reported_transition": 3,
+          "revaluation": 2
+        },
+        "voice_raw": {
+          "multiple": 77,
+          "one": 1,
+          "unclear": 9,
+          "single": 1
+        }
+      },
+      "anthropic": {
+        "n": 88,
+        "arc_labels": {
+          "reaffirmation": 84,
+          "juxtaposition": 64,
+          "indeterminate": 7,
+          "refusal_or_countervoice": 13,
+          "revaluation": 3,
+          "qualification": 4,
+          "speech_act_change": 1
+        },
+        "voice_raw": {
+          "single": 41,
+          "multiple": 44,
+          "one": 3
+        }
+      }
+    },
+    "issues": [
+      {
+        "id": "A01",
+        "song_ids": [
+          "Q2000T08"
+        ],
+        "field": "voice",
+        "provider": "openai",
+        "status": "under_supported_or_underspecified",
+        "evidence": [
+          "Q2000T08L003",
+          "Q2000T08L018"
+        ],
+        "finding_es": "Atribuir ignorancia a un colectivo no basta para establecer que otra voz toma la palabra. Conservar una voz enunciadora y una perspectiva atribuida es más parsimonioso; la definición de multiple requiere aclaración."
+      },
+      {
+        "id": "A02",
+        "song_ids": [
+          "Q2013T08"
+        ],
+        "field": "other_perspective",
+        "provider": "both",
+        "status": "flagged_semantic_overreach",
+        "evidence": [
+          "Q2013T08L047",
+          "Q2013T08L048",
+          "Q2013T08L049"
+        ],
+        "finding_es": "Los imperativos de obedecer son la postura del hablante. No representan por sí solos una razón, deseo o posición propia del destinatario, requisito explícito de la rúbrica. El campo confunde dirigirse al otro con alojar su perspectiva."
+      },
+      {
+        "id": "A03",
+        "song_ids": [
+          "Q2023T06"
+        ],
+        "field": "knowledge_limits",
+        "provider": "both",
+        "status": "flagged_construct_conflation",
+        "evidence": [
+          "Q2023T06L010",
+          "Q2023T06L012",
+          "Q2023T06L033"
+        ],
+        "finding_es": "Un límite de acción no es un límite de conocimiento. No quedar montañas por subir ni afirmar continuidad de vida prueba incertidumbre reconocida. La selección de evidencia no apoya de forma suficiente este booleano."
+      },
+      {
+        "id": "A04",
+        "song_ids": [
+          "Q2023T05"
+        ],
+        "field": "knowledge_limits",
+        "provider": "both",
+        "status": "valid_literal_cue_but_invalid_maturity_proxy",
+        "evidence": [
+          "Q2023T05L038"
+        ],
+        "finding_es": "No saber qué hora era sí es un desconocimiento literal; usarlo como humildad intelectual, escucha del otro o revisión moral excedería lo anotado."
+      },
+      {
+        "id": "A05",
+        "song_ids": [
+          "Q1998T09"
+        ],
+        "field": "consequences",
+        "provider": "both",
+        "status": "contract_allows_considered_consequence_but_not_realized_result",
+        "evidence": [
+          "Q1998T09L007",
+          "Q1998T09L009",
+          "Q1998T09L010"
+        ],
+        "finding_es": "La rúbrica admite consecuencias consideradas; el deseo de ser notado puede entrar ahí. Hay que separar ese propósito del daño ya relatado y no convertir todos los true en resultados consumados."
+      },
+      {
+        "id": "A06",
+        "song_ids": [
+          "Q2002T14"
+        ],
+        "field": "stages.ending.state",
+        "provider": "anthropic",
+        "status": "flagged_addition_not_entailed",
+        "evidence": [
+          "Q2002T14L034",
+          "Q2002T14L035",
+          "Q2002T14L036",
+          "Q2002T14L037"
+        ],
+        "finding_es": "La paráfrasis añade aceptación sin resistencia. El grito incorporado al imaginario culinario y la exhortación final no acreditan aceptación del destinatario; la amenaza persiste."
+      },
+      {
+        "id": "A07",
+        "song_ids": [
+          "Q2017T04"
+        ],
+        "field": "summary_and_arc_labels",
+        "provider": "both",
+        "status": "missed_relational_revaluation_not_global_ground_truth",
+        "evidence": [
+          "Q2017T04L001",
+          "Q2017T04L002",
+          "Q2017T04L017",
+          "Q2017T04L018",
+          "Q2017T04L032",
+          "Q2017T04L038"
+        ],
+        "finding_es": "Ambos destacan reafirmación; no marcan revaluation. La fortaleza cambia de defensa que aísla al destinatario a refugio propio ofrecido. Es una hipótesis de revaloración local con referente funcional compartido, no salvación realizada. Haiku resume el derrumbe como hecho, aunque la caída del destinatario está condicionada."
+      },
+      {
+        "id": "A08",
+        "song_ids": [
+          "Q2023T05"
+        ],
+        "field": "unsupported_inference_and_arc_labels",
+        "provider": "anthropic_haiku",
+        "status": "missed_reported_metaphorical_transition",
+        "evidence": [
+          "Q2023T05L025",
+          "Q2023T05L026"
+        ],
+        "finding_es": "Negar que el texto reporte transición vivida omite la ruptura de cadenas declarada retrospectivamente. Esa ruptura es metafórica; no permite identificar un empleo real del autor. La negación biográfica correcta no debe borrar el cambio representado."
+      },
+      {
+        "id": "A09",
+        "song_ids": [
+          "Q2013T02"
+        ],
+        "field": "arc_labels",
+        "provider": "both",
+        "status": "under_resolved_metaphorical_relation",
+        "evidence": [
+          "Q2013T02L012",
+          "Q2013T02L027",
+          "Q2013T02L032"
+        ],
+        "finding_es": "La afinidad general de las escenas no agota la relación: la misma imagen naval retorna con tránsito convertido en choque. Haiku lo reconoce en contralectura, lo que muestra tensión entre su etiqueta principal y su propia explicación."
+      },
+      {
+        "id": "A10",
+        "song_ids": [
+          "Q2000T01"
+        ],
+        "field": "summary",
+        "provider": "openai",
+        "status": "wording_should_be_narrowed",
+        "evidence": [
+          "Q2000T01L001",
+          "Q2000T01L006",
+          "Q2000T01L029"
+        ],
+        "finding_es": "La formulación consumo y dependencia excede el inventario nominal. El propio lector rechaza después una adicción confirmada; mantener catálogo repetido, con compulsión como interpretación alternativa de la forma."
+      }
+    ],
+    "four_reader_same_song": [
+      {
+        "provider": "anthropic",
+        "requested_model": "claude-haiku-4-5-20251001",
+        "returned_model": "claude-haiku-4-5-20251001",
+        "arc_labels": [
+          "juxtaposition",
+          "refusal_or_countervoice"
+        ],
+        "arc_evidence": [
+          "Q2023T05L001",
+          "Q2023T05L016",
+          "Q2023T05L025",
+          "Q2023T05L045"
+        ],
+        "external_outcome": "maintained_state",
+        "summary": "Conformidad corporativa exige silencio y sacrificio; el hablante rechaza seguir ese camino destructivo."
+      },
+      {
+        "provider": "openai",
+        "requested_model": "gpt-5.4-mini",
+        "returned_model": "gpt-5.4-mini-2026-03-17",
+        "arc_labels": [
+          "juxtaposition",
+          "reaffirmation"
+        ],
+        "arc_evidence": [
+          "Q2023T05L001",
+          "Q2023T05L016",
+          "Q2023T05L043",
+          "Q2023T05L048"
+        ],
+        "external_outcome": "maintained_state",
+        "summary": "Se retrata presión laboral y lujo cruel, con amor y valor personal subordinados al intercambio y al control."
+      },
+      {
+        "provider": "anthropic",
+        "requested_model": "claude-sonnet-4-6",
+        "returned_model": "claude-sonnet-4-6",
+        "arc_labels": [
+          "reported_transition",
+          "refusal_or_countervoice"
+        ],
+        "arc_evidence": [
+          "Q2023T05L025",
+          "Q2023T05L026",
+          "Q2023T05L045",
+          "Q2023T05L048"
+        ],
+        "external_outcome": "maintained_state",
+        "summary": "Voz que rechaza el ascenso corporativo y la sumisión tras reconocer el peso de cadenas ya cortadas."
+      },
+      {
+        "provider": "openai",
+        "requested_model": "gpt-5.4",
+        "returned_model": "gpt-5.4-2026-03-05",
+        "arc_labels": [
+          "reported_transition",
+          "refusal_or_countervoice",
+          "qualification"
+        ],
+        "arc_evidence": [
+          "Q2023T05L025",
+          "Q2023T05L026",
+          "Q2023T05L038",
+          "Q2023T05L045"
+        ],
+        "external_outcome": "reported_change",
+        "summary": "Critica someterse al éxito corporativo y termina con un rechazo a seguir esa vía."
+      }
+    ],
+    "interpretation_es": "Desacuerdo y coincidencia caracterizan estas configuraciones y esta rúbrica. Los casos auditados no son un muestreo aleatorio ni una escala oro. No convertir tasas de banderas en tasas de errores del catálogo."
+  },
+  "retrieval_tasks": [
+    {
+      "task_id": "R01",
+      "kind": "cross_album",
+      "pair_id": "P01",
+      "song_ids": [
+        "Q2002T14",
+        "Q2023T06"
+      ],
+      "question_es": "¿Qué relación establece cada canción entre la mortalidad individual y una condición compartida de la vida? ¿Qué lectura alternativa impide reducir el contraste a miedo temprano y serenidad tardía?",
+      "required_evidence_ids": [
+        "Q2002T14L026",
+        "Q2002T14L036",
+        "Q2023T06L020",
+        "Q2023T06L033"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2002T14L026",
+          "song_id": "Q2002T14",
+          "position": 26,
+          "source_url": "https://lrclib.net/api/get/592607"
+        },
+        {
+          "line_id": "Q2002T14L036",
+          "song_id": "Q2002T14",
+          "position": 36,
+          "source_url": "https://lrclib.net/api/get/592607"
+        },
+        {
+          "line_id": "Q2023T06L020",
+          "song_id": "Q2023T06",
+          "position": 20,
+          "source_url": "https://lrclib.net/api/get/2482351"
+        },
+        {
+          "line_id": "Q2023T06L033",
+          "song_id": "Q2023T06",
+          "position": 33,
+          "source_url": "https://lrclib.net/api/get/2482351"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R02",
+      "kind": "cross_album",
+      "pair_id": "P02",
+      "song_ids": [
+        "Q2007T03",
+        "Q2023T05"
+      ],
+      "question_es": "¿Cómo se trata el precio de venderse o ascender en estas dos canciones? Distingue contradicción sostenida, cambio declarado y resultados que el texto no acredita.",
+      "required_evidence_ids": [
+        "Q2007T03L020",
+        "Q2007T03L042",
+        "Q2023T05L025",
+        "Q2023T05L035"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2007T03L020",
+          "song_id": "Q2007T03",
+          "position": 20,
+          "source_url": "https://lrclib.net/api/get/20320345"
+        },
+        {
+          "line_id": "Q2007T03L042",
+          "song_id": "Q2007T03",
+          "position": 42,
+          "source_url": "https://lrclib.net/api/get/20320345"
+        },
+        {
+          "line_id": "Q2023T05L025",
+          "song_id": "Q2023T05",
+          "position": 25,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        },
+        {
+          "line_id": "Q2023T05L035",
+          "song_id": "Q2023T05",
+          "position": 35,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R03",
+      "kind": "cross_album",
+      "pair_id": "P03",
+      "song_ids": [
+        "Q2000T08",
+        "Q2017T04"
+      ],
+      "question_es": "¿Qué posiciones ocupan quien necesita cercanía y quien ofrece amparo? ¿Qué límites de su capacidad de actuar permanecen abiertos en cada canción?",
+      "required_evidence_ids": [
+        "Q2000T08L007",
+        "Q2000T08L019",
+        "Q2017T04L018",
+        "Q2017T04L038"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2000T08L007",
+          "song_id": "Q2000T08",
+          "position": 7,
+          "source_url": "https://lrclib.net/api/get/592509"
+        },
+        {
+          "line_id": "Q2000T08L019",
+          "song_id": "Q2000T08",
+          "position": 19,
+          "source_url": "https://lrclib.net/api/get/592509"
+        },
+        {
+          "line_id": "Q2017T04L018",
+          "song_id": "Q2017T04",
+          "position": 18,
+          "source_url": "https://lrclib.net/api/get/794692"
+        },
+        {
+          "line_id": "Q2017T04L038",
+          "song_id": "Q2017T04",
+          "position": 38,
+          "source_url": "https://lrclib.net/api/get/794692"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R04",
+      "kind": "single_negative_control",
+      "song_ids": [
+        "Q2000T01"
+      ],
+      "question_es": "¿El desarrollo de la letra permite identificar una transformación o solo insistencia de un inventario? Distingue lo que la forma sugiere de una historia de consumo no relatada.",
+      "required_evidence_ids": [
+        "Q2000T01L001",
+        "Q2000T01L029"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2000T01L001",
+          "song_id": "Q2000T01",
+          "position": 1,
+          "source_url": "https://lrclib.net/api/get/592403"
+        },
+        {
+          "line_id": "Q2000T01L029",
+          "song_id": "Q2000T01",
+          "position": 29,
+          "source_url": "https://lrclib.net/api/get/592403"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R05",
+      "kind": "single_relational_change",
+      "song_ids": [
+        "Q2013T02"
+      ],
+      "question_es": "¿Qué cambia cuando regresa la imagen de navegación en esta letra? ¿Qué se puede afirmar sobre la relación y qué no se puede convertir en un acontecimiento literal?",
+      "required_evidence_ids": [
+        "Q2013T02L012",
+        "Q2013T02L032"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2013T02L012",
+          "song_id": "Q2013T02",
+          "position": 12,
+          "source_url": "https://lrclib.net/api/get/20352665"
+        },
+        {
+          "line_id": "Q2013T02L032",
+          "song_id": "Q2013T02",
+          "position": 32,
+          "source_url": "https://lrclib.net/api/get/20352665"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R06",
+      "kind": "single_tense_and_realization",
+      "song_ids": [
+        "Q2023T05"
+      ],
+      "question_es": "¿Qué diferencia hay entre el éxito representado en futuro y el reconocimiento retrospectivo de una ruptura? Explica qué cambió según la voz y qué resultado externo o biográfico sigue sin acreditarse.",
+      "required_evidence_ids": [
+        "Q2023T05L018",
+        "Q2023T05L025"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2023T05L018",
+          "song_id": "Q2023T05",
+          "position": 18,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        },
+        {
+          "line_id": "Q2023T05L025",
+          "song_id": "Q2023T05",
+          "position": 25,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    }
+  ],
+  "retrieval_tasks_lock": {
+    "version": "retrieval-anchors-1",
+    "fixed_before_rag_answers": true,
+    "selected_by": "independent_narrative_audit_agent",
+    "selected_after": "full_source_reading_and_catalogue_reader_audit",
+    "selected_before": "retrieval_condition_outputs_and_RAG_model_answers",
+    "selected_at_utc": "2026-10-26T22:04:19.883880+00:00",
+    "sha256": "482a59cfc2a74601214a5354e9bb1ac82d37a78aa2fac55cbba5cc4966284cca",
+    "warning_es": "Los anclajes son referencias documentales escogidas por un revisor agente. No son verdad oro humana ni una lista exhaustiva de toda evidencia relevante."
+  }
+}

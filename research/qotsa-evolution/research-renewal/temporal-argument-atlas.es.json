@@ -1,0 +1,686 @@
+{
+  "schema": "qotsa-temporal-argument-atlas-v1",
+  "phase": "Editorial source-based case atlas fixed before consulting context-probe vector outputs. Posthoc to the earlier catalogue exploration.",
+  "scope": {
+    "album_releases": 8,
+    "selected_song_cases": 12,
+    "unit": "A documented song case and its located comparison, not a prevalence observation or a shared biographical episode.",
+    "selection_es": "Uno o dos casos por publicación, elegidos para hacer visibles retornos y operaciones sobre recuerdo, solución, autoridad y posesión. No son muestra aleatoria ni inventario exhaustivo de motivos.",
+    "time_es": "Años de publicación; no fechas demostradas de escritura. El orden de álbumes no establece una causalidad o trayectoria de una misma persona.",
+    "comparison_axis_es": "Primer pasaje y pasaje posterior son orden de exposición del contraste seleccionado, no necesariamente principio y final de la canción ni cronología del mundo representado."
+  },
+  "source_prepared_sha256": "61e23a80d6df2233cab927a9db78980e96d07ecd9dc42297cee2f5d1e4d3e50e",
+  "development_types": {
+    "state_represented": "Un cambio es afirmado en la representación; su carácter figurado y los sujetos se conservan. No es verificación externa.",
+    "evaluative_reframing": "Una imagen o relación vuelve con otra valoración o configuración, que puede coexistir con la anterior.",
+    "enunciative_reassignment": "Cambia la atribución de autoridad, posesor o papel de una familia de imágenes; no requiere un acontecimiento material.",
+    "maintained_position": "La operación o posición focal persiste; no equivale a pobreza narrativa o ausencia de valor.",
+    "unestablished": "Los pasajes no acreditan un resultado o transformación del foco propuesto; conservan una tensión, intención o problema."
+  },
+  "albums": [
+    {
+      "album_id": "qotsa1998",
+      "title": "Queens of the Stone Age",
+      "year": 1998,
+      "cases": [
+        {
+          "case_id": "TA01",
+          "song_id": "Q1998T07",
+          "title": "Mexicola",
+          "motif_es": "Verdad, repetición y finitud.",
+          "relation_es": "Una exhortación a continuar convive con una afirmación de finitud; después una verdad repetida recibe rechazo.",
+          "modality_es": "Exhortación repetida y valoración presente; no muerte relatada.",
+          "development_type": "maintained_position",
+          "operation_es": "Repetir puede insistir en una verdad que incomoda, sin acreditar que una voz la haya superado.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "El refrán insiste en continuar y en no vivir para siempre.",
+            "source_ids": [
+              "Q1998T07L009",
+              "Q1998T07L010"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "Una fórmula que regresa se juzga verdadera y molesta.",
+            "source_ids": [
+              "Q1998T07L016"
+            ]
+          },
+          "limit_es": "No se identifica de forma inequívoca el contenido de la verdad final con el refrán mortal, ni una sola voz que domine todos los pasajes. La repetición no prueba aprendizaje.",
+          "countercase": {
+            "song_id": "Q1998T07",
+            "title": "Mexicola",
+            "reading_es": "La orden sobre hablar en mentiras abre una relación ambigua con lo verdadero; impide homogeneizar todas las frases como una confesión coherente.",
+            "source_ids": [
+              "Q1998T07L004"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/592590",
+          "lyrics_sha256": "5124553525b19e8c06d237c79c6d56083b888b4c077fc3efd707338de1d826d4",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "rated2000",
+      "title": "Rated R",
+      "year": 2000,
+      "cases": [
+        {
+          "case_id": "TA02",
+          "song_id": "Q2000T05",
+          "title": "Better Living Through Chemistry",
+          "motif_es": "Prescripción y autoridad sobre la mente.",
+          "relation_es": "Un efecto se atribuye a una píldora y la prescripción adopta alcance religioso; después una primera persona afirma recuperar su mente.",
+          "modality_es": "Efecto atribuido, pregunta por alternativa y reclamación en curso.",
+          "development_type": "enunciative_reassignment",
+          "operation_es": "La autoridad del remedio se pone en disputa desde una reclamación del yo.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "La apertura atribuye un efecto y pregunta si existe otra vía.",
+            "source_ids": [
+              "Q2000T05L001",
+              "Q2000T05L002",
+              "Q2000T05L003"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "La voz afirma recuperar su mente mientras aparece destrucción.",
+            "source_ids": [
+              "Q2000T05L020",
+              "Q2000T05L021"
+            ]
+          },
+          "limit_es": "No se demuestra bienestar alcanzado, abstinencia ni que el destinatario inicial y la primera persona final sean necesariamente la misma figura. La destrucción impide leer el cierre como curación transparente.",
+          "countercase": {
+            "song_id": "Q2000T01",
+            "title": "Feel Good Hit Of The Summer",
+            "reading_es": "Un inventario de sustancias puede repetirse sin identificar intervención, usuario o resultado. Mencionar química no basta para este caso de prescripción.",
+            "source_ids": [
+              "Q2000T01L001",
+              "Q2000T01L024"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/18880328",
+          "lyrics_sha256": "9e032cd08f50cc33aa1cf4fcb4d2f15b42b92245fa2386b4349823b98b4c1157",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "deaf2002",
+      "title": "Songs for the Deaf",
+      "year": 2002,
+      "cases": [
+        {
+          "case_id": "TA03",
+          "song_id": "Q2002T08",
+          "title": "Go With The Flow",
+          "motif_es": "Fotografía, marca corporal y disponibilidad del otro.",
+          "relation_es": "Las fotos se minimizan; no poder retener a alguien convive con no poder quitar su huella. Más adelante se desea algo que haga valiosa la vida.",
+          "modality_es": "Habla referida y límites presentes; deseo de valor sin resultado confirmado.",
+          "development_type": "unestablished",
+          "operation_es": "Se puede perder acceso a una persona y conservar su rastro: la relación entre soltar, retener y valorar queda abierta.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Fotografías, permanencia del otro y piel reciben tratamientos distintos.",
+            "source_ids": [
+              "Q2002T08L002",
+              "Q2002T08L003",
+              "Q2002T08L004"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "Se formula el deseo de algo por lo que valga la pena morir y vivir.",
+            "source_ids": [
+              "Q2002T08L020",
+              "Q2002T08L021"
+            ]
+          },
+          "limit_es": "Los soportes no son un objeto único que se transforme. Tampoco se confirma haber encontrado el valor deseado. El alcance del habla referida deja abierta la atribución de las primeras frases.",
+          "countercase": {
+            "song_id": "Q2002T08",
+            "title": "Go With The Flow",
+            "reading_es": "La voz referida, lo que queda fuera del marco y el recuerdo negado impiden tratar la apertura como relato transparente de una sola persona.",
+            "source_ids": [
+              "Q2002T08L001",
+              "Q2002T08L006",
+              "Q2002T08L007",
+              "Q2002T08L008"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/592435",
+          "lyrics_sha256": "2392c028307b47148185884545f57b6a724192b343898c29f146deb8a1733aad",
+          "intra_song_event_claim": false
+        },
+        {
+          "case_id": "TA04",
+          "song_id": "Q2002T13",
+          "title": "Song For The Deaf",
+          "motif_es": "El habla como supuesto remedio.",
+          "relation_es": "Una voz niega que hablar pueda reparar lo perdido o salvar lo restante.",
+          "modality_es": "Negación general de eficacia, sin diagnóstico ni prueba clínica.",
+          "development_type": "maintained_position",
+          "operation_es": "El remedio se vuelve tema por ser negado; no porque se haya representado una cura.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Se niega al habla poder sobre lo perdido.",
+            "source_ids": [
+              "Q2002T13L022"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "La negación se extiende a lo que queda.",
+            "source_ids": [
+              "Q2002T13L023"
+            ]
+          },
+          "limit_es": "Dos partes de una negación no forman una secuencia de intento y fracaso ni una tesis científica del grupo.",
+          "countercase": {
+            "song_id": "Q2023T10",
+            "title": "Straight Jacket Fitting",
+            "reading_es": "Una petición posterior de curación conserva la necesidad de ayuda sin afirmar su cumplimiento. Rechazar una solución y pedir otra no son el mismo acto.",
+            "source_ids": [
+              "Q2023T10L074",
+              "Q2023T10L075",
+              "Q2023T10L076"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/1317888",
+          "lyrics_sha256": "9af188545c0abcc82e4cb6b0a148089d3313521196b38aff138819e52be87d79",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "lullabies2005",
+      "title": "Lullabies to Paralyze",
+      "year": 2005,
+      "cases": [
+        {
+          "case_id": "TA05",
+          "song_id": "Q2005T06",
+          "title": "In My Head",
+          "motif_es": "La canción reproducida como soporte de presencia.",
+          "relation_es": "La ausencia de alguien se afronta reproduciendo y amplificando una canción compartida que se presenta como necesaria.",
+          "modality_es": "Práctica reiterada en presente y necesidad expresada.",
+          "development_type": "maintained_position",
+          "operation_es": "Se sostiene una presencia mediante una acción repetida, sin transformar esa acción en regreso.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Escuchar y subir la canción permite hacer algo con la ausencia.",
+            "source_ids": [
+              "Q2005T06L005",
+              "Q2005T06L006",
+              "Q2005T06L007",
+              "Q2005T06L008"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "El mismo bloque reaparece con la misma necesidad y la misma ausencia.",
+            "source_ids": [
+              "Q2005T06L026",
+              "Q2005T06L027",
+              "Q2005T06L028",
+              "Q2005T06L029"
+            ]
+          },
+          "limit_es": "La repetición puede acompañar o prolongar una fijación; no mide alivio ni confirma una reunión. Persistir puede ser la operación de la letra.",
+          "countercase": {
+            "song_id": "Q2005T14",
+            "title": "Long Slow Goodbye",
+            "reading_es": "En el mismo disco, reconocer al ausente en otras voces se presenta como percepción y espera, no como selección voluntaria de una grabación.",
+            "source_ids": [
+              "Q2005T14L018",
+              "Q2005T14L019",
+              "Q2005T14L020"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/801401",
+          "lyrics_sha256": "435fd6c5b2e9cdb5ff52536f6ac75af8f1d22f917c5c341275a86e734fafad71",
+          "intra_song_event_claim": false
+        },
+        {
+          "case_id": "TA06",
+          "song_id": "Q2005T14",
+          "title": "Long Slow Goodbye",
+          "motif_es": "Una voz que regresa dentro de otras voces.",
+          "relation_es": "La pregunta por quien se fue persiste en una escucha que lo reconoce por todas partes mientras se espera junto al teléfono.",
+          "modality_es": "Pregunta, percepción y espera afirmadas; regreso no acreditado.",
+          "development_type": "maintained_position",
+          "operation_es": "La presencia auditiva mantiene abierta una ausencia en lugar de cerrarla.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Se pregunta por el ausente y se espera su regreso.",
+            "source_ids": [
+              "Q2005T14L001",
+              "Q2005T14L003",
+              "Q2005T14L008",
+              "Q2005T14L009"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "El destinatario es oído en otras voces; siguen la espera y la falta de sueño.",
+            "source_ids": [
+              "Q2005T14L018",
+              "Q2005T14L019",
+              "Q2005T14L020"
+            ]
+          },
+          "limit_es": "La universalidad de esa escucha puede ser hipérbole del deseo o de la pérdida; no autoriza diagnóstico ni prueba de comunicación efectiva.",
+          "countercase": {
+            "song_id": "Q2005T06",
+            "title": "In My Head",
+            "reading_es": "La reproducción deliberada de una canción ofrece otro tipo de actividad sobre la ausencia dentro de la misma publicación.",
+            "source_ids": [
+              "Q2005T06L005",
+              "Q2005T06L006"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/805829",
+          "lyrics_sha256": "8565d7ea9f556655215dd61ddce878cef653bad79858141ceb68ba9385cdc569",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "era2007",
+      "title": "Era Vulgaris",
+      "year": 2007,
+      "cases": [
+        {
+          "case_id": "TA07",
+          "song_id": "Q2007T09",
+          "title": "Suture Up Your Future",
+          "motif_es": "Sutura, carga y fotografía.",
+          "relation_es": "Una intervención futura sobre el propio futuro convive con entierro figurado ya declarado y con una orden posterior sobre una fotografía.",
+          "modality_es": "Intención, acto metafórico relatado e imperativo de descarte en tiempos distintos.",
+          "development_type": "unestablished",
+          "operation_es": "Trabajar sobre un recuerdo se formula como proyecto e instrucción; el pasado de una carga no cumple por sí solo el descarte de la foto.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Se anuncia suturar y se afirma haber quemado y enterrado parte de una carga.",
+            "source_ids": [
+              "Q2007T09L001",
+              "Q2007T09L003",
+              "Q2007T09L005"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "Se enlazan hilo y olvido; una fotografía debe enterrarse y se exige autenticidad.",
+            "source_ids": [
+              "Q2007T09L013",
+              "Q2007T09L016",
+              "Q2007T09L021"
+            ]
+          },
+          "limit_es": "No se acredita que la foto se haya eliminado ni que el dolor o el recuerdo queden resueltos. La foto podría representar también al propio yo.",
+          "countercase": {
+            "song_id": "Q2023T09",
+            "title": "Emotion Sickness",
+            "reading_es": "La eliminación proyectada de un perfume retoma la operación sobre una huella sensible. Su fecha tardía no convierte el descarte en novedad histórica.",
+            "source_ids": [
+              "Q2023T09L015",
+              "Q2023T09L020",
+              "Q2023T09L022"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/592776",
+          "lyrics_sha256": "2f86f6a9043974221d85fc6bb82cbec62f53c7f62c840168eb50397364bc9ab6",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "clockwork2013",
+      "title": "...Like Clockwork",
+      "year": 2013,
+      "cases": [
+        {
+          "case_id": "TA08",
+          "song_id": "Q2013T02",
+          "title": "I Sat by the Ocean",
+          "motif_es": "Naves y cercanía.",
+          "relation_es": "La comparación relacional pasa de cruzarse a chocar; en el contexto tardío ambas formulaciones coexisten.",
+          "modality_es": "Relación figurada y tensión; no encuentro material acreditado.",
+          "development_type": "evaluative_reframing",
+          "operation_es": "La cercanía adquiere valor conflictivo dentro de una imagen que antes articulaba distancia.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Una mentira y el silencio acompañan un paso distante entre participantes.",
+            "source_ids": [
+              "Q2013T02L011",
+              "Q2013T02L012"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "El paso distante retorna antes de la colisión figurada y la falta de escondite.",
+            "source_ids": [
+              "Q2013T02L027",
+              "Q2013T02L029",
+              "Q2013T02L030",
+              "Q2013T02L032"
+            ]
+          },
+          "limit_es": "El contraste ya tiene una diferencia verbal en los anclajes. No prueba uso del contexto intermedio por un encoder, choque literal, reconciliación ni resultado sobre memoria.",
+          "countercase": {
+            "song_id": "Q2013T02",
+            "title": "I Sat by the Ocean",
+            "reading_es": "El consumo se relata con propósito de borrar; la soledad no demuestra el éxito o fracaso de esa operación sobre la memoria.",
+            "source_ids": [
+              "Q2013T02L002",
+              "Q2013T02L009",
+              "Q2013T02L010"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/20352665",
+          "lyrics_sha256": "3ae2a092f9eb3930ff501915a93f447ae6b250302ec3575c3e08ed1d8924dda9",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "villains2017",
+      "title": "Villains",
+      "year": 2017,
+      "cases": [
+        {
+          "case_id": "TA09",
+          "song_id": "Q2017T04",
+          "title": "Fortress",
+          "motif_es": "Dos posesiones de una familia de imágenes defensivas.",
+          "relation_es": "El corazón del destinatario funciona como fortaleza de sentimientos encerrados; la voz ofrece la suya como refugio si aquella cae.",
+          "modality_es": "Comparación, pregunta por seguridad y ofrecimiento condicional.",
+          "development_type": "enunciative_reassignment",
+          "operation_es": "La misma familia de imágenes se redistribuye entre encierro propio y protección ofrecida.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Se describe el encierro y se pregunta si esa disposición da seguridad.",
+            "source_ids": [
+              "Q2017T04L001",
+              "Q2017T04L002",
+              "Q2017T04L003",
+              "Q2017T04L004"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "Se asegura seguridad en un refugio propio bajo la condición de que caiga el del destinatario.",
+            "source_ids": [
+              "Q2017T04L049",
+              "Q2017T04L050",
+              "Q2017T04L051",
+              "Q2017T04L052"
+            ]
+          },
+          "limit_es": "Cambia el posesor y el papel, no una única entidad. La oferta no acredita rescate ni conocimiento completo de quien recibe protección.",
+          "countercase": {
+            "song_id": "Q2017T07",
+            "title": "Hideaway",
+            "reading_es": "Una promesa de seguridad puede convivir con captura y deuda. Cercanía o protección enunciadas no garantizan benevolencia.",
+            "source_ids": [
+              "Q2017T07L018",
+              "Q2017T07L019",
+              "Q2017T07L032"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/794692",
+          "lyrics_sha256": "359c2182cbf1112042a8c40732595b853ca0dab3f2f04b6fcef2637b624dbde6",
+          "intra_song_event_claim": false
+        },
+        {
+          "case_id": "TA10",
+          "song_id": "Q2017T06",
+          "title": "Un-Reborn Again",
+          "motif_es": "La fuente deseada y el acceso bloqueado.",
+          "relation_es": "La renovación casi alcanzable aparece bajo inmovilidad; más adelante el ahogo colectivo se superpone a ese mismo acceso bloqueado.",
+          "modality_es": "Posibilidad y proximidad condicionadas; daño colectivo figurado.",
+          "development_type": "evaluative_reframing",
+          "operation_es": "La aspiración no desaparece al aparecer su coste: ambos marcos conviven en el retorno.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "La posibilidad de juventud se aproxima a figuras de encierro y entierro.",
+            "source_ids": [
+              "Q2017T06L022",
+              "Q2017T06L027",
+              "Q2017T06L028"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "La imagen de ahogo convive con retornos del encierro y de la cercanía a la fuente.",
+            "source_ids": [
+              "Q2017T06L068",
+              "Q2017T06L069",
+              "Q2017T06L070",
+              "Q2017T06L071"
+            ]
+          },
+          "limit_es": "No hay promesa inicialmente inocente, muerte literal causada ni sustitución exclusiva de un sentido por otro. Una ventana puede conservar simultáneamente ambos perfiles.",
+          "countercase": {
+            "song_id": "Q2000T05",
+            "title": "Better Living Through Chemistry",
+            "reading_es": "La ambivalencia entre solución y pérdida de dominio ya aparece en una publicación temprana; no empieza con el último tramo del catálogo.",
+            "source_ids": [
+              "Q2000T05L001",
+              "Q2000T05L002",
+              "Q2000T05L003",
+              "Q2000T05L020",
+              "Q2000T05L021"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/822740",
+          "lyrics_sha256": "ff6f20e597dccda3142d2ca3104e5b1b739c1acf0760ef828346bb4e9bf49d3f",
+          "intra_song_event_claim": false
+        }
+      ]
+    },
+    {
+      "album_id": "roman2023",
+      "title": "In Times New Roman...",
+      "year": 2023,
+      "cases": [
+        {
+          "case_id": "TA11",
+          "song_id": "Q2023T05",
+          "title": "Made to Parade",
+          "motif_es": "Recompensa, cadenas y años entregados.",
+          "relation_es": "Un destinatario recibe promesas de ascenso; una primera persona declara reconocer el peso de cadenas cortadas; el balance incorpora los mejores años cedidos.",
+          "modality_es": "Recompensa futura, cambio figurado declarado y pregunta por el coste vital.",
+          "development_type": "state_represented",
+          "operation_es": "La recompensa se evalúa por lo entregado y una ruptura se declara sin relatar su proceso material.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "La posición privilegiada se anuncia para un futuro obtenido después de años de servicio.",
+            "source_ids": [
+              "Q2023T05L016",
+              "Q2023T05L018",
+              "Q2023T05L019"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "Se declara el reconocimiento ligado a cadenas cortadas y se pone la recompensa junto al precio de los años cedidos.",
+            "source_ids": [
+              "Q2023T05L025",
+              "Q2023T05L026",
+              "Q2023T05L032",
+              "Q2023T05L033",
+              "Q2023T05L034",
+              "Q2023T05L035"
+            ]
+          },
+          "limit_es": "No se acredita prosperidad cumplida ni se identifica necesariamente al destinatario inicial con la primera persona. El cambio de cadenas es afirmación figurada, no una salida laboral verificada.",
+          "countercase": {
+            "song_id": "Q2007T03",
+            "title": "I'm Designer",
+            "reading_es": "El yo que se vende y niega poder ser poseído ya discutía intercambio y desgaste. La crítica del mercado de personas no nace en 2023.",
+            "source_ids": [
+              "Q2007T03L042",
+              "Q2007T03L043",
+              "Q2007T03L061",
+              "Q2007T03L062"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/2482392",
+          "lyrics_sha256": "a5334a1261d94d8a05d875d58d2f7d9547244795116132b9dad155772db787ed",
+          "intra_song_event_claim": true
+        },
+        {
+          "case_id": "TA12",
+          "song_id": "Q2023T09",
+          "title": "Emotion Sickness",
+          "motif_es": "Perfume y resto de una separación.",
+          "relation_es": "Una separación se declara retrospectivamente mientras la limpieza del perfume se anuncia como futuro y persiste la inquietud.",
+          "modality_es": "Separación declarada, eliminación proyectada y duda presente.",
+          "development_type": "unestablished",
+          "operation_es": "La partida declarada no cumple el trabajo sobre el rastro: quitarlo sigue siendo un plan.",
+          "early": {
+            "label_es": "Primer pasaje del contraste",
+            "reading_es": "Se afirma haber tenido que dejar ir a una mujer.",
+            "source_ids": [
+              "Q2023T09L015"
+            ]
+          },
+          "late": {
+            "label_es": "Pasaje posterior del contraste",
+            "reading_es": "Se anuncia la limpieza, se pide ocultar restos y se mantiene incertidumbre sobre la duración del vínculo.",
+            "source_ids": [
+              "Q2023T09L020",
+              "Q2023T09L021",
+              "Q2023T09L022",
+              "Q2023T09L030",
+              "Q2023T09L031",
+              "Q2023T09L032"
+            ]
+          },
+          "limit_es": "No se demuestra que el olor desaparezca ni que la relación esté resuelta. La dosis de malestar o el descenso de fiebre no identifica una intervención curativa.",
+          "countercase": {
+            "song_id": "Q2007T09",
+            "title": "Suture Up Your Future",
+            "reading_es": "Una foto ya debía enterrarse en 2007, junto a una carga que se declaraba enterrada. Tampoco allí el imperativo garantizaba el resultado.",
+            "source_ids": [
+              "Q2007T09L005",
+              "Q2007T09L013",
+              "Q2007T09L016"
+            ]
+          },
+          "source_url": "https://lrclib.net/api/get/2482368",
+          "lyrics_sha256": "508835708c4e72d93e18a2b6e35c989cbf8e2750cf719d226478bf956676db1e",
+          "intra_song_event_claim": false
+        }
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "trace",
+      "label_es": "Conservar, percibir o retirar una huella",
+      "stops": [
+        {
+          "album_id": "deaf2002",
+          "case_id": "TA03",
+          "operation_es": "Se puede perder acceso a una persona y conservar su rastro: la relación entre soltar, retener y valorar queda abierta."
+        },
+        {
+          "album_id": "lullabies2005",
+          "case_id": "TA05",
+          "operation_es": "Se sostiene una presencia mediante una acción repetida, sin transformar esa acción en regreso."
+        },
+        {
+          "album_id": "lullabies2005",
+          "case_id": "TA06",
+          "operation_es": "La presencia auditiva mantiene abierta una ausencia en lugar de cerrarla."
+        },
+        {
+          "album_id": "era2007",
+          "case_id": "TA07",
+          "operation_es": "Trabajar sobre un recuerdo se formula como proyecto e instrucción; el pasado de una carga no cumple por sí solo el descarte de la foto."
+        },
+        {
+          "album_id": "roman2023",
+          "case_id": "TA12",
+          "operation_es": "La partida declarada no cumple el trabajo sobre el rastro: quitarlo sigue siendo un plan."
+        }
+      ]
+    },
+    {
+      "thread_id": "solution",
+      "label_es": "Proponer una solución y discutir sus términos",
+      "stops": [
+        {
+          "album_id": "rated2000",
+          "case_id": "TA02",
+          "operation_es": "La autoridad del remedio se pone en disputa desde una reclamación del yo."
+        },
+        {
+          "album_id": "deaf2002",
+          "case_id": "TA04",
+          "operation_es": "El remedio se vuelve tema por ser negado; no porque se haya representado una cura."
+        },
+        {
+          "album_id": "era2007",
+          "case_id": "TA07",
+          "operation_es": "Trabajar sobre un recuerdo se formula como proyecto e instrucción; el pasado de una carga no cumple por sí solo el descarte de la foto."
+        },
+        {
+          "album_id": "villains2017",
+          "case_id": "TA09",
+          "operation_es": "La misma familia de imágenes se redistribuye entre encierro propio y protección ofrecida."
+        },
+        {
+          "album_id": "villains2017",
+          "case_id": "TA10",
+          "operation_es": "La aspiración no desaparece al aparecer su coste: ambos marcos conviven en el retorno."
+        }
+      ]
+    },
+    {
+      "thread_id": "authority_value",
+      "label_es": "Reclamar autoridad, reconocer límites y valorar un precio",
+      "stops": [
+        {
+          "album_id": "qotsa1998",
+          "case_id": "TA01",
+          "operation_es": "Repetir puede insistir en una verdad que incomoda, sin acreditar que una voz la haya superado."
+        },
+        {
+          "album_id": "deaf2002",
+          "case_id": "TA03",
+          "operation_es": "Se puede perder acceso a una persona y conservar su rastro: la relación entre soltar, retener y valorar queda abierta."
+        },
+        {
+          "album_id": "clockwork2013",
+          "case_id": "TA08",
+          "operation_es": "La cercanía adquiere valor conflictivo dentro de una imagen que antes articulaba distancia."
+        },
+        {
+          "album_id": "villains2017",
+          "case_id": "TA09",
+          "operation_es": "La misma familia de imágenes se redistribuye entre encierro propio y protección ofrecida."
+        },
+        {
+          "album_id": "roman2023",
+          "case_id": "TA11",
+          "operation_es": "La recompensa se evalúa por lo entregado y una ruptura se declara sin relatar su proceso material."
+        }
+      ]
+    }
+  ],
+  "interpretation_limits_es": [
+    "Cada nodo es un caso documentado, no una magnitud del significado de un álbum.",
+    "Un motivo no elegido no se declara ausente. Los hilos conectan preguntas comparables y admiten huecos.",
+    "No se suman las categorías como puntaje de madurez ni se clasifican moralmente autores o narradores.",
+    "Los cambios de pronombre, objetos y modalidades no constituyen automáticamente una trama, una nueva voz o un aprendizaje.",
+    "Se conserva el desacuerdo entre funciones de una misma publicación y las contrapruebas tempranas.",
+    "El atlas se fijó sin mirar los nuevos vectores; no valida por sí solo los instrumentos ni se convierte en verdad de referencia."
+  ]
+}

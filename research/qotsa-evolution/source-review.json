@@ -1,0 +1,289 @@
+{
+  "scope": "Twelve cases selected because the alternate transcription has >35% more tokens; other lyric differences are not exhaustively reviewed.",
+  "method": "Private comparison of line alignment, section labels, vocalizations, radio material and meaning-bearing lexical differences. Editorial interpretation, not independent audio verification.",
+  "principal_corpus_changed": false,
+  "reviewed_tracks": 12,
+  "lyrics_quoted": false,
+  "variants_schema": {
+    "song_id": "str",
+    "provider": "str",
+    "source_url": "str",
+    "lyrics": "str",
+    "lyrics_sha256": "str",
+    "status": "str"
+  },
+  "no_usable_genius_comparison": [
+    "Q2000T08",
+    "Q2002T07"
+  ],
+  "reviews": [
+    {
+      "song_id": "Q1998T09",
+      "principal_words_without_section_labels": 104,
+      "alternative_words_without_section_labels": 160,
+      "principal_line_count": 20,
+      "alternative_line_count": 31,
+      "alternative_section_label_count": 6,
+      "tokens_deleted_from_principal": 1,
+      "tokens_added_by_alternative": 57,
+      "matched_token_instances": 103,
+      "difference_classes": [
+        "vocables",
+        "section_labels",
+        "orthographic_lineation"
+      ],
+      "claim_sensitivity": "low",
+      "potentially_meaning_bearing_cant_difference": false,
+      "review_paraphrase_es": "La ampliación consiste en vocalizaciones, rótulos y diferencias de puntuación/lineación; al normalizar esas formas no aparece una nueva proposición.",
+      "analytical_implication_es": "No convertir la mayor longitud de la fuente alternativa en mayor desarrollo narrativo.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q1998T10",
+      "principal_words_without_section_labels": 63,
+      "alternative_words_without_section_labels": 99,
+      "principal_line_count": 15,
+      "alternative_line_count": 23,
+      "alternative_section_label_count": 5,
+      "tokens_deleted_from_principal": 5,
+      "tokens_added_by_alternative": 41,
+      "matched_token_instances": 58,
+      "difference_classes": [
+        "vocables",
+        "repeated_words",
+        "temporal_lexical_variant"
+      ],
+      "claim_sensitivity": "medium",
+      "potentially_meaning_bearing_cant_difference": false,
+      "review_paraphrase_es": "Se amplían vocalizaciones y palabras repetidas; además, una variante local cambia una referencia temporal específica por un futuro indefinido.",
+      "analytical_implication_es": "La persistencia del deseo puede estudiarse, pero una lectura precisa de su horizonte temporal depende de la transcripción.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2000T05",
+      "principal_words_without_section_labels": 116,
+      "alternative_words_without_section_labels": 169,
+      "principal_line_count": 25,
+      "alternative_line_count": 39,
+      "alternative_section_label_count": 7,
+      "tokens_deleted_from_principal": 8,
+      "tokens_added_by_alternative": 61,
+      "matched_token_instances": 108,
+      "difference_classes": [
+        "vocables",
+        "backing_vocal_propositions",
+        "local_propositional_variants"
+      ],
+      "claim_sensitivity": "medium",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "La fuente alternativa añade réplicas de acompañamiento y modifica la forma de presentar una sugerencia; no constituye simplemente otro verso principal.",
+      "analytical_implication_es": "Separar voz principal y contracanto antes de describir aceptación, duda o recuperación de agencia.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2002T02",
+      "principal_words_without_section_labels": 136,
+      "alternative_words_without_section_labels": 211,
+      "principal_line_count": 43,
+      "alternative_line_count": 50,
+      "alternative_section_label_count": 7,
+      "tokens_deleted_from_principal": 4,
+      "tokens_added_by_alternative": 79,
+      "matched_token_instances": 132,
+      "difference_classes": [
+        "radio_interstitial",
+        "section_labels",
+        "minor_transcription_variants"
+      ],
+      "claim_sensitivity": "high_context",
+      "potentially_meaning_bearing_cant_difference": false,
+      "review_paraphrase_es": "La ampliación principal es una intervención de presentador en español que presenta la emisora y anuncia la siguiente canción; no prolonga la voz del tema cantado.",
+      "analytical_implication_es": "Mantener el intersticio fuera del análisis principal de letras e incluirlo solamente en un brazo explícito de contexto del álbum.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2002T04",
+      "principal_words_without_section_labels": 84,
+      "alternative_words_without_section_labels": 153,
+      "principal_line_count": 19,
+      "alternative_line_count": 58,
+      "alternative_section_label_count": 11,
+      "tokens_deleted_from_principal": 11,
+      "tokens_added_by_alternative": 80,
+      "matched_token_instances": 73,
+      "difference_classes": [
+        "vocables",
+        "vocalist_labels",
+        "local_propositional_variants"
+      ],
+      "claim_sensitivity": "medium",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "Predominan vocalizaciones y etiquetas de intérprete, pero hay una divergencia léxica local que altera cómo se formula la relación con el riesgo y la pérdida.",
+      "analytical_implication_es": "No presentar una interpretación fina de la apuesta o la derrota como estable sin contrastar la grabación.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2002T05",
+      "principal_words_without_section_labels": 219,
+      "alternative_words_without_section_labels": 354,
+      "principal_line_count": 54,
+      "alternative_line_count": 75,
+      "alternative_section_label_count": 10,
+      "tokens_deleted_from_principal": 17,
+      "tokens_added_by_alternative": 152,
+      "matched_token_instances": 202,
+      "difference_classes": [
+        "radio_interstitial",
+        "affective_lexical_variant",
+        "section_labels"
+      ],
+      "claim_sensitivity": "high",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "Una larga intervención radial explica gran parte de la extensión. En el canto también existe una diferencia léxica que cambia una valoración afectiva y la formulación de una dificultad.",
+      "analytical_implication_es": "El tema general puede persistir, pero la atribución de hostilidad o su intensidad requiere verificar el verso y retirar la voz del presentador.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2002T10",
+      "principal_words_without_section_labels": 185,
+      "alternative_words_without_section_labels": 316,
+      "principal_line_count": 38,
+      "alternative_line_count": 83,
+      "alternative_section_label_count": 11,
+      "tokens_deleted_from_principal": 11,
+      "tokens_added_by_alternative": 142,
+      "matched_token_instances": 174,
+      "difference_classes": [
+        "radio_interstitial",
+        "desire_lexical_variant",
+        "participant_variant",
+        "section_labels"
+      ],
+      "claim_sensitivity": "high",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "La fuente alternativa incorpora una secuencia de radio con presentadores y retórica religiosa. En la letra cambian una expresión de deseo y un sujeto individual frente a uno colectivo.",
+      "analytical_implication_es": "No interpretar el material radial como conversión del narrador; tratar como dependientes de la fuente las conclusiones sobre deseo y pertenencia colectiva.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2002T13",
+      "principal_words_without_section_labels": 197,
+      "alternative_words_without_section_labels": 269,
+      "principal_line_count": 48,
+      "alternative_line_count": 65,
+      "alternative_section_label_count": 11,
+      "tokens_deleted_from_principal": 17,
+      "tokens_added_by_alternative": 89,
+      "matched_token_instances": 180,
+      "difference_classes": [
+        "polarity_variant",
+        "participant_variant",
+        "vocalist_labels",
+        "orthographic_lineation"
+      ],
+      "claim_sensitivity": "high",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "La mayor longitud procede sobre todo de rótulos y disposición de versos, pero existe una discrepancia decisiva entre una referencia universal afirmativa y una ausencia negada en una frase de percepción.",
+      "analytical_implication_es": "Excluir esta frase de afirmaciones precisas sobre presencia, ausencia o multiplicación de voces hasta verificar audio o una transcripción autorizada; similitud de vocabulario no garantiza equivalencia proposicional.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2005T02",
+      "principal_words_without_section_labels": 89,
+      "alternative_words_without_section_labels": 126,
+      "principal_line_count": 15,
+      "alternative_line_count": 32,
+      "alternative_section_label_count": 5,
+      "tokens_deleted_from_principal": 5,
+      "tokens_added_by_alternative": 42,
+      "matched_token_instances": 84,
+      "difference_classes": [
+        "vocables",
+        "isolated_negation",
+        "sexual_lexical_ambiguity",
+        "section_labels"
+      ],
+      "claim_sensitivity": "medium",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "La ampliación se debe principalmente a vocalizaciones; aparecen negativas aisladas y una grafía alternativa cuya ambigüedad puede cambiar la interpretación sexual de una frase.",
+      "analytical_implication_es": "No usar una clasificación automática de sexualidad o negación como evidencia firme de cambio estilístico en este caso.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2007T01",
+      "principal_words_without_section_labels": 137,
+      "alternative_words_without_section_labels": 210,
+      "principal_line_count": 26,
+      "alternative_line_count": 49,
+      "alternative_section_label_count": 10,
+      "tokens_deleted_from_principal": 5,
+      "tokens_added_by_alternative": 78,
+      "matched_token_instances": 132,
+      "difference_classes": [
+        "vocables",
+        "section_labels",
+        "minor_function_word_variants"
+      ],
+      "claim_sensitivity": "low",
+      "potentially_meaning_bearing_cant_difference": false,
+      "review_paraphrase_es": "La diferencia de extensión procede principalmente de sílabas cantadas y rótulos; las variantes restantes son de contracción, ortografía y palabras funcionales.",
+      "analytical_implication_es": "La duración textual adicional no sustenta una expansión del argumento ni un incremento de complejidad conceptual.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2007T05",
+      "principal_words_without_section_labels": 269,
+      "alternative_words_without_section_labels": 451,
+      "principal_line_count": 47,
+      "alternative_line_count": 83,
+      "alternative_section_label_count": 9,
+      "tokens_deleted_from_principal": 5,
+      "tokens_added_by_alternative": 187,
+      "matched_token_instances": 264,
+      "difference_classes": [
+        "backing_vocal_propositions",
+        "repeated_desire_motif",
+        "local_propositional_variant"
+      ],
+      "claim_sensitivity": "high",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "La fuente alternativa registra un contracanto repetido sobre la búsqueda de excitación. No es una vocalización vacía: aporta una postura semántica concurrente que falta en la transcripción principal.",
+      "analytical_implication_es": "Las conclusiones sobre deseo, control o transformación y cualquier arco de voces son sensibles a esa capa; representar el contracanto separadamente y comprobar ambas fuentes.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    },
+    {
+      "song_id": "Q2013T04",
+      "principal_words_without_section_labels": 201,
+      "alternative_words_without_section_labels": 312,
+      "principal_line_count": 39,
+      "alternative_line_count": 53,
+      "alternative_section_label_count": 8,
+      "tokens_deleted_from_principal": 1,
+      "tokens_added_by_alternative": 112,
+      "matched_token_instances": 200,
+      "difference_classes": [
+        "vocables",
+        "affective_action_variant",
+        "collective_participant_variant",
+        "backing_vocal_repetition"
+      ],
+      "claim_sensitivity": "high",
+      "potentially_meaning_bearing_cant_difference": true,
+      "review_paraphrase_es": "Además de vocalizaciones y duplicación de contracantos, cambia un verbo de afecto por una acción corporal y el cierre alternativo introduce una referencia colectiva junto a la individual.",
+      "analytical_implication_es": "No fundar en este caso una conclusión de mayor vulnerabilidad ni de paso del yo al nosotros sin resolver primero la discrepancia de transcripción.",
+      "correct_wording_adjudicated": false,
+      "principal_corpus_changed": false
+    }
+  ]
+}

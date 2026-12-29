@@ -1,0 +1,274 @@
+{
+ "agreement_B3_vs_essentia_smoothed": {
+  "Perro": 0.618,
+  "Selva": 0.63,
+  "Hundido": 0.814,
+  "Reloj": 0.752,
+  "Dejame": 0.634
+ },
+ "agreement_B3_vs_B_root": {
+  "Perro": 0.859,
+  "Selva": 0.89,
+  "Hundido": 0.969,
+  "Reloj": 0.944,
+  "Dejame": 0.891
+ },
+ "H1_B3_LTM_sum": {
+  "obs": -0.0412,
+  "null_mean": 0.0021,
+  "z": -0.34,
+  "p_one_sided": 0.6221,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   -0.2959,
+   0.1906
+  ]
+ },
+ "H1_B3_changes": {
+  "obs": -0.0128,
+  "null_mean": 0.0009,
+  "z": -0.57,
+  "p_one_sided": 0.7395,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   -0.0625,
+   0.0292
+  ]
+ },
+ "chorus_repeat_only_sets": {
+  "Perro": [
+   2,
+   3,
+   5,
+   6
+  ],
+  "Selva": [
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   18
+  ],
+  "Hundido": [
+   5,
+   10,
+   11,
+   13,
+   14,
+   16,
+   17,
+   18
+  ],
+  "Reloj": [
+   1,
+   5,
+   8
+  ],
+  "Dejame": []
+ },
+ "H1_repeatonly_LTM_sum": {
+  "obs": 0.2682,
+  "null_mean": -0.0088,
+  "z": 1.86,
+  "p_one_sided": 0.037,
+  "n_entries": 12,
+  "ci95_obs_minus_null": [
+   -0.0241,
+   0.5558
+  ]
+ },
+ "EXPL_last4_LTM": {
+  "obs": 0.7912,
+  "null_mean": -0.0038,
+  "z": 2.95,
+  "p_one_sided": 0.0048,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   0.2227,
+   1.2561
+  ]
+ },
+ "EXPL_last4_changes": {
+  "obs": 0.0922,
+  "null_mean": 0.0004,
+  "z": 2.11,
+  "p_one_sided": 0.0277,
+  "n_entries": 15,
+  "ci95_obs_minus_null": [
+   0.0,
+   0.1667
+  ]
+ },
+ "H1_IC_per_event_LTM": {
+  "obs_bits_per_event": 0.002,
+  "p_one_sided": 0.3891,
+  "n": 12
+ },
+ "EXPL_instr_vs_vocal_IC_LTM_noedges": {
+  "obs_instr_minus_vocal_bits_per_event": -0.352,
+  "p_one_sided": 0.8738,
+  "songs": 5
+ },
+ "EXPL_instr_vs_vocal_IC_LTM_all": {
+  "obs_instr_minus_vocal_bits_per_event": 0.204,
+  "p_one_sided": 0.1684,
+  "songs": 5
+ },
+ "EXPL_instr_vs_vocal_IC_B3_noedges": {
+  "obs_instr_minus_vocal_bits_per_event": -0.256,
+  "p_one_sided": 0.7163,
+  "songs": 5
+ },
+ "EXPL_instr_vs_vocal_IC_STM_noedges": {
+  "obs_instr_minus_vocal_bits_per_event": 0.87,
+  "p_one_sided": 0.0086,
+  "songs": 5
+ },
+ "agreement_by_section_B3_vs_essentia": {
+  "Perro": {
+   "verse": 0.744,
+   "chorus": 0.616,
+   "instr": 0.492
+  },
+  "Selva": {
+   "verse": 0.468,
+   "chorus": 0.704,
+   "instr": 0.624
+  },
+  "Hundido": {
+   "verse": 0.771,
+   "chorus": 0.826,
+   "instr": 0.832
+  },
+  "Reloj": {
+   "verse": 0.752,
+   "chorus": 0.71,
+   "instr": 0.832
+  },
+  "Dejame": {
+   "verse": 0.523,
+   "chorus": 0.758,
+   "instr": 0.537
+  }
+ },
+ "EXPL_HR_chorus_vs_verse": {
+  "Perro": {
+   "chorus_minus_verse_changes_per4": 0.476,
+   "p_two_sided": 0.004
+  },
+  "Selva": {
+   "chorus_minus_verse_changes_per4": 0.79,
+   "p_two_sided": 0.0002
+  },
+  "Hundido": {
+   "chorus_minus_verse_changes_per4": -0.048,
+   "p_two_sided": 0.5803
+  },
+  "Reloj": {
+   "chorus_minus_verse_changes_per4": 0.41,
+   "p_two_sided": 0.0182
+  },
+  "Dejame": {
+   "chorus_minus_verse_changes_per4": -0.318,
+   "p_two_sided": 0.1598
+  },
+  "pooled_mean": {
+   "obs": 0.262,
+   "p_one_sided": 0.002
+  }
+ },
+ "selva_chroma_share": {
+  "verse": {
+   "B": 0.131,
+   "D": 0.095,
+   "Eb": 0.076,
+   "A": 0.097,
+   "Bb": 0.068,
+   "E": 0.118,
+   "F#": 0.099,
+   "G": 0.05
+  },
+  "chorus": {
+   "B": 0.145,
+   "D": 0.116,
+   "Eb": 0.056,
+   "A": 0.108,
+   "Bb": 0.06,
+   "E": 0.095,
+   "F#": 0.097,
+   "G": 0.054
+  },
+  "instr": {
+   "B": 0.21,
+   "D": 0.086,
+   "Eb": 0.057,
+   "A": 0.098,
+   "Bb": 0.068,
+   "E": 0.086,
+   "F#": 0.099,
+   "G": 0.062
+  }
+ },
+ "selva_D_minus_Dsharp_chorus_minus_verse": {
+  "diff": 0.042,
+  "ci95": [
+   0.023,
+   0.059
+  ],
+  "n_verse_stanzas": 5,
+  "n_chorus_stanzas": 14,
+  "verse_mean": 0.016,
+  "chorus_mean": 0.059
+ },
+ "selva_B3_degree_share": {
+  "verse": [
+   [
+    "i",
+    45
+   ],
+   [
+    "bVII",
+    17
+   ],
+   [
+    "bIII",
+    13
+   ],
+   [
+    "iv",
+    2
+   ]
+  ],
+  "chorus": [
+   [
+    "i",
+    109
+   ],
+   [
+    "bVII",
+    64
+   ],
+   [
+    "bIII",
+    18
+   ],
+   [
+    "bVI",
+    4
+   ],
+   [
+    "bvi",
+    1
+   ]
+  ]
+ },
+ "n_tests_variants": 12
+}

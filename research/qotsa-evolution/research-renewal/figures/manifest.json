@@ -1,0 +1,144 @@
+{
+  "schema": "qotsa-renewal-figures-1",
+  "inputs": {
+    "control-results.json": "c1e9e6392514216d819af494362417d09a1268b51f7e81da07f4e76522897d99",
+    "research-renewal/context-probe-design.json": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+    "research-renewal/context-probe-results.json": "5b674b8978c483ab0be0e2964cf270a9bf232ef7b4d5439601b2505ea33d9a36",
+    "research-renewal/context-probe-source-guide.es.json": "899e1b42af7411b1e25fa2eb5a0e9b3429af902f370fb0b15c95c37fc033ca0f",
+    "research-renewal/context-reader-results.json": "022abb98728eec24eccf2662ea3f17e6c9abf0659829ef03bd37cb7ee3065996",
+    "research-renewal/narrative-anchor-review.es.json": "8683152950eb62356343fb9897c17ea56a603b280fd6f1e06f7e31cd878626fe",
+    "research-renewal/prototype-set-a.json": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+    "research-renewal/prototype-set-b.json": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0",
+    "research-renewal/temporal-argument-atlas.es.json": "d53510d41ce903257ead57b497b836e60a381e7583026363968455dbfa5d5361",
+    "results/songs.json": "cd661eb2fcf57cacd8c88d95f147a3aa1ff148edaeb74ad1363ed4b576a26ad8",
+    "semantic-controls.json": "ddda62b8a9a12e361a0ba7af9b4202d9335428ab00f2014568db6d01dcb074a7"
+  },
+  "outputs": {
+    "renewal-ablation-diagnostic-mobile.svg": "2d603d7751dd93b366a0c104638611505a65837afb75e8d74b3eef35c7b69575",
+    "renewal-ablation-diagnostic.svg": "dc682a77f2478e6f09eadd8142626a3cc13b01a0bda4bfd6765b07aac30a4abf",
+    "renewal-context-affinities-mobile.svg": "555d774ad8fd07d657df06fa03cb2a75ff7c49e3a574398ce6c4b86aa784ea58",
+    "renewal-context-affinities.svg": "7a28a624589d87de49dbf08997754efce95b28e5004fe832ff3586c34480ce6b",
+    "renewal-context-graph-mobile.svg": "4e7edaa434ac32c829f2a428f82a4b8a2cb2090f93a78054d5e415cf0b7c11c6",
+    "renewal-context-graph.svg": "79e6dd412fb48551386716a2a8e83f46fb60dac563be5ad5ed4b3c45aecdf3ec",
+    "renewal-context-ladder-mobile.svg": "44dd82a5d5504fda47957932ffe401d96c1aec3ddcf6f18d4e40cd20a36a4b1c",
+    "renewal-context-ladder.svg": "a970143a135c501c06954c2f2eac1b18e005239cdd6b76d6850c745c0e8f33d7",
+    "renewal-controls-mobile.svg": "148588029f9d0a6dbf154d067130148cfd0e518e68d4beddb364940f1ea0a97b",
+    "renewal-controls.svg": "2f151a6a7b9a53e007b34517112fba8e4a5e1a8f8f64b496a61961b1e7fe53fa",
+    "renewal-line-ablation-mobile.svg": "e506b7c59d2ad427b088d2c92d76110011bea2a1856f254bb47016c93e6669a7",
+    "renewal-line-ablation.svg": "f37306734aaab03fafa3b2e8bf339aba2795d1e4265b75b88ad58e41df968e07",
+    "renewal-narrative-types-mobile.svg": "3057a56acfaca8f915f23492a41898400de184c61246e0e65568f0141dd6e114",
+    "renewal-narrative-types.svg": "544804610420a2a4368e0c43fa87d48b5d94cb8eb472070fc181d68ed4475fb2",
+    "renewal-temporal-atlas-mobile.svg": "b7701a9595568dffc643c97955f3bf1ba09e1a618cfada1e84d26dab20c2b52b",
+    "renewal-temporal-atlas.svg": "18dc0dfc26000705a8c843c0a87d2048afa610c8ce2e96a7cd79d3598b31fa10",
+    "renewal-window-paradox-mobile.svg": "7d59b88e0fc5beafe008817ad763bf1d9ce7ff6e0e606baa7523dd9bf13e39d0",
+    "renewal-window-paradox.svg": "0d47d04cfc8865a562cc4a20c5a94f9dfb87846bbf59968bf41bd6955d4da6a2"
+  },
+  "all_outputs_use_saved_inputs": true,
+  "raw_lyrics_exported": false,
+  "layout_checks": [
+    {
+      "figure": "renewal-narrative-types.svg",
+      "text_objects_checked": 34,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-narrative-types-mobile.svg",
+      "text_objects_checked": 34,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-controls.svg",
+      "text_objects_checked": 40,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-controls-mobile.svg",
+      "text_objects_checked": 93,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-context-affinities.svg",
+      "text_objects_checked": 101,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-context-affinities-mobile.svg",
+      "text_objects_checked": 101,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-context-ladder.svg",
+      "text_objects_checked": 110,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-context-ladder-mobile.svg",
+      "text_objects_checked": 184,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-window-paradox.svg",
+      "text_objects_checked": 43,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-window-paradox-mobile.svg",
+      "text_objects_checked": 43,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-line-ablation.svg",
+      "text_objects_checked": 126,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-line-ablation-mobile.svg",
+      "text_objects_checked": 126,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-ablation-diagnostic.svg",
+      "text_objects_checked": 28,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-ablation-diagnostic-mobile.svg",
+      "text_objects_checked": 21,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-context-graph.svg",
+      "text_objects_checked": 21,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-context-graph-mobile.svg",
+      "text_objects_checked": 23,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-temporal-atlas.svg",
+      "text_objects_checked": 91,
+      "overflow": 0
+    },
+    {
+      "figure": "renewal-temporal-atlas-mobile.svg",
+      "text_objects_checked": 83,
+      "overflow": 0
+    }
+  ],
+  "redaction_mapping": {
+    "I": "prototype-set-a.json",
+    "II": "prototype-set-b.json"
+  },
+  "validation": {
+    "control_triplets": 12,
+    "context_rows": 240,
+    "ablations": 180,
+    "reordered_conditions": 30,
+    "reader_responses": 36,
+    "reader_fields": 288,
+    "atlas_albums": 8,
+    "atlas_cases": 12
+  }
+}

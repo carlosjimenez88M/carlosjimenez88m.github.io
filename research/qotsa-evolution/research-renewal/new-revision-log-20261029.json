@@ -1,0 +1,51 @@
+{
+  "schema": "qotsa-new-three-successive-passes-20261029",
+  "starting_sha256": "2c544aa68748203703c419d2d925733432b1ecad9daac75eed7d1d2be379ac8c",
+  "passes": [
+    {
+      "pass": 1,
+      "reviewer": "qotsa_new_pass_1",
+      "input_sha256": "2c544aa68748203703c419d2d925733432b1ecad9daac75eed7d1d2be379ac8c",
+      "output_sha256": "f7622acbed550358589ade6c9841f062b8b93df949cb68f170743b5042fae85e",
+      "review_file": "new-pass-1-20261029.es.md",
+      "implemented": [
+        "Recovered explicit chronology across eight releases and early counterexamples",
+        "Distinguished catalogue, case reading and context probe units",
+        "Restored all six subtopics with reader disagreement and semantic audit",
+        "Defined actual model IDs and clarified same winner versus relative change",
+        "Rewrote conclusions around literary finding and instrument finding separately"
+      ]
+    },
+    {
+      "pass": 2,
+      "reviewer": "qotsa_new_pass_2",
+      "input_sha256": "f7622acbed550358589ade6c9841f062b8b93df949cb68f170743b5042fae85e",
+      "output_sha256": "6516d19395b18a3979152888ea38769c69d677bc77930344f8051579e0a13e52",
+      "review_file": "new-pass-2-20261029.es.md",
+      "implemented": [
+        "Corrected Sicily exposure sequence: refusal, attachment, warning, return",
+        "Scoped temporal comparisons without suggesting first appearance or replacement",
+        "Moved duplicative detailed atlas to methods",
+        "Requested exact-focus pending-outcome labels in atlas",
+        "Kept geometric implications in prose and precise auxiliary quantities in methods"
+      ]
+    },
+    {
+      "pass": 3,
+      "reviewer": "qotsa_new_pass_3",
+      "input_sha256": "6516d19395b18a3979152888ea38769c69d677bc77930344f8051579e0a13e52",
+      "output_sha256": "986d20309a2708da4e655bba2d93f0c54984655ee66bf163f6203e6da0fd8dca",
+      "review_file": "new-pass-3-20261029.es.md",
+      "implemented": [
+        "Corrected atlas/map overlap: five shared and fifteen distinct songs",
+        "Distinguished relative B-minus-A change from absolute B affinity",
+        "Clarified RAG two-of-six measures full anchor exposure, not response quality",
+        "Named generative reader models separately from embedding encoders",
+        "Scoped catalogue as first eight studio albums"
+      ]
+    }
+  ],
+  "new_api_calls": 0,
+  "complete": true,
+  "final_sha256": "986d20309a2708da4e655bba2d93f0c54984655ee66bf163f6203e6da0fd8dca"
+}

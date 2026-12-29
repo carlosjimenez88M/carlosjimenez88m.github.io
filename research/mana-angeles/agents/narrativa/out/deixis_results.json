@@ -1,0 +1,714 @@
+{
+ "n_songs": {
+  "ang": 12,
+  "nin": 12,
+  "fal": 11
+ },
+ "tests": {
+  "H1a_addr_sung": {
+   "ang": 0.547,
+   "ctrl": 0.58,
+   "diff": -0.032,
+   "ci95": [
+    -0.272,
+    0.212
+   ],
+   "p": 0.6015,
+   "side": "greater",
+   "vs_nin": 0.861,
+   "vs_fal": 0.2725
+  },
+  "H1b_imp_sung": {
+   "ang": 0.275,
+   "ctrl": 0.154,
+   "diff": 0.121,
+   "ci95": [
+    -0.041,
+    0.298
+   ],
+   "p": 0.083,
+   "side": "greater",
+   "vs_nin": 0.0716,
+   "vs_fal": 0.1796
+  },
+  "H1a_addr_unique": {
+   "ang": 0.526,
+   "ctrl": 0.571,
+   "diff": -0.045,
+   "ci95": [
+    -0.279,
+    0.193
+   ],
+   "p": 0.6352,
+   "side": "greater",
+   "vs_nin": 0.889,
+   "vs_fal": 0.2933
+  },
+  "H1b_imp_unique": {
+   "ang": 0.249,
+   "ctrl": 0.15,
+   "diff": 0.099,
+   "ci95": [
+    -0.052,
+    0.264
+   ],
+   "p": 0.1202,
+   "side": "greater",
+   "vs_nin": 0.1068,
+   "vs_fal": 0.2246
+  },
+  "X_narr_sung": {
+   "ang": 0.246,
+   "ctrl": 0.125,
+   "diff": 0.121,
+   "ci95": [
+    -0.073,
+    0.334
+   ],
+   "p": 0.2517,
+   "side": "two",
+   "vs_nin": 0.2791,
+   "vs_fal": 0.4415
+  },
+  "X_q_sung": {
+   "ang": 0.098,
+   "ctrl": 0.142,
+   "diff": -0.044,
+   "ci95": [
+    -0.158,
+    0.075
+   ],
+   "p": 0.4993,
+   "side": "two",
+   "vs_nin": 0.3957,
+   "vs_fal": 0.7976
+  },
+  "X_voc_sung": {
+   "ang": 0.089,
+   "ctrl": 0.106,
+   "diff": -0.017,
+   "ci95": [
+    -0.109,
+    0.08
+   ],
+   "p": 0.7603,
+   "side": "two",
+   "vs_nin": 0.2979,
+   "vs_fal": 0.4661
+  },
+  "X_neg100": {
+   "ang": 5.096,
+   "ctrl": 4.386,
+   "diff": 0.71,
+   "ci95": [
+    -1.529,
+    3.24
+   ],
+   "p": 0.5692,
+   "side": "two",
+   "vs_nin": 0.7207,
+   "vs_fal": 0.5307
+  },
+  "X_addr_shift": {
+   "ang": 0.047,
+   "ctrl": 0.018,
+   "diff": 0.029,
+   "ci95": [
+    -0.343,
+    0.41
+   ],
+   "p": 0.8792,
+   "side": "two",
+   "vs_nin": 0.8376,
+   "vs_fal": 1.0
+  },
+  "X_we_sung": {
+   "ang": 0.042,
+   "ctrl": 0.048,
+   "diff": -0.006,
+   "ci95": [
+    -0.072,
+    0.067
+   ],
+   "p": 0.8826,
+   "side": "two",
+   "vs_nin": 0.8618,
+   "vs_fal": 0.9692
+  }
+ },
+ "gee_sung": {
+  "addr": {
+   "C(album, Treatment(\"nin\"))[T.ang]": {
+    "OR": 0.53,
+    "ci": [
+     0.17,
+     1.66
+    ],
+    "p": 0.2746
+   },
+   "C(album, Treatment(\"nin\"))[T.fal]": {
+    "OR": 0.36,
+    "ci": [
+     0.1,
+     1.31
+    ],
+    "p": 0.123
+   },
+   "ang_vs_pooled": {
+    "OR": 0.87,
+    "ci": [
+     0.33,
+     2.32
+    ],
+    "p": 0.7794
+   }
+  },
+  "has_imp": {
+   "C(album, Treatment(\"nin\"))[T.ang]": {
+    "OR": 2.29,
+    "ci": [
+     0.87,
+     6.01
+    ],
+    "p": 0.0917
+   },
+   "C(album, Treatment(\"nin\"))[T.fal]": {
+    "OR": 1.29,
+    "ci": [
+     0.35,
+     4.81
+    ],
+    "p": 0.7049
+   },
+   "ang_vs_pooled": {
+    "OR": 2.03,
+    "ci": [
+     0.76,
+     5.41
+    ],
+    "p": 0.1582
+   }
+  },
+  "narr": {
+   "C(album, Treatment(\"nin\"))[T.ang]": {
+    "OR": 2.49,
+    "ci": [
+     0.53,
+     11.76
+    ],
+    "p": 0.25
+   },
+   "C(album, Treatment(\"nin\"))[T.fal]": {
+    "OR": 1.17,
+    "ci": [
+     0.17,
+     8.05
+    ],
+    "p": 0.8764
+   },
+   "ang_vs_pooled": {
+    "OR": 2.31,
+    "ci": [
+     0.59,
+     9.04
+    ],
+    "p": 0.2294
+   }
+  }
+ },
+ "H2_yo_to_we_vs_social": {
+  "table_social_rows": [
+   [
+    0,
+    7
+   ],
+   [
+    3,
+    25
+   ]
+  ],
+  "OR": 0.0,
+  "p": 1.0
+ },
+ "H2_yo_to_we_vs_social_broad": {
+  "table_social_rows": [
+   [
+    0,
+    10
+   ],
+   [
+    3,
+    22
+   ]
+  ],
+  "OR": 0.0,
+  "p": 1.0
+ },
+ "H2_we_any_vs_social": {
+  "table_social_rows": [
+   [
+    2,
+    5
+   ],
+   [
+    6,
+    22
+   ]
+  ],
+  "OR": 1.47,
+  "p": 0.5158
+ },
+ "yo_to_we_songs": [
+  [
+   "nin",
+   2,
+   "Oye Mi Amor"
+  ],
+  [
+   "nin",
+   7,
+   "La Chula"
+  ],
+  [
+   "fal",
+   11,
+   "No Me Mires Así"
+  ]
+ ],
+ "we_any_songs": [
+  [
+   "ang",
+   4,
+   "El Reloj Cucú"
+  ],
+  [
+   "ang",
+   7,
+   "Siembra el Amor"
+  ],
+  [
+   "nin",
+   2,
+   "Oye Mi Amor"
+  ],
+  [
+   "nin",
+   5,
+   "¿Dónde Jugarán los Niños?"
+  ],
+  [
+   "nin",
+   7,
+   "La Chula"
+  ],
+  [
+   "fal",
+   4,
+   "Buscándola"
+  ],
+  [
+   "fal",
+   10,
+   "Maneo"
+  ],
+  [
+   "fal",
+   11,
+   "No Me Mires Así"
+  ]
+ ],
+ "third_to_second_songs": [
+  [
+   "ang",
+   2,
+   "Selva Negra"
+  ],
+  [
+   "ang",
+   12,
+   "El Borracho"
+  ],
+  [
+   "nin",
+   7,
+   "La Chula"
+  ],
+  [
+   "nin",
+   11,
+   "Huele a Tristeza"
+  ],
+  [
+   "fal",
+   5,
+   "Soledad"
+  ]
+ ],
+ "X_third_to_second_vs_social": {
+  "table_social_rows": [
+   [
+    1,
+    6
+   ],
+   [
+    4,
+    24
+   ]
+  ],
+  "OR": 1.0,
+  "p": 0.6973
+ },
+ "POSTHOC_nonromantic_addressee": {
+  "ang": "5/12",
+  "ctrl": "3/23",
+  "OR": 4.76,
+  "p_two": 0.0912,
+  "by_album": {
+   "ang": {
+    "amante": 5,
+    "ninguno": 2,
+    "no-humano": 2,
+    "no-humano/oyente": 1,
+    "otro-humano": 0,
+    "oyente": 2
+   },
+   "fal": {
+    "amante": 4,
+    "ninguno": 6,
+    "no-humano": 0,
+    "no-humano/oyente": 0,
+    "otro-humano": 1,
+    "oyente": 0
+   },
+   "nin": {
+    "amante": 9,
+    "ninguno": 1,
+    "no-humano": 0,
+    "no-humano/oyente": 0,
+    "otro-humano": 0,
+    "oyente": 2
+   }
+  }
+ },
+ "POSTHOC_nonromantic_among_addressing": {
+  "table": [
+   [
+    5,
+    5
+   ],
+   [
+    3,
+    13
+   ]
+  ],
+  "OR": 4.33,
+  "p_two": 0.1892
+ },
+ "interlocution_maps": {
+  "ang": {
+   "speaker_x_addressee": {
+    "yo": {
+     "tú": 47,
+     "ustedes": 0,
+     "∅": 19
+    },
+    "nosotros": {
+     "tú": 3,
+     "ustedes": 0,
+     "∅": 2
+    },
+    "∅": {
+     "tú": 13,
+     "ustedes": 1,
+     "∅": 39
+    }
+   },
+   "mode_transitions_sung": {
+    "NONE": {
+     "NONE": 3,
+     "NARR": 3,
+     "SELF": 2,
+     "WE": 0,
+     "ADDR": 4
+    },
+    "NARR": {
+     "NONE": 4,
+     "NARR": 21,
+     "SELF": 2,
+     "WE": 0,
+     "ADDR": 10
+    },
+    "SELF": {
+     "NONE": 4,
+     "NARR": 4,
+     "SELF": 3,
+     "WE": 0,
+     "ADDR": 9
+    },
+    "WE": {
+     "NONE": 0,
+     "NARR": 0,
+     "SELF": 2,
+     "WE": 0,
+     "ADDR": 0
+    },
+    "ADDR": {
+     "NONE": 3,
+     "NARR": 8,
+     "SELF": 7,
+     "WE": 2,
+     "ADDR": 55
+    }
+   },
+   "mode_share_unique": {
+    "ADDR": 0.516,
+    "NARR": 0.234,
+    "SELF": 0.153,
+    "NONE": 0.081,
+    "WE": 0.016
+   },
+   "open_mode": {
+    "ADDR": 5,
+    "SELF": 4,
+    "NARR": 3
+   },
+   "close_mode": {
+    "ADDR": 8,
+    "NONE": 2,
+    "NARR": 2
+   }
+  },
+  "fal": {
+   "speaker_x_addressee": {
+    "yo": {
+     "tú": 23,
+     "ustedes": 2,
+     "∅": 32
+    },
+    "nosotros": {
+     "tú": 3,
+     "ustedes": 0,
+     "∅": 1
+    },
+    "∅": {
+     "tú": 7,
+     "ustedes": 0,
+     "∅": 12
+    }
+   },
+   "mode_transitions_sung": {
+    "NONE": {
+     "NONE": 0,
+     "NARR": 0,
+     "SELF": 1,
+     "WE": 0,
+     "ADDR": 1
+    },
+    "NARR": {
+     "NONE": 0,
+     "NARR": 7,
+     "SELF": 1,
+     "WE": 0,
+     "ADDR": 2
+    },
+    "SELF": {
+     "NONE": 2,
+     "NARR": 1,
+     "SELF": 26,
+     "WE": 0,
+     "ADDR": 7
+    },
+    "WE": {
+     "NONE": 0,
+     "NARR": 0,
+     "SELF": 1,
+     "WE": 0,
+     "ADDR": 0
+    },
+    "ADDR": {
+     "NONE": 0,
+     "NARR": 1,
+     "SELF": 7,
+     "WE": 1,
+     "ADDR": 34
+    }
+   },
+   "mode_share_unique": {
+    "ADDR": 0.438,
+    "SELF": 0.4,
+    "NARR": 0.112,
+    "NONE": 0.038,
+    "WE": 0.012
+   },
+   "open_mode": {
+    "ADDR": 4,
+    "SELF": 4,
+    "NARR": 2,
+    "NONE": 1
+   },
+   "close_mode": {
+    "ADDR": 5,
+    "SELF": 4,
+    "NARR": 1,
+    "NONE": 1
+   }
+  },
+  "nin": {
+   "speaker_x_addressee": {
+    "yo": {
+     "tú": 48,
+     "ustedes": 0,
+     "∅": 18
+    },
+    "nosotros": {
+     "tú": 2,
+     "ustedes": 0,
+     "∅": 1
+    },
+    "∅": {
+     "tú": 13,
+     "ustedes": 2,
+     "∅": 14
+    }
+   },
+   "mode_transitions_sung": {
+    "NONE": {
+     "NONE": 0,
+     "NARR": 0,
+     "SELF": 0,
+     "WE": 0,
+     "ADDR": 1
+    },
+    "NARR": {
+     "NONE": 1,
+     "NARR": 6,
+     "SELF": 4,
+     "WE": 1,
+     "ADDR": 1
+    },
+    "SELF": {
+     "NONE": 0,
+     "NARR": 3,
+     "SELF": 7,
+     "WE": 0,
+     "ADDR": 11
+    },
+    "WE": {
+     "NONE": 0,
+     "NARR": 1,
+     "SELF": 0,
+     "WE": 0,
+     "ADDR": 0
+    },
+    "ADDR": {
+     "NONE": 2,
+     "NARR": 3,
+     "SELF": 10,
+     "WE": 0,
+     "ADDR": 67
+    }
+   },
+   "mode_share_unique": {
+    "ADDR": 0.663,
+    "SELF": 0.184,
+    "NARR": 0.112,
+    "NONE": 0.031,
+    "WE": 0.01
+   },
+   "open_mode": {
+    "ADDR": 8,
+    "NARR": 2,
+    "SELF": 2
+   },
+   "close_mode": {
+    "ADDR": 6,
+    "NONE": 2,
+    "SELF": 2,
+    "NARR": 2
+   }
+  }
+ },
+ "X_narr_composition_ols": {
+  "Intercept": {
+   "b": 0.068,
+   "ci": [
+    -0.05,
+    0.186
+   ],
+   "p": 0.2495
+  },
+  "C(album, Treatment(\"nin\"))[T.ang]": {
+   "b": -0.058,
+   "ci": [
+    -0.234,
+    0.119
+   ],
+   "p": 0.5087
+  },
+  "C(album, Treatment(\"nin\"))[T.fal]": {
+   "b": 0.016,
+   "ci": [
+    -0.153,
+    0.185
+   ],
+   "p": 0.8476
+  },
+  "social": {
+   "b": 0.566,
+   "ci": [
+    0.38,
+    0.752
+   ],
+   "p": 0.0
+  }
+ },
+ "narr_by_social_album": [
+  [
+   "ang",
+   0,
+   0.057,
+   7
+  ],
+  [
+   "ang",
+   1,
+   0.51,
+   5
+  ],
+  [
+   "fal",
+   0,
+   0.06,
+   10
+  ],
+  [
+   "fal",
+   1,
+   0.889,
+   1
+  ],
+  [
+   "nin",
+   0,
+   0.059,
+   11
+  ],
+  [
+   "nin",
+   1,
+   0.727,
+   1
+  ]
+ ],
+ "social_songs_per_album": {
+  "ang": 5,
+  "fal": 1,
+  "nin": 1
+ },
+ "n_tests": {
+  "confirmatory": 3,
+  "confirmatory_variants": 2,
+  "exploratory": 8,
+  "posthoc": 2
+ }
+}

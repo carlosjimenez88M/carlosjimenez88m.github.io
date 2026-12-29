@@ -1,0 +1,236 @@
+{
+  "cases_sha256": "0de378072aa0b4ce20847d71ccbefda43b362e6db1fd38835bc1be4ac3e5ac2a",
+  "tasks": [
+    {
+      "task_id": "R01",
+      "kind": "cross_album",
+      "pair_id": "P01",
+      "song_ids": [
+        "Q2002T14",
+        "Q2023T06"
+      ],
+      "question_es": "¿Qué relación establece cada canción entre la mortalidad individual y una condición compartida de la vida? ¿Qué lectura alternativa impide reducir el contraste a miedo temprano y serenidad tardía?",
+      "required_evidence_ids": [
+        "Q2002T14L026",
+        "Q2002T14L036",
+        "Q2023T06L020",
+        "Q2023T06L033"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2002T14L026",
+          "song_id": "Q2002T14",
+          "position": 26,
+          "source_url": "https://lrclib.net/api/get/592607"
+        },
+        {
+          "line_id": "Q2002T14L036",
+          "song_id": "Q2002T14",
+          "position": 36,
+          "source_url": "https://lrclib.net/api/get/592607"
+        },
+        {
+          "line_id": "Q2023T06L020",
+          "song_id": "Q2023T06",
+          "position": 20,
+          "source_url": "https://lrclib.net/api/get/2482351"
+        },
+        {
+          "line_id": "Q2023T06L033",
+          "song_id": "Q2023T06",
+          "position": 33,
+          "source_url": "https://lrclib.net/api/get/2482351"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R02",
+      "kind": "cross_album",
+      "pair_id": "P02",
+      "song_ids": [
+        "Q2007T03",
+        "Q2023T05"
+      ],
+      "question_es": "¿Cómo se trata el precio de venderse o ascender en estas dos canciones? Distingue contradicción sostenida, cambio declarado y resultados que el texto no acredita.",
+      "required_evidence_ids": [
+        "Q2007T03L020",
+        "Q2007T03L042",
+        "Q2023T05L025",
+        "Q2023T05L035"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2007T03L020",
+          "song_id": "Q2007T03",
+          "position": 20,
+          "source_url": "https://lrclib.net/api/get/20320345"
+        },
+        {
+          "line_id": "Q2007T03L042",
+          "song_id": "Q2007T03",
+          "position": 42,
+          "source_url": "https://lrclib.net/api/get/20320345"
+        },
+        {
+          "line_id": "Q2023T05L025",
+          "song_id": "Q2023T05",
+          "position": 25,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        },
+        {
+          "line_id": "Q2023T05L035",
+          "song_id": "Q2023T05",
+          "position": 35,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R03",
+      "kind": "cross_album",
+      "pair_id": "P03",
+      "song_ids": [
+        "Q2000T08",
+        "Q2017T04"
+      ],
+      "question_es": "¿Qué posiciones ocupan quien necesita cercanía y quien ofrece amparo? ¿Qué límites de su capacidad de actuar permanecen abiertos en cada canción?",
+      "required_evidence_ids": [
+        "Q2000T08L007",
+        "Q2000T08L019",
+        "Q2017T04L018",
+        "Q2017T04L038"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2000T08L007",
+          "song_id": "Q2000T08",
+          "position": 7,
+          "source_url": "https://lrclib.net/api/get/592509"
+        },
+        {
+          "line_id": "Q2000T08L019",
+          "song_id": "Q2000T08",
+          "position": 19,
+          "source_url": "https://lrclib.net/api/get/592509"
+        },
+        {
+          "line_id": "Q2017T04L018",
+          "song_id": "Q2017T04",
+          "position": 18,
+          "source_url": "https://lrclib.net/api/get/794692"
+        },
+        {
+          "line_id": "Q2017T04L038",
+          "song_id": "Q2017T04",
+          "position": 38,
+          "source_url": "https://lrclib.net/api/get/794692"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R04",
+      "kind": "single_negative_control",
+      "song_ids": [
+        "Q2000T01"
+      ],
+      "question_es": "¿El desarrollo de la letra permite identificar una transformación o solo insistencia de un inventario? Distingue lo que la forma sugiere de una historia de consumo no relatada.",
+      "required_evidence_ids": [
+        "Q2000T01L001",
+        "Q2000T01L029"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2000T01L001",
+          "song_id": "Q2000T01",
+          "position": 1,
+          "source_url": "https://lrclib.net/api/get/592403"
+        },
+        {
+          "line_id": "Q2000T01L029",
+          "song_id": "Q2000T01",
+          "position": 29,
+          "source_url": "https://lrclib.net/api/get/592403"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R05",
+      "kind": "single_relational_change",
+      "song_ids": [
+        "Q2013T02"
+      ],
+      "question_es": "¿Qué cambia cuando regresa la imagen de navegación en esta letra? ¿Qué se puede afirmar sobre la relación y qué no se puede convertir en un acontecimiento literal?",
+      "required_evidence_ids": [
+        "Q2013T02L012",
+        "Q2013T02L032"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2013T02L012",
+          "song_id": "Q2013T02",
+          "position": 12,
+          "source_url": "https://lrclib.net/api/get/20352665"
+        },
+        {
+          "line_id": "Q2013T02L032",
+          "song_id": "Q2013T02",
+          "position": 32,
+          "source_url": "https://lrclib.net/api/get/20352665"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    },
+    {
+      "task_id": "R06",
+      "kind": "single_tense_and_realization",
+      "song_ids": [
+        "Q2023T05"
+      ],
+      "question_es": "¿Qué diferencia hay entre el éxito representado en futuro y el reconocimiento retrospectivo de una ruptura? Explica qué cambió según la voz y qué resultado externo o biográfico sigue sin acreditarse.",
+      "required_evidence_ids": [
+        "Q2023T05L018",
+        "Q2023T05L025"
+      ],
+      "required_evidence": [
+        {
+          "line_id": "Q2023T05L018",
+          "song_id": "Q2023T05",
+          "position": 18,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        },
+        {
+          "line_id": "Q2023T05L025",
+          "song_id": "Q2023T05",
+          "position": 25,
+          "source_url": "https://lrclib.net/api/get/2482392"
+        }
+      ],
+      "metric_scope": "Exposure of reviewer-selected documentary anchors; not exhaustive relevance, semantic correctness, or literary truth."
+    }
+  ],
+  "policies": [
+    "bm25",
+    "dense_small",
+    "dense_large",
+    "hybrid_rrf",
+    "ordered_all",
+    "shuffled_same",
+    "ordered_with_context"
+  ],
+  "retrieval_query_language": "en",
+  "answer_question_language": "es",
+  "retrieval_query_sha256": "84cdde3225f37f35b7ad367863bcd9b9d7ba83e4c9bd9e819e60eab1c08dff29",
+  "retrieval_scope": "Only songs in each fixed question, not an unrestricted catalogue search.",
+  "retrieved_blocks": 4,
+  "pair_diversification": "At least one block per song before filling remaining slots.",
+  "ordered_arms": "All blocks; actual context length recorded, not matched to four-block arms.",
+  "shuffle": "Same complete blocks shuffled within song with seed42; opaque line IDs prevent numeric order leakage.",
+  "maximum_lyric_context_characters": 16000,
+  "output_cap": 900,
+  "required_evidence_status": "Reviewer-selected exposure anchors, not exhaustive relevance or human gold.",
+  "source_context_separate": true
+}

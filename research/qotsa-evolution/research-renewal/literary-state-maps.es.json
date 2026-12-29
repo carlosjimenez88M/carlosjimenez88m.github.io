@@ -1,0 +1,965 @@
+{
+  "schema": "qotsa-literary-state-maps-v1",
+  "phase": "Secondary source-based literary analysis after context-probe results; not preregistered labels or automatic extraction.",
+  "source_prepared_sha256": "61e23a80d6df2233cab927a9db78980e96d07ecd9dc42297cee2f5d1e4d3e50e",
+  "claim_es": "En estos casos, reconocer el coste, declarar una salida y representarla como cumplida son operaciones distintas. La repetición puede conservar esa distancia.",
+  "scope_es": "Ocho casos escogidos para lectura comparada; no muestra de prevalencia ni clasificación exhaustiva de arcos en 88 canciones.",
+  "drawing_contract": {
+    "x_axis": "Orden de los pasajes en la transcripción, no tiempo del mundo ni años transcurridos.",
+    "lanes": [
+      "Lo representado o declarado",
+      "Lo pedido, proyectado o condicionado",
+      "Lo que la forma repite o revalúa"
+    ],
+    "edge_warning": "Aristas describen una relación textual; salvo explicitación, no causalidad ni identidad de voces.",
+    "colors": "Categorías lingüísticas/narrativas, no grados de madurez, calidad, verdad externa ni emoción."
+  },
+  "status_legend": {
+    "represented": "Un cambio o práctica se presenta como ocurrido dentro de una formulación, con nivel figurado conservado.",
+    "declared": "Posición o situación afirmada por una voz; no verificación externa.",
+    "projected": "Contenido futuro/intención, cumplimiento no establecido.",
+    "conditional": "Relación o alternativa dependiente de condición; no realización afirmada.",
+    "imperative": "Orden, exhortación o petición; no prueba de cumplimiento.",
+    "evaluated": "Pregunta, valoración o contraste.",
+    "uncertain": "Incertidumbre explícita.",
+    "formally_repeated": "Recurrencia verbal localizada, sin asumir estabilidad total de su sentido."
+  },
+  "comparisons": [
+    {
+      "id": "LC01",
+      "title_es": "La salida que se dice y la repetición que ocurre",
+      "song_ids": [
+        "Q2007T03",
+        "Q2023T05"
+      ],
+      "finding_es": "Designer hace retornar la declaración de no repetirse; Parade combina obediencia, pregunta por el precio y ruptura figurada con identidad todavía definida por el tú. La diferencia no autoriza una biografía de maduración."
+    },
+    {
+      "id": "LC02",
+      "title_es": "Separar el vínculo no elimina su huella",
+      "song_ids": [
+        "Q2005T06",
+        "Q2007T09",
+        "Q2023T09"
+      ],
+      "finding_es": "Reproducir, enterrar y retirar un olor son operaciones distintas sobre una presencia residual. En Emotion Sickness conviven transición afirmada, partida declarada y eliminación proyectada."
+    },
+    {
+      "id": "LC03",
+      "title_es": "Cercanía no es todavía cuidado",
+      "song_ids": [
+        "Q2017T04",
+        "Q2017T07",
+        "Q2023T08"
+      ],
+      "finding_es": "La protección ofrecida, la captura con deuda y el rescate rechazado pueden estar cerca por asunto y diferir por quién dispone de la salida."
+    }
+  ],
+  "cases": [
+    {
+      "song_id": "Q2007T03",
+      "title": "I'm Designer",
+      "year": 2007,
+      "album_id": "era2007",
+      "source_url": "https://lrclib.net/api/get/20320345",
+      "lyrics_sha256": "db142becff6d353ab0a02e53964159c98d9a3e9ed12aa1530d9229508a21600e",
+      "nodes": [
+        {
+          "id": "D1",
+          "label_es": "Yo convertido en mercancía",
+          "status": "declared",
+          "source_ids": [
+            "Q2007T03L010",
+            "Q2007T03L011",
+            "Q2007T03L019",
+            "Q2007T03L020"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 10,
+          "source_position_max": 20
+        },
+        {
+          "id": "D2",
+          "label_es": "No repetirse otra vez",
+          "status": "projected",
+          "source_ids": [
+            "Q2007T03L046"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 46,
+          "source_position_max": 46
+        },
+        {
+          "id": "D3",
+          "label_es": "La suficiencia sigue fuera de alcance",
+          "status": "evaluated",
+          "source_ids": [
+            "Q2007T03L047"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 47,
+          "source_position_max": 47
+        },
+        {
+          "id": "D4",
+          "label_es": "Vuelve la misma declaración",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2007T03L048"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 48,
+          "source_position_max": 48
+        },
+        {
+          "id": "D5",
+          "label_es": "La falsificación del yo vuelve al estribillo",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2007T03L055",
+            "Q2007T03L056",
+            "Q2007T03L057",
+            "Q2007T03L058"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 55,
+          "source_position_max": 58
+        }
+      ],
+      "edges": [
+        {
+          "from": "D1",
+          "to": "D2",
+          "type": "declared",
+          "label_es": "Se anuncia una salida de la repetición"
+        },
+        {
+          "from": "D2",
+          "to": "D4",
+          "type": "repeated",
+          "label_es": "La frase retorna dos líneas después"
+        },
+        {
+          "from": "D3",
+          "to": "D4",
+          "type": "juxtaposed",
+          "label_es": "La insuficiencia queda entre ambas apariciones"
+        },
+        {
+          "from": "D4",
+          "to": "D5",
+          "type": "repeated",
+          "label_es": "La autorrepresentación mercantil reaparece"
+        }
+      ],
+      "residue_es": "El texto formula la salida y realiza una repetición de esa fórmula.",
+      "limit_es": "La coincidencia verbal es comprobable; el sentido de repetirse podría ser estilístico o vital. No prueba una intención autoral ni una incapacidad psicológica.",
+      "level_es": "Enunciación y autorrepresentación figurada",
+      "outcome_es": "Se verifica la recurrencia de la frase; su contenido futuro no se acredita como conducta ya abandonada."
+    },
+    {
+      "song_id": "Q2023T05",
+      "title": "Made to Parade",
+      "year": 2023,
+      "album_id": "roman2023",
+      "source_url": "https://lrclib.net/api/get/2482392",
+      "lyrics_sha256": "a5334a1261d94d8a05d875d58d2f7d9547244795116132b9dad155772db787ed",
+      "nodes": [
+        {
+          "id": "P1",
+          "label_es": "Ascenso condicionado a obediencia",
+          "status": "imperative",
+          "source_ids": [
+            "Q2023T05L001",
+            "Q2023T05L002",
+            "Q2023T05L003",
+            "Q2023T05L004",
+            "Q2023T05L005",
+            "Q2023T05L006",
+            "Q2023T05L007"
+          ],
+          "actor_es": "voz que instruye",
+          "target_es": "tú",
+          "source_position_min": 1,
+          "source_position_max": 7
+        },
+        {
+          "id": "P2",
+          "label_es": "¿Compensa lo recibido lo entregado?",
+          "status": "evaluated",
+          "source_ids": [
+            "Q2023T05L011",
+            "Q2023T05L012"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 11,
+          "source_position_max": 12
+        },
+        {
+          "id": "P3",
+          "label_es": "Peso de las cadenas advertido al cortarse",
+          "status": "represented",
+          "source_ids": [
+            "Q2023T05L025",
+            "Q2023T05L026"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 25,
+          "source_position_max": 26
+        },
+        {
+          "id": "P3b",
+          "label_es": "Yo definido por el tú y por lo adorado",
+          "status": "declared",
+          "source_ids": [
+            "Q2023T05L028",
+            "Q2023T05L029",
+            "Q2023T05L030"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 28,
+          "source_position_max": 30
+        },
+        {
+          "id": "P4",
+          "label_es": "Pensar antes de entregar los mejores años",
+          "status": "imperative",
+          "source_ids": [
+            "Q2023T05L032",
+            "Q2023T05L033",
+            "Q2023T05L034",
+            "Q2023T05L035",
+            "Q2023T05L036"
+          ],
+          "actor_es": "voz que instruye",
+          "target_es": "tú",
+          "source_position_min": 32,
+          "source_position_max": 36
+        },
+        {
+          "id": "P5",
+          "label_es": "Seguir al otro se rechaza como posibilidad",
+          "status": "conditional",
+          "source_ids": [
+            "Q2023T05L045",
+            "Q2023T05L048"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 45,
+          "source_position_max": 48
+        }
+      ],
+      "edges": [
+        {
+          "from": "P1",
+          "to": "P2",
+          "type": "evaluative",
+          "label_es": "La recompensa queda sometida a una pregunta"
+        },
+        {
+          "from": "P2",
+          "to": "P3",
+          "type": "declared",
+          "label_es": "Una primera persona afirma una ruptura figurada"
+        },
+        {
+          "from": "P3",
+          "to": "P3b",
+          "type": "juxtaposed",
+          "label_es": "La ruptura no cierra la relación del yo con el tú y lo adorado"
+        },
+        {
+          "from": "P3b",
+          "to": "P4",
+          "type": "enunciative_shift",
+          "label_es": "De la identidad relacional al consejo al tú"
+        },
+        {
+          "from": "P4",
+          "to": "P5",
+          "type": "conditional",
+          "label_es": "El cierre formula la alternativa rechazada"
+        }
+      ],
+      "residue_es": "La ruptura figurada convive con la definición del yo por el tú y con la pregunta por lo adorado.",
+      "limit_es": "No se funden automáticamente tú, nosotros y yo. La cronología de publicación no convierte las dos canciones en vida de un personaje.",
+      "level_es": "Ruptura figurada, identidad relacional y consejo",
+      "outcome_es": "Se afirma una ruptura figurada; después el yo se define mediante el tú y lo adorado. No se acredita que toda dependencia termine."
+    },
+    {
+      "song_id": "Q2005T06",
+      "title": "In My Head",
+      "year": 2005,
+      "album_id": "lullabies2005",
+      "source_url": "https://lrclib.net/api/get/801401",
+      "lyrics_sha256": "435fd6c5b2e9cdb5ff52536f6ac75af8f1d22f917c5c341275a86e734fafad71",
+      "nodes": [
+        {
+          "id": "H1",
+          "label_es": "Ausencia del destinatario",
+          "status": "declared",
+          "source_ids": [
+            "Q2005T06L006"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú ausente",
+          "source_position_min": 6,
+          "source_position_max": 6
+        },
+        {
+          "id": "H2",
+          "label_es": "Reproducir y amplificar una canción compartida",
+          "status": "represented",
+          "source_ids": [
+            "Q2005T06L005",
+            "Q2005T06L006"
+          ],
+          "actor_es": "yo",
+          "target_es": "grabación",
+          "source_position_min": 5,
+          "source_position_max": 6
+        },
+        {
+          "id": "H3",
+          "label_es": "La presencia mental exige seguir escuchando",
+          "status": "declared",
+          "source_ids": [
+            "Q2005T06L007",
+            "Q2005T06L008"
+          ],
+          "actor_es": "yo",
+          "target_es": "huella del tú",
+          "source_position_min": 7,
+          "source_position_max": 8
+        },
+        {
+          "id": "H4",
+          "label_es": "La necesidad se reitera al cierre",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2005T06L031",
+            "Q2005T06L032",
+            "Q2005T06L033",
+            "Q2005T06L034",
+            "Q2005T06L036",
+            "Q2005T06L037",
+            "Q2005T06L038"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 31,
+          "source_position_max": 38
+        }
+      ],
+      "edges": [
+        {
+          "from": "H1",
+          "to": "H2",
+          "type": "represented",
+          "label_es": "Una práctica responde a la ausencia"
+        },
+        {
+          "from": "H2",
+          "to": "H3",
+          "type": "evaluative",
+          "label_es": "La práctica se presenta como recurso necesario"
+        },
+        {
+          "from": "H3",
+          "to": "H4",
+          "type": "repeated",
+          "label_es": "El recurso no desemboca en regreso representado"
+        }
+      ],
+      "residue_es": "La escucha sostiene presencia mental; el cierre no representa un regreso.",
+      "limit_es": "El abrazo de L012 ofrece un contacto figurado o momentáneo que no debe borrarse; los estribillos sitúan otra vez la ausencia. No se mide alivio.",
+      "level_es": "Práctica representada y reiteración lírica",
+      "outcome_es": "Reproducir la canción sí se presenta como práctica; regreso o alivio no quedan acreditados."
+    },
+    {
+      "song_id": "Q2007T09",
+      "title": "Suture Up Your Future",
+      "year": 2007,
+      "album_id": "era2007",
+      "source_url": "https://lrclib.net/api/get/592776",
+      "lyrics_sha256": "2f86f6a9043974221d85fc6bb82cbec62f53c7f62c840168eb50397364bc9ab6",
+      "nodes": [
+        {
+          "id": "S1",
+          "label_es": "Reparar el futuro",
+          "status": "projected",
+          "source_ids": [
+            "Q2007T09L001"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 1,
+          "source_position_max": 1
+        },
+        {
+          "id": "S2",
+          "label_es": "Una carga se declara quemada y enterrada",
+          "status": "represented",
+          "source_ids": [
+            "Q2007T09L005"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 5,
+          "source_position_max": 5
+        },
+        {
+          "id": "S3",
+          "label_es": "Enterrar una fotografía",
+          "status": "imperative",
+          "source_ids": [
+            "Q2007T09L016",
+            "Q2007T09L017"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 16,
+          "source_position_max": 17
+        },
+        {
+          "id": "S4",
+          "label_es": "El amor se entrega a lo que lo deshace",
+          "status": "declared",
+          "source_ids": [
+            "Q2007T09L029",
+            "Q2007T09L030"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 29,
+          "source_position_max": 30
+        },
+        {
+          "id": "S5",
+          "label_es": "El proyecto de reparación vuelve",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2007T09L031",
+            "Q2007T09L033",
+            "Q2007T09L034",
+            "Q2007T09L035",
+            "Q2007T09L036"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 31,
+          "source_position_max": 36
+        }
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "S2",
+          "type": "juxtaposed",
+          "label_es": "Proyecto futuro y acto figurado pasado no son el mismo objeto"
+        },
+        {
+          "from": "S2",
+          "to": "S3",
+          "type": "imperative",
+          "label_es": "La fotografía recibe una instrucción, no un resultado"
+        },
+        {
+          "from": "S3",
+          "to": "S4",
+          "type": "juxtaposed",
+          "label_es": "La entrega destructiva sigue formulada"
+        },
+        {
+          "from": "S4",
+          "to": "S5",
+          "type": "repeated",
+          "label_es": "La reparación se sostiene como proyecto"
+        }
+      ],
+      "residue_es": "La carga enterrada no garantiza la ejecución de la orden sobre la foto ni la interrupción del vínculo destructivo.",
+      "limit_es": "La foto puede ser del propio yo. Imperativo e intención tienen eficacia enunciativa; su cumplimiento material no está acreditado.",
+      "level_es": "Proyecto e imperativo junto a acto figurado previo",
+      "outcome_es": "La carga se declara enterrada; el descarte de la fotografía y el olvido no quedan acreditados como cumplidos."
+    },
+    {
+      "song_id": "Q2023T09",
+      "title": "Emotion Sickness",
+      "year": 2023,
+      "album_id": "roman2023",
+      "source_url": "https://lrclib.net/api/get/2482368",
+      "lyrics_sha256": "508835708c4e72d93e18a2b6e35c989cbf8e2750cf719d226478bf956676db1e",
+      "nodes": [
+        {
+          "id": "E1",
+          "label_es": "Una fiebre cede",
+          "status": "represented",
+          "source_ids": [
+            "Q2023T09L004"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 4,
+          "source_position_max": 4
+        },
+        {
+          "id": "E2",
+          "label_es": "Se declara que hubo que dejarla ir",
+          "status": "declared",
+          "source_ids": [
+            "Q2023T09L015",
+            "Q2023T09L018"
+          ],
+          "actor_es": "yo",
+          "target_es": "ella",
+          "source_position_min": 15,
+          "source_position_max": 18
+        },
+        {
+          "id": "E3",
+          "label_es": "Retirar el perfume sigue siendo una tarea",
+          "status": "projected",
+          "source_ids": [
+            "Q2023T09L020"
+          ],
+          "actor_es": "yo",
+          "target_es": "rastro sensible",
+          "source_position_min": 20,
+          "source_position_max": 20
+        },
+        {
+          "id": "E4",
+          "label_es": "La duración de los vínculos queda incierta",
+          "status": "uncertain",
+          "source_ids": [
+            "Q2023T09L030",
+            "Q2023T09L031",
+            "Q2023T09L032"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 30,
+          "source_position_max": 32
+        },
+        {
+          "id": "E5",
+          "label_es": "La transición de la fiebre vuelve",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2023T09L036",
+            "Q2023T09L038",
+            "Q2023T09L040"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 36,
+          "source_position_max": 40
+        },
+        {
+          "id": "E6",
+          "label_es": "Partida e incertidumbre persisten al final",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2023T09L051",
+            "Q2023T09L052",
+            "Q2023T09L053",
+            "Q2023T09L054"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 51,
+          "source_position_max": 54
+        }
+      ],
+      "edges": [
+        {
+          "from": "E1",
+          "to": "E2",
+          "type": "juxtaposed",
+          "label_es": "Estado corporal figurado y relación tienen descripciones propias"
+        },
+        {
+          "from": "E2",
+          "to": "E3",
+          "type": "projected",
+          "label_es": "Terminar una relación no retira por sí solo su huella"
+        },
+        {
+          "from": "E3",
+          "to": "E4",
+          "type": "juxtaposed",
+          "label_es": "La pregunta por duración no se clausura"
+        },
+        {
+          "from": "E1",
+          "to": "E5",
+          "type": "repeated",
+          "label_es": "Se reitera una transición afirmada"
+        },
+        {
+          "from": "E2",
+          "to": "E6",
+          "type": "repeated",
+          "label_es": "La partida regresa junto a la incertidumbre"
+        }
+      ],
+      "residue_es": "Tres relojes: transición figurada afirmada, separación declarada y eliminación de la huella todavía proyectada.",
+      "limit_es": "No reducir el texto a falta de desenlace: sí representa una transición. Fiebre es imagen, no diagnóstico ni certificado de curación.",
+      "level_es": "Cambio figurado afirmado, partida declarada y proyecto sensible",
+      "outcome_es": "Sí hay transición de la fiebre y partida declaradas; retirar el perfume permanece futuro y el vínculo conserva incertidumbre."
+    },
+    {
+      "song_id": "Q2017T04",
+      "title": "Fortress",
+      "year": 2017,
+      "album_id": "villains2017",
+      "source_url": "https://lrclib.net/api/get/794692",
+      "lyrics_sha256": "359c2182cbf1112042a8c40732595b853ca0dab3f2f04b6fcef2637b624dbde6",
+      "nodes": [
+        {
+          "id": "F1",
+          "label_es": "El corazón del tú guarda sus sentimientos",
+          "status": "declared",
+          "source_ids": [
+            "Q2017T04L001",
+            "Q2017T04L002"
+          ],
+          "actor_es": "tú",
+          "target_es": "propia defensa",
+          "source_position_min": 1,
+          "source_position_max": 2
+        },
+        {
+          "id": "F2",
+          "label_es": "Se pregunta si ese cierre da seguridad",
+          "status": "evaluated",
+          "source_ids": [
+            "Q2017T04L003",
+            "Q2017T04L004"
+          ],
+          "actor_es": "voz",
+          "target_es": "seguridad del tú",
+          "source_position_min": 3,
+          "source_position_max": 4
+        },
+        {
+          "id": "F3",
+          "label_es": "La caída no equivale al final",
+          "status": "declared",
+          "source_ids": [
+            "Q2017T04L009",
+            "Q2017T04L010"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 9,
+          "source_position_max": 10
+        },
+        {
+          "id": "F4",
+          "label_es": "Mi refugio se ofrece si cae tu defensa",
+          "status": "conditional",
+          "source_ids": [
+            "Q2017T04L031",
+            "Q2017T04L032"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 31,
+          "source_position_max": 32
+        },
+        {
+          "id": "F5",
+          "label_es": "La oferta condicional se reitera",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2017T04L047",
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051",
+            "Q2017T04L052"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 47,
+          "source_position_max": 52
+        }
+      ],
+      "edges": [
+        {
+          "from": "F1",
+          "to": "F2",
+          "type": "evaluative",
+          "label_es": "La defensa se examina por su eficacia"
+        },
+        {
+          "from": "F2",
+          "to": "F4",
+          "type": "conditional",
+          "label_es": "Se ofrece acceso a otra protección"
+        },
+        {
+          "from": "F3",
+          "to": "F4",
+          "type": "conditional",
+          "label_es": "Caer deja abierta una posibilidad"
+        },
+        {
+          "from": "F4",
+          "to": "F5",
+          "type": "repeated",
+          "label_es": "El cierre sostiene disponibilidad"
+        }
+      ],
+      "residue_es": "La seguridad se ofrece como relación disponible, no como rescate ya ocurrido.",
+      "limit_es": "Las dos fortalezas tienen posesores distintos. La caída del tú está condicionada; no dibujar entrada y salvación como hechos.",
+      "level_es": "Relación figurada y disponibilidad condicional",
+      "outcome_es": "La oferta existe en la enunciación; ni caída concreta ni entrada efectiva en el refugio se representan en los anclajes."
+    },
+    {
+      "song_id": "Q2017T07",
+      "title": "Hideaway",
+      "year": 2017,
+      "album_id": "villains2017",
+      "source_url": "https://lrclib.net/api/get/797966",
+      "lyrics_sha256": "144819822dd4dd71639afd96d3a90d406534a4de274c3ff0b5a7af0ca70b1920",
+      "nodes": [
+        {
+          "id": "A1",
+          "label_es": "Aparición ofrecida al ser invocada",
+          "status": "conditional",
+          "source_ids": [
+            "Q2017T07L005",
+            "Q2017T07L006"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 5,
+          "source_position_max": 6
+        },
+        {
+          "id": "A2",
+          "label_es": "Brazos que nombran al otro como presa",
+          "status": "declared",
+          "source_ids": [
+            "Q2017T07L017",
+            "Q2017T07L018",
+            "Q2017T07L019"
+          ],
+          "actor_es": "yo",
+          "target_es": "nueva presa",
+          "source_position_min": 17,
+          "source_position_max": 19
+        },
+        {
+          "id": "A3",
+          "label_es": "El amor puede convertirse en cicatriz",
+          "status": "declared",
+          "source_ids": [
+            "Q2017T07L020",
+            "Q2017T07L021",
+            "Q2017T07L022",
+            "Q2017T07L023"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 20,
+          "source_position_max": 23
+        },
+        {
+          "id": "A4",
+          "label_es": "La deuda se exige sin resto",
+          "status": "declared",
+          "source_ids": [
+            "Q2017T07L032",
+            "Q2017T07L033"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 32,
+          "source_position_max": 33
+        },
+        {
+          "id": "A5",
+          "label_es": "Se impone sentir amor; al final se pregunta su necesidad",
+          "status": "evaluated",
+          "source_ids": [
+            "Q2017T07L034",
+            "Q2017T07L035",
+            "Q2017T07L037",
+            "Q2017T07L038",
+            "Q2017T07L039",
+            "Q2017T07L040"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 34,
+          "source_position_max": 40
+        }
+      ],
+      "edges": [
+        {
+          "from": "A1",
+          "to": "A2",
+          "type": "evaluative",
+          "label_es": "La aparente disponibilidad incluye captura"
+        },
+        {
+          "from": "A2",
+          "to": "A4",
+          "type": "declared",
+          "label_es": "La atadura recibe forma de deuda"
+        },
+        {
+          "from": "A3",
+          "to": "A4",
+          "type": "juxtaposed",
+          "label_es": "El coste corporal y la exigencia coexisten"
+        },
+        {
+          "from": "A4",
+          "to": "A5",
+          "type": "evaluative",
+          "label_es": "Nombrar amor no garantiza cuidado"
+        }
+      ],
+      "residue_es": "La cercanía se organiza como captura y deuda, aunque conserve vocabulario de amor.",
+      "limit_es": "No identidad probada de todas las voces ni historia de una sola víctima. Las formas futuras no se convierten en hechos cumplidos.",
+      "level_es": "Autoridad enunciativa, amenaza y valoración figurada",
+      "outcome_es": "La deuda se exige y la captura se formula; los futuros no son por sí solos resultados cumplidos."
+    },
+    {
+      "song_id": "Q2023T08",
+      "title": "Sicily",
+      "year": 2023,
+      "album_id": "roman2023",
+      "source_url": "https://lrclib.net/api/get/2482420",
+      "lyrics_sha256": "af78ea2e83a00172df2e04fbaa4f1438eeae47c4188253a7876697d705e09b8b",
+      "nodes": [
+        {
+          "id": "C1",
+          "label_es": "Se declara desgaste y repetición de daño",
+          "status": "declared",
+          "source_ids": [
+            "Q2023T08L001",
+            "Q2023T08L002",
+            "Q2023T08L003",
+            "Q2023T08L005"
+          ],
+          "actor_es": "yo",
+          "target_es": null,
+          "source_position_min": 1,
+          "source_position_max": 5
+        },
+        {
+          "id": "C2",
+          "label_es": "Se rechaza el rescate dentro del ahogo erótico",
+          "status": "imperative",
+          "source_ids": [
+            "Q2023T08L015"
+          ],
+          "actor_es": "yo",
+          "target_es": "destinatario posible",
+          "source_position_min": 15,
+          "source_position_max": 15
+        },
+        {
+          "id": "C3",
+          "label_es": "El vínculo se presenta como duradero",
+          "status": "declared",
+          "source_ids": [
+            "Q2023T08L017",
+            "Q2023T08L018",
+            "Q2023T08L019",
+            "Q2023T08L020"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 17,
+          "source_position_max": 20
+        },
+        {
+          "id": "C4",
+          "label_es": "La atracción se nombra también como amenaza",
+          "status": "evaluated",
+          "source_ids": [
+            "Q2023T08L022",
+            "Q2023T08L023",
+            "Q2023T08L024",
+            "Q2023T08L025",
+            "Q2023T08L026",
+            "Q2023T08L027",
+            "Q2023T08L028",
+            "Q2023T08L029",
+            "Q2023T08L030"
+          ],
+          "actor_es": null,
+          "target_es": null,
+          "source_position_min": 22,
+          "source_position_max": 30
+        },
+        {
+          "id": "C5",
+          "label_es": "La atadura regresa después de la advertencia",
+          "status": "formally_repeated",
+          "source_ids": [
+            "Q2023T08L032",
+            "Q2023T08L033",
+            "Q2023T08L034",
+            "Q2023T08L035"
+          ],
+          "actor_es": "yo",
+          "target_es": "tú",
+          "source_position_min": 32,
+          "source_position_max": 35
+        }
+      ],
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "type": "imperative",
+          "label_es": "Reconocer desgaste no lleva a pedir salida"
+        },
+        {
+          "from": "C2",
+          "to": "C3",
+          "type": "declared",
+          "label_es": "La negativa al rescate conserva vínculo"
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "type": "evaluative",
+          "label_es": "La atracción adquiere un coste explícito"
+        },
+        {
+          "from": "C4",
+          "to": "C5",
+          "type": "repeated",
+          "label_es": "La advertencia no reemplaza la entrega"
+        }
+      ],
+      "residue_es": "El cierre mantiene la atadura después de nombrar su amenaza.",
+      "limit_es": "No lectura clínica ni prueba de consentimiento fuera del texto. El ahogo es figurado; devoción y advertencia pueden coexistir.",
+      "level_es": "Imperativo de no rescate y atadura figurada reiterada",
+      "outcome_es": "Se mantiene la posición ante el vínculo después de la advertencia; no hay salida representada."
+    }
+  ],
+  "validation": {
+    "cases": 8,
+    "nodes": 41,
+    "all_source_ids_nonempty_and_valid": true,
+    "full_lyrics_exported": false
+  }
+}

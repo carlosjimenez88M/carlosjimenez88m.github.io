@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 1605" role="img" aria-labelledby="title description">
+<title id="title">Seis subtemas a través de ocho discos</title>
+<desc id="description">Cada panel compara la proporción marcada presente por Mini y Haiku. El segmento vertical une la proporción que marcaron ambos con la que marcó al menos uno. El eje usa la misma escala en los seis paneles.</desc>
+<g font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="410" height="1605" rx="0" fill="#fbfaf6" stroke="none"/>
+<text x="17" y="34" font-size="25" fill="#24343a" font-weight="700" text-anchor="start">Seis subtemas, ocho discos</text>
+<text x="17" y="57" font-size="13" fill="#52666e" font-weight="400" text-anchor="start">Porcentaje de letras marcadas como presentes</text>
+<line x1="17" y1="76" x2="39" y2="76" stroke="#305d8a" stroke-width="3" stroke-dasharray=""/>
+<text x="45" y="80" font-size="11" fill="#52666e" font-weight="400" text-anchor="start">Mini</text>
+<line x1="99" y1="76" x2="121" y2="76" stroke="#96522d" stroke-width="3" stroke-dasharray="4 3"/>
+<text x="127" y="80" font-size="11" fill="#52666e" font-weight="400" text-anchor="start">Haiku</text>
+<line x1="187" y1="76" x2="209" y2="76" stroke="#17766c" stroke-width="3" stroke-dasharray=""/>
+<text x="215" y="80" font-size="11" fill="#52666e" font-weight="400" text-anchor="start">Ambos → al menos uno</text>
+<text x="17" y="101" font-size="11" fill="#52666e" font-weight="400" text-anchor="start">Bajo cada año, número de letras del disco.</text>
+<rect x="17.0" y="116" width="376.0" height="225" rx="9" fill="#e9eeea" stroke="none"/>
+<text x="31.0" y="139" font-size="15" fill="#24343a" font-weight="700" text-anchor="start">01  Posesión y retención</text>
+<line x1="62.0" y1="273.0" x2="372.0" y2="273.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="276.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">0</text>
+<line x1="62.0" y1="215.5" x2="372.0" y2="215.5" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="218.5" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">50</text>
+<line x1="62.0" y1="158.0" x2="372.0" y2="158.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="161.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">100</text>
+<rect x="57.0" y="181.0" width="10" height="46.0" rx="2" fill="#a3c9bb" stroke="none"><title>1998 · Posesión y retención · Mini 5/10 · Haiku 7/10 · Ambos 4/10 · Al menos uno 8/10</title></rect>
+<text x="62.0" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">1998</text>
+<text x="62.0" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="101.28571428571428" y="215.5" width="10" height="34.5" rx="2" fill="#a3c9bb" stroke="none"><title>2000 · Posesión y retención · Mini 2/10 · Haiku 5/10 · Ambos 2/10 · Al menos uno 5/10</title></rect>
+<text x="106.28571428571428" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2000</text>
+<text x="106.28571428571428" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="145.57142857142856" y="199.07142857142856" width="10" height="8.214285714285722" rx="2" fill="#a3c9bb" stroke="none"><title>2002 · Posesión y retención · Mini 8/14 · Haiku 9/14 · Ambos 8/14 · Al menos uno 9/14</title></rect>
+<text x="150.57142857142856" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2002</text>
+<text x="150.57142857142856" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="189.85714285714286" y="174.42857142857144" width="10" height="32.85714285714283" rx="2" fill="#a3c9bb" stroke="none"><title>2005 · Posesión y retención · Mini 9/14 · Haiku 11/14 · Ambos 8/14 · Al menos uno 12/14</title></rect>
+<text x="194.85714285714286" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2005</text>
+<text x="194.85714285714286" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="234.14285714285714" y="189.36363636363637" width="10" height="52.27272727272725" rx="2" fill="#a3c9bb" stroke="none"><title>2007 · Posesión y retención · Mini 4/11 · Haiku 7/11 · Ambos 3/11 · Al menos uno 8/11</title></rect>
+<text x="239.14285714285714" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2007</text>
+<text x="239.14285714285714" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">11</text>
+<rect x="278.42857142857144" y="204.0" width="10" height="23.0" rx="2" fill="#a3c9bb" stroke="none"><title>2013 · Posesión y retención · Mini 5/10 · Haiku 5/10 · Ambos 4/10 · Al menos uno 6/10</title></rect>
+<text x="283.42857142857144" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2013</text>
+<text x="283.42857142857144" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="320.7142857142857" y1="183.55555555555554" x2="334.7142857142857" y2="183.55555555555554" stroke="#17766c" stroke-width="1.5" stroke-dasharray=""><title>2017 · Posesión y retención · Mini 7/9 · Haiku 7/9 · Ambos 7/9 · Al menos uno 7/9</title></line>
+<text x="327.7142857142857" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2017</text>
+<text x="327.7142857142857" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">9</text>
+<rect x="367.0" y="192.5" width="10" height="46.0" rx="2" fill="#a3c9bb" stroke="none"><title>2023 · Posesión y retención · Mini 4/10 · Haiku 6/10 · Ambos 3/10 · Al menos uno 7/10</title></rect>
+<text x="372.0" y="290" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2023</text>
+<text x="372.0" y="306" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="62.0" y1="215.5" x2="106.28571428571428" y2="250.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="106.28571428571428" y1="250.0" x2="150.57142857142856" y2="207.28571428571428" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="150.57142857142856" y1="207.28571428571428" x2="194.85714285714286" y2="199.07142857142856" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="194.85714285714286" y1="199.07142857142856" x2="239.14285714285714" y2="231.1818181818182" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="239.14285714285714" y1="231.1818181818182" x2="283.42857142857144" y2="215.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="283.42857142857144" y1="215.5" x2="327.7142857142857" y2="183.55555555555554" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="327.7142857142857" y1="183.55555555555554" x2="372.0" y2="227.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<rect x="58.5" y="212.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="102.78571428571428" y="246.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="147.07142857142856" y="203.78571428571428" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="191.35714285714286" y="195.57142857142856" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="235.64285714285714" y="227.6818181818182" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="279.92857142857144" y="212.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="324.2142857142857" y="180.05555555555554" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="368.5" y="223.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<line x1="62.0" y1="192.5" x2="106.28571428571428" y2="215.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="106.28571428571428" y1="215.5" x2="150.57142857142856" y2="199.07142857142856" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="150.57142857142856" y1="199.07142857142856" x2="194.85714285714286" y2="182.64285714285714" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="194.85714285714286" y1="182.64285714285714" x2="239.14285714285714" y2="199.8181818181818" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="239.14285714285714" y1="199.8181818181818" x2="283.42857142857144" y2="215.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="283.42857142857144" y1="215.5" x2="327.7142857142857" y2="183.55555555555554" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="327.7142857142857" y1="183.55555555555554" x2="372.0" y2="204.0" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<rect x="59.5" y="190.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="103.78571428571428" y="213.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="148.07142857142856" y="196.57142857142856" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="192.35714285714286" y="180.14285714285714" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="236.64285714285714" y="197.3181818181818" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="280.92857142857144" y="213.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="325.2142857142857" y="181.05555555555554" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="369.5" y="201.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<text x="31.0" y="328" font-size="11" fill="#24343a" font-weight="600" text-anchor="start">2017 · 7/9 en ambos</text>
+<rect x="17.0" y="354" width="376.0" height="225" rx="9" fill="#e9eeea" stroke="none"/>
+<text x="31.0" y="377" font-size="15" fill="#24343a" font-weight="700" text-anchor="start">02  Amparo ofrecido</text>
+<line x1="62.0" y1="511.0" x2="372.0" y2="511.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="514.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">0</text>
+<line x1="62.0" y1="453.5" x2="372.0" y2="453.5" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="456.5" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">50</text>
+<line x1="62.0" y1="396.0" x2="372.0" y2="396.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="399.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">100</text>
+<rect x="57.0" y="499.5" width="10" height="11.5" rx="2" fill="#a3c9bb" stroke="none"><title>1998 · Amparo ofrecido · Mini 0/10 · Haiku 1/10 · Ambos 0/10 · Al menos uno 1/10</title></rect>
+<text x="62.0" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">1998</text>
+<text x="62.0" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="101.28571428571428" y="499.5" width="10" height="11.5" rx="2" fill="#a3c9bb" stroke="none"><title>2000 · Amparo ofrecido · Mini 0/10 · Haiku 1/10 · Ambos 0/10 · Al menos uno 1/10</title></rect>
+<text x="106.28571428571428" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2000</text>
+<text x="106.28571428571428" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="145.57142857142856" y="502.7857142857143" width="10" height="8.214285714285722" rx="2" fill="#a3c9bb" stroke="none"><title>2002 · Amparo ofrecido · Mini 0/14 · Haiku 1/14 · Ambos 0/14 · Al menos uno 1/14</title></rect>
+<text x="150.57142857142856" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2002</text>
+<text x="150.57142857142856" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="189.85714285714286" y="494.57142857142856" width="10" height="16.428571428571445" rx="2" fill="#a3c9bb" stroke="none"><title>2005 · Amparo ofrecido · Mini 1/14 · Haiku 1/14 · Ambos 0/14 · Al menos uno 2/14</title></rect>
+<text x="194.85714285714286" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2005</text>
+<text x="194.85714285714286" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="234.14285714285714" y="479.6363636363636" width="10" height="20.909090909090935" rx="2" fill="#a3c9bb" stroke="none"><title>2007 · Amparo ofrecido · Mini 1/11 · Haiku 3/11 · Ambos 1/11 · Al menos uno 3/11</title></rect>
+<text x="239.14285714285714" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2007</text>
+<text x="239.14285714285714" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">11</text>
+<rect x="278.42857142857144" y="476.5" width="10" height="11.5" rx="2" fill="#a3c9bb" stroke="none"><title>2013 · Amparo ofrecido · Mini 2/10 · Haiku 3/10 · Ambos 2/10 · Al menos uno 3/10</title></rect>
+<text x="283.42857142857144" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2013</text>
+<text x="283.42857142857144" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="322.7142857142857" y="434.3333333333333" width="10" height="25.5555555555556" rx="2" fill="#a3c9bb" stroke="none"><title>2017 · Amparo ofrecido · Mini 4/9 · Haiku 6/9 · Ambos 4/9 · Al menos uno 6/9</title></rect>
+<text x="327.7142857142857" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2017</text>
+<text x="327.7142857142857" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">9</text>
+<line x1="365.0" y1="499.5" x2="379.0" y2="499.5" stroke="#17766c" stroke-width="1.5" stroke-dasharray=""><title>2023 · Amparo ofrecido · Mini 1/10 · Haiku 1/10 · Ambos 1/10 · Al menos uno 1/10</title></line>
+<text x="372.0" y="528" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2023</text>
+<text x="372.0" y="544" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="62.0" y1="511.0" x2="106.28571428571428" y2="511.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="106.28571428571428" y1="511.0" x2="150.57142857142856" y2="511.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="150.57142857142856" y1="511.0" x2="194.85714285714286" y2="502.7857142857143" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="194.85714285714286" y1="502.7857142857143" x2="239.14285714285714" y2="500.54545454545456" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="239.14285714285714" y1="500.54545454545456" x2="283.42857142857144" y2="488.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="283.42857142857144" y1="488.0" x2="327.7142857142857" y2="459.8888888888889" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="327.7142857142857" y1="459.8888888888889" x2="372.0" y2="499.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<rect x="58.5" y="507.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="102.78571428571428" y="507.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="147.07142857142856" y="507.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="191.35714285714286" y="499.2857142857143" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="235.64285714285714" y="497.04545454545456" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="279.92857142857144" y="484.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="324.2142857142857" y="456.3888888888889" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="368.5" y="496.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<line x1="62.0" y1="499.5" x2="106.28571428571428" y2="499.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="106.28571428571428" y1="499.5" x2="150.57142857142856" y2="502.7857142857143" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="150.57142857142856" y1="502.7857142857143" x2="194.85714285714286" y2="502.7857142857143" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="194.85714285714286" y1="502.7857142857143" x2="239.14285714285714" y2="479.6363636363636" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="239.14285714285714" y1="479.6363636363636" x2="283.42857142857144" y2="476.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="283.42857142857144" y1="476.5" x2="327.7142857142857" y2="434.3333333333333" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="327.7142857142857" y1="434.3333333333333" x2="372.0" y2="499.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<rect x="59.5" y="497.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="103.78571428571428" y="497.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="148.07142857142856" y="500.2857142857143" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="192.35714285714286" y="500.2857142857143" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="236.64285714285714" y="477.1363636363636" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="280.92857142857144" y="474.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="325.2142857142857" y="431.8333333333333" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="369.5" y="497.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<text x="31.0" y="566" font-size="11" fill="#24343a" font-weight="600" text-anchor="start">2017 · 4/9 en ambos · 6/9 en al menos uno</text>
+<rect x="17.0" y="592" width="376.0" height="225" rx="9" fill="#e9eeea" stroke="none"/>
+<text x="31.0" y="615" font-size="15" fill="#24343a" font-weight="700" text-anchor="start">03  Rastros del vínculo</text>
+<line x1="62.0" y1="749.0" x2="372.0" y2="749.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="752.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">0</text>
+<line x1="62.0" y1="691.5" x2="372.0" y2="691.5" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="694.5" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">50</text>
+<line x1="62.0" y1="634.0" x2="372.0" y2="634.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="637.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">100</text>
+<rect x="57.0" y="703.0" width="10" height="46.0" rx="2" fill="#a3c9bb" stroke="none"><title>1998 · Rastros del vínculo · Mini 0/10 · Haiku 4/10 · Ambos 0/10 · Al menos uno 4/10</title></rect>
+<text x="62.0" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">1998</text>
+<text x="62.0" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="101.28571428571428" y="726.0" width="10" height="23.0" rx="2" fill="#a3c9bb" stroke="none"><title>2000 · Rastros del vínculo · Mini 0/10 · Haiku 2/10 · Ambos 0/10 · Al menos uno 2/10</title></rect>
+<text x="106.28571428571428" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2000</text>
+<text x="106.28571428571428" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="145.57142857142856" y="699.7142857142857" width="10" height="16.428571428571445" rx="2" fill="#a3c9bb" stroke="none"><title>2002 · Rastros del vínculo · Mini 4/14 · Haiku 6/14 · Ambos 4/14 · Al menos uno 6/14</title></rect>
+<text x="150.57142857142856" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2002</text>
+<text x="150.57142857142856" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="189.85714285714286" y="699.7142857142857" width="10" height="32.85714285714289" rx="2" fill="#a3c9bb" stroke="none"><title>2005 · Rastros del vínculo · Mini 2/14 · Haiku 6/14 · Ambos 2/14 · Al menos uno 6/14</title></rect>
+<text x="194.85714285714286" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2005</text>
+<text x="194.85714285714286" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="234.14285714285714" y="707.1818181818181" width="10" height="20.90909090909099" rx="2" fill="#a3c9bb" stroke="none"><title>2007 · Rastros del vínculo · Mini 2/11 · Haiku 4/11 · Ambos 2/11 · Al menos uno 4/11</title></rect>
+<text x="239.14285714285714" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2007</text>
+<text x="239.14285714285714" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">11</text>
+<rect x="278.42857142857144" y="645.5" width="10" height="80.5" rx="2" fill="#a3c9bb" stroke="none"><title>2013 · Rastros del vínculo · Mini 3/10 · Haiku 8/10 · Ambos 2/10 · Al menos uno 9/10</title></rect>
+<text x="283.42857142857144" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2013</text>
+<text x="283.42857142857144" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="322.7142857142857" y="697.8888888888889" width="10" height="25.555555555555543" rx="2" fill="#a3c9bb" stroke="none"><title>2017 · Rastros del vínculo · Mini 3/9 · Haiku 3/9 · Ambos 2/9 · Al menos uno 4/9</title></rect>
+<text x="327.7142857142857" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2017</text>
+<text x="327.7142857142857" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">9</text>
+<rect x="367.0" y="668.5" width="10" height="69.0" rx="2" fill="#a3c9bb" stroke="none"><title>2023 · Rastros del vínculo · Mini 1/10 · Haiku 7/10 · Ambos 1/10 · Al menos uno 7/10</title></rect>
+<text x="372.0" y="766" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2023</text>
+<text x="372.0" y="782" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="62.0" y1="749.0" x2="106.28571428571428" y2="749.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="106.28571428571428" y1="749.0" x2="150.57142857142856" y2="716.1428571428571" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="150.57142857142856" y1="716.1428571428571" x2="194.85714285714286" y2="732.5714285714286" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="194.85714285714286" y1="732.5714285714286" x2="239.14285714285714" y2="728.0909090909091" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="239.14285714285714" y1="728.0909090909091" x2="283.42857142857144" y2="714.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="283.42857142857144" y1="714.5" x2="327.7142857142857" y2="710.6666666666666" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="327.7142857142857" y1="710.6666666666666" x2="372.0" y2="737.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<rect x="58.5" y="745.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="102.78571428571428" y="745.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="147.07142857142856" y="712.6428571428571" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="191.35714285714286" y="729.0714285714286" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="235.64285714285714" y="724.5909090909091" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="279.92857142857144" y="711.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="324.2142857142857" y="707.1666666666666" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="368.5" y="734.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<line x1="62.0" y1="703.0" x2="106.28571428571428" y2="726.0" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="106.28571428571428" y1="726.0" x2="150.57142857142856" y2="699.7142857142857" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="150.57142857142856" y1="699.7142857142857" x2="194.85714285714286" y2="699.7142857142857" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="194.85714285714286" y1="699.7142857142857" x2="239.14285714285714" y2="707.1818181818181" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="239.14285714285714" y1="707.1818181818181" x2="283.42857142857144" y2="657.0" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="283.42857142857144" y1="657.0" x2="327.7142857142857" y2="710.6666666666666" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="327.7142857142857" y1="710.6666666666666" x2="372.0" y2="668.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<rect x="59.5" y="700.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="103.78571428571428" y="723.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="148.07142857142856" y="697.2142857142857" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="192.35714285714286" y="697.2142857142857" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="236.64285714285714" y="704.6818181818181" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="280.92857142857144" y="654.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="325.2142857142857" y="708.1666666666666" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="369.5" y="666.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<text x="31.0" y="804" font-size="11" fill="#24343a" font-weight="600" text-anchor="start">2023 · 1/10 Mini · 7/10 Haiku</text>
+<rect x="17.0" y="830" width="376.0" height="225" rx="9" fill="#e9eeea" stroke="none"/>
+<text x="31.0" y="853" font-size="15" fill="#24343a" font-weight="700" text-anchor="start">04  Credibilidad, secreto y promesa</text>
+<line x1="62.0" y1="987.0" x2="372.0" y2="987.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="990.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">0</text>
+<line x1="62.0" y1="929.5" x2="372.0" y2="929.5" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="932.5" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">50</text>
+<line x1="62.0" y1="872.0" x2="372.0" y2="872.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="875.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">100</text>
+<rect x="57.0" y="918.0" width="10" height="46.0" rx="2" fill="#a3c9bb" stroke="none"><title>1998 · Credibilidad, secreto y promesa · Mini 2/10 · Haiku 6/10 · Ambos 2/10 · Al menos uno 6/10</title></rect>
+<text x="62.0" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">1998</text>
+<text x="62.0" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="101.28571428571428" y="918.0" width="10" height="46.0" rx="2" fill="#a3c9bb" stroke="none"><title>2000 · Credibilidad, secreto y promesa · Mini 2/10 · Haiku 6/10 · Ambos 2/10 · Al menos uno 6/10</title></rect>
+<text x="106.28571428571428" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2000</text>
+<text x="106.28571428571428" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="145.57142857142856" y="896.6428571428571" width="10" height="32.85714285714289" rx="2" fill="#a3c9bb" stroke="none"><title>2002 · Credibilidad, secreto y promesa · Mini 7/14 · Haiku 11/14 · Ambos 7/14 · Al menos uno 11/14</title></rect>
+<text x="150.57142857142856" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2002</text>
+<text x="150.57142857142856" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="189.85714285714286" y="904.8571428571429" width="10" height="24.64285714285711" rx="2" fill="#a3c9bb" stroke="none"><title>2005 · Credibilidad, secreto y promesa · Mini 7/14 · Haiku 10/14 · Ambos 7/14 · Al menos uno 10/14</title></rect>
+<text x="194.85714285714286" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2005</text>
+<text x="194.85714285714286" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="234.14285714285714" y="872.0" width="10" height="31.363636363636374" rx="2" fill="#a3c9bb" stroke="none"><title>2007 · Credibilidad, secreto y promesa · Mini 8/11 · Haiku 11/11 · Ambos 8/11 · Al menos uno 11/11</title></rect>
+<text x="239.14285714285714" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2007</text>
+<text x="239.14285714285714" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">11</text>
+<rect x="278.42857142857144" y="883.5" width="10" height="11.5" rx="2" fill="#a3c9bb" stroke="none"><title>2013 · Credibilidad, secreto y promesa · Mini 8/10 · Haiku 9/10 · Ambos 8/10 · Al menos uno 9/10</title></rect>
+<text x="283.42857142857144" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2013</text>
+<text x="283.42857142857144" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="322.7142857142857" y="884.7777777777778" width="10" height="51.111111111111086" rx="2" fill="#a3c9bb" stroke="none"><title>2017 · Credibilidad, secreto y promesa · Mini 4/9 · Haiku 8/9 · Ambos 4/9 · Al menos uno 8/9</title></rect>
+<text x="327.7142857142857" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2017</text>
+<text x="327.7142857142857" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">9</text>
+<rect x="367.0" y="872.0" width="10" height="34.5" rx="2" fill="#a3c9bb" stroke="none"><title>2023 · Credibilidad, secreto y promesa · Mini 8/10 · Haiku 9/10 · Ambos 7/10 · Al menos uno 10/10</title></rect>
+<text x="372.0" y="1004" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2023</text>
+<text x="372.0" y="1020" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="62.0" y1="964.0" x2="106.28571428571428" y2="964.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="106.28571428571428" y1="964.0" x2="150.57142857142856" y2="929.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="150.57142857142856" y1="929.5" x2="194.85714285714286" y2="929.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="194.85714285714286" y1="929.5" x2="239.14285714285714" y2="903.3636363636364" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="239.14285714285714" y1="903.3636363636364" x2="283.42857142857144" y2="895.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="283.42857142857144" y1="895.0" x2="327.7142857142857" y2="935.8888888888889" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="327.7142857142857" y1="935.8888888888889" x2="372.0" y2="895.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<rect x="58.5" y="960.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="102.78571428571428" y="960.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="147.07142857142856" y="926.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="191.35714285714286" y="926.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="235.64285714285714" y="899.8636363636364" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="279.92857142857144" y="891.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="324.2142857142857" y="932.3888888888889" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="368.5" y="891.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<line x1="62.0" y1="918.0" x2="106.28571428571428" y2="918.0" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="106.28571428571428" y1="918.0" x2="150.57142857142856" y2="896.6428571428571" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="150.57142857142856" y1="896.6428571428571" x2="194.85714285714286" y2="904.8571428571429" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="194.85714285714286" y1="904.8571428571429" x2="239.14285714285714" y2="872.0" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="239.14285714285714" y1="872.0" x2="283.42857142857144" y2="883.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="283.42857142857144" y1="883.5" x2="327.7142857142857" y2="884.7777777777778" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="327.7142857142857" y1="884.7777777777778" x2="372.0" y2="883.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<rect x="59.5" y="915.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="103.78571428571428" y="915.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="148.07142857142856" y="894.1428571428571" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="192.35714285714286" y="902.3571428571429" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="236.64285714285714" y="869.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="280.92857142857144" y="881.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="325.2142857142857" y="882.2777777777778" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="369.5" y="881.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<text x="31.0" y="1042" font-size="11" fill="#24343a" font-weight="600" text-anchor="start">2013 · 8/10 en ambos</text>
+<rect x="17.0" y="1068" width="376.0" height="225" rx="9" fill="#e9eeea" stroke="none"/>
+<text x="31.0" y="1091" font-size="15" fill="#24343a" font-weight="700" text-anchor="start">05  El yo y el éxito como precio</text>
+<line x1="62.0" y1="1225.0" x2="372.0" y2="1225.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="1228.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">0</text>
+<line x1="62.0" y1="1167.5" x2="372.0" y2="1167.5" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="1170.5" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">50</text>
+<line x1="62.0" y1="1110.0" x2="372.0" y2="1110.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="1113.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">100</text>
+<rect x="57.0" y="1156.0" width="10" height="57.5" rx="2" fill="#a3c9bb" stroke="none"><title>1998 · El yo y el éxito como precio · Mini 2/10 · Haiku 5/10 · Ambos 1/10 · Al menos uno 6/10</title></rect>
+<text x="62.0" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">1998</text>
+<text x="62.0" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="101.28571428571428" y="1167.5" width="10" height="57.5" rx="2" fill="#a3c9bb" stroke="none"><title>2000 · El yo y el éxito como precio · Mini 0/10 · Haiku 5/10 · Ambos 0/10 · Al menos uno 5/10</title></rect>
+<text x="106.28571428571428" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2000</text>
+<text x="106.28571428571428" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="145.57142857142856" y="1167.5" width="10" height="49.28571428571422" rx="2" fill="#a3c9bb" stroke="none"><title>2002 · El yo y el éxito como precio · Mini 1/14 · Haiku 7/14 · Ambos 1/14 · Al menos uno 7/14</title></rect>
+<text x="150.57142857142856" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2002</text>
+<text x="150.57142857142856" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="189.85714285714286" y="1192.142857142857" width="10" height="24.64285714285711" rx="2" fill="#a3c9bb" stroke="none"><title>2005 · El yo y el éxito como precio · Mini 2/14 · Haiku 3/14 · Ambos 1/14 · Al menos uno 4/14</title></rect>
+<text x="194.85714285714286" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2005</text>
+<text x="194.85714285714286" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="234.14285714285714" y="1162.2727272727273" width="10" height="41.818181818181756" rx="2" fill="#a3c9bb" stroke="none"><title>2007 · El yo y el éxito como precio · Mini 2/11 · Haiku 6/11 · Ambos 2/11 · Al menos uno 6/11</title></rect>
+<text x="239.14285714285714" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2007</text>
+<text x="239.14285714285714" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">11</text>
+<rect x="278.42857142857144" y="1179.0" width="10" height="23.0" rx="2" fill="#a3c9bb" stroke="none"><title>2013 · El yo y el éxito como precio · Mini 3/10 · Haiku 3/10 · Ambos 2/10 · Al menos uno 4/10</title></rect>
+<text x="283.42857142857144" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2013</text>
+<text x="283.42857142857144" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="322.7142857142857" y="1173.888888888889" width="10" height="12.777777777777828" rx="2" fill="#a3c9bb" stroke="none"><title>2017 · El yo y el éxito como precio · Mini 3/9 · Haiku 4/9 · Ambos 3/9 · Al menos uno 4/9</title></rect>
+<text x="327.7142857142857" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2017</text>
+<text x="327.7142857142857" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">9</text>
+<rect x="367.0" y="1144.5" width="10" height="57.5" rx="2" fill="#a3c9bb" stroke="none"><title>2023 · El yo y el éxito como precio · Mini 2/10 · Haiku 7/10 · Ambos 2/10 · Al menos uno 7/10</title></rect>
+<text x="372.0" y="1242" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2023</text>
+<text x="372.0" y="1258" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="62.0" y1="1202.0" x2="106.28571428571428" y2="1225.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="106.28571428571428" y1="1225.0" x2="150.57142857142856" y2="1216.7857142857142" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="150.57142857142856" y1="1216.7857142857142" x2="194.85714285714286" y2="1208.5714285714287" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="194.85714285714286" y1="1208.5714285714287" x2="239.14285714285714" y2="1204.090909090909" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="239.14285714285714" y1="1204.090909090909" x2="283.42857142857144" y2="1190.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="283.42857142857144" y1="1190.5" x2="327.7142857142857" y2="1186.6666666666667" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="327.7142857142857" y1="1186.6666666666667" x2="372.0" y2="1202.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<rect x="58.5" y="1198.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="102.78571428571428" y="1221.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="147.07142857142856" y="1213.2857142857142" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="191.35714285714286" y="1205.0714285714287" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="235.64285714285714" y="1200.590909090909" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="279.92857142857144" y="1187.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="324.2142857142857" y="1183.1666666666667" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="368.5" y="1198.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<line x1="62.0" y1="1167.5" x2="106.28571428571428" y2="1167.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="106.28571428571428" y1="1167.5" x2="150.57142857142856" y2="1167.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="150.57142857142856" y1="1167.5" x2="194.85714285714286" y2="1200.357142857143" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="194.85714285714286" y1="1200.357142857143" x2="239.14285714285714" y2="1162.2727272727273" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="239.14285714285714" y1="1162.2727272727273" x2="283.42857142857144" y2="1190.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="283.42857142857144" y1="1190.5" x2="327.7142857142857" y2="1173.888888888889" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="327.7142857142857" y1="1173.888888888889" x2="372.0" y2="1144.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<rect x="59.5" y="1165.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="103.78571428571428" y="1165.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="148.07142857142856" y="1165.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="192.35714285714286" y="1197.857142857143" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="236.64285714285714" y="1159.7727272727273" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="280.92857142857144" y="1188.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="325.2142857142857" y="1171.388888888889" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="369.5" y="1142.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<text x="31.0" y="1280" font-size="11" fill="#24343a" font-weight="600" text-anchor="start">2000 · 0/10 Mini · 5/10 Haiku</text>
+<rect x="17.0" y="1306" width="376.0" height="225" rx="9" fill="#e9eeea" stroke="none"/>
+<text x="31.0" y="1329" font-size="15" fill="#24343a" font-weight="700" text-anchor="start">06  Remedio e intervención</text>
+<line x1="62.0" y1="1463.0" x2="372.0" y2="1463.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="1466.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">0</text>
+<line x1="62.0" y1="1405.5" x2="372.0" y2="1405.5" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="1408.5" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">50</text>
+<line x1="62.0" y1="1348.0" x2="372.0" y2="1348.0" stroke="#cdd8d4" stroke-width="1" stroke-dasharray=""/>
+<text x="56.0" y="1351.0" font-size="10" fill="#52666e" font-weight="400" text-anchor="end">100</text>
+<rect x="57.0" y="1405.5" width="10" height="34.5" rx="2" fill="#a3c9bb" stroke="none"><title>1998 · Remedio e intervención · Mini 2/10 · Haiku 5/10 · Ambos 2/10 · Al menos uno 5/10</title></rect>
+<text x="62.0" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">1998</text>
+<text x="62.0" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="101.28571428571428" y="1394.0" width="10" height="46.0" rx="2" fill="#a3c9bb" stroke="none"><title>2000 · Remedio e intervención · Mini 2/10 · Haiku 6/10 · Ambos 2/10 · Al menos uno 6/10</title></rect>
+<text x="106.28571428571428" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2000</text>
+<text x="106.28571428571428" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="145.57142857142856" y="1380.857142857143" width="10" height="49.28571428571422" rx="2" fill="#a3c9bb" stroke="none"><title>2002 · Remedio e intervención · Mini 4/14 · Haiku 10/14 · Ambos 4/14 · Al menos uno 10/14</title></rect>
+<text x="150.57142857142856" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2002</text>
+<text x="150.57142857142856" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="189.85714285714286" y="1405.5" width="10" height="41.07142857142867" rx="2" fill="#a3c9bb" stroke="none"><title>2005 · Remedio e intervención · Mini 2/14 · Haiku 7/14 · Ambos 2/14 · Al menos uno 7/14</title></rect>
+<text x="194.85714285714286" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2005</text>
+<text x="194.85714285714286" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">14</text>
+<rect x="234.14285714285714" y="1410.7272727272727" width="10" height="31.36363636363626" rx="2" fill="#a3c9bb" stroke="none"><title>2007 · Remedio e intervención · Mini 2/11 · Haiku 5/11 · Ambos 2/11 · Al menos uno 5/11</title></rect>
+<text x="239.14285714285714" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2007</text>
+<text x="239.14285714285714" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">11</text>
+<rect x="278.42857142857144" y="1371.0" width="10" height="69.0" rx="2" fill="#a3c9bb" stroke="none"><title>2013 · Remedio e intervención · Mini 3/10 · Haiku 7/10 · Ambos 2/10 · Al menos uno 8/10</title></rect>
+<text x="283.42857142857144" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2013</text>
+<text x="283.42857142857144" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<rect x="322.7142857142857" y="1386.3333333333333" width="10" height="38.333333333333485" rx="2" fill="#a3c9bb" stroke="none"><title>2017 · Remedio e intervención · Mini 3/9 · Haiku 6/9 · Ambos 3/9 · Al menos uno 6/9</title></rect>
+<text x="327.7142857142857" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2017</text>
+<text x="327.7142857142857" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">9</text>
+<rect x="367.0" y="1348.0" width="10" height="57.5" rx="2" fill="#a3c9bb" stroke="none"><title>2023 · Remedio e intervención · Mini 6/10 · Haiku 9/10 · Ambos 5/10 · Al menos uno 10/10</title></rect>
+<text x="372.0" y="1480" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">2023</text>
+<text x="372.0" y="1496" font-size="10" fill="#52666e" font-weight="400" text-anchor="middle">10</text>
+<line x1="62.0" y1="1440.0" x2="106.28571428571428" y2="1440.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="106.28571428571428" y1="1440.0" x2="150.57142857142856" y2="1430.142857142857" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="150.57142857142856" y1="1430.142857142857" x2="194.85714285714286" y2="1446.5714285714287" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="194.85714285714286" y1="1446.5714285714287" x2="239.14285714285714" y2="1442.090909090909" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="239.14285714285714" y1="1442.090909090909" x2="283.42857142857144" y2="1428.5" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="283.42857142857144" y1="1428.5" x2="327.7142857142857" y2="1424.6666666666667" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<line x1="327.7142857142857" y1="1424.6666666666667" x2="372.0" y2="1394.0" stroke="#305d8a" stroke-width="1.7" stroke-dasharray=""/>
+<rect x="58.5" y="1436.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="102.78571428571428" y="1436.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="147.07142857142856" y="1426.642857142857" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="191.35714285714286" y="1443.0714285714287" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="235.64285714285714" y="1438.590909090909" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="279.92857142857144" y="1425.0" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="324.2142857142857" y="1421.1666666666667" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<rect x="368.5" y="1390.5" width="7" height="7" rx="3.5" fill="#305d8a" stroke="none"/>
+<line x1="62.0" y1="1405.5" x2="106.28571428571428" y2="1394.0" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="106.28571428571428" y1="1394.0" x2="150.57142857142856" y2="1380.857142857143" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="150.57142857142856" y1="1380.857142857143" x2="194.85714285714286" y2="1405.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="194.85714285714286" y1="1405.5" x2="239.14285714285714" y2="1410.7272727272727" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="239.14285714285714" y1="1410.7272727272727" x2="283.42857142857144" y2="1382.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="283.42857142857144" y1="1382.5" x2="327.7142857142857" y2="1386.3333333333333" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<line x1="327.7142857142857" y1="1386.3333333333333" x2="372.0" y2="1359.5" stroke="#96522d" stroke-width="1.7" stroke-dasharray="4 3"/>
+<rect x="59.5" y="1403.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="103.78571428571428" y="1391.5" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="148.07142857142856" y="1378.357142857143" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="192.35714285714286" y="1403.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="236.64285714285714" y="1408.2272727272727" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="280.92857142857144" y="1380.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="325.2142857142857" y="1383.8333333333333" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<rect x="369.5" y="1357.0" width="5" height="5" rx="0" fill="#fbfaf6" stroke="#96522d"/>
+<text x="31.0" y="1518" font-size="11" fill="#24343a" font-weight="600" text-anchor="start">2023 · 5/10 en ambos · 10/10 en al menos uno</text>
+<text x="17" y="1555" font-size="11" fill="#52666e" font-weight="400" text-anchor="start">Tramo vertical: desacuerdo. Raya horizontal: mismas letras.</text>
+<text x="17" y="1572" font-size="11" fill="#52666e" font-weight="400" text-anchor="start">Los discos están equiespaciados en orden de publicación.</text>
+</g>
+</svg>

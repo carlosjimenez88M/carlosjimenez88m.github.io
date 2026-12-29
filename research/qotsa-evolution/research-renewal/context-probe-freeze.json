@@ -1,0 +1,9 @@
+{
+  "schema": "qotsa-context-probe-freeze-v1",
+  "date": "2026-10-28",
+  "approved_change": "status only; no prototype, anchor, window, metric or hypothesis changed",
+  "candidate_design_sha256": "895bf5f3623c5413ec649c6f88625bf7c667602059f708574d5b84d8c4f23397",
+  "frozen_design_sha256": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+  "preflight_review_sha256": "125b837716fdb79114378013dad2acf8d58df8f856c1efdcc17dfb26465e2db4",
+  "no_new_vectors_observed": true
+}

@@ -1,0 +1,244 @@
+{
+  "status": "Lecturas propuestas por el autor; no son etiquetas de referencia independientes.",
+  "cases": [
+    {
+      "case_id": "love_constant",
+      "stage_titles": [
+        "Afecto recíproco",
+        "Se afirma la permanencia",
+        "Vuelve la declaración"
+      ],
+      "stage_readings": [
+        "La voz entrega afecto y describe una respuesta de la persona amada.",
+        "La cercanía y el cielo nocturno acompañan la promesa de duración.",
+        "Vuelve la seguridad afectiva; no se narra una pérdida entre ambas apariciones."
+      ],
+      "stage_ids": [
+        [
+          "S005:B002"
+        ],
+        [
+          "S005:B003"
+        ],
+        [
+          "S005:B004"
+        ]
+      ],
+      "reading": "El retorno reafirma la postura. La promesa de permanencia no demuestra su cumplimiento.",
+      "counterreading": "La condición de cercanía puede hacer que la permanencia sea menos absoluta de lo que parece.",
+      "mechanism": "Reafirmación",
+      "value": "Presencia mutua",
+      "case_id_display": "And I Love Her"
+    },
+    {
+      "case_id": "dance_discovery",
+      "stage_titles": [
+        "Basta con el baile",
+        "Se anticipa el afecto",
+        "El amor se reconoce"
+      ],
+      "stage_readings": [
+        "La voz pide bailar y fija un límite a la intimidad física.",
+        "La posibilidad de amar ya está anticipada; también aparece un rival.",
+        "La voz reconoce el amor junto al regreso del estribillo."
+      ],
+      "stage_ids": [
+        [
+          "S004:B002"
+        ],
+        [
+          "S004:B003",
+          "S004:B004"
+        ],
+        [
+          "S004:B005"
+        ]
+      ],
+      "reading": "La posibilidad se vuelve una afirmación más explícita. El límite físico no tiene por qué desaparecer.",
+      "counterreading": "El comienzo ya anticipa amor: no se demuestra un salto repentino desde la indiferencia.",
+      "mechanism": "Reconocimiento explícito",
+      "value": "Intimidad con límites",
+      "case_id_display": "I'm Happy Just to Dance with You"
+    },
+    {
+      "case_id": "love_uncertainty",
+      "stage_titles": [
+        "Apego en el presente",
+        "Pregunta por el futuro",
+        "El apego continúa"
+      ],
+      "stage_readings": [
+        "La atracción acompaña la voluntad de permanecer ahora.",
+        "La voz admite no saber si el amor crecerá.",
+        "El compromiso presente vuelve después de esa admisión."
+      ],
+      "stage_ids": [
+        [
+          "S015:B001"
+        ],
+        [
+          "S015:B002"
+        ],
+        [
+          "S015:B003"
+        ]
+      ],
+      "reading": "Persistir ahora y desconocer el futuro son compatibles. Se hace explícito un límite del saber, no una postura opuesta.",
+      "counterreading": "El presente nunca garantizó el futuro; el puente puede aclarar un alcance que ya existía.",
+      "mechanism": "Presente y futuro distintos",
+      "value": "Afecto sin certeza futura",
+      "case_id_display": "Something"
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "stage_titles": [
+        "Falta de perspectivas",
+        "Matiz dentro del retorno",
+        "La condición se revalora"
+      ],
+      "stage_readings": [
+        "La falta de dinero y trabajo vuelve restrictiva la ausencia de destino.",
+        "Una valoración positiva modifica esa ausencia en el bloque que vuelve.",
+        "La falta de rumbo se asocia ahora con una sensación de liberación."
+      ],
+      "stage_ids": [
+        [
+          "S022:B002"
+        ],
+        [
+          "S022:B003"
+        ],
+        [
+          "S022:B003"
+        ]
+      ],
+      "reading": "El contraste está en dos bloques contiguos. No hay un bloque intermedio; la escena de partida viene después.",
+      "counterreading": "El cambio de valoración es explícito, pero el montaje no prueba una sola biografía ni una fuga consumada.",
+      "mechanism": "Cambio de valoración",
+      "value": "Seguridad y alivio",
+      "case_id_display": "You Never Give Me Your Money"
+    },
+    {
+      "case_id": "master_address",
+      "stage_titles": [
+        "Habla el control",
+        "La dependencia protesta",
+        "Vuelve el mandato"
+      ],
+      "stage_readings": [
+        "Una fuerza dominante se atribuye poder sobre quien depende de ella.",
+        "Una voz reclama promesas incumplidas y pide reparación.",
+        "La afirmación de control vuelve después del reclamo; no se narra una salida."
+      ],
+      "stage_ids": [
+        [
+          "S032:B003"
+        ],
+        [
+          "S032:B007",
+          "S032:B008",
+          "S032:B009"
+        ],
+        [
+          "S032:B010"
+        ]
+      ],
+      "reading": "La postura del controlador persiste, mientras el reclamo permite otra lectura de su retorno.",
+      "counterreading": "La voz local se infiere de la forma de dirigirse al otro; la amenaza ya era explícita al comienzo.",
+      "mechanism": "Una postura cuestionada",
+      "value": "Agencia y dependencia",
+      "case_id_display": "Master of Puppets"
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "stage_titles": [
+        "Una petición de distancia",
+        "Cuidado y coerción",
+        "La petición se repite"
+      ],
+      "stage_readings": [
+        "Una voz confinada pide que cese el control intrusivo.",
+        "La justificación institucional aparece junto a resistencia colectiva.",
+        "La petición vuelve al lado de una explicación discutida del encierro."
+      ],
+      "stage_ids": [
+        [
+          "S034:B003"
+        ],
+        [
+          "S034:B004"
+        ],
+        [
+          "S034:B005"
+        ]
+      ],
+      "reading": "La violencia posterior pertenece al contexto que viene después; no a un hecho anterior que cause este retorno.",
+      "counterreading": "La ira ya estaba al comienzo: una amenaza más explícita no demuestra una postura nueva.",
+      "mechanism": "Conflicto sin salida probada",
+      "value": "Libertad y cuidado disputado",
+      "case_id_display": "Welcome Home (Sanitarium)"
+    },
+    {
+      "case_id": "hp_autonomy",
+      "stage_titles": [
+        "No busca una relación",
+        "Libertad ante el ex",
+        "La preferencia persiste"
+      ],
+      "stage_readings": [
+        "Un narrador describe su rechazo a tener novio después de una traición.",
+        "La exposición ante el ex convive con el deseo declarado de libertad.",
+        "La negativa se repite. La oferta de apoyo del observador aparece después."
+      ],
+      "stage_ids": [
+        [
+          "S040:B001"
+        ],
+        [
+          "S040:B003",
+          "S040:B005"
+        ],
+        [
+          "S040:B008"
+        ]
+      ],
+      "reading": "La preferencia se mantiene. La oferta posterior no prueba que ella cambie de deseo o acepte otra relación.",
+      "counterreading": "La oferta puede ser solidaridad; el texto no aporta la aceptación de la mujer.",
+      "mechanism": "Observador y persona descrita",
+      "value": "Autonomía tras la traición",
+      "case_id_display": "HP"
+    },
+    {
+      "case_id": "puesto_reply",
+      "stage_titles": [
+        "Se ofrece compromiso",
+        "La otra parte objeta",
+        "Una respuesta negada"
+      ],
+      "stage_readings": [
+        "Una voz se disculpa y promete abandonar hábitos para comprometerse.",
+        "La parte herida recuerda el abandono y cuestiona la propuesta de regreso.",
+        "Otra voz rechaza el ofrecimiento; el bloque también retoma la disculpa original."
+      ],
+      "stage_ids": [
+        [
+          "S053:B002"
+        ],
+        [
+          "S053:B006",
+          "S053:B007",
+          "S053:B011"
+        ],
+        [
+          "S053:B012"
+        ]
+      ],
+      "reading": "La fórmula se vuelve objeto de disputa. Dos posiciones enfrentadas no equivalen al giro de una sola persona.",
+      "counterreading": "Los bloques mezclan voces: la atribución requiere examinar las intervenciones dentro de cada uno.",
+      "mechanism": "Negación en diálogo",
+      "value": "Responsabilidad y rechazo",
+      "case_id_display": "Puesto Pa' Ti"
+    }
+  ],
+  "editorial_revision": "2026-10-16 specialist review: align cards with frozen target pairs; distinguish intervening, endpoint, and later context."
+}

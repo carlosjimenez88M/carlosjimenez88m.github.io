@@ -1,0 +1,1340 @@
+{
+  "schema": "qotsa-context-probe-private-inputs-1",
+  "design_sha256": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+  "source_sha256": "61e23a80d6df2233cab927a9db78980e96d07ecd9dc42297cee2f5d1e4d3e50e",
+  "prototype_sha256": {
+    "A": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+    "B": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0"
+  },
+  "records": [
+    {
+      "input_id": "CP01.early.w1",
+      "kind": "window",
+      "case_id": "CP01",
+      "position": "early",
+      "window": 1,
+      "anchor_id": "Q2017T06L028",
+      "line_ids": [
+        "Q2017T06L028"
+      ],
+      "boundary_shifted": false,
+      "word_count": 12,
+      "vector_index": 0,
+      "text_sha256": "f9efd4b78a91a42c11f81f876d8e35da9909c1fde8c9325cad0f1ccb7c817735"
+    },
+    {
+      "input_id": "CP01.early.w3",
+      "kind": "window",
+      "case_id": "CP01",
+      "position": "early",
+      "window": 3,
+      "anchor_id": "Q2017T06L028",
+      "line_ids": [
+        "Q2017T06L027",
+        "Q2017T06L028",
+        "Q2017T06L030"
+      ],
+      "boundary_shifted": false,
+      "word_count": 28,
+      "vector_index": 1,
+      "text_sha256": "b6f5bcee3311c39d08b706cc3217d0c59297493f20a7926d647b400089818166"
+    },
+    {
+      "input_id": "CP01.early.w6",
+      "kind": "window",
+      "case_id": "CP01",
+      "position": "early",
+      "window": 6,
+      "anchor_id": "Q2017T06L028",
+      "line_ids": [
+        "Q2017T06L025",
+        "Q2017T06L027",
+        "Q2017T06L028",
+        "Q2017T06L030",
+        "Q2017T06L031",
+        "Q2017T06L033"
+      ],
+      "boundary_shifted": false,
+      "word_count": 43,
+      "vector_index": 2,
+      "text_sha256": "11a0746a48d239f444f89d628b9cb4aebc74ba3c9e654e52232134b31e36a403"
+    },
+    {
+      "input_id": "CP01.late.w1",
+      "kind": "window",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 1,
+      "anchor_id": "Q2017T06L070",
+      "line_ids": [
+        "Q2017T06L070"
+      ],
+      "boundary_shifted": false,
+      "word_count": 8,
+      "vector_index": 3,
+      "text_sha256": "31b82fc7d31437872cffcccab4192165a4d308db2ce45997f4cbbb235310b09d"
+    },
+    {
+      "input_id": "CP01.late.w3",
+      "kind": "window",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 3,
+      "anchor_id": "Q2017T06L070",
+      "line_ids": [
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071"
+      ],
+      "boundary_shifted": false,
+      "word_count": 28,
+      "vector_index": 4,
+      "text_sha256": "b2b9a449990ccdf38050f113270aba4be1269b204fc0bb497b1804d4afb7019f"
+    },
+    {
+      "input_id": "CP01.late.w6",
+      "kind": "window",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 6,
+      "anchor_id": "Q2017T06L070",
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071",
+        "Q2017T06L073",
+        "Q2017T06L074"
+      ],
+      "boundary_shifted": false,
+      "word_count": 57,
+      "vector_index": 5,
+      "text_sha256": "5c6271a03c15bdd55aa1248abc787a26c30a9e9c5ea9d68be5e4d0ce146d8dad"
+    },
+    {
+      "input_id": "CP01.motif",
+      "kind": "motif",
+      "case_id": "CP01",
+      "word_count": 1,
+      "vector_index": 6,
+      "text_sha256": "f0be1f30623191572183c86019ea1bdd904721014f9935884fbf1334b1bcdff4"
+    },
+    {
+      "input_id": "CP01.proto.setA.fnA",
+      "kind": "prototype",
+      "case_id": "CP01",
+      "prototype_set": "A",
+      "function": "A",
+      "word_count": 15,
+      "vector_index": 7,
+      "text_sha256": "8a9c8feec4c4fb0e488251c5d171bf4575d27ee10f1711977829e962cf9126dd"
+    },
+    {
+      "input_id": "CP01.proto.setA.fnB",
+      "kind": "prototype",
+      "case_id": "CP01",
+      "prototype_set": "A",
+      "function": "B",
+      "word_count": 15,
+      "vector_index": 8,
+      "text_sha256": "4691ab275fa593b15e52380e62ff62e8bef054020ee86ce686e33ce7fd9bd9b9"
+    },
+    {
+      "input_id": "CP01.proto.setB.fnA",
+      "kind": "prototype",
+      "case_id": "CP01",
+      "prototype_set": "B",
+      "function": "A",
+      "word_count": 20,
+      "vector_index": 9,
+      "text_sha256": "ec1f2e5369058fccd142dff2a5fd1182bba6a05d8705c971ce3d2de62d543619"
+    },
+    {
+      "input_id": "CP01.proto.setB.fnB",
+      "kind": "prototype",
+      "case_id": "CP01",
+      "prototype_set": "B",
+      "function": "B",
+      "word_count": 21,
+      "vector_index": 10,
+      "text_sha256": "1e552e0ca8b41055b308857d87110644fd5036347db91a3fe344b526babbc8ac"
+    },
+    {
+      "input_id": "CP01.late.w6.drop.Q2017T06L068",
+      "kind": "ablation",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T06L068",
+      "removed_is_anchor": false,
+      "removed_word_count": 9,
+      "line_ids": [
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071",
+        "Q2017T06L073",
+        "Q2017T06L074"
+      ],
+      "word_count": 48,
+      "vector_index": 11,
+      "text_sha256": "a308ada14c8ba0f1e16009388eb2f0a0154cecd3bdad0fb047e618bfbc2327e1"
+    },
+    {
+      "input_id": "CP01.late.w6.drop.Q2017T06L069",
+      "kind": "ablation",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T06L069",
+      "removed_is_anchor": false,
+      "removed_word_count": 8,
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L070",
+        "Q2017T06L071",
+        "Q2017T06L073",
+        "Q2017T06L074"
+      ],
+      "word_count": 49,
+      "vector_index": 12,
+      "text_sha256": "6766433f39a9e34a4136fba16a8e945558475edf0bd5f9f421f2ec55107993e5"
+    },
+    {
+      "input_id": "CP01.late.w6.drop.Q2017T06L070",
+      "kind": "ablation",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T06L070",
+      "removed_is_anchor": true,
+      "removed_word_count": 8,
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L069",
+        "Q2017T06L071",
+        "Q2017T06L073",
+        "Q2017T06L074"
+      ],
+      "word_count": 49,
+      "vector_index": 13,
+      "text_sha256": "dcb59eb1119f8d7ee586afc988bbc0fefc51758f7c04102b2e8cb069b6e087b7"
+    },
+    {
+      "input_id": "CP01.late.w6.drop.Q2017T06L071",
+      "kind": "ablation",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T06L071",
+      "removed_is_anchor": false,
+      "removed_word_count": 12,
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L073",
+        "Q2017T06L074"
+      ],
+      "word_count": 45,
+      "vector_index": 14,
+      "text_sha256": "99dd48e681253163c29861aa7a59abca40119d1fcdc174156c3c8bd72bc5c2f2"
+    },
+    {
+      "input_id": "CP01.late.w6.drop.Q2017T06L073",
+      "kind": "ablation",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T06L073",
+      "removed_is_anchor": false,
+      "removed_word_count": 10,
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071",
+        "Q2017T06L074"
+      ],
+      "word_count": 47,
+      "vector_index": 15,
+      "text_sha256": "ebea504ef8ad595d03766eb2063e5ae406642331bedd3ca71ee2c5a5d4f22102"
+    },
+    {
+      "input_id": "CP01.late.w6.drop.Q2017T06L074",
+      "kind": "ablation",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T06L074",
+      "removed_is_anchor": false,
+      "removed_word_count": 10,
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071",
+        "Q2017T06L073"
+      ],
+      "word_count": 47,
+      "vector_index": 15,
+      "text_sha256": "ebea504ef8ad595d03766eb2063e5ae406642331bedd3ca71ee2c5a5d4f22102"
+    },
+    {
+      "input_id": "CP01.late.w6.reverse",
+      "kind": "reordered",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2017T06L074",
+        "Q2017T06L073",
+        "Q2017T06L071",
+        "Q2017T06L070",
+        "Q2017T06L069",
+        "Q2017T06L068"
+      ],
+      "word_count": 57,
+      "vector_index": 16,
+      "text_sha256": "7fabc54a7b60d35de0aa768931b6fc8260bc84bf64a145bedffd60a5a4d83894"
+    },
+    {
+      "input_id": "CP02.early.w1",
+      "kind": "window",
+      "case_id": "CP02",
+      "position": "early",
+      "window": 1,
+      "anchor_id": "Q2013T02L012",
+      "line_ids": [
+        "Q2013T02L012"
+      ],
+      "boundary_shifted": false,
+      "word_count": 9,
+      "vector_index": 17,
+      "text_sha256": "58b5785544dd976e168d90f95bd0b2d34683af1afed17897f4479acfd8d00390"
+    },
+    {
+      "input_id": "CP02.early.w3",
+      "kind": "window",
+      "case_id": "CP02",
+      "position": "early",
+      "window": 3,
+      "anchor_id": "Q2013T02L012",
+      "line_ids": [
+        "Q2013T02L011",
+        "Q2013T02L012",
+        "Q2013T02L014"
+      ],
+      "boundary_shifted": false,
+      "word_count": 19,
+      "vector_index": 18,
+      "text_sha256": "0f4e1270d33addfd68ea25e4ed0981f78a2984a1a99701f5ef4b0bb1e68a867e"
+    },
+    {
+      "input_id": "CP02.early.w6",
+      "kind": "window",
+      "case_id": "CP02",
+      "position": "early",
+      "window": 6,
+      "anchor_id": "Q2013T02L012",
+      "line_ids": [
+        "Q2013T02L010",
+        "Q2013T02L011",
+        "Q2013T02L012",
+        "Q2013T02L014",
+        "Q2013T02L015",
+        "Q2013T02L016"
+      ],
+      "boundary_shifted": false,
+      "word_count": 40,
+      "vector_index": 19,
+      "text_sha256": "186f1a506d8f4e5d3ad4d47398c45bcbdd5e4fd843a16d1084fc969a5cee4dd4"
+    },
+    {
+      "input_id": "CP02.late.w1",
+      "kind": "window",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 1,
+      "anchor_id": "Q2013T02L032",
+      "line_ids": [
+        "Q2013T02L032"
+      ],
+      "boundary_shifted": false,
+      "word_count": 9,
+      "vector_index": 20,
+      "text_sha256": "edc8e779e46e4a20c81a9b8ffe2012f7d550733e8ece904a49d1ae263e6e1e97"
+    },
+    {
+      "input_id": "CP02.late.w3",
+      "kind": "window",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 3,
+      "anchor_id": "Q2013T02L032",
+      "line_ids": [
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "boundary_shifted": true,
+      "word_count": 26,
+      "vector_index": 21,
+      "text_sha256": "35a9edab331e7f665ccd90ab324537174bbf8395041ad4b4ef9b4ca17e313cd4"
+    },
+    {
+      "input_id": "CP02.late.w6",
+      "kind": "window",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 6,
+      "anchor_id": "Q2013T02L032",
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L027",
+        "Q2013T02L028",
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "boundary_shifted": true,
+      "word_count": 45,
+      "vector_index": 22,
+      "text_sha256": "5889fb683a71a330e2119675e56c4aaab58c3881fed8ab1329598e0bea3b64a8"
+    },
+    {
+      "input_id": "CP02.motif",
+      "kind": "motif",
+      "case_id": "CP02",
+      "word_count": 1,
+      "vector_index": 23,
+      "text_sha256": "ec5a5e086bbc57859804c2331497c67a209874f3fa887564417b95fa52ce35e9"
+    },
+    {
+      "input_id": "CP02.proto.setA.fnA",
+      "kind": "prototype",
+      "case_id": "CP02",
+      "prototype_set": "A",
+      "function": "A",
+      "word_count": 13,
+      "vector_index": 24,
+      "text_sha256": "136be70b04d04ade61a11e5016f67ec2b6ba0f953aa395e5f811c3a193f8829a"
+    },
+    {
+      "input_id": "CP02.proto.setA.fnB",
+      "kind": "prototype",
+      "case_id": "CP02",
+      "prototype_set": "A",
+      "function": "B",
+      "word_count": 14,
+      "vector_index": 25,
+      "text_sha256": "7110615e76dcf335351e489edac8fb5c3cfddc9ba894946592535c5d24af0941"
+    },
+    {
+      "input_id": "CP02.proto.setB.fnA",
+      "kind": "prototype",
+      "case_id": "CP02",
+      "prototype_set": "B",
+      "function": "A",
+      "word_count": 20,
+      "vector_index": 26,
+      "text_sha256": "2f451eb6f175c2e2dbcc098cf20e8d5abddf911ab019d0c7bd9a14615c1cd32d"
+    },
+    {
+      "input_id": "CP02.proto.setB.fnB",
+      "kind": "prototype",
+      "case_id": "CP02",
+      "prototype_set": "B",
+      "function": "B",
+      "word_count": 20,
+      "vector_index": 27,
+      "text_sha256": "2c7c60757e5c335563556ef8f049790639e419a6dd73d256f336a136273996ef"
+    },
+    {
+      "input_id": "CP02.late.w6.drop.Q2013T02L026",
+      "kind": "ablation",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2013T02L026",
+      "removed_is_anchor": false,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2013T02L027",
+        "Q2013T02L028",
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "word_count": 40,
+      "vector_index": 28,
+      "text_sha256": "da4f5851c0e01487d8ffb53663001503c2f0f8ed9d964b67ae2bff50ef48e422"
+    },
+    {
+      "input_id": "CP02.late.w6.drop.Q2013T02L027",
+      "kind": "ablation",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2013T02L027",
+      "removed_is_anchor": false,
+      "removed_word_count": 9,
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L028",
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "word_count": 36,
+      "vector_index": 29,
+      "text_sha256": "b386f78b2314e0cbd0dfed554b38df05af8921c6c27746559206b90f5ce4d11b"
+    },
+    {
+      "input_id": "CP02.late.w6.drop.Q2013T02L028",
+      "kind": "ablation",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2013T02L028",
+      "removed_is_anchor": false,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L027",
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "word_count": 40,
+      "vector_index": 30,
+      "text_sha256": "6c616ec8a2253194ef36e29da787045f3af8138f35408a7aa60965c264afff31"
+    },
+    {
+      "input_id": "CP02.late.w6.drop.Q2013T02L029",
+      "kind": "ablation",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2013T02L029",
+      "removed_is_anchor": false,
+      "removed_word_count": 9,
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L027",
+        "Q2013T02L028",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "word_count": 36,
+      "vector_index": 31,
+      "text_sha256": "d78d5396b50f45947c94ff6dec92f49d83e1d3341e09c407c5fbd2ea8a53fc56"
+    },
+    {
+      "input_id": "CP02.late.w6.drop.Q2013T02L030",
+      "kind": "ablation",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2013T02L030",
+      "removed_is_anchor": false,
+      "removed_word_count": 8,
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L027",
+        "Q2013T02L028",
+        "Q2013T02L029",
+        "Q2013T02L032"
+      ],
+      "word_count": 37,
+      "vector_index": 32,
+      "text_sha256": "c7538e6822b156161df72785632c1daea4543e8bafafb060d2b75fcc584598d1"
+    },
+    {
+      "input_id": "CP02.late.w6.drop.Q2013T02L032",
+      "kind": "ablation",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2013T02L032",
+      "removed_is_anchor": true,
+      "removed_word_count": 9,
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L027",
+        "Q2013T02L028",
+        "Q2013T02L029",
+        "Q2013T02L030"
+      ],
+      "word_count": 36,
+      "vector_index": 33,
+      "text_sha256": "d8109ba71eac72b0a58622bfe6fa670c61e24dec7b3e3ecf3016c084f9012ce5"
+    },
+    {
+      "input_id": "CP02.late.w6.reverse",
+      "kind": "reordered",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2013T02L032",
+        "Q2013T02L030",
+        "Q2013T02L029",
+        "Q2013T02L028",
+        "Q2013T02L027",
+        "Q2013T02L026"
+      ],
+      "word_count": 45,
+      "vector_index": 34,
+      "text_sha256": "610db9daa7cdc018c1d3fad36f762a3206a9c0de07e23b7296467d52d94f21b0"
+    },
+    {
+      "input_id": "CP03.early.w1",
+      "kind": "window",
+      "case_id": "CP03",
+      "position": "early",
+      "window": 1,
+      "anchor_id": "Q2017T04L001",
+      "line_ids": [
+        "Q2017T04L001"
+      ],
+      "boundary_shifted": false,
+      "word_count": 6,
+      "vector_index": 35,
+      "text_sha256": "ff3b07b543125e9669afda71971cbf9fcb3de6f901924946ada244c189bdbc12"
+    },
+    {
+      "input_id": "CP03.early.w3",
+      "kind": "window",
+      "case_id": "CP03",
+      "position": "early",
+      "window": 3,
+      "anchor_id": "Q2017T04L001",
+      "line_ids": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L003"
+      ],
+      "boundary_shifted": true,
+      "word_count": 15,
+      "vector_index": 36,
+      "text_sha256": "b31552895a7d9f0c2d0b5b69e5f332dec37d250cc56c38a31c989d9cea0262b5"
+    },
+    {
+      "input_id": "CP03.early.w6",
+      "kind": "window",
+      "case_id": "CP03",
+      "position": "early",
+      "window": 6,
+      "anchor_id": "Q2017T04L001",
+      "line_ids": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L003",
+        "Q2017T04L004",
+        "Q2017T04L005",
+        "Q2017T04L006"
+      ],
+      "boundary_shifted": true,
+      "word_count": 31,
+      "vector_index": 37,
+      "text_sha256": "44fe1645d02c0bcb335b91dca97582ec85522d42095869b7ed299685be808e40"
+    },
+    {
+      "input_id": "CP03.late.w1",
+      "kind": "window",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 1,
+      "anchor_id": "Q2017T04L050",
+      "line_ids": [
+        "Q2017T04L050"
+      ],
+      "boundary_shifted": false,
+      "word_count": 5,
+      "vector_index": 38,
+      "text_sha256": "79d781dd3ecbcda26bda9f62a7ffc0c9f1a55990d9733c298b8616b01fbd3bda"
+    },
+    {
+      "input_id": "CP03.late.w3",
+      "kind": "window",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 3,
+      "anchor_id": "Q2017T04L050",
+      "line_ids": [
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051"
+      ],
+      "boundary_shifted": false,
+      "word_count": 15,
+      "vector_index": 39,
+      "text_sha256": "4174ac493dc9b97c4406ffbcbdf5ab191611958898da79115741bfea15ca9423"
+    },
+    {
+      "input_id": "CP03.late.w6",
+      "kind": "window",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 6,
+      "anchor_id": "Q2017T04L050",
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L052",
+        "Q2017T04L053"
+      ],
+      "boundary_shifted": false,
+      "word_count": 28,
+      "vector_index": 40,
+      "text_sha256": "99da67dae154d9caf5fcb8f057b49af887330b82d1f5304d80fa8e7469f3d2c3"
+    },
+    {
+      "input_id": "CP03.motif",
+      "kind": "motif",
+      "case_id": "CP03",
+      "word_count": 1,
+      "vector_index": 41,
+      "text_sha256": "2a87fb36539cf37b688fd2084a4277e3cf8e1c67aec97e1865226867081e64e3"
+    },
+    {
+      "input_id": "CP03.proto.setA.fnA",
+      "kind": "prototype",
+      "case_id": "CP03",
+      "prototype_set": "A",
+      "function": "A",
+      "word_count": 16,
+      "vector_index": 42,
+      "text_sha256": "7d0483ac23ee8c8ea51d2258ae40a692e3e1783798d51db8bd486d6e4c3ab95a"
+    },
+    {
+      "input_id": "CP03.proto.setA.fnB",
+      "kind": "prototype",
+      "case_id": "CP03",
+      "prototype_set": "A",
+      "function": "B",
+      "word_count": 17,
+      "vector_index": 43,
+      "text_sha256": "f547f75caddfb8a8891e416fe47222e3b4ec0a762258ecd2a29d2c9082799a5b"
+    },
+    {
+      "input_id": "CP03.proto.setB.fnA",
+      "kind": "prototype",
+      "case_id": "CP03",
+      "prototype_set": "B",
+      "function": "A",
+      "word_count": 20,
+      "vector_index": 44,
+      "text_sha256": "fab990247446a8d45f7dbed0dd5096a4cdd81181d7967aad4e469d0e816a7188"
+    },
+    {
+      "input_id": "CP03.proto.setB.fnB",
+      "kind": "prototype",
+      "case_id": "CP03",
+      "prototype_set": "B",
+      "function": "B",
+      "word_count": 21,
+      "vector_index": 45,
+      "text_sha256": "b8be38e579661f094d283246f16a77f1058b2c18a41bfb5aaac694b429f9a32a"
+    },
+    {
+      "input_id": "CP03.late.w6.drop.Q2017T04L048",
+      "kind": "ablation",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T04L048",
+      "removed_is_anchor": false,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L052",
+        "Q2017T04L053"
+      ],
+      "word_count": 23,
+      "vector_index": 46,
+      "text_sha256": "aff0776a7bbf2328ed9ebf654c9b80a531c902248195a9b7fb58271261ff4555"
+    },
+    {
+      "input_id": "CP03.late.w6.drop.Q2017T04L049",
+      "kind": "ablation",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T04L049",
+      "removed_is_anchor": false,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L052",
+        "Q2017T04L053"
+      ],
+      "word_count": 23,
+      "vector_index": 47,
+      "text_sha256": "d060c1239a885e07b119ae1328c4af3d46913f9607be5f98c763697d8a45ac00"
+    },
+    {
+      "input_id": "CP03.late.w6.drop.Q2017T04L050",
+      "kind": "ablation",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T04L050",
+      "removed_is_anchor": true,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L049",
+        "Q2017T04L051",
+        "Q2017T04L052",
+        "Q2017T04L053"
+      ],
+      "word_count": 23,
+      "vector_index": 48,
+      "text_sha256": "9dbd3f48b3ea8c9a9de6be85b50a02e909725080533fcb2f7b20871bf415cfd9"
+    },
+    {
+      "input_id": "CP03.late.w6.drop.Q2017T04L051",
+      "kind": "ablation",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T04L051",
+      "removed_is_anchor": false,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L052",
+        "Q2017T04L053"
+      ],
+      "word_count": 23,
+      "vector_index": 49,
+      "text_sha256": "17f4d7fd66cfb033178e067fa1dc0356d154444be3948be7da2702cffd514a4c"
+    },
+    {
+      "input_id": "CP03.late.w6.drop.Q2017T04L052",
+      "kind": "ablation",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T04L052",
+      "removed_is_anchor": false,
+      "removed_word_count": 5,
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L053"
+      ],
+      "word_count": 23,
+      "vector_index": 50,
+      "text_sha256": "e735d22d4b6d273df889d81faaa709cf3a76b8ca9b500b004209b2f96c7402df"
+    },
+    {
+      "input_id": "CP03.late.w6.drop.Q2017T04L053",
+      "kind": "ablation",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 5,
+      "removed_line_id": "Q2017T04L053",
+      "removed_is_anchor": false,
+      "removed_word_count": 3,
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L052"
+      ],
+      "word_count": 25,
+      "vector_index": 51,
+      "text_sha256": "b1a4c1b3c12983987483fbd31f01eb1834835f60989779f1aba86f0a4865fd32"
+    },
+    {
+      "input_id": "CP03.late.w6.reverse",
+      "kind": "reordered",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2017T04L053",
+        "Q2017T04L052",
+        "Q2017T04L051",
+        "Q2017T04L050",
+        "Q2017T04L049",
+        "Q2017T04L048"
+      ],
+      "word_count": 28,
+      "vector_index": 52,
+      "text_sha256": "004f52ffaa83e2d2d3b52301da97e140521707a2b7f88769371f9a66ed00c6ee"
+    },
+    {
+      "input_id": "CP04.early.w1",
+      "kind": "window",
+      "case_id": "CP04",
+      "position": "early",
+      "window": 1,
+      "anchor_id": "Q2000T01L001",
+      "line_ids": [
+        "Q2000T01L001"
+      ],
+      "boundary_shifted": false,
+      "word_count": 7,
+      "vector_index": 53,
+      "text_sha256": "790500001d95e10122f07fde110965d5f85320932532b1140b4cd34a1cd73d6d"
+    },
+    {
+      "input_id": "CP04.early.w3",
+      "kind": "window",
+      "case_id": "CP04",
+      "position": "early",
+      "window": 3,
+      "anchor_id": "Q2000T01L001",
+      "line_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L003"
+      ],
+      "boundary_shifted": true,
+      "word_count": 21,
+      "vector_index": 54,
+      "text_sha256": "bf328ab7bba3fc7cef3943fdc3a3dc1441be4d65a4d66ed7d29c2c53b524e3cb"
+    },
+    {
+      "input_id": "CP04.early.w6",
+      "kind": "window",
+      "case_id": "CP04",
+      "position": "early",
+      "window": 6,
+      "anchor_id": "Q2000T01L001",
+      "line_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L003",
+        "Q2000T01L004",
+        "Q2000T01L006",
+        "Q2000T01L007"
+      ],
+      "boundary_shifted": true,
+      "word_count": 40,
+      "vector_index": 55,
+      "text_sha256": "6ca7869cca1f493e037018bfe45d84037b461e7acf9ff6ea36bf0f8e2fa0dd64"
+    },
+    {
+      "input_id": "CP04.late.w1",
+      "kind": "window",
+      "case_id": "CP04",
+      "position": "late",
+      "window": 1,
+      "anchor_id": "Q2000T01L024",
+      "line_ids": [
+        "Q2000T01L024"
+      ],
+      "boundary_shifted": false,
+      "word_count": 7,
+      "vector_index": 53,
+      "text_sha256": "790500001d95e10122f07fde110965d5f85320932532b1140b4cd34a1cd73d6d"
+    },
+    {
+      "input_id": "CP04.late.w3",
+      "kind": "window",
+      "case_id": "CP04",
+      "position": "late",
+      "window": 3,
+      "anchor_id": "Q2000T01L024",
+      "line_ids": [
+        "Q2000T01L023",
+        "Q2000T01L024",
+        "Q2000T01L025"
+      ],
+      "boundary_shifted": false,
+      "word_count": 21,
+      "vector_index": 54,
+      "text_sha256": "bf328ab7bba3fc7cef3943fdc3a3dc1441be4d65a4d66ed7d29c2c53b524e3cb"
+    },
+    {
+      "input_id": "CP04.late.w6",
+      "kind": "window",
+      "case_id": "CP04",
+      "position": "late",
+      "window": 6,
+      "anchor_id": "Q2000T01L024",
+      "line_ids": [
+        "Q2000T01L022",
+        "Q2000T01L023",
+        "Q2000T01L024",
+        "Q2000T01L025",
+        "Q2000T01L026",
+        "Q2000T01L027"
+      ],
+      "boundary_shifted": false,
+      "word_count": 39,
+      "vector_index": 56,
+      "text_sha256": "2b5a78e74c1d0766175f44194ebca5883c7966bf75327b8d047c962d48dd2873"
+    },
+    {
+      "input_id": "CP04.motif",
+      "kind": "motif",
+      "case_id": "CP04",
+      "word_count": 1,
+      "vector_index": 57,
+      "text_sha256": "ffc05f76cbd4a4771334dd62f71cf2811fc73f76d1e7ed111222d9d9df665dc2"
+    },
+    {
+      "input_id": "CP04.proto.setA.fnA",
+      "kind": "prototype",
+      "case_id": "CP04",
+      "prototype_set": "A",
+      "function": "A",
+      "word_count": 14,
+      "vector_index": 58,
+      "text_sha256": "71f56507195278681408951a1901d6f79e651743faab4fad65697adfff667e6f"
+    },
+    {
+      "input_id": "CP04.proto.setA.fnB",
+      "kind": "prototype",
+      "case_id": "CP04",
+      "prototype_set": "A",
+      "function": "B",
+      "word_count": 14,
+      "vector_index": 59,
+      "text_sha256": "625096d320d389a0993ff8a16896056cc2313eb8ddeedb976432a22c630184f5"
+    },
+    {
+      "input_id": "CP04.proto.setB.fnA",
+      "kind": "prototype",
+      "case_id": "CP04",
+      "prototype_set": "B",
+      "function": "A",
+      "word_count": 21,
+      "vector_index": 60,
+      "text_sha256": "25df45f39a57b97a7003cfa50f2b380e75f75f4e4d19f518e3fe238caf8fcb98"
+    },
+    {
+      "input_id": "CP04.proto.setB.fnB",
+      "kind": "prototype",
+      "case_id": "CP04",
+      "prototype_set": "B",
+      "function": "B",
+      "word_count": 19,
+      "vector_index": 61,
+      "text_sha256": "b1c8530d262603d39141d507c6d6933b80ee227e11aa34ba44c3a7b37fe1238b"
+    },
+    {
+      "input_id": "CP05.early.w1",
+      "kind": "window",
+      "case_id": "CP05",
+      "position": "early",
+      "window": 1,
+      "anchor_id": "Q2007T02L047",
+      "line_ids": [
+        "Q2007T02L047"
+      ],
+      "boundary_shifted": false,
+      "word_count": 6,
+      "vector_index": 62,
+      "text_sha256": "34ad162df589db500ddf775d8fdf20ec63e4c4cf115a008bbbd163692d09b42f"
+    },
+    {
+      "input_id": "CP05.early.w3",
+      "kind": "window",
+      "case_id": "CP05",
+      "position": "early",
+      "window": 3,
+      "anchor_id": "Q2007T02L047",
+      "line_ids": [
+        "Q2007T02L046",
+        "Q2007T02L047",
+        "Q2007T02L048"
+      ],
+      "boundary_shifted": false,
+      "word_count": 18,
+      "vector_index": 63,
+      "text_sha256": "031331b94f7337e1a91e2c39ce2ef45c82e5b6885381f5c7f7acb71f6c095f5c"
+    },
+    {
+      "input_id": "CP05.early.w6",
+      "kind": "window",
+      "case_id": "CP05",
+      "position": "early",
+      "window": 6,
+      "anchor_id": "Q2007T02L047",
+      "line_ids": [
+        "Q2007T02L044",
+        "Q2007T02L046",
+        "Q2007T02L047",
+        "Q2007T02L048",
+        "Q2007T02L049",
+        "Q2007T02L051"
+      ],
+      "boundary_shifted": false,
+      "word_count": 30,
+      "vector_index": 64,
+      "text_sha256": "d6cc263a30e11f3bff481f9c87384d01c423945d523c0bc3571eac7bdcc62e29"
+    },
+    {
+      "input_id": "CP05.late.w1",
+      "kind": "window",
+      "case_id": "CP05",
+      "position": "late",
+      "window": 1,
+      "anchor_id": "Q2007T02L059",
+      "line_ids": [
+        "Q2007T02L059"
+      ],
+      "boundary_shifted": false,
+      "word_count": 6,
+      "vector_index": 62,
+      "text_sha256": "34ad162df589db500ddf775d8fdf20ec63e4c4cf115a008bbbd163692d09b42f"
+    },
+    {
+      "input_id": "CP05.late.w3",
+      "kind": "window",
+      "case_id": "CP05",
+      "position": "late",
+      "window": 3,
+      "anchor_id": "Q2007T02L059",
+      "line_ids": [
+        "Q2007T02L058",
+        "Q2007T02L059",
+        "Q2007T02L061"
+      ],
+      "boundary_shifted": false,
+      "word_count": 18,
+      "vector_index": 63,
+      "text_sha256": "031331b94f7337e1a91e2c39ce2ef45c82e5b6885381f5c7f7acb71f6c095f5c"
+    },
+    {
+      "input_id": "CP05.late.w6",
+      "kind": "window",
+      "case_id": "CP05",
+      "position": "late",
+      "window": 6,
+      "anchor_id": "Q2007T02L059",
+      "line_ids": [
+        "Q2007T02L057",
+        "Q2007T02L058",
+        "Q2007T02L059",
+        "Q2007T02L061",
+        "Q2007T02L062",
+        "Q2007T02L063"
+      ],
+      "boundary_shifted": false,
+      "word_count": 36,
+      "vector_index": 65,
+      "text_sha256": "05cbc5cb214e5fdbbf7a734da88fd53088abc5e6ff9b69b7a3df45210e504b99"
+    },
+    {
+      "input_id": "CP05.motif",
+      "kind": "motif",
+      "case_id": "CP05",
+      "word_count": 1,
+      "vector_index": 66,
+      "text_sha256": "7e3257a014cd30acfe778483724079044696251f60d0359d6edf8fb5bc4959fc"
+    },
+    {
+      "input_id": "CP05.proto.setA.fnA",
+      "kind": "prototype",
+      "case_id": "CP05",
+      "prototype_set": "A",
+      "function": "A",
+      "word_count": 19,
+      "vector_index": 67,
+      "text_sha256": "d0e8498790cf259ea8a5c93c0beaed3b7a65f3ea7255e57d1402fe59f96f598f"
+    },
+    {
+      "input_id": "CP05.proto.setA.fnB",
+      "kind": "prototype",
+      "case_id": "CP05",
+      "prototype_set": "A",
+      "function": "B",
+      "word_count": 18,
+      "vector_index": 68,
+      "text_sha256": "0638fa88feb38652615e4f3e753d5ea3fb62dd82789c8e580beb034ffbb712fa"
+    },
+    {
+      "input_id": "CP05.proto.setB.fnA",
+      "kind": "prototype",
+      "case_id": "CP05",
+      "prototype_set": "B",
+      "function": "A",
+      "word_count": 21,
+      "vector_index": 69,
+      "text_sha256": "40735ff8a7b3741512ccf257f3cc413228dc610d54a3d19b7ea0516283c75750"
+    },
+    {
+      "input_id": "CP05.proto.setB.fnB",
+      "kind": "prototype",
+      "case_id": "CP05",
+      "prototype_set": "B",
+      "function": "B",
+      "word_count": 18,
+      "vector_index": 70,
+      "text_sha256": "6b88b0a8914a31b13f5422b134672c0f75265940e201a29742d8e503eb706d39"
+    },
+    {
+      "input_id": "CP06.early.w1",
+      "kind": "window",
+      "case_id": "CP06",
+      "position": "early",
+      "window": 1,
+      "anchor_id": "Q2017T09L014",
+      "line_ids": [
+        "Q2017T09L014"
+      ],
+      "boundary_shifted": false,
+      "word_count": 6,
+      "vector_index": 71,
+      "text_sha256": "5a6fb076f7ebb21cb5aa5b2e42493941ae50209860541d1fab838a77cf9fbcd1"
+    },
+    {
+      "input_id": "CP06.early.w3",
+      "kind": "window",
+      "case_id": "CP06",
+      "position": "early",
+      "window": 3,
+      "anchor_id": "Q2017T09L014",
+      "line_ids": [
+        "Q2017T09L013",
+        "Q2017T09L014",
+        "Q2017T09L015"
+      ],
+      "boundary_shifted": false,
+      "word_count": 19,
+      "vector_index": 72,
+      "text_sha256": "30b63d9776f9da3f80f20ad8dd7128e3698482ec41a1886a5973490596442800"
+    },
+    {
+      "input_id": "CP06.early.w6",
+      "kind": "window",
+      "case_id": "CP06",
+      "position": "early",
+      "window": 6,
+      "anchor_id": "Q2017T09L014",
+      "line_ids": [
+        "Q2017T09L012",
+        "Q2017T09L013",
+        "Q2017T09L014",
+        "Q2017T09L015",
+        "Q2017T09L016",
+        "Q2017T09L017"
+      ],
+      "boundary_shifted": false,
+      "word_count": 40,
+      "vector_index": 73,
+      "text_sha256": "84b4c5c2b157e8717c1e986007ef5d17201be0bb3718a286b79bd2dc6af6e2e6"
+    },
+    {
+      "input_id": "CP06.late.w1",
+      "kind": "window",
+      "case_id": "CP06",
+      "position": "late",
+      "window": 1,
+      "anchor_id": "Q2017T09L028",
+      "line_ids": [
+        "Q2017T09L028"
+      ],
+      "boundary_shifted": false,
+      "word_count": 6,
+      "vector_index": 71,
+      "text_sha256": "5a6fb076f7ebb21cb5aa5b2e42493941ae50209860541d1fab838a77cf9fbcd1"
+    },
+    {
+      "input_id": "CP06.late.w3",
+      "kind": "window",
+      "case_id": "CP06",
+      "position": "late",
+      "window": 3,
+      "anchor_id": "Q2017T09L028",
+      "line_ids": [
+        "Q2017T09L027",
+        "Q2017T09L028",
+        "Q2017T09L029"
+      ],
+      "boundary_shifted": false,
+      "word_count": 17,
+      "vector_index": 74,
+      "text_sha256": "e633b76e201c7b049c6593c7e82d83fb645717de03f494936eb779717f137d57"
+    },
+    {
+      "input_id": "CP06.late.w6",
+      "kind": "window",
+      "case_id": "CP06",
+      "position": "late",
+      "window": 6,
+      "anchor_id": "Q2017T09L028",
+      "line_ids": [
+        "Q2017T09L026",
+        "Q2017T09L027",
+        "Q2017T09L028",
+        "Q2017T09L029",
+        "Q2017T09L030",
+        "Q2017T09L031"
+      ],
+      "boundary_shifted": false,
+      "word_count": 32,
+      "vector_index": 75,
+      "text_sha256": "e96153be86dad9a9afd470e1496889c739a6288c890ceef2b89f6a40d111c991"
+    },
+    {
+      "input_id": "CP06.motif",
+      "kind": "motif",
+      "case_id": "CP06",
+      "word_count": 1,
+      "vector_index": 76,
+      "text_sha256": "2070f725ff1c765b73c498de52bc419377979691f6100de3ed99794aeb40d988"
+    },
+    {
+      "input_id": "CP06.proto.setA.fnA",
+      "kind": "prototype",
+      "case_id": "CP06",
+      "prototype_set": "A",
+      "function": "A",
+      "word_count": 14,
+      "vector_index": 77,
+      "text_sha256": "6acad3916e14cef4f82d10b8def7ffb5fea3ba5c8a2531d2dad0d882dcc55d3e"
+    },
+    {
+      "input_id": "CP06.proto.setA.fnB",
+      "kind": "prototype",
+      "case_id": "CP06",
+      "prototype_set": "A",
+      "function": "B",
+      "word_count": 14,
+      "vector_index": 78,
+      "text_sha256": "596288e1912c00c3fa31914ade24267c175bcfc604349100fb62ac6c424dfa68"
+    },
+    {
+      "input_id": "CP06.proto.setB.fnA",
+      "kind": "prototype",
+      "case_id": "CP06",
+      "prototype_set": "B",
+      "function": "A",
+      "word_count": 21,
+      "vector_index": 79,
+      "text_sha256": "2d857500f7a9f9b5879b706fdac1a7ea55931aee1e121504e0e6bceb40341541"
+    },
+    {
+      "input_id": "CP06.proto.setB.fnB",
+      "kind": "prototype",
+      "case_id": "CP06",
+      "prototype_set": "B",
+      "function": "B",
+      "word_count": 22,
+      "vector_index": 80,
+      "text_sha256": "36b0ad12367626addef156b6fc0ca93797ea1fbad9495b0d5ac551f02506a3d9"
+    }
+  ],
+  "unique_input_count": 81,
+  "window_count": 36,
+  "no_lyrics_exported": true
+}

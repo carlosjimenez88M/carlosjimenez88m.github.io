@@ -1,0 +1,49 @@
+{
+  "version": "catalogue-1",
+  "fixed_before_catalogue_readings": true,
+  "language_output": "es",
+  "instruction": "Read only the supplied numbered lyric lines. Artist, title, date and biography are withheld. Recognizability is possible: do not use remembered facts. Return compact JSON, no quotations. Every evidence array must contain actual supplied line IDs. Separate speaker, performer and writer. Report uncertainty and a plausible counterreading. A metaphor is not a literal biography. Repetition can sustain a stance without a completed event. A speech act (offer, refusal, promise) can occur in the discourse even when its proposed external outcome is unfulfilled. Desire, possibility, conditional, promise, and completed external event are different. Do not force three events or an improvement arc. The categories below are researcher-defined annotations, not BERTopic discoveries. Use short Spanish paraphrases, never copy lyric phrases.",
+  "themes": {
+    "attachment_desire": "Desire, intimacy, attraction or attachment",
+    "loss_separation": "Absence, rupture, grief or separation",
+    "agency_control": "Power, constraint, resistance, compliance or choice",
+    "escape_intoxication": "Escape, intoxication, consumption or altered state",
+    "identity_performance": "Self-presentation, identity, authenticity or role",
+    "mortality_time": "Finitude, death, aging, duration or impermanence",
+    "social_alienation": "Social exclusion, belonging, spectators or collective judgment",
+    "material_exchange": "Commodification, exchange, work or material transaction",
+    "other_unclear": "None of these can be supported clearly"
+  },
+  "arc_labels": {
+    "reaffirmation": "A stance or situation is sustained or repeated without a demonstrable change",
+    "qualification": "An assertion is limited, made conditional, or acknowledged as uncertain",
+    "refusal_or_countervoice": "An identifiable refusal or another position responds to an assertion",
+    "revaluation": "The same object/condition is valued differently at distinct points",
+    "reported_transition": "A change in a represented situation is reported, with before/after evidence",
+    "juxtaposition": "Images, scenes or propositions coexist without a supported causal development",
+    "indeterminate": "Available evidence cannot establish a specific development"
+  },
+  "required_shape": {
+    "summary": "one Spanish sentence, at most 22 words",
+    "themes": [{"label": "one of themes", "evidence": ["supplied line ID"]}],
+    "arc_labels": ["one to three permitted arc labels"],
+    "arc_evidence": ["two to four supplied line IDs"],
+    "voice": "one|multiple|unclear",
+    "knowledge_limits": {"present": "true only for acknowledged uncertainty or a limit of knowing, not every question", "evidence": []},
+    "other_perspective": {"present": "true only if another position/reason/desire is represented, not merely the word you", "evidence": []},
+    "consequences": {"present": "true if a consequence of an action/choice is represented or considered, not mere future tense", "evidence": []},
+    "external_outcome": "reported_change|desired_or_promised_change|maintained_state|unclear",
+    "speech_act_change": {"present": "true if an offer, refusal, promise or acknowledgment changes the discourse; outcome distinct", "evidence": []},
+    "stages": [{"region": "beginning|middle|ending", "state": "short paraphrase, at most 12 words", "mode": "assertion|desire|possibility|conditional|question|speech_act|unclear", "evidence": ["one or two line IDs from this region"]}],
+    "counterreading": "one plausible alternative, at most 26 words",
+    "unsupported_inference": "one attractive conclusion not established by this lyric, at most 20 words"
+  },
+  "rules": [
+    "Select at most three themes, with two when possible, using textual evidence.",
+    "The three regions refer to lyric order, not necessarily event chronology. For a very short text regions can share a line.",
+    "A reported transition needs distinct initial/final or event evidence, not simply a repeated future intention.",
+    "A revaluation needs the same object/condition and two positions; a different object is insufficient.",
+    "If a boolean is true, provide nonempty evidence; false uses an empty array.",
+    "Reader agreement is repeatability of this contract, not independent proof of literary validity."
+  ]
+}

@@ -1,0 +1,3932 @@
+{
+  "status": "exploratory",
+  "cases": [
+    {
+      "case_id": "love_constant",
+      "song_id": "S005",
+      "first": "S005:B002",
+      "return": "S005:B004",
+      "motif": "A repeated declaration of enduring affection for the beloved",
+      "editorial_focus": "Does permanence acquire a new justification, or stay asserted?",
+      "editorial_bridge_ids": [
+        "S005:B003"
+      ]
+    },
+    {
+      "case_id": "dance_discovery",
+      "song_id": "S004",
+      "first": "S004:B002",
+      "return": "S004:B005",
+      "motif": "The recurring claim that dancing together is enough",
+      "editorial_focus": "An explicit acknowledgment of love accompanies the final return; a change of self-knowledge need not abolish a physical boundary.",
+      "editorial_bridge_ids": [
+        "S004:B003",
+        "S004:B005"
+      ]
+    },
+    {
+      "case_id": "love_uncertainty",
+      "song_id": "S015",
+      "first": "S015:B001",
+      "return": "S015:B003",
+      "motif": "The recurring unwillingness to leave an attractive beloved",
+      "editorial_focus": "An admission about the unknowable future may qualify present commitment without reversing it.",
+      "editorial_bridge_ids": [
+        "S015:B002",
+        "S015:B003"
+      ]
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "song_id": "S022",
+      "first": "S022:B002",
+      "return": "S022:B003",
+      "motif": "Having nowhere to go, repeated around a change in circumstances",
+      "editorial_focus": "Lack of prospects and relief from obligations can value the same condition differently; voice continuity remains interpretive.",
+      "editorial_bridge_ids": [
+        "S022:B003",
+        "S022:B004"
+      ]
+    },
+    {
+      "case_id": "master_address",
+      "song_id": "S032",
+      "first": "S032:B003",
+      "return": "S032:B010",
+      "motif": "The recurring invocation of a master and its power over a dependent person",
+      "editorial_focus": "The dependency's controlling boast surrounds an appeal alleging broken promises; a different local voice is not the master reforming.",
+      "editorial_bridge_ids": [
+        "S032:B007",
+        "S032:B008",
+        "S032:B009"
+      ]
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "song_id": "S034",
+      "first": "S034:B003",
+      "return": "S034:B005",
+      "motif": "The repeated plea to be left alone in a setting of confinement",
+      "editorial_focus": "Institutional reassurance, the confined speaker and collective resistance must stay distinct; a freedom dream is not an accomplished escape.",
+      "editorial_bridge_ids": [
+        "S034:B004",
+        "S034:B006"
+      ]
+    },
+    {
+      "case_id": "hp_autonomy",
+      "song_id": "S040",
+      "first": "S040:B001",
+      "return": "S040:B008",
+      "motif": "The repeated claim that a woman does not seek a boyfriend after betrayal",
+      "editorial_focus": "An observer describes her autonomy and eventually offers himself; that does not prove she changes her wish.",
+      "editorial_bridge_ids": [
+        "S040:B003",
+        "S040:B005",
+        "S040:B009"
+      ]
+    },
+    {
+      "case_id": "puesto_reply",
+      "song_id": "S053",
+      "first": "S053:B002",
+      "return": "S053:B012",
+      "motif": "A repeated claim of being ready to commit to a partner, alongside its negated answer",
+      "editorial_focus": "Apology, the injured partner's refusal and the returning apology are a dispute between roles, not one person's reversal.",
+      "editorial_bridge_ids": [
+        "S053:B006",
+        "S053:B007",
+        "S053:B011",
+        "S053:B012"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "album_id": "beatles1964",
+      "provider": "openai",
+      "lyrical_tracks": 13,
+      "motifs": {
+        "autonomy": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "bond": {
+          "n": 13,
+          "rate": 1.0,
+          "song_ids": [
+            "S001",
+            "S002",
+            "S003",
+            "S004",
+            "S005",
+            "S006",
+            "S007",
+            "S008",
+            "S009",
+            "S010",
+            "S011",
+            "S012",
+            "S013"
+          ]
+        },
+        "control": {
+          "n": 1,
+          "rate": 0.07692307692307693,
+          "song_ids": [
+            "S012"
+          ]
+        },
+        "departure": {
+          "n": 4,
+          "rate": 0.3076923076923077,
+          "song_ids": [
+            "S006",
+            "S009",
+            "S011",
+            "S013"
+          ]
+        },
+        "memory": {
+          "n": 3,
+          "rate": 0.23076923076923078,
+          "song_ids": [
+            "S003",
+            "S005",
+            "S010"
+          ]
+        },
+        "mortality": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "shelter": {
+          "n": 2,
+          "rate": 0.15384615384615385,
+          "song_ids": [
+            "S001",
+            "S008"
+          ]
+        },
+        "status": {
+          "n": 2,
+          "rate": 0.15384615384615385,
+          "song_ids": [
+            "S002",
+            "S007"
+          ]
+        }
+      },
+      "roles": [
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 13,
+          "song_ids": [
+            "S001",
+            "S002",
+            "S003",
+            "S004",
+            "S005",
+            "S006",
+            "S007",
+            "S008",
+            "S009",
+            "S010",
+            "S011",
+            "S012",
+            "S013"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S012"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S013"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S009"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S011"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S006"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "means",
+          "n": 2,
+          "song_ids": [
+            "S005",
+            "S010"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S003"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S008"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S001"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S002"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S007"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 10,
+        "qualification": 2,
+        "contrast": 1
+      },
+      "voice": {
+        "first_singular": 11,
+        "addressed_you": 2
+      }
+    },
+    {
+      "album_id": "beatles1964",
+      "provider": "anthropic",
+      "lyrical_tracks": 13,
+      "motifs": {
+        "autonomy": {
+          "n": 4,
+          "rate": 0.3076923076923077,
+          "song_ids": [
+            "S001",
+            "S002",
+            "S004",
+            "S009"
+          ]
+        },
+        "bond": {
+          "n": 9,
+          "rate": 0.6923076923076923,
+          "song_ids": [
+            "S002",
+            "S003",
+            "S004",
+            "S005",
+            "S006",
+            "S007",
+            "S008",
+            "S010",
+            "S011"
+          ]
+        },
+        "control": {
+          "n": 2,
+          "rate": 0.15384615384615385,
+          "song_ids": [
+            "S003",
+            "S006"
+          ]
+        },
+        "departure": {
+          "n": 2,
+          "rate": 0.15384615384615385,
+          "song_ids": [
+            "S009",
+            "S011"
+          ]
+        },
+        "memory": {
+          "n": 1,
+          "rate": 0.07692307692307693,
+          "song_ids": [
+            "S010"
+          ]
+        },
+        "mortality": {
+          "n": 1,
+          "rate": 0.07692307692307693,
+          "song_ids": [
+            "S005"
+          ]
+        },
+        "shelter": {
+          "n": 2,
+          "rate": 0.15384615384615385,
+          "song_ids": [
+            "S001",
+            "S008"
+          ]
+        },
+        "status": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "obstacle",
+          "n": 4,
+          "song_ids": [
+            "S001",
+            "S002",
+            "S004",
+            "S009"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 9,
+          "song_ids": [
+            "S002",
+            "S003",
+            "S004",
+            "S005",
+            "S006",
+            "S007",
+            "S008",
+            "S010",
+            "S011"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S006"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S003"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "means",
+          "n": 2,
+          "song_ids": [
+            "S009",
+            "S011"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S010"
+          ]
+        },
+        {
+          "motif": "mortality",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S005"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S008"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S001"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 12,
+        "qualification": 1
+      },
+      "voice": {
+        "first_singular": 13
+      }
+    },
+    {
+      "album_id": "beatles1969",
+      "provider": "openai",
+      "lyrical_tracks": 17,
+      "motifs": {
+        "autonomy": {
+          "n": 3,
+          "rate": 0.17647058823529413,
+          "song_ids": [
+            "S018",
+            "S025",
+            "S026"
+          ]
+        },
+        "bond": {
+          "n": 10,
+          "rate": 0.5882352941176471,
+          "song_ids": [
+            "S014",
+            "S015",
+            "S017",
+            "S019",
+            "S021",
+            "S024",
+            "S026",
+            "S028",
+            "S029",
+            "S030"
+          ]
+        },
+        "control": {
+          "n": 6,
+          "rate": 0.35294117647058826,
+          "song_ids": [
+            "S014",
+            "S016",
+            "S019",
+            "S022",
+            "S028",
+            "S030"
+          ]
+        },
+        "departure": {
+          "n": 5,
+          "rate": 0.29411764705882354,
+          "song_ids": [
+            "S015",
+            "S017",
+            "S020",
+            "S022",
+            "S027"
+          ]
+        },
+        "memory": {
+          "n": 2,
+          "rate": 0.11764705882352941,
+          "song_ids": [
+            "S021",
+            "S029"
+          ]
+        },
+        "mortality": {
+          "n": 1,
+          "rate": 0.058823529411764705,
+          "song_ids": [
+            "S016"
+          ]
+        },
+        "shelter": {
+          "n": 3,
+          "rate": 0.17647058823529413,
+          "song_ids": [
+            "S018",
+            "S020",
+            "S027"
+          ]
+        },
+        "status": {
+          "n": 3,
+          "rate": 0.17647058823529413,
+          "song_ids": [
+            "S023",
+            "S024",
+            "S025"
+          ]
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S025"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "valued_goal",
+          "n": 2,
+          "song_ids": [
+            "S018",
+            "S026"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "ambivalent",
+          "n": 2,
+          "song_ids": [
+            "S024",
+            "S026"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 8,
+          "song_ids": [
+            "S014",
+            "S015",
+            "S017",
+            "S019",
+            "S021",
+            "S028",
+            "S029",
+            "S030"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "ambivalent",
+          "n": 3,
+          "song_ids": [
+            "S014",
+            "S028",
+            "S030"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S022"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "threat",
+          "n": 2,
+          "song_ids": [
+            "S016",
+            "S019"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "obstacle",
+          "n": 2,
+          "song_ids": [
+            "S015",
+            "S020"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S017"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "valued_goal",
+          "n": 2,
+          "song_ids": [
+            "S022",
+            "S027"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S021"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S029"
+          ]
+        },
+        {
+          "motif": "mortality",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S016"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S027"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "valued_goal",
+          "n": 2,
+          "song_ids": [
+            "S018",
+            "S020"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S023"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S024"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S025"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 13,
+        "qualification": 1,
+        "turn": 1,
+        "unresolved": 2
+      },
+      "voice": {
+        "multiple": 2,
+        "first_singular": 9,
+        "third_person": 3,
+        "first_plural": 1,
+        "addressed_you": 2
+      }
+    },
+    {
+      "album_id": "beatles1969",
+      "provider": "anthropic",
+      "lyrical_tracks": 17,
+      "motifs": {
+        "autonomy": {
+          "n": 12,
+          "rate": 0.7058823529411765,
+          "song_ids": [
+            "S014",
+            "S015",
+            "S016",
+            "S018",
+            "S019",
+            "S020",
+            "S021",
+            "S022",
+            "S024",
+            "S025",
+            "S026",
+            "S030"
+          ]
+        },
+        "bond": {
+          "n": 6,
+          "rate": 0.35294117647058826,
+          "song_ids": [
+            "S014",
+            "S015",
+            "S021",
+            "S023",
+            "S027",
+            "S029"
+          ]
+        },
+        "control": {
+          "n": 4,
+          "rate": 0.23529411764705882,
+          "song_ids": [
+            "S016",
+            "S019",
+            "S026",
+            "S030"
+          ]
+        },
+        "departure": {
+          "n": 1,
+          "rate": 0.058823529411764705,
+          "song_ids": [
+            "S022"
+          ]
+        },
+        "memory": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "mortality": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "shelter": {
+          "n": 4,
+          "rate": 0.23529411764705882,
+          "song_ids": [
+            "S018",
+            "S020",
+            "S024",
+            "S027"
+          ]
+        },
+        "status": {
+          "n": 1,
+          "rate": 0.058823529411764705,
+          "song_ids": [
+            "S025"
+          ]
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S020"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "obstacle",
+          "n": 6,
+          "song_ids": [
+            "S015",
+            "S016",
+            "S022",
+            "S024",
+            "S026",
+            "S030"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S019"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "valued_goal",
+          "n": 4,
+          "song_ids": [
+            "S014",
+            "S018",
+            "S021",
+            "S025"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S021"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "means",
+          "n": 2,
+          "song_ids": [
+            "S014",
+            "S027"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 3,
+          "song_ids": [
+            "S015",
+            "S023",
+            "S029"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S026"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S019"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S016"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S030"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S022"
+          ]
+        },
+        {
+          "motif": "shelter",
+          "role": "valued_goal",
+          "n": 4,
+          "song_ids": [
+            "S018",
+            "S020",
+            "S024",
+            "S027"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S025"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 16,
+        "turn": 1
+      },
+      "voice": {
+        "addressed_you": 4,
+        "first_singular": 10,
+        "third_person": 3
+      }
+    },
+    {
+      "album_id": "metallica1986",
+      "provider": "openai",
+      "lyrical_tracks": 7,
+      "motifs": {
+        "autonomy": {
+          "n": 1,
+          "rate": 0.14285714285714285,
+          "song_ids": [
+            "S034"
+          ]
+        },
+        "bond": {
+          "n": 1,
+          "rate": 0.14285714285714285,
+          "song_ids": [
+            "S031"
+          ]
+        },
+        "control": {
+          "n": 7,
+          "rate": 1.0,
+          "song_ids": [
+            "S031",
+            "S032",
+            "S033",
+            "S034",
+            "S035",
+            "S036",
+            "S038"
+          ]
+        },
+        "departure": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "memory": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "mortality": {
+          "n": 4,
+          "rate": 0.5714285714285714,
+          "song_ids": [
+            "S032",
+            "S033",
+            "S035",
+            "S038"
+          ]
+        },
+        "shelter": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "status": {
+          "n": 1,
+          "rate": 0.14285714285714285,
+          "song_ids": [
+            "S036"
+          ]
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S034"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S031"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S034"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "threat",
+          "n": 5,
+          "song_ids": [
+            "S031",
+            "S032",
+            "S033",
+            "S035",
+            "S036"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S038"
+          ]
+        },
+        {
+          "motif": "mortality",
+          "role": "threat",
+          "n": 4,
+          "song_ids": [
+            "S032",
+            "S033",
+            "S035",
+            "S038"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S036"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 4,
+        "contrast": 3
+      },
+      "voice": {
+        "first_plural": 2,
+        "first_singular": 1,
+        "multiple": 4
+      }
+    },
+    {
+      "album_id": "metallica1986",
+      "provider": "anthropic",
+      "lyrical_tracks": 7,
+      "motifs": {
+        "autonomy": {
+          "n": 5,
+          "rate": 0.7142857142857143,
+          "song_ids": [
+            "S031",
+            "S034",
+            "S035",
+            "S036",
+            "S038"
+          ]
+        },
+        "bond": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "control": {
+          "n": 6,
+          "rate": 0.8571428571428571,
+          "song_ids": [
+            "S031",
+            "S033",
+            "S034",
+            "S035",
+            "S036",
+            "S038"
+          ]
+        },
+        "departure": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "memory": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "mortality": {
+          "n": 1,
+          "rate": 0.14285714285714285,
+          "song_ids": [
+            "S033"
+          ]
+        },
+        "shelter": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "status": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "obstacle",
+          "n": 2,
+          "song_ids": [
+            "S031",
+            "S036"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "valued_goal",
+          "n": 3,
+          "song_ids": [
+            "S034",
+            "S035",
+            "S038"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S038"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S033"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "threat",
+          "n": 4,
+          "song_ids": [
+            "S031",
+            "S034",
+            "S035",
+            "S036"
+          ]
+        },
+        {
+          "motif": "mortality",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S033"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 5,
+        "contrast": 1,
+        "turn": 1
+      },
+      "voice": {
+        "first_singular": 4,
+        "third_person": 1,
+        "multiple": 1,
+        "first_plural": 1
+      }
+    },
+    {
+      "album_id": "maluma2019",
+      "provider": "openai",
+      "lyrical_tracks": 16,
+      "motifs": {
+        "autonomy": {
+          "n": 4,
+          "rate": 0.25,
+          "song_ids": [
+            "S040",
+            "S048",
+            "S050",
+            "S054"
+          ]
+        },
+        "bond": {
+          "n": 14,
+          "rate": 0.875,
+          "song_ids": [
+            "S039",
+            "S040",
+            "S041",
+            "S042",
+            "S043",
+            "S044",
+            "S045",
+            "S046",
+            "S047",
+            "S049",
+            "S050",
+            "S051",
+            "S052",
+            "S053"
+          ]
+        },
+        "control": {
+          "n": 8,
+          "rate": 0.5,
+          "song_ids": [
+            "S039",
+            "S042",
+            "S043",
+            "S044",
+            "S045",
+            "S046",
+            "S052",
+            "S054"
+          ]
+        },
+        "departure": {
+          "n": 3,
+          "rate": 0.1875,
+          "song_ids": [
+            "S048",
+            "S049",
+            "S053"
+          ]
+        },
+        "memory": {
+          "n": 2,
+          "rate": 0.125,
+          "song_ids": [
+            "S041",
+            "S051"
+          ]
+        },
+        "mortality": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "shelter": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "status": {
+          "n": 1,
+          "rate": 0.0625,
+          "song_ids": [
+            "S047"
+          ]
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S050"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "valued_goal",
+          "n": 3,
+          "song_ids": [
+            "S040",
+            "S048",
+            "S054"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "ambivalent",
+          "n": 5,
+          "song_ids": [
+            "S041",
+            "S046",
+            "S049",
+            "S052",
+            "S053"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "threat",
+          "n": 1,
+          "song_ids": [
+            "S040"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 8,
+          "song_ids": [
+            "S039",
+            "S042",
+            "S043",
+            "S044",
+            "S045",
+            "S047",
+            "S050",
+            "S051"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "ambivalent",
+          "n": 4,
+          "song_ids": [
+            "S042",
+            "S043",
+            "S044",
+            "S052"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "means",
+          "n": 3,
+          "song_ids": [
+            "S039",
+            "S045",
+            "S046"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 1,
+          "song_ids": [
+            "S054"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "means",
+          "n": 2,
+          "song_ids": [
+            "S048",
+            "S053"
+          ]
+        },
+        {
+          "motif": "departure",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S049"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S051"
+          ]
+        },
+        {
+          "motif": "memory",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S041"
+          ]
+        },
+        {
+          "motif": "status",
+          "role": "means",
+          "n": 1,
+          "song_ids": [
+            "S047"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 11,
+        "contrast": 3,
+        "qualification": 2
+      },
+      "voice": {
+        "addressed_you": 3,
+        "third_person": 1,
+        "first_singular": 8,
+        "multiple": 4
+      }
+    },
+    {
+      "album_id": "maluma2019",
+      "provider": "anthropic",
+      "lyrical_tracks": 16,
+      "motifs": {
+        "autonomy": {
+          "n": 8,
+          "rate": 0.5,
+          "song_ids": [
+            "S040",
+            "S046",
+            "S047",
+            "S048",
+            "S049",
+            "S050",
+            "S052",
+            "S053"
+          ]
+        },
+        "bond": {
+          "n": 9,
+          "rate": 0.5625,
+          "song_ids": [
+            "S041",
+            "S043",
+            "S044",
+            "S045",
+            "S049",
+            "S050",
+            "S051",
+            "S053",
+            "S054"
+          ]
+        },
+        "control": {
+          "n": 10,
+          "rate": 0.625,
+          "song_ids": [
+            "S040",
+            "S041",
+            "S043",
+            "S044",
+            "S045",
+            "S046",
+            "S048",
+            "S051",
+            "S052",
+            "S054"
+          ]
+        },
+        "departure": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "memory": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "mortality": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "shelter": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        },
+        "status": {
+          "n": 0,
+          "rate": 0.0,
+          "song_ids": []
+        }
+      },
+      "roles": [
+        {
+          "motif": "autonomy",
+          "role": "obstacle",
+          "n": 4,
+          "song_ids": [
+            "S046",
+            "S047",
+            "S050",
+            "S053"
+          ]
+        },
+        {
+          "motif": "autonomy",
+          "role": "valued_goal",
+          "n": 4,
+          "song_ids": [
+            "S040",
+            "S048",
+            "S049",
+            "S052"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S049"
+          ]
+        },
+        {
+          "motif": "bond",
+          "role": "valued_goal",
+          "n": 8,
+          "song_ids": [
+            "S041",
+            "S043",
+            "S044",
+            "S045",
+            "S050",
+            "S051",
+            "S053",
+            "S054"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "ambivalent",
+          "n": 1,
+          "song_ids": [
+            "S052"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "obstacle",
+          "n": 8,
+          "song_ids": [
+            "S040",
+            "S041",
+            "S043",
+            "S044",
+            "S045",
+            "S048",
+            "S051",
+            "S054"
+          ]
+        },
+        {
+          "motif": "control",
+          "role": "valued_goal",
+          "n": 1,
+          "song_ids": [
+            "S046"
+          ]
+        }
+      ],
+      "arc": {
+        "repetition": 14,
+        "unresolved": 1,
+        "contrast": 1
+      },
+      "voice": {
+        "first_singular": 13,
+        "third_person": 1,
+        "multiple": 2
+      }
+    }
+  ],
+  "recurrence": [
+    {
+      "song_id": "S001",
+      "album_id": "beatles1964",
+      "n_lines": 41,
+      "repeated_line_occurrences": 35,
+      "repeat_share": 0.8536585365853658
+    },
+    {
+      "song_id": "S002",
+      "album_id": "beatles1964",
+      "n_lines": 25,
+      "repeated_line_occurrences": 17,
+      "repeat_share": 0.68
+    },
+    {
+      "song_id": "S003",
+      "album_id": "beatles1964",
+      "n_lines": 29,
+      "repeated_line_occurrences": 16,
+      "repeat_share": 0.5517241379310345
+    },
+    {
+      "song_id": "S004",
+      "album_id": "beatles1964",
+      "n_lines": 30,
+      "repeated_line_occurrences": 24,
+      "repeat_share": 0.8
+    },
+    {
+      "song_id": "S005",
+      "album_id": "beatles1964",
+      "n_lines": 23,
+      "repeated_line_occurrences": 11,
+      "repeat_share": 0.4782608695652174
+    },
+    {
+      "song_id": "S006",
+      "album_id": "beatles1964",
+      "n_lines": 29,
+      "repeated_line_occurrences": 16,
+      "repeat_share": 0.5517241379310345
+    },
+    {
+      "song_id": "S007",
+      "album_id": "beatles1964",
+      "n_lines": 36,
+      "repeated_line_occurrences": 26,
+      "repeat_share": 0.7222222222222222
+    },
+    {
+      "song_id": "S008",
+      "album_id": "beatles1964",
+      "n_lines": 31,
+      "repeated_line_occurrences": 18,
+      "repeat_share": 0.5806451612903226
+    },
+    {
+      "song_id": "S009",
+      "album_id": "beatles1964",
+      "n_lines": 28,
+      "repeated_line_occurrences": 18,
+      "repeat_share": 0.6428571428571429
+    },
+    {
+      "song_id": "S010",
+      "album_id": "beatles1964",
+      "n_lines": 40,
+      "repeated_line_occurrences": 27,
+      "repeat_share": 0.675
+    },
+    {
+      "song_id": "S011",
+      "album_id": "beatles1964",
+      "n_lines": 28,
+      "repeated_line_occurrences": 13,
+      "repeat_share": 0.4642857142857143
+    },
+    {
+      "song_id": "S012",
+      "album_id": "beatles1964",
+      "n_lines": 31,
+      "repeated_line_occurrences": 24,
+      "repeat_share": 0.7741935483870968
+    },
+    {
+      "song_id": "S013",
+      "album_id": "beatles1964",
+      "n_lines": 27,
+      "repeated_line_occurrences": 13,
+      "repeat_share": 0.48148148148148145
+    },
+    {
+      "song_id": "S014",
+      "album_id": "beatles1969",
+      "n_lines": 36,
+      "repeated_line_occurrences": 12,
+      "repeat_share": 0.3333333333333333
+    },
+    {
+      "song_id": "S015",
+      "album_id": "beatles1969",
+      "n_lines": 19,
+      "repeated_line_occurrences": 8,
+      "repeat_share": 0.42105263157894735
+    },
+    {
+      "song_id": "S016",
+      "album_id": "beatles1969",
+      "n_lines": 49,
+      "repeated_line_occurrences": 14,
+      "repeat_share": 0.2857142857142857
+    },
+    {
+      "song_id": "S017",
+      "album_id": "beatles1969",
+      "n_lines": 24,
+      "repeated_line_occurrences": 21,
+      "repeat_share": 0.875
+    },
+    {
+      "song_id": "S018",
+      "album_id": "beatles1969",
+      "n_lines": 48,
+      "repeated_line_occurrences": 21,
+      "repeat_share": 0.4375
+    },
+    {
+      "song_id": "S019",
+      "album_id": "beatles1969",
+      "n_lines": 35,
+      "repeated_line_occurrences": 31,
+      "repeat_share": 0.8857142857142857
+    },
+    {
+      "song_id": "S020",
+      "album_id": "beatles1969",
+      "n_lines": 27,
+      "repeated_line_occurrences": 21,
+      "repeat_share": 0.7777777777777778
+    },
+    {
+      "song_id": "S021",
+      "album_id": "beatles1969",
+      "n_lines": 13,
+      "repeated_line_occurrences": 6,
+      "repeat_share": 0.46153846153846156
+    },
+    {
+      "song_id": "S022",
+      "album_id": "beatles1969",
+      "n_lines": 43,
+      "repeated_line_occurrences": 20,
+      "repeat_share": 0.46511627906976744
+    },
+    {
+      "song_id": "S023",
+      "album_id": "beatles1969",
+      "n_lines": 8,
+      "repeated_line_occurrences": 3,
+      "repeat_share": 0.375
+    },
+    {
+      "song_id": "S024",
+      "album_id": "beatles1969",
+      "n_lines": 14,
+      "repeated_line_occurrences": 2,
+      "repeat_share": 0.14285714285714285
+    },
+    {
+      "song_id": "S025",
+      "album_id": "beatles1969",
+      "n_lines": 10,
+      "repeated_line_occurrences": 2,
+      "repeat_share": 0.2
+    },
+    {
+      "song_id": "S026",
+      "album_id": "beatles1969",
+      "n_lines": 23,
+      "repeated_line_occurrences": 8,
+      "repeat_share": 0.34782608695652173
+    },
+    {
+      "song_id": "S027",
+      "album_id": "beatles1969",
+      "n_lines": 19,
+      "repeated_line_occurrences": 17,
+      "repeat_share": 0.8947368421052632
+    },
+    {
+      "song_id": "S028",
+      "album_id": "beatles1969",
+      "n_lines": 12,
+      "repeated_line_occurrences": 8,
+      "repeat_share": 0.6666666666666666
+    },
+    {
+      "song_id": "S029",
+      "album_id": "beatles1969",
+      "n_lines": 16,
+      "repeated_line_occurrences": 12,
+      "repeat_share": 0.75
+    },
+    {
+      "song_id": "S030",
+      "album_id": "beatles1969",
+      "n_lines": 5,
+      "repeated_line_occurrences": 0,
+      "repeat_share": 0.0
+    },
+    {
+      "song_id": "S031",
+      "album_id": "metallica1986",
+      "n_lines": 37,
+      "repeated_line_occurrences": 24,
+      "repeat_share": 0.6486486486486487
+    },
+    {
+      "song_id": "S032",
+      "album_id": "metallica1986",
+      "n_lines": 53,
+      "repeated_line_occurrences": 33,
+      "repeat_share": 0.6226415094339622
+    },
+    {
+      "song_id": "S033",
+      "album_id": "metallica1986",
+      "n_lines": 28,
+      "repeated_line_occurrences": 14,
+      "repeat_share": 0.5
+    },
+    {
+      "song_id": "S034",
+      "album_id": "metallica1986",
+      "n_lines": 36,
+      "repeated_line_occurrences": 4,
+      "repeat_share": 0.1111111111111111
+    },
+    {
+      "song_id": "S035",
+      "album_id": "metallica1986",
+      "n_lines": 64,
+      "repeated_line_occurrences": 48,
+      "repeat_share": 0.75
+    },
+    {
+      "song_id": "S036",
+      "album_id": "metallica1986",
+      "n_lines": 35,
+      "repeated_line_occurrences": 14,
+      "repeat_share": 0.4
+    },
+    {
+      "song_id": "S037",
+      "album_id": "metallica1986",
+      "n_lines": 0,
+      "repeated_line_occurrences": 0,
+      "repeat_share": null
+    },
+    {
+      "song_id": "S038",
+      "album_id": "metallica1986",
+      "n_lines": 34,
+      "repeated_line_occurrences": 6,
+      "repeat_share": 0.17647058823529413
+    },
+    {
+      "song_id": "S039",
+      "album_id": "maluma2019",
+      "n_lines": 56,
+      "repeated_line_occurrences": 48,
+      "repeat_share": 0.8571428571428571
+    },
+    {
+      "song_id": "S040",
+      "album_id": "maluma2019",
+      "n_lines": 48,
+      "repeated_line_occurrences": 36,
+      "repeat_share": 0.75
+    },
+    {
+      "song_id": "S041",
+      "album_id": "maluma2019",
+      "n_lines": 52,
+      "repeated_line_occurrences": 34,
+      "repeat_share": 0.6538461538461539
+    },
+    {
+      "song_id": "S042",
+      "album_id": "maluma2019",
+      "n_lines": 47,
+      "repeated_line_occurrences": 30,
+      "repeat_share": 0.6382978723404256
+    },
+    {
+      "song_id": "S043",
+      "album_id": "maluma2019",
+      "n_lines": 49,
+      "repeated_line_occurrences": 22,
+      "repeat_share": 0.4489795918367347
+    },
+    {
+      "song_id": "S044",
+      "album_id": "maluma2019",
+      "n_lines": 57,
+      "repeated_line_occurrences": 44,
+      "repeat_share": 0.7719298245614035
+    },
+    {
+      "song_id": "S045",
+      "album_id": "maluma2019",
+      "n_lines": 59,
+      "repeated_line_occurrences": 35,
+      "repeat_share": 0.5932203389830508
+    },
+    {
+      "song_id": "S046",
+      "album_id": "maluma2019",
+      "n_lines": 57,
+      "repeated_line_occurrences": 48,
+      "repeat_share": 0.8421052631578947
+    },
+    {
+      "song_id": "S047",
+      "album_id": "maluma2019",
+      "n_lines": 52,
+      "repeated_line_occurrences": 28,
+      "repeat_share": 0.5384615384615384
+    },
+    {
+      "song_id": "S048",
+      "album_id": "maluma2019",
+      "n_lines": 57,
+      "repeated_line_occurrences": 34,
+      "repeat_share": 0.5964912280701754
+    },
+    {
+      "song_id": "S049",
+      "album_id": "maluma2019",
+      "n_lines": 67,
+      "repeated_line_occurrences": 42,
+      "repeat_share": 0.6268656716417911
+    },
+    {
+      "song_id": "S050",
+      "album_id": "maluma2019",
+      "n_lines": 57,
+      "repeated_line_occurrences": 38,
+      "repeat_share": 0.6666666666666666
+    },
+    {
+      "song_id": "S051",
+      "album_id": "maluma2019",
+      "n_lines": 50,
+      "repeated_line_occurrences": 28,
+      "repeat_share": 0.56
+    },
+    {
+      "song_id": "S052",
+      "album_id": "maluma2019",
+      "n_lines": 43,
+      "repeated_line_occurrences": 18,
+      "repeat_share": 0.4186046511627907
+    },
+    {
+      "song_id": "S053",
+      "album_id": "maluma2019",
+      "n_lines": 71,
+      "repeated_line_occurrences": 53,
+      "repeat_share": 0.7464788732394366
+    },
+    {
+      "song_id": "S054",
+      "album_id": "maluma2019",
+      "n_lines": 61,
+      "repeated_line_occurrences": 43,
+      "repeat_share": 0.7049180327868853
+    }
+  ],
+  "retrieval_summary": [
+    {
+      "policy": "dense_top2",
+      "n": 16,
+      "valid": 16,
+      "agreement_n": 7,
+      "agreement_denominator": 8,
+      "endpoint_complete_cells": 6,
+      "editorial_bridge_complete_cells": 2,
+      "median_input_tokens": 499.5,
+      "voice_agreement_n": 8,
+      "voice_agreement_denominator": 8,
+      "event_agreement_n": 6,
+      "event_agreement_denominator": 8,
+      "target_binding_valid_cells": 0,
+      "relations": {
+        "openai": {
+          "stable": 5,
+          "recontextualized": 3
+        },
+        "anthropic": {
+          "recontextualized": 4,
+          "stable": 4
+        }
+      }
+    },
+    {
+      "policy": "endpoints",
+      "n": 16,
+      "valid": 16,
+      "agreement_n": 8,
+      "agreement_denominator": 8,
+      "endpoint_complete_cells": 16,
+      "editorial_bridge_complete_cells": 0,
+      "median_input_tokens": 499.0,
+      "voice_agreement_n": 8,
+      "voice_agreement_denominator": 8,
+      "event_agreement_n": 6,
+      "event_agreement_denominator": 8,
+      "target_binding_valid_cells": 0,
+      "relations": {
+        "openai": {
+          "recontextualized": 3,
+          "stable": 4,
+          "voice_contrast": 1
+        },
+        "anthropic": {
+          "recontextualized": 3,
+          "stable": 4,
+          "voice_contrast": 1
+        }
+      }
+    },
+    {
+      "policy": "ordered_song",
+      "n": 16,
+      "valid": 16,
+      "agreement_n": 7,
+      "agreement_denominator": 8,
+      "endpoint_complete_cells": 16,
+      "editorial_bridge_complete_cells": 16,
+      "median_input_tokens": 770.5,
+      "voice_agreement_n": 8,
+      "voice_agreement_denominator": 8,
+      "event_agreement_n": 3,
+      "event_agreement_denominator": 8,
+      "target_binding_valid_cells": 0,
+      "relations": {
+        "openai": {
+          "recontextualized": 4,
+          "stable": 4
+        },
+        "anthropic": {
+          "recontextualized": 5,
+          "stable": 3
+        }
+      }
+    }
+  ],
+  "n_cells": 48,
+  "n_unique_provider_receipts": 42,
+  "geometry": [
+    {
+      "case_id": "love_constant",
+      "model": "small",
+      "song_id": "S005",
+      "endpoint_cosine": 0.6185470172170895,
+      "chord_distance": 0.8734449474231791,
+      "path_distance": 1.491783964950586,
+      "path_to_chord": 1.7079313004804928,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S005:B001",
+        "S005:B002",
+        "S005:B003",
+        "S005:B004"
+      ],
+      "self_similarity": [
+        [
+          0.9999998930425533,
+          0.5006968646325269,
+          0.49849027519750455,
+          0.605105240843386
+        ],
+        [
+          0.5006968646325269,
+          0.9999999817859491,
+          0.5948411521831708,
+          0.6185470172170899
+        ],
+        [
+          0.49849027519750455,
+          0.5948411521831708,
+          1.000000021734579,
+          0.8250002920357349
+        ],
+        [
+          0.605105240843386,
+          0.6185470172170899,
+          0.8250002920357349,
+          1.0000001288273093
+        ]
+      ]
+    },
+    {
+      "case_id": "dance_discovery",
+      "model": "small",
+      "song_id": "S004",
+      "endpoint_cosine": 0.7895019275424419,
+      "chord_distance": 0.6488422531863679,
+      "path_distance": 2.100688299539145,
+      "path_to_chord": 3.2375947916816097,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S004:B001",
+        "S004:B002",
+        "S004:B003",
+        "S004:B004",
+        "S004:B005"
+      ],
+      "self_similarity": [
+        [
+          0.9999999894860672,
+          0.6857006874103635,
+          0.7521472015241317,
+          0.7940610142014057,
+          0.7250185929011402
+        ],
+        [
+          0.6857006874103635,
+          1.0000001001614405,
+          0.6322729383123252,
+          0.8003755431287412,
+          0.7895019275424414
+        ],
+        [
+          0.7521472015241317,
+          0.6322729383123252,
+          0.9999999583908363,
+          0.8040710567062975,
+          0.7848027620351008
+        ],
+        [
+          0.7940610142014057,
+          0.8003755431287412,
+          0.8040710567062975,
+          1.0000000882439228,
+          0.8095835830426988
+        ],
+        [
+          0.7250185929011402,
+          0.7895019275424414,
+          0.7848027620351008,
+          0.8095835830426988,
+          1.0000000244434044
+        ]
+      ]
+    },
+    {
+      "case_id": "love_uncertainty",
+      "model": "small",
+      "song_id": "S015",
+      "endpoint_cosine": 0.6849468784497957,
+      "chord_distance": 0.7937924696499478,
+      "path_distance": 1.6176577257308802,
+      "path_to_chord": 2.0378849479943373,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S015:B001",
+        "S015:B002",
+        "S015:B003",
+        "S015:B004"
+      ],
+      "self_similarity": [
+        [
+          1.0000000627352108,
+          0.6639053291282115,
+          0.6849468784497954,
+          0.43355623159920487
+        ],
+        [
+          0.6639053291282115,
+          0.9999999159076518,
+          0.6817686007541166,
+          0.41483539920501655
+        ],
+        [
+          0.6849468784497954,
+          0.6817686007541166,
+          1.0000001790373427,
+          0.32926793269647203
+        ],
+        [
+          0.43355623159920487,
+          0.41483539920501655,
+          0.32926793269647203,
+          0.9999999938728634
+        ]
+      ]
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "model": "small",
+      "song_id": "S022",
+      "endpoint_cosine": 0.38785714860640785,
+      "chord_distance": 1.1064745039552941,
+      "path_distance": 1.106474447417194,
+      "path_to_chord": 0.9999999489024826,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S022:B001",
+        "S022:B002",
+        "S022:B003",
+        "S022:B004",
+        "S022:B005",
+        "S022:B006",
+        "S022:B007",
+        "S022:B008"
+      ],
+      "self_similarity": [
+        [
+          1.0000001058558372,
+          0.5085052018045508,
+          0.31657574601958455,
+          0.2892274846239008,
+          0.2064751602186416,
+          0.2013984557166516,
+          0.2013984557166516,
+          0.06031625277810259
+        ],
+        [
+          0.5085052018045508,
+          1.0000000180195312,
+          0.38785714860640774,
+          0.29871316380340873,
+          0.2051479087271604,
+          0.19603849051845654,
+          0.19603849051845654,
+          0.11601386978790966
+        ],
+        [
+          0.31657574601958455,
+          0.38785714860640774,
+          1.000000107096397,
+          0.5765259162308798,
+          0.3927082488175161,
+          0.40470378136704177,
+          0.40470378136704177,
+          0.3036222924863904
+        ],
+        [
+          0.2892274846239008,
+          0.29871316380340873,
+          0.5765259162308798,
+          1.0000000404862421,
+          0.40293674271749247,
+          0.3727700463042692,
+          0.3727700463042692,
+          0.2667131667360505
+        ],
+        [
+          0.2064751602186416,
+          0.2051479087271604,
+          0.3927082488175161,
+          0.40293674271749247,
+          1.0000001145381139,
+          0.8329284601788605,
+          0.8329284601788605,
+          0.6264622576776886
+        ],
+        [
+          0.2013984557166516,
+          0.19603849051845654,
+          0.40470378136704177,
+          0.3727700463042692,
+          0.8329284601788605,
+          1.0000000125404682,
+          1.0000000125404682,
+          0.8012432223214363
+        ],
+        [
+          0.2013984557166516,
+          0.19603849051845654,
+          0.40470378136704177,
+          0.3727700463042692,
+          0.8329284601788605,
+          1.0000000125404682,
+          1.0000000125404682,
+          0.8012432223214363
+        ],
+        [
+          0.06031625277810259,
+          0.11601386978790966,
+          0.3036222924863904,
+          0.2667131667360505,
+          0.6264622576776886,
+          0.8012432223214363,
+          0.8012432223214363,
+          1.0000000375811002
+        ]
+      ]
+    },
+    {
+      "case_id": "master_address",
+      "model": "small",
+      "song_id": "S032",
+      "endpoint_cosine": 0.85512997469124,
+      "chord_distance": 0.5382752429071155,
+      "path_distance": 6.276660440202425,
+      "path_to_chord": 11.660689438926179,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S032:B001",
+        "S032:B002",
+        "S032:B003",
+        "S032:B004",
+        "S032:B005",
+        "S032:B006",
+        "S032:B007",
+        "S032:B008",
+        "S032:B009",
+        "S032:B010",
+        "S032:B011"
+      ],
+      "self_similarity": [
+        [
+          1.00000000561813,
+          0.584787663000842,
+          0.49378644046459785,
+          0.6495294159239925,
+          0.6164819764700031,
+          0.4889392742682858,
+          0.4517389592350005,
+          0.5363967737646005,
+          0.47541061604224344,
+          0.5792986040448742,
+          0.4068462244909662
+        ],
+        [
+          0.584787663000842,
+          1.0000000745673392,
+          0.5763601493094865,
+          0.6329807092821207,
+          0.9195649764628777,
+          0.6871111897224187,
+          0.5447174640522772,
+          0.42572103505598174,
+          0.7718228648885546,
+          0.7821266792860916,
+          0.6358490722970933
+        ],
+        [
+          0.49378644046459785,
+          0.5763601493094865,
+          1.0000001142511967,
+          0.5604480949040724,
+          0.529598692459639,
+          0.894717436045837,
+          0.7393228047645781,
+          0.4128342398754995,
+          0.5515866803453572,
+          0.8551299746912395,
+          0.7653378598306921
+        ],
+        [
+          0.6495294159239925,
+          0.6329807092821207,
+          0.5604480949040724,
+          0.999999982696802,
+          0.5902114003033653,
+          0.6466870989258213,
+          0.5700868020419685,
+          0.4950329388182188,
+          0.5772767492921571,
+          0.6408187582480289,
+          0.5905315378253462
+        ],
+        [
+          0.6164819764700031,
+          0.9195649764628777,
+          0.529598692459639,
+          0.5902114003033653,
+          0.9999999634776227,
+          0.6075113330934865,
+          0.5068310113370686,
+          0.4343411093341802,
+          0.7131164571552764,
+          0.7537227536009772,
+          0.5799612850624534
+        ],
+        [
+          0.4889392742682858,
+          0.6871111897224187,
+          0.894717436045837,
+          0.6466870989258213,
+          0.6075113330934865,
+          1.0000001110019097,
+          0.7383273362482119,
+          0.3876165105971169,
+          0.6932209223912975,
+          0.8796452152824138,
+          0.7970772006024827
+        ],
+        [
+          0.4517389592350005,
+          0.5447174640522772,
+          0.7393228047645781,
+          0.5700868020419685,
+          0.5068310113370686,
+          0.7383273362482119,
+          1.000000014791344,
+          0.5799426715127035,
+          0.5253540383366377,
+          0.6915316875482319,
+          0.7887098498208036
+        ],
+        [
+          0.5363967737646005,
+          0.42572103505598174,
+          0.4128342398754995,
+          0.4950329388182188,
+          0.4343411093341802,
+          0.3876165105971169,
+          0.5799426715127035,
+          1.0000000559390299,
+          0.3707638927495106,
+          0.44591344447885617,
+          0.3683229505781856
+        ],
+        [
+          0.47541061604224344,
+          0.7718228648885546,
+          0.5515866803453572,
+          0.5772767492921571,
+          0.7131164571552764,
+          0.6932209223912975,
+          0.5253540383366377,
+          0.3707638927495106,
+          1.0000000585901079,
+          0.6911489124685799,
+          0.6139159034894279
+        ],
+        [
+          0.5792986040448742,
+          0.7821266792860916,
+          0.8551299746912395,
+          0.6408187582480289,
+          0.7537227536009772,
+          0.8796452152824138,
+          0.6915316875482319,
+          0.44591344447885617,
+          0.6911489124685799,
+          1.000000072257997,
+          0.7288993197528779
+        ],
+        [
+          0.4068462244909662,
+          0.6358490722970933,
+          0.7653378598306921,
+          0.5905315378253462,
+          0.5799612850624534,
+          0.7970772006024827,
+          0.7887098498208036,
+          0.3683229505781856,
+          0.6139159034894279,
+          0.7288993197528779,
+          0.9999999548008904
+        ]
+      ]
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "model": "small",
+      "song_id": "S034",
+      "endpoint_cosine": 0.6007808525687537,
+      "chord_distance": 0.8935537892229577,
+      "path_distance": 2.0593736587184654,
+      "path_to_chord": 2.3047002693696985,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S034:B001",
+        "S034:B002",
+        "S034:B003",
+        "S034:B004",
+        "S034:B005",
+        "S034:B006",
+        "S034:B007"
+      ],
+      "self_similarity": [
+        [
+          1.0000001472694369,
+          0.6123724308668004,
+          0.48839600448047754,
+          0.43116575015979564,
+          0.5166495022890859,
+          0.5108177085554225,
+          0.19743064102017138
+        ],
+        [
+          0.6123724308668004,
+          1.0000000744704407,
+          0.5909314644255761,
+          0.49669301810545274,
+          0.5122269412627435,
+          0.44329373652846354,
+          0.1795534696687422
+        ],
+        [
+          0.48839600448047754,
+          0.5909314644255761,
+          0.9999999961668731,
+          0.44650375440233336,
+          0.6007808525687535,
+          0.45567146516695267,
+          0.23178619007091716
+        ],
+        [
+          0.43116575015979564,
+          0.49669301810545274,
+          0.44650375440233336,
+          1.0000000590227545,
+          0.49273726409124724,
+          0.4692532634923017,
+          0.20589191970893037
+        ],
+        [
+          0.5166495022890859,
+          0.5122269412627435,
+          0.6007808525687535,
+          0.49273726409124724,
+          1.0000000832053386,
+          0.4609942951363699,
+          0.2100212139968648
+        ],
+        [
+          0.5108177085554225,
+          0.44329373652846354,
+          0.45567146516695267,
+          0.4692532634923017,
+          0.4609942951363699,
+          0.999999945766456,
+          0.26202773411323255
+        ],
+        [
+          0.19743064102017138,
+          0.1795534696687422,
+          0.23178619007091716,
+          0.20589191970893037,
+          0.2100212139968648,
+          0.26202773411323255,
+          1.0000001317313767
+        ]
+      ]
+    },
+    {
+      "case_id": "hp_autonomy",
+      "model": "small",
+      "song_id": "S040",
+      "endpoint_cosine": 0.684415640165416,
+      "chord_distance": 0.7944613065099717,
+      "path_distance": 5.790849144434041,
+      "path_to_chord": 7.289026031831491,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S040:B001",
+        "S040:B002",
+        "S040:B003",
+        "S040:B004",
+        "S040:B005",
+        "S040:B006",
+        "S040:B007",
+        "S040:B008",
+        "S040:B009"
+      ],
+      "self_similarity": [
+        [
+          1.0000000039702497,
+          0.5191063014812445,
+          0.49903965646812726,
+          0.603998038160701,
+          0.6080867889837389,
+          0.535756926797508,
+          0.5071398634104645,
+          0.6844156401654165,
+          0.3261659628832507
+        ],
+        [
+          0.5191063014812445,
+          1.0000000257627715,
+          0.5641412777373609,
+          0.5826114543185318,
+          0.5697692745746992,
+          0.5527292658451697,
+          0.5446374197669823,
+          0.582420459684708,
+          0.33184067467243417
+        ],
+        [
+          0.49903965646812726,
+          0.5641412777373609,
+          1.000000070994749,
+          0.7579385048997849,
+          0.5622461576386442,
+          0.6771552210550378,
+          0.7911725325133994,
+          0.6172902075040314,
+          0.2877580121214143
+        ],
+        [
+          0.603998038160701,
+          0.5826114543185318,
+          0.7579385048997849,
+          1.0000000450350843,
+          0.6245002943003714,
+          0.7146684041234388,
+          0.833954108427639,
+          0.7692717245929246,
+          0.39726074504091347
+        ],
+        [
+          0.6080867889837389,
+          0.5697692745746992,
+          0.5622461576386442,
+          0.6245002943003714,
+          1.0000000173714543,
+          0.788652573975088,
+          0.5764707514882812,
+          0.6982966598898441,
+          0.39676118789739406
+        ],
+        [
+          0.535756926797508,
+          0.5527292658451697,
+          0.6771552210550378,
+          0.7146684041234388,
+          0.788652573975088,
+          1.0000001337279927,
+          0.6862907284341433,
+          0.6157800455076111,
+          0.3720403676833903
+        ],
+        [
+          0.5071398634104645,
+          0.5446374197669823,
+          0.7911725325133994,
+          0.833954108427639,
+          0.5764707514882812,
+          0.6862907284341433,
+          1.0000000931081199,
+          0.6199437380510655,
+          0.2639386754125951
+        ],
+        [
+          0.6844156401654165,
+          0.582420459684708,
+          0.6172902075040314,
+          0.7692717245929246,
+          0.6982966598898441,
+          0.6157800455076111,
+          0.6199437380510655,
+          1.0000000439021126,
+          0.457156421344472
+        ],
+        [
+          0.3261659628832507,
+          0.33184067467243417,
+          0.2877580121214143,
+          0.39726074504091347,
+          0.39676118789739406,
+          0.3720403676833903,
+          0.2639386754125951,
+          0.457156421344472,
+          0.9999999037375716
+        ]
+      ]
+    },
+    {
+      "case_id": "puesto_reply",
+      "model": "small",
+      "song_id": "S053",
+      "endpoint_cosine": 0.8961159230065248,
+      "chord_distance": 0.4558160146513168,
+      "path_distance": 8.656507093325855,
+      "path_to_chord": 18.99123070510758,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S053:B001",
+        "S053:B002",
+        "S053:B003",
+        "S053:B004",
+        "S053:B005",
+        "S053:B006",
+        "S053:B007",
+        "S053:B008",
+        "S053:B009",
+        "S053:B010",
+        "S053:B011",
+        "S053:B012",
+        "S053:B013"
+      ],
+      "self_similarity": [
+        [
+          1.0000000268693672,
+          0.7093863599293277,
+          0.5571762565642383,
+          0.6557770809943555,
+          0.6118400332336202,
+          0.5822214042760252,
+          0.5853565927627831,
+          0.5097132048545503,
+          0.672600623524189,
+          0.6636607354143963,
+          0.6791047912580271,
+          0.7424511392632405,
+          0.44544778823275566
+        ],
+        [
+          0.7093863599293277,
+          1.0000001009424788,
+          0.7001636783877403,
+          0.6095166801474092,
+          0.5874487344544066,
+          0.5168334843182902,
+          0.5476293935277574,
+          0.547266949391192,
+          0.6494918817400667,
+          0.6010502775755204,
+          0.6725636253978065,
+          0.8961159230065252,
+          0.48836215882906375
+        ],
+        [
+          0.5571762565642383,
+          0.7001636783877403,
+          1.0000001062533501,
+          0.7607567855568311,
+          0.4751840977414872,
+          0.4424537423370328,
+          0.5518216760432534,
+          0.79135330578386,
+          0.7182951375293799,
+          0.5010133851521716,
+          0.4907640051776331,
+          0.762238372788977,
+          0.682925344152773
+        ],
+        [
+          0.6557770809943555,
+          0.6095166801474092,
+          0.7607567855568311,
+          0.9999999744103858,
+          0.5414571726287214,
+          0.5997453623168036,
+          0.5740556289453898,
+          0.7488946808835454,
+          0.8773016618636148,
+          0.5952602229685428,
+          0.5783956635458064,
+          0.6149596323206787,
+          0.7323509410096967
+        ],
+        [
+          0.6118400332336202,
+          0.5874487344544066,
+          0.4751840977414872,
+          0.5414571726287214,
+          1.0000000493345613,
+          0.5620069651276147,
+          0.6158895722547748,
+          0.4997946338174565,
+          0.7077628030249254,
+          0.8355779731551285,
+          0.5975483549217369,
+          0.5821724149667634,
+          0.3727756264624934
+        ],
+        [
+          0.5822214042760252,
+          0.5168334843182902,
+          0.4424537423370328,
+          0.5997453623168036,
+          0.5620069651276147,
+          1.0000000545911627,
+          0.5137189998635907,
+          0.44599843263520544,
+          0.6233541516477572,
+          0.7012545005943288,
+          0.7272203091422337,
+          0.5041102519369852,
+          0.39999408416971594
+        ],
+        [
+          0.5853565927627831,
+          0.5476293935277574,
+          0.5518216760432534,
+          0.5740556289453898,
+          0.6158895722547748,
+          0.5137189998635907,
+          1.0000001456080652,
+          0.5206795535402412,
+          0.672243084241855,
+          0.5725980638559522,
+          0.57192897367046,
+          0.6280183238429602,
+          0.3669066441783626
+        ],
+        [
+          0.5097132048545503,
+          0.547266949391192,
+          0.79135330578386,
+          0.7488946808835454,
+          0.4997946338174565,
+          0.44599843263520544,
+          0.5206795535402412,
+          0.9999999810987164,
+          0.664901552683206,
+          0.5171734351596942,
+          0.48950773509753753,
+          0.5563415701074494,
+          0.7329971623399061
+        ],
+        [
+          0.672600623524189,
+          0.6494918817400667,
+          0.7182951375293799,
+          0.8773016618636148,
+          0.7077628030249254,
+          0.6233541516477572,
+          0.672243084241855,
+          0.664901552683206,
+          1.0000001209967007,
+          0.6798982567341367,
+          0.6096556733170466,
+          0.6848112168725907,
+          0.5730945596764567
+        ],
+        [
+          0.6636607354143963,
+          0.6010502775755204,
+          0.5010133851521716,
+          0.5952602229685428,
+          0.8355779731551285,
+          0.7012545005943288,
+          0.5725980638559522,
+          0.5171734351596942,
+          0.6798982567341367,
+          0.9999998447191912,
+          0.6187232124191604,
+          0.5956378862262725,
+          0.4061012686892293
+        ],
+        [
+          0.6791047912580271,
+          0.6725636253978065,
+          0.4907640051776331,
+          0.5783956635458064,
+          0.5975483549217369,
+          0.7272203091422337,
+          0.57192897367046,
+          0.48950773509753753,
+          0.6096556733170466,
+          0.6187232124191604,
+          0.9999999241137837,
+          0.6476249565315411,
+          0.4176702206357903
+        ],
+        [
+          0.7424511392632405,
+          0.8961159230065252,
+          0.762238372788977,
+          0.6149596323206787,
+          0.5821724149667634,
+          0.5041102519369852,
+          0.6280183238429602,
+          0.5563415701074494,
+          0.6848112168725907,
+          0.5956378862262725,
+          0.6476249565315411,
+          0.999999984283178,
+          0.44306758696660864
+        ],
+        [
+          0.44544778823275566,
+          0.48836215882906375,
+          0.682925344152773,
+          0.7323509410096967,
+          0.3727756264624934,
+          0.39999408416971594,
+          0.3669066441783626,
+          0.7329971623399061,
+          0.5730945596764567,
+          0.4061012686892293,
+          0.4176702206357903,
+          0.44306758696660864,
+          1.0000000751480491
+        ]
+      ]
+    },
+    {
+      "case_id": "love_constant",
+      "model": "large",
+      "song_id": "S005",
+      "endpoint_cosine": 0.6898715021670777,
+      "chord_distance": 0.7875640788235345,
+      "path_distance": 1.470248233464161,
+      "path_to_chord": 1.8668299799305499,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S005:B001",
+        "S005:B002",
+        "S005:B003",
+        "S005:B004"
+      ],
+      "self_similarity": [
+        [
+          1.0000001313839548,
+          0.6341294074664222,
+          0.5181701897708615,
+          0.6316123882088541
+        ],
+        [
+          0.6341294074664222,
+          1.0000000248536365,
+          0.6401882146114539,
+          0.6898715021670776
+        ],
+        [
+          0.5181701897708615,
+          0.6401882146114539,
+          1.0000000406120313,
+          0.8065941128245018
+        ],
+        [
+          0.6316123882088541,
+          0.6898715021670776,
+          0.8065941128245018,
+          1.0000001577336808
+        ]
+      ]
+    },
+    {
+      "case_id": "dance_discovery",
+      "model": "large",
+      "song_id": "S004",
+      "endpoint_cosine": 0.8295929144123013,
+      "chord_distance": 0.5837930540403384,
+      "path_distance": 2.0356782185510243,
+      "path_to_chord": 3.486986020923717,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S004:B001",
+        "S004:B002",
+        "S004:B003",
+        "S004:B004",
+        "S004:B005"
+      ],
+      "self_similarity": [
+        [
+          1.000000006646156,
+          0.7526849379383331,
+          0.7809201062495421,
+          0.7970003295557995,
+          0.7594339709924818
+        ],
+        [
+          0.7526849379383331,
+          1.0000001302336352,
+          0.6800151607635081,
+          0.869261039375822,
+          0.8295929144123011
+        ],
+        [
+          0.7809201062495421,
+          0.6800151607635081,
+          1.0000001970672043,
+          0.7748253318341826,
+          0.8083671035675046
+        ],
+        [
+          0.7970003295557995,
+          0.869261039375822,
+          0.7748253318341826,
+          1.000000082820445,
+          0.8406041338515209
+        ],
+        [
+          0.7594339709924818,
+          0.8295929144123011,
+          0.8083671035675046,
+          0.8406041338515209,
+          1.0000000285367117
+        ]
+      ]
+    },
+    {
+      "case_id": "love_uncertainty",
+      "model": "large",
+      "song_id": "S015",
+      "endpoint_cosine": 0.7653933721319939,
+      "chord_distance": 0.6849914648910397,
+      "path_distance": 1.475252823739808,
+      "path_to_chord": 2.1536805921727415,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S015:B001",
+        "S015:B002",
+        "S015:B003",
+        "S015:B004"
+      ],
+      "self_similarity": [
+        [
+          1.0000000075375821,
+          0.7427275415561483,
+          0.7653933721319939,
+          0.32907527586386265
+        ],
+        [
+          0.7427275415561483,
+          0.9999999357490108,
+          0.7127672978073244,
+          0.3991461771437015
+        ],
+        [
+          0.7653933721319939,
+          0.7127672978073244,
+          1.0000000436999772,
+          0.3329364484593492
+        ],
+        [
+          0.32907527586386265,
+          0.3991461771437015,
+          0.3329364484593492,
+          0.9999999697946929
+        ]
+      ]
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "model": "large",
+      "song_id": "S022",
+      "endpoint_cosine": 0.3798873653937754,
+      "chord_distance": 1.113654024748633,
+      "path_distance": 1.1136540168348739,
+      "path_to_chord": 0.99999999289388,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S022:B001",
+        "S022:B002",
+        "S022:B003",
+        "S022:B004",
+        "S022:B005",
+        "S022:B006",
+        "S022:B007",
+        "S022:B008"
+      ],
+      "self_similarity": [
+        [
+          1.0000000027082174,
+          0.4765526807430736,
+          0.30936243299994853,
+          0.2966929666448548,
+          0.26330453442197094,
+          0.21183905741069156,
+          0.21183905741069156,
+          0.1110673892810656
+        ],
+        [
+          0.4765526807430736,
+          1.0000000667508033,
+          0.3798873653937753,
+          0.3207354925177633,
+          0.21951551120365742,
+          0.17404248314309895,
+          0.17404248314309895,
+          0.10617411380079984
+        ],
+        [
+          0.30936243299994853,
+          0.3798873653937753,
+          0.9999999508755755,
+          0.5713565000310549,
+          0.32462469251196824,
+          0.3145727580603713,
+          0.3145727580603713,
+          0.19780065483340575
+        ],
+        [
+          0.2966929666448548,
+          0.3207354925177633,
+          0.5713565000310549,
+          1.0000000657953303,
+          0.3307100585857976,
+          0.2909275385476934,
+          0.2909275385476934,
+          0.210026954672559
+        ],
+        [
+          0.26330453442197094,
+          0.21951551120365742,
+          0.32462469251196824,
+          0.3307100585857976,
+          1.000000094987802,
+          0.8432045440038094,
+          0.8432045440038094,
+          0.6144727877847858
+        ],
+        [
+          0.21183905741069156,
+          0.17404248314309895,
+          0.3145727580603713,
+          0.2909275385476934,
+          0.8432045440038094,
+          1.0000000316094364,
+          1.0000000316094364,
+          0.7933738756156985
+        ],
+        [
+          0.21183905741069156,
+          0.17404248314309895,
+          0.3145727580603713,
+          0.2909275385476934,
+          0.8432045440038094,
+          1.0000000316094364,
+          1.0000000316094364,
+          0.7933738756156985
+        ],
+        [
+          0.1110673892810656,
+          0.10617411380079984,
+          0.19780065483340575,
+          0.210026954672559,
+          0.6144727877847858,
+          0.7933738756156985,
+          0.7933738756156985,
+          1.0000000966201834
+        ]
+      ]
+    },
+    {
+      "case_id": "master_address",
+      "model": "large",
+      "song_id": "S032",
+      "endpoint_cosine": 0.8360058286422234,
+      "chord_distance": 0.5727026658065988,
+      "path_distance": 6.134241305142649,
+      "path_to_chord": 10.711040250708693,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S032:B001",
+        "S032:B002",
+        "S032:B003",
+        "S032:B004",
+        "S032:B005",
+        "S032:B006",
+        "S032:B007",
+        "S032:B008",
+        "S032:B009",
+        "S032:B010",
+        "S032:B011"
+      ],
+      "self_similarity": [
+        [
+          1.0000001023540797,
+          0.5427974079384053,
+          0.491568835456116,
+          0.7063930475285115,
+          0.6435044653937925,
+          0.4853343670546883,
+          0.46127105849475747,
+          0.5768260220123886,
+          0.5142094681419895,
+          0.5559306402295725,
+          0.4003104380789061
+        ],
+        [
+          0.5427974079384053,
+          1.0000000386190986,
+          0.6062881025212667,
+          0.5884089627308606,
+          0.8645522200880804,
+          0.6800464824138341,
+          0.582104273253442,
+          0.4493496836477236,
+          0.7360349003698767,
+          0.734075594400218,
+          0.6196893984685576
+        ],
+        [
+          0.491568835456116,
+          0.6062881025212667,
+          0.9999999429986837,
+          0.5669367797282052,
+          0.57502654420832,
+          0.9215040014227671,
+          0.7824843100246772,
+          0.4180992129538961,
+          0.6329566591974114,
+          0.8360058286422231,
+          0.7983532122949653
+        ],
+        [
+          0.7063930475285115,
+          0.5884089627308606,
+          0.5669367797282052,
+          1.0000000544226992,
+          0.6333393647025146,
+          0.5835023428990562,
+          0.5839280203396794,
+          0.5815797013415961,
+          0.5770874636528349,
+          0.6175294081705068,
+          0.5622620666642024
+        ],
+        [
+          0.6435044653937925,
+          0.8645522200880804,
+          0.57502654420832,
+          0.6333393647025146,
+          1.0000000501964608,
+          0.6155523790315979,
+          0.5423502782599393,
+          0.5017480536658594,
+          0.7086361320716179,
+          0.7228901191622812,
+          0.5638840026867522
+        ],
+        [
+          0.4853343670546883,
+          0.6800464824138341,
+          0.9215040014227671,
+          0.5835023428990562,
+          0.6155523790315979,
+          1.000000111745072,
+          0.7531123924708275,
+          0.4069611997998061,
+          0.6928553093984692,
+          0.8731541159132797,
+          0.7739953679530287
+        ],
+        [
+          0.46127105849475747,
+          0.582104273253442,
+          0.7824843100246772,
+          0.5839280203396794,
+          0.5423502782599393,
+          0.7531123924708275,
+          1.0000001061076902,
+          0.553497494918564,
+          0.5739316742395928,
+          0.6735304940568005,
+          0.8613690074532903
+        ],
+        [
+          0.5768260220123886,
+          0.4493496836477236,
+          0.4180992129538961,
+          0.5815797013415961,
+          0.5017480536658594,
+          0.4069611997998061,
+          0.553497494918564,
+          1.000000008524867,
+          0.45509688081572686,
+          0.47858460259109803,
+          0.42324759251167965
+        ],
+        [
+          0.5142094681419895,
+          0.7360349003698767,
+          0.6329566591974114,
+          0.5770874636528349,
+          0.7086361320716179,
+          0.6928553093984692,
+          0.5739316742395928,
+          0.45509688081572686,
+          0.9999999854841519,
+          0.6967703522460933,
+          0.6134070042435977
+        ],
+        [
+          0.5559306402295725,
+          0.734075594400218,
+          0.8360058286422231,
+          0.6175294081705068,
+          0.7228901191622812,
+          0.8731541159132797,
+          0.6735304940568005,
+          0.47858460259109803,
+          0.6967703522460933,
+          1.000000057707747,
+          0.6789076926973945
+        ],
+        [
+          0.4003104380789061,
+          0.6196893984685576,
+          0.7983532122949653,
+          0.5622620666642024,
+          0.5638840026867522,
+          0.7739953679530287,
+          0.8613690074532903,
+          0.42324759251167965,
+          0.6134070042435977,
+          0.6789076926973945,
+          1.0000000039423302
+        ]
+      ]
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "model": "large",
+      "song_id": "S034",
+      "endpoint_cosine": 0.6595201132202082,
+      "chord_distance": 0.8252029187389504,
+      "path_distance": 2.0626399533449424,
+      "path_to_chord": 2.499554844639916,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S034:B001",
+        "S034:B002",
+        "S034:B003",
+        "S034:B004",
+        "S034:B005",
+        "S034:B006",
+        "S034:B007"
+      ],
+      "self_similarity": [
+        [
+          1.0000001054585443,
+          0.6173078953622324,
+          0.5384081889885506,
+          0.4774092993591049,
+          0.5185110120031817,
+          0.41449851523772374,
+          0.057678042897995434
+        ],
+        [
+          0.6173078953622324,
+          0.9999999129827734,
+          0.5567700618874627,
+          0.4974672166662122,
+          0.482879194291049,
+          0.34248010350313546,
+          0.05764516935022099
+        ],
+        [
+          0.5384081889885506,
+          0.5567700618874627,
+          1.0000000217707763,
+          0.42704852126875165,
+          0.6595201132202081,
+          0.35976251182491215,
+          0.1464246887052899
+        ],
+        [
+          0.4774092993591049,
+          0.4974672166662122,
+          0.42704852126875165,
+          1.0000000468001038,
+          0.5077979721573331,
+          0.4297617799584593,
+          0.09880426583199156
+        ],
+        [
+          0.5185110120031817,
+          0.482879194291049,
+          0.6595201132202081,
+          0.5077979721573331,
+          1.0000000617649218,
+          0.389469333565982,
+          0.11971232977667912
+        ],
+        [
+          0.41449851523772374,
+          0.34248010350313546,
+          0.35976251182491215,
+          0.4297617799584593,
+          0.389469333565982,
+          1.0000000096410824,
+          0.1569834687281573
+        ],
+        [
+          0.057678042897995434,
+          0.05764516935022099,
+          0.1464246887052899,
+          0.09880426583199156,
+          0.11971232977667912,
+          0.1569834687281573,
+          0.99999995222503
+        ]
+      ]
+    },
+    {
+      "case_id": "hp_autonomy",
+      "model": "large",
+      "song_id": "S040",
+      "endpoint_cosine": 0.847827081444344,
+      "chord_distance": 0.5516755448672848,
+      "path_distance": 5.298759544281605,
+      "path_to_chord": 9.60484762027346,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S040:B001",
+        "S040:B002",
+        "S040:B003",
+        "S040:B004",
+        "S040:B005",
+        "S040:B006",
+        "S040:B007",
+        "S040:B008",
+        "S040:B009"
+      ],
+      "self_similarity": [
+        [
+          0.9999999671029642,
+          0.6773028107275731,
+          0.6237393443813815,
+          0.8002370364311553,
+          0.6999650457286524,
+          0.7371779136276093,
+          0.7004393928920123,
+          0.847827081444344,
+          0.41450849648942356
+        ],
+        [
+          0.6773028107275731,
+          1.000000060146208,
+          0.5881612496494901,
+          0.6877830475481432,
+          0.6140769609108712,
+          0.671950562906265,
+          0.6291253610865022,
+          0.6836174721705759,
+          0.39883213473164925
+        ],
+        [
+          0.6237393443813815,
+          0.5881612496494901,
+          1.0000001281118296,
+          0.7677121158183511,
+          0.5864197333969399,
+          0.7225773021932318,
+          0.8561028056092028,
+          0.6737185427745087,
+          0.3447742032239759
+        ],
+        [
+          0.8002370364311553,
+          0.6877830475481432,
+          0.7677121158183511,
+          1.0000000426636522,
+          0.6522445153162919,
+          0.7881259303831789,
+          0.8543044684437349,
+          0.8510499978039727,
+          0.423684268845002
+        ],
+        [
+          0.6999650457286524,
+          0.6140769609108712,
+          0.5864197333969399,
+          0.6522445153162919,
+          1.0000000731184955,
+          0.8027133008001845,
+          0.6000714381435222,
+          0.7252084159514444,
+          0.4362337100920481
+        ],
+        [
+          0.7371779136276093,
+          0.671950562906265,
+          0.7225773021932318,
+          0.7881259303831789,
+          0.8027133008001845,
+          0.9999999525340003,
+          0.7557509665180713,
+          0.7309873909481841,
+          0.44120967287501167
+        ],
+        [
+          0.7004393928920123,
+          0.6291253610865022,
+          0.8561028056092028,
+          0.8543044684437349,
+          0.6000714381435222,
+          0.7557509665180713,
+          0.999999992300011,
+          0.7223532117888528,
+          0.3614434840087113
+        ],
+        [
+          0.847827081444344,
+          0.6836174721705759,
+          0.6737185427745087,
+          0.8510499978039727,
+          0.7252084159514444,
+          0.7309873909481841,
+          0.7223532117888528,
+          1.0000001025903376,
+          0.49422341116984014
+        ],
+        [
+          0.41450849648942356,
+          0.39883213473164925,
+          0.3447742032239759,
+          0.423684268845002,
+          0.4362337100920481,
+          0.44120967287501167,
+          0.3614434840087113,
+          0.49422341116984014,
+          1.0000000559611006
+        ]
+      ]
+    },
+    {
+      "case_id": "puesto_reply",
+      "model": "large",
+      "song_id": "S053",
+      "endpoint_cosine": 0.8852522314830069,
+      "chord_distance": 0.47905717425780253,
+      "path_distance": 8.471847480695102,
+      "path_to_chord": 17.684418344888442,
+      "order_reverse_mean_max_abs_delta": 0.0,
+      "block_ids": [
+        "S053:B001",
+        "S053:B002",
+        "S053:B003",
+        "S053:B004",
+        "S053:B005",
+        "S053:B006",
+        "S053:B007",
+        "S053:B008",
+        "S053:B009",
+        "S053:B010",
+        "S053:B011",
+        "S053:B012",
+        "S053:B013"
+      ],
+      "self_similarity": [
+        [
+          1.000000064411691,
+          0.6986952714771747,
+          0.45017069446048164,
+          0.5619790043952966,
+          0.6030708163172384,
+          0.5980809666353193,
+          0.4925000509419304,
+          0.4356567281777534,
+          0.5951959150645869,
+          0.6626360144017556,
+          0.6589339235902983,
+          0.6929141271191894,
+          0.38312159226924003
+        ],
+        [
+          0.6986952714771747,
+          1.000000090144658,
+          0.7148677394924993,
+          0.6350486202962036,
+          0.6213112035621768,
+          0.5879494709651001,
+          0.5700687803877891,
+          0.6046025145163456,
+          0.6594029067274081,
+          0.6673549821638596,
+          0.6747577182345446,
+          0.8852522314830071,
+          0.5300150465309144
+        ],
+        [
+          0.45017069446048164,
+          0.7148677394924993,
+          1.0000000697456992,
+          0.823529097207008,
+          0.4815913728371437,
+          0.44161246213862926,
+          0.4954740267525173,
+          0.8105193236601187,
+          0.7514076017553224,
+          0.5201587133099378,
+          0.43787163263267415,
+          0.7093915028856185,
+          0.7550036871651656
+        ],
+        [
+          0.5619790043952966,
+          0.6350486202962036,
+          0.823529097207008,
+          1.000000032078603,
+          0.5368219471866551,
+          0.5647318199284026,
+          0.5315494059636566,
+          0.8128119959386473,
+          0.912808911574703,
+          0.5947161246392492,
+          0.5122270539249953,
+          0.6074525255562908,
+          0.7742824122747353
+        ],
+        [
+          0.6030708163172384,
+          0.6213112035621768,
+          0.4815913728371437,
+          0.5368219471866551,
+          0.9999999495666176,
+          0.5804701303900911,
+          0.5348806501072864,
+          0.49491757287156,
+          0.6640670450535622,
+          0.8619041244221745,
+          0.5647230730046149,
+          0.5960555592358008,
+          0.38330149267129193
+        ],
+        [
+          0.5980809666353193,
+          0.5879494709651001,
+          0.44161246213862926,
+          0.5647318199284026,
+          0.5804701303900911,
+          0.999999989098997,
+          0.5676535606883699,
+          0.4629132476299701,
+          0.6003742324826997,
+          0.6847386341247915,
+          0.7809687241960204,
+          0.55664988161835,
+          0.37759536899930707
+        ],
+        [
+          0.4925000509419304,
+          0.5700687803877891,
+          0.4954740267525173,
+          0.5315494059636566,
+          0.5348806501072864,
+          0.5676535606883699,
+          1.0000000352175495,
+          0.45936831385233223,
+          0.6161840742958415,
+          0.5412057563098909,
+          0.5687289693652713,
+          0.6457991825951062,
+          0.32658775854963606
+        ],
+        [
+          0.4356567281777534,
+          0.6046025145163456,
+          0.8105193236601187,
+          0.8128119959386473,
+          0.49491757287156,
+          0.4629132476299701,
+          0.45936831385233223,
+          0.999999989098577,
+          0.7373580259864922,
+          0.5354593434476749,
+          0.4567914007706896,
+          0.5715289620984547,
+          0.7714952913977962
+        ],
+        [
+          0.5951959150645869,
+          0.6594029067274081,
+          0.7514076017553224,
+          0.912808911574703,
+          0.6640670450535622,
+          0.6003742324826997,
+          0.6161840742958415,
+          0.7373580259864922,
+          1.0000002028782218,
+          0.6370441620241173,
+          0.5561767882297061,
+          0.6614351691023814,
+          0.6378098292428769
+        ],
+        [
+          0.6626360144017556,
+          0.6673549821638596,
+          0.5201587133099378,
+          0.5947161246392492,
+          0.8619041244221745,
+          0.6847386341247915,
+          0.5412057563098909,
+          0.5354593434476749,
+          0.6370441620241173,
+          1.0000000329928704,
+          0.6194643640820429,
+          0.6374481572765429,
+          0.40271098244317244
+        ],
+        [
+          0.6589339235902983,
+          0.6747577182345446,
+          0.43787163263267415,
+          0.5122270539249953,
+          0.5647230730046149,
+          0.7809687241960204,
+          0.5687289693652713,
+          0.4567914007706896,
+          0.5561767882297061,
+          0.6194643640820429,
+          1.000000031451929,
+          0.659494591635879,
+          0.388256322168824
+        ],
+        [
+          0.6929141271191894,
+          0.8852522314830071,
+          0.7093915028856185,
+          0.6074525255562908,
+          0.5960555592358008,
+          0.55664988161835,
+          0.6457991825951062,
+          0.5715289620984547,
+          0.6614351691023814,
+          0.6374481572765429,
+          0.659494591635879,
+          1.0000001490292263,
+          0.4582620886101705
+        ],
+        [
+          0.38312159226924003,
+          0.5300150465309144,
+          0.7550036871651656,
+          0.7742824122747353,
+          0.38330149267129193,
+          0.37759536899930707,
+          0.32658775854963606,
+          0.7714952913977962,
+          0.6378098292428769,
+          0.40271098244317244,
+          0.388256322168824,
+          0.4582620886101705,
+          1.000000017948043
+        ]
+      ]
+    }
+  ],
+  "policy_sensitivity": [
+    {
+      "case_id": "love_constant",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "love_constant",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "dance_discovery",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "recontextualized",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": true,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "dance_discovery",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "recontextualized",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "love_uncertainty",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "love_uncertainty",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "recontextualized",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "recontextualized",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "master_address",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": true,
+      "endpoints_vs_ordered_changed": true
+    },
+    {
+      "case_id": "master_address",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": true,
+      "endpoints_vs_ordered_changed": true
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "recontextualized",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": true,
+      "endpoints_vs_ordered_changed": true
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "recontextualized",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "hp_autonomy",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "hp_autonomy",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "stable",
+        "endpoints": "stable",
+        "ordered_song": "stable"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": false
+    },
+    {
+      "case_id": "puesto_reply",
+      "provider": "openai",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "voice_contrast",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": true
+    },
+    {
+      "case_id": "puesto_reply",
+      "provider": "anthropic",
+      "relations": {
+        "dense_top2": "recontextualized",
+        "endpoints": "voice_contrast",
+        "ordered_song": "recontextualized"
+      },
+      "dense_vs_ordered_changed": false,
+      "endpoints_vs_ordered_changed": true
+    }
+  ],
+  "ledger_estimate": {
+    "ceiling_usd": 1.0,
+    "accounted_usd": 0.54981557,
+    "unsettled_reserved_usd": 0.02626075,
+    "requests": 327,
+    "successful": 320,
+    "rejected": 1,
+    "not_transmitted": 3,
+    "unknown": 0
+  },
+  "citation_check_scope": "schema and address exposure only; no independent entailment adjudication",
+  "all_valid": true
+}

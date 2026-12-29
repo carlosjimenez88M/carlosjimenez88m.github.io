@@ -1,0 +1,4297 @@
+[
+  {
+    "case_id": "dance_discovery",
+    "song_id": "S004",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Dancing together suffices; no kissing or hand-holding needed. Happiness depends solely on dancing.",
+        "support_ids": [
+          "S004:B001"
+        ]
+      },
+      "between": {
+        "reading": "Dancing becomes framed as meeting all emotional needs; external threats emerge.",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Dancing together remains sufficient, now explicitly defended against rival interference through deliberate avoidance.",
+        "support_ids": [
+          "S004:B003"
+        ]
+      },
+      "counterreading": "The motif shifts from innocent preference to protective exclusivity. First passage rejects physical escalation; second passage rejects social competition, suggesting dancing's sufficiency now requires active defense against external pressure rather than simple contentment."
+    },
+    "usage": {
+      "input_tokens": 539,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 465,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002864,
+    "request_id": "req_011Cg5vzj5SB7r31KBzhqz8t",
+    "response_sha256": "2a64cb13b5b0f9998890a9aa91038191da30ba37249534b549804cd0b2b04092",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S004:B001",
+      "S004:B003"
+    ],
+    "endpoint_coverage": 0.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 424,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S004:B003",
+          "S004:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S004:B001",
+          "S004:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "dance_discovery",
+    "song_id": "S004",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "The speaker says dancing together is all they need, with no desire for kissing or hand-holding.",
+        "support_ids": [
+          "S004:B001"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "The same idea returns as enoughness is reinforced; the dance itself is still presented as the key bond.",
+        "support_ids": [
+          "S004:B003"
+        ]
+      },
+      "counterreading": "It could also be read as slightly qualified by insecurity about being replaced, though the core claim stays the same."
+    },
+    "usage": {
+      "input_tokens": 480,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 602
+    },
+    "cost": 0.000909,
+    "request_id": "req_84c4d21d1ddc4a3d927f49730c9bbb72",
+    "response_sha256": "b70d5ba5bf647c067b82bb200b935862f1a65a9558fcde887ad8c55df50c6b42",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S004:B001",
+      "S004:B003"
+    ],
+    "endpoint_coverage": 0.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 424,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S004:B003",
+          "S004:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S004:B001",
+          "S004:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "dance_discovery",
+    "song_id": "S004",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Dancing together suffices; no physical intimacy needed; preferred activity in the world.",
+        "support_ids": [
+          "S004:B002"
+        ]
+      },
+      "between": {
+        "reading": "Emotional state deepens from contentment to love discovery; dancing becomes evidence of romantic feeling rather than substitute for it.",
+        "support_ids": [
+          "S004:B005"
+        ]
+      },
+      "return": {
+        "reading": "Same phrase now follows explicit love declaration, reframing dancing as expression of discovered emotion.",
+        "support_ids": [
+          "S004:B005"
+        ]
+      },
+      "counterreading": "The repeated phrase could suggest stable satisfaction unchanged by intervening revelation, though context shift implies the claim now means something different."
+    },
+    "usage": {
+      "input_tokens": 549,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 411,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002604,
+    "request_id": "req_011Cg5vzuzGkDWm4XyuRnH4n",
+    "response_sha256": "c673811dd986ab5c220ab60acf68c3383fc41e08c89d8c17ea1fb1af343b2c2b",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S004:B002",
+      "S004:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 474,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S004:B003",
+          "S004:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S004:B002",
+          "S004:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "dance_discovery",
+    "song_id": "S004",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Dance alone is enough; the speaker rejects extra closeness and wants only dancing.",
+        "support_ids": [
+          "S004:B002"
+        ]
+      },
+      "between": {
+        "reading": "Later the same voice adds a fuller feeling of love, while still framing dancing as enough.",
+        "support_ids": [
+          "S004:B005"
+        ]
+      },
+      "return": {
+        "reading": "The repeated claim stays, but now it sits beside admitted love and possessive concern.",
+        "support_ids": [
+          "S004:B005"
+        ]
+      },
+      "counterreading": "It could seem stable because the refrain repeats unchanged, but the surrounding confession gives it a deeper meaning."
+    },
+    "usage": {
+      "input_tokens": 489,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 624
+    },
+    "cost": 0.00097425,
+    "request_id": "req_6408e0d158f24205ab89e42ae7ba4274",
+    "response_sha256": "9961be3ee3804778ae127e0ed3ad4a19b2e166035bf35f876595cf2d63b0618e",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S004:B002",
+      "S004:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 474,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S004:B003",
+          "S004:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S004:B002",
+          "S004:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "dance_discovery",
+    "song_id": "S004",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Dancing alone satisfies; no need for kissing, holding hands, or physical intimacy beyond dance.",
+        "support_ids": [
+          "S004:B001",
+          "S004:B002"
+        ]
+      },
+      "between": {
+        "reading": "Dancing becomes a shared ritual of exclusion; protective jealousy emerges when a rival threatens the partnership.",
+        "support_ids": [
+          "S004:B003"
+        ]
+      },
+      "return": {
+        "reading": "Dancing suffices, but now framed as evidence of discovered love rather than mere contentment.",
+        "support_ids": [
+          "S004:B005"
+        ]
+      },
+      "counterreading": "[Paraphrase omitted because it echoes source wording.]"
+    },
+    "usage": {
+      "input_tokens": 756,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 580,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.003656,
+    "request_id": "req_011Cg5w1AcqQA5715mb5H77c",
+    "response_sha256": "183f15ba10ac08767b520080590b34e5df0d9e0ab865a075b7928686143c7940",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [
+      ".counterreading"
+    ],
+    "exposure_ids": [
+      "S004:B001",
+      "S004:B002",
+      "S004:B003",
+      "S004:B004",
+      "S004:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1113,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S004:B003",
+          "S004:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S004:B001",
+          "S004:B002",
+          "S004:B003",
+          "S004:B004",
+          "S004:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": false,
+        "errors": [
+          "lyric_phrase_withheld"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "dance_discovery",
+    "song_id": "S004",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "The speaker says dancing together alone is enough, preferring no kissing or hand-holding.",
+        "support_ids": [
+          "S004:B001",
+          "S004:B002"
+        ]
+      },
+      "between": {
+        "reading": "Later verses keep the same dancing claim, but add growing affection and exclusivity, then openly name love.",
+        "support_ids": [
+          "S004:B003",
+          "S004:B004",
+          "S004:B005"
+        ]
+      },
+      "return": {
+        "reading": "The motif returns as the same dance-only satisfaction, now framed by stronger romantic feelings.",
+        "support_ids": [
+          "S004:B004",
+          "S004:B005"
+        ]
+      },
+      "counterreading": "It could seem stable because the refrain repeats almost unchanged, but the surrounding lines broaden its meaning."
+    },
+    "usage": {
+      "input_tokens": 664,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 159,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 823
+    },
+    "cost": 0.0012135,
+    "request_id": "req_2d020aa675104489a3ea1932c0f95192",
+    "response_sha256": "152067b8b125accccbe1e2a75297070bb2b01dc40f59bea6a28ab68f890a4275",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S004:B001",
+      "S004:B002",
+      "S004:B003",
+      "S004:B004",
+      "S004:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1113,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S004:B003",
+          "S004:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S004:B001",
+          "S004:B002",
+          "S004:B003",
+          "S004:B004",
+          "S004:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "hp_autonomy",
+    "song_id": "S040",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "After infidelity, she refuses a boyfriend to avoid accountability; wants freedom without male control.",
+        "support_ids": [
+          "S040:B005"
+        ]
+      },
+      "between": {
+        "reading": "No intervening passage reframes or qualifies the rejection of romantic commitment.",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "She explicitly does not seek a boyfriend; wants to party and forget the unfaithful man.",
+        "support_ids": [
+          "S040:B008"
+        ]
+      },
+      "counterreading": "Both passages use identical Spanish phrasing ('no quiere un novio' / 'no está buscando novio') with consistent motivation: post-betrayal autonomy. No semantic shift, voice change, or temporal ambiguity disrupts the claim's stability."
+    },
+    "usage": {
+      "input_tokens": 593,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 449,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002838,
+    "request_id": "req_011Cg5w3bcokRog2a7p27GL9",
+    "response_sha256": "455a52ca5d79a2b1612ccd3b33f3d7a64d2d67cd7e152b0147d6a5c87ce9abff",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S040:B005",
+      "S040:B008"
+    ],
+    "endpoint_coverage": 0.5,
+    "editorial_bridge_coverage": 0.3333333333333333,
+    "exposure_utf8_bytes": 462,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S040:B008",
+          "S040:B005"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S040:B005",
+          "S040:B008"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "hp_autonomy",
+    "song_id": "S040",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "After betrayal, she refuses a boyfriend and wants freedom instead.",
+        "support_ids": [
+          "S040:B005"
+        ]
+      },
+      "between": {
+        "reading": "The later passage repeats the same setup and restates that she is not looking for a boyfriend to forget the cheating.",
+        "support_ids": [
+          "S040:B008"
+        ]
+      },
+      "return": {
+        "reading": "The claim returns unchanged: betrayal leads to no boyfriend, only going out and moving on.",
+        "support_ids": [
+          "S040:B008"
+        ]
+      },
+      "counterreading": "No clear second meaning or speaker shift appears; the later lines reinforce the original rejection rather than qualify it."
+    },
+    "usage": {
+      "input_tokens": 524,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 659
+    },
+    "cost": 0.0010005,
+    "request_id": "req_d1e544b0f2c340af865812dd9e62a4e8",
+    "response_sha256": "412b3378bde89d038a638c513cac9eb1fad0817ad1dcc2d8e3e7b5da20d28b6b",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S040:B005",
+      "S040:B008"
+    ],
+    "endpoint_coverage": 0.5,
+    "editorial_bridge_coverage": 0.3333333333333333,
+    "exposure_utf8_bytes": 462,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S040:B008",
+          "S040:B005"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S040:B005",
+          "S040:B008"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "hp_autonomy",
+    "song_id": "S040",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Woman does not seek a boyfriend after infidelity; wants to go out and forget the unfaithful man; heart was broken.",
+        "support_ids": [
+          "S040:B001"
+        ]
+      },
+      "between": {
+        "reading": "",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Woman does not seek a boyfriend; wants to go out and forget the unfaithful man; heart was broken.",
+        "support_ids": [
+          "S040:B008"
+        ]
+      },
+      "counterreading": "The repetition occurs within the same narrative voice describing the same woman's post-betrayal state without qualification, reversal, or new context that would alter the claim's meaning."
+    },
+    "usage": {
+      "input_tokens": 605,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 400,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002605,
+    "request_id": "req_011Cg5w3pTixSSxbE2JzNKMc",
+    "response_sha256": "de6e29d87e6db4833f17646395185e9785d4bbdd0a5949889d89f48891f42340",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S040:B001",
+      "S040:B008"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 467,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S040:B008",
+          "S040:B005"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S040:B001",
+          "S040:B008"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "hp_autonomy",
+    "song_id": "S040",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A woman, hurt by cheating, is said to be avoiding a new boyfriend and just going out to forget him.",
+        "support_ids": [
+          "S040:B001"
+        ]
+      },
+      "between": {
+        "reading": "No separate intervening passage; the later block repeats the same breakup-and-rebound setup with the same intent.",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "The woman still is not looking for a boyfriend; the line repeats after the cheating reason and forgetting motive.",
+        "support_ids": [
+          "S040:B008"
+        ]
+      },
+      "counterreading": "The return mainly reinforces the same meaning rather than adding a new one; the only ambiguity is that it is a repeated description, not a new action."
+    },
+    "usage": {
+      "input_tokens": 529,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 682
+    },
+    "cost": 0.00108525,
+    "request_id": "req_6f1ae052bd72469b982f7ce4becb528b",
+    "response_sha256": "3df18cf34eef7521c36d6832b77eb9dd2446f88da487961ba73bd9e2e1c3f7ef",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S040:B001",
+      "S040:B008"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 467,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S040:B008",
+          "S040:B005"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S040:B001",
+          "S040:B008"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "hp_autonomy",
+    "song_id": "S040",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Woman does not seek a boyfriend after infidelity; wants to forget him and go out partying.",
+        "support_ids": [
+          "S040:B001"
+        ]
+      },
+      "between": {
+        "reading": "Clarifies motivation: she wants freedom without accountability, not romantic replacement; partying serves revenge.",
+        "support_ids": [
+          "S040:B002",
+          "S040:B003",
+          "S040:B005"
+        ]
+      },
+      "return": {
+        "reading": "Repeated assertion that she does not seek a boyfriend, wants to party and make him regret.",
+        "support_ids": [
+          "S040:B004",
+          "S040:B007",
+          "S040:B008"
+        ]
+      },
+      "counterreading": "The motif remains consistent in its core claim but gains specificity: not seeking a boyfriend means rejecting accountability and romantic entanglement, not merely avoiding dating. The repeated returns reinforce rather than recontextualize."
+    },
+    "usage": {
+      "input_tokens": 1166,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 553,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.003931,
+    "request_id": "req_011Cg5w43J9cg8f4XbHxyjaz",
+    "response_sha256": "05b00c5cb5ea0e44e9c903f0f21f73579ca079cf89942c5fa88ecf6d5cd1a0ee",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S040:B001",
+      "S040:B002",
+      "S040:B003",
+      "S040:B004",
+      "S040:B005",
+      "S040:B006",
+      "S040:B007",
+      "S040:B008",
+      "S040:B009"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1903,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S040:B008",
+          "S040:B005"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S040:B001",
+          "S040:B002",
+          "S040:B003",
+          "S040:B004",
+          "S040:B005",
+          "S040:B006",
+          "S040:B007",
+          "S040:B008",
+          "S040:B009"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "hp_autonomy",
+    "song_id": "S040",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "After betrayal, she is described as not wanting a boyfriend and wanting distraction instead.",
+        "support_ids": [
+          "S040:B001",
+          "S040:B004"
+        ]
+      },
+      "between": {
+        "reading": "The intervening lines expand the same idea with partying, forgetting the ex, and refusing relationship duties.",
+        "support_ids": [
+          "S040:B002",
+          "S040:B003",
+          "S040:B005",
+          "S040:B006",
+          "S040:B007"
+        ]
+      },
+      "return": {
+        "reading": "The claim comes back unchanged: she still is not looking for a boyfriend and wants to go out and move on.",
+        "support_ids": [
+          "S040:B008"
+        ]
+      },
+      "counterreading": "The last line sounds like an offer of support, but it does not alter her stated stance on not seeking a boyfriend."
+    },
+    "usage": {
+      "input_tokens": 985,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 169,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1154
+    },
+    "cost": 0.00149925,
+    "request_id": "req_8f365b4ab3b9475c8e94670c6b7334d9",
+    "response_sha256": "2203b19bfe99cac3330eda4da97682635232ff10f4f8f18fde65f7663b412a13",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S040:B001",
+      "S040:B002",
+      "S040:B003",
+      "S040:B004",
+      "S040:B005",
+      "S040:B006",
+      "S040:B007",
+      "S040:B008",
+      "S040:B009"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1903,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S040:B008",
+          "S040:B005"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S040:B001",
+          "S040:B002",
+          "S040:B003",
+          "S040:B004",
+          "S040:B005",
+          "S040:B006",
+          "S040:B007",
+          "S040:B008",
+          "S040:B009"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_constant",
+    "song_id": "S005",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Conditional affection: as long as beloved remains near, speaker's love endures eternally despite darkness.",
+        "support_ids": [
+          "S005:B003"
+        ]
+      },
+      "between": {
+        "reading": "",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Direct declaration of love paired with identical cosmic imagery and eternal commitment assertion.",
+        "support_ids": [
+          "S005:B004"
+        ]
+      },
+      "counterreading": "The shift from conditional 'as long as' to unconditional 'I love her' could suggest recontextualization—moving from contingent affection to absolute declaration—but identical cosmological framing and single voice indicate reinforcement rather than reversal."
+    },
+    "usage": {
+      "input_tokens": 487,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 390,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002437,
+    "request_id": "req_011Cg5vzDZRarVfU1fkAvQWd",
+    "response_sha256": "f1d125e86164ac997f5956c0a566237ebaeff7454f7a27ed341226b5f61f097f",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S005:B003",
+      "S005:B004"
+    ],
+    "endpoint_coverage": 0.5,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 234,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_constant",
+    "song_id": "S005",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "speaker says love will not die while the beloved is near",
+        "support_ids": [
+          "S005:B003"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "same speaker repeats lasting affection after the image of stars and dark sky",
+        "support_ids": [
+          "S005:B004"
+        ]
+      },
+      "counterreading": "The second passage adds no new condition or speaker; it mostly restates the same enduring-love claim, so the motif stays steady."
+    },
+    "usage": {
+      "input_tokens": 442,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 111,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 553
+    },
+    "cost": 0.000831,
+    "request_id": "req_25affc84d1c64214bab5944de438c2e8",
+    "response_sha256": "67e3b8bc48bbae5904b87328d3290a279e4a213aa6544a6a0316a40901849712",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S005:B003",
+      "S005:B004"
+    ],
+    "endpoint_coverage": 0.5,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 234,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_constant",
+    "song_id": "S005",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Tenderly receiving a lover's kiss; declaring enduring love that could never die.",
+        "support_ids": [
+          "S005:B002"
+        ]
+      },
+      "between": {
+        "reading": "",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Reaffirming the same love will never die, framed against cosmic imagery of stars and sky.",
+        "support_ids": [
+          "S005:B004"
+        ]
+      },
+      "counterreading": "The shift from intimate tactile moment to astronomical observation might suggest deepened perspective, yet the declaration remains semantically identical without qualification or reversal."
+    },
+    "usage": {
+      "input_tokens": 483,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 354,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002253,
+    "request_id": "req_011Cg5vzPsYWARJJe3k59aak",
+    "response_sha256": "cfdebd3872bae0bf58c26ab9e142fc7110e25ebf74af186a1d7c0b44d194c6a9",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S005:B002",
+      "S005:B004"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 219,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S005:B002",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_constant",
+    "song_id": "S005",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "affection is affirmed as lasting and tied to the beloved's presence",
+        "support_ids": [
+          "S005:B002"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "the speaker again says the love will not die, now with a fuller image of bright stars and dark sky",
+        "support_ids": [
+          "S005:B004"
+        ]
+      },
+      "counterreading": "The second passage adds imagery, but it still supports the same enduring-love claim rather than changing voice or meaning."
+    },
+    "usage": {
+      "input_tokens": 438,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 555
+    },
+    "cost": 0.000855,
+    "request_id": "req_ddc750e9dc344e2aa7b646fe873fd521",
+    "response_sha256": "dd8c6ea2eda5b71fb1d912a2d9920a3e569e3e7ff0173a16760332bca5741d94",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S005:B002",
+      "S005:B004"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 219,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S005:B002",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_constant",
+    "song_id": "S005",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Speaker declares total devotion: gives all love, receives everything in return, loves her completely.",
+        "support_ids": [
+          "S005:B001"
+        ]
+      },
+      "between": {
+        "reading": "Affection deepened through physical tenderness and metaphysical permanence; love transcends mortality.",
+        "support_ids": [
+          "S005:B002",
+          "S005:B003"
+        ]
+      },
+      "return": {
+        "reading": "Reaffirms love amid cosmic imagery; certainty that love will endure eternally.",
+        "support_ids": [
+          "S005:B004"
+        ]
+      },
+      "counterreading": "Repetition without new information could suggest obsessive fixation rather than deepening conviction, though textual markers (tenderness, cosmic scope, mortality denial) indicate intensification rather than mere reiteration."
+    },
+    "usage": {
+      "input_tokens": 564,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 475,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002939,
+    "request_id": "req_011Cg5vzYpYrTcf38oXZJ3Kp",
+    "response_sha256": "379f1282560badcec314074cb9d2635dc2ee3897b3f4440f9bba32268d398999",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S005:B001",
+      "S005:B002",
+      "S005:B003",
+      "S005:B004"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 451,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S005:B001",
+          "S005:B002",
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_constant",
+    "song_id": "S005",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "The speaker keeps affirming lasting love and says it cannot die.",
+        "support_ids": [
+          "S005:B001",
+          "S005:B002"
+        ]
+      },
+      "between": {
+        "reading": "The surrounding lines deepen the same idea with imagery of tender closeness and permanence.",
+        "support_ids": [
+          "S005:B002",
+          "S005:B003"
+        ]
+      },
+      "return": {
+        "reading": "The same declaration returns, paired again with the claim that the love will not die.",
+        "support_ids": [
+          "S005:B004"
+        ]
+      },
+      "counterreading": "No clear shift in meaning: the repeated affection stays in the same speaker’s voice and is reinforced, not redefined."
+    },
+    "usage": {
+      "input_tokens": 515,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 656
+    },
+    "cost": 0.00102075,
+    "request_id": "req_f0ddfe41c8fc49eda44b26c227010fbd",
+    "response_sha256": "197dd66f0b69e6005dae6f0690bfa065e31fb31e7905551d893b6c4b270cb58f",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S005:B001",
+      "S005:B002",
+      "S005:B003",
+      "S005:B004"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 451,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S005:B001",
+          "S005:B002",
+          "S005:B003",
+          "S005:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_uncertainty",
+    "song_id": "S015",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Attraction to beloved's movements and manner; speaker declares unwillingness to depart now.",
+        "support_ids": [
+          "S015:B001"
+        ]
+      },
+      "between": {
+        "reading": "Intervening passage reinforces the beloved's magnetic effect through thought and gesture.",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Same speaker reaffirms refusal to leave, prompted by recollection of beloved's qualities.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "counterreading": "Repetition could signal obsessive fixation rather than stable commitment, though no textual reversal occurs."
+    },
+    "usage": {
+      "input_tokens": 521,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 385,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002446,
+    "request_id": "req_011Cg5w1MeNLvrNqkNUeMs2a",
+    "response_sha256": "44ae46cb23eca095219d202ff0fbab59b577db84a5a5f0b213d466b70321cee3",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S015:B001",
+      "S015:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 380,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S015:B003",
+          "S015:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S015:B001",
+          "S015:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_uncertainty",
+    "song_id": "S015",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A speaker feels irresistibly drawn and says he does not want to leave her.",
+        "support_ids": [
+          "S015:B001"
+        ]
+      },
+      "between": {
+        "reading": "Another passage repeats the same refusal while adding that merely thinking of her affects him.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "return": {
+        "reading": "The refusal to leave is stated again, now reinforced by her signs and his thoughts.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "counterreading": "The motif stays the same; the later lines deepen the attraction rather than shifting to a new voice or event."
+    },
+    "usage": {
+      "input_tokens": 475,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 607
+    },
+    "cost": 0.00095025,
+    "request_id": "req_096ffebd6ca240819b34924a8096d5ab",
+    "response_sha256": "f24a08ded63671d03445364c8fd420db7bb9f792f9c823ba9a98d2622bf903ad",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S015:B001",
+      "S015:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 380,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S015:B003",
+          "S015:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S015:B001",
+          "S015:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_uncertainty",
+    "song_id": "S015",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Attraction to beloved's movements and manner; speaker declares unwillingness to depart now.",
+        "support_ids": [
+          "S015:B001"
+        ]
+      },
+      "between": {
+        "reading": "Intervening passage reinforces the beloved's magnetic effect through thought and gesture.",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Same speaker reaffirms refusal to leave, prompted by recollection of beloved's qualities.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "counterreading": "Repetition could signal obsessive fixation rather than stable commitment, though no textual reversal occurs."
+    },
+    "usage": {
+      "input_tokens": 521,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 385,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002446,
+    "request_id": "req_011Cg5w1MeNLvrNqkNUeMs2a",
+    "response_sha256": "44ae46cb23eca095219d202ff0fbab59b577db84a5a5f0b213d466b70321cee3",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S015:B001",
+      "S015:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 380,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S015:B003",
+          "S015:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S015:B001",
+          "S015:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_uncertainty",
+    "song_id": "S015",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A speaker feels irresistibly drawn and says he does not want to leave her.",
+        "support_ids": [
+          "S015:B001"
+        ]
+      },
+      "between": {
+        "reading": "Another passage repeats the same refusal while adding that merely thinking of her affects him.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "return": {
+        "reading": "The refusal to leave is stated again, now reinforced by her signs and his thoughts.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "counterreading": "The motif stays the same; the later lines deepen the attraction rather than shifting to a new voice or event."
+    },
+    "usage": {
+      "input_tokens": 475,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 607
+    },
+    "cost": 0.00095025,
+    "request_id": "req_096ffebd6ca240819b34924a8096d5ab",
+    "response_sha256": "f24a08ded63671d03445364c8fd420db7bb9f792f9c823ba9a98d2622bf903ad",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S015:B001",
+      "S015:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 380,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S015:B003",
+          "S015:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S015:B001",
+          "S015:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_uncertainty",
+    "song_id": "S015",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Attracted by her movement, manner, and smile; speaker declares unwillingness to depart from her presence.",
+        "support_ids": [
+          "S015:B001"
+        ]
+      },
+      "between": {
+        "reading": "Reaffirmation without new context; uncertainty about future growth introduced but does not alter present commitment.",
+        "support_ids": [
+          "S015:B002"
+        ]
+      },
+      "return": {
+        "reading": "Unwillingness to leave restated after reflection on her knowledge and actions; commitment persists unchanged.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "counterreading": "Repetition alone does not prove stability; the interjected doubt ('I don't know') about love's growth could signal latent hesitation, though it addresses futurity rather than present resolve."
+    },
+    "usage": {
+      "input_tokens": 592,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 576,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.003472,
+    "request_id": "req_011Cg5w1iLaADXpRGtyrVqTr",
+    "response_sha256": "dec3bf41a861738cd035138ceecf744a4e673a3fd63c5d34536f1dcd4dd435ce",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S015:B001",
+      "S015:B002",
+      "S015:B003",
+      "S015:B004"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 594,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S015:B003",
+          "S015:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S015:B001",
+          "S015:B002",
+          "S015:B003",
+          "S015:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "love_uncertainty",
+    "song_id": "S015",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "The speaker is drawn to her and says he does not want to leave her.",
+        "support_ids": [
+          "S015:B001"
+        ]
+      },
+      "between": {
+        "reading": "A later passage repeats the same refusal after more details about her effect and knowledge.",
+        "support_ids": [
+          "S015:B002",
+          "S015:B003"
+        ]
+      },
+      "return": {
+        "reading": "The refusal returns unchanged: he still does not want to leave her.",
+        "support_ids": [
+          "S015:B003"
+        ]
+      },
+      "counterreading": "No new speaker or reversal appears; the later lines deepen the attraction but keep the same unwillingness."
+    },
+    "usage": {
+      "input_tokens": 539,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 671
+    },
+    "cost": 0.00099825,
+    "request_id": "req_fbb05b53a67e4989b13eb689b400a5e2",
+    "response_sha256": "af76be751cc04ca07886d36ac7c9f020aee695ed971cd03e661edd839842d284",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S015:B001",
+      "S015:B002",
+      "S015:B003",
+      "S015:B004"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 594,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S015:B003",
+          "S015:B001"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S015:B001",
+          "S015:B002",
+          "S015:B003",
+          "S015:B004"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "master_address",
+    "song_id": "S032",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Master figure claims total control: puppet-master pulling strings, twisting mind, smashing dreams, blinding victim who cannot resist.",
+        "support_ids": [
+          "S032:B006"
+        ]
+      },
+      "between": {
+        "reading": "",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Master figure reiterates dominance: victim will scream when master calls, reinforcing absolute power and obedience.",
+        "support_ids": [
+          "S032:B011"
+        ]
+      },
+      "counterreading": "[Paraphrase omitted because it echoes source wording.]"
+    },
+    "usage": {
+      "input_tokens": 505,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 410,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002555,
+    "request_id": "req_011Cg5w2PMbGsghmEt4Aypvh",
+    "response_sha256": "f7d4c4bde5527ab8d3410048db1bab636e2856e95b8f58dd5515ce7aa47b9433",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [
+      ".counterreading"
+    ],
+    "exposure_ids": [
+      "S032:B006",
+      "S032:B011"
+    ],
+    "endpoint_coverage": 0.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 285,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": false,
+        "errors": [
+          "lyric_phrase_withheld"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "master_address",
+    "song_id": "S032",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A commanding voice frames a master controlling a dependent mind and actions.",
+        "support_ids": [
+          "S032:B006"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "The later call repeats the same controlling address and threat without adding a new situation.",
+        "support_ids": [
+          "S032:B011"
+        ]
+      },
+      "counterreading": "The reprise could be read as emphasis or refrain rather than a changed meaning; no separate speaker is evident."
+    },
+    "usage": {
+      "input_tokens": 451,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 109,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 560
+    },
+    "cost": 0.00082875,
+    "request_id": "req_c46025bd79174baca0a40d441de573a8",
+    "response_sha256": "e307fcf06b9e6d112c58e7167c38b4449a0b6b39de89c149736f6af0222d77b8",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S032:B006",
+      "S032:B011"
+    ],
+    "endpoint_coverage": 0.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 285,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "master_address",
+    "song_id": "S032",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "none",
+      "earlier": {
+        "reading": "Master figure exerts total control: manipulates mind, destroys aspirations, blinds perception, demands obedience through fear.",
+        "support_ids": [
+          "S032:B003"
+        ]
+      },
+      "between": {
+        "reading": "Accelerating harm and explicit command to obey reinforce domination without altering its nature.",
+        "support_ids": [
+          "S032:B010"
+        ]
+      },
+      "return": {
+        "reading": "Identical master-puppet metaphor reappears with same mechanisms: string-pulling, mental twisting, dream-destruction, enforced blindness, terror-based compliance.",
+        "support_ids": [
+          "S032:B010"
+        ]
+      },
+      "counterreading": "Repetition could suggest obsessive reinforcement of a threat rather than stable description, though no new dimension of control emerges."
+    },
+    "usage": {
+      "input_tokens": 554,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 447,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002789,
+    "request_id": "req_011Cg5w2XisEY7PDYisyCYdN",
+    "response_sha256": "5a76727b2da4e8694aad05bd628d9295b172654b2f2f69a95415823bf4f84df0",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S032:B003",
+      "S032:B010"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 458,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S032:B003",
+          "S032:B010"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "master_address",
+    "song_id": "S032",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A controlling speaker claims to pull strings, twist minds, and command a dependent listener.",
+        "support_ids": [
+          "S032:B003"
+        ]
+      },
+      "between": {
+        "reading": "The later passage repeats the same domination language with added emphasis on haste and obedience.",
+        "support_ids": [
+          "S032:B010"
+        ]
+      },
+      "return": {
+        "reading": "The motif returns as direct control over the same dependent figure, not a new situation.",
+        "support_ids": [
+          "S032:B010"
+        ]
+      },
+      "counterreading": "The added line about life burning faster sharpens urgency, but does not change the core power relation."
+    },
+    "usage": {
+      "input_tokens": 492,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 131,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 623
+    },
+    "cost": 0.0009585,
+    "request_id": "req_9399459efb4d4636845ec348a6945a70",
+    "response_sha256": "02b072eb8524d345faa22b65e865aa99d1065d1057fe77ca76d941fab29436bd",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S032:B003",
+      "S032:B010"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 458,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S032:B003",
+          "S032:B010"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "master_address",
+    "song_id": "S032",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Master asserts dominion: pulling strings, twisting mind, smashing dreams, blinding victim who must obey and crawl.",
+        "support_ids": [
+          "S032:B001",
+          "S032:B002",
+          "S032:B003"
+        ]
+      },
+      "between": {
+        "reading": "Master's power reframed as parasitic consumption and psychological torment; victim questions broken promises and laughs at their own suffering.",
+        "support_ids": [
+          "S032:B007",
+          "S032:B008"
+        ]
+      },
+      "return": {
+        "reading": "Master reasserts control formula identically: pulling strings, twisting mind, smashing dreams, demanding obedience and screams.",
+        "support_ids": [
+          "S032:B010",
+          "S032:B011"
+        ]
+      },
+      "counterreading": "The motif's return appears stable in phrasing but gains ironic weight: earlier promises of mastery now exposed as lies (B007), yet the master repeats identical claims, suggesting either delusion or the victim's cyclical entrapment despite awareness."
+    },
+    "usage": {
+      "input_tokens": 1037,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 633,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.004202,
+    "request_id": "req_011Cg5w2peMmTpnKjUesif5w",
+    "response_sha256": "749b23bc5246eff6d758026356ba37f1d3101496a12f44883b27ea50c15680c6",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S032:B001",
+      "S032:B002",
+      "S032:B003",
+      "S032:B004",
+      "S032:B005",
+      "S032:B006",
+      "S032:B007",
+      "S032:B008",
+      "S032:B009",
+      "S032:B010",
+      "S032:B011"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1957,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S032:B001",
+          "S032:B002",
+          "S032:B003",
+          "S032:B004",
+          "S032:B005",
+          "S032:B006",
+          "S032:B007",
+          "S032:B008",
+          "S032:B009",
+          "S032:B010",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "master_address",
+    "song_id": "S032",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "quoted",
+      "earlier": {
+        "reading": "A dominant speaker orders obedience and presents control as complete, with the dependent person being dragged into ruin.",
+        "support_ids": [
+          "S032:B002",
+          "S032:B003"
+        ]
+      },
+      "between": {
+        "reading": "Later lines add complaint and accusation: the dependent voice says the master lied, while the controller also announces taking over and ruling.",
+        "support_ids": [
+          "S032:B007",
+          "S032:B008",
+          "S032:B009"
+        ]
+      },
+      "return": {
+        "reading": "The obedience refrain returns, but now it sits beside exposed betrayal and fresh takeover, not just raw command.",
+        "support_ids": [
+          "S032:B010",
+          "S032:B011"
+        ]
+      },
+      "counterreading": "The motif could still be stable because the same coercive command repeats; yet the added lies and takeover make its force newly shaded."
+    },
+    "usage": {
+      "input_tokens": 912,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 176,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1088
+    },
+    "cost": 0.001476,
+    "request_id": "req_dcfcf84a2e804f8c89876dec810e37f3",
+    "response_sha256": "78f060347c29820ed87b7f87f6256cbc0ca7dcf04af2d68bd5f1886948183d1e",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S032:B001",
+      "S032:B002",
+      "S032:B003",
+      "S032:B004",
+      "S032:B005",
+      "S032:B006",
+      "S032:B007",
+      "S032:B008",
+      "S032:B009",
+      "S032:B010",
+      "S032:B011"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1957,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S032:B006",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S032:B001",
+          "S032:B002",
+          "S032:B003",
+          "S032:B004",
+          "S032:B005",
+          "S032:B006",
+          "S032:B007",
+          "S032:B008",
+          "S032:B009",
+          "S032:B010",
+          "S032:B011"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "nowhere_valuation",
+    "song_id": "S022",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Broke, jobless, financially depleted after college with no direction or prospects ahead.",
+        "support_ids": [
+          "S022:B002"
+        ]
+      },
+      "between": {
+        "reading": "Transition from crisis (money spent, no rent paid) to Monday morning return, suggesting cyclical recurrence or acceptance of constraint.",
+        "support_ids": [
+          "S022:B002",
+          "S022:B003"
+        ]
+      },
+      "return": {
+        "reading": "Nowhere to go reframed as accompanying a magical feeling and sweet dream, shifting from despair to wonder.",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "counterreading": "The repetition in B003 could signal obsessive rumination rather than genuine recontextualization, with 'magic feeling' masking unchanged entrapment."
+    },
+    "usage": {
+      "input_tokens": 508,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 432,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002668,
+    "request_id": "req_011Cg5w1rh7GDj31fvAowvMB",
+    "response_sha256": "9d17a0caec517591c598c998f60c19e59bfa7ed772f5c267b9bd0ca094b05b3a",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S022:B002",
+      "S022:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 333,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S022:B003",
+          "S022:B002"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S022:B002",
+          "S022:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "nowhere_valuation",
+    "song_id": "S022",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "speaker feels trapped after money runs out and prospects collapse",
+        "support_ids": [
+          "S022:B002"
+        ]
+      },
+      "between": {
+        "reading": "a later passage repeats the same phrase but turns it into an almost joyful, dreamy refrain",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "return": {
+        "reading": "the phrase returns in a more lyrical, celebratory setting rather than simple despair",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "counterreading": "It could still just be repetition for emphasis; the shift is tonal, not a clear factual reversal."
+    },
+    "usage": {
+      "input_tokens": 466,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 595
+    },
+    "cost": 0.00093,
+    "request_id": "req_197fafe02a354b249f84b1a0b4d372a0",
+    "response_sha256": "464bdb7749318483f697c064986e5ad6b5d7841e102414d8d67bdd490047cce3",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S022:B002",
+      "S022:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 333,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S022:B003",
+          "S022:B002"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S022:B002",
+          "S022:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "nowhere_valuation",
+    "song_id": "S022",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Broke, jobless, financially depleted after college with no direction or prospects ahead.",
+        "support_ids": [
+          "S022:B002"
+        ]
+      },
+      "between": {
+        "reading": "Transition from crisis (money spent, no rent paid) to Monday morning return, suggesting cyclical recurrence or acceptance of constraint.",
+        "support_ids": [
+          "S022:B002",
+          "S022:B003"
+        ]
+      },
+      "return": {
+        "reading": "Nowhere to go reframed as accompanying a magical feeling and sweet dream, shifting from despair to wonder.",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "counterreading": "The repetition in B003 could signal obsessive rumination rather than genuine recontextualization, with 'magic feeling' masking unchanged entrapment."
+    },
+    "usage": {
+      "input_tokens": 508,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 432,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002668,
+    "request_id": "req_011Cg5w1rh7GDj31fvAowvMB",
+    "response_sha256": "9d17a0caec517591c598c998f60c19e59bfa7ed772f5c267b9bd0ca094b05b3a",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S022:B002",
+      "S022:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 333,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S022:B003",
+          "S022:B002"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S022:B002",
+          "S022:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "nowhere_valuation",
+    "song_id": "S022",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "speaker feels trapped after money runs out and prospects collapse",
+        "support_ids": [
+          "S022:B002"
+        ]
+      },
+      "between": {
+        "reading": "a later passage repeats the same phrase but turns it into an almost joyful, dreamy refrain",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "return": {
+        "reading": "the phrase returns in a more lyrical, celebratory setting rather than simple despair",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "counterreading": "It could still just be repetition for emphasis; the shift is tonal, not a clear factual reversal."
+    },
+    "usage": {
+      "input_tokens": 466,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 595
+    },
+    "cost": 0.00093,
+    "request_id": "req_197fafe02a354b249f84b1a0b4d372a0",
+    "response_sha256": "464bdb7749318483f697c064986e5ad6b5d7841e102414d8d67bdd490047cce3",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S022:B002",
+      "S022:B003"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.5,
+    "exposure_utf8_bytes": 333,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S022:B003",
+          "S022:B002"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S022:B002",
+          "S022:B003"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "nowhere_valuation",
+    "song_id": "S022",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Broke, jobless, no prospects or direction; financial collapse leaves speaker stranded.",
+        "support_ids": [
+          "S022:B002"
+        ]
+      },
+      "between": {
+        "reading": "Repeated invocation shifts from lament to incantation; 'magic feeling' introduces emotional transformation without explaining material change.",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "return": {
+        "reading": "Nowhere to go becomes fulfilled dream; limousine departure and escape realized, reversing earlier entrapment.",
+        "support_ids": [
+          "S022:B004"
+        ]
+      },
+      "counterreading": "The motif's recontextualization remains ambiguous: B003's 'magic feeling' may signal psychological shift rather than actual circumstance change, leaving unclear whether B004's escape is literal outcome or fantasy continuation of the dream invoked in B003."
+    },
+    "usage": {
+      "input_tokens": 845,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 578,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.003735,
+    "request_id": "req_011Cg5w2Fgy5cY7LTfPLk57N",
+    "response_sha256": "ac046e23b2b134e562e42544daf4eb87f8b69ac99217e1bbfba6ab8d2972cfb0",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S022:B001",
+      "S022:B002",
+      "S022:B003",
+      "S022:B004",
+      "S022:B005",
+      "S022:B006",
+      "S022:B007",
+      "S022:B008"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1347,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S022:B003",
+          "S022:B002"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S022:B001",
+          "S022:B002",
+          "S022:B003",
+          "S022:B004",
+          "S022:B005",
+          "S022:B006",
+          "S022:B007",
+          "S022:B008"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "nowhere_valuation",
+    "song_id": "S022",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "The speaker faces a dead end and can’t move forward, with money gone and no job prospects.",
+        "support_ids": [
+          "S022:B002"
+        ]
+      },
+      "between": {
+        "reading": "The dead-end feeling is echoed as a dreamy refrain, then shifts when escape and departure are promised.",
+        "support_ids": [
+          "S022:B003",
+          "S022:B004"
+        ]
+      },
+      "return": {
+        "reading": "The same stuckness returns, but now it sits inside a hopeful dream rather than pure defeat.",
+        "support_ids": [
+          "S022:B003"
+        ]
+      },
+      "counterreading": "It could be read as simple repetition of the same predicament, yet the later dream-and-departure context adds a new shade."
+    },
+    "usage": {
+      "input_tokens": 785,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 154,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 939
+    },
+    "cost": 0.00128175,
+    "request_id": "req_5012e9b7f50d441086c5e10d4bc0c272",
+    "response_sha256": "d573d9202e6148366e9d60652829e6325bb6ac1009ea3ba35149b7d41d85fd0c",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S022:B001",
+      "S022:B002",
+      "S022:B003",
+      "S022:B004",
+      "S022:B005",
+      "S022:B006",
+      "S022:B007",
+      "S022:B008"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1347,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S022:B003",
+          "S022:B002"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S022:B001",
+          "S022:B002",
+          "S022:B003",
+          "S022:B004",
+          "S022:B005",
+          "S022:B006",
+          "S022:B007",
+          "S022:B008"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "puesto_reply",
+    "song_id": "S053",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Questions whether speaker remains available after partner's betrayal; readiness negated by past harm and current desperation.",
+        "support_ids": [
+          "S053:B006"
+        ]
+      },
+      "between": {
+        "reading": "Partner initiates reconciliation by surrendering pride and acknowledging past wrongs; speaker travels to meet and explain emotional state.",
+        "support_ids": [
+          "S053:B010"
+        ]
+      },
+      "return": {
+        "reading": "Same speaker repeats readiness claim but now within active reconciliation attempt rather than rejection of unavailable partner.",
+        "support_ids": [
+          "S053:B010"
+        ]
+      },
+      "counterreading": "The motif shifts from defensive negation (B006: 'why think I'm still for you?') to vulnerable affirmation (B010: 'I came to explain what my heart feels'). Same voice, but readiness recontextualized from impossible to conditionally possible through partner's demonstrated change."
+    },
+    "usage": {
+      "input_tokens": 572,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 358,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002362,
+    "request_id": "req_011Cg5w4BDtjAmN9QASjZwh2",
+    "response_sha256": "1fad5a1618e4b4703f816f0017c90787dae40246ac84e392f3b8407f1dfefc59",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S053:B006",
+      "S053:B010"
+    ],
+    "endpoint_coverage": 0.0,
+    "editorial_bridge_coverage": 0.25,
+    "exposure_utf8_bytes": 372,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S053:B010",
+          "S053:B006"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S053:B006",
+          "S053:B010"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "puesto_reply",
+    "song_id": "S053",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A hurt speaker says the partner returned too late and questions whether he is still available after being hurt.",
+        "support_ids": [
+          "S053:B006"
+        ]
+      },
+      "between": {
+        "reading": "The later passage shifts to a direct visit and a plea to set aside pride, framing the approach as an explanation of feelings rather than a new refusal.",
+        "support_ids": [
+          "S053:B010"
+        ]
+      },
+      "return": {
+        "reading": "The same speaker arrives to see the partner and explains the heart’s feelings again, now under a softer, reconciliation-seeking tone.",
+        "support_ids": [
+          "S053:B010"
+        ]
+      },
+      "counterreading": "The repeated readiness claim is still present, but it is qualified by the earlier hurt and the later appeal for forgiveness, so the meaning broadens rather than simply repeats."
+    },
+    "usage": {
+      "input_tokens": 494,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 667
+    },
+    "cost": 0.001149,
+    "request_id": "req_2e8ae46dc9104accab0a608621e91f4e",
+    "response_sha256": "bd51422448987c572593694c9737348ffe11f858c83f182fb9481aa245064eee",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S053:B006",
+      "S053:B010"
+    ],
+    "endpoint_coverage": 0.0,
+    "editorial_bridge_coverage": 0.25,
+    "exposure_utf8_bytes": 372,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S053:B010",
+          "S053:B006"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S053:B006",
+          "S053:B010"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "puesto_reply",
+    "song_id": "S053",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "voice_contrast",
+      "voice": "distinct",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Speaker claims readiness for commitment, regrets past deception, promises to stop partying.",
+        "support_ids": [
+          "S053:B002"
+        ]
+      },
+      "between": {
+        "reading": "Pronoun shifts from first-person singular to second-person singular; negation inverts the readiness claim.",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "Addressee is told they may leave parties; speaker is no longer ready for them.",
+        "support_ids": [
+          "S053:B012"
+        ]
+      },
+      "counterreading": "Both passages share identical regret and time-reversal wishes, suggesting one narrator's self-contradiction rather than two voices. Pronoun shift alone may signal role-play or direct address within one perspective."
+    },
+    "usage": {
+      "input_tokens": 541,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 488,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002981,
+    "request_id": "req_011Cg5w4T2traAAkuR2qPTwP",
+    "response_sha256": "5566d8661b10252fdd5ff6e6fa37ec0bdcc73c581711d75828a0617cf4390bf0",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S053:B002",
+      "S053:B012"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.25,
+    "exposure_utf8_bytes": 322,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S053:B010",
+          "S053:B006"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S053:B002",
+          "S053:B012"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "puesto_reply",
+    "song_id": "S053",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "voice_contrast",
+      "voice": "distinct",
+      "event": "actual",
+      "earlier": {
+        "reading": "speaker says they’re ready to stop partying and commit, apologizing for past lies",
+        "support_ids": [
+          "S053:B002"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "another speaker answers that she is free to party and not set on him",
+        "support_ids": [
+          "S053:B012"
+        ]
+      },
+      "counterreading": "The repeated readiness claim is answered with a negated counterpart from the other voice, so the motif shifts by speaker rather than staying unchanged."
+    },
+    "usage": {
+      "input_tokens": 481,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 120,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 601
+    },
+    "cost": 0.00090075,
+    "request_id": "req_c00e93af492c4bdfaa9f56e3bdcdc7d3",
+    "response_sha256": "debd2cdd24eb265828037daf66b7209b70599e3bc2df0dd83cb331294216c497",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S053:B002",
+      "S053:B012"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.25,
+    "exposure_utf8_bytes": 322,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S053:B010",
+          "S053:B006"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S053:B002",
+          "S053:B012"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "puesto_reply",
+    "song_id": "S053",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "distinct",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Speaker claims readiness to commit, having abandoned parties and pledging exclusive devotion.",
+        "support_ids": [
+          "S053:B002",
+          "S053:B003"
+        ]
+      },
+      "between": {
+        "reading": "Second voice emerges questioning the claim's credibility, citing past abandonment and immature behavior, negating the commitment's sufficiency.",
+        "support_ids": [
+          "S053:B006",
+          "S053:B007"
+        ]
+      },
+      "return": {
+        "reading": "Second voice inverts the motif: 'already not ready for you,' rejecting the original claim and its premise.",
+        "support_ids": [
+          "S053:B012"
+        ]
+      },
+      "counterreading": "The motif's return is not a stable repetition but a direct negation by an opposing voice. The first speaker's 'ready for you' (B002–B003, B008–B009) is answered by the second speaker's 'no longer ready for you' (B012), transforming the claim into its opposite. This is voice contrast, not the same narrator changing conviction. The second voice provides grounds for rejection—past lies, abandonment, immaturity—making the negation a reasoned recontextualization rather than mere disagreement. Ambiguity: whether the second voice's final statement represents a permanent stance or a conditional response to unmet conditions remains unresolved."
+    },
+    "usage": {
+      "input_tokens": 1272,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 367,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.003107,
+    "request_id": "req_011Cg5w4ZGTHQwoRQ6Szvabe",
+    "response_sha256": "08ba865558ff78c1e07c2412de60c07fb97ed4499e5f43aa58d753c0b7636c1f",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S053:B001",
+      "S053:B002",
+      "S053:B003",
+      "S053:B004",
+      "S053:B005",
+      "S053:B006",
+      "S053:B007",
+      "S053:B008",
+      "S053:B009",
+      "S053:B010",
+      "S053:B011",
+      "S053:B012",
+      "S053:B013"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 2042,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S053:B010",
+          "S053:B006"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S053:B001",
+          "S053:B002",
+          "S053:B003",
+          "S053:B004",
+          "S053:B005",
+          "S053:B006",
+          "S053:B007",
+          "S053:B008",
+          "S053:B009",
+          "S053:B010",
+          "S053:B011",
+          "S053:B012",
+          "S053:B013"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "puesto_reply",
+    "song_id": "S053",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "distinct",
+      "event": "actual",
+      "earlier": {
+        "reading": "One speaker repeatedly says they’ve quit partying and are committed to the partner.",
+        "support_ids": [
+          "S053:B002",
+          "S053:B003",
+          "S053:B004"
+        ]
+      },
+      "between": {
+        "reading": "The other side answers by rejecting that commitment and saying they are no longer available, while also mentioning regret and past deception.",
+        "support_ids": [
+          "S053:B011",
+          "S053:B012"
+        ]
+      },
+      "return": {
+        "reading": "The original commitment phrase returns again, but now as a renewed insistence after the refusal.",
+        "support_ids": [
+          "S053:B013"
+        ]
+      },
+      "counterreading": "The phrase may still be the same pledge, but the back-and-forth and the later negated reply make it function as a reply rather than a stable solo claim."
+    },
+    "usage": {
+      "input_tokens": 1052,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1222
+    },
+    "cost": 0.001554,
+    "request_id": "req_69dbd268ffe34263957d4e0113440984",
+    "response_sha256": "05362bb6338a5b6b1924d93c204c7e2373ad772039f83d0a06d448ce8e531f16",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S053:B001",
+      "S053:B002",
+      "S053:B003",
+      "S053:B004",
+      "S053:B005",
+      "S053:B006",
+      "S053:B007",
+      "S053:B008",
+      "S053:B009",
+      "S053:B010",
+      "S053:B011",
+      "S053:B012",
+      "S053:B013"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 2042,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S053:B010",
+          "S053:B006"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S053:B001",
+          "S053:B002",
+          "S053:B003",
+          "S053:B004",
+          "S053:B005",
+          "S053:B006",
+          "S053:B007",
+          "S053:B008",
+          "S053:B009",
+          "S053:B010",
+          "S053:B011",
+          "S053:B012",
+          "S053:B013"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "sanitarium_plea",
+    "song_id": "S034",
+    "policy": "dense_top2",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Speaker requests isolation while confined by fear of external world and internal psychological disturbance.",
+        "support_ids": [
+          "S034:B003"
+        ]
+      },
+      "between": {
+        "reading": "Others perceive the speaker's condition accurately but interpret confinement as protective rather than harmful.",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "return": {
+        "reading": "Same plea repeated, now framed as resistance to external judgment that misreads isolation as salvation.",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "counterreading": "The plea remains formally identical, but its meaning shifts from self-protective (fear of outside) to self-assertive (rejection of others' rescue narrative). The intervening passage introduces observers whose well-intentioned misreading recontextualizes the speaker's isolation from symptom to imposed condition."
+    },
+    "usage": {
+      "input_tokens": 506,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 493,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002971,
+    "request_id": "req_011Cg5w38ZrzWA8Ax3mgbbev",
+    "response_sha256": "626e65940af203798959659538d73f73d35e487dac5a642e716d84a35897c4a4",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S034:B003",
+      "S034:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 300,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S034:B005",
+          "S034:B003"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S034:B003",
+          "S034:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "sanitarium_plea",
+    "song_id": "S034",
+    "policy": "dense_top2",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "speaker asks to be left alone, tied to fear and inability to face the outside world",
+        "support_ids": [
+          "S034:B003"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "the plea returns as a defensive rejection of others’ help in a harsher, trapped situation",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "counterreading": "It could still be the same speaker, but the later line adds social conflict and a judgment about rescue, not just personal fear."
+    },
+    "usage": {
+      "input_tokens": 456,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 581
+    },
+    "cost": 0.0009045,
+    "request_id": "req_b9cb5ea1660a4dca97b28afceca3a53d",
+    "response_sha256": "3a741d0ce5eb059eb09ca43e337cc668dce3fe142f6654225b9287f220107556",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S034:B003",
+      "S034:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 300,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S034:B005",
+          "S034:B003"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "dense_top2",
+        "ids": [
+          "S034:B003",
+          "S034:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "sanitarium_plea",
+    "song_id": "S034",
+    "policy": "endpoints",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "Speaker requests isolation while confined by fear of external world and internal psychological disturbance.",
+        "support_ids": [
+          "S034:B003"
+        ]
+      },
+      "between": {
+        "reading": "Others perceive the speaker's condition accurately but interpret confinement as protective rather than harmful.",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "return": {
+        "reading": "Same plea repeated, now framed as resistance to external judgment that misreads isolation as salvation.",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "counterreading": "The plea remains formally identical, but its meaning shifts from self-protective (fear of outside) to self-assertive (rejection of others' rescue narrative). The intervening passage introduces observers whose well-intentioned misreading recontextualizes the speaker's isolation from symptom to imposed condition."
+    },
+    "usage": {
+      "input_tokens": 506,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 493,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002971,
+    "request_id": "req_011Cg5w38ZrzWA8Ax3mgbbev",
+    "response_sha256": "626e65940af203798959659538d73f73d35e487dac5a642e716d84a35897c4a4",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S034:B003",
+      "S034:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 300,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S034:B005",
+          "S034:B003"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S034:B003",
+          "S034:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "sanitarium_plea",
+    "song_id": "S034",
+    "policy": "endpoints",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "speaker asks to be left alone, tied to fear and inability to face the outside world",
+        "support_ids": [
+          "S034:B003"
+        ]
+      },
+      "between": {
+        "reading": "missing",
+        "support_ids": []
+      },
+      "return": {
+        "reading": "the plea returns as a defensive rejection of others’ help in a harsher, trapped situation",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "counterreading": "It could still be the same speaker, but the later line adds social conflict and a judgment about rescue, not just personal fear."
+    },
+    "usage": {
+      "input_tokens": 456,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 581
+    },
+    "cost": 0.0009045,
+    "request_id": "req_b9cb5ea1660a4dca97b28afceca3a53d",
+    "response_sha256": "3a741d0ce5eb059eb09ca43e337cc668dce3fe142f6654225b9287f220107556",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S034:B003",
+      "S034:B005"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 0.0,
+    "exposure_utf8_bytes": 300,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S034:B005",
+          "S034:B003"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "endpoints",
+        "ids": [
+          "S034:B003",
+          "S034:B005"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "sanitarium_plea",
+    "song_id": "S034",
+    "policy": "ordered_song",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "recontextualized",
+      "voice": "same",
+      "event": "hypothetical",
+      "earlier": {
+        "reading": "Plea to be left alone amid confinement, fear of external world, belief in imposed insanity.",
+        "support_ids": [
+          "S034:B003"
+        ]
+      },
+      "between": {
+        "reading": "Shift from passive victimhood to collective resistance; confinement reframed as shared oppression requiring action.",
+        "support_ids": [
+          "S034:B004",
+          "S034:B005"
+        ]
+      },
+      "return": {
+        "reading": "Plea repeated but now amid escalating violence and mutiny; isolation becomes gateway to destructive agency.",
+        "support_ids": [
+          "S034:B005",
+          "S034:B006"
+        ]
+      },
+      "counterreading": "The repeated plea may signal cyclical entrapment rather than evolution—speaker oscillates between submission and rage without resolving the core confinement, suggesting psychological instability rather than genuine recontextualization."
+    },
+    "usage": {
+      "input_tokens": 738,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 565,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.003563,
+    "request_id": "req_011Cg5w3X3EM4U771pcMwtos",
+    "response_sha256": "72bde74722234f1c48baa5d6ad1de73163bbb156588569b265b4234b69e23f11",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S034:B001",
+      "S034:B002",
+      "S034:B003",
+      "S034:B004",
+      "S034:B005",
+      "S034:B006",
+      "S034:B007"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1074,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S034:B005",
+          "S034:B003"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S034:B001",
+          "S034:B002",
+          "S034:B003",
+          "S034:B004",
+          "S034:B005",
+          "S034:B006",
+          "S034:B007"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "anthropic"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  {
+    "case_id": "sanitarium_plea",
+    "song_id": "S034",
+    "policy": "ordered_song",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "stable",
+      "voice": "same",
+      "event": "actual",
+      "earlier": {
+        "reading": "A captive speaker asks to be left alone and says confinement and fear are making them angry.",
+        "support_ids": [
+          "S034:B003"
+        ]
+      },
+      "between": {
+        "reading": "Others justify restraint as treatment and say they cannot stay confined forever, but the plea returns unchanged.",
+        "support_ids": [
+          "S034:B004",
+          "S034:B005"
+        ]
+      },
+      "return": {
+        "reading": "The same speaker repeats the request to be left alone, now framed by fear of continuing life.",
+        "support_ids": [
+          "S034:B005"
+        ]
+      },
+      "counterreading": "The phrase could seem slightly reframed by the added fear of living on, but the core request and confinement context stay the same."
+    },
+    "usage": {
+      "input_tokens": 670,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 148,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 818
+    },
+    "cost": 0.0011685,
+    "request_id": "req_15e7c1cff84c4d4f96539d470753207a",
+    "response_sha256": "529de0940d0e80eeb3d50636c6580a7ae542c0549e740a461aa61e6ad6fca17b",
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "publication_redacted_fields": [],
+    "exposure_ids": [
+      "S034:B001",
+      "S034:B002",
+      "S034:B003",
+      "S034:B004",
+      "S034:B005",
+      "S034:B006",
+      "S034:B007"
+    ],
+    "endpoint_coverage": 1.0,
+    "editorial_bridge_coverage": 1.0,
+    "exposure_utf8_bytes": 1074,
+    "trace": [
+      {
+        "node": "retrieve_dense_candidates",
+        "ids": [
+          "S034:B005",
+          "S034:B003"
+        ]
+      },
+      {
+        "node": "apply_evidence_policy",
+        "policy": "ordered_song",
+        "ids": [
+          "S034:B001",
+          "S034:B002",
+          "S034:B003",
+          "S034:B004",
+          "S034:B005",
+          "S034:B006",
+          "S034:B007"
+        ]
+      },
+      {
+        "node": "interpret",
+        "provider": "openai"
+      },
+      {
+        "node": "check_schema_and_addresses",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  }
+]

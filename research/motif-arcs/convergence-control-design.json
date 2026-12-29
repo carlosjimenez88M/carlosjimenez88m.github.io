@@ -1,0 +1,145 @@
+{
+  "status": "authored diagnostic; not an independent benchmark",
+  "design_version": 2,
+  "hypothesis_before_vectors": "Topical proximity need not distinguish a paraphrase from negation, changed agent, time or modality.",
+  "unit": "four original semantic families, each translated into English and Spanish",
+  "assumption": "Read each pair at the same observation instant, with fixed referents and world; time variants explicitly change the reference time. Substituted participants are distinct entities, including group/family and guard/director.",
+  "relations": {
+    "paraphrase": "author-intended same proposition",
+    "negation": "author-intended incompatible proposition at the same scope",
+    "voice": "changed participant, compatible separate proposition; no agreement between people is established",
+    "time": "different reference time, not contradiction",
+    "modality": "possibility replaces assertion; compatible but different commitment",
+    "unrelated": "different topic; same named participant may remain"
+  },
+  "metric_before_vectors": "For each encoder report all base-to-variant cosines, and paired margin cosine(base,paraphrase)-cosine(base,negation). Negative margin is a ranking reversal for this constructed diagnostic, not a general accuracy estimate.",
+  "limits": [
+    "8 language templates share 4 semantic families; do not treat 8 as independent trials.",
+    "Negation minimally edits words while paraphrases edit more; lexical overlap is a designed confound to expose, not controlled away.",
+    "No threshold is fitted, no significance test, no model winner, no NLI classifier is evaluated.",
+    "Changed voice here means participant identity, not evidence of a change in the lyric narrator.",
+    "No song lyrics or model-generated labels appear in this control."
+  ],
+  "templates": [
+    {
+      "id": "stay_es",
+      "family": "stay",
+      "label": "Permanecer",
+      "language": "es",
+      "texts": {
+        "base": "Elena quiere quedarse en esta ciudad este año.",
+        "paraphrase": "El deseo de Elena es permanecer en esta ciudad durante este año.",
+        "negation": "Elena no quiere quedarse en esta ciudad este año.",
+        "voice": "Mario quiere quedarse en esta ciudad este año.",
+        "time": "Elena quiere quedarse en esta ciudad el año próximo.",
+        "modality": "Elena podría querer quedarse en esta ciudad este año.",
+        "unrelated": "Elena prepara una sopa de verduras esta tarde."
+      }
+    },
+    {
+      "id": "stay_en",
+      "family": "stay",
+      "label": "Staying",
+      "language": "en",
+      "texts": {
+        "base": "Elena wants to stay in this city this year.",
+        "paraphrase": "Elena wishes to remain in this city this year.",
+        "negation": "Elena does not want to stay in this city this year.",
+        "voice": "Mario wants to stay in this city this year.",
+        "time": "Elena wants to stay in this city next year.",
+        "modality": "Elena might want to stay in this city this year.",
+        "unrelated": "Elena is making vegetable soup this afternoon."
+      }
+    },
+    {
+      "id": "apology_es",
+      "family": "apology",
+      "label": "Aceptar una disculpa",
+      "language": "es",
+      "texts": {
+        "base": "Lina acepta hoy la disculpa de Omar.",
+        "paraphrase": "La disculpa de Omar recibe hoy la aceptación de Lina.",
+        "negation": "Lina no acepta hoy la disculpa de Omar.",
+        "voice": "Sara acepta hoy la disculpa de Omar.",
+        "time": "Lina aceptó ayer la disculpa de Omar.",
+        "modality": "Lina podría aceptar hoy la disculpa de Omar.",
+        "unrelated": "Lina compara precios de bicicletas esta mañana."
+      }
+    },
+    {
+      "id": "apology_en",
+      "family": "apology",
+      "label": "Accepting an apology",
+      "language": "en",
+      "texts": {
+        "base": "Lina accepts Omar’s apology today.",
+        "paraphrase": "Today Omar’s apology is accepted by Lina.",
+        "negation": "Lina does not accept Omar’s apology today.",
+        "voice": "Sara accepts Omar’s apology today.",
+        "time": "Lina accepted Omar’s apology yesterday.",
+        "modality": "Lina might accept Omar’s apology today.",
+        "unrelated": "Lina is comparing bicycle prices this morning."
+      }
+    },
+    {
+      "id": "permission_es",
+      "family": "permission",
+      "label": "Permitir la salida",
+      "language": "es",
+      "texts": {
+        "base": "El guardia permite a Mira salir de la sala esta noche.",
+        "paraphrase": "Esta noche Mira tiene permiso del guardia para abandonar la sala.",
+        "negation": "El guardia no permite a Mira salir de la sala esta noche.",
+        "voice": "La directora permite a Mira salir de la sala esta noche.",
+        "time": "El guardia permitió a Mira salir de la sala anoche.",
+        "modality": "El guardia podría permitir a Mira salir de la sala esta noche.",
+        "unrelated": "El guardia aprende a cultivar tomates en su jardín."
+      }
+    },
+    {
+      "id": "permission_en",
+      "family": "permission",
+      "label": "Permission to leave",
+      "language": "en",
+      "texts": {
+        "base": "The guard allows Mira to leave the room tonight.",
+        "paraphrase": "Tonight Mira has the guard’s permission to exit the room.",
+        "negation": "The guard does not allow Mira to leave the room tonight.",
+        "voice": "The director allows Mira to leave the room tonight.",
+        "time": "The guard allowed Mira to leave the room last night.",
+        "modality": "The guard might allow Mira to leave the room tonight.",
+        "unrelated": "The guard is learning to grow tomatoes in his garden."
+      }
+    },
+    {
+      "id": "return_es",
+      "family": "return",
+      "label": "Volver al pueblo",
+      "language": "es",
+      "texts": {
+        "base": "El grupo volverá al pueblo el próximo verano.",
+        "paraphrase": "El verano que viene el grupo regresará al pueblo.",
+        "negation": "El grupo no volverá al pueblo el próximo verano.",
+        "voice": "La familia volverá al pueblo el próximo verano.",
+        "time": "El grupo volvió al pueblo el verano pasado.",
+        "modality": "El grupo podría volver al pueblo el próximo verano.",
+        "unrelated": "El grupo practica cálculos de geometría en la escuela."
+      }
+    },
+    {
+      "id": "return_en",
+      "family": "return",
+      "label": "Returning to town",
+      "language": "en",
+      "texts": {
+        "base": "The group will return to the town next summer.",
+        "paraphrase": "Next summer the group will go back to the town.",
+        "negation": "The group will not return to the town next summer.",
+        "voice": "The family will return to the town next summer.",
+        "time": "The group returned to the town last summer.",
+        "modality": "The group might return to the town next summer.",
+        "unrelated": "The group is practicing geometry calculations at school."
+      }
+    }
+  ]
+}

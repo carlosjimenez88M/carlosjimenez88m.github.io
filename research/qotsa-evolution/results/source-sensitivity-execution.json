@@ -1,0 +1,19 @@
+{
+  "alternative_songs": 86,
+  "total_song_rows": 88,
+  "same_source_for_two_songs": [
+    "Q2000T08",
+    "Q2002T07"
+  ],
+  "warning": "Alternative hosting is not an independently verified transcript; some adds radio interstices.",
+  "budget": {
+    "ceiling_usd": 5.0,
+    "accounted_usd": 1.06789045,
+    "unsettled_reserved_usd": 0,
+    "requests": 225,
+    "successful": 224,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

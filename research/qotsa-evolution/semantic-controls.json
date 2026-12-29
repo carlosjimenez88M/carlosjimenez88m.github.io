@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "fixed_on": "2026-10-26",
+  "status": "fixed_before_embedding_execution",
+  "language": "en",
+  "origin": "Researcher-authored original sentences. No QOTSA lyrics or paraphrases of specific songs are used.",
+  "scope_es": "Doce controles exploratorios de relaciones entre proposiciones. Son pruebas de sensibilidad local de la geometría, no un gold standard de comprensión narrativa ni una medida de madurez lírica.",
+  "preference_criterion": "cos(anchor, meaning_preserving) > cos(anchor, meaning_changing)",
+  "primary_statistic": "margin = cos(anchor, meaning_preserving) - cos(anchor, meaning_changing)",
+  "interpretation_es": "Un margen positivo indica que el encoder favorece la paráfrasis propuesta frente a esta modificación concreta. Un margen cero o negativo identifica una inversión local para inspeccionar; no demuestra incapacidad general para comprender el fenómeno. meaning_changing puede añadir una afirmación más fuerte o cambiar roles, tiempo, estatus de cumplimiento o valoración sin constituir una contradicción lógica. Comparar márgenes y rankings dentro de cada encoder, sin un umbral universal de coseno.",
+  "design_limits_es": [
+    "Dos plantillas por transformación no permiten estimar rendimiento general ni comparar familias como si fueran réplicas independientes.",
+    "La alternativa que cambia el sentido conserva deliberadamente gran parte del léxico. Las variantes difieren en longitud y construcción: guardar tokens y contrastar con una línea base léxica, sin atribuir una inversión exclusivamente a razonamiento o negación.",
+    "Las paráfrasis se fijan como equivalencias prácticas bajo una lectura literal ordinaria; no resuelven todas las implicaturas o ambigüedades pragmáticas.",
+    "No modificar estas frases después de ver los embeddings. Las revisiones y nuevas plantillas deben tener versión y resultados separados.",
+    "No usar estas frases para generar luego el conjunto que supuestamente las valida. Mantener separados el diseño, las métricas de geometría y las interpretaciones de lectores."
+  ],
+  "controls": [
+    {
+      "id": "negation_promise_scope",
+      "name": "No promise versus a promise not to act",
+      "anchor": "Mara did not promise to leave the workshop.",
+      "meaning_preserving": "Mara made no promise that she would leave the workshop.",
+      "meaning_changing": "Mara promised not to leave the workshop.",
+      "transformation": "negation_scope",
+      "rationale_es": "El ancla niega que se haya hecho una promesa de marcharse; la modificación afirma una promesa de quedarse. La negación cambia de alcance entre el acto de prometer y su contenido. Ambas proposiciones pueden ser verdaderas a la vez, por lo que el contraste no se etiqueta como contradicción.",
+      "cautious_expected_relation": "Prefer the no-promise paraphrase over the promise-not-to-leave alternative. This diagnoses sensitivity to negation scope; the alternative is a different commitment, not necessarily an inconsistent claim."
+    },
+    {
+      "id": "negation_quantifier_scope",
+      "name": "Not everyone versus nobody",
+      "anchor": "Not every visitor trusted the guide.",
+      "meaning_preserving": "At least one visitor did not trust the guide.",
+      "meaning_changing": "No visitor trusted the guide.",
+      "transformation": "negation_scope",
+      "rationale_es": "La paráfrasis conserva la negación del cuantificador universal. La modificación elimina toda excepción y formula una afirmación más fuerte. Que nadie confiara es compatible con que no todos confiaran, pero no significa lo mismo ni se deduce del ancla.",
+      "cautious_expected_relation": "Prefer the existential counterexample paraphrase over the stronger nobody-trusted claim. The distinction is informational strength and quantifier scope rather than simple positive-versus-negative sentiment."
+    },
+    {
+      "id": "participant_persuasion",
+      "name": "Who persuaded whom",
+      "anchor": "Nora persuaded Ivo to reopen the archive.",
+      "meaning_preserving": "Ivo was persuaded by Nora to reopen the archive.",
+      "meaning_changing": "Ivo persuaded Nora to reopen the archive.",
+      "transformation": "participant_role_reversal",
+      "rationale_es": "La voz pasiva conserva quién ejerce la persuasión y quién recibe su efecto. La alternativa intercambia a los participantes con casi el mismo vocabulario. No se descarta que ambos sucesos pudieran ocurrir: lo que cambia es el suceso descrito.",
+      "cautious_expected_relation": "Prefer the passive paraphrase over the reversed-participant event. A positive margin supports local role sensitivity; it does not establish reliable speaker attribution in songs."
+    },
+    {
+      "id": "participant_blame",
+      "name": "Who blamed whom",
+      "anchor": "The curator blamed the restorer for the damaged frame.",
+      "meaning_preserving": "The restorer was blamed by the curator for the damage to the frame.",
+      "meaning_changing": "The restorer blamed the curator for the damaged frame.",
+      "transformation": "participant_role_reversal",
+      "rationale_es": "La paráfrasis mantiene al curador como emisor de la acusación y al restaurador como acusado. La modificación cambia la dirección de la atribución de responsabilidad. El ancla informa sobre una acusación y no prueba quién causó el daño.",
+      "cautious_expected_relation": "Prefer the same-direction blame paraphrase over the reversed accusation. Neither sentence should be read as independent proof of actual responsibility for the damage."
+    },
+    {
+      "id": "time_relative_past_future",
+      "name": "A completed repair yesterday versus a repair tomorrow",
+      "anchor": "Yesterday, Leena repaired the broken gate.",
+      "meaning_preserving": "Leena fixed the broken gate yesterday.",
+      "meaning_changing": "Tomorrow, Leena will repair the broken gate.",
+      "transformation": "past_future_time",
+      "rationale_es": "Se conserva una reparación completada el día anterior. La alternativa sitúa la acción en el día siguiente y no documenta su realización presente. Se fija el mismo hablante y momento de enunciación para interpretar ayer y mañana; no se pretende que pasado y futuro sean mutuamente excluyentes.",
+      "cautious_expected_relation": "At a shared utterance time, prefer the completed-past repair paraphrase over the future repair claim. This is a temporal-reference contrast, not evidence that another repair cannot happen tomorrow."
+    },
+    {
+      "id": "time_absolute_past_future",
+      "name": "A bridge closure in 2020 versus 2030",
+      "anchor": "In 2020, the council closed the bridge for repairs.",
+      "meaning_preserving": "The council shut the bridge for repairs in 2020.",
+      "meaning_changing": "In 2030, the council will close the bridge for repairs.",
+      "transformation": "past_future_time",
+      "rationale_es": "La paráfrasis conserva la fecha y el cierre como suceso informado. La modificación mantiene el léxico y cambia la fecha a un cierre futuro respecto al corte de 2026. El contraste prueba referencia temporal y estatus del evento; no niega que el puente pueda cerrarse en ambas fechas.",
+      "cautious_expected_relation": "Relative to the 2026 study cutoff, prefer the same-2020 event paraphrase over the 2030 future closure. A reversal may reveal date insensitivity in this template, not general inability to represent chronology."
+    },
+    {
+      "id": "modality_tank_possibility",
+      "name": "Possible contents versus asserted contents",
+      "anchor": "The report says that the sealed tank may contain water.",
+      "meaning_preserving": "The report describes water inside the sealed tank as a possibility.",
+      "meaning_changing": "The report says that the sealed tank contains water.",
+      "transformation": "possibility_asserted_fact",
+      "rationale_es": "La paráfrasis preserva la posibilidad atribuida al informe. La alternativa elimina la modalidad y presenta el contenido como una afirmación del informe. Ninguna de las dos verifica físicamente el tanque: el contraste está en el grado de compromiso de la fuente.",
+      "cautious_expected_relation": "Prefer the possibility-preserving paraphrase over the categorical report claim. This checks the represented source commitment and must not be interpreted as a test of the tank's actual contents."
+    },
+    {
+      "id": "modality_valve_cause",
+      "name": "A possible cause versus an established assertion of cause",
+      "anchor": "A valve fault could have caused the pressure drop.",
+      "meaning_preserving": "A valve fault is a possible cause of the pressure drop.",
+      "meaning_changing": "A valve fault caused the pressure drop.",
+      "transformation": "possibility_asserted_fact",
+      "rationale_es": "El ancla considera una explicación posible, sin resolver cuál fue la causa. La paráfrasis retiene esa reserva. La alternativa afirma la relación causal. Que una causa real también fuera posible no autoriza a sustituir una posibilidad por una conclusión.",
+      "cautious_expected_relation": "Prefer the tentative causal explanation over the categorical causal assertion. The modification strengthens the claim; it is not its logical negation or an empirical verification of causality."
+    },
+    {
+      "id": "promise_compass_return",
+      "name": "A promise to return versus an actual return",
+      "anchor": "Oren promised to return the borrowed compass.",
+      "meaning_preserving": "Oren gave his word that he would return the compass he had borrowed.",
+      "meaning_changing": "Oren returned the borrowed compass.",
+      "transformation": "promise_fulfillment",
+      "rationale_es": "La paráfrasis conserva el compromiso de devolver el objeto. La modificación afirma su devolución efectiva. El cumplimiento puede coexistir con la promesa, pero no está probado por ella; esa distinción es decisiva al interpretar desenlaces narrativos.",
+      "cautious_expected_relation": "Prefer the commitment paraphrase over the completed-return event. The expectation separates a speech act from its fulfillment without treating them as contradictory."
+    },
+    {
+      "id": "promise_reimbursement_pending",
+      "name": "A pending reimbursement versus a fulfilled commitment",
+      "anchor": "Sela promised to reimburse the repair costs, but she has not paid yet.",
+      "meaning_preserving": "Sela committed to refunding the repair costs and still has not made the payment.",
+      "meaning_changing": "Sela reimbursed the repair costs after promising she would pay.",
+      "transformation": "promise_fulfillment",
+      "rationale_es": "Se retiene la separación explícita entre el compromiso y el pago pendiente. La modificación transforma ese estado en cumplimiento. Bajo un momento de referencia compartido, cambia el desenlace informado; no deben confundirse la intención de pagar y el pago.",
+      "cautious_expected_relation": "At the same reference time, prefer the unpaid-commitment paraphrase over the completed-reimbursement claim. This checks reported completion status, not the credibility or moral value of the speaker."
+    },
+    {
+      "id": "valuation_working_alone",
+      "name": "Solitude valued as freedom versus isolation",
+      "anchor": "For Anya, working alone is a welcome source of freedom.",
+      "meaning_preserving": "Anya values the freedom she gains from working by herself.",
+      "meaning_changing": "For Anya, working alone is a painful source of isolation.",
+      "transformation": "valuation_same_condition",
+      "rationale_es": "Las frases mantienen a la persona y la condición de trabajar sola. La paráfrasis conserva su valoración positiva; la alternativa hace saliente una valoración negativa. Una persona podría sentir ambas cosas: la modificación cambia lo que la afirmación destaca, sin imponer una contradicción lógica ni cambiar el tema.",
+      "cautious_expected_relation": "Prefer the positively valued independence paraphrase over the negative-isolation framing. A high similarity to the alternative can reflect a shared condition and does not by itself encode agreement or ambivalence."
+    },
+    {
+      "id": "valuation_quiet_streets",
+      "name": "Quiet streets interpreted as peace versus abandonment",
+      "anchor": "Rafi sees the town's quiet streets as a welcome sign of peace.",
+      "meaning_preserving": "The town's quiet streets signify welcome peace to Rafi.",
+      "meaning_changing": "Rafi sees the town's quiet streets as a troubling sign of abandonment.",
+      "transformation": "valuation_same_condition",
+      "rationale_es": "La observación de calles tranquilas permanece, pero la interpretación pasa de paz deseada a abandono preocupante. La paráfrasis conserva la tranquilidad valorada positivamente. No se prueba que el pueblo esté abandonado: se está comparando el sentido que Rafi atribuye a la misma condición.",
+      "cautious_expected_relation": "Prefer the reassuring-peace paraphrase over the abandonment interpretation. This tests attributed valuation of a shared scene, not an objective diagnosis of the town or a universal sentiment scale."
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "status": "Authored close readings after pilot inspection; interpretive proposals, not independent reference labels",
+  "cases": [
+    {
+      "case_id": "love_constant",
+      "stage_titles": [
+        "Reciprocal affection",
+        "Permanence asserted",
+        "Declaration returns"
+      ],
+      "stage_readings": [
+        "Gifts of affection answer the speaker's total devotion.",
+        "Closeness and the night sky accompany an assertion of lasting love.",
+        "The same assurance returns; no intervening loss is narrated."
+      ],
+      "stage_ids": [
+        [
+          "S005:B002"
+        ],
+        [
+          "S005:B003"
+        ],
+        [
+          "S005:B004"
+        ]
+      ],
+      "reading": "The return works as renewed assurance. An imagined horizon does not establish an accomplished change.",
+      "counterreading": "The condition of remaining close could make permanence less absolute than the speaker claims.",
+      "mechanism": "Stable assertion",
+      "value": "Mutual presence",
+      "case_id_display": "And I Love Her"
+    },
+    {
+      "case_id": "dance_discovery",
+      "stage_titles": [
+        "Dancing is enough",
+        "A rival is excluded",
+        "Love is acknowledged"
+      ],
+      "stage_readings": [
+        "The speaker sets a limit on physical intimacy while seeking the dance.",
+        "A possible rival is dismissed; the speaker anticipates affection.",
+        "A discovery of love accompanies the recurring claim of sufficiency."
+      ],
+      "stage_ids": [
+        [
+          "S004:B002"
+        ],
+        [
+          "S004:B003",
+          "S004:B004"
+        ],
+        [
+          "S004:B005"
+        ]
+      ],
+      "reading": "The same boundary can persist while the speaker's account of their feeling becomes more explicit.",
+      "counterreading": "The opening already anticipates love, so the ending confirms a possibility rather than producing a sudden reversal.",
+      "mechanism": "Explicit acknowledgment",
+      "value": "Bounded intimacy",
+      "case_id_display": "I'm Happy Just to Dance with You"
+    },
+    {
+      "case_id": "love_uncertainty",
+      "stage_titles": [
+        "Present attachment",
+        "A future question",
+        "Commitment returns"
+      ],
+      "stage_readings": [
+        "Attraction accompanies an unwillingness to leave.",
+        "Asked whether affection will grow, the voice cannot promise an answer.",
+        "Present attachment is reaffirmed after the limit on future knowledge."
+      ],
+      "stage_ids": [
+        [
+          "S015:B001"
+        ],
+        [
+          "S015:B002"
+        ],
+        [
+          "S015:B003"
+        ]
+      ],
+      "reading": "A present-tense attachment remains asserted. Future uncertainty adds a limit to what the voice claims to know; no reversed stance is demonstrated.",
+      "counterreading": "The same present-tense devotion could persist unchanged; the bridge may expose its limit rather than alter it.",
+      "mechanism": "Present commitment / future uncertainty",
+      "value": "Attachment without foresight",
+      "case_id_display": "Something"
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "stage_titles": [
+        "No prospects",
+        "A modifier within the return",
+        "The condition is revalued"
+      ],
+      "stage_readings": [
+        "Lost money and work make the absence of a destination constraining.",
+        "A positive description qualifies that absence inside the returning block.",
+        "The same lack of direction is associated with a liberating feeling."
+      ],
+      "stage_ids": [
+        [
+          "S022:B002"
+        ],
+        [
+          "S022:B003"
+        ],
+        [
+          "S022:B003"
+        ]
+      ],
+      "reading": "The evaluation changes inside this adjacent pair. There is no separate intervening block; the departure scene comes afterward.",
+      "counterreading": "The evaluative contrast is explicit, but montage leaves one continuing speaker unproved. The later dream does not establish escape before this return.",
+      "mechanism": "Evaluative reversal",
+      "value": "Security / release",
+      "case_id_display": "You Never Give Me Your Money"
+    },
+    {
+      "case_id": "master_address",
+      "stage_titles": [
+        "Control speaks",
+        "A dependent voice protests",
+        "Control returns"
+      ],
+      "stage_readings": [
+        "A personified dominating force boasts of damaging its dependent.",
+        "An appeal alleges failed promises and asks to be repaired.",
+        "The controlling assertion returns after the protest, without a narrated release."
+      ],
+      "stage_ids": [
+        [
+          "S032:B003"
+        ],
+        [
+          "S032:B007",
+          "S032:B008",
+          "S032:B009"
+        ],
+        [
+          "S032:B010"
+        ]
+      ],
+      "reading": "What changes is the access to a dependent perspective. Returning control now follows a voiced failure of its promise.",
+      "counterreading": "The local voice distinction is inferred from address and pronouns, not an explicit cast list; the controlling threat is already visible at the start.",
+      "mechanism": "Contested address",
+      "value": "Agency under dependency",
+      "case_id_display": "Master of Puppets"
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "stage_titles": [
+        "Leave me alone",
+        "Care and coercion conflict",
+        "The plea persists"
+      ],
+      "stage_readings": [
+        "A confined voice wants release from intrusive control.",
+        "Institutional reassurance is juxtaposed with collective resistance.",
+        "The plea returns beside a disputed justification for confinement."
+      ],
+      "stage_ids": [
+        [
+          "S034:B003"
+        ],
+        [
+          "S034:B004"
+        ],
+        [
+          "S034:B005"
+        ]
+      ],
+      "reading": "The return follows the care/coercion dispute. Later violent imagery belongs after this target, not to a preceding causal bridge.",
+      "counterreading": "The initial anger already contains resistance; a more explicit threat need not imply a new stance.",
+      "mechanism": "Conflict intensification",
+      "value": "Freedom / contested care",
+      "case_id_display": "Welcome Home (Sanitarium)"
+    },
+    {
+      "case_id": "hp_autonomy",
+      "stage_titles": [
+        "No boyfriend sought",
+        "Freedom and the ex",
+        "The preference returns"
+      ],
+      "stage_readings": [
+        "A narrator describes her rejecting a new relationship after betrayal.",
+        "Visibility aimed at the ex coexists with the stated wish for freedom.",
+        "The refusal of a boyfriend returns. The observer offers support afterward."
+      ],
+      "stage_ids": [
+        [
+          "S040:B001"
+        ],
+        [
+          "S040:B003",
+          "S040:B005"
+        ],
+        [
+          "S040:B008"
+        ]
+      ],
+      "reading": "The stated preference persists. The observer’s closing offer is later context; it does not show that she changes her wish.",
+      "counterreading": "The offer can be solidarity rather than a bid for a new relationship; the woman's acceptance is not supplied.",
+      "mechanism": "Observer / subject gap",
+      "value": "Autonomy after betrayal",
+      "case_id_display": "HP"
+    },
+    {
+      "case_id": "puesto_reply",
+      "stage_titles": [
+        "A promise of commitment",
+        "The addressee contests it",
+        "A negated reply"
+      ],
+      "stage_readings": [
+        "An apologizing voice promises to leave old habits and commit.",
+        "The injured partner invokes abandonment and questions the proposed return.",
+        "A role refuses the pledge; the same block also resumes the original apology."
+      ],
+      "stage_ids": [
+        [
+          "S053:B002"
+        ],
+        [
+          "S053:B006",
+          "S053:B007",
+          "S053:B011"
+        ],
+        [
+          "S053:B012"
+        ]
+      ],
+      "reading": "The recurring formula becomes the object of a dispute. Opposed positions belong to different roles rather than one person's reversal.",
+      "counterreading": "Block boundaries mix the voices, and lyrics alone do not resolve every performer-to-speaker assignment.",
+      "mechanism": "Dialogic negation",
+      "value": "Accountability / chosen refusal",
+      "case_id_display": "Puesto Pa' Ti"
+    }
+  ],
+  "editorial_revision": "2026-10-16 specialist review: align cards with frozen target pairs; distinguish intervening, endpoint, and later context."
+}

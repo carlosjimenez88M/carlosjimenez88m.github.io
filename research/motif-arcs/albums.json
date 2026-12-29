@@ -1,0 +1,481 @@
+[
+  {
+    "id": "beatles1964",
+    "title": "A Hard Day's Night",
+    "artist": "The Beatles",
+    "year": 1964,
+    "release_date": "1964-07-10",
+    "language": "en",
+    "version": "Original UK studio album, 13 tracks; excludes US orchestral soundtrack edition",
+    "sources": [
+      "https://www.thebeatles.com/hard-days-night-0",
+      "https://www.thebeatles.com/ill-be-back"
+    ],
+    "tracks": [
+      {
+        "song_id": "S001",
+        "position": 1,
+        "side": "A",
+        "title": "A Hard Day's Night",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S002",
+        "position": 2,
+        "side": "A",
+        "title": "I Should Have Known Better",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S003",
+        "position": 3,
+        "side": "A",
+        "title": "If I Fell",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S004",
+        "position": 4,
+        "side": "A",
+        "title": "I'm Happy Just to Dance with You",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S005",
+        "position": 5,
+        "side": "A",
+        "title": "And I Love Her",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S006",
+        "position": 6,
+        "side": "A",
+        "title": "Tell Me Why",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S007",
+        "position": 7,
+        "side": "A",
+        "title": "Can't Buy Me Love",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S008",
+        "position": 8,
+        "side": "B",
+        "title": "Any Time at All",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S009",
+        "position": 9,
+        "side": "B",
+        "title": "I'll Cry Instead",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S010",
+        "position": 10,
+        "side": "B",
+        "title": "Things We Said Today",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S011",
+        "position": 11,
+        "side": "B",
+        "title": "When I Get Home",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S012",
+        "position": 12,
+        "side": "B",
+        "title": "You Can't Do That",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S013",
+        "position": 13,
+        "side": "B",
+        "title": "I'll Be Back",
+        "is_instrumental": false
+      }
+    ]
+  },
+  {
+    "id": "beatles1969",
+    "title": "Abbey Road",
+    "artist": "The Beatles",
+    "year": 1969,
+    "release_date": "1969-09-26",
+    "language": "en",
+    "version": "Original UK studio album, 17 tracks including Her Majesty; no anniversary bonus tracks",
+    "sources": [
+      "https://www.thebeatles.com/abbey-road",
+      "https://www.thebeatles.com/come-together"
+    ],
+    "tracks": [
+      {
+        "song_id": "S014",
+        "position": 1,
+        "side": "A",
+        "title": "Come Together",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S015",
+        "position": 2,
+        "side": "A",
+        "title": "Something",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S016",
+        "position": 3,
+        "side": "A",
+        "title": "Maxwell's Silver Hammer",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S017",
+        "position": 4,
+        "side": "A",
+        "title": "Oh! Darling",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S018",
+        "position": 5,
+        "side": "A",
+        "title": "Octopus's Garden",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S019",
+        "position": 6,
+        "side": "A",
+        "title": "I Want You (She's So Heavy)",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S020",
+        "position": 7,
+        "side": "B",
+        "title": "Here Comes the Sun",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S021",
+        "position": 8,
+        "side": "B",
+        "title": "Because",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S022",
+        "position": 9,
+        "side": "B",
+        "title": "You Never Give Me Your Money",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S023",
+        "position": 10,
+        "side": "B",
+        "title": "Sun King",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S024",
+        "position": 11,
+        "side": "B",
+        "title": "Mean Mr. Mustard",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S025",
+        "position": 12,
+        "side": "B",
+        "title": "Polythene Pam",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S026",
+        "position": 13,
+        "side": "B",
+        "title": "She Came In Through the Bathroom Window",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S027",
+        "position": 14,
+        "side": "B",
+        "title": "Golden Slumbers",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S028",
+        "position": 15,
+        "side": "B",
+        "title": "Carry That Weight",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S029",
+        "position": 16,
+        "side": "B",
+        "title": "The End",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S030",
+        "position": 17,
+        "side": "B",
+        "title": "Her Majesty",
+        "is_instrumental": false
+      }
+    ]
+  },
+  {
+    "id": "metallica1986",
+    "title": "Master of Puppets",
+    "artist": "Metallica",
+    "year": 1986,
+    "release_date": "1986-03-03",
+    "language": "en",
+    "version": "Original studio album, 8 tracks; side division corroborated by official remastered vinyl track list",
+    "sources": [
+      "https://www.metallica.com/releases/albums/master-of-puppets-album.html",
+      "https://www.metallica.com/news/2017-08-29-obey-your-remaster.html",
+      "https://www.metallica.com/songs/orion.html",
+      "https://www.metallica.com/releases/?srule=old-to-new"
+    ],
+    "tracks": [
+      {
+        "song_id": "S031",
+        "position": 1,
+        "side": "A",
+        "title": "Battery",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S032",
+        "position": 2,
+        "side": "A",
+        "title": "Master of Puppets",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S033",
+        "position": 3,
+        "side": "A",
+        "title": "The Thing That Should Not Be",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S034",
+        "position": 4,
+        "side": "A",
+        "title": "Welcome Home (Sanitarium)",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S035",
+        "position": 5,
+        "side": "B",
+        "title": "Disposable Heroes",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S036",
+        "position": 6,
+        "side": "B",
+        "title": "Leper Messiah",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S037",
+        "position": 7,
+        "side": "B",
+        "title": "Orion",
+        "is_instrumental": true
+      },
+      {
+        "song_id": "S038",
+        "position": 8,
+        "side": "B",
+        "title": "Damage, Inc.",
+        "is_instrumental": false
+      }
+    ]
+  },
+  {
+    "id": "maluma2019",
+    "title": "11:11",
+    "artist": "Maluma",
+    "year": 2019,
+    "release_date": "2019-05-17",
+    "language": "es",
+    "version": "Original 16-track digital studio album; featured artists preserved in metadata; no verified LP side division",
+    "sources": [
+      "https://music.apple.com/us/album/11-11/1461912465",
+      "https://www.sonymusic.com.mx/artist/maluma/"
+    ],
+    "tracks": [
+      {
+        "song_id": "S039",
+        "position": 1,
+        "side": null,
+        "title": "11 PM",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S040",
+        "position": 2,
+        "side": null,
+        "title": "HP",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S041",
+        "position": 3,
+        "side": null,
+        "title": "No Se Me Quita",
+        "featured_artists": [
+          "Ricky Martin"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S042",
+        "position": 4,
+        "side": null,
+        "title": "Dispuesto",
+        "featured_artists": [
+          "Ozuna"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S043",
+        "position": 5,
+        "side": null,
+        "title": "No Puedo Olvidarte",
+        "featured_artists": [
+          "Nicky Jam"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S044",
+        "position": 6,
+        "side": null,
+        "title": "Me Enamoré de Ti",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S045",
+        "position": 7,
+        "side": null,
+        "title": "Extrañándote",
+        "featured_artists": [
+          "Zion & Lennox"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S046",
+        "position": 8,
+        "side": null,
+        "title": "Shhh (Calla')",
+        "title_aliases": [
+          "Shhh",
+          "Shhh (Calla)"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S047",
+        "position": 9,
+        "side": null,
+        "title": "Dinero Tiene Cualquiera",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S048",
+        "position": 10,
+        "side": null,
+        "title": "Soltera",
+        "featured_artists": [
+          "Madonna"
+        ],
+        "languages": [
+          "es",
+          "en"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S049",
+        "position": 11,
+        "side": null,
+        "title": "Te Quiero",
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S050",
+        "position": 12,
+        "side": null,
+        "title": "Instinto Natural",
+        "featured_artists": [
+          "Sech"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S051",
+        "position": 13,
+        "side": null,
+        "title": "Tu Vecina",
+        "featured_artists": [
+          "Ty Dolla $ign"
+        ],
+        "languages": [
+          "es",
+          "en"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S052",
+        "position": 14,
+        "side": null,
+        "title": "La Flaca",
+        "featured_artists": [
+          "Chencho Corleone"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S053",
+        "position": 15,
+        "side": null,
+        "title": "Puesto Pa' Ti",
+        "featured_artists": [
+          "Farina"
+        ],
+        "is_instrumental": false
+      },
+      {
+        "song_id": "S054",
+        "position": 16,
+        "side": null,
+        "title": "Déjale Saber",
+        "is_instrumental": false
+      }
+    ]
+  }
+]

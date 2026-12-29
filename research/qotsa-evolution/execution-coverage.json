@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-10-26T21:53:08.322817+00:00",
+  "expected_tracks": 90,
+  "tracks": 90,
+  "albums": 8,
+  "status_counts": {
+    "ok": 88,
+    "instrumental": 2
+  },
+  "lyrical_complete": 88,
+  "instrumentals": 2,
+  "missing": [],
+  "pending": 0,
+  "provider_counts": {
+    "lrclib": 88
+  },
+  "audio_transcription_validation": false,
+  "full_lyrics_publicly_exported": false,
+  "cross_hosting_comparisons": 86,
+  "independent_transcription_verifications": 0,
+  "source_variant_reviews_required": [
+    "Q1998T09",
+    "Q1998T10",
+    "Q2000T05",
+    "Q2002T02",
+    "Q2002T04",
+    "Q2002T05",
+    "Q2002T10",
+    "Q2002T13",
+    "Q2005T02",
+    "Q2007T01",
+    "Q2007T05",
+    "Q2013T04"
+  ],
+  "minimum_principal_vocabulary_coverage": 0.7532467532467533,
+  "source_independence_note": "Two hosting platforms are not treated as two independently verified transcriptions. Alternative lyrics remain private and are not silently merged."
+}

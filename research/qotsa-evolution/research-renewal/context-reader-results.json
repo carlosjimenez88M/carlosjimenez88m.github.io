@@ -1,0 +1,4494 @@
+{
+  "contract": {
+    "schema": "qotsa-context-reader-design-v1",
+    "phase": "Secondary exploratory source-indexed context experiment, fixed before these generation outputs.",
+    "context_probe_design_sha256": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+    "prototype_sha256": {
+      "A": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+      "B": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0"
+    },
+    "system_sha256": "076b3cf827c54e2814e0aebccb466efd915ce4f0815f3d64346844fa3ae6df69",
+    "case_ids": [
+      "CP01",
+      "CP02",
+      "CP03",
+      "CP04",
+      "CP05",
+      "CP06"
+    ],
+    "windows": [
+      1,
+      3,
+      6
+    ],
+    "models": [
+      [
+        "openai",
+        "gpt-5.4-mini"
+      ],
+      [
+        "anthropic",
+        "claude-haiku-4-5-20251001"
+      ]
+    ],
+    "planned_requests": 36,
+    "status_values": [
+      "supported",
+      "unsupported",
+      "unclear"
+    ],
+    "relation_values": [
+      "maintained",
+      "changed",
+      "overlapping",
+      "insufficient"
+    ],
+    "retrieval": "Exact frozen source windows by preselected anchor; no unrestricted semantic search.",
+    "matching": "Every model receives the same two source excerpts and both description families per case/window.",
+    "position_scope": "Presentation order; not a forced chronological event order.",
+    "description_order": "Deterministic hash reversal within each family, shared between providers.",
+    "metadata_in_prompt": false,
+    "source_ids_in_prompt": "Opaque hashes; remapped after outputs.",
+    "max_output_tokens": 1000,
+    "validation": "Enums, field coverage, source-address membership and nonempty cited text only. No automatic entailment claim.",
+    "interpretation": "Conditional readings of supplied text, not accuracy, independent truth, or information retained in an embedding."
+  },
+  "rows": [
+    {
+      "case_id": "CP01",
+      "window": 1,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "changed",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T06L028"
+        ],
+        "late": [
+          "Q2017T06L070"
+        ]
+      },
+      "response_sha256": "5a3143731a0565a5763ad1646494ce1c398d24e31393a8e36c1bbffe81f69a2a",
+      "estimated_usd": 0.002817,
+      "prompt_chars": 1153,
+      "lyric_chars": 108,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP01",
+      "window": 1,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T06L028"
+        ],
+        "late": [
+          "Q2017T06L070"
+        ]
+      },
+      "response_sha256": "16ca4f890743ff13e5c898d78fa65077ef5e563de37bed22b67e0fe6eaa89a50",
+      "estimated_usd": 0.001437,
+      "prompt_chars": 1153,
+      "lyric_chars": 108,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP01",
+      "window": 3,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L027",
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L030",
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L069"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T06L027",
+          "Q2017T06L028",
+          "Q2017T06L030"
+        ],
+        "late": [
+          "Q2017T06L069",
+          "Q2017T06L070",
+          "Q2017T06L071"
+        ]
+      },
+      "response_sha256": "ce6b4176cc9d643a32b3361898235b197b1ceafc0f9ed2998c48d56517e56ce6",
+      "estimated_usd": 0.003342,
+      "prompt_chars": 1405,
+      "lyric_chars": 304,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP01",
+      "window": 3,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028",
+            "Q2017T06L027"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028",
+            "Q2017T06L027"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L071",
+            "Q2017T06L069"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L071",
+            "Q2017T06L069"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T06L027",
+          "Q2017T06L028",
+          "Q2017T06L030"
+        ],
+        "late": [
+          "Q2017T06L069",
+          "Q2017T06L070",
+          "Q2017T06L071"
+        ]
+      },
+      "response_sha256": "49caa2efeff917b41053850c141412fcac01867f863e5512fed36c11076897d3",
+      "estimated_usd": 0.0018285,
+      "prompt_chars": 1405,
+      "lyric_chars": 304,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP01",
+      "window": 6,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L028",
+            "Q2017T06L027"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L031",
+            "Q2017T06L030"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L071",
+            "Q2017T06L069"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L071",
+            "Q2017T06L069"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L068"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T06L025",
+          "Q2017T06L027",
+          "Q2017T06L028",
+          "Q2017T06L030",
+          "Q2017T06L031",
+          "Q2017T06L033"
+        ],
+        "late": [
+          "Q2017T06L068",
+          "Q2017T06L069",
+          "Q2017T06L070",
+          "Q2017T06L071",
+          "Q2017T06L073",
+          "Q2017T06L074"
+        ]
+      },
+      "response_sha256": "20a914201647d164475fa40e8ed988fa894bdac05b92c9d969f5de90d49b6170",
+      "estimated_usd": 0.003458,
+      "prompt_chars": 1691,
+      "lyric_chars": 506,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP01",
+      "window": 6,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L027",
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L027",
+            "Q2017T06L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L069",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L069",
+            "Q2017T06L070"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T06L070",
+            "Q2017T06L071"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T06L025",
+          "Q2017T06L027",
+          "Q2017T06L028",
+          "Q2017T06L030",
+          "Q2017T06L031",
+          "Q2017T06L033"
+        ],
+        "late": [
+          "Q2017T06L068",
+          "Q2017T06L069",
+          "Q2017T06L070",
+          "Q2017T06L071",
+          "Q2017T06L073",
+          "Q2017T06L074"
+        ]
+      },
+      "response_sha256": "44461beb253fbf788dbad61cb0039d9d999d42e33a3b5ef42b4a77f9de2b31be",
+      "estimated_usd": 0.001887,
+      "prompt_chars": 1691,
+      "lyric_chars": 506,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "window": 1,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "changed",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2013T02L012"
+        ],
+        "late": [
+          "Q2013T02L032"
+        ]
+      },
+      "response_sha256": "f5f890fac1e2358db98313648901e3872fdfc627eb7c8395c14d84d1a570a43d",
+      "estimated_usd": 0.002848,
+      "prompt_chars": 1142,
+      "lyric_chars": 103,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "window": 1,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "changed",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2013T02L012"
+        ],
+        "late": [
+          "Q2013T02L032"
+        ]
+      },
+      "response_sha256": "4ba202513a7a2acae588558fc49e9c094525d0a481081919c1615aaf042edd29",
+      "estimated_usd": 0.0014265,
+      "prompt_chars": 1142,
+      "lyric_chars": 103,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "window": 3,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2013T02L029",
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "changed",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2013T02L011",
+          "Q2013T02L012",
+          "Q2013T02L014"
+        ],
+        "late": [
+          "Q2013T02L029",
+          "Q2013T02L030",
+          "Q2013T02L032"
+        ]
+      },
+      "response_sha256": "e0b7395040b2309d5c8878b0e9e06b76b0f24c8146a419728d781376e4e08b73",
+      "estimated_usd": 0.003014,
+      "prompt_chars": 1338,
+      "lyric_chars": 243,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "window": 3,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "changed",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2013T02L011",
+          "Q2013T02L012",
+          "Q2013T02L014"
+        ],
+        "late": [
+          "Q2013T02L029",
+          "Q2013T02L030",
+          "Q2013T02L032"
+        ]
+      },
+      "response_sha256": "a1e346d95b5db45995fa5f075c67924926bc8df173e50fe357dbcf383ef1f937",
+      "estimated_usd": 0.00155625,
+      "prompt_chars": 1338,
+      "lyric_chars": 243,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "window": 6,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012",
+            "Q2013T02L010"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012",
+            "Q2013T02L011"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032",
+            "Q2013T02L030"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L027",
+            "Q2013T02L026"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L032",
+            "Q2013T02L029"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "changed",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2013T02L010",
+          "Q2013T02L011",
+          "Q2013T02L012",
+          "Q2013T02L014",
+          "Q2013T02L015",
+          "Q2013T02L016"
+        ],
+        "late": [
+          "Q2013T02L026",
+          "Q2013T02L027",
+          "Q2013T02L028",
+          "Q2013T02L029",
+          "Q2013T02L030",
+          "Q2013T02L032"
+        ]
+      },
+      "response_sha256": "ef20c5d94ac469f8a17846051212f256fa2c7bd4852c1d2d0e8928f9773a4bac",
+      "estimated_usd": 0.003286,
+      "prompt_chars": 1614,
+      "lyric_chars": 435,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "window": 6,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L011",
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L012",
+            "Q2013T02L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L011",
+            "Q2013T02L012"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L026",
+            "Q2013T02L027",
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L027",
+            "Q2013T02L028",
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L026",
+            "Q2013T02L027",
+            "Q2013T02L028",
+            "Q2013T02L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2013T02L030",
+            "Q2013T02L032"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2013T02L010",
+          "Q2013T02L011",
+          "Q2013T02L012",
+          "Q2013T02L014",
+          "Q2013T02L015",
+          "Q2013T02L016"
+        ],
+        "late": [
+          "Q2013T02L026",
+          "Q2013T02L027",
+          "Q2013T02L028",
+          "Q2013T02L029",
+          "Q2013T02L030",
+          "Q2013T02L032"
+        ]
+      },
+      "response_sha256": "4120a449f0b0a8bbfad744517c55f57bff53e7129bbb849d20f44c23bafc6bc4",
+      "estimated_usd": 0.00215625,
+      "prompt_chars": 1614,
+      "lyric_chars": 435,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "window": 1,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2017T04L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L050"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L050"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T04L001"
+        ],
+        "late": [
+          "Q2017T04L050"
+        ]
+      },
+      "response_sha256": "28bf082a5d12be9b51fba53cba430cbbb84a8b2b693346f8013a8ce38dc2a44a",
+      "estimated_usd": 0.002806,
+      "prompt_chars": 1126,
+      "lyric_chars": 55,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "window": 1,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L050"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L050"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T04L001"
+        ],
+        "late": [
+          "Q2017T04L050"
+        ]
+      },
+      "response_sha256": "47d612271dadac8bb5f3a7cbeef112e2d2b82c2ba9bfa5f0e61d2e115693d0e6",
+      "estimated_usd": 0.00142875,
+      "prompt_chars": 1126,
+      "lyric_chars": 55,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "window": 3,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L049",
+            "Q2017T04L050"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T04L001",
+          "Q2017T04L002",
+          "Q2017T04L003"
+        ],
+        "late": [
+          "Q2017T04L049",
+          "Q2017T04L050",
+          "Q2017T04L051"
+        ]
+      },
+      "response_sha256": "f643e488aa1e6f0170335493d4dfd5ba3cce3cf8d574e41cf5b5a94958b29b9a",
+      "estimated_usd": 0.00318,
+      "prompt_chars": 1287,
+      "lyric_chars": 160,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "window": 3,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L049",
+            "Q2017T04L050",
+            "Q2017T04L051"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T04L001",
+          "Q2017T04L002",
+          "Q2017T04L003"
+        ],
+        "late": [
+          "Q2017T04L049",
+          "Q2017T04L050",
+          "Q2017T04L051"
+        ]
+      },
+      "response_sha256": "c1923067e90aff6a334e4678a14e01e41709af8dc6a01539e868f1a545e89351",
+      "estimated_usd": 0.0019155,
+      "prompt_chars": 1287,
+      "lyric_chars": 160,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "window": 6,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L004"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L006"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L053"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L048",
+            "Q2017T04L051",
+            "Q2017T04L053"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T04L001",
+          "Q2017T04L002",
+          "Q2017T04L003",
+          "Q2017T04L004",
+          "Q2017T04L005",
+          "Q2017T04L006"
+        ],
+        "late": [
+          "Q2017T04L048",
+          "Q2017T04L049",
+          "Q2017T04L050",
+          "Q2017T04L051",
+          "Q2017T04L052",
+          "Q2017T04L053"
+        ]
+      },
+      "response_sha256": "7ad2553d2bf58145250e4f9194dd5001022d6f9934c2f09be8245eb50e3c4a2d",
+      "estimated_usd": 0.003423,
+      "prompt_chars": 1532,
+      "lyric_chars": 321,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "window": 6,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L004"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L001",
+            "Q2017T04L002",
+            "Q2017T04L004"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L053"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2017T04L048",
+            "Q2017T04L049",
+            "Q2017T04L053"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T04L001",
+          "Q2017T04L002",
+          "Q2017T04L003",
+          "Q2017T04L004",
+          "Q2017T04L005",
+          "Q2017T04L006"
+        ],
+        "late": [
+          "Q2017T04L048",
+          "Q2017T04L049",
+          "Q2017T04L050",
+          "Q2017T04L051",
+          "Q2017T04L052",
+          "Q2017T04L053"
+        ]
+      },
+      "response_sha256": "5dfc0ff0cf8786043dca1884aa0d3216d2558110ab177a19f8a4ae68f4cdd7f5",
+      "estimated_usd": 0.001863,
+      "prompt_chars": 1532,
+      "lyric_chars": 321,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "window": 1,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L024"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L024"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2000T01L001"
+        ],
+        "late": [
+          "Q2000T01L024"
+        ]
+      },
+      "response_sha256": "042cfef7ae4264025769b813046e5778afcfa8f6547a8ba8c1f1c9241eaebfc1",
+      "estimated_usd": 0.002808,
+      "prompt_chars": 1127,
+      "lyric_chars": 114,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "window": 1,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L024"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L024"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2000T01L001"
+        ],
+        "late": [
+          "Q2000T01L024"
+        ]
+      },
+      "response_sha256": "f291430c391de8a3e291828f3a916743081c72c044eefa20f74c2ccff52bbb12",
+      "estimated_usd": 0.001419,
+      "prompt_chars": 1127,
+      "lyric_chars": 114,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "window": 3,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2000T01L001",
+          "Q2000T01L002",
+          "Q2000T01L003"
+        ],
+        "late": [
+          "Q2000T01L023",
+          "Q2000T01L024",
+          "Q2000T01L025"
+        ]
+      },
+      "response_sha256": "8c3e6a621d14c9e2aa9cee34a290b22a11c04fd635e96edd93bd001d0debe39b",
+      "estimated_usd": 0.003376,
+      "prompt_chars": 1415,
+      "lyric_chars": 346,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "window": 3,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L003"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L023",
+            "Q2000T01L024",
+            "Q2000T01L025"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2000T01L001",
+          "Q2000T01L002",
+          "Q2000T01L003"
+        ],
+        "late": [
+          "Q2000T01L023",
+          "Q2000T01L024",
+          "Q2000T01L025"
+        ]
+      },
+      "response_sha256": "29714f0f59ef7119f953fb5f44ee26c74b9012c85a173b0105fcaaca9406f244",
+      "estimated_usd": 0.00180525,
+      "prompt_chars": 1415,
+      "lyric_chars": 346,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "window": 6,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L002",
+            "Q2000T01L006"
+          ],
+          "field_errors": [
+            "citation_not_in_excerpt"
+          ]
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L006"
+          ],
+          "field_errors": [
+            "citation_not_in_excerpt"
+          ]
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L027"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L022",
+            "Q2000T01L027"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2000T01L001",
+          "Q2000T01L002",
+          "Q2000T01L003",
+          "Q2000T01L004",
+          "Q2000T01L006",
+          "Q2000T01L007"
+        ],
+        "late": [
+          "Q2000T01L022",
+          "Q2000T01L023",
+          "Q2000T01L024",
+          "Q2000T01L025",
+          "Q2000T01L026",
+          "Q2000T01L027"
+        ]
+      },
+      "response_sha256": "a602b86c1ee02290239abf8d5071b722ede717dda9f78076a0da0e0f410b9635",
+      "estimated_usd": 0.00348,
+      "prompt_chars": 1757,
+      "lyric_chars": 604,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 2,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP04",
+      "window": 6,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L006"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L001",
+            "Q2000T01L002",
+            "Q2000T01L006"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L026"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "supported",
+          "evidence": [
+            "Q2000T01L022",
+            "Q2000T01L023",
+            "Q2000T01L026"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2000T01L001",
+          "Q2000T01L002",
+          "Q2000T01L003",
+          "Q2000T01L004",
+          "Q2000T01L006",
+          "Q2000T01L007"
+        ],
+        "late": [
+          "Q2000T01L022",
+          "Q2000T01L023",
+          "Q2000T01L024",
+          "Q2000T01L025",
+          "Q2000T01L026",
+          "Q2000T01L027"
+        ]
+      },
+      "response_sha256": "bc8b83e03804860105107f617ea9f8b25896c6acdc67dbfd8820d8932eac9e54",
+      "estimated_usd": 0.0019275,
+      "prompt_chars": 1757,
+      "lyric_chars": 604,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "window": 1,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L047"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2007T02L047"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L059"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2007T02L059"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2007T02L047"
+        ],
+        "late": [
+          "Q2007T02L059"
+        ]
+      },
+      "response_sha256": "d48e8fb2d40b5c70656afd91b9c4c273cb814a0b854b5b08acb694c76daf40bd",
+      "estimated_usd": 0.002826,
+      "prompt_chars": 1121,
+      "lyric_chars": 70,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "window": 1,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L047"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L047"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L059"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L059"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2007T02L047"
+        ],
+        "late": [
+          "Q2007T02L059"
+        ]
+      },
+      "response_sha256": "c50ffff89d7fce25a5962570e6813f8de8c1df67f3d7a8475a4fceb044e16ddc",
+      "estimated_usd": 0.00143175,
+      "prompt_chars": 1121,
+      "lyric_chars": 70,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "window": 3,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L047",
+            "Q2007T02L046"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L047",
+            "Q2007T02L046"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L059",
+            "Q2007T02L058"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L059",
+            "Q2007T02L058"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2007T02L046",
+          "Q2007T02L047",
+          "Q2007T02L048"
+        ],
+        "late": [
+          "Q2007T02L058",
+          "Q2007T02L059",
+          "Q2007T02L061"
+        ]
+      },
+      "response_sha256": "c49d3fe728512f0534e839314072bd2c492f05655d557e3c7dc62d44646cc2a0",
+      "estimated_usd": 0.003144,
+      "prompt_chars": 1313,
+      "lyric_chars": 206,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "window": 3,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L046",
+            "Q2007T02L047",
+            "Q2007T02L048"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L046",
+            "Q2007T02L047",
+            "Q2007T02L048"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L058",
+            "Q2007T02L059",
+            "Q2007T02L061"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L058",
+            "Q2007T02L059",
+            "Q2007T02L061"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2007T02L046",
+          "Q2007T02L047",
+          "Q2007T02L048"
+        ],
+        "late": [
+          "Q2007T02L058",
+          "Q2007T02L059",
+          "Q2007T02L061"
+        ]
+      },
+      "response_sha256": "24e25cee739bf8f2574a7c01a67a39f614f980091f1841f38e9da345c6e29735",
+      "estimated_usd": 0.001839,
+      "prompt_chars": 1313,
+      "lyric_chars": 206,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "window": 6,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L046"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L058"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2007T02L044",
+          "Q2007T02L046",
+          "Q2007T02L047",
+          "Q2007T02L048",
+          "Q2007T02L049",
+          "Q2007T02L051"
+        ],
+        "late": [
+          "Q2007T02L057",
+          "Q2007T02L058",
+          "Q2007T02L059",
+          "Q2007T02L061",
+          "Q2007T02L062",
+          "Q2007T02L063"
+        ]
+      },
+      "response_sha256": "7a40159bccd6b7a988a3447937c4aa93d4e345821fe3d042d6388ca35c446e8b",
+      "estimated_usd": 0.003455,
+      "prompt_chars": 1572,
+      "lyric_chars": 381,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP05",
+      "window": 6,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L044",
+            "Q2007T02L047",
+            "Q2007T02L049"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2007T02L057",
+            "Q2007T02L059",
+            "Q2007T02L062"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2007T02L044",
+          "Q2007T02L046",
+          "Q2007T02L047",
+          "Q2007T02L048",
+          "Q2007T02L049",
+          "Q2007T02L051"
+        ],
+        "late": [
+          "Q2007T02L057",
+          "Q2007T02L058",
+          "Q2007T02L059",
+          "Q2007T02L061",
+          "Q2007T02L062",
+          "Q2007T02L063"
+        ]
+      },
+      "response_sha256": "aafb3d2bbddf5529092187842ce88c0fa8d107d7af8d61639a0ce7a4c59d18bb",
+      "estimated_usd": 0.00191475,
+      "prompt_chars": 1572,
+      "lyric_chars": 381,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "window": 1,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T09L014"
+        ],
+        "late": [
+          "Q2017T09L028"
+        ]
+      },
+      "response_sha256": "ba4207cf3d0e22b5628c6e26fed6420decb2a528955cc77cc24ebfaac76ec1fe",
+      "estimated_usd": 0.002831,
+      "prompt_chars": 1087,
+      "lyric_chars": 70,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "window": 1,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unclear",
+          "evidence": [
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T09L014"
+        ],
+        "late": [
+          "Q2017T09L028"
+        ]
+      },
+      "response_sha256": "c7dfbc46254d35b223b061bc593e899c05d03471fd825c7621da9faca0b69219",
+      "estimated_usd": 0.00146475,
+      "prompt_chars": 1087,
+      "lyric_chars": 70,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 1,
+          "source_lines": 2
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "window": 3,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "maintained",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T09L013",
+          "Q2017T09L014",
+          "Q2017T09L015"
+        ],
+        "late": [
+          "Q2017T09L027",
+          "Q2017T09L028",
+          "Q2017T09L029"
+        ]
+      },
+      "response_sha256": "5a5699dc668d23a2eae61402c4d71416a0b777183dc321e726c894c0a86bb6ce",
+      "estimated_usd": 0.003214,
+      "prompt_chars": 1265,
+      "lyric_chars": 192,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "window": 3,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L029"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T09L013",
+          "Q2017T09L014",
+          "Q2017T09L015"
+        ],
+        "late": [
+          "Q2017T09L027",
+          "Q2017T09L028",
+          "Q2017T09L029"
+        ]
+      },
+      "response_sha256": "2e5164ec12acd7e865c8c930839e0e77a4e7c97f16679cea97394dcfa0120332",
+      "estimated_usd": 0.00179625,
+      "prompt_chars": 1265,
+      "lyric_chars": 192,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 3,
+          "source_lines": 6
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "window": 6,
+      "provider": "anthropic",
+      "requested_model": "claude-haiku-4-5-20251001",
+      "returned_model": "claude-haiku-4-5-20251001",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014",
+            "Q2017T09L015"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028",
+            "Q2017T09L030"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L026",
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T09L012",
+          "Q2017T09L013",
+          "Q2017T09L014",
+          "Q2017T09L015",
+          "Q2017T09L016",
+          "Q2017T09L017"
+        ],
+        "late": [
+          "Q2017T09L026",
+          "Q2017T09L027",
+          "Q2017T09L028",
+          "Q2017T09L029",
+          "Q2017T09L030",
+          "Q2017T09L031"
+        ]
+      },
+      "response_sha256": "e4d99e89d936d1b7ef418d0c0fc7bccbb66498c82849277808ed65e355e10ac5",
+      "estimated_usd": 0.003271,
+      "prompt_chars": 1531,
+      "lyric_chars": 374,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "anthropic",
+          "returned_model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    },
+    {
+      "case_id": "CP06",
+      "window": 6,
+      "provider": "openai",
+      "requested_model": "gpt-5.4-mini",
+      "returned_model": "gpt-5.4-mini-2026-03-17",
+      "assessments": [
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "early",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L013",
+            "Q2017T09L014"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "A",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "B",
+          "status": "unsupported",
+          "evidence": [],
+          "field_errors": []
+        },
+        {
+          "position": "late",
+          "prototype_set": "B",
+          "function": "A",
+          "status": "supported",
+          "evidence": [
+            "Q2017T09L027",
+            "Q2017T09L028"
+          ],
+          "field_errors": []
+        }
+      ],
+      "relation": "overlapping",
+      "validation_errors": [],
+      "exposure_ids": {
+        "early": [
+          "Q2017T09L012",
+          "Q2017T09L013",
+          "Q2017T09L014",
+          "Q2017T09L015",
+          "Q2017T09L016",
+          "Q2017T09L017"
+        ],
+        "late": [
+          "Q2017T09L026",
+          "Q2017T09L027",
+          "Q2017T09L028",
+          "Q2017T09L029",
+          "Q2017T09L030",
+          "Q2017T09L031"
+        ]
+      },
+      "response_sha256": "78e1b6db28f9dbd143640a1819ee1ee99437aada4fe532c49c1586fd978c0712",
+      "estimated_usd": 0.00172725,
+      "prompt_chars": 1531,
+      "lyric_chars": 374,
+      "trace": [
+        {
+          "node": "retrieve_frozen_windows",
+          "window_lines": 6,
+          "source_lines": 12
+        },
+        {
+          "node": "interpret_profiles",
+          "provider": "openai",
+          "returned_model": "gpt-5.4-mini-2026-03-17"
+        },
+        {
+          "node": "validate_addresses",
+          "assessments": 8,
+          "field_errors": 0,
+          "entailment_validated": false
+        }
+      ]
+    }
+  ],
+  "request_errors": [],
+  "budget": {
+    "ceiling_usd": 5.0,
+    "accounted_usd": 3.6080044,
+    "unsettled_reserved_usd": 0,
+    "requests": 798,
+    "successful": 797,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

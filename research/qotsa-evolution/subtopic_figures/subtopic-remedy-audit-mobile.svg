@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="396pt" height="1439.21pt" viewBox="0 0 396 1439.21" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T22:16:46.148154</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1439.21 
+L 396 1439.21 
+L 396 0 
+L 0 0 
+z
+" style="fill: #fbfaf6"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 125 244.732 
+L 320 244.732 
+L 320 262.732 
+L 125 262.732 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #e1e7e5; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 125 244.732 
+L 190 244.732 
+L 190 262.732 
+L 125 262.732 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #4d7690; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 125 287.732 
+L 320 287.732 
+L 320 305.732 
+L 125 305.732 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #e1e7e5; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 125 287.732 
+L 255 287.732 
+L 255 305.732 
+L 125 305.732 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #4d7690; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 125 380.122 
+L 320 380.122 
+L 320 398.122 
+L 125 398.122 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #e1e7e5; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 125 380.122 
+L 242 380.122 
+L 242 398.122 
+L 125 398.122 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #4d7690; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 125 423.122 
+L 320 423.122 
+L 320 441.122 
+L 125 441.122 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #e1e7e5; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 125 423.122 
+L 300.5 423.122 
+L 300.5 441.122 
+L 125 441.122 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #4d7690; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 26 524.582 
+L 39 524.582 
+L 39 537.582 
+L 26 537.582 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #177d78; stroke: #d7dfda; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 140.666667 524.582 
+L 153.666667 524.582 
+L 153.666667 537.582 
+L 140.666667 537.582 
+z
+" clip-path="url(#p0768d974d0)" style="fill: url(#h9fe1048ffb); stroke: #976038; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 255.333333 524.582 
+L 268.333333 524.582 
+L 268.333333 537.582 
+L 255.333333 537.582 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #dce0db; stroke: #d7dfda; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 23 567.582 
+L 373 567.582 
+Q 380 567.582 380 574.582 
+L 380 895.294 
+Q 380 902.294 373 902.294 
+L 23 902.294 
+Q 16 902.294 16 895.294 
+L 16 574.582 
+Q 16 567.582 23 567.582 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 28 622.352 
+L 141.333333 622.352 
+L 141.333333 652.352 
+L 28 652.352 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #177d78; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 141.333333 622.352 
+L 216.888889 622.352 
+L 216.888889 652.352 
+L 141.333333 652.352 
+z
+" clip-path="url(#p0768d974d0)" style="fill: url(#h9fe1048ffb); stroke: #976038; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 216.888889 622.352 
+L 368 622.352 
+L 368 652.352 
+L 216.888889 652.352 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #dce0db; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 23 925.294 
+L 373 925.294 
+Q 380 925.294 380 932.294 
+L 380 1240.31 
+Q 380 1247.31 373 1247.31 
+L 23 1247.31 
+Q 16 1247.31 16 1240.31 
+L 16 932.294 
+Q 16 925.294 23 925.294 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 28 980.064 
+L 130 980.064 
+L 130 1010.064 
+L 28 1010.064 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #177d78; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 130 980.064 
+L 232 980.064 
+L 232 1010.064 
+L 130 1010.064 
+z
+" clip-path="url(#p0768d974d0)" style="fill: url(#h9fe1048ffb); stroke: #976038; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 232 980.064 
+L 368 980.064 
+L 368 1010.064 
+L 232 1010.064 
+z
+" clip-path="url(#p0768d974d0)" style="fill: #dce0db; stroke: #fbfaf6; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(26 44.284688)">Cuando crece la etiqueta,</text>
+    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(26 73.602656)">¿crece también su apoyo?</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12.3px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 106.087031)">ST06: se distingue una intervención para modificar el</text>
+    <text style="font-size: 12.3px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 123.625102)">estado de una mención de dolor, fiebre o daño. Se</text>
+    <text style="font-size: 12.3px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 140.980594)">revisaron las 19 letras de dos discos.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="185.302938" transform="rotate(-0 26 185.302938)">Lo que marcaron los lectores</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="228.678758" transform="rotate(-0 26 228.678758)">2017 · N = 9</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="259.025891" transform="rotate(-0 26 259.025891)">A · OpenAI</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="329" y="257.937625" transform="rotate(-0 329 257.937625)">3/9</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="302.130062" transform="rotate(-0 26 302.130062)">B · Anthropic</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="329" y="300.931063" transform="rotate(-0 329 300.931063)">6/9</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="364.068758" transform="rotate(-0 26 364.068758)">2023 · N = 10</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="394.415891" transform="rotate(-0 26 394.415891)">A · OpenAI</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="329" y="393.327625" transform="rotate(-0 329 393.327625)">6/10</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="329" y="410.072508" transform="rotate(-0 329 410.072508)">U 1</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="437.520062" transform="rotate(-0 26 437.520062)">B · Anthropic</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="329" y="436.327625" transform="rotate(-0 329 436.327625)">9/10</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="26" y="499.882937" transform="rotate(-0 26 499.882937)">Lo que sostuvo esta revisión</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="44" y="535.014125" transform="rotate(-0 44 535.014125)">Apoyo claro</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="158.666667" y="535.894156" transform="rotate(-0 158.666667 535.894156)">Frontera</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="273.333333" y="536.060375" transform="rotate(-0 273.333333 536.060375)">No sostenido</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="601.972742" transform="rotate(-0 28 601.972742)">2017 · N = 9</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36" y="640.731187" transform="rotate(-0 36 640.731187)">3/9</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="149.333333" y="640.731187" transform="rotate(-0 149.333333 640.731187)">2/9</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="224.888889" y="640.725469" transform="rotate(-0 224.888889 640.725469)">4/9</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 14.2px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(28 686.352312)">Orden de ingerir · búsqueda de alivio ·</text>
+    <text style="font-size: 14.2px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(28 705.948312)">negación de una cura.</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 11.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="742.033766" transform="rotate(-0 28 742.033766)">Los tres apoyos claros de esta revisión:</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="768.506562" transform="rotate(-0 28 768.506562)">Head Like A Haunted House</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(28 784.799094)">Q2017T05L001 · Q2017T05L003 · Q2017T05L016 · Q2017T05L033 ·</text>
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(28 797.495094)">Q2017T05L034</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="821.528406" transform="rotate(-0 28 821.528406)">Un-Reborn Again</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="28" y="839.131094" transform="rotate(-0 28 839.131094)">Q2017T06L013 · Q2017T06L014 · Q2017T06L078 · Q2017T06L079</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="864.474563" transform="rotate(-0 28 864.474563)">Villains Of Circumstance</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="28" y="880.767094" transform="rotate(-0 28 880.767094)">Q2017T09L019 · Q2017T09L024 · Q2017T09L025</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 16.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="959.684742" transform="rotate(-0 28 959.684742)">2023 · N = 10</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="36" y="998.443188" transform="rotate(-0 36 998.443188)">3/10</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="138" y="998.443188" transform="rotate(-0 138 998.443188)">3/10</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="240" y="998.443188" transform="rotate(-0 240 998.443188)">4/10</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 14.2px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(28 1043.780312)">Autoayuda impugnada · lavado mental fallido ·</text>
+    <text style="font-size: 14.2px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(28 1065.035937)">curación solicitada.</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 11.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="1099.745766" transform="rotate(-0 28 1099.745766)">Los tres apoyos claros de esta revisión:</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="1124.908406" transform="rotate(-0 28 1124.908406)">Obscenery</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="28" y="1142.511094" transform="rotate(-0 28 1142.511094)">Q2023T01L003 · Q2023T01L027 · Q2023T01L028 · Q2023T01L031</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="1166.544406" transform="rotate(-0 28 1166.544406)">What The Peephole Say</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="28" y="1184.147094" transform="rotate(-0 28 1184.147094)">Q2023T07L003 · Q2023T07L004 · Q2023T07L010</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="28" y="1208.180406" transform="rotate(-0 28 1208.180406)">Straight Jacket Fitting</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="28" y="1225.783094" transform="rotate(-0 28 1225.783094)">Q2023T10L073 · Q2023T10L074 · Q2023T10L075 · Q2023T10L076</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1280.662344)">ST06: remedio o intervención dirigida a modificar un estado</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1294.942344)">interno, incluso pedida, negada o fallida. Izquierda:</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1309.642344)">anotaciones P originales; derecha: revisión posterior de las</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1323.922344)">19 letras de dos discos elegidos tras observar el aumento.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1338.412344)">Apoyo claro, frontera y no sostenido son clases de esta</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1352.902344)">lectura interpretativa; la frontera conserva su propia</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1367.602344)">categoría. Se encontraron tres apoyos claros en cada disco,</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1381.882344)">con funciones distintas. No se recodifican los primarios ni se</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1396.582344)">evalúan las otras 69 letras. Las barras representan</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(26 1411.553867)">fracciones sobre N, sin intervalos estadísticos.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0768d974d0">
+   <rect x="0" y="0" width="396" height="1439.21"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="h9fe1048ffb" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#f0e1bf"/>
+   <path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: #976038; stroke: #976038; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>

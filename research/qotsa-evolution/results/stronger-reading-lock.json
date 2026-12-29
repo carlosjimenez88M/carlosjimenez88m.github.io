@@ -1,0 +1,27 @@
+{
+  "rubric_sha256": "9066e079e930e21b1867c470ab115ab64e4bdf7f2e949bb54672b95388d3be59",
+  "song_ids": [
+    "Q1998T05",
+    "Q2000T05",
+    "Q2002T07",
+    "Q2005T07",
+    "Q2007T06",
+    "Q2013T05",
+    "Q2017T05",
+    "Q2023T05"
+  ],
+  "models": [
+    [
+      "openai",
+      "gpt-5.4"
+    ],
+    [
+      "anthropic",
+      "claude-sonnet-4-6"
+    ]
+  ],
+  "selection": "Median-position eligible song per album",
+  "metadata_in_prompt": false,
+  "prompt_id_scheme": "opaque_sha256",
+  "output_cap": 1800
+}

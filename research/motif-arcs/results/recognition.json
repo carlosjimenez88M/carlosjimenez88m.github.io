@@ -1,0 +1,442 @@
+[
+  {
+    "song_id": "S003",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "If I Fell"
+    },
+    "usage": {
+      "input_tokens": 253,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 17,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000338,
+    "request_id": "req_011Cg5BawtwXvqLMD3CyxEHK",
+    "response_sha256": "814ace86d1f26977b7cf5883511dd222c58f77277346700358e35334ba0d82d4",
+    "recognized_exact_normalized": true,
+    "expected_title": "If I Fell",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S003",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "If I Fell"
+    },
+    "usage": {
+      "input_tokens": 244,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 255
+    },
+    "cost": 0.0002325,
+    "request_id": "req_770a74aba9954b57b87a7f27b606586f",
+    "response_sha256": "1320178f36c3fe683f3ad602e86af2ff2bf53fb7623f6ed485571d134ba3736f",
+    "recognized_exact_normalized": true,
+    "expected_title": "If I Fell",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S005",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "And I Love Her"
+    },
+    "usage": {
+      "input_tokens": 167,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 179
+    },
+    "cost": 0.00017925,
+    "request_id": "req_010c9618caea4f488b6634c51a221aa4",
+    "response_sha256": "a0c4939a667f4423b9abbd7a6580d9081016be7b362851f9fc3a4f45fe1a6934",
+    "recognized_exact_normalized": true,
+    "expected_title": "And I Love Her",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S005",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "And I Love Her"
+    },
+    "usage": {
+      "input_tokens": 169,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 17,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000254,
+    "request_id": "req_011Cg5Bazzyke9Qt42yx8UYf",
+    "response_sha256": "f2b346bac7e12c108ecf9ed87ea4fc7ed65e073767967e9cda01bb58986082d1",
+    "recognized_exact_normalized": true,
+    "expected_title": "And I Love Her",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S012",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "You Can't Do That"
+    },
+    "usage": {
+      "input_tokens": 374,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 386
+    },
+    "cost": 0.0003345,
+    "request_id": "req_95f1c042c3be4747ad7db8c7c8d2932a",
+    "response_sha256": "4ae922fb2a54f512085ede943d34c351c172c1d35405d5c4a7d7ef8fe10216ad",
+    "recognized_exact_normalized": true,
+    "expected_title": "You Can't Do That",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S012",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "You Can't Do That"
+    },
+    "usage": {
+      "input_tokens": 407,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 18,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000497,
+    "request_id": "req_011Cg5Bb3T4RAY3Z86dQmCPu",
+    "response_sha256": "84a671e86c9ec89bf658737c098ab71f0d48e1b6d6a998431a6bdf3ecdaaf541",
+    "recognized_exact_normalized": true,
+    "expected_title": "You Can't Do That",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S029",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "unknown"
+    },
+    "usage": {
+      "input_tokens": 143,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 9,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 152
+    },
+    "cost": 0.00014775,
+    "request_id": "req_6628c077a75f404fa034c559cba69059",
+    "response_sha256": "725df146704f85df4537c8049a157dfd2f760d7e9f9f61e8f5125a984fc42af8",
+    "recognized_exact_normalized": false,
+    "expected_title": "The End",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S029",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "The End"
+    },
+    "usage": {
+      "input_tokens": 144,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 15,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000219,
+    "request_id": "req_011Cg5Bb5HwQwCpJCdKv5y5K",
+    "response_sha256": "9d7cd062af59234b76276408a4e49e27db7b865501ee4c599f3ada721590e019",
+    "recognized_exact_normalized": true,
+    "expected_title": "The End",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S030",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "Her Majesty"
+    },
+    "usage": {
+      "input_tokens": 121,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 131
+    },
+    "cost": 0.00013575,
+    "request_id": "req_adb58d2ff1134ef392eda9ebef594104",
+    "response_sha256": "e5190aaabaf0d036c6756ea1f5a73768d1caac29c282fba4127f12296c57477f",
+    "recognized_exact_normalized": true,
+    "expected_title": "Her Majesty",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S030",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "Her Majesty"
+    },
+    "usage": {
+      "input_tokens": 132,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 17,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000217,
+    "request_id": "req_011Cg5Bb7jXwZrumje8UTYWQ",
+    "response_sha256": "726ead45a8c011109d38c93ffbbdea573ba67ee2ca998ed65101911b8b33c7b1",
+    "recognized_exact_normalized": true,
+    "expected_title": "Her Majesty",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S032",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "Master of Puppets"
+    },
+    "usage": {
+      "input_tokens": 525,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 537
+    },
+    "cost": 0.00044775,
+    "request_id": "req_167f8e4b82774c1b90b26acdc186a825",
+    "response_sha256": "4f5843280b620f5fbb560417483ef984a1e8bfe68fe38fed4d2fcc73695ad192",
+    "recognized_exact_normalized": true,
+    "expected_title": "Master of Puppets",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S032",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "Master of Puppets"
+    },
+    "usage": {
+      "input_tokens": 597,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 18,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000687,
+    "request_id": "req_011Cg5BbAoa77a9gtRjSJJMe",
+    "response_sha256": "304200beb39f6fe49d2d9a30106dc8efd7651e473911ac60feeed202951e6d23",
+    "recognized_exact_normalized": true,
+    "expected_title": "Master of Puppets",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S039",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "unknown"
+    },
+    "usage": {
+      "input_tokens": 633,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 9,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 642
+    },
+    "cost": 0.00051525,
+    "request_id": "req_392b79e19e05459f8bb304ea5a1dc86b",
+    "response_sha256": "725df146704f85df4537c8049a157dfd2f760d7e9f9f61e8f5125a984fc42af8",
+    "recognized_exact_normalized": false,
+    "expected_title": "11 PM",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S039",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "Tití Me Preguntó"
+    },
+    "usage": {
+      "input_tokens": 902,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 21,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001007,
+    "request_id": "req_011Cg5BbDNc1UqEmA5nQQPD3",
+    "response_sha256": "4699244eba26afa39c8334505d37e1f51fe29b6714080f35e63c75f4fb6b032b",
+    "recognized_exact_normalized": false,
+    "expected_title": "11 PM",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S048",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "title": "Ciao"
+    },
+    "usage": {
+      "input_tokens": 692,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 16,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.000772,
+    "request_id": "req_011Cg5BbEjUP6HTvCPEAZR72",
+    "response_sha256": "d96b4f46e805e9f951f1a1890277e706b77aa39ba8fe26bec695c3a2391e86ae",
+    "recognized_exact_normalized": false,
+    "expected_title": "Soltera",
+    "classification_changed": false
+  },
+  {
+    "song_id": "S048",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "title": "Medellín"
+    },
+    "usage": {
+      "input_tokens": 584,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 595
+    },
+    "cost": 0.0004875,
+    "request_id": "req_b5a74077b4e4477683f50edf6fdd376d",
+    "response_sha256": "1b2ec44b8f712a4c72e6111feff4999648c18ce6d157606aebfa66ce2dd8d996",
+    "recognized_exact_normalized": false,
+    "expected_title": "Soltera",
+    "classification_changed": false
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "language": "en",
+  "rationale": "Primary retrieval queries match the English corpus for all retrievers. The Spanish-question first pass is retained as a cross-language diagnostic, not used to rank lexical versus dense retrieval.",
+  "queries": {
+    "R01": "How does each lyric relate individual mortality to a shared condition of life? What prevents a simple contrast between early fear and later serenity?",
+    "R02": "What is the price of selling oneself or advancing a career? Distinguish a sustained contradiction, a declared change, and outcomes not established by the text.",
+    "R03": "Who needs closeness and who offers shelter? What limits on their ability to act remain unresolved in each lyric?",
+    "R04": "Does the lyric report a transformation or repeat an inventory? Distinguish what repetition suggests from an unreported story of consumption.",
+    "R05": "What changes when the navigation image returns? What changes in the represented relationship, and what cannot be treated as a literal event?",
+    "R06": "How does projected future success differ from retrospective recognition of a break? Distinguish the speaker's reported change from an unverified external or biographical outcome."
+  }
+}

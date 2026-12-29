@@ -1,0 +1,26 @@
+{
+  "scope": "Free-text public model paraphrases only; raw receipts retained privately. No numerical/label/source-address repair.",
+  "rule": "Five consecutive lyric words, or three inside a quote, excluding exact song-title fields.",
+  "applied": true,
+  "files": [
+    {
+      "file": "readings-opaque-initial.json",
+      "redacted_spans": 3,
+      "original_sha256": "efd443c2efe6119085d884eb026a295e14419caa9f2e56ad1b1e1e0f446a4e3a",
+      "public_sha256": "aae6b9585f71805e1c44eca9b376d1c4ddeb9a782f9916088197c9167c9ce25e"
+    },
+    {
+      "file": "readings.json",
+      "redacted_spans": 3,
+      "original_sha256": "e49a14f76cadea73e756e2cc5f6f63438404527bad24085aa5c7aa927f4a4c63",
+      "public_sha256": "f6e90ea31e2d2500136072e8697d7f2cec2c35ee8a55726f9654fda978746314"
+    },
+    {
+      "file": "readings-normalized.json",
+      "redacted_spans": 3,
+      "original_sha256": "9010143f807f53adf5f164f84404ab3a9c7a2d965edee3ea09df0b1af0afc183",
+      "public_sha256": "0a19e90aed5d640b9b2744b4eff9c3c02d06ee47dc4ca702f75baaaf1efa8cf1"
+    }
+  ],
+  "total_redactions": 9
+}

@@ -1,0 +1,2662 @@
+{
+  "schema": "qotsa-subtopic-sensitivity-v1",
+  "songs": 88,
+  "ambiguity_policy": "Each policy applies the same accepted statuses to both readers. Intersection and union describe their observed agreement.",
+  "cooccurrence_reference": "Sum over albums of the product of the two positive label counts divided by the album song count, separately for each reader. This is a descriptive expected overlap, without a significance test.",
+  "labels_by_album": {
+    "ST01": {
+      "1998": {
+        "n": 10,
+        "present_only": {
+          "openai": 5,
+          "anthropic": 7,
+          "both": 4,
+          "either": 8
+        },
+        "present_or_ambiguous": {
+          "openai": 5,
+          "anthropic": 7,
+          "both": 4,
+          "either": 8
+        }
+      },
+      "2000": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 5,
+          "both": 2,
+          "either": 5
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 5,
+          "both": 2,
+          "either": 6
+        }
+      },
+      "2002": {
+        "n": 14,
+        "present_only": {
+          "openai": 8,
+          "anthropic": 9,
+          "both": 8,
+          "either": 9
+        },
+        "present_or_ambiguous": {
+          "openai": 8,
+          "anthropic": 9,
+          "both": 8,
+          "either": 9
+        }
+      },
+      "2005": {
+        "n": 14,
+        "present_only": {
+          "openai": 9,
+          "anthropic": 11,
+          "both": 8,
+          "either": 12
+        },
+        "present_or_ambiguous": {
+          "openai": 11,
+          "anthropic": 11,
+          "both": 10,
+          "either": 12
+        }
+      },
+      "2007": {
+        "n": 11,
+        "present_only": {
+          "openai": 4,
+          "anthropic": 7,
+          "both": 3,
+          "either": 8
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 7,
+          "both": 3,
+          "either": 8
+        }
+      },
+      "2013": {
+        "n": 10,
+        "present_only": {
+          "openai": 5,
+          "anthropic": 5,
+          "both": 4,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 6,
+          "anthropic": 7,
+          "both": 5,
+          "either": 8
+        }
+      },
+      "2017": {
+        "n": 9,
+        "present_only": {
+          "openai": 7,
+          "anthropic": 7,
+          "both": 7,
+          "either": 7
+        },
+        "present_or_ambiguous": {
+          "openai": 7,
+          "anthropic": 7,
+          "both": 7,
+          "either": 7
+        }
+      },
+      "2023": {
+        "n": 10,
+        "present_only": {
+          "openai": 4,
+          "anthropic": 6,
+          "both": 3,
+          "either": 7
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 6,
+          "both": 3,
+          "either": 7
+        }
+      }
+    },
+    "ST02": {
+      "1998": {
+        "n": 10,
+        "present_only": {
+          "openai": 0,
+          "anthropic": 1,
+          "both": 0,
+          "either": 1
+        },
+        "present_or_ambiguous": {
+          "openai": 1,
+          "anthropic": 1,
+          "both": 1,
+          "either": 1
+        }
+      },
+      "2000": {
+        "n": 10,
+        "present_only": {
+          "openai": 0,
+          "anthropic": 1,
+          "both": 0,
+          "either": 1
+        },
+        "present_or_ambiguous": {
+          "openai": 0,
+          "anthropic": 1,
+          "both": 0,
+          "either": 1
+        }
+      },
+      "2002": {
+        "n": 14,
+        "present_only": {
+          "openai": 0,
+          "anthropic": 1,
+          "both": 0,
+          "either": 1
+        },
+        "present_or_ambiguous": {
+          "openai": 1,
+          "anthropic": 2,
+          "both": 0,
+          "either": 3
+        }
+      },
+      "2005": {
+        "n": 14,
+        "present_only": {
+          "openai": 1,
+          "anthropic": 1,
+          "both": 0,
+          "either": 2
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 2,
+          "both": 2,
+          "either": 2
+        }
+      },
+      "2007": {
+        "n": 11,
+        "present_only": {
+          "openai": 1,
+          "anthropic": 3,
+          "both": 1,
+          "either": 3
+        },
+        "present_or_ambiguous": {
+          "openai": 1,
+          "anthropic": 3,
+          "both": 1,
+          "either": 3
+        }
+      },
+      "2013": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 3,
+          "both": 2,
+          "either": 3
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 3,
+          "both": 2,
+          "either": 3
+        }
+      },
+      "2017": {
+        "n": 9,
+        "present_only": {
+          "openai": 4,
+          "anthropic": 6,
+          "both": 4,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 6,
+          "both": 4,
+          "either": 6
+        }
+      },
+      "2023": {
+        "n": 10,
+        "present_only": {
+          "openai": 1,
+          "anthropic": 1,
+          "both": 1,
+          "either": 1
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 2,
+          "both": 2,
+          "either": 2
+        }
+      }
+    },
+    "ST03": {
+      "1998": {
+        "n": 10,
+        "present_only": {
+          "openai": 0,
+          "anthropic": 4,
+          "both": 0,
+          "either": 4
+        },
+        "present_or_ambiguous": {
+          "openai": 1,
+          "anthropic": 4,
+          "both": 1,
+          "either": 4
+        }
+      },
+      "2000": {
+        "n": 10,
+        "present_only": {
+          "openai": 0,
+          "anthropic": 2,
+          "both": 0,
+          "either": 2
+        },
+        "present_or_ambiguous": {
+          "openai": 0,
+          "anthropic": 2,
+          "both": 0,
+          "either": 2
+        }
+      },
+      "2002": {
+        "n": 14,
+        "present_only": {
+          "openai": 4,
+          "anthropic": 6,
+          "both": 4,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 6,
+          "both": 4,
+          "either": 6
+        }
+      },
+      "2005": {
+        "n": 14,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        }
+      },
+      "2007": {
+        "n": 11,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 4,
+          "both": 2,
+          "either": 4
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 4,
+          "both": 2,
+          "either": 4
+        }
+      },
+      "2013": {
+        "n": 10,
+        "present_only": {
+          "openai": 3,
+          "anthropic": 8,
+          "both": 2,
+          "either": 9
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 8,
+          "both": 2,
+          "either": 9
+        }
+      },
+      "2017": {
+        "n": 9,
+        "present_only": {
+          "openai": 3,
+          "anthropic": 3,
+          "both": 2,
+          "either": 4
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 3,
+          "both": 2,
+          "either": 4
+        }
+      },
+      "2023": {
+        "n": 10,
+        "present_only": {
+          "openai": 1,
+          "anthropic": 7,
+          "both": 1,
+          "either": 7
+        },
+        "present_or_ambiguous": {
+          "openai": 1,
+          "anthropic": 7,
+          "both": 1,
+          "either": 7
+        }
+      }
+    },
+    "ST04": {
+      "1998": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 9,
+          "both": 4,
+          "either": 9
+        }
+      },
+      "2000": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 5,
+          "anthropic": 7,
+          "both": 5,
+          "either": 7
+        }
+      },
+      "2002": {
+        "n": 14,
+        "present_only": {
+          "openai": 7,
+          "anthropic": 11,
+          "both": 7,
+          "either": 11
+        },
+        "present_or_ambiguous": {
+          "openai": 9,
+          "anthropic": 11,
+          "both": 9,
+          "either": 11
+        }
+      },
+      "2005": {
+        "n": 14,
+        "present_only": {
+          "openai": 7,
+          "anthropic": 10,
+          "both": 7,
+          "either": 10
+        },
+        "present_or_ambiguous": {
+          "openai": 8,
+          "anthropic": 12,
+          "both": 8,
+          "either": 12
+        }
+      },
+      "2007": {
+        "n": 11,
+        "present_only": {
+          "openai": 8,
+          "anthropic": 11,
+          "both": 8,
+          "either": 11
+        },
+        "present_or_ambiguous": {
+          "openai": 8,
+          "anthropic": 11,
+          "both": 8,
+          "either": 11
+        }
+      },
+      "2013": {
+        "n": 10,
+        "present_only": {
+          "openai": 8,
+          "anthropic": 9,
+          "both": 8,
+          "either": 9
+        },
+        "present_or_ambiguous": {
+          "openai": 8,
+          "anthropic": 9,
+          "both": 8,
+          "either": 9
+        }
+      },
+      "2017": {
+        "n": 9,
+        "present_only": {
+          "openai": 4,
+          "anthropic": 8,
+          "both": 4,
+          "either": 8
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 9,
+          "both": 4,
+          "either": 9
+        }
+      },
+      "2023": {
+        "n": 10,
+        "present_only": {
+          "openai": 8,
+          "anthropic": 9,
+          "both": 7,
+          "either": 10
+        },
+        "present_or_ambiguous": {
+          "openai": 8,
+          "anthropic": 10,
+          "both": 8,
+          "either": 10
+        }
+      }
+    },
+    "ST05": {
+      "1998": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 5,
+          "both": 1,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 5,
+          "both": 1,
+          "either": 6
+        }
+      },
+      "2000": {
+        "n": 10,
+        "present_only": {
+          "openai": 0,
+          "anthropic": 5,
+          "both": 0,
+          "either": 5
+        },
+        "present_or_ambiguous": {
+          "openai": 0,
+          "anthropic": 5,
+          "both": 0,
+          "either": 5
+        }
+      },
+      "2002": {
+        "n": 14,
+        "present_only": {
+          "openai": 1,
+          "anthropic": 7,
+          "both": 1,
+          "either": 7
+        },
+        "present_or_ambiguous": {
+          "openai": 1,
+          "anthropic": 7,
+          "both": 1,
+          "either": 7
+        }
+      },
+      "2005": {
+        "n": 14,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 3,
+          "both": 1,
+          "either": 4
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 3,
+          "both": 2,
+          "either": 4
+        }
+      },
+      "2007": {
+        "n": 11,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        }
+      },
+      "2013": {
+        "n": 10,
+        "present_only": {
+          "openai": 3,
+          "anthropic": 3,
+          "both": 2,
+          "either": 4
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 3,
+          "both": 2,
+          "either": 4
+        }
+      },
+      "2017": {
+        "n": 9,
+        "present_only": {
+          "openai": 3,
+          "anthropic": 4,
+          "both": 3,
+          "either": 4
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 4,
+          "both": 3,
+          "either": 4
+        }
+      },
+      "2023": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 7,
+          "both": 2,
+          "either": 7
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 7,
+          "both": 2,
+          "either": 7
+        }
+      }
+    },
+    "ST06": {
+      "1998": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 5,
+          "both": 2,
+          "either": 5
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 5,
+          "both": 2,
+          "either": 5
+        }
+      },
+      "2000": {
+        "n": 10,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 6,
+          "both": 2,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 7,
+          "both": 2,
+          "either": 7
+        }
+      },
+      "2002": {
+        "n": 14,
+        "present_only": {
+          "openai": 4,
+          "anthropic": 10,
+          "both": 4,
+          "either": 10
+        },
+        "present_or_ambiguous": {
+          "openai": 4,
+          "anthropic": 10,
+          "both": 4,
+          "either": 10
+        }
+      },
+      "2005": {
+        "n": 14,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 7,
+          "both": 2,
+          "either": 7
+        },
+        "present_or_ambiguous": {
+          "openai": 2,
+          "anthropic": 7,
+          "both": 2,
+          "either": 7
+        }
+      },
+      "2007": {
+        "n": 11,
+        "present_only": {
+          "openai": 2,
+          "anthropic": 5,
+          "both": 2,
+          "either": 5
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 5,
+          "both": 3,
+          "either": 5
+        }
+      },
+      "2013": {
+        "n": 10,
+        "present_only": {
+          "openai": 3,
+          "anthropic": 7,
+          "both": 2,
+          "either": 8
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 7,
+          "both": 2,
+          "either": 8
+        }
+      },
+      "2017": {
+        "n": 9,
+        "present_only": {
+          "openai": 3,
+          "anthropic": 6,
+          "both": 3,
+          "either": 6
+        },
+        "present_or_ambiguous": {
+          "openai": 3,
+          "anthropic": 6,
+          "both": 3,
+          "either": 6
+        }
+      },
+      "2023": {
+        "n": 10,
+        "present_only": {
+          "openai": 6,
+          "anthropic": 9,
+          "both": 5,
+          "either": 10
+        },
+        "present_or_ambiguous": {
+          "openai": 7,
+          "anthropic": 9,
+          "both": 6,
+          "either": 10
+        }
+      }
+    }
+  },
+  "pairs": {
+    "ST01:ST02": {
+      "openai": {
+        "observed_both": 8,
+        "expected_both_pooled": 4.5,
+        "expected_both_given_album": 5.517604617604618,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 5,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 8,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 9,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.6428571428571429
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.36363636363636365
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 2,
+            "both": 1,
+            "expected_both": 1.0
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 4,
+            "both": 4,
+            "expected_both": 3.111111111111111
+          },
+          "2023": {
+            "n": 10,
+            "left": 4,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.4
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 12,
+        "expected_both_pooled": 11.011363636363637,
+        "expected_both_given_album": 11.304329004329004,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 7,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.7
+          },
+          "2000": {
+            "n": 10,
+            "left": 5,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.5
+          },
+          "2002": {
+            "n": 14,
+            "left": 9,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.6428571428571429
+          },
+          "2005": {
+            "n": 14,
+            "left": 11,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.7857142857142857
+          },
+          "2007": {
+            "n": 11,
+            "left": 7,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.9090909090909092
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 3,
+            "both": 1,
+            "expected_both": 1.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 6,
+            "both": 5,
+            "expected_both": 4.666666666666667
+          },
+          "2023": {
+            "n": 10,
+            "left": 6,
+            "right": 1,
+            "both": 1,
+            "expected_both": 0.6
+          }
+        }
+      }
+    },
+    "ST01:ST03": {
+      "openai": {
+        "observed_both": 8,
+        "expected_both_pooled": 7.5,
+        "expected_both_given_album": 8.532034632034632,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 5,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 8,
+            "right": 4,
+            "both": 3,
+            "expected_both": 2.2857142857142856
+          },
+          "2005": {
+            "n": 14,
+            "left": 9,
+            "right": 2,
+            "both": 1,
+            "expected_both": 1.2857142857142858
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.7272727272727273
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 3,
+            "both": 1,
+            "expected_both": 1.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.3333333333333335
+          },
+          "2023": {
+            "n": 10,
+            "left": 4,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.4
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 24,
+        "expected_both_pooled": 25.90909090909091,
+        "expected_both_given_album": 25.450216450216452,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 7,
+            "right": 4,
+            "both": 2,
+            "expected_both": 2.8
+          },
+          "2000": {
+            "n": 10,
+            "left": 5,
+            "right": 2,
+            "both": 1,
+            "expected_both": 1.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 9,
+            "right": 6,
+            "both": 4,
+            "expected_both": 3.857142857142857
+          },
+          "2005": {
+            "n": 14,
+            "left": 11,
+            "right": 6,
+            "both": 6,
+            "expected_both": 4.714285714285714
+          },
+          "2007": {
+            "n": 11,
+            "left": 7,
+            "right": 4,
+            "both": 2,
+            "expected_both": 2.5454545454545454
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 8,
+            "both": 3,
+            "expected_both": 4.0
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.3333333333333335
+          },
+          "2023": {
+            "n": 10,
+            "left": 6,
+            "right": 7,
+            "both": 4,
+            "expected_both": 4.2
+          }
+        }
+      }
+    },
+    "ST01:ST04": {
+      "openai": {
+        "observed_both": 25,
+        "expected_both_pooled": 23.0,
+        "expected_both_given_album": 23.12020202020202,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 5,
+            "right": 2,
+            "both": 2,
+            "expected_both": 1.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.4
+          },
+          "2002": {
+            "n": 14,
+            "left": 8,
+            "right": 7,
+            "both": 5,
+            "expected_both": 4.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 9,
+            "right": 7,
+            "both": 5,
+            "expected_both": 4.5
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 8,
+            "both": 3,
+            "expected_both": 2.909090909090909
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 8,
+            "both": 4,
+            "expected_both": 4.0
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 4,
+            "both": 3,
+            "expected_both": 3.111111111111111
+          },
+          "2023": {
+            "n": 10,
+            "left": 4,
+            "right": 8,
+            "both": 2,
+            "expected_both": 3.2
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 44,
+        "expected_both_pooled": 45.34090909090909,
+        "expected_both_given_album": 45.25079365079365,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 7,
+            "right": 6,
+            "both": 3,
+            "expected_both": 4.2
+          },
+          "2000": {
+            "n": 10,
+            "left": 5,
+            "right": 6,
+            "both": 4,
+            "expected_both": 3.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 9,
+            "right": 11,
+            "both": 7,
+            "expected_both": 7.071428571428571
+          },
+          "2005": {
+            "n": 14,
+            "left": 11,
+            "right": 10,
+            "both": 7,
+            "expected_both": 7.857142857142857
+          },
+          "2007": {
+            "n": 11,
+            "left": 7,
+            "right": 11,
+            "both": 7,
+            "expected_both": 7.0
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 9,
+            "both": 5,
+            "expected_both": 4.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 8,
+            "both": 6,
+            "expected_both": 6.222222222222222
+          },
+          "2023": {
+            "n": 10,
+            "left": 6,
+            "right": 9,
+            "both": 5,
+            "expected_both": 5.4
+          }
+        }
+      }
+    },
+    "ST01:ST05": {
+      "openai": {
+        "observed_both": 10,
+        "expected_both_pooled": 7.5,
+        "expected_both_given_album": 8.217748917748917,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 5,
+            "right": 2,
+            "both": 2,
+            "expected_both": 1.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 8,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.5714285714285714
+          },
+          "2005": {
+            "n": 14,
+            "left": 9,
+            "right": 2,
+            "both": 2,
+            "expected_both": 1.2857142857142858
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.7272727272727273
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 3,
+            "both": 3,
+            "expected_both": 2.3333333333333335
+          },
+          "2023": {
+            "n": 10,
+            "left": 4,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.8
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 25,
+        "expected_both_pooled": 25.90909090909091,
+        "expected_both_given_album": 25.486435786435788,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 7,
+            "right": 5,
+            "both": 3,
+            "expected_both": 3.5
+          },
+          "2000": {
+            "n": 10,
+            "left": 5,
+            "right": 5,
+            "both": 1,
+            "expected_both": 2.5
+          },
+          "2002": {
+            "n": 14,
+            "left": 9,
+            "right": 7,
+            "both": 4,
+            "expected_both": 4.5
+          },
+          "2005": {
+            "n": 14,
+            "left": 11,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.357142857142857
+          },
+          "2007": {
+            "n": 11,
+            "left": 7,
+            "right": 6,
+            "both": 3,
+            "expected_both": 3.8181818181818183
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 3,
+            "both": 3,
+            "expected_both": 1.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 4,
+            "both": 4,
+            "expected_both": 3.111111111111111
+          },
+          "2023": {
+            "n": 10,
+            "left": 6,
+            "right": 7,
+            "both": 5,
+            "expected_both": 4.2
+          }
+        }
+      }
+    },
+    "ST01:ST06": {
+      "openai": {
+        "observed_both": 14,
+        "expected_both_pooled": 12.0,
+        "expected_both_given_album": 11.932034632034632,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 5,
+            "right": 2,
+            "both": 2,
+            "expected_both": 1.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.4
+          },
+          "2002": {
+            "n": 14,
+            "left": 8,
+            "right": 4,
+            "both": 4,
+            "expected_both": 2.2857142857142856
+          },
+          "2005": {
+            "n": 14,
+            "left": 9,
+            "right": 2,
+            "both": 0,
+            "expected_both": 1.2857142857142858
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.7272727272727273
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.3333333333333335
+          },
+          "2023": {
+            "n": 10,
+            "left": 4,
+            "right": 6,
+            "both": 3,
+            "expected_both": 2.4
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 33,
+        "expected_both_pooled": 35.625,
+        "expected_both_given_album": 35.17705627705628,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 7,
+            "right": 5,
+            "both": 4,
+            "expected_both": 3.5
+          },
+          "2000": {
+            "n": 10,
+            "left": 5,
+            "right": 6,
+            "both": 2,
+            "expected_both": 3.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 9,
+            "right": 10,
+            "both": 5,
+            "expected_both": 6.428571428571429
+          },
+          "2005": {
+            "n": 14,
+            "left": 11,
+            "right": 7,
+            "both": 5,
+            "expected_both": 5.5
+          },
+          "2007": {
+            "n": 11,
+            "left": 7,
+            "right": 5,
+            "both": 3,
+            "expected_both": 3.1818181818181817
+          },
+          "2013": {
+            "n": 10,
+            "left": 5,
+            "right": 7,
+            "both": 4,
+            "expected_both": 3.5
+          },
+          "2017": {
+            "n": 9,
+            "left": 7,
+            "right": 6,
+            "both": 4,
+            "expected_both": 4.666666666666667
+          },
+          "2023": {
+            "n": 10,
+            "left": 6,
+            "right": 9,
+            "both": 6,
+            "expected_both": 5.4
+          }
+        }
+      }
+    },
+    "ST02:ST03": {
+      "openai": {
+        "observed_both": 2,
+        "expected_both_pooled": 1.5340909090909092,
+        "expected_both_given_album": 2.358008658008658,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 0,
+            "right": 4,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.14285714285714285
+          },
+          "2007": {
+            "n": 11,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.18181818181818182
+          },
+          "2013": {
+            "n": 10,
+            "left": 2,
+            "right": 3,
+            "both": 0,
+            "expected_both": 0.6
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.1
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 9,
+        "expected_both_pooled": 7.7272727272727275,
+        "expected_both_given_album": 7.648051948051948,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 1,
+            "right": 4,
+            "both": 1,
+            "expected_both": 0.4
+          },
+          "2000": {
+            "n": 10,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.2
+          },
+          "2002": {
+            "n": 14,
+            "left": 1,
+            "right": 6,
+            "both": 0,
+            "expected_both": 0.42857142857142855
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 6,
+            "both": 1,
+            "expected_both": 0.42857142857142855
+          },
+          "2007": {
+            "n": 11,
+            "left": 3,
+            "right": 4,
+            "both": 1,
+            "expected_both": 1.0909090909090908
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 8,
+            "both": 2,
+            "expected_both": 2.4
+          },
+          "2017": {
+            "n": 9,
+            "left": 6,
+            "right": 3,
+            "both": 3,
+            "expected_both": 2.0
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 7,
+            "both": 1,
+            "expected_both": 0.7
+          }
+        }
+      }
+    },
+    "ST02:ST04": {
+      "openai": {
+        "observed_both": 5,
+        "expected_both_pooled": 4.704545454545454,
+        "expected_both_given_album": 5.405050505050505,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 0,
+            "right": 7,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 7,
+            "both": 1,
+            "expected_both": 0.5
+          },
+          "2007": {
+            "n": 11,
+            "left": 1,
+            "right": 8,
+            "both": 1,
+            "expected_both": 0.7272727272727273
+          },
+          "2013": {
+            "n": 10,
+            "left": 2,
+            "right": 8,
+            "both": 1,
+            "expected_both": 1.6
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 4,
+            "both": 2,
+            "expected_both": 1.7777777777777777
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 8,
+            "both": 0,
+            "expected_both": 0.8
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 14,
+        "expected_both_pooled": 13.522727272727273,
+        "expected_both_given_album": 14.633333333333333,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 1,
+            "right": 6,
+            "both": 0,
+            "expected_both": 0.6
+          },
+          "2000": {
+            "n": 10,
+            "left": 1,
+            "right": 6,
+            "both": 1,
+            "expected_both": 0.6
+          },
+          "2002": {
+            "n": 14,
+            "left": 1,
+            "right": 11,
+            "both": 1,
+            "expected_both": 0.7857142857142857
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 10,
+            "both": 1,
+            "expected_both": 0.7142857142857143
+          },
+          "2007": {
+            "n": 11,
+            "left": 3,
+            "right": 11,
+            "both": 3,
+            "expected_both": 3.0
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 9,
+            "both": 2,
+            "expected_both": 2.7
+          },
+          "2017": {
+            "n": 9,
+            "left": 6,
+            "right": 8,
+            "both": 5,
+            "expected_both": 5.333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 9,
+            "both": 1,
+            "expected_both": 0.9
+          }
+        }
+      }
+    },
+    "ST02:ST05": {
+      "openai": {
+        "observed_both": 2,
+        "expected_both_pooled": 1.5340909090909092,
+        "expected_both_given_album": 2.458008658008658,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 0,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.14285714285714285
+          },
+          "2007": {
+            "n": 11,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.18181818181818182
+          },
+          "2013": {
+            "n": 10,
+            "left": 2,
+            "right": 3,
+            "both": 0,
+            "expected_both": 0.6
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.2
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 6,
+        "expected_both_pooled": 7.7272727272727275,
+        "expected_both_given_album": 7.617316017316018,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 1,
+            "right": 5,
+            "both": 0,
+            "expected_both": 0.5
+          },
+          "2000": {
+            "n": 10,
+            "left": 1,
+            "right": 5,
+            "both": 0,
+            "expected_both": 0.5
+          },
+          "2002": {
+            "n": 14,
+            "left": 1,
+            "right": 7,
+            "both": 1,
+            "expected_both": 0.5
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 3,
+            "both": 0,
+            "expected_both": 0.21428571428571427
+          },
+          "2007": {
+            "n": 11,
+            "left": 3,
+            "right": 6,
+            "both": 1,
+            "expected_both": 1.6363636363636365
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 3,
+            "both": 0,
+            "expected_both": 0.9
+          },
+          "2017": {
+            "n": 9,
+            "left": 6,
+            "right": 4,
+            "both": 3,
+            "expected_both": 2.6666666666666665
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 7,
+            "both": 1,
+            "expected_both": 0.7
+          }
+        }
+      }
+    },
+    "ST02:ST06": {
+      "openai": {
+        "observed_both": 4,
+        "expected_both_pooled": 2.4545454545454546,
+        "expected_both_given_album": 2.858008658008658,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 0,
+            "right": 4,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.14285714285714285
+          },
+          "2007": {
+            "n": 11,
+            "left": 1,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.18181818181818182
+          },
+          "2013": {
+            "n": 10,
+            "left": 2,
+            "right": 3,
+            "both": 1,
+            "expected_both": 0.6
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 6,
+            "both": 1,
+            "expected_both": 0.6
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 9,
+        "expected_both_pooled": 10.625,
+        "expected_both_given_album": 10.677922077922078,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 1,
+            "right": 5,
+            "both": 0,
+            "expected_both": 0.5
+          },
+          "2000": {
+            "n": 10,
+            "left": 1,
+            "right": 6,
+            "both": 1,
+            "expected_both": 0.6
+          },
+          "2002": {
+            "n": 14,
+            "left": 1,
+            "right": 10,
+            "both": 1,
+            "expected_both": 0.7142857142857143
+          },
+          "2005": {
+            "n": 14,
+            "left": 1,
+            "right": 7,
+            "both": 0,
+            "expected_both": 0.5
+          },
+          "2007": {
+            "n": 11,
+            "left": 3,
+            "right": 5,
+            "both": 0,
+            "expected_both": 1.3636363636363635
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 7,
+            "both": 2,
+            "expected_both": 2.1
+          },
+          "2017": {
+            "n": 9,
+            "left": 6,
+            "right": 6,
+            "both": 4,
+            "expected_both": 4.0
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 9,
+            "both": 1,
+            "expected_both": 0.9
+          }
+        }
+      }
+    },
+    "ST03:ST04": {
+      "openai": {
+        "observed_both": 10,
+        "expected_both_pooled": 7.840909090909091,
+        "expected_both_given_album": 8.987878787878788,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 4,
+            "right": 7,
+            "both": 3,
+            "expected_both": 2.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 2,
+            "right": 7,
+            "both": 0,
+            "expected_both": 1.0
+          },
+          "2007": {
+            "n": 11,
+            "left": 2,
+            "right": 8,
+            "both": 2,
+            "expected_both": 1.4545454545454546
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 8,
+            "both": 3,
+            "expected_both": 2.4
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 4,
+            "both": 1,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 8,
+            "both": 1,
+            "expected_both": 0.8
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 33,
+        "expected_both_pooled": 31.818181818181817,
+        "expected_both_given_album": 32.766666666666666,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 4,
+            "right": 6,
+            "both": 3,
+            "expected_both": 2.4
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 6,
+            "both": 1,
+            "expected_both": 1.2
+          },
+          "2002": {
+            "n": 14,
+            "left": 6,
+            "right": 11,
+            "both": 6,
+            "expected_both": 4.714285714285714
+          },
+          "2005": {
+            "n": 14,
+            "left": 6,
+            "right": 10,
+            "both": 4,
+            "expected_both": 4.285714285714286
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 11,
+            "both": 4,
+            "expected_both": 4.0
+          },
+          "2013": {
+            "n": 10,
+            "left": 8,
+            "right": 9,
+            "both": 7,
+            "expected_both": 7.2
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 8,
+            "both": 2,
+            "expected_both": 2.6666666666666665
+          },
+          "2023": {
+            "n": 10,
+            "left": 7,
+            "right": 9,
+            "both": 6,
+            "expected_both": 6.3
+          }
+        }
+      }
+    },
+    "ST03:ST05": {
+      "openai": {
+        "observed_both": 4,
+        "expected_both_pooled": 2.5568181818181817,
+        "expected_both_given_album": 3.035064935064935,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 4,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.2857142857142857
+          },
+          "2005": {
+            "n": 14,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.2857142857142857
+          },
+          "2007": {
+            "n": 11,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.36363636363636365
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 3,
+            "both": 1,
+            "expected_both": 0.9
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.0
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.2
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 15,
+        "expected_both_pooled": 18.181818181818183,
+        "expected_both_given_album": 18.1008658008658,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 4,
+            "right": 5,
+            "both": 1,
+            "expected_both": 2.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 5,
+            "both": 0,
+            "expected_both": 1.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 6,
+            "right": 7,
+            "both": 2,
+            "expected_both": 3.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 6,
+            "right": 3,
+            "both": 1,
+            "expected_both": 1.2857142857142858
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 6,
+            "both": 3,
+            "expected_both": 2.1818181818181817
+          },
+          "2013": {
+            "n": 10,
+            "left": 8,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.4
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 4,
+            "both": 2,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 7,
+            "right": 7,
+            "both": 4,
+            "expected_both": 4.9
+          }
+        }
+      }
+    },
+    "ST03:ST06": {
+      "openai": {
+        "observed_both": 7,
+        "expected_both_pooled": 4.090909090909091,
+        "expected_both_given_album": 4.292207792207792,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 4,
+            "right": 4,
+            "both": 2,
+            "expected_both": 1.1428571428571428
+          },
+          "2005": {
+            "n": 14,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.2857142857142857
+          },
+          "2007": {
+            "n": 11,
+            "left": 2,
+            "right": 2,
+            "both": 2,
+            "expected_both": 0.36363636363636365
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 3,
+            "both": 0,
+            "expected_both": 0.9
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.0
+          },
+          "2023": {
+            "n": 10,
+            "left": 1,
+            "right": 6,
+            "both": 1,
+            "expected_both": 0.6
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 24,
+        "expected_both_pooled": 25.0,
+        "expected_both_given_album": 26.203896103896103,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 4,
+            "right": 5,
+            "both": 1,
+            "expected_both": 2.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 6,
+            "both": 0,
+            "expected_both": 1.2
+          },
+          "2002": {
+            "n": 14,
+            "left": 6,
+            "right": 10,
+            "both": 4,
+            "expected_both": 4.285714285714286
+          },
+          "2005": {
+            "n": 14,
+            "left": 6,
+            "right": 7,
+            "both": 3,
+            "expected_both": 3.0
+          },
+          "2007": {
+            "n": 11,
+            "left": 4,
+            "right": 5,
+            "both": 3,
+            "expected_both": 1.8181818181818181
+          },
+          "2013": {
+            "n": 10,
+            "left": 8,
+            "right": 7,
+            "both": 5,
+            "expected_both": 5.6
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 6,
+            "both": 2,
+            "expected_both": 2.0
+          },
+          "2023": {
+            "n": 10,
+            "left": 7,
+            "right": 9,
+            "both": 6,
+            "expected_both": 6.3
+          }
+        }
+      }
+    },
+    "ST04:ST05": {
+      "openai": {
+        "observed_both": 8,
+        "expected_both_pooled": 7.840909090909091,
+        "expected_both_given_album": 8.687878787878788,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 2,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.4
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 0,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 7,
+            "right": 1,
+            "both": 0,
+            "expected_both": 0.5
+          },
+          "2005": {
+            "n": 14,
+            "left": 7,
+            "right": 2,
+            "both": 1,
+            "expected_both": 1.0
+          },
+          "2007": {
+            "n": 11,
+            "left": 8,
+            "right": 2,
+            "both": 1,
+            "expected_both": 1.4545454545454546
+          },
+          "2013": {
+            "n": 10,
+            "left": 8,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.4
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 3,
+            "both": 2,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 8,
+            "right": 2,
+            "both": 1,
+            "expected_both": 1.6
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 33,
+        "expected_both_pooled": 31.818181818181817,
+        "expected_both_given_album": 32.198412698412696,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 6,
+            "right": 5,
+            "both": 4,
+            "expected_both": 3.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 6,
+            "right": 5,
+            "both": 3,
+            "expected_both": 3.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 11,
+            "right": 7,
+            "both": 6,
+            "expected_both": 5.5
+          },
+          "2005": {
+            "n": 14,
+            "left": 10,
+            "right": 3,
+            "both": 2,
+            "expected_both": 2.142857142857143
+          },
+          "2007": {
+            "n": 11,
+            "left": 11,
+            "right": 6,
+            "both": 6,
+            "expected_both": 6.0
+          },
+          "2013": {
+            "n": 10,
+            "left": 9,
+            "right": 3,
+            "both": 3,
+            "expected_both": 2.7
+          },
+          "2017": {
+            "n": 9,
+            "left": 8,
+            "right": 4,
+            "both": 3,
+            "expected_both": 3.5555555555555554
+          },
+          "2023": {
+            "n": 10,
+            "left": 9,
+            "right": 7,
+            "both": 6,
+            "expected_both": 6.3
+          }
+        }
+      }
+    },
+    "ST04:ST06": {
+      "openai": {
+        "observed_both": 14,
+        "expected_both_pooled": 12.545454545454545,
+        "expected_both_given_album": 13.787878787878787,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 2,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.4
+          },
+          "2000": {
+            "n": 10,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.4
+          },
+          "2002": {
+            "n": 14,
+            "left": 7,
+            "right": 4,
+            "both": 3,
+            "expected_both": 2.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 7,
+            "right": 2,
+            "both": 2,
+            "expected_both": 1.0
+          },
+          "2007": {
+            "n": 11,
+            "left": 8,
+            "right": 2,
+            "both": 2,
+            "expected_both": 1.4545454545454546
+          },
+          "2013": {
+            "n": 10,
+            "left": 8,
+            "right": 3,
+            "both": 1,
+            "expected_both": 2.4
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 3,
+            "both": 1,
+            "expected_both": 1.3333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 8,
+            "right": 6,
+            "both": 4,
+            "expected_both": 4.8
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 45,
+        "expected_both_pooled": 43.75,
+        "expected_both_given_album": 44.19047619047619,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 6,
+            "right": 5,
+            "both": 4,
+            "expected_both": 3.0
+          },
+          "2000": {
+            "n": 10,
+            "left": 6,
+            "right": 6,
+            "both": 4,
+            "expected_both": 3.6
+          },
+          "2002": {
+            "n": 14,
+            "left": 11,
+            "right": 10,
+            "both": 8,
+            "expected_both": 7.857142857142857
+          },
+          "2005": {
+            "n": 14,
+            "left": 10,
+            "right": 7,
+            "both": 4,
+            "expected_both": 5.0
+          },
+          "2007": {
+            "n": 11,
+            "left": 11,
+            "right": 5,
+            "both": 5,
+            "expected_both": 5.0
+          },
+          "2013": {
+            "n": 10,
+            "left": 9,
+            "right": 7,
+            "both": 6,
+            "expected_both": 6.3
+          },
+          "2017": {
+            "n": 9,
+            "left": 8,
+            "right": 6,
+            "both": 6,
+            "expected_both": 5.333333333333333
+          },
+          "2023": {
+            "n": 10,
+            "left": 9,
+            "right": 9,
+            "both": 8,
+            "expected_both": 8.1
+          }
+        }
+      }
+    },
+    "ST05:ST06": {
+      "openai": {
+        "observed_both": 5,
+        "expected_both_pooled": 4.090909090909091,
+        "expected_both_given_album": 4.435064935064935,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 2,
+            "right": 2,
+            "both": 1,
+            "expected_both": 0.4
+          },
+          "2000": {
+            "n": 10,
+            "left": 0,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 1,
+            "right": 4,
+            "both": 0,
+            "expected_both": 0.2857142857142857
+          },
+          "2005": {
+            "n": 14,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.2857142857142857
+          },
+          "2007": {
+            "n": 11,
+            "left": 2,
+            "right": 2,
+            "both": 0,
+            "expected_both": 0.36363636363636365
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 3,
+            "both": 1,
+            "expected_both": 0.9
+          },
+          "2017": {
+            "n": 9,
+            "left": 3,
+            "right": 3,
+            "both": 1,
+            "expected_both": 1.0
+          },
+          "2023": {
+            "n": 10,
+            "left": 2,
+            "right": 6,
+            "both": 2,
+            "expected_both": 1.2
+          }
+        }
+      },
+      "anthropic": {
+        "observed_both": 27,
+        "expected_both_pooled": 25.0,
+        "expected_both_given_album": 25.793939393939393,
+        "by_album": {
+          "1998": {
+            "n": 10,
+            "left": 5,
+            "right": 5,
+            "both": 3,
+            "expected_both": 2.5
+          },
+          "2000": {
+            "n": 10,
+            "left": 5,
+            "right": 6,
+            "both": 4,
+            "expected_both": 3.0
+          },
+          "2002": {
+            "n": 14,
+            "left": 7,
+            "right": 10,
+            "both": 5,
+            "expected_both": 5.0
+          },
+          "2005": {
+            "n": 14,
+            "left": 3,
+            "right": 7,
+            "both": 1,
+            "expected_both": 1.5
+          },
+          "2007": {
+            "n": 11,
+            "left": 6,
+            "right": 5,
+            "both": 4,
+            "expected_both": 2.727272727272727
+          },
+          "2013": {
+            "n": 10,
+            "left": 3,
+            "right": 7,
+            "both": 2,
+            "expected_both": 2.1
+          },
+          "2017": {
+            "n": 9,
+            "left": 4,
+            "right": 6,
+            "both": 2,
+            "expected_both": 2.6666666666666665
+          },
+          "2023": {
+            "n": 10,
+            "left": 7,
+            "right": 9,
+            "both": 6,
+            "expected_both": 6.3
+          }
+        }
+      }
+    }
+  }
+}

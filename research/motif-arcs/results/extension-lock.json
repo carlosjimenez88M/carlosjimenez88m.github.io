@@ -1,0 +1,29 @@
+{
+  "date_local": "2026-10-16",
+  "status": "exploratory_after_pilot",
+  "system": "Read only the supplied lyric passages. Song names, artists, and expected readings are withheld. Never identify them or use remembered context. Return one compact JSON object, with short original English paraphrases and NO lyric quotations.\nQuestion: when the specified motif returns, does its use remain stable, become recontextualized by another passage, contrast across distinct voices, or lack enough evidence? Recontextualization can be qualification or new knowledge without a reversal of belief. Similar words alone do not prove either sameness or change. Different voices disagreeing are not one narrator changing their mind. A wish, dream, recalled event, boast, or promise is not automatically an accomplished event. Reading order is not necessarily story chronology.\nReturn these keys:\n{\"relation\":\"stable|recontextualized|voice_contrast|insufficient\",\"voice\":\"same|distinct|unclear\",\"event\":\"actual|recalled|hypothetical|quoted|none|unclear\",\"earlier\":{\"reading\":\"up to 24 words\",\"support_ids\":[\"exposed IDs\"]},\"between\":{\"reading\":\"up to 30 words, or missing\",\"support_ids\":[]},\"return\":{\"reading\":\"up to 24 words\",\"support_ids\":[\"exposed IDs\"]},\"counterreading\":\"up to 28 words\"}.\nChoose one enum value per field. Cite only exposed IDs. The between field names evidence explaining a changed or unchanged use; it may be in an endpoint block. Use empty IDs when unavailable. Do not force a turn or fabricate intermediate action. Keep the response within 650 tokens.",
+  "policies": [
+    "dense_top2",
+    "endpoints",
+    "ordered_song"
+  ],
+  "max_output_tokens": 1000,
+  "models": {
+    "openai": "gpt-5.4-mini",
+    "anthropic": "claude-haiku-4-5-20251001"
+  },
+  "cases_sha256": "9799160d1b809c25272b1911dd1e07feeaba4d971c51d09e037c0b515f6c5b5e",
+  "queries": [
+    "Motif: A repeated declaration of enduring affection for the beloved. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: The recurring claim that dancing together is enough. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: The recurring unwillingness to leave an attractive beloved. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: Having nowhere to go, repeated around a change in circumstances. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: The recurring invocation of a master and its power over a dependent person. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: The repeated plea to be left alone in a setting of confinement. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: The repeated claim that a woman does not seek a boyfriend after betrayal. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity.",
+    "Motif: A repeated claim of being ready to commit to a partner, alongside its negated answer. Does its returning use stay stable, gain another meaning, or belong to a different voice? Identify the textual reason and any ambiguity."
+  ],
+  "dense_index": "original lyric block vectors only; small; no annotation cards",
+  "repetitions_per_cell": 1,
+  "context_budgets": "2 dense blocks / 2 selected endpoint blocks / all song blocks; unequal"
+}

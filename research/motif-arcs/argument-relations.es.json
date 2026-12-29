@@ -1,0 +1,164 @@
+{
+  "status": "Mapa editorial de proposiciones; no son etiquetas de referencia independientes ni resultados nuevos de los modelos.",
+  "date_local": "2026-10-16",
+  "method": "Paráfrasis originales a partir de las notas de lectura en español, las parejas congeladas y la auditoría de posición. Cada nodo separa una proposición, una voz inferida, su alcance temporal y su modalidad. Las aristas nombran relaciones discursivas propuestas por el autor.",
+  "layout": "Posiciones manuales para hacer legibles las relaciones. La distancia, el color y las flechas no representan coordenadas de embeddings, probabilidades ni causalidad.",
+  "sources": [
+    "research/motif-arcs/close-reading-notes.es.json",
+    "research/motif-arcs/extension-cases.json",
+    "research/motif-arcs/results/specialist-audit.json"
+  ],
+  "cases": [
+    {
+      "case_id": "love_uncertainty",
+      "title": "Something",
+      "finding": "Dos afirmaciones compatibles: la voluntad de permanecer ahora no exige saber cuánto crecerá el amor.",
+      "nodes": [
+        {
+          "id": "present_first",
+          "heading": "Quiero permanecer",
+          "proposition": "La voz expresa apego y voluntad de seguir con la persona amada.",
+          "voice": "Voz que expresa apego",
+          "voice_short": "Voz afectiva",
+          "time": "Presente",
+          "modality": "Deseo afirmado",
+          "support_ids": ["S015:B001"],
+          "position_in_pair": "Primera aparición"
+        },
+        {
+          "id": "future_uncertainty",
+          "heading": "No sé si crecerá",
+          "proposition": "La voz admite desconocer la evolución futura del amor.",
+          "voice": "La misma voz, según la lectura propuesta",
+          "voice_short": "Misma voz inferida",
+          "time": "Futuro",
+          "modality": "Incertidumbre explícita",
+          "support_ids": ["S015:B002"],
+          "position_in_pair": "Entre las apariciones"
+        },
+        {
+          "id": "present_return",
+          "heading": "El apego continúa",
+          "proposition": "La voluntad presente de permanecer vuelve después de esa admisión.",
+          "voice": "La misma voz, según la lectura propuesta",
+          "voice_short": "Misma voz inferida",
+          "time": "Presente",
+          "modality": "Deseo reafirmado",
+          "support_ids": ["S015:B003"],
+          "position_in_pair": "Retorno"
+        }
+      ],
+      "edges": [
+        {"source": "present_first", "target": "present_return", "relation": "persistencia", "explanation": "El apego presente se mantiene entre los dos pasajes elegidos."},
+        {"source": "future_uncertainty", "target": "present_return", "relation": "compatible", "explanation": "Desconocer el crecimiento futuro no niega la voluntad actual de permanecer."}
+      ],
+      "counterreading": "El presente nunca garantizó el futuro; el pasaje intermedio puede aclarar un límite que ya existía.",
+      "not_established": "No se demuestra que la voz retire una garantía previa ni cambie a una postura opuesta."
+    },
+    {
+      "case_id": "master_address",
+      "title": "Master of Puppets",
+      "finding": "El mandato persiste. Una voz dependiente cuestiona su autoridad; el controlador no se transforma en quien protesta.",
+      "nodes": [
+        {
+          "id": "control_first",
+          "heading": "El control se afirma",
+          "proposition": "Una fuerza dominante se atribuye poder sobre quien depende de ella.",
+          "voice": "Fuerza dominante, personificada en el texto",
+          "voice_short": "Rol controlador",
+          "time": "Presente del mandato",
+          "modality": "Afirmación de dominio",
+          "support_ids": ["S032:B003"],
+          "position_in_pair": "Primera aparición"
+        },
+        {
+          "id": "dependent_objection",
+          "heading": "Se reclama reparación",
+          "proposition": "Otra posición denuncia promesas incumplidas y reclama una respuesta.",
+          "voice": "Voz dependiente, inferida por su apelación al otro",
+          "voice_short": "Rol dependiente inferido",
+          "time": "Reclamo presente; promesas previas",
+          "modality": "Queja y petición",
+          "support_ids": ["S032:B007", "S032:B008", "S032:B009"],
+          "position_in_pair": "Entre las apariciones"
+        },
+        {
+          "id": "control_return",
+          "heading": "Vuelve el mandato",
+          "proposition": "La afirmación de dominio retorna después de que se haya expresado el reclamo.",
+          "voice": "Rol controlador, según la lectura propuesta",
+          "voice_short": "Rol controlador",
+          "time": "Presente del mandato",
+          "modality": "Dominio reafirmado",
+          "support_ids": ["S032:B010"],
+          "position_in_pair": "Retorno"
+        }
+      ],
+      "edges": [
+        {"source": "control_first", "target": "control_return", "relation": "persistencia", "explanation": "La postura dominante vuelve; no se narra su rectificación."},
+        {"source": "dependent_objection", "target": "control_return", "relation": "objeción", "explanation": "El reclamo disputa las promesas y la autoridad del poder que vuelve a hablar."}
+      ],
+      "counterreading": "La atribución local de voces es interpretativa y la amenaza ya era visible antes del reclamo.",
+      "not_established": "La objeción no demuestra que el controlador cambie de postura, que la persona se libere o que haya una fuga consumada."
+    },
+    {
+      "case_id": "puesto_reply",
+      "title": "Puesto Pa’ Ti",
+      "finding": "Una promesa y una negativa pueden compartir el bloque de retorno sin pertenecer a una misma voz ni afirmar lo mismo.",
+      "nodes": [
+        {
+          "id": "promise_first",
+          "heading": "Se ofrece compromiso",
+          "proposition": "Una voz se disculpa y promete cambiar hábitos para recuperar el vínculo.",
+          "voice": "Voz que propone volver",
+          "voice_short": "Voz que ofrece volver",
+          "time": "Futuro ofrecido",
+          "modality": "Promesa, no hecho probado",
+          "support_ids": ["S053:B002"],
+          "position_in_pair": "Primera aparición"
+        },
+        {
+          "id": "injury_reasons",
+          "heading": "Se recuerdan los daños",
+          "proposition": "La parte herida recuerda abandono y cuestiona las razones para aceptar el regreso.",
+          "voice": "Parte herida que responde a la propuesta",
+          "voice_short": "Voz que objeta volver",
+          "time": "Daños previos; evaluación presente",
+          "modality": "Reproche y evaluación",
+          "support_ids": ["S053:B006", "S053:B007", "S053:B011"],
+          "position_in_pair": "Entre las apariciones"
+        },
+        {
+          "id": "promise_return",
+          "heading": "La promesa se retoma",
+          "proposition": "En el bloque del retorno también reaparece la disposición de quien ofrece compromiso.",
+          "voice": "Voz que propone volver",
+          "voice_short": "Voz que ofrece volver",
+          "time": "Futuro ofrecido",
+          "modality": "Compromiso reiterado",
+          "support_ids": ["S053:B012"],
+          "position_in_pair": "Retorno; bloque con varias voces"
+        },
+        {
+          "id": "refusal_return",
+          "heading": "La otra voz rechaza",
+          "proposition": "La respuesta niega la disposición a retomar la relación.",
+          "voice": "Parte herida que responde a la propuesta",
+          "voice_short": "Voz que objeta volver",
+          "time": "Decisión presente sobre el vínculo",
+          "modality": "Negativa",
+          "support_ids": ["S053:B012"],
+          "position_in_pair": "Retorno; bloque con varias voces"
+        }
+      ],
+      "edges": [
+        {"source": "promise_first", "target": "promise_return", "relation": "persistencia", "explanation": "La promesa vuelve en la voz que propone el regreso."},
+        {"source": "injury_reasons", "target": "refusal_return", "relation": "razón para rechazo", "explanation": "Los daños recordados dan contenido al rechazo; esta es una relación justificativa, no una causalidad comprobada."},
+        {"source": "refusal_return", "target": "promise_return", "relation": "objeción", "explanation": "La parte herida no acepta la propuesta que la otra voz sostiene."}
+      ],
+      "counterreading": "B012 mezcla intervenciones: para separar exactamente las voces se necesita una anotación más fina que estos bloques.",
+      "not_established": "No es el cambio de opinión de una sola persona, una reconciliación demostrada ni una prueba aislada de que el embedding falle ante la negación."
+    }
+  ],
+  "caption": "Mapas editoriales de relaciones entre proposiciones. Las cajas distinguen voz, alcance temporal, modalidad y direcciones de fuente. Verde indica persistencia o compatibilidad; rojo, objeción; azul, una razón ofrecida para rechazar. Las posiciones son manuales y las flechas nombran relaciones discursivas, no distancias de embeddings, hechos consumados ni causas probadas. En Something, la incertidumbre futura es compatible con el apego presente; en Master, el mandato persiste bajo objeción; en Puesto, el retorno contiene promesa y rechazo de voces distintas. Las atribuciones de voz y las relaciones se presentan como lecturas discutibles del autor."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "qotsa-source-interpretation-correction-v1",
+  "scope": "Editorial interpretations only; no alteration of provider responses, frozen pre-RAG anchors, vectors or numerical results.",
+  "reason_es": "Beber con propósito de borrar se relata; la soledad no establece el resultado de la operación sobre memoria. Se conserva el cambio figurado de las naves como soporte diferente.",
+  "changes": [
+    {
+      "file": "album-close-readings.es.json",
+      "path": "$.transitions[4].heading_es",
+      "before_es": "2007 → 2013: querer una mentira y fracasar al borrar una memoria",
+      "after_es": "2007 → 2013: querer una mentira e intentar borrar una memoria"
+    },
+    {
+      "file": "album-close-readings.es.json",
+      "path": "$.transitions[4].relation_change_es",
+      "before_es": "3s & 7s solicita la mentira que prefiere escuchar, aunque registra su coste; I Sat by the Ocean relata un intento de borrado fallido, contrasta expectativa amorosa con soledad y convierte distancia figurada en colisión.",
+      "after_es": "3s & 7s solicita la mentira que prefiere escuchar, aunque registra su coste; I Sat by the Ocean relata consumo con propósito de borrado sin acreditar su cumplimiento, contrasta expectativa amorosa con soledad y convierte distancia figurada en colisión."
+    },
+    {
+      "file": "album-close-readings.es.json",
+      "path": "$.transitions[4].proposed_narrative_es",
+      "before_es": "Entre Era Vulgaris y ...Like Clockwork se puede leer una modificación de la defensa, sin fingir que antes no había conciencia del daño. 3s & 7s quiere una mentira y sabe que la verdad duele; incluso la enseñanza del amigo lleva una advertencia. I Sat by the Ocean sitúa el intento de borrar al otro dentro de una experiencia que no obedece: el propósito no evita la soledad y la imagen que permitía pensar distancia acaba en colisión. El cambio tiene menos que ver con volverse triste que con dejar visible el fracaso de una operación de control. Vampyre lleva esa diferencia al límite: sobrevivir no equivale a volver a sentirse acompañado.",
+      "after_es": "Entre Era Vulgaris y ...Like Clockwork se puede leer una modificación de la defensa, sin fingir que antes no había conciencia del daño. 3s & 7s quiere una mentira y sabe que la verdad duele; incluso la enseñanza del amigo lleva una advertencia. I Sat by the Ocean relata consumo con propósito de borrado, sin demostrar su éxito o fracaso sobre la memoria. La soledad y la imagen que pasa de distancia a colisión permiten discutir la tensión entre propósito y estado actual. Vampyre distingue sobrevivir, integridad y amor, sin resolver de manera uniforme la relación."
+    },
+    {
+      "file": "album-close-readings.es.json",
+      "path": "$.long_motifs[1].stops[5].function_es",
+      "before_es": "Borrar al otro fracasa como proyecto; sobrevivir no restituye amor ni integridad.",
+      "after_es": "Borrar al otro es un propósito cuyo resultado no se acredita; sobrevivir no restituye amor ni integridad."
+    },
+    {
+      "file": "album-transition-audit.json",
+      "path": "$.transitions[4].bridge_close_reading.right.passages[0].paraphrase_es",
+      "before_es": "El intento de borrar al otro no evita enfrentarlo.",
+      "after_es": "Se relata consumo con propósito de borrar al otro y una dificultad de enfrentarlo; el borrado no se acredita."
+    },
+    {
+      "file": "album-transition-audit.json",
+      "path": "$.transitions[4].bridge_close_reading.comparison_es",
+      "before_es": "Una mentira deseada como protección se compara con el fracaso de borrar y con la intensificación de un conflicto de vínculo.",
+      "after_es": "Una mentira deseada como protección se compara con el propósito de borrar cuyo resultado no se acredita y con la intensificación figurada de un conflicto de vínculo."
+    }
+  ]
+}

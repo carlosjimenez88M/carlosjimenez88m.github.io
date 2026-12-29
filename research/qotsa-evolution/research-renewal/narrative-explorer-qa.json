@@ -1,0 +1,33 @@
+{
+  "schema": "qotsa-narrative-explorer-qa-v1",
+  "api_calls": 0,
+  "raw_lyrics_exported": false,
+  "javascript_syntax": "passed",
+  "complete_condition_cells": 240,
+  "windows": 36,
+  "reader_responses": 36,
+  "browser_checked": [
+    "CP02-large-I-w1-w6",
+    "CP02-large-II-w1",
+    "CP02-e5-II-w1",
+    "CP03-e5-II-ablations-margin-and-cosB",
+    "CP04-II-reader-errors-retained",
+    "w0-no-reader-claim"
+  ],
+  "desktop_viewport": 1280,
+  "desktop_overflow": false,
+  "mobile_frame_width": 400,
+  "mobile_visual_check": "passed",
+  "screenshots": [
+    "/private/tmp/qotsa-narrative-explorer-desktop.png",
+    "/private/tmp/qotsa-narrative-explorer-mobile.png"
+  ],
+  "sha256": {
+    "build_narrative_explorer.py": "cc76d8a6b49948330a5ac7f0246cb1ac9eb280fd22481a0bb4dc61c83b27e957",
+    "narrative-explorer.html": "5e37ea05d9813bd091d91c90a8ae928d67f58258fdf11ff57a4ba151bcbbcec1",
+    "narrative-explorer.css": "c8d57edde157d58ed817aa3460b94e1b5095e18f42636c2262f52225d4743849",
+    "narrative-explorer.js": "9395056a9326d925456a59476ee5c5b09be0caffbfeccda83dc764ce0940a644",
+    "narrative-explorer.json": "05d9f4c08976a50298bcd00884ba15d89dde84819e5e2121c093c876d3980dba",
+    "ai-engineer-review.es.md": "d3e2b9e071172ae64ef680424f19fafcaa2e0f0e1b9842512e6d69aeeed8ce31"
+  }
+}

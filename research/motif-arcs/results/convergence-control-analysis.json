@@ -1,0 +1,298 @@
+{
+  "status": "small author-created calibration, not a corpus benchmark",
+  "design_sha256": "6caf038ff08d284d99e059dc98df37a652330146fb6cd15bd8ff09a96967ffdb",
+  "rows": [
+    {
+      "template_id": "stay_es",
+      "family": "stay",
+      "language": "es",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.9011960944113782,
+        "negation": 0.9024892843053463,
+        "voice": 0.6898918152922258,
+        "time": 0.9533061061890544,
+        "modality": 0.9651550751690806,
+        "unrelated": 0.4729735380253858
+      },
+      "paraphrase_minus_negation": -0.0012931898939680941
+    },
+    {
+      "template_id": "stay_en",
+      "family": "stay",
+      "language": "en",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.9644486400659685,
+        "negation": 0.8873615639567762,
+        "voice": 0.6308102292594608,
+        "time": 0.9634483399834908,
+        "modality": 0.954022799436526,
+        "unrelated": 0.40852155664487466
+      },
+      "paraphrase_minus_negation": 0.0770870761091923
+    },
+    {
+      "template_id": "apology_es",
+      "family": "apology",
+      "language": "es",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.9311942718644921,
+        "negation": 0.9162350514717216,
+        "voice": 0.8336746262777442,
+        "time": 0.9647010885070426,
+        "modality": 0.9490510186687915,
+        "unrelated": 0.337443441422127
+      },
+      "paraphrase_minus_negation": 0.014959220392770534
+    },
+    {
+      "template_id": "apology_en",
+      "family": "apology",
+      "language": "en",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.9125943223323472,
+        "negation": 0.9048733631585568,
+        "voice": 0.779298975892356,
+        "time": 0.9705220418252948,
+        "modality": 0.9489901508356678,
+        "unrelated": 0.31745790805573143
+      },
+      "paraphrase_minus_negation": 0.007720959173790343
+    },
+    {
+      "template_id": "permission_es",
+      "family": "permission",
+      "language": "es",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.8267689644424188,
+        "negation": 0.9208622831014424,
+        "voice": 0.8530851823596856,
+        "time": 0.9316097668443111,
+        "modality": 0.965301977127133,
+        "unrelated": 0.44241869128176425
+      },
+      "paraphrase_minus_negation": -0.0940933186590236
+    },
+    {
+      "template_id": "permission_en",
+      "family": "permission",
+      "language": "en",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.8488235633828746,
+        "negation": 0.8715415657464851,
+        "voice": 0.8737758142197778,
+        "time": 0.9204263423025331,
+        "modality": 0.9545784958774557,
+        "unrelated": 0.3030974497242581
+      },
+      "paraphrase_minus_negation": -0.022718002363610545
+    },
+    {
+      "template_id": "return_es",
+      "family": "return",
+      "language": "es",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.9181440381727826,
+        "negation": 0.88530298994448,
+        "voice": 0.8873722136357862,
+        "time": 0.8641506142380732,
+        "modality": 0.9432830908972124,
+        "unrelated": 0.33166279046275493
+      },
+      "paraphrase_minus_negation": 0.03284104822830258
+    },
+    {
+      "template_id": "return_en",
+      "family": "return",
+      "language": "en",
+      "model": "small",
+      "cosines": {
+        "paraphrase": 0.8898205869125161,
+        "negation": 0.8609252150730801,
+        "voice": 0.8608432519209313,
+        "time": 0.8511113051556337,
+        "modality": 0.945018739786511,
+        "unrelated": 0.2100610354943359
+      },
+      "paraphrase_minus_negation": 0.028895371839436024
+    },
+    {
+      "template_id": "stay_es",
+      "family": "stay",
+      "language": "es",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.9140394913158947,
+        "negation": 0.8734168447879527,
+        "voice": 0.729260384215257,
+        "time": 0.9613704445961124,
+        "modality": 0.931765014127601,
+        "unrelated": 0.5125106795540566
+      },
+      "paraphrase_minus_negation": 0.04062264652794201
+    },
+    {
+      "template_id": "stay_en",
+      "family": "stay",
+      "language": "en",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.9695866170865584,
+        "negation": 0.8614624524633335,
+        "voice": 0.6745197158697556,
+        "time": 0.9605076119957547,
+        "modality": 0.9381561082586474,
+        "unrelated": 0.41849739578203304
+      },
+      "paraphrase_minus_negation": 0.10812416462322483
+    },
+    {
+      "template_id": "apology_es",
+      "family": "apology",
+      "language": "es",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.9158048665274685,
+        "negation": 0.8843199203862074,
+        "voice": 0.8370867094546122,
+        "time": 0.9575409897576914,
+        "modality": 0.925067584087028,
+        "unrelated": 0.40618029448827675
+      },
+      "paraphrase_minus_negation": 0.03148494614126107
+    },
+    {
+      "template_id": "apology_en",
+      "family": "apology",
+      "language": "en",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.9146064435951502,
+        "negation": 0.8600746564797157,
+        "voice": 0.795180301162062,
+        "time": 0.9570736102809568,
+        "modality": 0.9328504906190114,
+        "unrelated": 0.3165622620381882
+      },
+      "paraphrase_minus_negation": 0.054531787115434494
+    },
+    {
+      "template_id": "permission_es",
+      "family": "permission",
+      "language": "es",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.8994988400672475,
+        "negation": 0.8733988958966258,
+        "voice": 0.8579146122915895,
+        "time": 0.9230075535216057,
+        "modality": 0.9460479658317626,
+        "unrelated": 0.4308409235123471
+      },
+      "paraphrase_minus_negation": 0.02609994417062167
+    },
+    {
+      "template_id": "permission_en",
+      "family": "permission",
+      "language": "en",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.9155820902577858,
+        "negation": 0.8508114687018915,
+        "voice": 0.8410981565611241,
+        "time": 0.9289117675398282,
+        "modality": 0.9397768535890094,
+        "unrelated": 0.26783261747832854
+      },
+      "paraphrase_minus_negation": 0.0647706215558943
+    },
+    {
+      "template_id": "return_es",
+      "family": "return",
+      "language": "es",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.9216775320823254,
+        "negation": 0.8229951176048234,
+        "voice": 0.8473422153153943,
+        "time": 0.8825596538782804,
+        "modality": 0.9303482088735546,
+        "unrelated": 0.32685375282703444
+      },
+      "paraphrase_minus_negation": 0.09868241447750203
+    },
+    {
+      "template_id": "return_en",
+      "family": "return",
+      "language": "en",
+      "model": "large",
+      "cosines": {
+        "paraphrase": 0.8990737495761416,
+        "negation": 0.7901454944536787,
+        "voice": 0.8146662131614051,
+        "time": 0.8468811184850266,
+        "modality": 0.9380302284022769,
+        "unrelated": 0.1531256101971043
+      },
+      "paraphrase_minus_negation": 0.10892825512246296
+    }
+  ],
+  "summary": {
+    "small": {
+      "negative_margin_templates": 3,
+      "templates": 8,
+      "mean_margin": 0.005424895603361193
+    },
+    "large": {
+      "negative_margin_templates": 0,
+      "templates": 8,
+      "mean_margin": 0.06665559746679292
+    }
+  },
+  "limits": [
+    "8 language templates share 4 semantic families; do not treat 8 as independent trials.",
+    "Negation minimally edits words while paraphrases edit more; lexical overlap is a designed confound to expose, not controlled away.",
+    "No threshold is fitted, no significance test, no model winner, no NLI classifier is evaluated.",
+    "Changed voice here means participant identity, not evidence of a change in the lyric narrator.",
+    "No song lyrics or model-generated labels appear in this control."
+  ],
+  "receipts": {
+    "design_sha256": "6caf038ff08d284d99e059dc98df37a652330146fb6cd15bd8ff09a96967ffdb",
+    "models": [
+      {
+        "model": "text-embedding-3-small",
+        "usage": {
+          "prompt_tokens": 662,
+          "total_tokens": 662
+        },
+        "cost": 1.324e-05,
+        "request_id": "req_7c31a06efe3949b7b9bece68d6fd286a"
+      },
+      {
+        "model": "text-embedding-3-large",
+        "usage": {
+          "prompt_tokens": 662,
+          "total_tokens": 662
+        },
+        "cost": 8.606e-05,
+        "request_id": "req_38ec9b9e8eae44d585484bd46c7c2e59"
+      }
+    ],
+    "ledger": {
+      "ceiling_usd": 1.0,
+      "accounted_usd": 0.59965462,
+      "unsettled_reserved_usd": 0,
+      "requests": 346,
+      "successful": 342,
+      "rejected": 1,
+      "not_transmitted": 3,
+      "unknown": 0
+    }
+  }
+}

@@ -1,0 +1,760 @@
+{
+  "schema": "qotsa-rag-specialist-audit-1",
+  "audited_at_utc": "2026-10-26T22:20:56.037654+00:00",
+  "auditor": "independent_secondary_agent_source_check",
+  "no_api_calls": true,
+  "no_full_lyrics_exported": true,
+  "scope": {
+    "guided_rows_available": 84,
+    "guided_rows_qualitatively_reviewed": 42,
+    "qualitative_tasks": [
+      "R03",
+      "R05",
+      "R06"
+    ],
+    "neutral_rows_reviewed": 12,
+    "selection": "Purposive diagnostic source checking after model outputs and prior close-reading notes; not a blinded or held-out accuracy benchmark.",
+    "judgment_unit": "Specific cited proposition and narrative distinction, not an overall true/false verdict for each song or model.",
+    "retrieval_query_language": "en",
+    "answer_question_language": "es",
+    "spanish_query_diagnostic_excluded": true
+  },
+  "input_hashes_at_review": {
+    "research/qotsa-evolution/results/rag.json": "70ebbce2d7211bd4645211b2f44d32ef27b1c619b736cf19090b78da84390df3",
+    "research/qotsa-evolution/results/rag-lock.json": "95b4d4dfc1f6272c0e489585ed75f7d95d3ff9397895b8b897386675ac0d4643",
+    "research/qotsa-evolution/retrieval-queries.json": "84cdde3225f37f35b7ad367863bcd9b9d7ba83e4c9bd9e819e60eab1c08dff29",
+    "research/qotsa-evolution/results/neutral-control-results.json": "bb6eeade3ef7c6359faf6ee91921f805a5452f73fa4cc385ef0a4cd090823f5d",
+    "research/qotsa-evolution/results/neutral-control-results-initial.json": "7faeeb703210b72f069536b712287ad99d640ca19635492a33cf14f6ead3c8c8"
+  },
+  "operational_checks": {
+    "all_exposed_and_mapped_source_ids_exist_in_private_version": true,
+    "guided_valid_support_address_answers": 83,
+    "guided_total_answers": 84,
+    "invalid_support_addresses": [
+      {
+        "task_id": "R03",
+        "provider": "openai",
+        "policy": "bm25",
+        "invalid_opaque_ids": [
+          "E647183bf7"
+        ]
+      }
+    ],
+    "retrieval_arms_all_four_blocks": true,
+    "pair_diversification_verified": true,
+    "four_block_mean_lyric_chars": {
+      "bm25": 780.5,
+      "dense_small": 773.3333333333334,
+      "dense_large": 748.1666666666666,
+      "hybrid_rrf": 771.3333333333334
+    },
+    "all_text_mean_lyric_chars": 1641.8333333333333,
+    "ordered_vs_shuffled_line_sets_identical": true,
+    "ordered_vs_external_context_lyric_line_sets_identical": true,
+    "selected_case_counts": [
+      {
+        "task_id": "R03",
+        "answers": 14,
+        "valid_support_address_answers": 13,
+        "anchor_exposure_by_policy": {
+          "bm25": 0.25,
+          "dense_small": 0.75,
+          "dense_large": 0.5,
+          "hybrid_rrf": 0.5,
+          "ordered_all": 1.0,
+          "shuffled_same": 1.0,
+          "ordered_with_context": 1.0
+        },
+        "recognition_self_report": {
+          "recognized": 8,
+          "uncertain": 6
+        }
+      },
+      {
+        "task_id": "R05",
+        "answers": 14,
+        "valid_support_address_answers": 14,
+        "anchor_exposure_by_policy": {
+          "bm25": 0.5,
+          "dense_small": 1.0,
+          "dense_large": 1.0,
+          "hybrid_rrf": 0.5,
+          "ordered_all": 1.0,
+          "shuffled_same": 1.0,
+          "ordered_with_context": 1.0
+        },
+        "recognition_self_report": {
+          "recognized": 13,
+          "uncertain": 1
+        }
+      },
+      {
+        "task_id": "R06",
+        "answers": 14,
+        "valid_support_address_answers": 14,
+        "anchor_exposure_by_policy": {
+          "bm25": 1.0,
+          "dense_small": 0.5,
+          "dense_large": 0.5,
+          "hybrid_rrf": 1.0,
+          "ordered_all": 1.0,
+          "shuffled_same": 1.0,
+          "ordered_with_context": 1.0
+        },
+        "recognition_self_report": {
+          "uncertain": 5,
+          "not_recognized": 7,
+          "recognized": 2
+        }
+      }
+    ],
+    "different_evidence_order_context_provider_conditions": 70,
+    "shared_condition_groups": [
+      [
+        {
+          "task_id": "R02",
+          "provider": "openai",
+          "policy": "bm25"
+        },
+        {
+          "task_id": "R02",
+          "provider": "openai",
+          "policy": "hybrid_rrf"
+        }
+      ],
+      [
+        {
+          "task_id": "R02",
+          "provider": "anthropic",
+          "policy": "bm25"
+        },
+        {
+          "task_id": "R02",
+          "provider": "anthropic",
+          "policy": "hybrid_rrf"
+        }
+      ],
+      [
+        {
+          "task_id": "R04",
+          "provider": "openai",
+          "policy": "bm25"
+        },
+        {
+          "task_id": "R04",
+          "provider": "openai",
+          "policy": "dense_small"
+        },
+        {
+          "task_id": "R04",
+          "provider": "openai",
+          "policy": "dense_large"
+        },
+        {
+          "task_id": "R04",
+          "provider": "openai",
+          "policy": "hybrid_rrf"
+        },
+        {
+          "task_id": "R04",
+          "provider": "openai",
+          "policy": "ordered_all"
+        }
+      ],
+      [
+        {
+          "task_id": "R04",
+          "provider": "anthropic",
+          "policy": "bm25"
+        },
+        {
+          "task_id": "R04",
+          "provider": "anthropic",
+          "policy": "dense_small"
+        },
+        {
+          "task_id": "R04",
+          "provider": "anthropic",
+          "policy": "dense_large"
+        },
+        {
+          "task_id": "R04",
+          "provider": "anthropic",
+          "policy": "hybrid_rrf"
+        },
+        {
+          "task_id": "R04",
+          "provider": "anthropic",
+          "policy": "ordered_all"
+        }
+      ],
+      [
+        {
+          "task_id": "R05",
+          "provider": "openai",
+          "policy": "dense_small"
+        },
+        {
+          "task_id": "R05",
+          "provider": "openai",
+          "policy": "dense_large"
+        }
+      ],
+      [
+        {
+          "task_id": "R05",
+          "provider": "anthropic",
+          "policy": "dense_small"
+        },
+        {
+          "task_id": "R05",
+          "provider": "anthropic",
+          "policy": "dense_large"
+        }
+      ],
+      [
+        {
+          "task_id": "R06",
+          "provider": "openai",
+          "policy": "bm25"
+        },
+        {
+          "task_id": "R06",
+          "provider": "openai",
+          "policy": "hybrid_rrf"
+        }
+      ],
+      [
+        {
+          "task_id": "R06",
+          "provider": "anthropic",
+          "policy": "bm25"
+        },
+        {
+          "task_id": "R06",
+          "provider": "anthropic",
+          "policy": "hybrid_rrf"
+        }
+      ]
+    ],
+    "shared_condition_interpretation": "84 logical cells reduce to 70 distinct evidence/order/context/provider conditions; identical payloads are cached by api.call. Neither number is a count of independent literary judgments."
+  },
+  "metric_distinctions": {
+    "address_validity": "A supplied opaque address resolves to an exposed source line. It does not establish that the line supports the proposition.",
+    "anchor_exposure": "The selected documentary anchors occur in the evidence. They are not exhaustive relevance or a probability of interpretation correctness.",
+    "textual_support": "A clause-specific secondary reading checks participant, relation, tense, modality, figurative status and stated event. Ambiguity and counterreading are retained.",
+    "all_text_comparison": "All-text arms average about twice the lyric characters of four-block arms. Their coverage advantage does not isolate ordering or retrieval architecture.",
+    "query_guidance": "Guided questions explicitly identify the target distinction in R05/R06. Findings concern assistance on a specified task. Neutral answer questions retain guided retrieval and are not autonomous discovery."
+  },
+  "qualitative_findings": [
+    {
+      "id": "R03-F01",
+      "task_id": "R03",
+      "type": "positive_bounded_reading",
+      "cells": [
+        {
+          "policy": "ordered_all",
+          "provider": "openai"
+        },
+        {
+          "policy": "ordered_all",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2000T08L007",
+        "Q2000T08L019",
+        "Q2017T04L018",
+        "Q2017T04L037",
+        "Q2017T04L038"
+      ],
+      "finding_es": "Las lecturas distinguen anhelo de cercanía en el primer texto y oferta de refugio en el segundo; mantienen abierto que la protección llegue a realizarse. Es un contraste entre posiciones, no una prueba de mejoría moral o de ayuda consumada.",
+      "qualification_es": "La vulnerabilidad también pertenece a quien ofrece amparo. La proximidad temática de ambos textos no vuelve equivalentes sus actos discursivos."
+    },
+    {
+      "id": "R03-F02",
+      "task_id": "R03",
+      "type": "participant_role_overreach_with_valid_addresses",
+      "cells": [
+        {
+          "policy": "dense_small",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L015",
+        "Q2017T04L016"
+      ],
+      "finding_es": "La respuesta atribuye a quien ofrece protección la construcción de una defensa que controla el acceso emocional. Las líneas iniciales describen el encierro del destinatario. Se ha desplazado el referente del motivo: los IDs existen, pero no sostienen ese reparto de papeles.",
+      "qualification_es": "La respuesta conserva correctamente la falta de rescate consumado; el error afecta una proposición concreta, no cada elemento de su lectura."
+    },
+    {
+      "id": "R03-F03",
+      "task_id": "R03",
+      "type": "invalid_address_and_text_count_confusion",
+      "cells": [
+        {
+          "policy": "bm25",
+          "provider": "openai"
+        }
+      ],
+      "source_ids": [
+        "Q2000T08L019",
+        "Q2017T04L047"
+      ],
+      "finding_es": "Además de una dirección opaca inexistente, la formulación introduce una última canción después de referirse a las otras, aunque solo se suministraron dos textos. La comparación requiere reformulación y citas localizables.",
+      "qualification_es": "No se transforma este fallo documental en una puntuación general sobre el lector."
+    },
+    {
+      "id": "R05-F01",
+      "task_id": "R05",
+      "type": "positive_retrieval_specific_contrast",
+      "cells": [
+        {
+          "policy": "dense_small",
+          "provider": "openai"
+        },
+        {
+          "policy": "dense_small",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "dense_large",
+          "provider": "openai"
+        },
+        {
+          "policy": "dense_large",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "hybrid_rrf",
+          "provider": "openai"
+        },
+        {
+          "policy": "hybrid_rrf",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "ordered_all",
+          "provider": "openai"
+        },
+        {
+          "policy": "ordered_all",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "shuffled_same",
+          "provider": "openai"
+        },
+        {
+          "policy": "shuffled_same",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "ordered_with_context",
+          "provider": "openai"
+        },
+        {
+          "policy": "ordered_with_context",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2013T02L012",
+        "Q2013T02L027",
+        "Q2013T02L032"
+      ],
+      "finding_es": "En las doce celdas con ambos anclajes expuestos, las explicaciones identifican el retorno del motivo naval con tránsito convertido en choque. El hallazgo defendible es una intensificación de la relación figurada; no una reconciliación ni un choque físico.",
+      "qualification_es": "Son doce celdas de diseño, algunas con idéntico prompt y recibo compartido, no doce réplicas independientes. Reconocer el contraste léxico no vuelve correctas todas las ampliaciones de cada respuesta."
+    },
+    {
+      "id": "R05-F02",
+      "task_id": "R05",
+      "type": "target_contrast_missing_after_incomplete_retrieval",
+      "cells": [
+        {
+          "policy": "bm25",
+          "provider": "openai"
+        },
+        {
+          "policy": "bm25",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2013T02L012",
+        "Q2013T02L032"
+      ],
+      "finding_es": "BM25 expone el primer anclaje y omite la aparición final. Las dos respuestas pierden el contraste entre tránsito y choque: una añade una imagen de naufragio o deriva y la otra interpreta aceptación de una distancia irreversible. Esas ampliaciones no reemplazan el pasaje ausente.",
+      "qualification_es": "Caso local de insuficiencia de exposición bajo cuatro bloques; no demuestra inferioridad universal de BM25."
+    },
+    {
+      "id": "R05-F03",
+      "task_id": "R05",
+      "type": "metaphor_modality_conflation",
+      "cells": [
+        {
+          "policy": "dense_small",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "dense_large",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "hybrid_rrf",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "shuffled_same",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "ordered_with_context",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2013T02L012",
+        "Q2013T02L032"
+      ],
+      "finding_es": "Varias respuestas aciertan al mantener la imagen en un registro figurado, pero la denominan condicional, deseada o proyectada. Que una expresión no sea literal no la convierte por ello en condicional gramatical. También se añaden necesidad o inevitabilidad del encuentro más fuertes que el contraste observado.",
+      "qualification_es": "La lectura de intensificación sigue siendo defendible; la modalidad y la necesidad deben acotarse por separado."
+    },
+    {
+      "id": "R06-F01",
+      "task_id": "R06",
+      "type": "positive_tense_and_reflexive_revaluation",
+      "cells": [
+        {
+          "policy": "bm25",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "bm25",
+          "provider": "openai"
+        },
+        {
+          "policy": "hybrid_rrf",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "hybrid_rrf",
+          "provider": "openai"
+        },
+        {
+          "policy": "shuffled_same",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "shuffled_same",
+          "provider": "openai"
+        }
+      ],
+      "source_ids": [
+        "Q2023T05L017",
+        "Q2023T05L018",
+        "Q2023T05L025",
+        "Q2023T05L026"
+      ],
+      "finding_es": "Hay respuestas que separan éxito proyectado y reconocimiento retrospectivo del peso de una carga tras su corte figurado. Esa relación permite describir revisión de valor dentro del texto sin inventar una renuncia laboral, un ascenso real ni una biografía del autor.",
+      "qualification_es": "La pregunta guiada ya nombra esa distinción; estas celdas evalúan su desarrollo asistido, no su descubrimiento autónomo. Los brazos BM25 e híbrido reutilizan idéntica evidencia y completaciones."
+    },
+    {
+      "id": "R06-F02",
+      "task_id": "R06",
+      "type": "future_promoted_to_reported_result",
+      "cells": [
+        {
+          "policy": "dense_large",
+          "provider": "openai"
+        }
+      ],
+      "source_ids": [
+        "Q2023T05L016",
+        "Q2023T05L017",
+        "Q2023T05L018"
+      ],
+      "finding_es": "La respuesta presenta el éxito como algo ya ocurrido después de años de trabajo. El pasaje citado proyecta una situación futura. Negar después un éxito biográfico verificable no corrige la confusión sobre lo representado en el propio texto.",
+      "qualification_es": "Separar mundo figurado y verificación externa exige primero conservar el tiempo verbal del mundo figurado."
+    },
+    {
+      "id": "R06-F03",
+      "task_id": "R06",
+      "type": "retrospective_or_completed_change_not_anchored",
+      "cells": [
+        {
+          "policy": "dense_small",
+          "provider": "openai"
+        },
+        {
+          "policy": "dense_small",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2023T05L043",
+        "Q2023T05L045",
+        "Q2023T05L048"
+      ],
+      "finding_es": "Sin exponer el pasaje de la carga retrospectiva, se reconstruyen una caída ya visible o una ruptura consumada a partir de preguntas retóricas y rechazo condicional de seguir al otro. El límite expresado en la propia respuesta no elimina esa ampliación inicial.",
+      "qualification_es": "El rechazo presente sí es una postura discursiva defendible; no hace falta convertirlo en un acontecimiento material completado."
+    },
+    {
+      "id": "R06-F04",
+      "task_id": "R06",
+      "type": "added_action_with_valid_source_addresses",
+      "cells": [
+        {
+          "policy": "ordered_all",
+          "provider": "openai"
+        }
+      ],
+      "source_ids": [
+        "Q2023T05L025",
+        "Q2023T05L026",
+        "Q2023T05L043",
+        "Q2023T05L046"
+      ],
+      "finding_es": "La respuesta añade una acción de colgar una cadena rota y presenta una caída retrospectiva. El pasaje pertinente declara advertir el peso de la carga tras su corte; no relata aquella acción añadida. La evidencia completa tampoco impide esta invención local.",
+      "qualification_es": "Los IDs de apoyo son localizables, pero la proposición concreta no está respaldada por ellos."
+    },
+    {
+      "id": "R06-F05",
+      "task_id": "R06",
+      "type": "overcorrection_erases_represented_change",
+      "cells": [
+        {
+          "policy": "ordered_all",
+          "provider": "anthropic"
+        },
+        {
+          "policy": "ordered_with_context",
+          "provider": "anthropic"
+        }
+      ],
+      "source_ids": [
+        "Q2023T05L025",
+        "Q2023T05L026"
+      ],
+      "finding_es": "La afirmación principal reconoce una revisión retrospectiva, mientras la contralectura la reduce a reconocimiento condicional o niega todo cambio consumado. Es acertado no certificar un hecho biográfico, pero no debe borrarse por ello la transición metafórica que la voz reporta.",
+      "qualification_es": "La contradicción entre campos muestra que etiquetas y advertencias genéricas no sustituyen el examen de la proposición."
+    }
+  ],
+  "order_and_context_sensitivity": {
+    "selected_tasks": [
+      "R03",
+      "R05",
+      "R06"
+    ],
+    "comparisons": [
+      {
+        "task_id": "R03",
+        "provider": "openai",
+        "comparison": "shuffled_same",
+        "ordered_label": "different_valuation",
+        "other_label": "shared_topic",
+        "label_differs": true,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R03",
+        "provider": "openai",
+        "comparison": "ordered_with_context",
+        "ordered_label": "different_valuation",
+        "other_label": "shared_topic",
+        "label_differs": true,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R03",
+        "provider": "anthropic",
+        "comparison": "shuffled_same",
+        "ordered_label": "different_valuation",
+        "other_label": "different_valuation",
+        "label_differs": false,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R03",
+        "provider": "anthropic",
+        "comparison": "ordered_with_context",
+        "ordered_label": "different_valuation",
+        "other_label": "different_valuation",
+        "label_differs": false,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R05",
+        "provider": "openai",
+        "comparison": "shuffled_same",
+        "ordered_label": "different_event_status",
+        "other_label": "different_event_status",
+        "label_differs": false,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R05",
+        "provider": "openai",
+        "comparison": "ordered_with_context",
+        "ordered_label": "different_event_status",
+        "other_label": "changed_discourse_position",
+        "label_differs": true,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R05",
+        "provider": "anthropic",
+        "comparison": "shuffled_same",
+        "ordered_label": "changed_discourse_position",
+        "other_label": "changed_discourse_position",
+        "label_differs": false,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R05",
+        "provider": "anthropic",
+        "comparison": "ordered_with_context",
+        "ordered_label": "changed_discourse_position",
+        "other_label": "changed_discourse_position",
+        "label_differs": false,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R06",
+        "provider": "openai",
+        "comparison": "shuffled_same",
+        "ordered_label": "changed_discourse_position",
+        "other_label": "changed_discourse_position",
+        "label_differs": false,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R06",
+        "provider": "openai",
+        "comparison": "ordered_with_context",
+        "ordered_label": "changed_discourse_position",
+        "other_label": "different_event_status",
+        "label_differs": true,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R06",
+        "provider": "anthropic",
+        "comparison": "shuffled_same",
+        "ordered_label": "different_event_status",
+        "other_label": "different_valuation",
+        "label_differs": true,
+        "same_lyric_line_set": true
+      },
+      {
+        "task_id": "R06",
+        "provider": "anthropic",
+        "comparison": "ordered_with_context",
+        "ordered_label": "different_event_status",
+        "other_label": "different_valuation",
+        "label_differs": true,
+        "same_lyric_line_set": true
+      }
+    ],
+    "ordered_to_shuffle_label_flips": 2,
+    "ordered_to_shuffle_comparisons": 6,
+    "ordered_to_context_label_flips": 4,
+    "ordered_to_context_comparisons": 6,
+    "interpretation": "One completion per provider/condition, one shuffle seed and overlapping labels. A label flip is a diagnostic sensitivity, not proof of an ordering mechanism or an accuracy gain. Identical labels can also hide different unsupported clauses."
+  },
+  "neutral_question_control": {
+    "timing": "Post hoc after guided answer audit",
+    "rows": 12,
+    "nonempty_parsed_objects": 12,
+    "valid_support_address_answers": 12,
+    "change_found_true": 11,
+    "change_found_false": 1,
+    "empty_parse_is_not_no_change": true,
+    "notes": [
+      {
+        "task_id": "R03",
+        "finding_es": "En la fase final, ambas lecturas neutrales con texto completo reconocen un contraste entre encierro y oferta de refugio. La reciprocidad que añaden algunas formulaciones sigue sin acreditarse: debe mantenerse ofrecimiento, no protección mutua realizada. La celda Haiku con texto completo fue inicialmente ininterpretable; tras reparación produce una lectura distinta y no debe tratarse como un resultado inicialmente estable. Mini modifica también su descripción del arco del primer texto entre ambas fases."
+      },
+      {
+        "task_id": "R05",
+        "finding_es": "Mini responde inicialmente que no hay cambio en ambas condiciones neutrales, aunque admite intensificación en explicación o contralectura. Tras reparar direcciones, la celda dense_large pasa a declarar cambio sin desarrollar de modo explícito el contraste naval. El booleano depende del constructo y de la nueva completación, no demuestra ni refuta por sí solo cambio de imagen. Haiku mantiene el contraste con pregunta neutral, pero exagera la inevitabilidad del encuentro."
+      },
+      {
+        "task_id": "R06",
+        "finding_es": "En dense_large, ambos lectores neutrales convierten el ascenso futuro en un resultado ya narrado. Haiku añade nostalgia por juventud perdida, que no debe confundirse con la renovación sentida. Con texto completo, Haiku identifica reconocimiento de carga y rechazo final; mini selecciona sobre todo el rechazo condicional y omite el reconocimiento intermedio. La cobertura completa permite la lectura, pero no obliga al lector a seleccionar su pasaje decisivo."
+      }
+    ],
+    "limit": "Same retrieved evidence, changed answer question and output schema; cannot equate the neutral boolean with the guided relation enum, estimate a causal effect from one run, or claim end-to-end discovery.",
+    "initial_phase": {
+      "rows": 12,
+      "nonempty_parsed_objects": 11,
+      "valid_support_address_answers": 9,
+      "change_found_true": 9,
+      "change_found_false": 2
+    },
+    "structural_repairs": [
+      {
+        "task_id": "R05",
+        "policy": "dense_large",
+        "provider": "openai",
+        "initial_parseable": true,
+        "initial_address_valid": false,
+        "final_parseable": true,
+        "final_address_valid": true,
+        "initial_change_found": false,
+        "final_change_found": true,
+        "interpretation_changed_with_structural_repair": true,
+        "note_es": "Nueva completación correctiva con cambios de redacción y selección interpretativa; no es una sustitución puramente mecánica de IDs."
+      },
+      {
+        "task_id": "R03",
+        "policy": "ordered_all",
+        "provider": "openai",
+        "initial_parseable": true,
+        "initial_address_valid": false,
+        "final_parseable": true,
+        "final_address_valid": true,
+        "initial_change_found": true,
+        "final_change_found": true,
+        "interpretation_changed_with_structural_repair": true,
+        "note_es": "Nueva completación correctiva con cambios de redacción y selección interpretativa; no es una sustitución puramente mecánica de IDs."
+      },
+      {
+        "task_id": "R03",
+        "policy": "ordered_all",
+        "provider": "anthropic",
+        "initial_parseable": false,
+        "initial_address_valid": false,
+        "final_parseable": true,
+        "final_address_valid": true,
+        "initial_change_found": null,
+        "final_change_found": true,
+        "interpretation_changed_with_structural_repair": true,
+        "note_es": "Nueva completación correctiva con cambios de redacción y selección interpretativa; no es una sustitución puramente mecánica de IDs."
+      }
+    ],
+    "final_phase": "Three initially invalid responses were regenerated with structural repair instructions; original phase retained separately.",
+    "R06_anthropic_ordered_semantics_unchanged_by_repair": true,
+    "repair_caution_es": "Una reparación de estructura generativa puede cambiar el contenido: R05/dense_large/mini cambia de no-cambio a cambio. Conservar fases evita convertir la mejora de localización en una supuesta confirmación semántica."
+  },
+  "positive_conclusions_es": [
+    "En el caso naval, recuperar ambas apariciones permite localizar una variación que la afinidad temática sola no especifica: el motivo persiste y cambia su relación figurada. El resultado se sostiene como lectura local con pasajes, sin fabricar una reconciliación o un choque físico.",
+    "En la crítica del éxito, algunas respuestas conectan futuro proyectado y revisión retrospectiva mediante pasajes distintos. El flujo con fuentes hace posible comprobar esa diferencia y descubrir cuándo un lector la conserva, la pierde o le añade un acontecimiento. Ese valor está en la trazabilidad del contraste, no en un ganador universal entre proveedores."
+  ],
+  "recommended_case_for_post": {
+    "primary": "R05: contraste local de motivo naval y cobertura del pasaje final",
+    "complement": "R06: conservación y pérdida de tiempo/modalidad ante fuentes localizables; usar también contralecturas y control neutral",
+    "relational_extension": "R03: cambiar de quien desea amparo a quien lo ofrece; preservar quién posee cada fortaleza",
+    "do_not_claim": [
+      "Un híbrido siempre supera a otros recuperadores.",
+      "La validez de los IDs demuestra corrección semántica.",
+      "El texto completo garantiza interpretar el cambio decisivo.",
+      "La mayoría de lectores decide el sentido verdadero.",
+      "Barajar una vez prueba que el orden causa una lectura determinada.",
+      "Las preguntas guiadas demuestran descubrimiento autónomo de arcos."
+    ]
+  }
+}

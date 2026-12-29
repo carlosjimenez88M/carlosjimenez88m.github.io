@@ -1,0 +1,392 @@
+album,n,title,stanza,is_copy,repeat_of,p1s,p2s,p1p,p2p,p3,imp,voc,q,neg,tok,vocs,mode,speaker,addressee
+ang,1,Como un Perro Enloquecido,0,False,,3,2,0,0,0,0,0,0,0,22,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,1,False,,4,8,0,0,1,0,0,0,1,27,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,2,False,,1,1,0,0,0,0,0,0,0,7,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,3,True,2.0,1,1,0,0,0,0,0,0,0,7,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,4,False,,3,4,0,0,1,0,0,0,1,29,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,5,True,2.0,1,1,0,0,0,0,0,0,0,7,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,6,True,2.0,1,1,0,0,0,0,0,0,0,7,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,7,False,,5,3,0,0,0,0,0,0,1,22,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,8,False,,2,1,0,0,1,0,0,0,0,12,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,9,False,,1,1,0,0,0,0,0,0,0,8,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,10,False,,1,1,0,0,0,0,0,0,2,5,,ADDR,yo,tú
+ang,1,Como un Perro Enloquecido,11,False,,2,4,0,0,0,2,0,0,7,19,,ADDR,yo,tú
+ang,2,Selva Negra,0,False,,1,0,0,0,2,0,0,0,0,17,,SELF,yo,∅
+ang,2,Selva Negra,1,False,,1,0,0,0,6,0,0,0,1,20,,SELF,yo,∅
+ang,2,Selva Negra,2,False,,0,0,0,0,4,0,0,4,0,15,,NARR,∅,∅
+ang,2,Selva Negra,3,False,,0,0,0,0,2,0,0,0,0,4,,NARR,∅,∅
+ang,2,Selva Negra,4,False,,1,1,0,0,3,0,0,3,0,13,,ADDR,yo,tú
+ang,2,Selva Negra,5,False,,1,3,0,0,3,2,0,3,0,16,,ADDR,yo,tú
+ang,2,Selva Negra,6,False,,0,0,0,0,6,0,0,0,1,18,,NARR,∅,∅
+ang,2,Selva Negra,7,False,,0,9,0,0,2,3,0,0,2,29,,ADDR,∅,tú
+ang,2,Selva Negra,8,False,,0,1,0,0,1,0,0,0,0,3,,ADDR,∅,tú
+ang,2,Selva Negra,9,True,2.0,0,0,0,0,4,0,0,4,0,15,,NARR,∅,∅
+ang,2,Selva Negra,10,True,3.0,0,0,0,0,2,0,0,0,0,4,,NARR,∅,∅
+ang,2,Selva Negra,11,True,4.0,1,1,0,0,3,0,0,3,0,13,,ADDR,yo,tú
+ang,2,Selva Negra,12,False,,1,3,0,0,3,2,0,3,0,17,,ADDR,yo,tú
+ang,2,Selva Negra,13,True,2.0,0,0,0,0,4,0,0,4,0,15,,NARR,∅,∅
+ang,2,Selva Negra,14,True,3.0,0,0,0,0,2,0,0,0,0,4,,NARR,∅,∅
+ang,2,Selva Negra,15,True,4.0,1,1,0,0,3,0,0,3,0,13,,ADDR,yo,tú
+ang,2,Selva Negra,16,True,5.0,1,3,0,0,3,2,0,3,0,16,,ADDR,yo,tú
+ang,2,Selva Negra,17,False,,1,3,0,0,3,2,0,3,0,16,,ADDR,yo,tú
+ang,2,Selva Negra,18,True,12.0,1,3,0,0,3,2,0,3,0,17,,ADDR,yo,tú
+ang,3,Hundido en un Rincón,0,False,,2,2,0,0,0,0,0,0,0,12,,ADDR,yo,tú
+ang,3,Hundido en un Rincón,1,False,,0,0,0,0,0,0,0,0,0,9,,NONE,∅,∅
+ang,3,Hundido en un Rincón,2,False,,1,1,0,0,0,0,0,0,1,10,,ADDR,yo,tú
+ang,3,Hundido en un Rincón,3,False,,2,0,0,0,1,0,0,0,1,10,,SELF,yo,∅
+ang,3,Hundido en un Rincón,4,False,,1,1,0,0,0,0,0,0,0,5,,ADDR,yo,tú
+ang,3,Hundido en un Rincón,5,False,,1,0,0,0,0,0,0,0,0,8,,SELF,yo,∅
+ang,3,Hundido en un Rincón,6,False,,1,0,0,0,0,0,0,0,0,11,,SELF,yo,∅
+ang,3,Hundido en un Rincón,7,False,,3,1,0,0,0,0,0,0,0,12,,ADDR,yo,tú
+ang,3,Hundido en un Rincón,8,False,,3,0,0,0,1,0,0,0,0,11,,SELF,yo,∅
+ang,3,Hundido en un Rincón,9,False,,4,1,0,0,0,0,0,0,1,17,,ADDR,yo,tú
+ang,3,Hundido en un Rincón,10,False,,0,0,0,0,0,0,0,0,0,4,,NONE,∅,∅
+ang,3,Hundido en un Rincón,11,True,5.0,1,0,0,0,0,0,0,0,0,8,,SELF,yo,∅
+ang,3,Hundido en un Rincón,12,False,,1,0,0,0,0,0,0,0,0,7,,SELF,yo,∅
+ang,3,Hundido en un Rincón,13,False,,0,0,0,0,0,0,0,0,0,9,,NONE,∅,∅
+ang,3,Hundido en un Rincón,14,True,13.0,0,0,0,0,0,0,0,0,0,9,,NONE,∅,∅
+ang,3,Hundido en un Rincón,15,False,,2,0,0,0,0,0,0,0,0,6,,SELF,yo,∅
+ang,3,Hundido en un Rincón,16,True,10.0,0,0,0,0,0,0,0,0,0,4,,NONE,∅,∅
+ang,3,Hundido en un Rincón,17,False,,0,0,0,0,0,0,0,0,1,8,,NONE,∅,∅
+ang,3,Hundido en un Rincón,18,True,17.0,0,0,0,0,0,0,0,0,1,8,,NONE,∅,∅
+ang,4,El Reloj Cucú,0,False,,3,0,0,0,4,0,0,0,0,18,,SELF,yo,∅
+ang,4,El Reloj Cucú,1,False,,1,4,0,0,3,4,2,0,0,23,cucú|cucú,ADDR,yo,tú
+ang,4,El Reloj Cucú,2,False,,1,0,1,0,3,0,0,0,0,15,,WE,nosotros,∅
+ang,4,El Reloj Cucú,3,False,,2,0,0,0,3,0,0,0,0,16,,SELF,yo,∅
+ang,4,El Reloj Cucú,4,False,,0,0,0,0,4,0,0,0,0,18,,NARR,∅,∅
+ang,4,El Reloj Cucú,5,True,1.0,1,4,0,0,3,4,2,0,0,23,cucú|cucú,ADDR,yo,tú
+ang,4,El Reloj Cucú,6,False,,1,0,2,0,2,0,0,0,0,14,,WE,nosotros,∅
+ang,4,El Reloj Cucú,7,False,,2,0,0,0,3,0,0,0,2,17,,SELF,yo,∅
+ang,4,El Reloj Cucú,8,True,1.0,1,4,0,0,3,4,2,0,0,23,cucú|cucú,ADDR,yo,tú
+ang,4,El Reloj Cucú,9,False,,0,4,0,0,3,4,2,0,0,19,cucú|cucú,ADDR,∅,tú
+ang,5,Mis Ojos,0,False,,6,0,0,0,3,0,0,0,0,19,,SELF,yo,∅
+ang,5,Mis Ojos,1,False,,1,1,0,0,0,0,0,0,0,16,,ADDR,yo,tú
+ang,5,Mis Ojos,2,False,,5,0,0,0,0,0,0,0,2,16,,SELF,yo,∅
+ang,5,Mis Ojos,3,False,,1,4,0,0,0,0,0,0,0,15,,ADDR,yo,tú
+ang,5,Mis Ojos,4,False,,6,4,0,0,3,1,1,1,2,27,soledad,ADDR,yo,tú
+ang,5,Mis Ojos,5,False,,2,6,0,0,6,0,0,0,6,28,,ADDR,yo,tú
+ang,5,Mis Ojos,6,False,,1,2,0,0,2,0,0,0,8,18,,ADDR,yo,tú
+ang,5,Mis Ojos,7,False,,1,2,0,0,3,0,0,0,0,19,,ADDR,yo,tú
+ang,5,Mis Ojos,8,True,4.0,6,4,0,0,3,1,1,1,2,27,soledad,ADDR,yo,tú
+ang,5,Mis Ojos,9,True,5.0,2,6,0,0,6,0,0,0,6,28,,ADDR,yo,tú
+ang,5,Mis Ojos,10,False,,2,5,0,0,5,0,0,0,10,39,,ADDR,yo,tú
+ang,6,Ana,0,False,,0,0,0,0,5,0,0,0,0,19,,NARR,∅,∅
+ang,6,Ana,1,False,,0,0,0,0,6,0,0,0,1,20,,NARR,∅,∅
+ang,6,Ana,2,False,,0,0,0,0,5,0,0,0,1,20,,NARR,∅,∅
+ang,6,Ana,3,False,,0,0,0,0,10,0,0,0,1,19,,NARR,∅,∅
+ang,6,Ana,4,False,,0,0,0,0,8,0,0,0,2,38,,NARR,∅,∅
+ang,6,Ana,5,False,,0,0,0,0,5,0,0,0,2,20,,NARR,∅,∅
+ang,6,Ana,6,False,,0,0,0,0,2,0,0,0,0,25,,NARR,∅,∅
+ang,6,Ana,7,True,4.0,0,0,0,0,8,0,0,0,2,38,,NARR,∅,∅
+ang,6,Ana,8,False,,0,0,0,0,9,0,0,0,3,24,,NARR,∅,∅
+ang,7,Siembra el Amor,0,False,,0,1,1,0,3,0,0,0,0,14,,ADDR,nosotros,tú
+ang,7,Siembra el Amor,1,False,,0,3,1,0,0,3,0,0,4,13,,ADDR,nosotros,tú
+ang,7,Siembra el Amor,2,False,,0,2,0,0,2,0,0,0,0,11,,ADDR,∅,tú
+ang,7,Siembra el Amor,3,False,,2,3,1,0,4,2,0,0,2,26,,ADDR,nosotros,tú
+ang,7,Siembra el Amor,4,False,,1,1,0,0,0,0,0,0,0,6,,ADDR,yo,tú
+ang,7,Siembra el Amor,5,True,2.0,0,2,0,0,2,0,0,0,0,11,,ADDR,∅,tú
+ang,7,Siembra el Amor,6,False,,1,3,0,0,3,0,0,0,0,23,,ADDR,yo,tú
+ang,7,Siembra el Amor,7,False,,0,0,0,0,1,0,0,0,0,6,,NARR,∅,∅
+ang,7,Siembra el Amor,8,True,2.0,0,2,0,0,2,0,0,0,0,11,,ADDR,∅,tú
+ang,7,Siembra el Amor,9,False,,0,5,0,0,4,1,0,0,3,22,,ADDR,∅,tú
+ang,8,Cuando los Ángeles Lloran,0,False,,0,0,0,0,3,0,0,0,0,15,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,1,False,,0,0,0,0,3,0,0,0,0,14,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,2,False,,0,0,0,0,3,0,0,0,0,16,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,3,False,,0,0,0,0,4,0,0,0,1,13,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,4,False,,0,0,0,0,0,0,0,0,0,1,,NONE,∅,∅
+ang,8,Cuando los Ángeles Lloran,5,False,,0,0,0,0,3,0,0,0,0,14,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,6,False,,0,0,0,0,1,0,0,0,0,13,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,7,False,,0,0,0,0,5,0,0,0,1,18,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,8,True,3.0,0,0,0,0,4,0,0,0,1,13,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,9,False,,0,0,0,0,4,0,0,0,0,15,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,10,True,4.0,0,0,0,0,0,0,0,0,0,1,,NONE,∅,∅
+ang,8,Cuando los Ángeles Lloran,11,False,,0,0,0,0,3,0,0,0,0,9,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,12,True,11.0,0,0,0,0,3,0,0,0,0,9,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,13,True,11.0,0,0,0,0,3,0,0,0,0,9,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,14,True,11.0,0,0,0,0,3,0,0,0,0,9,,NARR,∅,∅
+ang,8,Cuando los Ángeles Lloran,15,False,,0,0,0,0,0,0,0,0,4,18,,NONE,∅,∅
+ang,9,Déjame Entrar,0,False,,2,6,0,0,0,3,1,0,1,23,nena,ADDR,yo,tú
+ang,9,Déjame Entrar,1,False,,0,7,0,0,0,4,0,0,0,19,,ADDR,∅,tú
+ang,9,Déjame Entrar,2,False,,4,5,0,0,0,1,0,0,0,22,,ADDR,yo,tú
+ang,9,Déjame Entrar,3,False,,3,3,0,0,4,1,0,0,1,20,,ADDR,yo,tú
+ang,9,Déjame Entrar,4,False,,4,8,0,0,0,5,0,0,0,33,,ADDR,yo,tú
+ang,9,Déjame Entrar,5,False,,0,0,0,0,0,0,0,0,0,2,,NONE,∅,∅
+ang,9,Déjame Entrar,6,False,,2,6,0,0,0,3,1,0,4,26,nena,ADDR,yo,tú
+ang,9,Déjame Entrar,7,False,,4,5,0,0,0,1,0,0,0,23,,ADDR,yo,tú
+ang,9,Déjame Entrar,8,False,,2,4,0,0,0,2,0,0,0,18,,ADDR,yo,tú
+ang,9,Déjame Entrar,9,False,,2,4,0,0,0,3,0,0,0,15,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,0,False,,2,1,0,0,3,0,0,0,1,24,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,1,False,,3,3,0,0,0,0,0,0,0,25,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,2,False,,4,2,0,0,3,0,1,2,2,28,amor,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,3,False,,1,1,0,0,3,1,0,0,0,13,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,4,False,,1,0,0,0,4,0,0,0,3,19,,SELF,yo,∅
+ang,10,No Ha Parado de Llover,5,False,,2,3,0,0,2,0,0,0,2,16,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,6,False,,2,4,0,0,3,4,0,3,0,16,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,7,False,,4,2,0,0,3,0,1,2,2,28,amor,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,8,True,3.0,1,1,0,0,3,1,0,0,0,13,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,9,False,,1,0,0,0,4,0,0,0,3,20,,SELF,yo,∅
+ang,10,No Ha Parado de Llover,10,False,,0,0,0,0,0,0,0,0,0,5,,NONE,∅,∅
+ang,10,No Ha Parado de Llover,11,True,3.0,1,1,0,0,3,1,0,0,0,13,,ADDR,yo,tú
+ang,10,No Ha Parado de Llover,12,False,,1,0,0,0,5,0,0,0,3,20,,SELF,yo,∅
+ang,10,No Ha Parado de Llover,13,False,,0,0,0,0,1,0,0,0,4,12,,NARR,∅,∅
+ang,11,Antifaz,0,False,,0,0,0,0,4,0,0,0,1,16,,NARR,∅,∅
+ang,11,Antifaz,1,False,,0,1,0,0,2,0,0,0,0,15,,ADDR,∅,tú
+ang,11,Antifaz,2,False,,1,3,0,0,4,1,0,0,0,19,,ADDR,yo,tú
+ang,11,Antifaz,3,False,,0,0,0,0,3,0,0,0,0,11,,NARR,∅,∅
+ang,11,Antifaz,4,False,,0,5,0,0,2,3,0,0,2,16,,ADDR,∅,tú
+ang,11,Antifaz,5,False,,0,3,0,0,4,1,0,3,1,25,,ADDR,∅,tú
+ang,11,Antifaz,6,False,,0,0,0,0,4,0,0,0,1,16,,NARR,∅,∅
+ang,11,Antifaz,7,False,,1,3,0,0,3,1,0,0,0,17,,ADDR,yo,tú
+ang,11,Antifaz,8,True,4.0,0,5,0,0,2,3,0,0,2,16,,ADDR,∅,tú
+ang,11,Antifaz,9,True,5.0,0,3,0,0,4,1,0,3,1,25,,ADDR,∅,tú
+ang,11,Antifaz,10,False,,0,0,0,0,4,0,0,0,1,16,,NARR,∅,∅
+ang,11,Antifaz,11,False,,1,3,0,0,4,1,0,0,0,19,,ADDR,yo,tú
+ang,11,Antifaz,12,True,4.0,0,5,0,0,2,3,0,0,2,16,,ADDR,∅,tú
+ang,11,Antifaz,13,True,5.0,0,3,0,0,4,1,0,3,1,25,,ADDR,∅,tú
+ang,11,Antifaz,14,False,,0,0,0,0,0,0,2,0,0,8,marrano|marrano,ADDR,∅,tú
+ang,12,El Borracho,0,False,,3,0,0,0,3,0,0,0,0,30,,SELF,yo,∅
+ang,12,El Borracho,1,False,,0,0,0,0,0,0,0,0,0,1,,NONE,∅,∅
+ang,12,El Borracho,2,False,,0,0,0,0,2,0,0,0,2,18,,NARR,∅,∅
+ang,12,El Borracho,3,False,,3,0,0,0,2,0,0,0,0,18,,SELF,yo,∅
+ang,12,El Borracho,4,False,,0,0,0,0,5,0,0,0,2,33,,NARR,∅,∅
+ang,12,El Borracho,5,False,,5,0,0,0,1,0,0,0,0,17,,SELF,yo,∅
+ang,12,El Borracho,6,False,,1,1,0,0,1,0,0,0,0,20,,ADDR,yo,tú
+ang,12,El Borracho,7,True,4.0,0,0,0,0,5,0,0,0,2,33,,NARR,∅,∅
+ang,12,El Borracho,8,False,,0,0,0,0,0,0,0,0,0,2,,NONE,∅,∅
+ang,12,El Borracho,9,False,,0,0,0,4,7,4,0,0,2,29,,ADDR,∅,ustedes
+ang,12,El Borracho,10,False,,0,2,0,0,4,2,0,0,0,16,,ADDR,∅,tú
+ang,12,El Borracho,11,False,,0,2,0,0,3,2,0,0,0,15,,ADDR,∅,tú
+ang,12,El Borracho,12,False,,0,0,0,0,1,0,1,0,0,5,compadre,ADDR,∅,tú
+nin,1,De Pies a Cabeza,0,False,,0,2,0,0,2,0,0,2,0,15,,ADDR,∅,tú
+nin,1,De Pies a Cabeza,1,False,,1,3,0,0,2,1,0,2,0,14,,ADDR,yo,tú
+nin,1,De Pies a Cabeza,2,False,,2,3,0,0,1,0,0,0,1,24,,ADDR,yo,tú
+nin,1,De Pies a Cabeza,3,False,,0,4,0,0,4,0,0,2,2,21,,ADDR,∅,tú
+nin,1,De Pies a Cabeza,4,False,,2,4,0,0,1,1,0,1,0,16,,ADDR,yo,tú
+nin,1,De Pies a Cabeza,5,True,2.0,2,3,0,0,1,0,0,0,1,24,,ADDR,yo,tú
+nin,1,De Pies a Cabeza,6,False,,0,3,0,0,3,0,0,0,0,41,,ADDR,∅,tú
+nin,1,De Pies a Cabeza,7,True,2.0,2,3,0,0,1,0,0,0,1,24,,ADDR,yo,tú
+nin,1,De Pies a Cabeza,8,True,2.0,2,3,0,0,1,0,0,0,1,24,,ADDR,yo,tú
+nin,1,De Pies a Cabeza,9,False,,0,0,0,0,0,0,0,0,0,13,,NONE,∅,∅
+nin,2,Oye Mi Amor,0,False,,3,8,0,0,1,0,0,0,2,24,,ADDR,yo,tú
+nin,2,Oye Mi Amor,1,False,,6,12,0,0,5,0,0,0,3,52,,ADDR,yo,tú
+nin,2,Oye Mi Amor,2,False,,4,4,2,0,0,4,2,0,4,26,amor|amor,ADDR,nosotros,tú
+nin,2,Oye Mi Amor,3,False,,6,4,0,0,1,0,0,0,2,24,,ADDR,yo,tú
+nin,2,Oye Mi Amor,4,False,,0,5,0,0,3,0,0,0,7,30,,ADDR,∅,tú
+nin,2,Oye Mi Amor,5,True,2.0,4,4,2,0,0,4,2,0,4,26,amor|amor,ADDR,nosotros,tú
+nin,2,Oye Mi Amor,6,True,2.0,4,4,2,0,0,4,2,0,4,26,amor|amor,ADDR,nosotros,tú
+nin,3,Cachito,0,False,,0,1,0,0,0,0,0,0,0,9,,ADDR,∅,tú
+nin,3,Cachito,1,False,,0,1,0,0,1,0,0,0,0,12,,ADDR,∅,tú
+nin,3,Cachito,2,False,,2,1,0,0,2,0,0,0,0,12,,ADDR,yo,tú
+nin,3,Cachito,3,False,,0,0,0,0,0,0,0,0,1,2,,NONE,∅,∅
+nin,3,Cachito,4,False,,1,4,0,0,0,0,0,0,0,28,,ADDR,yo,tú
+nin,3,Cachito,5,False,,2,2,0,0,3,0,0,0,0,25,,ADDR,yo,tú
+nin,3,Cachito,6,False,,1,3,0,0,1,2,1,0,1,11,amor,ADDR,yo,tú
+nin,3,Cachito,7,True,4.0,1,4,0,0,0,0,0,0,0,28,,ADDR,yo,tú
+nin,3,Cachito,8,False,,4,0,0,0,0,0,0,0,0,16,,SELF,yo,∅
+nin,4,Vivir Sin Aire,0,False,,1,2,0,0,4,0,0,0,0,24,,ADDR,yo,tú
+nin,4,Vivir Sin Aire,1,False,,4,1,0,0,1,0,0,0,1,12,,ADDR,yo,tú
+nin,4,Vivir Sin Aire,2,False,,2,1,0,0,4,0,0,0,0,22,,ADDR,yo,tú
+nin,4,Vivir Sin Aire,3,False,,0,1,0,0,4,0,0,3,2,29,,ADDR,∅,tú
+nin,4,Vivir Sin Aire,4,True,1.0,4,1,0,0,1,0,0,0,1,12,,ADDR,yo,tú
+nin,4,Vivir Sin Aire,5,True,2.0,2,1,0,0,4,0,0,0,0,22,,ADDR,yo,tú
+nin,4,Vivir Sin Aire,6,False,,1,3,0,0,5,0,0,0,0,22,,ADDR,yo,tú
+nin,5,¿Dónde Jugarán los Niños?,0,False,,0,0,0,0,6,0,0,0,2,31,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,1,False,,2,0,1,0,6,0,0,0,0,32,,WE,nosotros,∅
+nin,5,¿Dónde Jugarán los Niños?,2,False,,0,0,0,0,2,0,0,3,0,12,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,3,False,,0,0,0,0,2,0,0,0,1,9,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,4,False,,0,0,0,0,1,0,0,0,1,3,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,5,False,,2,0,0,0,3,0,0,0,0,38,,SELF,yo,∅
+nin,5,¿Dónde Jugarán los Niños?,6,True,2.0,0,0,0,0,2,0,0,3,0,12,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,7,True,3.0,0,0,0,0,2,0,0,0,1,9,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,8,False,,0,0,0,0,2,0,0,3,0,12,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,9,False,,0,0,0,0,2,0,0,0,1,9,,NARR,∅,∅
+nin,5,¿Dónde Jugarán los Niños?,10,False,,0,0,0,0,0,0,0,0,1,2,,NONE,∅,∅
+nin,6,El Desierto,0,False,,2,0,0,0,0,0,0,0,0,13,,SELF,yo,∅
+nin,6,El Desierto,1,False,,6,0,0,0,0,0,0,0,0,14,,SELF,yo,∅
+nin,6,El Desierto,2,False,,4,1,0,0,0,0,1,0,0,16,amor,ADDR,yo,tú
+nin,6,El Desierto,3,False,,2,0,0,0,1,0,0,0,1,12,,SELF,yo,∅
+nin,6,El Desierto,4,False,,5,2,0,0,2,0,1,0,2,16,amor,ADDR,yo,tú
+nin,6,El Desierto,5,False,,3,1,0,0,1,0,0,0,2,15,,ADDR,yo,tú
+nin,6,El Desierto,6,False,,3,1,0,0,2,0,1,0,1,19,amor,ADDR,yo,tú
+nin,6,El Desierto,7,True,2.0,4,1,0,0,0,0,1,0,0,16,amor,ADDR,yo,tú
+nin,6,El Desierto,8,True,3.0,2,0,0,0,1,0,0,0,1,12,,SELF,yo,∅
+nin,6,El Desierto,9,False,,3,2,0,0,2,0,1,0,3,16,amor,ADDR,yo,tú
+nin,6,El Desierto,10,True,3.0,2,0,0,0,1,0,0,0,1,12,,SELF,yo,∅
+nin,6,El Desierto,11,False,,6,3,0,0,2,0,1,0,2,19,amor,ADDR,yo,tú
+nin,6,El Desierto,12,False,,4,4,0,0,0,0,0,0,0,12,,ADDR,yo,tú
+nin,7,La Chula,0,False,,0,0,0,0,4,0,0,0,0,32,,NARR,∅,∅
+nin,7,La Chula,1,False,,3,0,0,0,2,0,0,0,0,27,,SELF,yo,∅
+nin,7,La Chula,2,False,,3,0,0,0,3,0,0,0,0,25,,SELF,yo,∅
+nin,7,La Chula,3,False,,0,0,0,0,7,0,0,0,0,26,,NARR,∅,∅
+nin,7,La Chula,4,False,,0,0,0,0,4,0,0,0,2,28,,NARR,∅,∅
+nin,7,La Chula,5,True,2.0,3,0,0,0,3,0,0,0,0,25,,SELF,yo,∅
+nin,7,La Chula,6,True,3.0,0,0,0,0,7,0,0,0,0,26,,NARR,∅,∅
+nin,7,La Chula,7,False,,4,0,0,0,4,0,0,0,2,24,,SELF,yo,∅
+nin,7,La Chula,8,False,,1,1,1,0,1,1,0,0,0,8,,ADDR,nosotros,tú
+nin,7,La Chula,9,True,3.0,0,0,0,0,7,0,0,0,0,26,,NARR,∅,∅
+nin,7,La Chula,10,False,,3,3,0,0,0,3,0,0,3,21,,ADDR,yo,tú
+nin,7,La Chula,11,True,10.0,3,3,0,0,0,3,0,0,3,21,,ADDR,yo,tú
+nin,8,Como Te Deseo,0,False,,4,2,0,0,0,0,0,0,0,14,,ADDR,yo,tú
+nin,8,Como Te Deseo,1,True,0.0,4,2,0,0,0,0,0,0,0,14,,ADDR,yo,tú
+nin,8,Como Te Deseo,2,False,,2,2,0,0,2,1,3,0,1,23,amor|nena|amor,ADDR,yo,tú
+nin,8,Como Te Deseo,3,False,,2,1,0,0,1,0,0,0,0,13,,ADDR,yo,tú
+nin,8,Como Te Deseo,4,False,,4,2,0,0,1,0,0,0,0,15,,ADDR,yo,tú
+nin,8,Como Te Deseo,5,False,,3,2,0,0,0,0,0,0,0,10,,ADDR,yo,tú
+nin,8,Como Te Deseo,6,False,,3,2,0,0,0,0,0,0,0,8,,ADDR,yo,tú
+nin,8,Como Te Deseo,7,False,,1,1,0,0,4,0,0,0,0,24,,ADDR,yo,tú
+nin,8,Como Te Deseo,8,False,,2,1,0,0,2,0,1,0,2,17,amor,ADDR,yo,tú
+nin,8,Como Te Deseo,9,False,,1,4,0,0,1,1,1,0,1,16,amor,ADDR,yo,tú
+nin,8,Como Te Deseo,10,True,5.0,3,2,0,0,0,0,0,0,0,10,,ADDR,yo,tú
+nin,8,Como Te Deseo,11,True,6.0,3,2,0,0,0,0,0,0,0,8,,ADDR,yo,tú
+nin,8,Como Te Deseo,12,True,0.0,4,2,0,0,0,0,0,0,0,14,,ADDR,yo,tú
+nin,8,Como Te Deseo,13,True,5.0,3,2,0,0,0,0,0,0,0,10,,ADDR,yo,tú
+nin,8,Como Te Deseo,14,True,6.0,3,2,0,0,0,0,0,0,0,8,,ADDR,yo,tú
+nin,9,Te Lloré un Río,0,False,,1,0,0,0,0,0,1,0,0,13,amor,ADDR,yo,tú
+nin,9,Te Lloré un Río,1,False,,5,0,0,0,2,0,1,0,2,19,bebé,ADDR,yo,tú
+nin,9,Te Lloré un Río,2,False,,0,1,0,0,2,0,0,0,0,12,,ADDR,∅,tú
+nin,9,Te Lloré un Río,3,False,,0,2,0,0,2,0,2,0,0,15,bebé|bebé,ADDR,∅,tú
+nin,9,Te Lloré un Río,4,False,,1,4,0,0,1,1,0,0,5,22,,ADDR,yo,tú
+nin,9,Te Lloré un Río,5,False,,3,1,0,0,1,1,0,0,2,20,,ADDR,yo,tú
+nin,9,Te Lloré un Río,6,False,,3,1,0,0,4,0,1,0,3,24,bebé,ADDR,yo,tú
+nin,9,Te Lloré un Río,7,True,2.0,0,1,0,0,2,0,0,0,0,12,,ADDR,∅,tú
+nin,9,Te Lloré un Río,8,True,3.0,0,2,0,0,2,0,2,0,0,15,bebé|bebé,ADDR,∅,tú
+nin,9,Te Lloré un Río,9,True,4.0,1,4,0,0,1,1,0,0,5,22,,ADDR,yo,tú
+nin,9,Te Lloré un Río,10,False,,2,3,0,0,1,0,0,0,5,23,,ADDR,yo,tú
+nin,9,Te Lloré un Río,11,False,,1,4,0,0,1,1,0,0,5,23,,ADDR,yo,tú
+nin,9,Te Lloré un Río,12,False,,1,2,0,0,1,0,0,0,1,17,,ADDR,yo,tú
+nin,9,Te Lloré un Río,13,False,,0,1,0,0,1,0,0,0,0,6,,ADDR,∅,tú
+nin,10,Cómo Díablos,0,False,,3,5,0,0,4,0,0,0,0,32,,ADDR,yo,tú
+nin,10,Cómo Díablos,1,False,,4,3,0,0,1,0,0,2,0,17,,ADDR,yo,tú
+nin,10,Cómo Díablos,2,False,,2,1,0,0,1,0,0,0,1,34,,ADDR,yo,tú
+nin,10,Cómo Díablos,3,True,1.0,4,3,0,0,1,0,0,2,0,17,,ADDR,yo,tú
+nin,10,Cómo Díablos,4,True,1.0,4,3,0,0,1,0,0,2,0,17,,ADDR,yo,tú
+nin,10,Cómo Díablos,5,False,,5,1,0,0,0,0,0,0,0,20,,ADDR,yo,tú
+nin,10,Cómo Díablos,6,True,1.0,4,3,0,0,1,0,0,2,0,17,,ADDR,yo,tú
+nin,10,Cómo Díablos,7,False,,0,0,0,0,3,0,0,3,6,23,,NARR,∅,∅
+nin,11,Huele a Tristeza,0,False,,1,0,0,0,3,0,0,0,0,14,,SELF,yo,∅
+nin,11,Huele a Tristeza,1,False,,3,0,0,0,0,0,0,0,0,11,,SELF,yo,∅
+nin,11,Huele a Tristeza,2,False,,1,1,0,0,2,0,1,3,0,17,amor,ADDR,yo,tú
+nin,11,Huele a Tristeza,3,False,,0,1,0,0,5,0,0,0,0,20,,ADDR,∅,tú
+nin,11,Huele a Tristeza,4,False,,3,0,0,0,0,0,0,0,0,13,,SELF,yo,∅
+nin,11,Huele a Tristeza,5,False,,1,1,0,0,0,0,1,0,0,17,cielo,ADDR,yo,tú
+nin,11,Huele a Tristeza,6,True,2.0,1,1,0,0,2,0,1,3,0,17,amor,ADDR,yo,tú
+nin,11,Huele a Tristeza,7,False,,0,3,0,0,10,0,0,0,0,41,,ADDR,∅,tú
+nin,11,Huele a Tristeza,8,False,,0,0,0,0,4,0,0,0,0,10,,NARR,∅,∅
+nin,12,Me Vale,0,False,,0,1,0,0,0,1,0,0,0,3,,ADDR,∅,tú
+nin,12,Me Vale,1,False,,6,0,0,0,6,0,0,1,1,38,,SELF,yo,∅
+nin,12,Me Vale,2,False,,4,1,0,0,7,0,0,2,1,28,,ADDR,yo,tú
+nin,12,Me Vale,3,False,,3,4,0,0,1,0,0,1,2,18,,ADDR,yo,tú
+nin,12,Me Vale,4,False,,10,0,0,0,10,0,0,0,0,31,,SELF,yo,∅
+nin,12,Me Vale,5,False,,7,0,0,0,14,0,0,0,2,33,,SELF,yo,∅
+nin,12,Me Vale,6,False,,3,5,0,0,2,1,0,0,1,43,,ADDR,yo,tú
+nin,12,Me Vale,7,False,,10,0,0,0,10,0,0,0,0,32,,SELF,yo,∅
+nin,12,Me Vale,8,True,5.0,7,0,0,0,14,0,0,0,2,33,,SELF,yo,∅
+nin,12,Me Vale,9,False,,5,0,0,0,1,0,0,0,2,17,,SELF,yo,∅
+nin,12,Me Vale,10,False,,0,0,0,1,2,1,0,0,0,4,,ADDR,∅,ustedes
+nin,12,Me Vale,11,False,,4,0,0,0,5,0,0,4,0,26,,SELF,yo,∅
+nin,12,Me Vale,12,False,,8,0,0,0,5,0,0,3,0,27,,SELF,yo,∅
+nin,12,Me Vale,13,False,,0,0,0,2,2,2,0,0,0,15,,ADDR,∅,ustedes
+nin,12,Me Vale,14,True,5.0,7,0,0,0,14,0,0,0,2,33,,SELF,yo,∅
+fal,1,Gitana,0,False,,1,2,0,0,4,0,1,1,0,22,chiquita,ADDR,yo,tú
+fal,1,Gitana,1,False,,3,1,0,0,0,1,0,0,3,10,,ADDR,yo,tú
+fal,1,Gitana,2,False,,0,3,0,0,0,3,0,0,0,17,,ADDR,∅,tú
+fal,1,Gitana,3,False,,4,2,0,0,2,1,1,0,0,20,gitana,ADDR,yo,tú
+fal,1,Gitana,4,False,,3,1,0,0,3,0,0,0,1,17,,ADDR,yo,tú
+fal,1,Gitana,5,False,,2,2,0,0,0,1,2,0,0,16,amor|amor,ADDR,yo,tú
+fal,1,Gitana,6,False,,4,4,0,0,0,1,0,0,0,14,,ADDR,yo,tú
+fal,1,Gitana,7,False,,4,2,0,0,2,1,1,0,0,26,gitana,ADDR,yo,tú
+fal,1,Gitana,8,True,3.0,4,2,0,0,2,1,1,0,0,20,gitana,ADDR,yo,tú
+fal,1,Gitana,9,False,,5,1,0,0,2,0,0,0,1,29,,ADDR,yo,tú
+fal,1,Gitana,10,True,3.0,4,2,0,0,2,1,1,0,0,20,gitana,ADDR,yo,tú
+fal,1,Gitana,11,False,,1,0,0,2,0,2,0,0,4,10,,ADDR,yo,ustedes
+fal,1,Gitana,12,True,11.0,1,0,0,2,0,2,0,0,4,10,,ADDR,yo,ustedes
+fal,1,Gitana,13,True,11.0,1,0,0,2,0,2,0,0,4,10,,ADDR,yo,ustedes
+fal,1,Gitana,14,True,11.0,1,0,0,2,0,2,0,0,4,10,,ADDR,yo,ustedes
+fal,2,Refrigerador,0,False,,8,0,0,0,5,0,0,0,1,42,,SELF,yo,∅
+fal,2,Refrigerador,1,False,,1,0,0,0,7,0,0,2,0,24,,SELF,yo,∅
+fal,2,Refrigerador,2,False,,2,0,0,0,7,0,0,0,2,43,,SELF,yo,∅
+fal,2,Refrigerador,3,False,,1,0,0,0,7,0,0,2,0,23,,SELF,yo,∅
+fal,2,Refrigerador,4,False,,4,0,0,0,5,0,0,0,1,41,,SELF,yo,∅
+fal,2,Refrigerador,5,True,3.0,1,0,0,0,7,0,0,2,0,23,,SELF,yo,∅
+fal,2,Refrigerador,6,False,,5,0,0,0,3,0,0,0,1,32,,SELF,yo,∅
+fal,2,Refrigerador,7,False,,7,0,0,0,0,0,0,0,0,16,,SELF,yo,∅
+fal,3,Rayando el Sol,0,False,,5,4,0,0,3,0,0,0,1,29,,ADDR,yo,tú
+fal,3,Rayando el Sol,1,False,,0,1,0,0,1,0,0,0,0,15,,ADDR,∅,tú
+fal,3,Rayando el Sol,2,False,,3,2,0,0,2,0,0,0,1,19,,ADDR,yo,tú
+fal,3,Rayando el Sol,3,False,,10,5,0,0,0,0,0,0,2,41,,ADDR,yo,tú
+fal,3,Rayando el Sol,4,True,1.0,0,1,0,0,1,0,0,0,0,15,,ADDR,∅,tú
+fal,3,Rayando el Sol,5,False,,4,2,0,0,1,0,0,0,1,20,,ADDR,yo,tú
+fal,3,Rayando el Sol,6,False,,0,2,0,0,1,0,0,0,0,18,,ADDR,∅,tú
+fal,3,Rayando el Sol,7,False,,0,1,0,0,0,0,0,0,1,23,,ADDR,∅,tú
+fal,4,Buscándola,0,False,,0,0,0,0,0,0,0,0,0,4,,NONE,∅,∅
+fal,4,Buscándola,1,False,,2,2,0,0,1,0,0,1,0,16,,ADDR,yo,tú
+fal,4,Buscándola,2,False,,0,0,2,0,0,0,0,0,0,16,,WE,nosotros,∅
+fal,4,Buscándola,3,False,,4,0,0,0,1,0,0,0,0,21,,SELF,yo,∅
+fal,4,Buscándola,4,False,,4,5,0,0,2,0,0,0,1,17,,ADDR,yo,tú
+fal,4,Buscándola,5,False,,1,2,0,0,0,0,0,0,0,5,,ADDR,yo,tú
+fal,4,Buscándola,6,False,,4,0,0,0,0,0,0,0,0,14,,SELF,yo,∅
+fal,4,Buscándola,7,False,,3,0,0,0,0,0,0,0,0,12,,SELF,yo,∅
+fal,4,Buscándola,8,True,5.0,1,2,0,0,0,0,0,0,0,5,,ADDR,yo,tú
+fal,4,Buscándola,9,False,,1,0,0,0,1,0,0,0,0,18,,SELF,yo,∅
+fal,4,Buscándola,10,False,,2,0,0,0,3,0,0,0,2,17,,SELF,yo,∅
+fal,4,Buscándola,11,True,5.0,1,2,0,0,0,0,0,0,0,5,,ADDR,yo,tú
+fal,4,Buscándola,12,True,6.0,4,0,0,0,0,0,0,0,0,14,,SELF,yo,∅
+fal,4,Buscándola,13,True,7.0,3,0,0,0,0,0,0,0,0,12,,SELF,yo,∅
+fal,4,Buscándola,14,False,,1,2,0,0,0,0,0,0,0,4,,ADDR,yo,tú
+fal,4,Buscándola,15,False,,4,0,0,0,2,0,0,0,4,19,,SELF,yo,∅
+fal,4,Buscándola,16,False,,2,0,0,0,0,0,0,0,8,24,,SELF,yo,∅
+fal,5,Soledad,0,False,,5,0,0,0,1,0,0,0,1,23,,SELF,yo,∅
+fal,5,Soledad,1,False,,6,0,0,0,3,0,0,0,0,32,,SELF,yo,∅
+fal,5,Soledad,2,False,,8,0,0,0,0,0,0,0,0,22,,SELF,yo,∅
+fal,5,Soledad,3,False,,3,0,0,0,2,0,0,0,1,31,,SELF,yo,∅
+fal,5,Soledad,4,True,2.0,8,0,0,0,0,0,0,0,0,22,,SELF,yo,∅
+fal,5,Soledad,5,True,2.0,8,0,0,0,0,0,0,0,0,22,,SELF,yo,∅
+fal,5,Soledad,6,False,,0,0,0,0,0,0,4,0,0,12,soledad|soledad|soledad|soledad,ADDR,∅,tú
+fal,6,Falta Amor,0,False,,0,0,0,0,7,0,0,0,5,40,,NARR,∅,∅
+fal,6,Falta Amor,1,False,,0,0,0,0,2,0,0,0,0,10,,NARR,∅,∅
+fal,6,Falta Amor,2,False,,1,0,0,0,12,0,0,0,2,42,,SELF,yo,∅
+fal,6,Falta Amor,3,False,,0,0,0,0,2,0,0,0,0,12,,NARR,∅,∅
+fal,6,Falta Amor,4,False,,0,0,0,0,2,0,0,2,0,20,,NARR,∅,∅
+fal,6,Falta Amor,5,False,,0,0,0,0,3,0,0,0,2,33,,NARR,∅,∅
+fal,6,Falta Amor,6,True,1.0,0,0,0,0,2,0,0,0,0,10,,NARR,∅,∅
+fal,6,Falta Amor,7,True,4.0,0,0,0,0,2,0,0,2,0,20,,NARR,∅,∅
+fal,6,Falta Amor,8,False,,0,0,0,0,2,0,0,0,0,25,,NARR,∅,∅
+fal,7,Estoy Agotado,0,False,,2,0,0,0,2,0,0,0,1,22,,SELF,yo,∅
+fal,7,Estoy Agotado,1,False,,8,0,0,0,1,0,0,0,0,18,,SELF,yo,∅
+fal,7,Estoy Agotado,2,False,,6,1,0,0,0,0,0,0,1,28,,ADDR,yo,tú
+fal,7,Estoy Agotado,3,False,,19,1,0,0,5,0,0,0,4,94,,ADDR,yo,tú
+fal,7,Estoy Agotado,4,False,,10,0,0,0,0,0,0,0,0,14,,SELF,yo,∅
+fal,8,Perdido en un Barco,0,False,,1,0,0,0,2,0,0,0,1,20,,SELF,yo,∅
+fal,8,Perdido en un Barco,1,False,,1,0,0,0,4,0,0,0,0,19,,SELF,yo,∅
+fal,8,Perdido en un Barco,2,False,,1,0,0,0,1,0,0,1,0,11,,SELF,yo,∅
+fal,8,Perdido en un Barco,3,False,,1,0,0,0,0,0,0,0,0,16,,SELF,yo,∅
+fal,8,Perdido en un Barco,4,False,,0,0,0,0,0,0,0,0,0,10,,NONE,∅,∅
+fal,8,Perdido en un Barco,5,False,,2,0,0,0,2,0,0,0,0,20,,SELF,yo,∅
+fal,8,Perdido en un Barco,6,True,2.0,1,0,0,0,1,0,0,1,0,11,,SELF,yo,∅
+fal,8,Perdido en un Barco,7,True,3.0,1,0,0,0,0,0,0,0,0,16,,SELF,yo,∅
+fal,8,Perdido en un Barco,8,False,,1,0,0,0,0,0,0,0,0,16,,SELF,yo,∅
+fal,8,Perdido en un Barco,9,False,,5,0,0,0,1,0,0,0,0,16,,SELF,yo,∅
+fal,8,Perdido en un Barco,10,False,,2,0,0,0,0,0,0,0,0,17,,SELF,yo,∅
+fal,8,Perdido en un Barco,11,True,8.0,1,0,0,0,0,0,0,0,0,16,,SELF,yo,∅
+fal,8,Perdido en un Barco,12,False,,0,0,0,0,0,0,0,0,4,28,,NONE,∅,∅
+fal,9,La Puerta Azul,0,False,,0,0,0,0,7,0,0,0,1,25,,NARR,∅,∅
+fal,9,La Puerta Azul,1,False,,0,0,0,0,7,0,0,0,0,30,,NARR,∅,∅
+fal,9,La Puerta Azul,2,False,,0,1,0,0,4,1,0,0,3,25,,ADDR,∅,tú
+fal,9,La Puerta Azul,3,False,,0,0,0,0,5,0,0,0,0,25,,NARR,∅,∅
+fal,9,La Puerta Azul,4,True,2.0,0,1,0,0,4,1,0,0,3,25,,ADDR,∅,tú
+fal,10,Maneo,0,False,,1,0,0,1,3,1,0,0,0,17,,ADDR,yo,ustedes
+fal,10,Maneo,1,False,,8,3,2,0,3,0,0,0,0,44,,ADDR,nosotros,tú
+fal,10,Maneo,2,False,,3,0,0,0,2,0,0,0,0,22,,SELF,yo,∅
+fal,10,Maneo,3,False,,0,1,0,0,0,0,0,0,0,23,,ADDR,∅,tú
+fal,10,Maneo,4,False,,3,1,2,0,0,0,0,0,0,22,,ADDR,nosotros,tú
+fal,10,Maneo,5,False,,9,0,0,0,3,0,0,0,0,87,,SELF,yo,∅
+fal,11,No Me Mires Así,0,False,,5,4,0,0,1,2,0,0,5,27,,ADDR,yo,tú
+fal,11,No Me Mires Así,1,False,,3,3,0,0,3,0,0,0,0,24,,ADDR,yo,tú
+fal,11,No Me Mires Así,2,False,,4,4,0,0,0,3,0,0,3,24,,ADDR,yo,tú
+fal,11,No Me Mires Así,3,False,,3,2,1,0,2,1,0,0,0,26,,ADDR,nosotros,tú
+fal,11,No Me Mires Así,4,False,,2,2,0,0,9,0,0,2,2,23,,ADDR,yo,tú
+fal,11,No Me Mires Así,5,True,4.0,2,2,0,0,9,0,0,2,2,23,,ADDR,yo,tú
+fal,11,No Me Mires Así,6,True,2.0,4,4,0,0,0,3,0,0,3,24,,ADDR,yo,tú
+fal,11,No Me Mires Así,7,False,,3,3,0,0,1,2,0,0,2,13,,ADDR,yo,tú
+fal,11,No Me Mires Así,8,True,4.0,2,2,0,0,9,0,0,2,2,23,,ADDR,yo,tú
+fal,11,No Me Mires Así,9,True,4.0,2,2,0,0,9,0,0,2,2,23,,ADDR,yo,tú

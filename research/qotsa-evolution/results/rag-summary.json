@@ -1,0 +1,80 @@
+{
+  "policies": [
+    {
+      "policy": "bm25",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 0.5833333333333334,
+      "complete_anchor_tasks": 2,
+      "valid_address_answers": 11,
+      "mean_lyric_chars": 780.5
+    },
+    {
+      "policy": "dense_small",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 0.6666666666666666,
+      "complete_anchor_tasks": 2,
+      "valid_address_answers": 12,
+      "mean_lyric_chars": 773.3333333333334
+    },
+    {
+      "policy": "dense_large",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 0.625,
+      "complete_anchor_tasks": 2,
+      "valid_address_answers": 12,
+      "mean_lyric_chars": 748.1666666666666
+    },
+    {
+      "policy": "hybrid_rrf",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 0.625,
+      "complete_anchor_tasks": 2,
+      "valid_address_answers": 12,
+      "mean_lyric_chars": 771.3333333333334
+    },
+    {
+      "policy": "ordered_all",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 1.0,
+      "complete_anchor_tasks": 6,
+      "valid_address_answers": 12,
+      "mean_lyric_chars": 1641.8333333333333
+    },
+    {
+      "policy": "shuffled_same",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 1.0,
+      "complete_anchor_tasks": 6,
+      "valid_address_answers": 12,
+      "mean_lyric_chars": 1641.8333333333333
+    },
+    {
+      "policy": "ordered_with_context",
+      "answers": 12,
+      "tasks": 6,
+      "mean_anchor_exposure": 1.0,
+      "complete_anchor_tasks": 6,
+      "valid_address_answers": 12,
+      "mean_lyric_chars": 1641.8333333333333
+    }
+  ],
+  "answers": 84,
+  "errors": [],
+  "budget": {
+    "ceiling_usd": 5.0,
+    "accounted_usd": 1.2778939,
+    "unsettled_reserved_usd": 0,
+    "requests": 329,
+    "successful": 328,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  },
+  "warning": "Exposure is not entailment; all-text arms have more text, shuffle keeps the same complete evidence set and opaque IDs."
+}

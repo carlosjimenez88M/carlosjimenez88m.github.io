@@ -1,0 +1,41 @@
+{
+  "schema": "qotsa-context-probe-validation-1",
+  "passed": true,
+  "frozen_inputs_unchanged": true,
+  "rows_recalculated": 240,
+  "ablations_recalculated": 180,
+  "reordered_recalculated": 30,
+  "source_windows": 36,
+  "unique_vector_inputs": 81,
+  "remote_embedding_requests": 2,
+  "remote_receipts": [
+    {
+      "encoder": "small",
+      "model": "text-embedding-3-small",
+      "ledger_id": "81ba712dd1a345d8a1845f3c8c35f459",
+      "usage": {
+        "prompt_tokens": 2616,
+        "total_tokens": 2616
+      },
+      "estimated_usd": 5.232e-05
+    },
+    {
+      "encoder": "large",
+      "model": "text-embedding-3-large",
+      "ledger_id": "3201fbdf72894e92a6123d11784e5376",
+      "usage": {
+        "prompt_tokens": 2616,
+        "total_tokens": 2616
+      },
+      "estimated_usd": 0.00034008
+    }
+  ],
+  "embedding_estimated_usd": 0.0003924,
+  "local_revision": null,
+  "local_max_input_tokens": 146,
+  "local_cached_main_ref": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+  "local_cached_config_sha256": "d185df634c872f06fc6dcb3bad4375d3c447234baea8a6e548103f653b595a35",
+  "no_truncation": true,
+  "no_public_lyric_text": true,
+  "interpretation_es": "Se verifican identidades y cálculos; no se valida una verdad literaria ni un mecanismo interno de comprensión."
+}

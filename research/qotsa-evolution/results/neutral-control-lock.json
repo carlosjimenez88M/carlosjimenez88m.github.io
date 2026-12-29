@@ -1,0 +1,11 @@
+{
+  "selection": "Post-hoc guidance diagnostic: R03/R05/R06, dense_large and ordered_all, identical exposures to the guided questions.",
+  "question": "What, if anything, changes from the beginning to the end of each text? Who holds each position? If two texts are present, compare them without assuming one is more mature. Return {\"change_found\":true|false,\"claim_es\":\"at most 65 words\",\"support_ids\":[\"E...\"],\"event_status_es\":\"at most 35 words\",\"counterreading_es\":\"at most 30 words\"}.",
+  "tasks": [
+    "R03",
+    "R05",
+    "R06"
+  ],
+  "question_contains_target_interpretation": false,
+  "limitation": "Retrieval passages still come from the guided queries; isolates answer-question guidance, not autonomous end-to-end discovery."
+}

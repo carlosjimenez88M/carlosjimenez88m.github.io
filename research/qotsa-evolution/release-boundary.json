@@ -1,0 +1,28 @@
+{
+  "cutoff_date": "2026-10-26",
+  "timezone": "America/Bogota",
+  "main_corpus": {
+    "albums": 8,
+    "track_records": 90,
+    "instrumental_candidates": 2,
+    "candidate_lyrical_records": 88,
+    "lyrics_acquired": 0
+  },
+  "future_album": {
+    "title": "Perfecth",
+    "release_date": "2026-10-30",
+    "status": "announced_not_released_at_cutoff",
+    "sources": [
+      "https://qotsa.bandcamp.com/album/perfecth",
+      "https://store.qotsa.com/products/perfecth-lp"
+    ],
+    "main_analysis_included": false,
+    "prospective_holdout_note": "Three advance singles are already public. Do not call them unseen; reserve only material not accessed at freeze time."
+  },
+  "live_stratum": {
+    "title": "Alive in the Catacombs",
+    "year": 2025,
+    "main_analysis_included": false,
+    "reason": "Reinterpretations are recording occurrences, not newly written lyric compositions."
+  }
+}

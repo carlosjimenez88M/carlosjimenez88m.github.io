@@ -1,0 +1,52 @@
+{
+  "version": "design-1",
+  "cutoff_date": "2026-10-26",
+  "status": "design_and_original_controls_only",
+  "unit_primary": "song_composition_in_documented_core_album",
+  "unit_temporal": "album_release",
+  "song_weight_within_album": "equal",
+  "block_weight_within_song": "equal_then_average_once_per_song",
+  "lyrics_views": ["full_ordered", "unique_lines_first_occurrence", "section_balanced_if_verified"],
+  "preserve_one_word_lines": true,
+  "preserve_section_and_voice_metadata": true,
+  "metadata_in_primary_embedding_input": false,
+  "writing_date_equals_release_date": false,
+  "narrator_equals_author": false,
+  "primary_encoders_planned": [
+    {"id": "text-embedding-3-small", "dimensions": 1024, "role": "semantic_geometry"},
+    {"id": "text-embedding-3-large", "dimensions": 1024, "role": "semantic_geometry"},
+    {"id": "gemini-embedding-2", "dimensions": 1024, "role": "semantic_geometry", "gate": "successful_quota_probe"},
+    {"id": "intfloat/multilingual-e5-large-instruct", "dimensions": 1024, "role": "local_semantic_geometry", "gate": "weights_and_revision_available"},
+    {"id": "tfidf_word_1_2_lsa", "role": "lexical_baseline"}
+  ],
+  "dimension_sensitivities_planned": {"text-embedding-3-small": [1536], "text-embedding-3-large": [3072], "gemini-embedding-2": [3072]},
+  "reader_candidates_planned": [
+    {"provider": "openai", "model": "gpt-5.4-mini", "role": "reader_and_counterreader"},
+    {"provider": "openai", "model": "gpt-5.4", "role": "prespecified_subset_sensitivity"},
+    {"provider": "anthropic", "model": "claude-haiku-4-5-20251001", "role": "reader_and_counterreader"},
+    {"provider": "anthropic", "model": "claude-sonnet-4-6", "role": "prespecified_subset_sensitivity"},
+    {"provider": "gemini", "model": "gemini-3.1-flash-lite", "role": "reader", "gate": "successful_inference_probe"}
+  ],
+  "model_snapshot_policy": "Record returned model ID, revision, date, instructions, dimensions, token counts and text hash; listing is not inference success.",
+  "readers_receive_identical_evidence": true,
+  "generation_model_is_embedding_model": false,
+  "topics": {
+    "method": "BERTopic_global_fit_without_year_input",
+    "primary_unit": "full_song",
+    "retain_outliers": true,
+    "min_cluster_size_grid": [4, 6, 8],
+    "global_tuning": false,
+    "evolution_tuning": false,
+    "within_topic_album_minimum_songs_for_descriptive_display": 3,
+    "minimum_is_not_power_claim": true,
+    "seeded_semantic_axes_are_not_unsupervised_topics": true
+  },
+  "umap": {"fit": "global_once_per_encoder", "seeds": [17,42,73], "n_neighbors": [10,20,40], "min_dist": [0.1,0.3], "distance": "cosine", "infer_on_projection_distances": false},
+  "pca": {"fit": "global_once_per_encoder", "whiten": false, "display_components": 3, "label_explained_variance": true},
+  "cross_encoder_comparison": ["RSA_Spearman_upper_triangle", "centered_linear_CKA", "knn_overlap_k5_k10"],
+  "uncertainty": {"catalogue": "defined_census_not_population_sample", "bootstrap_unit": "song_within_album", "bootstrap_interpretation": "composition_sensitivity", "leave_one_album_out": true, "year_and_album_rank_separate": true, "maturity_score": false},
+  "rag": {"retrievers": ["BM25", "dense", "hybrid_RRF"], "arms": ["lyrics_only", "separately_labelled_official_external_context"], "equal_evidence_budget": true, "citation_ids_and_support_checked_separately": true, "consensus_is_truth": false},
+  "future_release_policy": "Freeze accessible material and hypotheses first. Only subsequently obtained unaccessed tracks can test prospective expectations; already public singles and known marketing are exposed information.",
+  "probe_and_control_stop_loss_usd": 1.0,
+  "bulk_run_budget": "To be estimated from verified corpus token counts before execution; USD1 is only the current probe/control stop-loss."
+}

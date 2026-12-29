@@ -1,0 +1,593 @@
+{
+  "schema": "qotsa-renewal-summary-v1",
+  "date": "2026-10-28",
+  "phase": "New frozen exploratory context experiment after prior catalogue exploration.",
+  "provenance": {
+    "context_probe_design_sha256": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+    "prototype_sha256": {
+      "A": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+      "B": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0"
+    }
+  },
+  "calibration": [
+    {
+      "encoder": "TF–IDF word 1–2",
+      "preserving_preferred": 3,
+      "n": 12
+    },
+    {
+      "encoder": "text-embedding-3-small · 1024",
+      "preserving_preferred": 9,
+      "n": 12
+    },
+    {
+      "encoder": "text-embedding-3-large · 1024",
+      "preserving_preferred": 7,
+      "n": 12
+    }
+  ],
+  "context": {
+    "unique_texts": 81,
+    "rows": 240,
+    "cases": [
+      {
+        "case_id": "CP01",
+        "conditions": 18,
+        "rank_profiles": {
+          "AA": 11,
+          "AB": 7
+        },
+        "positive_delta_count": 18,
+        "smallest_absolute_endpoint_margin": 0.002886396564902388,
+        "prototype_rank_disagreements": [
+          {
+            "encoder": "small",
+            "window": 1,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          },
+          {
+            "encoder": "small",
+            "window": 6,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          },
+          {
+            "encoder": "large",
+            "window": 1,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          },
+          {
+            "encoder": "large",
+            "window": 6,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          },
+          {
+            "encoder": "e5",
+            "window": 1,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          },
+          {
+            "encoder": "e5",
+            "window": 3,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          },
+          {
+            "encoder": "e5",
+            "window": 6,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          }
+        ],
+        "warning": "Endpoint ranks under specified descriptions, not accuracy or mutually exclusive meanings."
+      },
+      {
+        "case_id": "CP02",
+        "conditions": 18,
+        "rank_profiles": {
+          "AB": 7,
+          "AA": 10,
+          "BB": 1
+        },
+        "positive_delta_count": 17,
+        "smallest_absolute_endpoint_margin": 0.00010414226793153958,
+        "prototype_rank_disagreements": [
+          {
+            "encoder": "e5",
+            "window": 3,
+            "profiles": {
+              "A": "AB",
+              "B": "AA"
+            }
+          },
+          {
+            "encoder": "e5",
+            "window": 6,
+            "profiles": {
+              "A": "BB",
+              "B": "AA"
+            }
+          }
+        ],
+        "warning": "Endpoint ranks under specified descriptions, not accuracy or mutually exclusive meanings."
+      },
+      {
+        "case_id": "CP03",
+        "conditions": 18,
+        "rank_profiles": {
+          "AB": 18
+        },
+        "positive_delta_count": 18,
+        "smallest_absolute_endpoint_margin": 0.007067497594787087,
+        "prototype_rank_disagreements": [],
+        "warning": "Endpoint ranks under specified descriptions, not accuracy or mutually exclusive meanings."
+      },
+      {
+        "case_id": "CP04",
+        "conditions": 18,
+        "rank_profiles": {
+          "AA": 17,
+          "BB": 1
+        },
+        "positive_delta_count": 3,
+        "smallest_absolute_endpoint_margin": 0.0022890000762936236,
+        "prototype_rank_disagreements": [
+          {
+            "encoder": "e5",
+            "window": 1,
+            "profiles": {
+              "A": "BB",
+              "B": "AA"
+            }
+          }
+        ],
+        "warning": "Endpoint ranks under specified descriptions, not accuracy or mutually exclusive meanings."
+      },
+      {
+        "case_id": "CP05",
+        "conditions": 18,
+        "rank_profiles": {
+          "AA": 17,
+          "AB": 1
+        },
+        "positive_delta_count": 4,
+        "smallest_absolute_endpoint_margin": 0.00238441878920842,
+        "prototype_rank_disagreements": [
+          {
+            "encoder": "small",
+            "window": 6,
+            "profiles": {
+              "A": "AA",
+              "B": "AB"
+            }
+          }
+        ],
+        "warning": "Endpoint ranks under specified descriptions, not accuracy or mutually exclusive meanings."
+      },
+      {
+        "case_id": "CP06",
+        "conditions": 18,
+        "rank_profiles": {
+          "AA": 18
+        },
+        "positive_delta_count": 5,
+        "smallest_absolute_endpoint_margin": 0.017887664089032085,
+        "prototype_rank_disagreements": [],
+        "warning": "Endpoint ranks under specified descriptions, not accuracy or mutually exclusive meanings."
+      }
+    ],
+    "ships_window_effect": [
+      {
+        "encoder": "small",
+        "prototype_set": "A",
+        "late_margin_one_line": 0.006854068630504612,
+        "late_margin_six_lines": -0.1009825420187925,
+        "change_six_minus_one": -0.10783661064929712
+      },
+      {
+        "encoder": "small",
+        "prototype_set": "B",
+        "late_margin_one_line": 0.057069509817841646,
+        "late_margin_six_lines": -0.1058715597681133,
+        "change_six_minus_one": -0.16294106958595495
+      },
+      {
+        "encoder": "large",
+        "prototype_set": "A",
+        "late_margin_one_line": 0.04670625226893832,
+        "late_margin_six_lines": -0.06706711257713005,
+        "change_six_minus_one": -0.11377336484606837
+      },
+      {
+        "encoder": "large",
+        "prototype_set": "B",
+        "late_margin_one_line": 0.12397507515098388,
+        "late_margin_six_lines": -0.07360291245840905,
+        "change_six_minus_one": -0.19757798760939294
+      },
+      {
+        "encoder": "e5",
+        "prototype_set": "A",
+        "late_margin_one_line": 0.031665568096068464,
+        "late_margin_six_lines": 0.0008422153066123261,
+        "change_six_minus_one": -0.030823352789456138
+      },
+      {
+        "encoder": "e5",
+        "prototype_set": "B",
+        "late_margin_one_line": 0.035130286818571,
+        "late_margin_six_lines": -0.008857470434813108,
+        "change_six_minus_one": -0.04398775725338411
+      }
+    ],
+    "anchor_ablation": [
+      {
+        "case_id": "CP01",
+        "conditions": 6,
+        "anchor_rank1_margin_count": 4,
+        "anchor_rank1_cos_B_count": 2,
+        "rows": [
+          {
+            "encoder": "small",
+            "prototype_set": "A",
+            "removed_line_id": "Q2017T06L070",
+            "removed_words": 8,
+            "impact_cos_B": 0.005025002680434654,
+            "impact_margin": 0.01651786433410979,
+            "rank_impact_cos_B_among_six": 2,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "small",
+            "prototype_set": "B",
+            "removed_line_id": "Q2017T06L070",
+            "removed_words": 8,
+            "impact_cos_B": 0.0016028799803137206,
+            "impact_margin": 0.026293844444539416,
+            "rank_impact_cos_B_among_six": 3,
+            "rank_impact_margin_among_six": 2
+          },
+          {
+            "encoder": "large",
+            "prototype_set": "A",
+            "removed_line_id": "Q2017T06L070",
+            "removed_words": 8,
+            "impact_cos_B": 0.019018773342679485,
+            "impact_margin": 0.036808915750711185,
+            "rank_impact_cos_B_among_six": 3,
+            "rank_impact_margin_among_six": 2
+          },
+          {
+            "encoder": "large",
+            "prototype_set": "B",
+            "removed_line_id": "Q2017T06L070",
+            "removed_words": 8,
+            "impact_cos_B": 0.00978642381877487,
+            "impact_margin": 0.0419012000804356,
+            "rank_impact_cos_B_among_six": 2,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "e5",
+            "prototype_set": "A",
+            "removed_line_id": "Q2017T06L070",
+            "removed_words": 8,
+            "impact_cos_B": 0.00832760362630991,
+            "impact_margin": 0.009081743930072217,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "e5",
+            "prototype_set": "B",
+            "removed_line_id": "Q2017T06L070",
+            "removed_words": 8,
+            "impact_cos_B": 0.00870710263985952,
+            "impact_margin": 0.011425475095436455,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          }
+        ]
+      },
+      {
+        "case_id": "CP02",
+        "conditions": 6,
+        "anchor_rank1_margin_count": 6,
+        "anchor_rank1_cos_B_count": 5,
+        "rows": [
+          {
+            "encoder": "small",
+            "prototype_set": "A",
+            "removed_line_id": "Q2013T02L032",
+            "removed_words": 9,
+            "impact_cos_B": 0.011130705258602519,
+            "impact_margin": 0.03415205116341716,
+            "rank_impact_cos_B_among_six": 2,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "small",
+            "prototype_set": "B",
+            "removed_line_id": "Q2013T02L032",
+            "removed_words": 9,
+            "impact_cos_B": 0.020589960261960083,
+            "impact_margin": 0.051912294051859764,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "large",
+            "prototype_set": "A",
+            "removed_line_id": "Q2013T02L032",
+            "removed_words": 9,
+            "impact_cos_B": 0.0113957574271637,
+            "impact_margin": 0.02352574175419575,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "large",
+            "prototype_set": "B",
+            "removed_line_id": "Q2013T02L032",
+            "removed_words": 9,
+            "impact_cos_B": 0.02237230601939305,
+            "impact_margin": 0.038403627316443756,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "e5",
+            "prototype_set": "A",
+            "removed_line_id": "Q2013T02L032",
+            "removed_words": 9,
+            "impact_cos_B": 0.0074741796208809275,
+            "impact_margin": 0.012830654041210643,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          },
+          {
+            "encoder": "e5",
+            "prototype_set": "B",
+            "removed_line_id": "Q2013T02L032",
+            "removed_words": 9,
+            "impact_cos_B": 0.008939757060961617,
+            "impact_margin": 0.016505223682499404,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 1
+          }
+        ]
+      },
+      {
+        "case_id": "CP03",
+        "conditions": 6,
+        "anchor_rank1_margin_count": 0,
+        "anchor_rank1_cos_B_count": 1,
+        "rows": [
+          {
+            "encoder": "small",
+            "prototype_set": "A",
+            "removed_line_id": "Q2017T04L050",
+            "removed_words": 5,
+            "impact_cos_B": -0.0006354701126687901,
+            "impact_margin": -0.0089306210806111,
+            "rank_impact_cos_B_among_six": 4,
+            "rank_impact_margin_among_six": 4
+          },
+          {
+            "encoder": "small",
+            "prototype_set": "B",
+            "removed_line_id": "Q2017T04L050",
+            "removed_words": 5,
+            "impact_cos_B": -0.0005944441351131702,
+            "impact_margin": 0.0010770133616618827,
+            "rank_impact_cos_B_among_six": 5,
+            "rank_impact_margin_among_six": 3
+          },
+          {
+            "encoder": "large",
+            "prototype_set": "A",
+            "removed_line_id": "Q2017T04L050",
+            "removed_words": 5,
+            "impact_cos_B": 0.000519814512110417,
+            "impact_margin": -0.006582078816988635,
+            "rank_impact_cos_B_among_six": 3,
+            "rank_impact_margin_among_six": 5
+          },
+          {
+            "encoder": "large",
+            "prototype_set": "B",
+            "removed_line_id": "Q2017T04L050",
+            "removed_words": 5,
+            "impact_cos_B": -0.0005947872885733729,
+            "impact_margin": -0.008146537300854295,
+            "rank_impact_cos_B_among_six": 3,
+            "rank_impact_margin_among_six": 5
+          },
+          {
+            "encoder": "e5",
+            "prototype_set": "A",
+            "removed_line_id": "Q2017T04L050",
+            "removed_words": 5,
+            "impact_cos_B": -0.000525697747026932,
+            "impact_margin": -0.0005222488955464177,
+            "rank_impact_cos_B_among_six": 2,
+            "rank_impact_margin_among_six": 5
+          },
+          {
+            "encoder": "e5",
+            "prototype_set": "B",
+            "removed_line_id": "Q2017T04L050",
+            "removed_words": 5,
+            "impact_cos_B": -0.0002550545785693359,
+            "impact_margin": 0.00043004292445425474,
+            "rank_impact_cos_B_among_six": 1,
+            "rank_impact_margin_among_six": 3
+          }
+        ]
+      }
+    ],
+    "redundancy": [
+      {
+        "case_id": "CP01",
+        "source_lines": 6,
+        "distinct_line_texts": 5,
+        "repeated_groups": [
+          {
+            "line_ids": [
+              "Q2017T06L073",
+              "Q2017T06L074"
+            ],
+            "multiplicity": 2
+          }
+        ],
+        "warning": "Exact line repetitions; no words exported. A single deletion may leave equivalent repeated wording."
+      },
+      {
+        "case_id": "CP02",
+        "source_lines": 6,
+        "distinct_line_texts": 4,
+        "repeated_groups": [
+          {
+            "line_ids": [
+              "Q2013T02L026",
+              "Q2013T02L028"
+            ],
+            "multiplicity": 2
+          },
+          {
+            "line_ids": [
+              "Q2013T02L027",
+              "Q2013T02L029"
+            ],
+            "multiplicity": 2
+          }
+        ],
+        "warning": "Exact line repetitions; no words exported. A single deletion may leave equivalent repeated wording."
+      },
+      {
+        "case_id": "CP03",
+        "source_lines": 6,
+        "distinct_line_texts": 3,
+        "repeated_groups": [
+          {
+            "line_ids": [
+              "Q2017T04L048",
+              "Q2017T04L050",
+              "Q2017T04L052"
+            ],
+            "multiplicity": 3
+          },
+          {
+            "line_ids": [
+              "Q2017T04L049",
+              "Q2017T04L051"
+            ],
+            "multiplicity": 2
+          }
+        ],
+        "warning": "Exact line repetitions; no words exported. A single deletion may leave equivalent repeated wording."
+      }
+    ],
+    "order_sensitivity": [
+      {
+        "encoder": "small",
+        "n_cases": 3,
+        "cos_original_reversed_min": 0.9575766918733013,
+        "cos_original_reversed_max": 0.9661838585419017,
+        "warning": "Sensitivity to supplied line order; not a test of whether chronological story meaning must change."
+      },
+      {
+        "encoder": "large",
+        "n_cases": 3,
+        "cos_original_reversed_min": 0.9259744271195918,
+        "cos_original_reversed_max": 0.9671827648334319,
+        "warning": "Sensitivity to supplied line order; not a test of whether chronological story meaning must change."
+      },
+      {
+        "encoder": "e5",
+        "n_cases": 3,
+        "cos_original_reversed_min": 0.9958351307770742,
+        "cos_original_reversed_max": 0.9967843652777624,
+        "warning": "Sensitivity to supplied line order; not a test of whether chronological story meaning must change."
+      }
+    ]
+  },
+  "readers": {
+    "responses": 36,
+    "assessments_received": 288,
+    "assessments_usable_by_address": 286,
+    "usable_status_counts": {
+      "supported": 149,
+      "unsupported": 128,
+      "unclear": 9
+    },
+    "field_errors": [
+      {
+        "case_id": "CP04",
+        "window": 6,
+        "provider": "anthropic",
+        "position": "early",
+        "prototype_set": "A",
+        "function": "A",
+        "field_errors": [
+          "citation_not_in_excerpt"
+        ]
+      },
+      {
+        "case_id": "CP04",
+        "window": 6,
+        "provider": "anthropic",
+        "position": "early",
+        "prototype_set": "B",
+        "function": "A",
+        "field_errors": [
+          "citation_not_in_excerpt"
+        ]
+      }
+    ],
+    "global_relation_field": "Archived diagnostic only; wording did not operationalize overlapping versus maintained sufficiently. Not used for findings.",
+    "warning": "Source-indexed interpretations, not semantic entailment validation or a readout of the embedding vectors."
+  },
+  "rag_random_reference": {
+    "n_tasks": 6,
+    "random_expected_mean_anchor_fraction": 0.5529149201768243,
+    "random_expected_complete_tasks": 1.8921359064216208,
+    "policies": {
+      "bm25": {
+        "mean_anchor_fraction": 0.5833333333333334,
+        "complete_tasks": 2
+      },
+      "dense_small": {
+        "mean_anchor_fraction": 0.6666666666666666,
+        "complete_tasks": 2
+      },
+      "dense_large": {
+        "mean_anchor_fraction": 0.625,
+        "complete_tasks": 2
+      },
+      "hybrid_rrf": {
+        "mean_anchor_fraction": 0.625,
+        "complete_tasks": 2
+      }
+    }
+  },
+  "inference_limit": "Purposively selected cases, current encoders and fixed descriptions. No historical prevalence, psychological maturity or general model-accuracy estimate."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "qotsa-specialist-visuals-1",
+  "inputs": {
+    "literary-state-maps.es.json": "19821e26f45adf245c6b892ad48ca9aa8fe37afafdf32d682a7579e929c04948",
+    "narrative-nlp-geometry.json": "d16fad3e6c9872ce0e5dc08db296ef3b1fb1ff6eec3bf4a0fc537bbf4598332b"
+  },
+  "outputs": {
+    "specialist-access-relations-mobile.svg": "1706bb0cc3e34f189aa16b3065c59f546eed3615c3a6680aa4d06b1bf3f65227",
+    "specialist-traces-and-outcomes-mobile.svg": "7c71c2319b635d88dde87e8d7e65a9ddd51b47d5087336c1b6bffa27b553a28b",
+    "specialist-declaration-and-return-mobile.svg": "7874f846d314c272f6e93fd2d6a3d2ea677c04a4b55f309bf52bc7d9aea6e276",
+    "specialist-traces-and-outcomes.svg": "3e2a34c86fee7472466b41451e251bd4d53cbb6db716c1f888d0f7e983373669",
+    "specialist-measurement-walkthrough-mobile.svg": "441829fd54392943dddf93dae5f44b3ea1b2948e62785c8d0b14fbfb084f1349",
+    "specialist-declaration-and-return.svg": "fdd666c1b8509b694f4511f47dd381cd3c0352a34e1adda341eca7b36f678ac2",
+    "specialist-access-relations.svg": "ae21c5dc702ffd0efb23a928ae1cd1034dbae9abbf78f69f00f4861ac6f000e6",
+    "specialist-measurement-walkthrough.svg": "6292c90bcace0ee795024c89b7deb9ba61ea82ff29e997a416227a08b23fa328"
+  },
+  "layout_checks": [
+    {
+      "figure": "specialist-measurement-walkthrough.svg",
+      "text_objects_checked": 33,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-measurement-walkthrough-mobile.svg",
+      "text_objects_checked": 36,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-declaration-and-return.svg",
+      "text_objects_checked": 47,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-declaration-and-return-mobile.svg",
+      "text_objects_checked": 42,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-traces-and-outcomes.svg",
+      "text_objects_checked": 45,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-traces-and-outcomes-mobile.svg",
+      "text_objects_checked": 48,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-access-relations.svg",
+      "text_objects_checked": 21,
+      "overflow": 0
+    },
+    {
+      "figure": "specialist-access-relations-mobile.svg",
+      "text_objects_checked": 21,
+      "overflow": 0
+    }
+  ],
+  "api_calls": 0,
+  "raw_lyrics_exported": false
+}

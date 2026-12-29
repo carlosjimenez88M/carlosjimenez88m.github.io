@@ -1,0 +1,969 @@
+{
+  "cutoff": "2026-10-26",
+  "scope": "primary_source_partial_audit",
+  "total_tracks": 90,
+  "tracks_with_primary_vocals_role": 11,
+  "complete_song_level_credits": false,
+  "cannot_support": "Homme-only maturation or lead-singer-stratified analysis",
+  "source_limitations": [
+    {
+      "source_url": "https://www.universalmusic.it/popular-music/album/rated-r_33415764656/",
+      "finding": "A shared broad performer roster is repeated across tracks, including the presumed instrumental; it does not establish lead roles. Composer fields list Homme/Oliveri broadly with Lanegan and Lalli exceptions, but completeness is unverified."
+    },
+    {
+      "source_url": "https://www.universalmusic.it/popular-music/album/era-vulgaris_33415649482/",
+      "finding": "Joshua Homme appears as composer/author broadly. This verifies inclusion, not sole authorship or lyricist-versus-composer distinction."
+    }
+  ],
+  "tracks": [
+    {
+      "song_id": "Q1998T01",
+      "title": "Regular John",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T02",
+      "title": "Avon",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T03",
+      "title": "If Only",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T04",
+      "title": "Walkin on the Sidewalks",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T05",
+      "title": "You Would Know",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T06",
+      "title": "How to Handle a Rope (A Lesson in the Lariat)",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T07",
+      "title": "Mexicola",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T08",
+      "title": "Hispanic Impressions",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T09",
+      "title": "You Can't Quit Me Baby",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T10",
+      "title": "Give the Mule What He Wants",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q1998T11",
+      "title": "I Was a Teenage Hand Model",
+      "album_id": "qotsa1998",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T01",
+      "title": "Feel Good Hit Of The Summer",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T02",
+      "title": "The Lost Art Of Keeping A Secret",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T03",
+      "title": "Leg Of Lamb",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T04",
+      "title": "Auto Pilot",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T05",
+      "title": "Better Living Through Chemistry",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T06",
+      "title": "Monsters In The Parasol",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T07",
+      "title": "Quick And To The Pointless",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T08",
+      "title": "In The Fade",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T09",
+      "title": "Tension Head",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T10",
+      "title": "Lightning Song",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2000T11",
+      "title": "I Think I Lost My Headache",
+      "album_id": "rated2000",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T01",
+      "title": "You Think I Ain't Worth A Dollar, But I Feel Like A Millionaire",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T02",
+      "title": "No One Knows",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T03",
+      "title": "First It Giveth",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T04",
+      "title": "Song For The Dead",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T05",
+      "title": "The Sky Is Fallin'",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T06",
+      "title": "Six Shooter",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T07",
+      "title": "Hanging Tree",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T08",
+      "title": "Go With The Flow",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T09",
+      "title": "Gonna Leave You",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T10",
+      "title": "Do It Again",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T11",
+      "title": "God Is In The Radio",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T12",
+      "title": "Another Love Song",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T13",
+      "title": "Song For The Deaf",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2002T14",
+      "title": "Mosquito Song",
+      "album_id": "deaf2002",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2005T01",
+      "title": "This Lullaby",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Mark Lanegan"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T02",
+      "title": "Medication",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T03",
+      "title": "Everybody Knows That You Are Insane",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T04",
+      "title": "Tangled Up In Plaid",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T05",
+      "title": "Burn The Witch",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Billy F. Gibbons",
+        "Mark Lanegan",
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T06",
+      "title": "In My Head",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Troy Van Leeuwen",
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T07",
+      "title": "Little Sister",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T08",
+      "title": "I Never Came",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T09",
+      "title": "Someone's In The Wolf",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme",
+        "Chris Goss",
+        "Jesse \"The Devil\" Hughes"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T10",
+      "title": "The Blood Is Love",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T11",
+      "title": "Skin On Skin",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [
+        "Joshua Homme"
+      ],
+      "lead_vocalist": null,
+      "completeness": "literal_vocals_role_verified_lead_backing_unspecified",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit",
+      "source_url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "source_role": "Vocals"
+    },
+    {
+      "song_id": "Q2005T12",
+      "title": "Broken Box",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2005T13",
+      "title": "\"You Got A Killer Scene There, Man...\"",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2005T14",
+      "title": "Long Slow Goodbye",
+      "album_id": "lullabies2005",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T01",
+      "title": "Turnin On The Screw",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T02",
+      "title": "Sick, Sick, Sick",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T03",
+      "title": "I'm Designer",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T04",
+      "title": "Into The Hollow",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T05",
+      "title": "Misfit Love",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T06",
+      "title": "Battery Acid",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T07",
+      "title": "Make It Wit Chu",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T08",
+      "title": "3's & 7's",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T09",
+      "title": "Suture Up Your Future",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T10",
+      "title": "River In The Road",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2007T11",
+      "title": "Run, Pig, Run",
+      "album_id": "era2007",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T01",
+      "title": "Keep Your Eyes Peeled",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T02",
+      "title": "I Sat by the Ocean",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T03",
+      "title": "The Vampyre of Time and Memory",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T04",
+      "title": "If I Had a Tail",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T05",
+      "title": "My God Is the Sun",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T06",
+      "title": "Kalopsia",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T07",
+      "title": "Fairweather Friends",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T08",
+      "title": "Smooth Sailing",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T09",
+      "title": "I Appear Missing",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2013T10",
+      "title": "...Like Clockwork",
+      "album_id": "clockwork2013",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T01",
+      "title": "Feet Don't Fail Me",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T02",
+      "title": "The Way You Used To Do",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T03",
+      "title": "Domesticated Animals",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T04",
+      "title": "Fortress",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T05",
+      "title": "Head Like A Haunted House",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T06",
+      "title": "Un-Reborn Again",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T07",
+      "title": "Hideaway",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T08",
+      "title": "The Evil Has Landed",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2017T09",
+      "title": "Villains Of Circumstance",
+      "album_id": "villains2017",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T01",
+      "title": "Obscenery",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T02",
+      "title": "Paper Machete",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T03",
+      "title": "Negative Space",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T04",
+      "title": "Time & Place",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T05",
+      "title": "Made to Parade",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T06",
+      "title": "Carnavoyeur",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T07",
+      "title": "What The Peephole Say",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T08",
+      "title": "Sicily",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T09",
+      "title": "Emotion Sickness",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    },
+    {
+      "song_id": "Q2023T10",
+      "title": "Straight Jacket Fitting",
+      "album_id": "roman2023",
+      "credited_writers": [],
+      "recorded_vocalists": [],
+      "lead_vocalist": null,
+      "completeness": "unresolved",
+      "narrative_speaker": "must_be_inferred_from_text_not_recording_credit"
+    }
+  ]
+}

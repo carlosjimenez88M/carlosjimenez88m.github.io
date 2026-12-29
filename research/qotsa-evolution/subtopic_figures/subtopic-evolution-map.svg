@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="1780.572pt" viewBox="0 0 1296 1780.572" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T22:16:42.246668</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1780.572 
+L 1296 1780.572 
+L 1296 0 
+L 0 0 
+z
+" style="fill: #fbfaf6"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 250 188.98 
+L 250 1683.618 
+" clip-path="url(#p34f1dae21c)" style="fill: none; stroke-dasharray: 3.2,6.4; stroke-dashoffset: 0; stroke: #177d78; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 590.666667 188.98 
+L 590.666667 1683.618 
+" clip-path="url(#p34f1dae21c)" style="fill: none; stroke-dasharray: 3.2,6.4; stroke-dashoffset: 0; stroke: #976038; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 931.333333 188.98 
+L 931.333333 1683.618 
+" clip-path="url(#p34f1dae21c)" style="fill: none; stroke-dasharray: 3.2,6.4; stroke-dashoffset: 0; stroke: #7068a0; stroke-width: 1.6"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 266 188.98 
+L 563.666667 188.98 
+Q 570.666667 188.98 570.666667 195.98 
+L 570.666667 334.858 
+Q 570.666667 341.858 563.666667 341.858 
+L 266 341.858 
+Q 259 341.858 259 334.858 
+L 259 195.98 
+Q 259 188.98 266 188.98 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 606.666667 188.98 
+L 904.333333 188.98 
+Q 911.333333 188.98 911.333333 195.98 
+L 911.333333 334.858 
+Q 911.333333 341.858 904.333333 341.858 
+L 606.666667 341.858 
+Q 599.666667 341.858 599.666667 334.858 
+L 599.666667 195.98 
+Q 599.666667 188.98 606.666667 188.98 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 947.333333 188.98 
+L 1245 188.98 
+Q 1252 188.98 1252 195.98 
+L 1252 334.858 
+Q 1252 341.858 1245 341.858 
+L 947.333333 341.858 
+Q 940.333333 341.858 940.333333 334.858 
+L 940.333333 195.98 
+Q 940.333333 188.98 947.333333 188.98 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 266 362.858 
+L 563.666667 362.858 
+Q 570.666667 362.858 570.666667 369.858 
+L 570.666667 528.746 
+Q 570.666667 535.746 563.666667 535.746 
+L 266 535.746 
+Q 259 535.746 259 528.746 
+L 259 369.858 
+Q 259 362.858 266 362.858 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 606.666667 362.858 
+L 904.333333 362.858 
+Q 911.333333 362.858 911.333333 369.858 
+L 911.333333 528.746 
+Q 911.333333 535.746 904.333333 535.746 
+L 606.666667 535.746 
+Q 599.666667 535.746 599.666667 528.746 
+L 599.666667 369.858 
+Q 599.666667 362.858 606.666667 362.858 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 947.333333 362.858 
+L 1245 362.858 
+Q 1252 362.858 1252 369.858 
+L 1252 528.746 
+Q 1252 535.746 1245 535.746 
+L 947.333333 535.746 
+Q 940.333333 535.746 940.333333 528.746 
+L 940.333333 369.858 
+Q 940.333333 362.858 947.333333 362.858 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 266 556.746 
+L 563.666667 556.746 
+Q 570.666667 556.746 570.666667 563.746 
+L 570.666667 707.178 
+Q 570.666667 714.178 563.666667 714.178 
+L 266 714.178 
+Q 259 714.178 259 707.178 
+L 259 563.746 
+Q 259 556.746 266 556.746 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 606.666667 556.746 
+L 904.333333 556.746 
+Q 911.333333 556.746 911.333333 563.746 
+L 911.333333 707.178 
+Q 911.333333 714.178 904.333333 714.178 
+L 606.666667 714.178 
+Q 599.666667 714.178 599.666667 707.178 
+L 599.666667 563.746 
+Q 599.666667 556.746 606.666667 556.746 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 947.333333 556.746 
+L 1245 556.746 
+Q 1252 556.746 1252 563.746 
+L 1252 707.178 
+Q 1252 714.178 1245 714.178 
+L 947.333333 714.178 
+Q 940.333333 714.178 940.333333 707.178 
+L 940.333333 563.746 
+Q 940.333333 556.746 947.333333 556.746 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 266 735.178 
+L 563.666667 735.178 
+Q 570.666667 735.178 570.666667 742.178 
+L 570.666667 901.066 
+Q 570.666667 908.066 563.666667 908.066 
+L 266 908.066 
+Q 259 908.066 259 901.066 
+L 259 742.178 
+Q 259 735.178 266 735.178 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 606.666667 735.178 
+L 904.333333 735.178 
+Q 911.333333 735.178 911.333333 742.178 
+L 911.333333 901.066 
+Q 911.333333 908.066 904.333333 908.066 
+L 606.666667 908.066 
+Q 599.666667 908.066 599.666667 901.066 
+L 599.666667 742.178 
+Q 599.666667 735.178 606.666667 735.178 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 947.333333 735.178 
+L 1245 735.178 
+Q 1252 735.178 1252 742.178 
+L 1252 901.066 
+Q 1252 908.066 1245 908.066 
+L 947.333333 908.066 
+Q 940.333333 908.066 940.333333 901.066 
+L 940.333333 742.178 
+Q 940.333333 735.178 947.333333 735.178 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 266 929.066 
+L 563.666667 929.066 
+Q 570.666667 929.066 570.666667 936.066 
+L 570.666667 1094.954 
+Q 570.666667 1101.954 563.666667 1101.954 
+L 266 1101.954 
+Q 259 1101.954 259 1094.954 
+L 259 936.066 
+Q 259 929.066 266 929.066 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 606.666667 929.066 
+L 904.333333 929.066 
+Q 911.333333 929.066 911.333333 936.066 
+L 911.333333 1094.954 
+Q 911.333333 1101.954 904.333333 1101.954 
+L 606.666667 1101.954 
+Q 599.666667 1101.954 599.666667 1094.954 
+L 599.666667 936.066 
+Q 599.666667 929.066 606.666667 929.066 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 947.333333 929.066 
+L 1245 929.066 
+Q 1252 929.066 1252 936.066 
+L 1252 1094.954 
+Q 1252 1101.954 1245 1101.954 
+L 947.333333 1101.954 
+Q 940.333333 1101.954 940.333333 1094.954 
+L 940.333333 936.066 
+Q 940.333333 929.066 947.333333 929.066 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 266 1122.954 
+L 563.666667 1122.954 
+Q 570.666667 1122.954 570.666667 1129.954 
+L 570.666667 1288.842 
+Q 570.666667 1295.842 563.666667 1295.842 
+L 266 1295.842 
+Q 259 1295.842 259 1288.842 
+L 259 1129.954 
+Q 259 1122.954 266 1122.954 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 606.666667 1122.954 
+L 904.333333 1122.954 
+Q 911.333333 1122.954 911.333333 1129.954 
+L 911.333333 1288.842 
+Q 911.333333 1295.842 904.333333 1295.842 
+L 606.666667 1295.842 
+Q 599.666667 1295.842 599.666667 1288.842 
+L 599.666667 1129.954 
+Q 599.666667 1122.954 606.666667 1122.954 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 947.333333 1122.954 
+L 1245 1122.954 
+Q 1252 1122.954 1252 1129.954 
+L 1252 1288.842 
+Q 1252 1295.842 1245 1295.842 
+L 947.333333 1295.842 
+Q 940.333333 1295.842 940.333333 1288.842 
+L 940.333333 1129.954 
+Q 940.333333 1122.954 947.333333 1122.954 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 266 1316.842 
+L 563.666667 1316.842 
+Q 570.666667 1316.842 570.666667 1323.842 
+L 570.666667 1482.73 
+Q 570.666667 1489.73 563.666667 1489.73 
+L 266 1489.73 
+Q 259 1489.73 259 1482.73 
+L 259 1323.842 
+Q 259 1316.842 266 1316.842 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 606.666667 1316.842 
+L 904.333333 1316.842 
+Q 911.333333 1316.842 911.333333 1323.842 
+L 911.333333 1482.73 
+Q 911.333333 1489.73 904.333333 1489.73 
+L 606.666667 1489.73 
+Q 599.666667 1489.73 599.666667 1482.73 
+L 599.666667 1323.842 
+Q 599.666667 1316.842 606.666667 1316.842 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 947.333333 1316.842 
+L 1245 1316.842 
+Q 1252 1316.842 1252 1323.842 
+L 1252 1482.73 
+Q 1252 1489.73 1245 1489.73 
+L 947.333333 1489.73 
+Q 940.333333 1489.73 940.333333 1482.73 
+L 940.333333 1323.842 
+Q 940.333333 1316.842 947.333333 1316.842 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 266 1510.73 
+L 563.666667 1510.73 
+Q 570.666667 1510.73 570.666667 1517.73 
+L 570.666667 1676.618 
+Q 570.666667 1683.618 563.666667 1683.618 
+L 266 1683.618 
+Q 259 1683.618 259 1676.618 
+L 259 1517.73 
+Q 259 1510.73 266 1510.73 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 606.666667 1510.73 
+L 904.333333 1510.73 
+Q 911.333333 1510.73 911.333333 1517.73 
+L 911.333333 1676.618 
+Q 911.333333 1683.618 904.333333 1683.618 
+L 606.666667 1683.618 
+Q 599.666667 1683.618 599.666667 1676.618 
+L 599.666667 1517.73 
+Q 599.666667 1510.73 606.666667 1510.73 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 947.333333 1510.73 
+L 1245 1510.73 
+Q 1252 1510.73 1252 1517.73 
+L 1252 1676.618 
+Q 1252 1683.618 1245 1683.618 
+L 947.333333 1683.618 
+Q 940.333333 1683.618 940.333333 1676.618 
+L 940.333333 1517.73 
+Q 940.333333 1510.73 947.333333 1510.73 
+z
+" clip-path="url(#p34f1dae21c)" style="fill: #eff3ef; stroke: #d7dfda; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 26px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="50.634375" transform="rotate(-0 30 50.634375)">Lo que vuelve cambia de función</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="30" y="87.683125" transform="rotate(-0 30 87.683125)">Ocho discos; rastros, credibilidad y remedios vistos desde casos concretos. Se sigue qué hace el motivo, no solo si aparece.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; fill: #177d78" transform="translate(265 136.983594)">ST03 · Rastros del vínculo:</text>
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; fill: #177d78" transform="translate(265 157.073047)">conservar, borrar o revivir</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; fill: #976038" transform="translate(605.666667 135.111484)">ST04 · Credibilidad, secreto y</text>
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; fill: #976038" transform="translate(605.666667 155.013242)">promesa</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; fill: #7068a0" transform="translate(946.333333 136.983594)">ST06 · Remedio e intervención</text>
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'DejaVu Sans'; fill: #7068a0" transform="translate(946.333333 158.063594)">sobre el estado interno</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="218.951719" transform="rotate(-0 30 218.951719)">1998</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(30 245.976734)">Queens of the Stone</text>
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(30 264.858297)">Age</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="215.304219" transform="rotate(-0 273 215.304219)">Sin pasaje seleccionado aquí</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 216.986094)">Lo que vuelve irrita por ser</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 236.996094)">verdadero, no solo por repetirse.</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="264.966313" transform="rotate(-0 613.666667 264.966313)">Mexicola</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 286.6545)">Mandato ambiguo sobre mentir; verdad valorada</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 302.1105)">negativamente.</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="323.216086" transform="rotate(-0 613.666667 323.216086)">Q1998T07L004 · Q1998T07L016</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="215.304219" transform="rotate(-0 954.333333 215.304219)">Sin pasaje seleccionado aquí</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="392.829719" transform="rotate(-0 30 392.829719)">2000</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="420.789938" transform="rotate(-0 30 420.789938)">Rated R</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="389.182219" transform="rotate(-0 273 389.182219)">Sin pasaje seleccionado aquí</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 392.558781)">El vínculo se sostiene en</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 410.817453)">compartir algo que no debe</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 432.288781)">decirse.</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="457.672438" transform="rotate(-0 613.666667 457.672438)">The Lost Art Of Keeping A Secret</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 480.7665)">Secreto declarado; prohibición de divulgar;</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 497.0835)">intimidad afirmada.</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="517.104086" transform="rotate(-0 613.666667 517.104086)">Q2000T02L001 · Q2000T02L009 · Q2000T02L020</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 391.097453)">La prescripción que abre los ojos</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 410.817453)">acaba bajo disputa por la mente.</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="437.662438" transform="rotate(-0 954.333333 437.662438)">Better Living Through Chemistry</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 460.5325)">Efecto atribuido; pregunta por alternativa;</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 476.2125)">recuperación proclamada.</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="497.094086" transform="rotate(-0 954.333333 497.094086)">Q2000T05L001 · Q2000T05L003 · Q2000T05L020</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="586.717719" transform="rotate(-0 30 586.717719)">2002</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="613.246844" transform="rotate(-0 30 613.246844)">Songs for the Deaf</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 585.230141)">Las fotos se minimizan; la marca</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 604.705453)">del otro no se deja borrar.</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #177d78" x="273" y="632.732313" transform="rotate(-0 273 632.732313)">Go With The Flow</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 654.6445)">Minimización y límites afirmados en presente;</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 671.1855)">atribución de voces abierta.</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="690.982086" transform="rotate(-0 273 690.982086)">Q2002T08L002 · Q2002T08L003 · Q2002T08L004</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 584.752094)">Una voz reclama saber lo que el</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 604.762094)">otro cree pero no admite.</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="632.732313" transform="rotate(-0 613.666667 632.732313)">God Is In The Radio</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 654.6445)">Certeza atribuida al otro y negativa de admisión</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 669.8765)">afirmadas por una voz.</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="690.982086" transform="rotate(-0 613.666667 690.982086)">Q2002T11L021 · Q2002T11L023 · Q2002T11L024</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 584.752094)">La palabra se menciona</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 604.705453)">precisamente para negarle poder</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 626.176781)">de cura.</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="651.560438" transform="rotate(-0 954.333333 651.560438)">Song For The Deaf</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="674.6545" transform="rotate(-0 954.333333 674.6545)">Negación general del poder reparador del habla.</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="695.536086" transform="rotate(-0 954.333333 695.536086)">Q2002T13L022 · Q2002T13L023</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="765.149719" transform="rotate(-0 30 765.149719)">2005</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="791.678844" transform="rotate(-0 30 791.678844)">Lullabies to Paralyze</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 763.417453)">Repetir y subir una canción</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 783.194094)">mantiene cerca a quien falta.</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #177d78" x="273" y="809.982438" transform="rotate(-0 273 809.982438)">In My Head</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 833.0765)">Práctica reiterada afirmada en presente;</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 849.3935)">necesidad declarada.</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="869.414086" transform="rotate(-0 273 869.414086)">Q2005T06L005 · Q2005T06L006 · Q2005T06L008</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 763.127453)">Hablar se vuelve sospechoso y</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 783.427453)">callar, una obligación.</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="811.164313" transform="rotate(-0 613.666667 811.164313)">Burn The Witch</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 833.0765)">Máxima e imperativos; escena de multitud</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 848.3085)">representada.</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="869.414086" transform="rotate(-0 613.666667 869.414086)">Q2005T05L005 · Q2005T05L006 · Q2005T05L011</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 763.127453)">La dosis colectiva se anuncia y el</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 783.137453)">grupo afirma haberse</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 804.608781)">transformado.</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="831.174313" transform="rotate(-0 954.333333 831.174313)">Medication</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 853.0865)">Intención colectiva futura y transformación</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 869.4035)">identitaria relatada.</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="889.424086" transform="rotate(-0 954.333333 889.424086)">Q2005T02L001 · Q2005T02L003 · Q2005T02L011</text>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="959.037719" transform="rotate(-0 30 959.037719)">2007</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="985.566844" transform="rotate(-0 30 985.566844)">Era Vulgaris</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 958.476781)">Una foto debe enterrarse: olvidar</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 977.315453)">sigue siendo una instrucción.</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #177d78" x="273" y="1003.762734" transform="rotate(-0 273 1003.762734)">Suture Up Your Future</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 1026.9645)">Acto metafórico relatado junto a imperativo de</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 1043.2815)">descarte.</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="1063.302086" transform="rotate(-0 273 1063.302086)">Q2007T09L005 · Q2007T09L013 · Q2007T09L016</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 957.072094)">Se pide una mentira porque la</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 977.315453)">verdad duele; el engaño también</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 997.035453)">deja saldo.</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="1024.954609" transform="rotate(-0 613.666667 1024.954609)">3's &amp; 7's</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1046.9745)">Solicitud de mentira, máxima cuestionada y</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1062.2065)">consejo atribuido retrospectivamente.</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="1083.312086" transform="rotate(-0 613.666667 1083.312086)">Q2007T08L001 · Q2007T08L003 · Q2007T08L009</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 958.476781)">Suturar el futuro ofrece una</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 977.315453)">técnica figurada para olvidar y</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 998.496781)">ser real.</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="1023.772734" transform="rotate(-0 954.333333 1023.772734)">Suture Up Your Future</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1046.9745)">Intención en futuro, finalidad de olvido y</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1063.5155)">condición de autenticidad.</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="1083.312086" transform="rotate(-0 954.333333 1083.312086)">Q2007T09L001 · Q2007T09L013 · Q2007T09L021</text>
+   </g>
+   <g id="text_67">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="1152.925719" transform="rotate(-0 30 1152.925719)">2013</text>
+   </g>
+   <g id="text_68">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="1180.885937" transform="rotate(-0 30 1180.885937)">...Like Clockwork</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="1149.278219" transform="rotate(-0 273 1149.278219)">Sin pasaje seleccionado aquí</text>
+   </g>
+   <g id="text_70">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1151.033727)">Negar el autoengaño por una</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1172.374781)">noche convive con una mirada</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1192.515055)">teñida.</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="1217.768437" transform="rotate(-0 613.666667 1217.768437)">Kalopsia</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1240.8625)">Negación explícita con alcance temporal</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1256.3185)">estrecho; percepción figurada.</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="1277.200086" transform="rotate(-0 613.666667 1277.200086)">Q2013T06L001 · Q2013T06L003 · Q2013T06L005</text>
+   </g>
+   <g id="text_74">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1151.250094)">La invocación pide sanar a otros</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1170.913453)">con una fuerza semejante al</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1190.923453)">fuego.</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="1217.768437" transform="rotate(-0 954.333333 1217.768437)">My God Is the Sun</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1241.376125)">Petición o mandato de sanar; destinatarios</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1256.0945)">plurales; efecto no relatado.</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="1277.200086" transform="rotate(-0 954.333333 1277.200086)">Q2013T05L004 · Q2013T05L006 · Q2013T05L008</text>
+   </g>
+   <g id="text_78">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="1346.813719" transform="rotate(-0 30 1346.813719)">2017</text>
+   </g>
+   <g id="text_79">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="1374.773937" transform="rotate(-0 30 1374.773937)">Villains</text>
+   </g>
+   <g id="text_80">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 1344.791453)">Cantar busca que el otro imagine</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 1365.091453)">el regreso que aún falta.</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #177d78" x="273" y="1392.828312" transform="rotate(-0 273 1392.828312)">Villains Of Circumstance</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 1414.611875)">Canto afirmado; regreso encargado al sueño</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 1429.9725)">mediante un imperativo.</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="1451.078086" transform="rotate(-0 273 1451.078086)">Q2017T09L011 · Q2017T09L012 · Q2017T09L013</text>
+   </g>
+   <g id="text_84">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1344.791453)">Ayuda y secreto se ofrecen;</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1364.801453)">respuestas breves niegan su</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1386.562781)">crédito.</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="1412.838312" transform="rotate(-0 613.666667 1412.838312)">Domesticated Animals</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1434.5265)">Ofertas y respuestas representadas; no asumir</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1450.2065)">intérpretes independientes.</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="1471.088086" transform="rotate(-0 613.666667 1471.088086)">Q2017T03L024 · Q2017T03L025 · Q2017T03L026</text>
+   </g>
+   <g id="text_88">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1344.791453)">La fuente que promete juventud</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1364.801453)">termina alojando ahogo.</text>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="1391.646437" transform="rotate(-0 954.333333 1391.646437)">Un-Reborn Again</text>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1414.7405)">Posibilidad y proximidad iniciales; visión</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1430.1965)">metafórica de daño posterior.</text>
+   </g>
+   <g id="text_91">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="1451.078086" transform="rotate(-0 954.333333 1451.078086)">Q2017T06L022 · Q2017T06L028 · Q2017T06L070</text>
+   </g>
+   <g id="text_92">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="1540.701719" transform="rotate(-0 30 1540.701719)">2023</text>
+   </g>
+   <g id="text_93">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24343a" x="30" y="1568.661937" transform="rotate(-0 30 1568.661937)">In Times New Roman...</text>
+   </g>
+   <g id="text_94">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 1538.736094)">El perfume debe aspirarse:</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(273 1559.036094)">eliminar el resto aún es un plan.</text>
+   </g>
+   <g id="text_95">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #177d78" x="273" y="1586.716312" transform="rotate(-0 273 1586.716312)">Emotion Sickness</text>
+   </g>
+   <g id="text_96">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 1608.6285)">Separación retrospectiva; limpieza futura;</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(273 1623.8605)">inquietud presente.</text>
+   </g>
+   <g id="text_97">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="273" y="1644.966086" transform="rotate(-0 273 1644.966086)">Q2023T09L015 · Q2023T09L020 · Q2023T09L022</text>
+   </g>
+   <g id="text_98">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1538.736094)">La promesa se vuelve humo</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1558.746094)">consumido por quien la</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(613.666667 1578.756094)">pronuncia.</text>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #976038" x="613.666667" y="1606.726312" transform="rotate(-0 613.666667 1606.726312)">Time &amp; Place</text>
+   </g>
+   <g id="text_100">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1628.6385)">Comparación y acusación figuradas, no consumo</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(613.666667 1644.9555)">literal acreditado.</text>
+   </g>
+   <g id="text_101">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="613.666667" y="1664.976086" transform="rotate(-0 613.666667 1664.976086)">Q2023T04L015 · Q2023T04L017 · Q2023T04L018</text>
+   </g>
+   <g id="text_102">
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1538.679453)">Se niega la autoayuda mientras</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1560.150781)">se acusa al otro de fabricar su</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; fill: #24343a" transform="translate(954.333333 1580.160781)">dolor.</text>
+   </g>
+   <g id="text_103">
+    <text style="font-size: 12.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7068a0" x="954.333333" y="1605.544437" transform="rotate(-0 954.333333 1605.544437)">Obscenery</text>
+   </g>
+   <g id="text_104">
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1628.6385)">Rechazo del remedio y acusación; causa del</text>
+    <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(954.333333 1644.9555)">sufrimiento no verificada.</text>
+   </g>
+   <g id="text_105">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6d72" x="954.333333" y="1664.976086" transform="rotate(-0 954.333333 1664.976086)">Q2023T01L027 · Q2023T01L028 · Q2023T01L031</text>
+   </g>
+   <g id="text_106">
+    <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(30 1720.561906)">Mapa editorial de tres hilos y pasajes seleccionados, distinto del censo de las seis categorías. Un caso documentado no mide prevalencia; un hueco significa que aquí no se eligió pasaje, no que el asunto esté</text>
+    <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(30 1735.879906)">ausente. Las líneas punteadas guían la lectura del hilo: no conectan a un mismo personaje, no representan canciones que migren de un álbum a otro ni prueban causalidad. Filas con separación por legibilidad y en</text>
+    <text style="font-size: 11.1px; font-family: 'DejaVu Sans'; fill: #5d6d72" transform="translate(30 1751.07043)">orden de lanzamiento, sin estimar años intermedios. Los colores distinguen hilos, no lectores ni grados de madurez.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p34f1dae21c">
+   <rect x="0" y="0" width="1296" height="1780.572"/>
+  </clipPath>
+ </defs>
+</svg>

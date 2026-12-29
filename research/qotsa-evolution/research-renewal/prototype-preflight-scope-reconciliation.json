@@ -1,0 +1,20 @@
+{
+  "schema": "qotsa-prototype-scope-reconciliation-v1",
+  "before_new_vectors": true,
+  "initial_B_sha256": "787d71b1ffa1d0a33574a3cd0f90a9803268c4ead30a4426dd4bc4a8aed29871",
+  "changes": [
+    {
+      "case_id": "CP04",
+      "function": "B",
+      "before": "A speaker explains using these substances to recover from distress and reports that the treatment produced a lasting improvement.",
+      "after": "The enumeration becomes a person's account of successive actions that change their conduct and bring about a different condition."
+    },
+    {
+      "case_id": "CP05",
+      "function": "B",
+      "before": "The discourse reverses its demand for compliance, recognizes the other's independent choice, and commits the speaker to changing their own conduct.",
+      "after": "The discourse gives up an earlier refusal, adopting a new choice and beginning a different course of action."
+    }
+  ],
+  "reason_es": "Eliminar diferencias de constructo: no añadir tratamiento o autonomía moral solo en uno de los juegos. Las formulaciones finales comparan el mismo contraste general."
+}

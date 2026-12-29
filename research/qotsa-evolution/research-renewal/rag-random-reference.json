@@ -1,0 +1,204 @@
+{
+  "schema": "qotsa-rag-posthoc-random-reference-1",
+  "scope": "Exact exposure reference, not answer quality, entailment accuracy or a held-out retrieval benchmark.",
+  "random_policy": "One uniformly random candidate per song, then remaining slots uniformly without replacement to k=4.",
+  "source_sha256": {
+    "verified-case-notes.json": "0de378072aa0b4ce20847d71ccbefda43b362e6db1fd38835bc1be4ac3e5ac2a",
+    "segments.json": "97a49641f529467e6ec69d6795eb62b090541aed4897c2aa7e22547d11aa78a3",
+    "rag.json": "efcfdc80611bcc42ff69b1591d55b2e14fcc264d82503e63949aced83de9da8a"
+  },
+  "rows": [
+    {
+      "task_id": "R01",
+      "candidate_blocks": 11,
+      "selected_blocks": 4,
+      "lyric_songs": 2,
+      "required_anchors": 4,
+      "all_blocks_selected_by_construction": false,
+      "random_expected_anchor_fraction": 0.36481481481481387,
+      "random_probability_complete_anchors": 0.003703703703703704,
+      "actual": {
+        "bm25": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "dense_small": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "dense_large": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "hybrid_rrf": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        }
+      }
+    },
+    {
+      "task_id": "R02",
+      "candidate_blocks": 16,
+      "selected_blocks": 4,
+      "lyric_songs": 2,
+      "required_anchors": 4,
+      "all_blocks_selected_by_construction": false,
+      "random_expected_anchor_fraction": 0.25170068027210785,
+      "random_probability_complete_anchors": 0.0006977149834292691,
+      "actual": {
+        "bm25": {
+          "anchor_exposure_fraction": 0.25,
+          "complete_anchor_exposure": false
+        },
+        "dense_small": {
+          "anchor_exposure_fraction": 0.25,
+          "complete_anchor_exposure": false
+        },
+        "dense_large": {
+          "anchor_exposure_fraction": 0.25,
+          "complete_anchor_exposure": false
+        },
+        "hybrid_rrf": {
+          "anchor_exposure_fraction": 0.25,
+          "complete_anchor_exposure": false
+        }
+      }
+    },
+    {
+      "task_id": "R03",
+      "candidate_blocks": 13,
+      "selected_blocks": 4,
+      "lyric_songs": 2,
+      "required_anchors": 4,
+      "all_blocks_selected_by_construction": false,
+      "random_expected_anchor_fraction": 0.3295454545454526,
+      "random_probability_complete_anchors": 0.00202020202020202,
+      "actual": {
+        "bm25": {
+          "anchor_exposure_fraction": 0.25,
+          "complete_anchor_exposure": false
+        },
+        "dense_small": {
+          "anchor_exposure_fraction": 0.75,
+          "complete_anchor_exposure": false
+        },
+        "dense_large": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "hybrid_rrf": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        }
+      }
+    },
+    {
+      "task_id": "R04",
+      "candidate_blocks": 4,
+      "selected_blocks": 4,
+      "lyric_songs": 1,
+      "required_anchors": 2,
+      "all_blocks_selected_by_construction": true,
+      "random_expected_anchor_fraction": 1.0,
+      "random_probability_complete_anchors": 1.0,
+      "actual": {
+        "bm25": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        },
+        "dense_small": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        },
+        "dense_large": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        },
+        "hybrid_rrf": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        }
+      }
+    },
+    {
+      "task_id": "R05",
+      "candidate_blocks": 5,
+      "selected_blocks": 4,
+      "lyric_songs": 1,
+      "required_anchors": 2,
+      "all_blocks_selected_by_construction": false,
+      "random_expected_anchor_fraction": 0.8,
+      "random_probability_complete_anchors": 0.6000000000000001,
+      "actual": {
+        "bm25": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "dense_small": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        },
+        "dense_large": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        },
+        "hybrid_rrf": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        }
+      }
+    },
+    {
+      "task_id": "R06",
+      "candidate_blocks": 7,
+      "selected_blocks": 4,
+      "lyric_songs": 1,
+      "required_anchors": 2,
+      "all_blocks_selected_by_construction": false,
+      "random_expected_anchor_fraction": 0.5714285714285714,
+      "random_probability_complete_anchors": 0.28571428571428575,
+      "actual": {
+        "bm25": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        },
+        "dense_small": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "dense_large": {
+          "anchor_exposure_fraction": 0.5,
+          "complete_anchor_exposure": false
+        },
+        "hybrid_rrf": {
+          "anchor_exposure_fraction": 1.0,
+          "complete_anchor_exposure": true
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "n_tasks": 6,
+    "random_expected_mean_anchor_fraction": 0.5529149201768243,
+    "random_expected_complete_tasks": 1.8921359064216208,
+    "policies": {
+      "bm25": {
+        "mean_anchor_fraction": 0.5833333333333334,
+        "complete_tasks": 2
+      },
+      "dense_small": {
+        "mean_anchor_fraction": 0.6666666666666666,
+        "complete_tasks": 2
+      },
+      "dense_large": {
+        "mean_anchor_fraction": 0.625,
+        "complete_tasks": 2
+      },
+      "hybrid_rrf": {
+        "mean_anchor_fraction": 0.625,
+        "complete_tasks": 2
+      }
+    }
+  },
+  "warning_es": "Diagnóstico posterior sobre seis preguntas dirigidas y anclajes seleccionados. R04 recibe los cuatro bloques disponibles: no prueba capacidad selectiva. R05 recibe cuatro de cinco; el azar ya completa sus anclajes con probabilidad0.6. No se alteran las respuestas ni los resultados previos."
+}

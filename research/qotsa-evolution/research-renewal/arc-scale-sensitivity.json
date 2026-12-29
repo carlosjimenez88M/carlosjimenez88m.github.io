@@ -1,0 +1,1905 @@
+{
+  "schema": "qotsa-arc-scale-sensitivity-v1",
+  "scope": "Descriptive sensitivity across six selected comparisons and two preselected groups",
+  "inputs_sha256": {
+    "context-probe-results.json": "5b674b8978c483ab0be0e2964cf270a9bf232ef7b4d5439601b2505ea33d9a36",
+    "narrative-nlp-geometry.json": "d16fad3e6c9872ce0e5dc08db296ef3b1fb1ff6eec3bf4a0fc537bbf4598332b",
+    "context-probe-input-manifest.json": "2e75aff841ae0164c063d0ba68518dbe4c268900c1779c36e7625a5f51e4a801"
+  },
+  "formulas": {
+    "margin": "delta_margin = delta_vector dot (B - A)",
+    "unit_projection": "delta_projection = delta_margin / norm(B - A)",
+    "variance": "population variance across six cases, denominator 6",
+    "decomposition": "Var(delta) = sum_g p_g Var(delta | g) + sum_g p_g (mean_g - mean)^2"
+  },
+  "limits": [
+    "Unit length controls profile separation. Contrast directions remain case-specific.",
+    "The two groups were chosen for textual contrast and persistence, not sampled.",
+    "Some early and late windows use identical input and have zero change by design."
+  ],
+  "verified_paired_rows": 180,
+  "identical_early_late_windows": [
+    {
+      "case_id": "CP04",
+      "window": 1
+    },
+    {
+      "case_id": "CP04",
+      "window": 3
+    },
+    {
+      "case_id": "CP05",
+      "window": 1
+    },
+    {
+      "case_id": "CP05",
+      "window": 3
+    },
+    {
+      "case_id": "CP06",
+      "window": 1
+    }
+  ],
+  "conditions": [
+    {
+      "encoder": "tfidf_unigram",
+      "prototype_set": "A",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.0934954959259109,
+            "CP02": -0.0022835281995107898,
+            "CP03": 0.045547860226302604,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.02279330465878379,
+          "variance": 0.0012840035678426624,
+          "variance_without_fortress": 0.0014165395296331224,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.04558660931756758,
+              "variance": 0.0015289376611490554
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0007644688305745277,
+          "between_group_variance": 0.0005195347372681348,
+          "between_group_fraction": 0.4046209452058134
+        },
+        "3": {
+          "values": {
+            "CP01": 0.004776142215395948,
+            "CP02": 0.04595144647899217,
+            "CP03": 0.2720104936055053,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.05378968038331557,
+          "variance": 0.009794012884174755,
+          "variance_without_fortress": 0.00032393786340479335,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.10757936076663115,
+              "variance": 0.013801366336871025
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.006900683168435512,
+          "between_group_variance": 0.0028933297157392444,
+          "between_group_fraction": 0.29541820599545154
+        },
+        "6": {
+          "values": {
+            "CP01": 0.028848578370992313,
+            "CP02": 0.03429957342836171,
+            "CP03": 0.18763940925326023,
+            "CP04": 0.005546623916413498,
+            "CP05": -0.053254147829780815,
+            "CP06": -0.024612926403487747
+          },
+          "mean": 0.029744518455959865,
+          "variance": 0.005896899381889251,
+          "variance_without_fortress": 0.001092888088693163,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.08359585368420475,
+              "variance": 0.005417482952244812
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.02410681677228502,
+              "variance": 0.000576383199804072
+            }
+          },
+          "within_group_variance": 0.002996933076024442,
+          "between_group_variance": 0.0028999663058648082,
+          "between_group_fraction": 0.4917781562919793
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "prototype_set": "A",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.0817712296519082,
+            "CP02": -0.0024653877759930457,
+            "CP03": 0.035695629925545716,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.019166911966910144,
+          "variance": 0.0009604278408948235,
+          "variance_without_fortress": 0.001086945764908319,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.03833382393382029,
+              "variance": 0.0011861146530950805
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0005930573265475402,
+          "between_group_variance": 0.0003673705143472833,
+          "between_group_fraction": 0.3825071480695592
+        },
+        "3": {
+          "values": {
+            "CP01": 0.00417721750205808,
+            "CP02": 0.04961100741509392,
+            "CP03": 0.21317326143018517,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.04449358105788953,
+          "variance": 0.00600724467657536,
+          "variance_without_fortress": 0.00038001331497047565,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.08898716211577906,
+              "variance": 0.00805513184244075
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.004027565921220375,
+          "between_group_variance": 0.001979678755354986,
+          "between_group_fraction": 0.32954854711920456
+        },
+        "6": {
+          "values": {
+            "CP01": 0.02523098790742631,
+            "CP02": 0.03703118230384664,
+            "CP03": 0.14705206520952094,
+            "CP04": 0.0039220553839874675,
+            "CP05": -0.03905135005815208,
+            "CP06": -0.018429704211281896
+          },
+          "mean": 0.02595920608922456,
+          "variance": 0.003578163878068059,
+          "variance_without_fortress": 0.0007745613264989641,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.06977141180693129,
+              "variance": 0.0030093571264644798
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.017852999628482167,
+              "variance": 0.00030795188997032925
+            }
+          },
+          "within_group_variance": 0.0016586545082174044,
+          "between_group_variance": 0.0019195093698506542,
+          "between_group_fraction": 0.5364509383195288
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "prototype_set": "B",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.03749397718610791,
+            "CP02": 0.08716328031912629,
+            "CP03": 0.0,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.0207762095842057,
+          "variance": 0.0010688884088503206,
+          "variance_without_fortress": 0.001179069878295543,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.0415524191684114,
+              "variance": 0.0012744750483269598
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0006372375241634799,
+          "between_group_variance": 0.0004316508846868408,
+          "between_group_fraction": 0.40383157036113587
+        },
+        "3": {
+          "values": {
+            "CP01": 0.019063861688236025,
+            "CP02": 0.029796292169954774,
+            "CP03": 0.12707892856368747,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.020045595119568767
+          },
+          "mean": 0.032664112923574504,
+          "variance": 0.0019000773632723,
+          "variance_without_fortress": 0.0001406950569611956,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.05864636080729276,
+              "variance": 0.0023607056755409308
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.006681865039856256,
+              "variance": 8.929464082170649e-05
+            }
+          },
+          "within_group_variance": 0.0012250001581813187,
+          "between_group_variance": 0.0006750772050909816,
+          "between_group_fraction": 0.3552893256558608
+        },
+        "6": {
+          "values": {
+            "CP01": 0.04093958433630368,
+            "CP02": 0.05266579655356654,
+            "CP03": 0.08482773604064932,
+            "CP04": 0.0047524543106168375,
+            "CP05": 0.018593570454802373,
+            "CP06": 0.01793672140513446
+          },
+          "mean": 0.036619310516845534,
+          "variance": 0.0007149449561092905,
+          "variance_without_fortress": 0.000300161397374956,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.05947770564350652,
+              "variance": 0.0003442293627287462
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.013760915390184557,
+              "variance": 4.064809395671814e-05
+            }
+          },
+          "within_group_variance": 0.00019243872834273217,
+          "between_group_variance": 0.0005225062277665585,
+          "between_group_fraction": 0.7308342038106291
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "prototype_set": "B",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.028591939404637064,
+            "CP02": 0.06258203218632888,
+            "CP03": 0.0,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.015195661931827656,
+          "variance": 0.000558093483701794,
+          "variance_without_fortress": 0.0006142942264710176,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.030391323863655312,
+              "variance": 0.0006543706843107955
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.00032718534215539773,
+          "between_group_variance": 0.0002309081415463962,
+          "between_group_fraction": 0.4137445576586903
+        },
+        "3": {
+          "values": {
+            "CP01": 0.014537608947241383,
+            "CP02": 0.02139332651073017,
+            "CP03": 0.0980951407983898,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.01654098721544768
+          },
+          "mean": 0.02509451057863484,
+          "variance": 0.001131145105387975,
+          "variance_without_fortress": 7.839204347003384e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.04467535875212045,
+              "variance": 0.0014346700341538485
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.005513662405149227,
+              "variance": 6.080094623591191e-05
+            }
+          },
+          "within_group_variance": 0.0007477354901948802,
+          "between_group_variance": 0.0003834096151930948,
+          "between_group_fraction": 0.33895705632000933
+        },
+        "6": {
+          "values": {
+            "CP01": 0.031219470497473055,
+            "CP02": 0.03781331499877848,
+            "CP03": 0.06548047583156835,
+            "CP04": 0.003655784706992876,
+            "CP05": 0.014610505257072495,
+            "CP06": 0.014800811733433766
+          },
+          "mean": 0.02793006050421984,
+          "variance": 0.0004095934699185224,
+          "variance_without_fortress": 0.000153104078000698,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.04483775377593996,
+              "variance": 0.0002203074511508627
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.011022367232499712,
+              "variance": 2.7139305145042178e-05
+            }
+          },
+          "within_group_variance": 0.00012372337814795244,
+          "between_group_variance": 0.0002858700917705699,
+          "between_group_fraction": 0.6979361556409482
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf",
+      "prototype_set": "A",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.04106688861842689,
+            "CP02": -0.0002482806421457359,
+            "CP03": 0.01887024653408627,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.00994814241839457,
+          "variance": 0.00024147399381212848,
+          "variance_without_fortress": 0.0002706638465302559,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.01989628483678914,
+              "variance": 0.00028501691247093423
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.00014250845623546711,
+          "between_group_variance": 9.896553757666138e-05,
+          "between_group_fraction": 0.40983932064195083
+        },
+        "3": {
+          "values": {
+            "CP01": 0.0016985712344776832,
+            "CP02": 0.01912900040006494,
+            "CP03": 0.11513397687720425,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.022660258085291148,
+          "variance": 0.0017572854421921444,
+          "variance_without_fortress": 5.640925050117575e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.045320516170582296,
+              "variance": 0.0024875962914002836
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0012437981457001418,
+          "between_group_variance": 0.0005134872964920029,
+          "between_group_fraction": 0.29220483147658
+        },
+        "6": {
+          "values": {
+            "CP01": 0.011927115447477096,
+            "CP02": 0.014158317796326463,
+            "CP03": 0.07900708806665349,
+            "CP04": 0.002448337851762284,
+            "CP05": -0.02420687945445659,
+            "CP06": -0.009869927664330402
+          },
+          "mean": 0.01224400867390539,
+          "variance": 0.001062453727218203,
+          "variance_without_fortress": 0.00020519036786127102,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.03503084043681901,
+              "variance": 0.0009677848884538463
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.010542823089008236,
+              "variance": 0.00011864316239990122
+            }
+          },
+          "within_group_variance": 0.0005432140254268737,
+          "between_group_variance": 0.0005192397017913293,
+          "between_group_fraction": 0.4887174739843419
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf",
+      "prototype_set": "A",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.032202200513746386,
+            "CP02": -0.00023819369968644435,
+            "CP03": 0.01390747915686388,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.007645247661820637,
+          "variance": 0.00014662625996687636,
+          "variance_without_fortress": 0.00016653978156884884,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.015290495323641275,
+              "variance": 0.00017635289631260487
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 8.817644815630244e-05,
+          "between_group_variance": 5.844981181057392e-05,
+          "between_group_fraction": 0.39863126716713665
+        },
+        "3": {
+          "values": {
+            "CP01": 0.001331918080957048,
+            "CP02": 0.018351843048321576,
+            "CP03": 0.0848543966171399,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.017423026291069753,
+          "variance": 0.0009529102839112741,
+          "variance_without_fortress": 5.2214811721141846e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.034846052582139506,
+              "variance": 0.0012986968775439325
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0006493484387719662,
+          "between_group_variance": 0.0003035618451393078,
+          "between_group_fraction": 0.3185628807502434
+        },
+        "6": {
+          "values": {
+            "CP01": 0.00935253134852591,
+            "CP02": 0.013583105263856844,
+            "CP03": 0.05822867383034419,
+            "CP04": 0.0017312362976168172,
+            "CP05": -0.017386943948403333,
+            "CP06": -0.0071517721989118885
+          },
+          "mean": 0.009726138432171424,
+          "variance": 0.000575235546505408,
+          "variance_without_fortress": 0.00012568363019424908,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.02705477014757565,
+              "variance": 0.0004888890946867781
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.007602493283232801,
+              "variance": 6.101904406781156e-05
+            }
+          },
+          "within_group_variance": 0.0002749540693772948,
+          "between_group_variance": 0.00030028147712811323,
+          "between_group_fraction": 0.5220148145439586
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf",
+      "prototype_set": "B",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.016849851527010257,
+            "CP02": 0.04016357910688144,
+            "CP03": 0.0,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.00950223843898195,
+          "variance": 0.00022587922850823608,
+          "variance_without_fortress": 0.00024938486572557945,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.0190044768779639,
+              "variance": 0.0002711733863139399
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.00013558669315696996,
+          "between_group_variance": 9.029253535126612e-05,
+          "between_group_fraction": 0.39973810760547135
+        },
+        "3": {
+          "values": {
+            "CP01": 0.008132524659042647,
+            "CP02": 0.013631868356043918,
+            "CP03": 0.055753822425606135,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.008316400687681465
+          },
+          "mean": 0.014305769354729027,
+          "variance": 0.00036694780111438556,
+          "variance_without_fortress": 2.8031496529363845e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.02583940514689757,
+              "variance": 0.00045247664407864014
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0027721335625604886,
+              "variance": 1.536944897734861e-05
+            }
+          },
+          "within_group_variance": 0.00023392304652799438,
+          "between_group_variance": 0.00013302475458639123,
+          "between_group_fraction": 0.3625168325914686
+        },
+        "6": {
+          "values": {
+            "CP01": 0.017799346056995676,
+            "CP02": 0.022947390861327903,
+            "CP03": 0.03663882606120601,
+            "CP04": 0.002050831868024605,
+            "CP05": 0.0088099897364841,
+            "CP06": 0.006156752049574743
+          },
+          "mean": 0.015733856105602174,
+          "variance": 0.00013670085018993106,
+          "variance_without_fortress": 5.915675570518946e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.025795187659843195,
+              "variance": 6.320930777432382e-05
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.005672524551361149,
+              "variance": 7.731607316806082e-06
+            }
+          },
+          "within_group_variance": 3.547045754556495e-05,
+          "between_group_variance": 0.00010123039264436608,
+          "between_group_fraction": 0.7405249675017923
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "tfidf",
+      "prototype_set": "B",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.012622791987982475,
+            "CP02": 0.028595803185146974,
+            "CP03": 0.0,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.006869765862188242,
+          "variance": 0.00011564878989463577,
+          "variance_without_fortress": 0.00012745206395325405,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.013739531724376483,
+              "variance": 0.00013691021378669764
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 6.845510689334882e-05,
+          "between_group_variance": 4.719368300128696e-05,
+          "between_group_fraction": 0.40807762056381
+        },
+        "3": {
+          "values": {
+            "CP01": 0.006092348466315999,
+            "CP02": 0.009705664515552994,
+            "CP03": 0.040901261742546664,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.006439275141512067
+          },
+          "mean": 0.010523091644321287,
+          "variance": 0.0001968802272458645,
+          "variance_without_fortress": 1.4776300251025964e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.018899758241471887,
+              "variance": 0.0002442090869658485
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.002146425047170689,
+              "variance": 9.21428096624339e-06
+            }
+          },
+          "within_group_variance": 0.00012671168396604594,
+          "between_group_variance": 7.016854327981859e-05,
+          "between_group_fraction": 0.35640218553888575
+        },
+        "6": {
+          "values": {
+            "CP01": 0.013334090359159256,
+            "CP02": 0.016338162267285156,
+            "CP03": 0.0268784120885813,
+            "CP04": 0.0015027312100536327,
+            "CP05": 0.006606094204158525,
+            "CP06": 0.004767088782050113
+          },
+          "mean": 0.011571096485214663,
+          "variance": 7.20774537234848e-05,
+          "variance_without_fortress": 3.025760583272457e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.01885022157167524,
+              "variance": 3.372999615940208e-05
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.00429197139875409,
+              "variance": 4.453587238888238e-06
+            }
+          },
+          "within_group_variance": 1.909179169914516e-05,
+          "between_group_variance": 5.298566202433967e-05,
+          "between_group_fraction": 0.7351211687861761
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "small",
+      "prototype_set": "A",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.046278797950943196,
+            "CP02": 0.2280176211096587,
+            "CP03": 0.16737602714229355,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.07361207436714924,
+          "variance": 0.00827267869707027,
+          "variance_without_fortress": 0.007817211514879647,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.14722414873429848,
+              "variance": 0.00570788240887112
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.00285394120443556,
+          "between_group_variance": 0.005418737492634711,
+          "between_group_fraction": 0.6550160704964562
+        },
+        "3": {
+          "values": {
+            "CP01": 0.004528528131417964,
+            "CP02": 0.05913229296039044,
+            "CP03": 0.3452411634019493,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.006707345302138928
+          },
+          "mean": 0.06926822163264944,
+          "variance": 0.01566084430950417,
+          "variance_without_fortress": 0.0005143576700926716,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.13630066149791922,
+              "variance": 0.02232499519020362
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.002235781767379643,
+              "variance": 9.997440222694479e-06
+            }
+          },
+          "within_group_variance": 0.011167496315213157,
+          "between_group_variance": 0.004493347994291011,
+          "between_group_fraction": 0.2869160758825826
+        },
+        "6": {
+          "values": {
+            "CP01": 0.023358351095723595,
+            "CP02": 0.041345046455511375,
+            "CP03": 0.23170815892494,
+            "CP04": 0.01567631407598738,
+            "CP05": 0.006392018670889232,
+            "CP06": -0.008679276730002877
+          },
+          "mean": 0.05163343541550811,
+          "variance": 0.006718260166352337,
+          "variance_without_fortress": 0.00027945474834320175,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.098803852158725,
+              "variance": 0.008885697580165062
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.004463018672291245,
+              "variance": 0.00010072632108210171
+            }
+          },
+          "within_group_variance": 0.004493211950623582,
+          "between_group_variance": 0.0022250482157287555,
+          "between_group_fraction": 0.331194112855686
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "small",
+      "prototype_set": "A",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.04883054939465231,
+            "CP02": 0.23156350682229518,
+            "CP03": 0.16263047454043716,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.07383742179289744,
+          "variance": 0.008290493725522837,
+          "variance_without_fortress": 0.008056382978732837,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.14767484358579488,
+              "variance": 0.005677057737001184
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.002838528868500592,
+          "between_group_variance": 0.005451964857022246,
+          "between_group_fraction": 0.6576164264183698
+        },
+        "3": {
+          "values": {
+            "CP01": 0.004778225157029428,
+            "CP02": 0.060051855017670505,
+            "CP03": 0.3354526642409721,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.006652206563507179
+          },
+          "mean": 0.0678224918298632,
+          "variance": 0.014767076022862225,
+          "variance_without_fortress": 0.0005302730230827006,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.13342758147189068,
+              "variance": 0.02091626272692229
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0022174021878357264,
+              "variance": 9.833744925237332e-06
+            }
+          },
+          "within_group_variance": 0.010463048235923764,
+          "between_group_variance": 0.004304027786938461,
+          "between_group_fraction": 0.2914610705785636
+        },
+        "6": {
+          "values": {
+            "CP01": 0.024646299546639633,
+            "CP02": 0.041988000314960625,
+            "CP03": 0.22513862041197974,
+            "CP04": 0.014508235366241767,
+            "CP05": 0.006017636545561256,
+            "CP06": -0.008607927433139345
+          },
+          "mean": 0.05061514412537394,
+          "variance": 0.006334545170256333,
+          "variance_without_fortress": 0.00029142769826885054,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.09725764009119332,
+              "variance": 0.008226894994825677
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.003972648159554559,
+              "variance": 9.115048584403301e-05
+            }
+          },
+          "within_group_variance": 0.004159022740334855,
+          "between_group_variance": 0.0021755224299214774,
+          "between_group_fraction": 0.34343782725499816
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "small",
+      "prototype_set": "B",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.16582030377844426,
+            "CP02": 0.25370234266718755,
+            "CP03": 0.13740763967745684,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.09282171435384812,
+          "variance": 0.009841147888033362,
+          "variance_without_fortress": 0.011332280328769054,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.18564342870769623,
+              "variance": 0.002450554464891979
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0012252772324459894,
+          "between_group_variance": 0.008615870655587374,
+          "between_group_fraction": 0.8754944802794905
+        },
+        "3": {
+          "values": {
+            "CP01": 0.04813296432775033,
+            "CP02": 0.06892182013317188,
+            "CP03": 0.30204089368110676,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": -0.0008451201829549893
+          },
+          "mean": 0.06970842632651232,
+          "variance": 0.011523471170623046,
+          "variance_without_fortress": 0.0008733553118499701,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.13969855938067632,
+              "variance": 0.013249546174006125
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.0002817067276516631,
+              "variance": 1.5871736080841657e-07
+            }
+          },
+          "within_group_variance": 0.006624852445683466,
+          "between_group_variance": 0.004898618724939579,
+          "between_group_fraction": 0.4250992302933599
+        },
+        "6": {
+          "values": {
+            "CP01": 0.07626182379062568,
+            "CP02": 0.023457042659462468,
+            "CP03": 0.21269499165090766,
+            "CP04": -0.0170074405785009,
+            "CP05": 0.08614028482070096,
+            "CP06": -0.012195056951507938
+          },
+          "mean": 0.06155860756528133,
+          "variance": 0.006121101036232557,
+          "variance_without_fortress": 0.0018631916608043567,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.10413795270033194,
+              "variance": 0.006357039504576749
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.01897926243023071,
+              "variance": 0.0022591613036288486
+            }
+          },
+          "within_group_variance": 0.004308100404102799,
+          "between_group_variance": 0.0018130006321297584,
+          "between_group_fraction": 0.29618864668269423
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "small",
+      "prototype_set": "B",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.19532911881259726,
+            "CP02": 0.2583748214180159,
+            "CP03": 0.12818179589200454,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.09698095602043628,
+          "variance": 0.010818291802195013,
+          "variance_without_fortress": 0.012748311984548115,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.19396191204087257,
+              "variance": 0.0028259719431144316
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0014129859715572158,
+          "between_group_variance": 0.009405305830637797,
+          "between_group_fraction": 0.8693891792352538
+        },
+        "3": {
+          "values": {
+            "CP01": 0.05669854229997999,
+            "CP02": 0.07019116489623199,
+            "CP03": 0.28176121994199477,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": -0.0009589165256580212
+          },
+          "mean": 0.06794866843542478,
+          "variance": 0.009971616609942204,
+          "variance_without_fortress": 0.0009941462083107309,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.13621697571273558,
+              "variance": 0.01062190532488727
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.00031963884188600705,
+              "variance": 2.0433797848445566e-07
+            }
+          },
+          "within_group_variance": 0.005311054831432877,
+          "between_group_variance": 0.004660561778509325,
+          "between_group_fraction": 0.4673827685936612
+        },
+        "6": {
+          "values": {
+            "CP01": 0.08983311754130865,
+            "CP02": 0.023889054962665343,
+            "CP03": 0.19841419349786826,
+            "CP04": -0.017531135676387755,
+            "CP05": 0.09329860463316389,
+            "CP06": -0.013837134502283854
+          },
+          "mean": 0.06234445007605576,
+          "variance": 0.00564855367328802,
+          "variance_without_fortress": 0.002334670389974931,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.10404545533394742,
+              "variance": 0.005177499269554663
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.020643444818164092,
+              "variance": 0.0026416603979839606
+            }
+          },
+          "within_group_variance": 0.003909579833769312,
+          "between_group_variance": 0.001738973839518708,
+          "between_group_fraction": 0.3078617890704139
+        }
+      },
+      "peak_window": 1,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "large",
+      "prototype_set": "A",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.13457764729440125,
+            "CP02": 0.20912513951117873,
+            "CP03": 0.11027773724435358,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.07566342067498892,
+          "variance": 0.006609321181526478,
+          "variance_without_fortress": 0.007643629199056368,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.15132684134997784,
+              "variance": 0.0017687359065722728
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0008843679532861364,
+          "between_group_variance": 0.005724953228240341,
+          "between_group_fraction": 0.8661938300474777
+        },
+        "3": {
+          "values": {
+            "CP01": 0.04781407789705616,
+            "CP02": 0.02406200291360261,
+            "CP03": 0.3029152290473366,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.01637349790808315
+          },
+          "mean": 0.06519413462767976,
+          "variance": 0.011564873718799029,
+          "variance_without_fortress": 0.0003151319668597786,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.12493043661933179,
+              "variance": 0.01593332001215658
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.005457832636027717,
+              "variance": 5.957587416577852e-05
+            }
+          },
+          "within_group_variance": 0.007996447943161178,
+          "between_group_variance": 0.003568425775637851,
+          "between_group_fraction": 0.30855726248331394
+        },
+        "6": {
+          "values": {
+            "CP01": 0.11598280839177558,
+            "CP02": 0.05575430747413712,
+            "CP03": 0.24614307051859652,
+            "CP04": -0.015251531344526337,
+            "CP05": -0.009001432295768441,
+            "CP06": -0.012495542191418574
+          },
+          "mean": 0.06352194675879931,
+          "variance": 0.008901085509151037,
+          "variance_without_fortress": 0.002677188648591363,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.13929339546150307,
+              "variance": 0.006313005250367558
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.01224950194390445,
+              "variance": 6.540890921579131e-06
+            }
+          },
+          "within_group_variance": 0.0031597730706445686,
+          "between_group_variance": 0.005741312438506467,
+          "between_group_fraction": 0.6450126147652365
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "large",
+      "prototype_set": "A",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.14372530693583346,
+            "CP02": 0.24769295818097742,
+            "CP03": 0.11194299881223495,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.0838935439881743,
+          "variance": 0.008718540005324097,
+          "variance_without_fortress": 0.010273422746566431,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.1677870879763486,
+              "variance": 0.003360826564856719
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0016804132824283595,
+          "between_group_variance": 0.007038126722895735,
+          "between_group_fraction": 0.8072597841608579
+        },
+        "3": {
+          "values": {
+            "CP01": 0.05106414891155661,
+            "CP02": 0.028499627999583152,
+            "CP03": 0.3074894350644654,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.015861490556532368
+          },
+          "mean": 0.06715245042202293,
+          "variance": 0.011860734345503637,
+          "variance_without_fortress": 0.00037003332971917294,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.12901773732520172,
+              "variance": 0.016010933047632032
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.005287163518844122,
+              "variance": 5.590819614999233e-05
+            }
+          },
+          "within_group_variance": 0.008033420621891012,
+          "between_group_variance": 0.003827313723612626,
+          "between_group_fraction": 0.3226877537362218
+        },
+        "6": {
+          "values": {
+            "CP01": 0.12386651922158692,
+            "CP02": 0.06603677291922422,
+            "CP03": 0.24985998207098598,
+            "CP04": -0.013569386726801736,
+            "CP05": -0.007965850053853071,
+            "CP06": -0.012104800426919839
+          },
+          "mean": 0.06768720616737041,
+          "variance": 0.009173090424383879,
+          "variance_without_fortress": 0.0030428476419577096,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.14658775807059904,
+              "variance": 0.005889956051225653
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.011213345735858216,
+              "variance": 5.630616273954653e-06
+            }
+          },
+          "within_group_variance": 0.002947793333749804,
+          "between_group_variance": 0.006225297090634075,
+          "between_group_fraction": 0.6786477405789014
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "large",
+      "prototype_set": "B",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.18919406586819584,
+            "CP02": 0.24024424863706045,
+            "CP03": 0.13390619776693147,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.09389075204536462,
+          "variance": 0.009758287240909444,
+          "variance_without_fortress": 0.011325648073980373,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.18778150409072925,
+              "variance": 0.0018856278425306032
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0009428139212653016,
+          "between_group_variance": 0.008815473319644142,
+          "between_group_fraction": 0.9033832579437951
+        },
+        "3": {
+          "values": {
+            "CP01": 0.0564999881361673,
+            "CP02": 0.08883267009074292,
+            "CP03": 0.3852171100520757,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.002625504324793082
+          },
+          "mean": 0.08886254543396317,
+          "variance": 0.018683882533108553,
+          "variance_without_fortress": 0.0013424123269324146,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.17684992275966196,
+              "variance": 0.021882676090471866
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0008751681082643606,
+              "variance": 1.5318384354460396e-06
+            }
+          },
+          "within_group_variance": 0.010942103964453656,
+          "between_group_variance": 0.007741778568654895,
+          "between_group_fraction": 0.41435598596470347
+        },
+        "6": {
+          "values": {
+            "CP01": 0.10201770958933545,
+            "CP02": 0.08831093732197759,
+            "CP03": 0.32347899189269463,
+            "CP04": -0.022356555902327102,
+            "CP05": 0.07111638822037158,
+            "CP06": -0.020400876790303474
+          },
+          "mean": 0.09036109905529144,
+          "variance": 0.013304645936785119,
+          "variance_without_fortress": 0.002923026653513903,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.17126921293466923,
+              "variance": 0.01161522100622368
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.00945298517591367,
+              "variance": 0.0019018250843098317
+            }
+          },
+          "within_group_variance": 0.006758523045266755,
+          "between_group_variance": 0.006546122891518364,
+          "between_group_fraction": 0.4920178201375078
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "large",
+      "prototype_set": "B",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.22094877406678345,
+            "CP02": 0.2780320444514107,
+            "CP03": 0.13166918351100554,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.10510833367153329,
+          "variance": 0.012861730257777055,
+          "variance_without_fortress": 0.015264761410725669,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.21021666734306657,
+              "variance": 0.0036279369011413556
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0018139684505706778,
+          "between_group_variance": 0.011047761807206378,
+          "between_group_fraction": 0.858963886334513
+        },
+        "3": {
+          "values": {
+            "CP01": 0.06598305848646875,
+            "CP02": 0.10280507866275276,
+            "CP03": 0.37878173826806777,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.002782672908044251
+          },
+          "mean": 0.09172542472088892,
+          "variance": 0.01798744591310182,
+          "variance_without_fortress": 0.001808616580371086,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.1825232918057631,
+              "variance": 0.019484665765542433
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0009275576360147503,
+              "variance": 1.7207263362585438e-06
+            }
+          },
+          "within_group_variance": 0.009743193245939346,
+          "between_group_variance": 0.008244252667162477,
+          "between_group_fraction": 0.4583337015711314
+        },
+        "6": {
+          "values": {
+            "CP01": 0.11914056481331722,
+            "CP02": 0.10220128302901729,
+            "CP03": 0.3180750066521011,
+            "CP04": -0.02175405832112512,
+            "CP05": 0.07639632503398813,
+            "CP06": -0.02162211907580837
+          },
+          "mean": 0.09540616702191505,
+          "variance": 0.012995736604022085,
+          "variance_without_fortress": 0.0036953450106856586,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.17980561816481186,
+              "variance": 0.00960703510755244
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.011006715879018214,
+              "variance": 0.002137903394047272
+            }
+          },
+          "within_group_variance": 0.0058724692507998565,
+          "between_group_variance": 0.007123267353222227,
+          "between_group_fraction": 0.5481234015636811
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "e5",
+      "prototype_set": "A",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.03458093421560593,
+            "CP02": 0.0702450572287403,
+            "CP03": 0.026821596043874907,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.02194126458137019,
+          "variance": 0.0006601820903426219,
+          "variance_without_fortress": 0.0007865022759670071,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.04388252916274038,
+              "variance": 0.00035752599782586385
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.00017876299891293192,
+          "between_group_variance": 0.00048141909142968996,
+          "between_group_fraction": 0.7292216775826843
+        },
+        "3": {
+          "values": {
+            "CP01": 0.015981139707263337,
+            "CP02": 0.009535257382009332,
+            "CP03": 0.06961402296571095,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0009091011515041103
+          },
+          "mean": 0.016006586867747957,
+          "variance": 0.0006093319465216438,
+          "variance_without_fortress": 4.1496606626647824e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.03171014001832787,
+              "variance": 0.0007252770710696292
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0003030337171680368,
+              "variance": 1.8365886748135541e-07
+            }
+          },
+          "within_group_variance": 0.0003627303649685553,
+          "between_group_variance": 0.00024660158155308845,
+          "between_group_fraction": 0.40470811182772776
+        },
+        "6": {
+          "values": {
+            "CP01": 0.01778511496347779,
+            "CP02": -0.0017454600264684705,
+            "CP03": 0.053161942156766284,
+            "CP04": 0.0026646734890108936,
+            "CP05": -0.011544971033043194,
+            "CP06": -0.003421405193971938
+          },
+          "mean": 0.009483315725961894,
+          "variance": 0.00045967370505933504,
+          "variance_without_fortress": 9.37310684195787e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.023067199031258534,
+              "variance": 0.0005164206751348004
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.004100567579334746,
+              "variance": 3.388296368003614e-05
+            }
+          },
+          "within_group_variance": 0.00027515181940741823,
+          "between_group_variance": 0.00018452188565191679,
+          "between_group_fraction": 0.4014192755013006
+        }
+      },
+      "peak_window": 1,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "e5",
+      "prototype_set": "A",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.07943492601512765,
+            "CP02": 0.14038295061009537,
+            "CP03": 0.061352185679037635,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.046861677050710114,
+          "variance": 0.002767545054098348,
+          "variance_without_fortress": 0.0032706601032441852,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.09372335410142023,
+              "variance": 0.0011430565561865945
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0005715282780932973,
+          "between_group_variance": 0.002196016776005051,
+          "between_group_fraction": 0.793489078977434
+        },
+        "3": {
+          "values": {
+            "CP01": 0.03670984254991555,
+            "CP02": 0.019055968048460634,
+            "CP03": 0.15923632791540823,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0019446860883151548
+          },
+          "mean": 0.03615780410034993,
+          "variance": 0.0032044019343522257,
+          "variance_without_fortress": 0.00020968479534414137,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.0716673795045948,
+              "variance": 0.0038861035770400383
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0006482286961050516,
+              "variance": 8.404008849081107e-07
+            }
+          },
+          "within_group_variance": 0.0019434719889624731,
+          "between_group_variance": 0.0012609299453897526,
+          "between_group_fraction": 0.3934993085206246
+        },
+        "6": {
+          "values": {
+            "CP01": 0.04085370518003048,
+            "CP02": -0.0034882572291131744,
+            "CP03": 0.12160355188874045,
+            "CP04": 0.004640150680072789,
+            "CP05": -0.022328944160212687,
+            "CP06": -0.007318832532770006
+          },
+          "mean": 0.02232689563779131,
+          "variance": 0.002341892239958727,
+          "variance_without_fortress": 0.0004448656136218838,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.05298966661321925,
+              "variance": 0.002681634231350177
+            },
+            "persistence": {
+              "n": 3,
+              "mean": -0.008335875337636635,
+              "variance": 0.00012173920078418426
+            }
+          },
+          "within_group_variance": 0.0014016867160671807,
+          "between_group_variance": 0.0009402055238915463,
+          "between_group_fraction": 0.40147258180765666
+        }
+      },
+      "peak_window": 3,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "e5",
+      "prototype_set": "B",
+      "metric": "margin",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.05869402271981217,
+            "CP02": 0.06844262081973829,
+            "CP03": 0.030484524902394616,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.026270194740324177,
+          "variance": 0.0008196580193442801,
+          "variance_without_fortress": 0.0009793270843215514,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.052540389480648354,
+              "variance": 0.00025906977529944786
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.00012953488764972393,
+          "between_group_variance": 0.000690123131694556,
+          "between_group_fraction": 0.8419647162686812
+        },
+        "3": {
+          "values": {
+            "CP01": 0.01687407474791225,
+            "CP02": 0.024415766197659727,
+            "CP03": 0.08096205632668363,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.004147950302451298
+          },
+          "mean": 0.02106664126245115,
+          "variance": 0.0007983506415814592,
+          "variance_without_fortress": 9.703019092574618e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.0407506324240852,
+              "variance": 0.0008179588244577645
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0013826501008170993,
+              "variance": 3.823442602579069e-06
+            }
+          },
+          "within_group_variance": 0.00041089113353017176,
+          "between_group_variance": 0.0003874595080512874,
+          "between_group_fraction": 0.48532497861311386
+        },
+        "6": {
+          "values": {
+            "CP01": 0.024699407551248775,
+            "CP02": 0.015242672669142143,
+            "CP03": 0.07157021978777511,
+            "CP04": 0.002898222191902944,
+            "CP05": 0.004216512239845094,
+            "CP06": -0.0026223452319202867
+          },
+          "mean": 0.019334114867998964,
+          "variance": 0.0006258172565726067,
+          "variance_without_fortress": 9.61141501615611e-05,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.03717076666938868,
+              "variance": 0.0006065661598604418
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0014974630666092503,
+              "variance": 8.77605831673364e-06
+            }
+          },
+          "within_group_variance": 0.00030767110908858775,
+          "between_group_variance": 0.0003181461474840189,
+          "between_group_fraction": 0.5083690872098985
+        }
+      },
+      "peak_window": 1,
+      "peak_window_without_fortress": 1
+    },
+    {
+      "encoder": "e5",
+      "prototype_set": "B",
+      "metric": "unit_projection",
+      "windows": {
+        "1": {
+          "values": {
+            "CP01": 0.13353040883614192,
+            "CP02": 0.14822333762089218,
+            "CP03": 0.064129591436445,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.0
+          },
+          "mean": 0.057647222982246525,
+          "variance": 0.003995653081973409,
+          "variance_without_fortress": 0.004784698634181854,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.11529444596449305,
+              "variance": 0.0013449015288171157
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0,
+              "variance": 0.0
+            }
+          },
+          "within_group_variance": 0.0006724507644085578,
+          "between_group_variance": 0.003323202317564852,
+          "between_group_fraction": 0.8317044171221089
+        },
+        "3": {
+          "values": {
+            "CP01": 0.03838895334498474,
+            "CP02": 0.05287620948823744,
+            "CP03": 0.17031800924267793,
+            "CP04": 0.0,
+            "CP05": 0.0,
+            "CP06": 0.010598725107749757
+          },
+          "mean": 0.04536364953060831,
+          "variance": 0.0035071663871084663,
+          "variance_without_fortress": 0.0004613375818773707,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.0871943906919667,
+              "variance": 0.003489748078908774
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.003532908369249919,
+              "variance": 2.4962883091032245e-05
+            }
+          },
+          "within_group_variance": 0.001757355480999903,
+          "between_group_variance": 0.0017498109061085633,
+          "between_group_fraction": 0.49892440590799003
+        },
+        "6": {
+          "values": {
+            "CP01": 0.05619178641193161,
+            "CP02": 0.033010422310295454,
+            "CP03": 0.15056061948487384,
+            "CP04": 0.005838201958275585,
+            "CP05": 0.008382835929111855,
+            "CP06": -0.00670054224958247
+          },
+          "mean": 0.04121388730748431,
+          "variance": 0.0028122419576219215,
+          "variance_without_fortress": 0.0005050804680566045,
+          "subgroups": {
+            "contrast": {
+              "n": 3,
+              "mean": 0.0799209427357003,
+              "variance": 0.002584544572549302
+            },
+            "persistence": {
+              "n": 3,
+              "mean": 0.0025068318792683237,
+              "variance": 4.346706284857111e-05
+            }
+          },
+          "within_group_variance": 0.0013140058176989366,
+          "between_group_variance": 0.0014982361399229847,
+          "between_group_fraction": 0.5327550625088882
+        }
+      },
+      "peak_window": 1,
+      "peak_window_without_fortress": 1
+    }
+  ]
+}

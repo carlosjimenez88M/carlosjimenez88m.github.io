@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="1008pt" viewBox="0 0 1296 1008" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T21:02:11.556084</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1008 
+L 1296 1008 
+L 1296 0 
+L 0 0 
+z
+" style="fill: #fbfaf6"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 79.78176 806.154146 
+L 79.78176 238.232195 
+" clip-path="url(#pd98ace05c3)" style="fill: none; stroke: #d7dfda; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 127.47456 273.930146 
+L 1211.29344 273.930146 
+Q 1232.7552 273.930146 1232.7552 272.469776 
+L 1232.7552 203.994615 
+Q 1232.7552 202.534244 1211.29344 202.534244 
+L 127.47456 202.534244 
+Q 106.0128 202.534244 106.0128 203.994615 
+L 106.0128 272.469776 
+Q 106.0128 273.930146 127.47456 273.930146 
+z
+" clip-path="url(#pd98ace05c3)" style="fill: #eff3ef"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 127.47456 436.193561 
+L 1211.29344 436.193561 
+Q 1232.7552 436.193561 1232.7552 434.73319 
+L 1232.7552 366.258029 
+Q 1232.7552 364.797659 1211.29344 364.797659 
+L 127.47456 364.797659 
+Q 106.0128 364.797659 106.0128 366.258029 
+L 106.0128 434.73319 
+Q 106.0128 436.193561 127.47456 436.193561 
+z
+" clip-path="url(#pd98ace05c3)" style="fill: #eff3ef"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 127.47456 598.456976 
+L 1211.29344 598.456976 
+Q 1232.7552 598.456976 1232.7552 596.996605 
+L 1232.7552 528.521444 
+Q 1232.7552 527.061073 1211.29344 527.061073 
+L 127.47456 527.061073 
+Q 106.0128 527.061073 106.0128 528.521444 
+L 106.0128 596.996605 
+Q 106.0128 598.456976 127.47456 598.456976 
+z
+" clip-path="url(#pd98ace05c3)" style="fill: #eff3ef"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 127.47456 760.72039 
+L 1211.29344 760.72039 
+Q 1232.7552 760.72039 1232.7552 759.26002 
+L 1232.7552 690.784859 
+Q 1232.7552 689.324488 1211.29344 689.324488 
+L 127.47456 689.324488 
+Q 106.0128 689.324488 106.0128 690.784859 
+L 106.0128 759.26002 
+Q 106.0128 760.72039 127.47456 760.72039 
+z
+" clip-path="url(#pd98ace05c3)" style="fill: #eff3ef"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m60cba622c4" d="M 0 2.645751 
+C 0.701661 2.645751 1.374679 2.366978 1.870829 1.870829 
+C 2.366978 1.374679 2.645751 0.701661 2.645751 0 
+C 2.645751 -0.701661 2.366978 -1.374679 1.870829 -1.870829 
+C 1.374679 -2.366978 0.701661 -2.645751 0 -2.645751 
+C -0.701661 -2.645751 -1.374679 -2.366978 -1.870829 -1.870829 
+C -2.366978 -1.374679 -2.645751 -0.701661 -2.645751 0 
+C -2.645751 0.701661 -2.366978 1.374679 -1.870829 1.870829 
+C -1.374679 2.366978 -0.701661 2.645751 0 2.645751 
+z
+" style="stroke: #177d78"/>
+    </defs>
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="260.137756" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mb398d123d3" d="M -2.598076 2.598076 
+L 2.598076 2.598076 
+L 2.598076 -2.598076 
+L -2.598076 -2.598076 
+z
+" style="stroke: #b46139"/>
+    </defs>
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="260.137756" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="260.137756" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="260.137756" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="260.137756" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="260.137756" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="341.269463" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="341.269463" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_9">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="341.269463" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_10">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="341.269463" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_11">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="341.269463" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_12">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="341.269463" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_13">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="422.401171" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_14">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="422.401171" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_15">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="422.401171" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="422.401171" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_17">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="422.401171" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_18">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="422.401171" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_19">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="503.532878" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_20">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="503.532878" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_21">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="503.532878" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_22">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="503.532878" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_23">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="503.532878" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_24">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="503.532878" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_25">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="584.664585" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_26">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="584.664585" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_27">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="584.664585" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_28">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="584.664585" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_29">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="584.664585" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_30">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="584.664585" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_31">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="665.796293" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_32">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="665.796293" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_33">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="665.796293" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_34">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="665.796293" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_35">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="665.796293" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_36">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="665.796293" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_37">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="746.928" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_38">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="746.928" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_39">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="746.928" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_40">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="746.928" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_41">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="746.928" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_42">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="746.928" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_43">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="630.6336" y="828.059707" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_44">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="722.44224" y="828.059707" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_45">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="836.90496" y="828.059707" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_46">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="928.7136" y="828.059707" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_47">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#m60cba622c4" x="1043.17632" y="828.059707" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="PathCollection_48">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mb398d123d3" x="1134.98496" y="828.059707" style="fill: #b46139; stroke: #b46139"/>
+    </g>
+   </g>
+   <g id="PathCollection_49">
+    <defs>
+     <path id="mf8482b0aff" d="M 0 3.354102 
+C 0.889518 3.354102 1.742724 3.000693 2.371708 2.371708 
+C 3.000693 1.742724 3.354102 0.889518 3.354102 0 
+C 3.354102 -0.889518 3.000693 -1.742724 2.371708 -2.371708 
+C 1.742724 -3.000693 0.889518 -3.354102 0 -3.354102 
+C -0.889518 -3.354102 -1.742724 -3.000693 -2.371708 -2.371708 
+C -3.000693 -1.742724 -3.354102 -0.889518 -3.354102 0 
+C -3.354102 0.889518 -3.000693 1.742724 -2.371708 2.371708 
+C -1.742724 3.000693 -0.889518 3.354102 0 3.354102 
+z
+" style="stroke: #177d78"/>
+    </defs>
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="238.232195" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="221.638495" transform="rotate(-0 135.8208 221.638495)">1998  ·  Queens of the Stone Age</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 235.268798)">¿Cómo se relacionan deseo, presión y</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 250.216798)">pertenencia?</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="624.672" y="227.435345" transform="rotate(-0 624.672 227.435345)">Vínculo / deseo</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="263.254944" transform="rotate(-0 653.28768 263.254944)">7/10</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="263.254944" transform="rotate(-0 745.09632 263.254944)">7/10</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="226.596056" transform="rotate(-0 830.94336 226.596056)">Control / agencia</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="263.254944" transform="rotate(-0 859.55904 263.254944)">7/10</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="263.254944" transform="rotate(-0 951.36768 263.254944)">5/10</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(1037.21472 227.435345)">Exclusión /</text>
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(1037.21472 241.57129)">pertenencia</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="263.254944" transform="rotate(-0 1065.8304 263.254944)">5/10</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="263.254944" transform="rotate(-0 1157.63904 263.254944)">3/10</text>
+   </g>
+   <g id="PathCollection_50">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="319.363902" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="302.770202" transform="rotate(-0 135.8208 302.770202)">2000  ·  Rated R</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 316.400505)">La evasión convive con la fragilidad desde</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 331.057341)">temprano.</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(624.672 307.609474)">Escape /</text>
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(624.672 323.90681)">intoxicación</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="344.386651" transform="rotate(-0 653.28768 344.386651)">4/10</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="344.386651" transform="rotate(-0 745.09632 344.386651)">5/10</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="308.567052" transform="rotate(-0 830.94336 308.567052)">Vínculo / deseo</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="344.386651" transform="rotate(-0 859.55904 344.386651)">6/10</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="344.386651" transform="rotate(-0 951.36768 344.386651)">3/10</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="1037.21472" y="307.767998" transform="rotate(-0 1037.21472 307.767998)">Finitud / tiempo</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="344.386651" transform="rotate(-0 1065.8304 344.386651)">0/10</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="344.386651" transform="rotate(-0 1157.63904 344.386651)">3/10</text>
+   </g>
+   <g id="PathCollection_51">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="400.49561" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="383.901909" transform="rotate(-0 135.8208 383.901909)">2002  ·  Songs for the Deaf</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 397.532213)">Vínculo, pérdida y finitud ocupan una parte del</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 412.480213)">repertorio.</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="624.672" y="389.69876" transform="rotate(-0 624.672 389.69876)">Vínculo / deseo</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="425.518358" transform="rotate(-0 653.28768 425.518358)">10/14</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="425.518358" transform="rotate(-0 745.09632 425.518358)">8/14</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="389.105705" transform="rotate(-0 830.94336 389.105705)">Pérdida / separación</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="425.518358" transform="rotate(-0 859.55904 425.518358)">6/14</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="425.518358" transform="rotate(-0 951.36768 425.518358)">5/14</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="1037.21472" y="388.899705" transform="rotate(-0 1037.21472 388.899705)">Finitud / tiempo</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="425.518358" transform="rotate(-0 1065.8304 425.518358)">4/14</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="425.518358" transform="rotate(-0 1157.63904 425.518358)">6/14</text>
+   </g>
+   <g id="PathCollection_52">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="481.627317" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="465.033617" transform="rotate(-0 135.8208 465.033617)">2005  ·  Lullabies to Paralyze</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 478.66392)">Se selecciona más la pérdida; el vínculo</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 493.61192)">conserva su lugar.</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="624.672" y="470.830467" transform="rotate(-0 624.672 470.830467)">Vínculo / deseo</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="506.650066" transform="rotate(-0 653.28768 506.650066)">10/14</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="506.650066" transform="rotate(-0 745.09632 506.650066)">10/14</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="470.237412" transform="rotate(-0 830.94336 470.237412)">Pérdida / separación</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="506.650066" transform="rotate(-0 859.55904 506.650066)">8/14</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="506.650066" transform="rotate(-0 951.36768 506.650066)">7/14</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="1037.21472" y="469.991178" transform="rotate(-0 1037.21472 469.991178)">Control / agencia</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="506.650066" transform="rotate(-0 1065.8304 506.650066)">8/14</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="506.650066" transform="rotate(-0 1157.63904 506.650066)">6/14</text>
+   </g>
+   <g id="PathCollection_53">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="562.759024" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="546.165324" transform="rotate(-0 135.8208 546.165324)">2007  ·  Era Vulgaris</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 559.795627)">Identidad y control cobran relieve; el vínculo</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 574.743627)">cede espacio.</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(624.672 551.756174)">Identidad /</text>
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(624.672 566.30412)">representación</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="587.781773" transform="rotate(-0 653.28768 587.781773)">7/11</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="587.781773" transform="rotate(-0 745.09632 587.781773)">6/11</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="551.122885" transform="rotate(-0 830.94336 551.122885)">Control / agencia</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="587.781773" transform="rotate(-0 859.55904 587.781773)">9/11</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="587.781773" transform="rotate(-0 951.36768 587.781773)">8/11</text>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="1037.21472" y="551.962174" transform="rotate(-0 1037.21472 551.962174)">Vínculo / deseo</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="587.781773" transform="rotate(-0 1065.8304 587.781773)">5/11</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="587.781773" transform="rotate(-0 1157.63904 587.781773)">4/11</text>
+   </g>
+   <g id="PathCollection_54">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="643.890732" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="627.297031" transform="rotate(-0 135.8208 627.297031)">2013  ·  …Like Clockwork</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 640.927335)">La identidad permanece alta; regresan pérdida y</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 657.055772)">exclusión.</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(624.672 632.887882)">Identidad /</text>
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(624.672 647.435827)">representación</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="668.91348" transform="rotate(-0 653.28768 668.91348)">6/10</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="668.91348" transform="rotate(-0 745.09632 668.91348)">6/10</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="632.500827" transform="rotate(-0 830.94336 632.500827)">Pérdida / separación</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="668.91348" transform="rotate(-0 859.55904 668.91348)">5/10</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="668.91348" transform="rotate(-0 951.36768 668.91348)">4/10</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(1037.21472 633.093882)">Exclusión /</text>
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(1037.21472 647.229827)">pertenencia</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="668.91348" transform="rotate(-0 1065.8304 668.91348)">4/10</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="668.91348" transform="rotate(-0 1157.63904 668.91348)">5/10</text>
+   </g>
+   <g id="PathCollection_55">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="725.022439" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_67">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="708.428739" transform="rotate(-0 135.8208 708.428739)">2017  ·  Villains</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 722.059042)">Repuntan vínculo y agencia; refugio y dominio no</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 737.985479)">son lo mismo.</text>
+   </g>
+   <g id="text_69">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="624.672" y="714.225589" transform="rotate(-0 624.672 714.225589)">Vínculo / deseo</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="750.045187" transform="rotate(-0 653.28768 750.045187)">8/9</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="750.045187" transform="rotate(-0 745.09632 750.045187)">6/9</text>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="713.3863" transform="rotate(-0 830.94336 713.3863)">Control / agencia</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="750.045187" transform="rotate(-0 859.55904 750.045187)">9/9</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="750.045187" transform="rotate(-0 951.36768 750.045187)">6/9</text>
+   </g>
+   <g id="text_75">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="1037.21472" y="713.632534" transform="rotate(-0 1037.21472 713.632534)">Pérdida / separación</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="750.045187" transform="rotate(-0 1065.8304 750.045187)">3/9</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="750.045187" transform="rotate(-0 1157.63904 750.045187)">1/9</text>
+   </g>
+   <g id="PathCollection_56">
+    <g clip-path="url(#pd98ace05c3)">
+     <use xlink:href="#mf8482b0aff" x="79.78176" y="806.154146" style="fill: #177d78; stroke: #177d78"/>
+    </g>
+   </g>
+   <g id="text_78">
+    <text style="font-weight: 700; font-size: 14.2px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="135.8208" y="789.560446" transform="rotate(-0 135.8208 789.560446)">2023  ·  In Times New Roman…</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 803.190749)">Se selecciona menos el vínculo y más la pérdida</text>
+    <text style="font-size: 10.1px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(135.8208 818.049585)">que en 2017.</text>
+   </g>
+   <g id="text_80">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="624.672" y="795.357296" transform="rotate(-0 624.672 795.357296)">Vínculo / deseo</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="653.28768" y="831.176895" transform="rotate(-0 653.28768 831.176895)">5/10</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="745.09632" y="831.176895" transform="rotate(-0 745.09632 831.176895)">4/10</text>
+   </g>
+   <g id="text_83">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="830.94336" y="794.764242" transform="rotate(-0 830.94336 794.764242)">Pérdida / separación</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="859.55904" y="831.176895" transform="rotate(-0 859.55904 831.176895)">5/10</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="951.36768" y="831.176895" transform="rotate(-0 951.36768 831.176895)">4/10</text>
+   </g>
+   <g id="text_86">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(1037.21472 795.556054)">Consecuencias de</text>
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #24343a" transform="translate(1037.21472 810.491054)">acciones</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #177d78" x="1065.8304" y="831.176895" transform="rotate(-0 1065.8304 831.176895)">10/10</text>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #b46139" x="1157.63904" y="831.176895" transform="rotate(-0 1157.63904 831.176895)">10/10</text>
+   </g>
+  </g>
+  <g id="text_89">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #24343a" x="71.28" y="62.748406" transform="rotate(-0 71.28 62.748406)">Ocho discos; distintos lugares para el deseo, el poder y la pérdida</text>
+  </g>
+  <g id="text_90">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #5d6d72" x="71.28" y="102.542281" transform="rotate(-0 71.28 102.542281)">Selecciones temáticas: se pidieron hasta tres asuntos por letra · cada cifra cuenta canciones, no intensidad emocional</text>
+  </g>
+  <g id="text_91">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #5d6d72" x="615.6" y="146.16" transform="rotate(-0 615.6 146.16)">● OpenAI · lectura A          ■ Anthropic · lectura B</text>
+  </g>
+  <g id="text_92">
+   <text style="font-size: 9.6px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(71.28 912.921)">Cada casilla: letras donde el lector seleccionó la categoría / respuestas válidas del disco. Se pidieron hasta tres temas por letra; se conservan</text>
+   <text style="font-size: 9.6px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(71.28 928.569)">seis lecturas OpenAI con cuatro. Son selecciones, no un inventario exhaustivo: no seleccionar no demuestra ausencia. Los tres focos mostrados por</text>
+   <text style="font-size: 9.6px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(71.28 944.601)">disco son una selección editorial posterior, no tópicos automáticos. Filas con separación igual en orden de publicación, sin representar años</text>
+   <text style="font-size: 9.6px; font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #5d6d72" transform="translate(71.28 960.249)">intermedios. Consecuencias es un rasgo discursivo sin ese cupo.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd98ace05c3">
+   <rect x="58.32" y="181.44" width="1192.32" height="665.28"/>
+  </clipPath>
+ </defs>
+</svg>

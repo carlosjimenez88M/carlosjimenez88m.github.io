@@ -1,0 +1,397 @@
+{
+  "schema": "qotsa-wording-direction-audit-1",
+  "status": "posthoc_descriptive_all_cases_no_case_selection",
+  "source_sha256": "d16fad3e6c9872ce0e5dc08db296ef3b1fb1ff6eec3bf4a0fc537bbf4598332b",
+  "formula": "cos((B_I-A_I)/||B_I-A_I||,(B_II-A_II)/||B_II-A_II||)",
+  "rows": [
+    {
+      "encoder": "small",
+      "case_id": "CP01",
+      "contrast_direction_cosine": 0.4020970180321515,
+      "contrast_direction_angle_degrees": 66.29066118131327,
+      "title": "Un-Reborn Again",
+      "wording_A_prototype_cosine": 0.5508918635192275,
+      "wording_A_difference_norm": 0.9477427250902773,
+      "wording_B_prototype_cosine": 0.6396608618245729,
+      "wording_B_difference_norm": 0.8489277215115867
+    },
+    {
+      "encoder": "small",
+      "case_id": "CP02",
+      "contrast_direction_cosine": 0.316997724540771,
+      "contrast_direction_angle_degrees": 71.5185431930455,
+      "title": "I Sat by the Ocean",
+      "wording_A_prototype_cosine": 0.5151955592710005,
+      "wording_A_difference_norm": 0.9846871998040796,
+      "wording_B_prototype_cosine": 0.5179205927072582,
+      "wording_B_difference_norm": 0.9819158897713611
+    },
+    {
+      "encoder": "small",
+      "case_id": "CP03",
+      "contrast_direction_cosine": 0.655808942094722,
+      "contrast_direction_angle_degrees": 49.01898327663895,
+      "title": "Fortress",
+      "wording_A_prototype_cosine": 0.4703942931965901,
+      "wording_A_difference_norm": 1.0291799714368812,
+      "wording_B_prototype_cosine": 0.4254351423489722,
+      "wording_B_difference_norm": 1.071974680345602
+    },
+    {
+      "encoder": "small",
+      "case_id": "CP04",
+      "contrast_direction_cosine": 0.4199133719635519,
+      "contrast_direction_angle_degrees": 65.17088157853715,
+      "title": "Feel Good Hit of the Summer",
+      "wording_A_prototype_cosine": 0.4162475297624172,
+      "wording_A_difference_norm": 1.0805114254255554,
+      "wording_B_prototype_cosine": 0.5294261092123839,
+      "wording_B_difference_norm": 0.9701277140537902
+    },
+    {
+      "encoder": "small",
+      "case_id": "CP05",
+      "contrast_direction_cosine": 0.4172242084651736,
+      "contrast_direction_angle_degrees": 65.34053621367967,
+      "title": "Sick, Sick, Sick",
+      "wording_A_prototype_cosine": 0.4358505528347578,
+      "wording_A_difference_norm": 1.0622141471146411,
+      "wording_B_prototype_cosine": 0.5737814825339735,
+      "wording_B_difference_norm": 0.9232751675053614
+    },
+    {
+      "encoder": "small",
+      "case_id": "CP06",
+      "contrast_direction_cosine": 0.33993396944466636,
+      "contrast_direction_angle_degrees": 70.12714881571468,
+      "title": "Villains of Circumstance",
+      "wording_A_prototype_cosine": 0.49167685867886957,
+      "wording_A_difference_norm": 1.0082887893070422,
+      "wording_B_prototype_cosine": 0.6116302950984285,
+      "wording_B_difference_norm": 0.8813282077654971
+    },
+    {
+      "encoder": "large",
+      "case_id": "CP01",
+      "contrast_direction_cosine": 0.3082629921876938,
+      "contrast_direction_angle_degrees": 72.04541852563665,
+      "title": "Un-Reborn Again",
+      "wording_A_prototype_cosine": 0.5616213670247336,
+      "wording_A_difference_norm": 0.9363531737280184,
+      "wording_B_prototype_cosine": 0.6333920885368598,
+      "wording_B_difference_norm": 0.8562802245329973
+    },
+    {
+      "encoder": "large",
+      "case_id": "CP02",
+      "contrast_direction_cosine": 0.20839019861607688,
+      "contrast_direction_angle_degrees": 77.97196956375252,
+      "title": "I Sat by the Ocean",
+      "wording_A_prototype_cosine": 0.6435856577704295,
+      "wording_A_difference_norm": 0.8442918242285314,
+      "wording_B_prototype_cosine": 0.626675667602364,
+      "wording_B_difference_norm": 0.8640883431659475
+    },
+    {
+      "encoder": "large",
+      "case_id": "CP03",
+      "contrast_direction_cosine": 0.6434725750766236,
+      "contrast_direction_angle_degrees": 49.94874923331179,
+      "title": "Fortress",
+      "wording_A_prototype_cosine": 0.5147653304658761,
+      "wording_A_difference_norm": 0.9851240221760141,
+      "wording_B_prototype_cosine": 0.48286601885008523,
+      "wording_B_difference_norm": 1.0169896569286385
+    },
+    {
+      "encoder": "large",
+      "case_id": "CP04",
+      "contrast_direction_cosine": 0.366429600422158,
+      "contrast_direction_angle_degrees": 68.50441073206048,
+      "title": "Feel Good Hit of the Summer",
+      "wording_A_prototype_cosine": 0.3683500478755695,
+      "wording_A_difference_norm": 1.12396614906716,
+      "wording_B_prototype_cosine": 0.47192059892158184,
+      "wording_B_difference_norm": 1.0276958704581998
+    },
+    {
+      "encoder": "large",
+      "case_id": "CP05",
+      "contrast_direction_cosine": 0.45481662947254886,
+      "contrast_direction_angle_degrees": 62.946863531688216,
+      "title": "Sick, Sick, Sick",
+      "wording_A_prototype_cosine": 0.3615469167781398,
+      "wording_A_difference_norm": 1.1300027285116265,
+      "wording_B_prototype_cosine": 0.5667241799913743,
+      "wording_B_difference_norm": 0.9308875549803272
+    },
+    {
+      "encoder": "large",
+      "case_id": "CP06",
+      "contrast_direction_cosine": 0.3732594065648315,
+      "contrast_direction_angle_degrees": 68.08322567779774,
+      "title": "Villains of Circumstance",
+      "wording_A_prototype_cosine": 0.4671991025613985,
+      "wording_A_difference_norm": 1.0322799014207353,
+      "wording_B_prototype_cosine": 0.55488609572374,
+      "wording_B_difference_norm": 0.9435188437718243
+    },
+    {
+      "encoder": "e5",
+      "case_id": "CP01",
+      "contrast_direction_cosine": 0.529349351640074,
+      "contrast_direction_angle_degrees": 58.03849632544089,
+      "title": "Un-Reborn Again",
+      "wording_A_prototype_cosine": 0.9052410026046636,
+      "wording_A_difference_norm": 0.43533664535698446,
+      "wording_B_prototype_cosine": 0.9033954907605826,
+      "wording_B_difference_norm": 0.4395554782718959
+    },
+    {
+      "encoder": "e5",
+      "case_id": "CP02",
+      "contrast_direction_cosine": 0.529186309624623,
+      "contrast_direction_angle_degrees": 58.04950648095795,
+      "title": "I Sat by the Ocean",
+      "wording_A_prototype_cosine": 0.8748090851673165,
+      "wording_A_difference_norm": 0.5003816839827046,
+      "wording_B_prototype_cosine": 0.8933919277226461,
+      "wording_B_difference_norm": 0.461753337350915
+    },
+    {
+      "encoder": "e5",
+      "case_id": "CP03",
+      "contrast_direction_cosine": 0.6679350666614485,
+      "contrast_direction_angle_degrees": 48.09210838316117,
+      "title": "Fortress",
+      "wording_A_prototype_cosine": 0.9044393355463449,
+      "wording_A_difference_norm": 0.43717425462544124,
+      "wording_B_prototype_cosine": 0.8870173075212282,
+      "wording_B_difference_norm": 0.47535816492150806
+    },
+    {
+      "encoder": "e5",
+      "case_id": "CP04",
+      "contrast_direction_cosine": 0.5591712366701584,
+      "contrast_direction_angle_degrees": 56.00149740533931,
+      "title": "Feel Good Hit of the Summer",
+      "wording_A_prototype_cosine": 0.8351101817722666,
+      "wording_A_difference_norm": 0.5742644307768567,
+      "wording_B_prototype_cosine": 0.8767817232013988,
+      "wording_B_difference_norm": 0.4964237641342352
+    },
+    {
+      "encoder": "e5",
+      "case_id": "CP05",
+      "contrast_direction_cosine": 0.5850658653151578,
+      "contrast_direction_angle_degrees": 54.192356769885585,
+      "title": "Sick, Sick, Sick",
+      "wording_A_prototype_cosine": 0.8663345009389579,
+      "wording_A_difference_norm": 0.5170406155439671,
+      "wording_B_prototype_cosine": 0.873498754122049,
+      "wording_B_difference_norm": 0.5029935305308629
+    },
+    {
+      "encoder": "e5",
+      "case_id": "CP06",
+      "contrast_direction_cosine": 0.4674114559271856,
+      "contrast_direction_angle_degrees": 62.133600691426956,
+      "title": "Villains of Circumstance",
+      "wording_A_prototype_cosine": 0.8907313933270041,
+      "wording_A_difference_norm": 0.46747963949886834,
+      "wording_B_prototype_cosine": 0.9234174476434495,
+      "wording_B_difference_norm": 0.3913631366302928
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "case_id": "CP01",
+      "contrast_direction_cosine": 0.12670854621907182,
+      "contrast_direction_angle_degrees": 82.72056711103595,
+      "title": "Un-Reborn Again",
+      "wording_A_prototype_cosine": 0.3463423830627152,
+      "wording_A_difference_norm": 1.143378867162836,
+      "wording_B_prototype_cosine": 0.14018345766033258,
+      "wording_B_difference_norm": 1.3113478122448425
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "case_id": "CP02",
+      "contrast_direction_cosine": -0.03441539014826593,
+      "contrast_direction_angle_degrees": 91.97224606416852,
+      "title": "I Sat by the Ocean",
+      "wording_A_prototype_cosine": 0.5710444552542008,
+      "wording_A_difference_norm": 0.9262348997374255,
+      "wording_B_prototype_cosine": 0.030075759270696813,
+      "wording_B_difference_norm": 1.3927844346698475
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "case_id": "CP03",
+      "contrast_direction_cosine": 0.3255215794328572,
+      "contrast_direction_angle_degrees": 71.00282229219242,
+      "title": "Fortress",
+      "wording_A_prototype_cosine": 0.1859035479880728,
+      "wording_A_difference_norm": 1.2760066238166063,
+      "wording_B_prototype_cosine": 0.16088380396375507,
+      "wording_B_difference_norm": 1.2954660906687177
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "case_id": "CP04",
+      "contrast_direction_cosine": 0.2550614232054215,
+      "contrast_direction_angle_degrees": 75.2227752064228,
+      "title": "Feel Good Hit of the Summer",
+      "wording_A_prototype_cosine": 0.0,
+      "wording_A_difference_norm": 1.4142135623730951,
+      "wording_B_prototype_cosine": 0.15502340138454812,
+      "wording_B_difference_norm": 1.2999819988103312
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "case_id": "CP05",
+      "contrast_direction_cosine": 0.3066828355421397,
+      "contrast_direction_angle_degrees": 72.14056399382154,
+      "title": "Sick, Sick, Sick",
+      "wording_A_prototype_cosine": 0.07016737941084364,
+      "wording_A_difference_norm": 1.3636954356374127,
+      "wording_B_prototype_cosine": 0.1902235878792115,
+      "wording_B_difference_norm": 1.272616526783138
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "case_id": "CP06",
+      "contrast_direction_cosine": -0.020040020165589843,
+      "contrast_direction_angle_degrees": 91.14828544462607,
+      "title": "Villains of Circumstance",
+      "wording_A_prototype_cosine": 0.10821578587065657,
+      "wording_A_difference_norm": 1.3355030618679566,
+      "wording_B_prototype_cosine": 0.265680500470856,
+      "wording_B_difference_norm": 1.2118741679969451
+    },
+    {
+      "encoder": "tfidf",
+      "case_id": "CP01",
+      "contrast_direction_cosine": 0.06416448545330021,
+      "contrast_direction_angle_degrees": 86.32111846228392,
+      "title": "Un-Reborn Again",
+      "wording_A_prototype_cosine": 0.186827833296409,
+      "wording_A_difference_norm": 1.2752820603330002,
+      "wording_B_prototype_cosine": 0.10905414806555022,
+      "wording_B_difference_norm": 1.334875164151652
+    },
+    {
+      "encoder": "tfidf",
+      "case_id": "CP02",
+      "contrast_direction_cosine": -0.059090361470050506,
+      "contrast_direction_angle_degrees": 93.38760167428059,
+      "title": "I Sat by the Ocean",
+      "wording_A_prototype_cosine": 0.4567556925024332,
+      "wording_A_difference_norm": 1.0423476459392682,
+      "wording_B_prototype_cosine": 0.013651882080731459,
+      "wording_B_difference_norm": 1.4045270505898195
+    },
+    {
+      "encoder": "tfidf",
+      "case_id": "CP03",
+      "contrast_direction_cosine": 0.22595337495583012,
+      "contrast_direction_angle_degrees": 76.9410536365867,
+      "title": "Fortress",
+      "wording_A_prototype_cosine": 0.07949041060367457,
+      "wording_A_difference_norm": 1.3568416189049668,
+      "wording_B_prototype_cosine": 0.07093545184453683,
+      "wording_B_difference_norm": 1.363132090558698
+    },
+    {
+      "encoder": "tfidf",
+      "case_id": "CP04",
+      "contrast_direction_cosine": 0.16465824191838743,
+      "contrast_direction_angle_degrees": 80.52261837167869,
+      "title": "Feel Good Hit of the Summer",
+      "wording_A_prototype_cosine": 0.0,
+      "wording_A_difference_norm": 1.4142135623730951,
+      "wording_B_prototype_cosine": 0.06874738256341342,
+      "wording_B_difference_norm": 1.3647363243034067
+    },
+    {
+      "encoder": "tfidf",
+      "case_id": "CP05",
+      "contrast_direction_cosine": 0.2596359296178431,
+      "contrast_direction_angle_degrees": 74.95153940023144,
+      "title": "Sick, Sick, Sick",
+      "wording_A_prototype_cosine": 0.030827436295428754,
+      "wording_A_difference_norm": 1.392244636336999,
+      "wording_B_prototype_cosine": 0.11073482659928065,
+      "wording_B_difference_norm": 1.3336155168568784
+    },
+    {
+      "encoder": "tfidf",
+      "case_id": "CP06",
+      "contrast_direction_cosine": -0.023958871325357286,
+      "contrast_direction_angle_degrees": 91.37287357474277,
+      "title": "Villains of Circumstance",
+      "wording_A_prototype_cosine": 0.04770698565417433,
+      "wording_A_difference_norm": 1.3800674000539435,
+      "wording_B_prototype_cosine": 0.1659984629481823,
+      "wording_B_difference_norm": 1.2915119333957528
+    }
+  ],
+  "encoder_summaries": [
+    {
+      "encoder": "small",
+      "n_cases": 6,
+      "min_direction_cosine": 0.316997724540771,
+      "max_direction_cosine": 0.655808942094722,
+      "median_direction_cosine": 0.40966061324866254,
+      "min_angle_degrees": 49.01898327663895,
+      "max_angle_degrees": 71.5185431930455
+    },
+    {
+      "encoder": "large",
+      "n_cases": 6,
+      "min_direction_cosine": 0.20839019861607688,
+      "max_direction_cosine": 0.6434725750766236,
+      "median_direction_cosine": 0.36984450349349474,
+      "min_angle_degrees": 49.94874923331179,
+      "max_angle_degrees": 77.97196956375252
+    },
+    {
+      "encoder": "e5",
+      "n_cases": 6,
+      "min_direction_cosine": 0.4674114559271856,
+      "max_direction_cosine": 0.6679350666614485,
+      "median_direction_cosine": 0.5442602941551162,
+      "min_angle_degrees": 48.09210838316117,
+      "max_angle_degrees": 62.133600691426956
+    },
+    {
+      "encoder": "tfidf_unigram",
+      "n_cases": 6,
+      "min_direction_cosine": -0.03441539014826593,
+      "max_direction_cosine": 0.3255215794328572,
+      "median_direction_cosine": 0.19088498471224669,
+      "min_angle_degrees": 71.00282229219242,
+      "max_angle_degrees": 91.97224606416852
+    },
+    {
+      "encoder": "tfidf",
+      "n_cases": 6,
+      "min_direction_cosine": -0.059090361470050506,
+      "max_direction_cosine": 0.2596359296178431,
+      "median_direction_cosine": 0.11441136368584381,
+      "min_angle_degrees": 74.95153940023144,
+      "max_angle_degrees": 93.38760167428059
+    }
+  ],
+  "claims": {
+    "what_is_measured": "Alignment of two constructed contrast directions inside one encoder space.",
+    "what_is_not_measured": [
+      "Accuracy or semantic equivalence of descriptions",
+      "Interpretive reliability or confidence",
+      "Quality of the encoder or degree of narrative understanding",
+      "Independent replication of a literary hypothesis"
+    ],
+    "scope": "All six frozen cases and all five representations. The wordings were reconciled in scope before vectors were measured; this audit was calculated after the experiment."
+  },
+  "api_calls": 0,
+  "raw_lyrics_exported": false
+}

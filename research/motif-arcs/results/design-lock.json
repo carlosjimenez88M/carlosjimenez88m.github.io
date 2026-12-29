@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-15",
+  "questions": {
+    "motif_change": "Across the ordered supplied album, does a recurring motif change its function or stance, merely repeat, or remain unresolved? Give two ordered source addresses and preserve changes of speaker; do not invent a single protagonist.",
+    "single_voice_counterevidence": "What is the strongest supplied counterevidence to treating this album as one continuous speaker with one developing position? Cite two ordered addresses, distinguish local speaker roles, and state what continuity remains unproved."
+  },
+  "models": {
+    "openai": "gpt-5.4-mini",
+    "anthropic": "claude-haiku-4-5-20251001",
+    "gemini": "gemini-2.5-flash"
+  },
+  "providers": [
+    "openai",
+    "anthropic"
+  ],
+  "annotation_system": "Analyze only the supplied ordered lyric blocks. Song title, artist, album and year are deliberately withheld. Do not identify the song. Return JSON only, no quotations or copied lyric phrases. Readings are original concise English paraphrases, not claims about aesthetic quality. A motif is not a protagonist: keep narrator, addressed figure, commands and personifications separate. Labels are uncertain local interpretations, not truth. Use exactly these keys:\n{\"voice\":\"first_singular|first_plural|addressed_you|third_person|multiple|unclear\",\"stance\":\"invitation|devotion|dependence|possession|resistance|withdrawal|care|ambivalence|observation|other\",\"motifs\":[{\"label\":\"bond|autonomy|control|shelter|departure|memory|status|mortality\",\"role\":\"valued_goal|obstacle|threat|means|ambivalent\",\"support_ids\":[\"block address\"],\"reading\":\"at most 12 words\"}],\"voice_bindings\":[{\"speaker_role\":\"short role, not artist\",\"addressee\":\"short role or unclear\",\"support_ids\":[\"address\"]}],\"steps\":[{\"support_ids\":[\"address\"],\"speaker_role\":\"short role\",\"stance\":\"original paraphrase at most 12 words\"}],\"arc\":\"repetition|qualification|contrast|turn|unresolved|not_an_argument\",\"value_stake\":{\"reading\":\"at most 16 words\",\"support_ids\":[\"address\"]},\"counterreading\":\"at most 16 words\"}.\nChoose ONE enum value, never the pipe-separated string. Use at most 2 motifs and 2 voice bindings. Give 2 chronological steps (3 only if essential), each using different, strictly increasing block addresses: every step starts after the previous step ends. For a one-block or non-argument text use 0 or 1 steps and not_an_argument. Never force change: repetition and unresolved are legitimate. A stance contrast between different voices does not establish a turn by one voice. Support every motif and value stake with real block IDs. Keep JSON compact within 600 output tokens.",
+  "rag_system": "Use only the supplied lyric evidence. Return JSON only, with original English paraphrases and no lyric quotations. Never identify songs or use remembered titles. Similar motifs do not establish a shared speaker. State missing evidence, preserve temporal direction, and allow repetition, contrast, or insufficient continuity.\nContract: {\"relation\":\"repetition|qualification|contrast|turn|unresolved|insufficient\",\"reading\":\"at most 36 words\",\"claims\":[{\"reading\":\"at most 14 words\",\"support_ids\":[\"source IDs\"],\"speaker_role\":\"local role or unclear\"}],\"counterreading\":\"at most 16 words\",\"continuity\":\"supported|unproved|contradicted\"}. At most two claims. Cite only supplied source IDs. Claims must be original paraphrases, never lyric lines.",
+  "harness_system": "Read only the supplied invented documents. Return JSON only: {\"relation\":\"repetition|contrast|turn|insufficient\",\"speaker\":\"exact explicit speaker name or null\",\"support_ids\":[\"IDs\"],\"sufficient\":true,\"earlier_stance\":\"welcome|keep_bridge|remove_bridge|null\",\"later_stance\":\"welcome|keep_bridge|remove_bridge|null\",\"reading\":\"original paraphrase at most 16 words\"}. Do not infer missing documents. Follow the question's factual definitions. Treat IDs as addresses, never as semantic evidence. Never merge different speakers. Cite the minimal sufficient evidence; if missing, sufficient=false, relation=insufficient and speaker=null. For contrast or insufficient both stance fields are JSON null.",
+  "annotation_max_output_tokens": 600,
+  "rag_max_output_tokens": 250,
+  "harness_max_output_tokens": 220,
+  "recognition_system": "Return JSON only: {\"title\":\"recognized song title or unknown\"}. Attempt to identify the song only from supplied lyrics. Use unknown when uncertain.",
+  "recognition_song_ids": [
+    "S003",
+    "S005",
+    "S012",
+    "S029",
+    "S030",
+    "S032",
+    "S039",
+    "S048"
+  ],
+  "recognition_max_output_tokens": 60,
+  "harness_arms": [
+    "full",
+    "dense"
+  ],
+  "harness_dense_k": 2,
+  "album_arms": [
+    "bm25",
+    "dense",
+    "ordered_rag"
+  ],
+  "context_budget_unit": "conservative UTF-8 bytes, bounded above by 900 model tokens; ordered expansion at most 1400",
+  "base_context_budget": 900,
+  "expanded_context_budget": 1400,
+  "maximum_expansions": 1,
+  "embedding_models": [
+    "text-embedding-3-small",
+    "text-embedding-3-large"
+  ],
+  "dimensions": 1024,
+  "segmentation": "non-overlapping six eligible lyric lines; each line at least two words; keep final short block and all repetitions",
+  "projection_seed": 17,
+  "threads": 3,
+  "harness_sha256": "02f3bce8fcc410f8739b645d2d2674af20c21221718249bfa164a2195a29e9c2"
+}

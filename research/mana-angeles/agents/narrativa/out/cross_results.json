@@ -1,0 +1,145 @@
+{
+ "narr_vs_zRn_A": {
+  "rho": 0.139,
+  "p_two": 0.4221,
+  "p_two_within_album": 0.4041
+ },
+ "A_mean_step_by_album": {
+  "ang": 0.4621,
+  "fal": 0.4448,
+  "nin": 0.4627
+ },
+ "A_mean_step_diff": {
+  "diff": 0.008,
+  "p_two": 0.7601
+ },
+ "narr_vs_zRn_B": {
+  "rho": 0.103,
+  "p_two": 0.5527,
+  "p_two_within_album": 0.5287
+ },
+ "B_mean_step_by_album": {
+  "ang": 0.5061,
+  "fal": 0.4912,
+  "nin": 0.4981
+ },
+ "B_mean_step_diff": {
+  "diff": 0.0113,
+  "p_two": 0.6625
+ },
+ "narr_vs_zRn_C": {
+  "rho": 0.213,
+  "p_two": 0.2246,
+  "p_two_within_album": 0.2142
+ },
+ "C_mean_step_by_album": {
+  "ang": 0.5161,
+  "fal": 0.492,
+  "nin": 0.5175
+ },
+ "C_mean_step_diff": {
+  "diff": 0.0108,
+  "p_two": 0.6443
+ },
+ "narr_vs_zRn_D": {
+  "rho": 0.217,
+  "p_two": 0.2156,
+  "p_two_within_album": 0.1864
+ },
+ "D_mean_step_by_album": {
+  "ang": 0.4976,
+  "fal": 0.492,
+  "nin": 0.5082
+ },
+ "D_mean_step_diff": {
+  "diff": -0.0028,
+  "p_two": 0.8993
+ },
+ "n_stanzas_sung_mean": {
+  "ang": 13.17,
+  "fal": 9.36,
+  "nin": 10.83
+ },
+ "last_vocalise_by_album": {
+  "ang": 1,
+  "fal": 0,
+  "nin": 2
+ },
+ "last_vocalise_songs": [
+  [
+   "ang",
+   "Cuando los Ángeles Lloran",
+   1
+  ],
+  [
+   "nin",
+   "De Pies a Cabeza",
+   0
+  ],
+  [
+   "nin",
+   "¿Dónde Jugarán los Niños?",
+   1
+  ]
+ ],
+ "social_last_vocalise": "2/7",
+ "nonsocial_last_vocalise": "1/28",
+ "arcs_D_social": [
+  [
+   "ang",
+   "Selva Negra",
+   0.715,
+   1.248,
+   0.855,
+   0.136
+  ],
+  [
+   "ang",
+   "Ana",
+   1.447,
+   1.447,
+   0.042,
+   0.037
+  ],
+  [
+   "ang",
+   "Siembra el Amor",
+   0.667,
+   0.667,
+   0.966,
+   0.962
+  ],
+  [
+   "ang",
+   "Cuando los Ángeles Lloran",
+   1.452,
+   1.226,
+   0.04,
+   0.18
+  ],
+  [
+   "ang",
+   "Antifaz",
+   0.905,
+   0.905,
+   0.851,
+   0.862
+  ],
+  [
+   "nin",
+   "¿Dónde Jugarán los Niños?",
+   1.474,
+   1.257,
+   0.021,
+   0.186
+  ],
+  [
+   "fal",
+   "Falta Amor",
+   1.291,
+   1.227,
+   0.231,
+   0.263
+  ]
+ ]
+}

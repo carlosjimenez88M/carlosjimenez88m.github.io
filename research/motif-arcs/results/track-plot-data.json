@@ -1,0 +1,1334 @@
+[
+  {
+    "song_id": "S001",
+    "album_id": "beatles1964",
+    "title": "A Hard Day's Night",
+    "position": 1,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "shelter"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "shelter",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S002",
+    "album_id": "beatles1964",
+    "title": "I Should Have Known Better",
+    "position": 2,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "qualification",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "status"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S003",
+    "album_id": "beatles1964",
+    "title": "If I Fell",
+    "position": 3,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S004",
+    "album_id": "beatles1964",
+    "title": "I'm Happy Just to Dance with You",
+    "position": 4,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "qualification",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "possession"
+      ]
+    },
+    "anthropic": {
+      "arc": "qualification",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S005",
+    "album_id": "beatles1964",
+    "title": "And I Love Her",
+    "position": 5,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "mortality"
+      ]
+    }
+  },
+  {
+    "song_id": "S006",
+    "album_id": "beatles1964",
+    "title": "Tell Me Why",
+    "position": 6,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S007",
+    "album_id": "beatles1964",
+    "title": "Can't Buy Me Love",
+    "position": 7,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "addressed_you",
+      "motifs": [
+        "bond",
+        "status"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "possession"
+      ]
+    }
+  },
+  {
+    "song_id": "S008",
+    "album_id": "beatles1964",
+    "title": "Any Time at All",
+    "position": 8,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "care",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "shelter"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "shelter"
+      ]
+    }
+  },
+  {
+    "song_id": "S009",
+    "album_id": "beatles1964",
+    "title": "I'll Cry Instead",
+    "position": 9,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "resistance",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "departure"
+      ]
+    }
+  },
+  {
+    "song_id": "S010",
+    "album_id": "beatles1964",
+    "title": "Things We Said Today",
+    "position": 10,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "addressed_you",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    }
+  },
+  {
+    "song_id": "S011",
+    "album_id": "beatles1964",
+    "title": "When I Get Home",
+    "position": 11,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    }
+  },
+  {
+    "song_id": "S012",
+    "album_id": "beatles1964",
+    "title": "You Can't Do That",
+    "position": 12,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "bond"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S013",
+    "album_id": "beatles1964",
+    "title": "I'll Be Back",
+    "position": 13,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "departure",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S014",
+    "album_id": "beatles1969",
+    "title": "Come Together",
+    "position": 1,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "multiple",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "addressed_you",
+      "motifs": [
+        "autonomy",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S015",
+    "album_id": "beatles1969",
+    "title": "Something",
+    "position": 2,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "qualification",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S016",
+    "album_id": "beatles1969",
+    "title": "Maxwell's Silver Hammer",
+    "position": 3,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "other",
+      "voice": "third_person",
+      "motifs": [
+        "control",
+        "mortality"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "third_person",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S017",
+    "album_id": "beatles1969",
+    "title": "Oh! Darling",
+    "position": 4,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "dependence",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S018",
+    "album_id": "beatles1969",
+    "title": "Octopus's Garden",
+    "position": 5,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "first_plural",
+      "motifs": [
+        "shelter",
+        "autonomy"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "first_singular",
+      "motifs": [
+        "shelter",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S019",
+    "album_id": "beatles1969",
+    "title": "I Want You (She's So Heavy)",
+    "position": 6,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S020",
+    "album_id": "beatles1969",
+    "title": "Here Comes the Sun",
+    "position": 7,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "care",
+      "voice": "first_singular",
+      "motifs": [
+        "shelter",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "first_singular",
+      "motifs": [
+        "shelter",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S021",
+    "album_id": "beatles1969",
+    "title": "Because",
+    "position": 8,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "other",
+      "voice": "first_singular",
+      "motifs": [
+        "memory",
+        "bond"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S022",
+    "album_id": "beatles1969",
+    "title": "You Never Give Me Your Money",
+    "position": 9,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "turn",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "turn",
+      "stance": "resistance",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "departure"
+      ]
+    }
+  },
+  {
+    "song_id": "S023",
+    "album_id": "beatles1969",
+    "title": "Sun King",
+    "position": 10,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "multiple",
+      "motifs": [
+        "status"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "third_person",
+      "motifs": [
+        "arrival",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S024",
+    "album_id": "beatles1969",
+    "title": "Mean Mr. Mustard",
+    "position": 11,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "third_person",
+      "motifs": [
+        "status",
+        "bond"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "third_person",
+      "motifs": [
+        "autonomy",
+        "shelter"
+      ]
+    }
+  },
+  {
+    "song_id": "S025",
+    "album_id": "beatles1969",
+    "title": "Polythene Pam",
+    "position": 12,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "addressed_you",
+      "motifs": [
+        "status",
+        "autonomy"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "invitation",
+      "voice": "addressed_you",
+      "motifs": [
+        "status",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S026",
+    "album_id": "beatles1969",
+    "title": "She Came In Through the Bathroom Window",
+    "position": 13,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "unresolved",
+      "stance": "ambivalence",
+      "voice": "third_person",
+      "motifs": [
+        "autonomy",
+        "bond"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S027",
+    "album_id": "beatles1969",
+    "title": "Golden Slumbers",
+    "position": 14,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "care",
+      "voice": "first_singular",
+      "motifs": [
+        "departure",
+        "shelter"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "care",
+      "voice": "first_singular",
+      "motifs": [
+        "shelter",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S028",
+    "album_id": "beatles1969",
+    "title": "Carry That Weight",
+    "position": 15,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "addressed_you",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "addressed_you",
+      "motifs": [
+        "burden",
+        "withdrawal"
+      ]
+    }
+  },
+  {
+    "song_id": "S029",
+    "album_id": "beatles1969",
+    "title": "The End",
+    "position": 16,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "addressed_you",
+      "motifs": [
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S030",
+    "album_id": "beatles1969",
+    "title": "Her Majesty",
+    "position": 17,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "unresolved",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S031",
+    "album_id": "metallica1986",
+    "title": "Battery",
+    "position": 1,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_plural",
+      "motifs": [
+        "control",
+        "bond"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S032",
+    "album_id": "metallica1986",
+    "title": "Master of Puppets",
+    "position": 2,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "mortality"
+      ]
+    },
+    "anthropic": {
+      "arc": "contrast",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S033",
+    "album_id": "metallica1986",
+    "title": "The Thing That Should Not Be",
+    "position": 3,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "other",
+      "voice": "multiple",
+      "motifs": [
+        "mortality",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "third_person",
+      "motifs": [
+        "mortality",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S034",
+    "album_id": "metallica1986",
+    "title": "Welcome Home (Sanitarium)",
+    "position": 4,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "resistance",
+      "voice": "multiple",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "turn",
+      "stance": "resistance",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S035",
+    "album_id": "metallica1986",
+    "title": "Disposable Heroes",
+    "position": 5,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "resistance",
+      "voice": "multiple",
+      "motifs": [
+        "control",
+        "mortality"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "resistance",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S036",
+    "album_id": "metallica1986",
+    "title": "Leper Messiah",
+    "position": 6,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "multiple",
+      "motifs": [
+        "control",
+        "status"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "resistance",
+      "voice": "multiple",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S037",
+    "album_id": "metallica1986",
+    "title": "Orion",
+    "position": 7,
+    "is_instrumental": true,
+    "openai": null,
+    "anthropic": null
+  },
+  {
+    "song_id": "S038",
+    "album_id": "metallica1986",
+    "title": "Damage, Inc.",
+    "position": 8,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "control",
+      "voice": "first_plural",
+      "motifs": [
+        "control",
+        "mortality"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "resistance",
+      "voice": "first_plural",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S039",
+    "album_id": "maluma2019",
+    "title": "11 PM",
+    "position": 1,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "persuasion",
+      "voice": "addressed_you",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "status",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S040",
+    "album_id": "maluma2019",
+    "title": "HP",
+    "position": 2,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "third_person",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "observation",
+      "voice": "third_person",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S041",
+    "album_id": "maluma2019",
+    "title": "No Se Me Quita",
+    "position": 3,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S042",
+    "album_id": "maluma2019",
+    "title": "Dispuesto",
+    "position": 4,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "addressed_you",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S043",
+    "album_id": "maluma2019",
+    "title": "No Puedo Olvidarte",
+    "position": 5,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S044",
+    "album_id": "maluma2019",
+    "title": "Me Enamoré de Ti",
+    "position": 6,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S045",
+    "album_id": "maluma2019",
+    "title": "Extrañándote",
+    "position": 7,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S046",
+    "album_id": "maluma2019",
+    "title": "Shhh (Calla')",
+    "position": 8,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "multiple",
+      "motifs": [
+        "control",
+        "bond"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S047",
+    "album_id": "maluma2019",
+    "title": "Dinero Tiene Cualquiera",
+    "position": 9,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "status"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "devotion",
+      "voice": "first_singular",
+      "motifs": [
+        "possession",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S048",
+    "album_id": "maluma2019",
+    "title": "Soltera",
+    "position": 10,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "ambivalence",
+      "voice": "multiple",
+      "motifs": [
+        "autonomy",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "resistance",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S049",
+    "album_id": "maluma2019",
+    "title": "Te Quiero",
+    "position": 11,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "qualification",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "resistance",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "bond"
+      ]
+    }
+  },
+  {
+    "song_id": "S050",
+    "album_id": "maluma2019",
+    "title": "Instinto Natural",
+    "position": 12,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "dependence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S051",
+    "album_id": "maluma2019",
+    "title": "Tu Vecina",
+    "position": 13,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "repetition",
+      "stance": "ambivalence",
+      "voice": "multiple",
+      "motifs": [
+        "bond",
+        "memory"
+      ]
+    },
+    "anthropic": {
+      "arc": "unresolved",
+      "stance": "ambivalence",
+      "voice": "multiple",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S052",
+    "album_id": "maluma2019",
+    "title": "La Flaca",
+    "position": 14,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "ambivalence",
+      "voice": "first_singular",
+      "motifs": [
+        "bond",
+        "control"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "autonomy",
+        "control"
+      ]
+    }
+  },
+  {
+    "song_id": "S053",
+    "album_id": "maluma2019",
+    "title": "Puesto Pa' Ti",
+    "position": 15,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "contrast",
+      "stance": "ambivalence",
+      "voice": "multiple",
+      "motifs": [
+        "bond",
+        "departure"
+      ]
+    },
+    "anthropic": {
+      "arc": "contrast",
+      "stance": "ambivalence",
+      "voice": "multiple",
+      "motifs": [
+        "bond",
+        "autonomy"
+      ]
+    }
+  },
+  {
+    "song_id": "S054",
+    "album_id": "maluma2019",
+    "title": "Déjale Saber",
+    "position": 16,
+    "is_instrumental": false,
+    "openai": {
+      "arc": "qualification",
+      "stance": "care",
+      "voice": "addressed_you",
+      "motifs": [
+        "control",
+        "autonomy"
+      ]
+    },
+    "anthropic": {
+      "arc": "repetition",
+      "stance": "possession",
+      "voice": "first_singular",
+      "motifs": [
+        "control",
+        "bond"
+      ]
+    }
+  }
+]

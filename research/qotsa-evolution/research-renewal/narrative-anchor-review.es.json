@@ -1,0 +1,135 @@
+{
+  "schema": "qotsa-context-probe-narrative-review-v1",
+  "date": "2026-10-28",
+  "status": "source_review_before_vector_inspection",
+  "reviewer_role": "Narratology and source-anchor review; no embedding results consulted.",
+  "private_prepared_source_sha256": "61e23a80d6df2233cab927a9db78980e96d07ecd9dc42297cee2f5d1e4d3e50e",
+  "cases": [
+    {
+      "case_id": "CP01",
+      "song_id": "Q2017T06",
+      "early_anchor_id": "Q2017T06L028",
+      "late_anchor_id": "Q2017T06L070",
+      "narrative_type": "revaluation_by_juxtaposition",
+      "early_reading_es": "Cercanía casi alcanzable a la fuente bajo entierro e inmovilidad.",
+      "late_reading_es": "Ahogo colectivo figurado junto al retorno de las imágenes de inmovilidad y cercanía.",
+      "limits_es": "Cambio de valoración y escala; los marcos coexisten en el contexto tardío. No hay promesa benigna inicial ni muerte literal causada y demostrada.",
+      "support_ids": [
+        "Q2017T06L027",
+        "Q2017T06L028",
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071"
+      ],
+      "review_status": "approved_with_scope_limits",
+      "exclusion_required": false
+    },
+    {
+      "case_id": "CP02",
+      "song_id": "Q2013T02",
+      "early_anchor_id": "Q2013T02L012",
+      "late_anchor_id": "Q2013T02L032",
+      "narrative_type": "figurative_relational_change",
+      "early_reading_es": "Distancia y silencio en una relación figurada mediante naves que pasan.",
+      "late_reading_es": "Cercanía y colisión figuradas, tras negar escondite.",
+      "limits_es": "La imagen intensifica el conflicto. No demuestra encuentro material, reconciliación ni resultado del propósito previo de borrar la memoria.",
+      "support_ids": [
+        "Q2013T02L010",
+        "Q2013T02L011",
+        "Q2013T02L012",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "review_status": "approved_with_scope_limits",
+      "exclusion_required": false
+    },
+    {
+      "case_id": "CP03",
+      "song_id": "Q2017T04",
+      "early_anchor_id": "Q2017T04L001",
+      "late_anchor_id": "Q2017T04L050",
+      "narrative_type": "possessor_and_role_reassignment",
+      "early_reading_es": "El corazón del destinatario se compara con una fortaleza de sentimientos encerrados; se pregunta por su seguridad.",
+      "late_reading_es": "La voz asegura seguridad en su propio refugio si cae la fortaleza del destinatario.",
+      "limits_es": "Misma familia de imagen con distinto posesor y función. No es un único objeto que cambia ni una protección cumplida.",
+      "support_ids": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L003",
+        "Q2017T04L004",
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L052"
+      ],
+      "review_status": "approved_with_scope_limits",
+      "exclusion_required": false
+    },
+    {
+      "case_id": "CP04",
+      "song_id": "Q2000T01",
+      "early_anchor_id": "Q2000T01L001",
+      "late_anchor_id": "Q2000T01L024",
+      "narrative_type": "inventory_persistence",
+      "early_reading_es": "Inventario repetido de sustancias.",
+      "late_reading_es": "Inventario repetido de sustancias.",
+      "limits_es": "Persistencia de la operación enumerativa. Las ventanas pueden contener vocabulario y truncamientos distintos; no exigir vectores idénticos a contextos distintos. No hay intervención dirigida a un estado interno o desenlace identificado.",
+      "support_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L024",
+        "Q2000T01L025"
+      ],
+      "review_status": "approved_with_scope_limits",
+      "exclusion_required": false
+    },
+    {
+      "case_id": "CP05",
+      "song_id": "Q2007T02",
+      "early_anchor_id": "Q2007T02L047",
+      "late_anchor_id": "Q2007T02L059",
+      "narrative_type": "command_and_refusal_persistence",
+      "early_reading_es": "Mandato de no resistir junto a negativa de cambiar entre paréntesis.",
+      "late_reading_es": "Mandato de no resistir junto a negativa de cambiar entre paréntesis.",
+      "limits_es": "La persistencia se refiere a esa negativa y ese mandato, no a una persona coherente o una sola voz. El contexto incluye contracantos y alternancia entre elegir y cambiar.",
+      "support_ids": [
+        "Q2007T02L044",
+        "Q2007T02L047",
+        "Q2007T02L049",
+        "Q2007T02L057",
+        "Q2007T02L059",
+        "Q2007T02L062"
+      ],
+      "review_status": "approved_with_scope_limits",
+      "exclusion_required": false
+    },
+    {
+      "case_id": "CP06",
+      "song_id": "Q2017T09",
+      "early_anchor_id": "Q2017T09L014",
+      "late_anchor_id": "Q2017T09L028",
+      "narrative_type": "commitment_persistence",
+      "early_reading_es": "Compromiso de pertenencia y promesa de continuidad junto al regreso soñado.",
+      "late_reading_es": "Compromiso reiterado de pertenencia y continuidad junto al regreso soñado.",
+      "limits_es": "La promesa se sostiene; no acredita regreso. Otros estados o necesidades del contexto pueden variar sin refutar esta persistencia específica.",
+      "support_ids": [
+        "Q2017T09L013",
+        "Q2017T09L014",
+        "Q2017T09L015",
+        "Q2017T09L026",
+        "Q2017T09L027",
+        "Q2017T09L028",
+        "Q2017T09L029"
+      ],
+      "review_status": "approved_with_scope_limits",
+      "exclusion_required": false
+    }
+  ],
+  "general_limits_es": [
+    "Los rótulos describen el foco acotado de cada comparación, no el significado completo de la canción.",
+    "Ningún caso exige interpretar una vida del autor o una persona compartida entre canciones.",
+    "Los contextos tardíos pueden conservar los marcos anteriores; una comparación de prototipos no crea una oposición exhaustiva.",
+    "Una persistencia funcional no exige invariancia de vectores cuando el vocabulario del contexto cambia.",
+    "El orden de exposición y el tiempo de los acontecimientos son objetos distintos. Una alteración del primero no siempre cambia el segundo."
+  ]
+}

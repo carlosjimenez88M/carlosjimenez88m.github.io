@@ -1,0 +1,73 @@
+{
+  "checked_utc": "2026-10-29T04:27:55.752433+00:00",
+  "revision": "Three-specialist visual/literary reconstruction followed by three successive independent critique/revise cycles",
+  "local_only": true,
+  "previous_revision": {
+    "checked_utc": "2026-10-29T03:47:21.975721+00:00",
+    "revision": "Unified source-first narrative, frozen context representations and source-indexed reader graph"
+  },
+  "article_words": 4293,
+  "independent_editorial_cycles_completed": 3,
+  "successive_revision_hashes_verified": true,
+  "notebook_executed_code_cells": 14,
+  "notebook_error_outputs": 0,
+  "article_static_figures": 6,
+  "article_interactive_laboratories": 1,
+  "methods_figures": 4,
+  "new_primary_specialist_figures": 4,
+  "new_mobile_specialist_variants": 4,
+  "browser_images_loaded": 6,
+  "browser_width_checked": 1280,
+  "browser_horizontal_overflow": false,
+  "browser_lab_controls_checked": [
+    "window1",
+    "window6",
+    "wordingI",
+    "wordingII",
+    "ablationcosB"
+  ],
+  "browser_lab_expands_in_document_flow": true,
+  "browser_figure_zoom_checked": [
+    "open",
+    "fit",
+    "close"
+  ],
+  "browser_screenshot": "/private/tmp/qotsa-three-pass-preview.png",
+  "svg_outputs_xml_hash_checked": 26,
+  "figure_text_objects_checked": 1595,
+  "figure_reported_text_overflows": 0,
+  "public_files_scanned_for_exact_secrets": 129,
+  "secret_values_found": 0,
+  "links_anchors_and_preview_copies_valid": true,
+  "new_paid_api_calls": 0,
+  "new_api_cost_usd": 0,
+  "study_total_accounted_usd": 3.6083968,
+  "unsettled_reserved_usd": 0,
+  "study_ledger_entries": 800,
+  "new_geometry": {
+    "bases": 60,
+    "points": 360,
+    "paired_displacements": 180,
+    "wording_direction_comparisons": 30
+  },
+  "literary_maps": {
+    "cases": 8,
+    "nodes": 41,
+    "edges": 33
+  },
+  "sha256": {
+    "post.es.md": "2c544aa68748203703c419d2d925733432b1ecad9daac75eed7d1d2be379ac8c",
+    "metodos.es.md": "a00d1371327095377da2a23f1c256e8a9f9f12fdaa5f3df420389c49ecdb6f94",
+    "analisis-qotsa-es.ipynb": "7c0fdb9a70c377c75fd66f290531d24b8f3d5afed679bbca35dc274b7db100d4",
+    "reader.js": "07fbdcb8681b911d24bb0572af401916db866b5929e2a26156994a58778fb0d1",
+    "build_preview.py": "c3fdf306d235355d4b764ab06f4a581195a9d9790390d21b57d7590d1cfbf3c0",
+    "research-renewal/context-probe-design.json": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+    "research-renewal/context-probe-results.json": "5b674b8978c483ab0be0e2964cf270a9bf232ef7b4d5439601b2505ea33d9a36",
+    "research-renewal/narrative-nlp-geometry.json": "d16fad3e6c9872ce0e5dc08db296ef3b1fb1ff6eec3bf4a0fc537bbf4598332b",
+    "research-renewal/literary-state-maps.es.json": "19821e26f45adf245c6b892ad48ca9aa8fe37afafdf32d682a7579e929c04948",
+    "research-renewal/narrative-explorer.json": "05d9f4c08976a50298bcd00884ba15d89dde84819e5e2121c093c876d3980dba",
+    "research-renewal/narrative-explorer.js": "694dbdf4bdbd89e1bd2d900320076cdd872019a4928f22236d8efe13f2a56477",
+    "research-renewal/specialist-visual-manifest.json": "824d9e41c55bf7668cf5eec6f2f36981a323bdc2a86d23a8a307b2da749af73c",
+    "research-renewal/independent-revision-log.json": "b04b37b983dce89b68929252704115de382055d7f2b5ba3317a431c08961c9ec"
+  }
+}

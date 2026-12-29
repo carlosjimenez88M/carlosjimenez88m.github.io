@@ -1,0 +1,6270 @@
+[
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "qualification",
+      "reading": "A motif of offering oneself despite limitations shifts from physical exhaustion warranting rest to emotional commitment despite material poverty, suggesting deepening stakes across speakers.",
+      "claims": [
+        {
+          "reading": "Fatigue speaker offers presence after labor, positioning intimacy as restorative reward.",
+          "support_ids": [
+            "S001:B001"
+          ],
+          "speaker_role": "weary laborer"
+        },
+        {
+          "reading": "Different speaker offers emotional devotion despite economic constraint, positioning intimacy as chosen priority over wealth.",
+          "support_ids": [
+            "S007:B002"
+          ],
+          "speaker_role": "materially limited suitor"
+        }
+      ],
+      "counterreading": "Both speakers merely repeat a generic pledge of availability without substantive change in function or depth.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 556,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 218,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001646,
+    "request_id": "req_011Cg5BVFYAX1oJxqnBupAbG",
+    "response_sha256": "7285375634e326f9a53e4037047252f33f03aa0bdcfa2429bc4e6746c6fc0349",
+    "exposure_ids": [
+      "S001:B001",
+      "S001:B008",
+      "S004:B001",
+      "S006:B003",
+      "S007:B002",
+      "S008:B006"
+    ],
+    "timeline": [
+      {
+        "source_id": "S001:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S001:B008",
+        "position": 1,
+        "block_position": 8
+      },
+      {
+        "source_id": "S004:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S006:B003",
+        "position": 6,
+        "block_position": 3
+      },
+      {
+        "source_id": "S007:B002",
+        "position": 7,
+        "block_position": 2
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 875,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S007:B002",
+          "S004:B001",
+          "S006:B003",
+          "S001:B001",
+          "S008:B006",
+          "S001:B008"
+        ],
+        "budget": 900,
+        "used": 875
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          13
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 875,
+        "selected_ids": [
+          "S001:B001",
+          "S001:B008",
+          "S004:B001",
+          "S006:B003",
+          "S007:B002",
+          "S008:B006"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S001:B001",
+      "S007:B002"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "reading": "The pattern shifts from weary work-then-relief, to dance-bound affection, to apology and doubt, and finally to a promise of presence. The motif changes stance across speakers rather than staying fixed.",
+      "claims": [
+        {
+          "reading": "Early need gives way to comfort at home.",
+          "support_ids": [
+            "S001:B001",
+            "S001:B008"
+          ],
+          "speaker_role": "working speaker"
+        },
+        {
+          "reading": "Later voices shift from playful affection and apology to commitment.",
+          "support_ids": [
+            "S004:B001",
+            "S006:B003",
+            "S007:B002",
+            "S008:B006"
+          ],
+          "speaker_role": "mixed, unclear"
+        }
+      ],
+      "counterreading": "It could still be only repeated love-language without a single thread.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 481,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 632
+    },
+    "cost": 0.00104025,
+    "request_id": "req_88d20cea665a4e92a4f0c4139fe60a87",
+    "response_sha256": "0c06ef07e05346cbcbd6b2c977a394c801422ae664a8fab47668f90aeec3822a",
+    "exposure_ids": [
+      "S001:B001",
+      "S001:B008",
+      "S004:B001",
+      "S006:B003",
+      "S007:B002",
+      "S008:B006"
+    ],
+    "timeline": [
+      {
+        "source_id": "S001:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S001:B008",
+        "position": 1,
+        "block_position": 8
+      },
+      {
+        "source_id": "S004:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S006:B003",
+        "position": 6,
+        "block_position": 3
+      },
+      {
+        "source_id": "S007:B002",
+        "position": 7,
+        "block_position": 2
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 875,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S007:B002",
+          "S004:B001",
+          "S006:B003",
+          "S001:B001",
+          "S008:B006",
+          "S001:B008"
+        ],
+        "budget": 900,
+        "used": 875
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          13
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 875,
+        "selected_ids": [
+          "S001:B001",
+          "S001:B008",
+          "S004:B001",
+          "S006:B003",
+          "S007:B002",
+          "S008:B006"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S001:B001",
+      "S001:B008",
+      "S004:B001",
+      "S006:B003",
+      "S007:B002",
+      "S008:B006"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "A speaker initially expresses joy in togetherness and exclusivity; later speakers shift to withholding communication, threatening departure, and accusation of betrayal.",
+      "claims": [
+        {
+          "reading": "Early speaker celebrates shared presence and requests invisibility of rivals.",
+          "support_ids": [
+            "S004:B003"
+          ],
+          "speaker_role": "lover affirming commitment"
+        },
+        {
+          "reading": "Later speakers withhold promised disclosure, threaten abandonment, and warn of retaliation for heartbreak.",
+          "support_ids": [
+            "S011:B002",
+            "S012:B002",
+            "S013:B005"
+          ],
+          "speaker_role": "multiple speakers expressing resentment or conditional return"
+        }
+      ],
+      "counterreading": "Togetherness motif persists across sources, suggesting continuity rather than functional reversal.",
+      "continuity": "contradicted"
+    },
+    "usage": {
+      "input_tokens": 583,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 236,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001763,
+    "request_id": "req_011Cg5BVNqxLVNWNrHdMrMJy",
+    "response_sha256": "d6ef29a7da7b22e7d207320340363282f044af5137125ff0c125b9b19fc671d3",
+    "exposure_ids": [
+      "S004:B003",
+      "S008:B006",
+      "S011:B002",
+      "S011:B005",
+      "S012:B002",
+      "S013:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S004:B003",
+        "position": 4,
+        "block_position": 3
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      },
+      {
+        "source_id": "S011:B002",
+        "position": 11,
+        "block_position": 2
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      },
+      {
+        "source_id": "S012:B002",
+        "position": 12,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 874,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B002",
+          "S011:B005",
+          "S004:B003",
+          "S012:B002",
+          "S013:B005",
+          "S008:B006"
+        ],
+        "budget": 900,
+        "used": 874
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 874,
+        "selected_ids": [
+          "S004:B003",
+          "S008:B006",
+          "S011:B002",
+          "S011:B005",
+          "S012:B002",
+          "S013:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S004:B003",
+      "S011:B002",
+      "S012:B002",
+      "S013:B005"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "reading": "A promise of presence shifts into explanation, then into threatened abandonment and return, so the motif changes stance rather than simply repeating.",
+      "claims": [
+        {
+          "reading": "The dance-time invitation is about shared attention and exclusivity.",
+          "support_ids": [
+            "S004:B003"
+          ],
+          "speaker_role": "current participant in the scene"
+        },
+        {
+          "reading": "Later, the same recurring commitment language becomes delayed explanation, then conditional separation with a comeback.",
+          "support_ids": [
+            "S011:B002",
+            "S012:B002",
+            "S013:B005"
+          ],
+          "speaker_role": "speaker addressing a partner"
+        }
+      ],
+      "counterreading": "The recurrence may still be partial and unresolved across speakers.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 507,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 645
+    },
+    "cost": 0.00100125,
+    "request_id": "req_0d4ecbc5ff424dc4b6626d19a4bb2785",
+    "response_sha256": "d097c55453a4deab8379fdb45bdd84b364ad4e94a6485f21254ad5d5d63c714e",
+    "exposure_ids": [
+      "S004:B003",
+      "S008:B006",
+      "S011:B002",
+      "S011:B005",
+      "S012:B002",
+      "S013:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S004:B003",
+        "position": 4,
+        "block_position": 3
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      },
+      {
+        "source_id": "S011:B002",
+        "position": 11,
+        "block_position": 2
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      },
+      {
+        "source_id": "S012:B002",
+        "position": 12,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 874,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B002",
+          "S011:B005",
+          "S004:B003",
+          "S012:B002",
+          "S013:B005",
+          "S008:B006"
+        ],
+        "budget": 900,
+        "used": 874
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 874,
+        "selected_ids": [
+          "S004:B003",
+          "S008:B006",
+          "S011:B002",
+          "S011:B005",
+          "S012:B002",
+          "S013:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S004:B003",
+      "S011:B002",
+      "S012:B002",
+      "S013:B005"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "qualification",
+      "reading": "Affirmation of reciprocal feeling evolves from simple mutual contentment into conditional commitment tested by potential betrayal and abandonment.",
+      "claims": [
+        {
+          "reading": "Initial speaker expresses personal wellbeing; second speaker confirms mutual affection without qualification.",
+          "support_ids": [
+            "S001:B008",
+            "S002:B005"
+          ],
+          "speaker_role": "Two distinct voices establishing baseline reciprocity"
+        },
+        {
+          "reading": "Later speaker reframes love as contingent on fidelity, threatening departure yet promising return if betrayed.",
+          "support_ids": [
+            "S013:B002",
+            "S013:B005"
+          ],
+          "speaker_role": "Different speaker introducing conditionality and cyclical threat"
+        }
+      ],
+      "counterreading": "Motif of affection persists across positions but shifts from uncomplicated mutual feeling to love dependent on partner's loyalty and speaker's willingness to leave.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 608,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001858,
+    "request_id": "req_011Cg5BVUGtgrpaZ3yxAam2Y",
+    "response_sha256": "f5f94e1b1c1151175353f84bdca23cab3960a6f116e9a29a6179803a352a8e20",
+    "exposure_ids": [
+      "S001:B008",
+      "S002:B005",
+      "S004:B003",
+      "S008:B006",
+      "S011:B002",
+      "S011:B005",
+      "S013:B002",
+      "S013:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S001:B008",
+        "position": 1,
+        "block_position": 8
+      },
+      {
+        "source_id": "S002:B005",
+        "position": 2,
+        "block_position": 5
+      },
+      {
+        "source_id": "S004:B003",
+        "position": 4,
+        "block_position": 3
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      },
+      {
+        "source_id": "S011:B002",
+        "position": 11,
+        "block_position": 2
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      },
+      {
+        "source_id": "S013:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 879,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B002",
+          "S011:B005",
+          "S013:B002",
+          "S013:B005",
+          "S004:B003",
+          "S008:B006",
+          "S002:B005",
+          "S001:B008"
+        ],
+        "budget": 900,
+        "used": 879
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": []
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 879,
+        "selected_ids": [
+          "S001:B008",
+          "S002:B005",
+          "S004:B003",
+          "S008:B006",
+          "S011:B002",
+          "S011:B005",
+          "S013:B002",
+          "S013:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S001:B008",
+      "S002:B005",
+      "S013:B002",
+      "S013:B005"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "reading": "An early reciprocal-romance motif expands into later homecoming and then a more defensive, conditional stance; continuity is suggested but not a single voice throughout.",
+      "claims": [
+        {
+          "reading": "Mutual affection and dancing frame the first motif as immediate companionship.",
+          "support_ids": [
+            "S002:B005",
+            "S004:B003"
+          ],
+          "speaker_role": "participant in a courtship scene"
+        },
+        {
+          "reading": "Later, the speaker shifts to delayed confession and then to threatened departure with return, changing the motif’s function.",
+          "support_ids": [
+            "S011:B002",
+            "S013:B005"
+          ],
+          "speaker_role": "unclear, later more defensive voice"
+        }
+      ],
+      "counterreading": "These may be separate speakers with only loose thematic overlap.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 526,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 679
+    },
+    "cost": 0.001083,
+    "request_id": "req_429739fa22d54bf49acfc6bc31ee35c0",
+    "response_sha256": "5e35c713ab19a33b9807042c5aa5260536de0f17736c30f05e120f1a13789bb0",
+    "exposure_ids": [
+      "S001:B008",
+      "S002:B005",
+      "S004:B003",
+      "S008:B006",
+      "S011:B002",
+      "S011:B005",
+      "S013:B002",
+      "S013:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S001:B008",
+        "position": 1,
+        "block_position": 8
+      },
+      {
+        "source_id": "S002:B005",
+        "position": 2,
+        "block_position": 5
+      },
+      {
+        "source_id": "S004:B003",
+        "position": 4,
+        "block_position": 3
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      },
+      {
+        "source_id": "S011:B002",
+        "position": 11,
+        "block_position": 2
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      },
+      {
+        "source_id": "S013:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 879,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B002",
+          "S011:B005",
+          "S013:B002",
+          "S013:B005",
+          "S004:B003",
+          "S008:B006",
+          "S002:B005",
+          "S001:B008"
+        ],
+        "budget": 900,
+        "used": 879
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": []
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 879,
+        "selected_ids": [
+          "S001:B008",
+          "S002:B005",
+          "S004:B003",
+          "S008:B006",
+          "S011:B002",
+          "S011:B005",
+          "S013:B002",
+          "S013:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S002:B005",
+      "S004:B003",
+      "S011:B002",
+      "S013:B005"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 571,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001821,
+    "request_id": "req_011Cg5BVdKMpUMMgV8atznfw",
+    "response_sha256": "56d72b6c4b060e4e652974dbc3e67e8ad62e0c2c68ec5f0073479f7d4b906cb2",
+    "exposure_ids": [
+      "S002:B001",
+      "S003:B006",
+      "S005:B003",
+      "S008:B006",
+      "S009:B005",
+      "S010:B004",
+      "S010:B006"
+    ],
+    "timeline": [
+      {
+        "source_id": "S002:B001",
+        "position": 2,
+        "block_position": 1
+      },
+      {
+        "source_id": "S003:B006",
+        "position": 3,
+        "block_position": 6
+      },
+      {
+        "source_id": "S005:B003",
+        "position": 5,
+        "block_position": 3
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      },
+      {
+        "source_id": "S009:B005",
+        "position": 9,
+        "block_position": 5
+      },
+      {
+        "source_id": "S010:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S010:B006",
+        "position": 10,
+        "block_position": 6
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 898,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S005:B003",
+          "S009:B005",
+          "S002:B001",
+          "S010:B004",
+          "S010:B006",
+          "S003:B006",
+          "S008:B006"
+        ],
+        "budget": 900,
+        "used": 898
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          13
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 898,
+        "selected_ids": [
+          "S002:B001",
+          "S003:B006",
+          "S005:B003",
+          "S008:B006",
+          "S009:B005",
+          "S010:B004",
+          "S010:B006"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "reading": "The supplied order shows repeated commitments and shifting address, but not one continuous speaker with a single developing position. One passage sounds like private doubt, while later ones present promise or reassurance; continuity remains unproved.",
+      "claims": [
+        {
+          "reading": "A first-person voice shifts from regretful attraction to conditional possibility.",
+          "support_ids": [
+            "S002:B001",
+            "S003:B006"
+          ],
+          "speaker_role": "lover-speaker"
+        },
+        {
+          "reading": "Later addresses sound like promises or vows, not clearly the same stance.",
+          "support_ids": [
+            "S008:B006",
+            "S010:B004"
+          ],
+          "speaker_role": "promiser-speaker"
+        }
+      ],
+      "counterreading": "The record does not prove one stable speaker; the shared love theme may simply repeat.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 508,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 199,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 707
+    },
+    "cost": 0.0012765,
+    "request_id": "req_306deaa03ff244929e0e4ec0ff487fd0",
+    "response_sha256": "929594f3bdb30966381105ec22c311b3f326f2d5e8fe9b173514b9cf36cfe0b6",
+    "exposure_ids": [
+      "S002:B001",
+      "S003:B006",
+      "S005:B003",
+      "S008:B006",
+      "S009:B005",
+      "S010:B004",
+      "S010:B006"
+    ],
+    "timeline": [
+      {
+        "source_id": "S002:B001",
+        "position": 2,
+        "block_position": 1
+      },
+      {
+        "source_id": "S003:B006",
+        "position": 3,
+        "block_position": 6
+      },
+      {
+        "source_id": "S005:B003",
+        "position": 5,
+        "block_position": 3
+      },
+      {
+        "source_id": "S008:B006",
+        "position": 8,
+        "block_position": 6
+      },
+      {
+        "source_id": "S009:B005",
+        "position": 9,
+        "block_position": 5
+      },
+      {
+        "source_id": "S010:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S010:B006",
+        "position": 10,
+        "block_position": 6
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 898,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S005:B003",
+          "S009:B005",
+          "S002:B001",
+          "S010:B004",
+          "S010:B006",
+          "S003:B006",
+          "S008:B006"
+        ],
+        "budget": 900,
+        "used": 898
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          13
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 898,
+        "selected_ids": [
+          "S002:B001",
+          "S003:B006",
+          "S005:B003",
+          "S008:B006",
+          "S009:B005",
+          "S010:B004",
+          "S010:B006"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S002:B001",
+      "S003:B006",
+      "S008:B006",
+      "S010:B004"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "Album shifts from accusatory retrospection to declarative commitment, then to anticipatory urgency, resisting unified speaker development.",
+      "claims": [
+        {
+          "reading": "Early speaker addresses betrayal and abandonment as completed harm.",
+          "support_ids": [
+            "S006:B001"
+          ],
+          "speaker_role": "wronged party recounting past deception"
+        },
+        {
+          "reading": "Later speaker addresses beloved with future-oriented promises and deferred communication.",
+          "support_ids": [
+            "S010:B004",
+            "S011:B002"
+          ],
+          "speaker_role": "devoted pursuer planning reunion"
+        }
+      ],
+      "counterreading": "Emotional register and relational stance differ fundamentally: resentment versus devotion, closure versus anticipation.",
+      "continuity": "unproved—no lyric evidence shows how accusation transforms into commitment or explains speaker's shift from past injury to future reunion without intervening reconciliation or explanation."
+    },
+    "usage": {
+      "input_tokens": 576,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 247,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001811,
+    "request_id": "req_011Cg5BVjpX3PEMG3RctsTDh",
+    "response_sha256": "2cd4cfeb5c0f0b5ab1ccdc02c86371bbbe7cbf07ff98f11672312bde0d998022",
+    "exposure_ids": [
+      "S006:B001",
+      "S010:B004",
+      "S010:B006",
+      "S010:B007",
+      "S011:B002",
+      "S011:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S006:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S010:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S010:B006",
+        "position": 10,
+        "block_position": 6
+      },
+      {
+        "source_id": "S010:B007",
+        "position": 10,
+        "block_position": 7
+      },
+      {
+        "source_id": "S011:B002",
+        "position": 11,
+        "block_position": 2
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 896,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B005",
+          "S006:B001",
+          "S011:B002",
+          "S010:B006",
+          "S010:B004",
+          "S010:B007"
+        ],
+        "budget": 900,
+        "used": 896
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          13
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 896,
+        "selected_ids": [
+          "S006:B001",
+          "S010:B004",
+          "S010:B006",
+          "S010:B007",
+          "S011:B002",
+          "S011:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S006:B001",
+      "S010:B004",
+      "S011:B002"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The evidence most strongly suggests a shift from rejected complaint to deferred, affectionate address, so one continuous evolving speaker is unproved.",
+      "claims": [
+        {
+          "reading": "One address blames a past partner for hurt and abandonment.",
+          "support_ids": [
+            "S006:B001"
+          ],
+          "speaker_role": "hurt ex-partner"
+        },
+        {
+          "reading": "Later addresses promise future love or homecoming to an unnamed her.",
+          "support_ids": [
+            "S010:B004",
+            "S011:B002"
+          ],
+          "speaker_role": "romantic speaker"
+        }
+      ],
+      "counterreading": "The later pieces may still be the same speaker in different moments, but that linkage is not established.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 514,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 136,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 650
+    },
+    "cost": 0.0009975,
+    "request_id": "req_8ea6e86fe1744747b88f891c09a747cc",
+    "response_sha256": "d53308d198ad756e72fa0eb02b6c4a223255423a5c75684667f69ca0f2ffc1eb",
+    "exposure_ids": [
+      "S006:B001",
+      "S010:B004",
+      "S010:B006",
+      "S010:B007",
+      "S011:B002",
+      "S011:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S006:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S010:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S010:B006",
+        "position": 10,
+        "block_position": 6
+      },
+      {
+        "source_id": "S010:B007",
+        "position": 10,
+        "block_position": 7
+      },
+      {
+        "source_id": "S011:B002",
+        "position": 11,
+        "block_position": 2
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 896,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B005",
+          "S006:B001",
+          "S011:B002",
+          "S010:B006",
+          "S010:B004",
+          "S010:B007"
+        ],
+        "budget": 900,
+        "used": 896
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          13
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 896,
+        "selected_ids": [
+          "S006:B001",
+          "S010:B004",
+          "S010:B006",
+          "S010:B007",
+          "S011:B002",
+          "S011:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S006:B001",
+      "S010:B004",
+      "S011:B002"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 689,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001939,
+    "request_id": "req_011Cg5BVtCZAqZrGahcTwXLb",
+    "response_sha256": "a9ec1ce34abbf3ddf100ef34d418c99b9034188eef450c0c8e0b5af73e8d5097",
+    "exposure_ids": [
+      "S001:B006",
+      "S004:B003",
+      "S011:B004",
+      "S011:B005",
+      "S012:B002",
+      "S013:B002",
+      "S013:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S001:B006",
+        "position": 1,
+        "block_position": 6
+      },
+      {
+        "source_id": "S004:B003",
+        "position": 4,
+        "block_position": 3
+      },
+      {
+        "source_id": "S011:B004",
+        "position": 11,
+        "block_position": 4
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      },
+      {
+        "source_id": "S012:B002",
+        "position": 12,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1247,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B005",
+          "S004:B003",
+          "S012:B002",
+          "S013:B002",
+          "S013:B005"
+        ],
+        "budget": 900,
+        "used": 883
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1247,
+        "selected_ids": [
+          "S001:B006",
+          "S004:B003",
+          "S011:B004",
+          "S011:B005",
+          "S012:B002",
+          "S013:B002",
+          "S013:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The clearest counterevidence is a sequence of different local stances: one voice arrives home and feels comfort, another begs to get through because of outside obligations, and later voices shift into warning, jealousy, and conditional departure. That makes a single developing position across the album unproved.",
+      "claims": [
+        {
+          "reading": "A homecoming voice feels settled and physically comforted.",
+          "support_ids": [
+            "S001:B006"
+          ],
+          "speaker_role": "homecoming self"
+        },
+        {
+          "reading": "Later voices shift into urgency, warning, and conditional breakup.",
+          "support_ids": [
+            "S011:B004",
+            "S012:B002",
+            "S013:B005"
+          ],
+          "speaker_role": "pleading or warning voice"
+        }
+      ],
+      "counterreading": "Some continuity remains in recurring attachment and address, but not a unified speaker.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 602,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 168,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 770
+    },
+    "cost": 0.0012075,
+    "request_id": "req_9295f169acc94eee8d63e9cd1b53adfe",
+    "response_sha256": "a9789687ddc4e7781da7a4e80e4568d29c9cdd7779829715e25761efdd254aa9",
+    "exposure_ids": [
+      "S001:B006",
+      "S004:B003",
+      "S011:B004",
+      "S011:B005",
+      "S012:B002",
+      "S013:B002",
+      "S013:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S001:B006",
+        "position": 1,
+        "block_position": 6
+      },
+      {
+        "source_id": "S004:B003",
+        "position": 4,
+        "block_position": 3
+      },
+      {
+        "source_id": "S011:B004",
+        "position": 11,
+        "block_position": 4
+      },
+      {
+        "source_id": "S011:B005",
+        "position": 11,
+        "block_position": 5
+      },
+      {
+        "source_id": "S012:B002",
+        "position": 12,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S013:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1247,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S011:B005",
+          "S004:B003",
+          "S012:B002",
+          "S013:B002",
+          "S013:B005"
+        ],
+        "budget": 900,
+        "used": 883
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1247,
+        "selected_ids": [
+          "S001:B006",
+          "S004:B003",
+          "S011:B004",
+          "S011:B005",
+          "S012:B002",
+          "S013:B002",
+          "S013:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S001:B006",
+      "S011:B004",
+      "S012:B002",
+      "S013:B005"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 570,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00182,
+    "request_id": "req_011Cg5BW17mbbdiNELwBFGzd",
+    "response_sha256": "53ba569952a9feecc4b17d53a38f34f6baf4251d17d3333d407afb81c4abb12e",
+    "exposure_ids": [
+      "S016:B008",
+      "S018:B008",
+      "S022:B001",
+      "S027:B001",
+      "S027:B002",
+      "S027:B003",
+      "S027:B004"
+    ],
+    "timeline": [
+      {
+        "source_id": "S016:B008",
+        "position": 3,
+        "block_position": 8
+      },
+      {
+        "source_id": "S018:B008",
+        "position": 5,
+        "block_position": 8
+      },
+      {
+        "source_id": "S022:B001",
+        "position": 9,
+        "block_position": 1
+      },
+      {
+        "source_id": "S027:B001",
+        "position": 14,
+        "block_position": 1
+      },
+      {
+        "source_id": "S027:B002",
+        "position": 14,
+        "block_position": 2
+      },
+      {
+        "source_id": "S027:B003",
+        "position": 14,
+        "block_position": 3
+      },
+      {
+        "source_id": "S027:B004",
+        "position": 14,
+        "block_position": 4
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 895,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S016:B008",
+          "S022:B001",
+          "S027:B002",
+          "S027:B001",
+          "S027:B003",
+          "S027:B004",
+          "S018:B008"
+        ],
+        "budget": 900,
+        "used": 895
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 895,
+        "selected_ids": [
+          "S016:B008",
+          "S018:B008",
+          "S022:B001",
+          "S027:B001",
+          "S027:B002",
+          "S027:B003",
+          "S027:B004"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The album shifts from a coercive or obstructed stance to a calmer, protective one, but the evidence is partial and speaker changes prevent a single unified motif story.",
+      "claims": [
+        {
+          "reading": "An earlier power relation is blocked and turns hostile.",
+          "support_ids": [
+            "S016:B008",
+            "S022:B001"
+          ],
+          "speaker_role": "judge/arguing parties"
+        },
+        {
+          "reading": "Later, the voice becomes soothing and restorative instead of confrontational.",
+          "support_ids": [
+            "S027:B001",
+            "S027:B002"
+          ],
+          "speaker_role": "caretaker voice"
+        }
+      ],
+      "counterreading": "The pattern may simply repeat reassurance without full closure.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 512,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 649
+    },
+    "cost": 0.0010005,
+    "request_id": "req_d8d0014f2bc44070971c887b07048dab",
+    "response_sha256": "863710e7fbdc9bffdc945ef2b8f03d3ed2ddbbe2709ca4ad38dbb8dbb38bae0d",
+    "exposure_ids": [
+      "S016:B008",
+      "S018:B008",
+      "S022:B001",
+      "S027:B001",
+      "S027:B002",
+      "S027:B003",
+      "S027:B004"
+    ],
+    "timeline": [
+      {
+        "source_id": "S016:B008",
+        "position": 3,
+        "block_position": 8
+      },
+      {
+        "source_id": "S018:B008",
+        "position": 5,
+        "block_position": 8
+      },
+      {
+        "source_id": "S022:B001",
+        "position": 9,
+        "block_position": 1
+      },
+      {
+        "source_id": "S027:B001",
+        "position": 14,
+        "block_position": 1
+      },
+      {
+        "source_id": "S027:B002",
+        "position": 14,
+        "block_position": 2
+      },
+      {
+        "source_id": "S027:B003",
+        "position": 14,
+        "block_position": 3
+      },
+      {
+        "source_id": "S027:B004",
+        "position": 14,
+        "block_position": 4
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 895,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S016:B008",
+          "S022:B001",
+          "S027:B002",
+          "S027:B001",
+          "S027:B003",
+          "S027:B004",
+          "S018:B008"
+        ],
+        "budget": 900,
+        "used": 895
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 895,
+        "selected_ids": [
+          "S016:B008",
+          "S018:B008",
+          "S022:B001",
+          "S027:B001",
+          "S027:B002",
+          "S027:B003",
+          "S027:B004"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S016:B008",
+      "S022:B001",
+      "S027:B001",
+      "S027:B002"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 567,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001817,
+    "request_id": "req_011Cg5BW7gvAyri6SU2iHwjP",
+    "response_sha256": "f710ec525e793647e96255bf89a94dc3adb4afd0e0b6eabf8f070ae5a7727df0",
+    "exposure_ids": [
+      "S016:B005",
+      "S016:B007",
+      "S018:B009",
+      "S026:B002",
+      "S026:B004",
+      "S027:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S016:B005",
+        "position": 3,
+        "block_position": 5
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S018:B009",
+        "position": 5,
+        "block_position": 9
+      },
+      {
+        "source_id": "S026:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S027:B001",
+        "position": 14,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 883,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S026:B004",
+          "S016:B007",
+          "S016:B005",
+          "S018:B009",
+          "S026:B002",
+          "S027:B001"
+        ],
+        "budget": 900,
+        "used": 883
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 883,
+        "selected_ids": [
+          "S016:B005",
+          "S016:B007",
+          "S018:B009",
+          "S026:B002",
+          "S026:B004",
+          "S027:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The recurring motif shifts from hidden pursuit to public exposure, then to private refuge and unresolved return; continuity is only partial across changing speakers.",
+      "claims": [
+        {
+          "reading": "A concealed pursuer becomes openly judged by onlookers.",
+          "support_ids": [
+            "S016:B005",
+            "S016:B007"
+          ],
+          "speaker_role": "narrator then crowd"
+        },
+        {
+          "reading": "Later repetitions move from social motion to a protected resting place, not a settled resolution.",
+          "support_ids": [
+            "S026:B002",
+            "S026:B004",
+            "S018:B009",
+            "S027:B001"
+          ],
+          "speaker_role": "unclear"
+        }
+      ],
+      "counterreading": "The repeated images may still be separate scenes without one shared motif.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 497,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 150,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 647
+    },
+    "cost": 0.00104775,
+    "request_id": "req_7c0d00eaae944d69a9aab83d50770363",
+    "response_sha256": "d4ac29654f4071e548918a0a296189f0f904f2764fd715f0c299a2df4752fc29",
+    "exposure_ids": [
+      "S016:B005",
+      "S016:B007",
+      "S018:B009",
+      "S026:B002",
+      "S026:B004",
+      "S027:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S016:B005",
+        "position": 3,
+        "block_position": 5
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S018:B009",
+        "position": 5,
+        "block_position": 9
+      },
+      {
+        "source_id": "S026:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S027:B001",
+        "position": 14,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 883,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S026:B004",
+          "S016:B007",
+          "S016:B005",
+          "S018:B009",
+          "S026:B002",
+          "S027:B001"
+        ],
+        "budget": 900,
+        "used": 883
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 883,
+        "selected_ids": [
+          "S016:B005",
+          "S016:B007",
+          "S018:B009",
+          "S026:B002",
+          "S026:B004",
+          "S027:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S016:B005",
+      "S016:B007",
+      "S026:B002",
+      "S026:B004",
+      "S018:B009",
+      "S027:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 727,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001977,
+    "request_id": "req_011Cg5BWFbAzA712d3sXF2Kx",
+    "response_sha256": "51a88d99bc3e481fadddcbe9e5390f0ef2b0a259cf1428c3d54f2171b34066f0",
+    "exposure_ids": [
+      "S014:B003",
+      "S014:B004",
+      "S016:B005",
+      "S016:B007",
+      "S020:B005",
+      "S026:B002",
+      "S026:B004",
+      "S030:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S014:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S014:B004",
+        "position": 1,
+        "block_position": 4
+      },
+      {
+        "source_id": "S016:B005",
+        "position": 3,
+        "block_position": 5
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S020:B005",
+        "position": 7,
+        "block_position": 5
+      },
+      {
+        "source_id": "S026:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S030:B001",
+        "position": 17,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1375,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S014:B004",
+          "S026:B004",
+          "S016:B007",
+          "S016:B005",
+          "S026:B002",
+          "S020:B005"
+        ],
+        "budget": 900,
+        "used": 883
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1375,
+        "selected_ids": [
+          "S014:B003",
+          "S014:B004",
+          "S016:B005",
+          "S016:B007",
+          "S020:B005",
+          "S026:B002",
+          "S026:B004",
+          "S030:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "unresolved",
+      "reading": "The recurring female-centered motif shifts across the album, but the evidence does not support one stable function; some instances are descriptive, others admiring or accusatory.",
+      "claims": [
+        {
+          "reading": "The first source frames the figure as a commanding presence with mixed attributes.",
+          "support_ids": [
+            "S014:B003"
+          ],
+          "speaker_role": "collective or observational"
+        },
+        {
+          "reading": "Later sources turn the motif toward concealment, scrutiny, and changing affection.",
+          "support_ids": [
+            "S026:B002",
+            "S030:B001"
+          ],
+          "speaker_role": "unclear observer and male speaker"
+        }
+      ],
+      "counterreading": "Several middle examples simply repeat description without clear development.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 630,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 771
+    },
+    "cost": 0.001107,
+    "request_id": "req_f085b7f9cdfc4793b8d560e2252ee883",
+    "response_sha256": "694f6f4ab8a5dbeec457f37880926b242f7b78a2903878f688fd76b7f839c0cc",
+    "exposure_ids": [
+      "S014:B003",
+      "S014:B004",
+      "S016:B005",
+      "S016:B007",
+      "S020:B005",
+      "S026:B002",
+      "S026:B004",
+      "S030:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S014:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S014:B004",
+        "position": 1,
+        "block_position": 4
+      },
+      {
+        "source_id": "S016:B005",
+        "position": 3,
+        "block_position": 5
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S020:B005",
+        "position": 7,
+        "block_position": 5
+      },
+      {
+        "source_id": "S026:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S030:B001",
+        "position": 17,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1375,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S014:B004",
+          "S026:B004",
+          "S016:B007",
+          "S016:B005",
+          "S026:B002",
+          "S020:B005"
+        ],
+        "budget": 900,
+        "used": 883
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1375,
+        "selected_ids": [
+          "S014:B003",
+          "S014:B004",
+          "S016:B005",
+          "S016:B007",
+          "S020:B005",
+          "S026:B002",
+          "S026:B004",
+          "S030:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S014:B003",
+      "S026:B002",
+      "S030:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 573,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001823,
+    "request_id": "req_011Cg5BWPyhp6E31i8ossRDm",
+    "response_sha256": "62f20eccd276d1af8ef0c6f594f9f1c122e47ad4b7609688a3d7a62f1e317412",
+    "exposure_ids": [
+      "S018:B002",
+      "S018:B008",
+      "S022:B005",
+      "S022:B006",
+      "S022:B007"
+    ],
+    "timeline": [
+      {
+        "source_id": "S018:B002",
+        "position": 5,
+        "block_position": 2
+      },
+      {
+        "source_id": "S018:B008",
+        "position": 5,
+        "block_position": 8
+      },
+      {
+        "source_id": "S022:B005",
+        "position": 9,
+        "block_position": 5
+      },
+      {
+        "source_id": "S022:B006",
+        "position": 9,
+        "block_position": 6
+      },
+      {
+        "source_id": "S022:B007",
+        "position": 9,
+        "block_position": 7
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 897,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S018:B008",
+          "S022:B006",
+          "S022:B007",
+          "S022:B005",
+          "S018:B002"
+        ],
+        "budget": 900,
+        "used": 897
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 897,
+        "selected_ids": [
+          "S018:B002",
+          "S018:B008",
+          "S022:B005",
+          "S022:B006",
+          "S022:B007"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The strongest counterevidence is a sharp shift from a companionable invitation to a detached, chant-like moral refrain. That change makes a single developing position unproved, though repeated address patterns still suggest local continuity inside each passage.",
+      "claims": [
+        {
+          "reading": "A first-person host invites friends into a shared private setting.",
+          "support_ids": [
+            "S018:B002"
+          ],
+          "speaker_role": "host"
+        },
+        {
+          "reading": "A later voice repeats a generalized moral countdown with no clear addressee.",
+          "support_ids": [
+            "S022:B005",
+            "S022:B006"
+          ],
+          "speaker_role": "unclear narrator or chorus"
+        }
+      ],
+      "counterreading": "The pieces may still share a broadly playful tone.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 520,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 667
+    },
+    "cost": 0.0010515,
+    "request_id": "req_dd1c45d1a5fd41a6a49484ce428ae366",
+    "response_sha256": "33a480c70433f3648fded9b2e16c27546c014b7661af16eff6889a9595fb5640",
+    "exposure_ids": [
+      "S018:B002",
+      "S018:B008",
+      "S022:B005",
+      "S022:B006",
+      "S022:B007"
+    ],
+    "timeline": [
+      {
+        "source_id": "S018:B002",
+        "position": 5,
+        "block_position": 2
+      },
+      {
+        "source_id": "S018:B008",
+        "position": 5,
+        "block_position": 8
+      },
+      {
+        "source_id": "S022:B005",
+        "position": 9,
+        "block_position": 5
+      },
+      {
+        "source_id": "S022:B006",
+        "position": 9,
+        "block_position": 6
+      },
+      {
+        "source_id": "S022:B007",
+        "position": 9,
+        "block_position": 7
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 897,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S018:B008",
+          "S022:B006",
+          "S022:B007",
+          "S022:B005",
+          "S018:B002"
+        ],
+        "budget": 900,
+        "used": 897
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 897,
+        "selected_ids": [
+          "S018:B002",
+          "S018:B008",
+          "S022:B005",
+          "S022:B006",
+          "S022:B007"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S018:B002",
+      "S022:B005",
+      "S022:B006"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "Album presents radically distinct speaker positions across ordered addresses, undermining unified development.",
+      "claims": [
+        {
+          "reading": "First address depicts external figure through accumulated physical descriptions.",
+          "support_ids": [
+            "S014:B003"
+          ],
+          "speaker_role": "observing narrator cataloging another's attributes"
+        },
+        {
+          "reading": "Later address shifts to first-person negotiation complaint, inverting relational dynamics entirely.",
+          "support_ids": [
+            "S022:B001"
+          ],
+          "speaker_role": "aggrieved party in dyadic conflict"
+        }
+      ],
+      "counterreading": "Intervening addresses (S015, S016) present third-person narrative of judicial proceedings and female figure, establishing distinct narrative frames incompatible with unified speaker consciousness.",
+      "continuity": "unproved—no lyric evidence demonstrates how observational stance toward external figures, judicial narration, or complaint-based first-person address develop from shared position or speaker evolution across album sequence."
+    },
+    "usage": {
+      "input_tokens": 540,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.00179,
+    "request_id": "req_011Cg5BWWcZbvGemXr3faNZo",
+    "response_sha256": "def0b076fee9dd945440e45e68f653320df3265302a05efd2a7e74383c60448a",
+    "exposure_ids": [
+      "S014:B003",
+      "S015:B004",
+      "S016:B007",
+      "S016:B008",
+      "S022:B001",
+      "S026:B004"
+    ],
+    "timeline": [
+      {
+        "source_id": "S014:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S015:B004",
+        "position": 2,
+        "block_position": 4
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S016:B008",
+        "position": 3,
+        "block_position": 8
+      },
+      {
+        "source_id": "S022:B001",
+        "position": 9,
+        "block_position": 1
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 872,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S016:B007",
+          "S014:B003",
+          "S026:B004",
+          "S016:B008",
+          "S022:B001",
+          "S015:B004"
+        ],
+        "budget": 900,
+        "used": 872
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 872,
+        "selected_ids": [
+          "S014:B003",
+          "S015:B004",
+          "S016:B007",
+          "S016:B008",
+          "S022:B001",
+          "S026:B004"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S014:B003",
+      "S022:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "insufficient",
+      "reading": "The evidence supports separate local voices and shifts in address, but not one continuous speaker with a single developing position.",
+      "claims": [
+        {
+          "reading": "One address is a collective call to join in.",
+          "support_ids": [
+            "S014:B003"
+          ],
+          "speaker_role": "inviter/narrator"
+        },
+        {
+          "reading": "Another address is a direct complaint within a negotiation.",
+          "support_ids": [
+            "S022:B001"
+          ],
+          "speaker_role": "speaker in dispute"
+        }
+      ],
+      "counterreading": "Shared motifs do not prove one stable speaker.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 482,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 596
+    },
+    "cost": 0.0008745,
+    "request_id": "req_ca264154c2a94466a6bee05c9b346ce1",
+    "response_sha256": "042eb337265af3c047ec071ecbd687a787821cb13464ac695fa8eaa449eead53",
+    "exposure_ids": [
+      "S014:B003",
+      "S015:B004",
+      "S016:B007",
+      "S016:B008",
+      "S022:B001",
+      "S026:B004"
+    ],
+    "timeline": [
+      {
+        "source_id": "S014:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S015:B004",
+        "position": 2,
+        "block_position": 4
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S016:B008",
+        "position": 3,
+        "block_position": 8
+      },
+      {
+        "source_id": "S022:B001",
+        "position": 9,
+        "block_position": 1
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 872,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S016:B007",
+          "S014:B003",
+          "S026:B004",
+          "S016:B008",
+          "S022:B001",
+          "S015:B004"
+        ],
+        "budget": 900,
+        "used": 872
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 872,
+        "selected_ids": [
+          "S014:B003",
+          "S015:B004",
+          "S016:B007",
+          "S016:B008",
+          "S022:B001",
+          "S026:B004"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S014:B003",
+      "S022:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 723,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001973,
+    "request_id": "req_011Cg5BWfLvBES9HUnSYZHYa",
+    "response_sha256": "1ad24553c941cf71f7fff666ad15e73184ad4641d275f517b1d0df776bc4ebcb",
+    "exposure_ids": [
+      "S014:B002",
+      "S014:B003",
+      "S014:B004",
+      "S014:B005",
+      "S015:B004",
+      "S016:B007",
+      "S026:B004",
+      "S030:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S014:B002",
+        "position": 1,
+        "block_position": 2
+      },
+      {
+        "source_id": "S014:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S014:B004",
+        "position": 1,
+        "block_position": 4
+      },
+      {
+        "source_id": "S014:B005",
+        "position": 1,
+        "block_position": 5
+      },
+      {
+        "source_id": "S015:B004",
+        "position": 2,
+        "block_position": 4
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S030:B001",
+        "position": 17,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1400,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S014:B003",
+          "S014:B004",
+          "S014:B005",
+          "S016:B007",
+          "S026:B004",
+          "S015:B004"
+        ],
+        "budget": 900,
+        "used": 893
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1400,
+        "selected_ids": [
+          "S014:B002",
+          "S014:B003",
+          "S014:B004",
+          "S014:B005",
+          "S015:B004",
+          "S016:B007",
+          "S026:B004",
+          "S030:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The album does not sustain one continuous first-person position; it repeatedly shifts into quoted or narrated outsiders, so a single developing speaker remains unproved.",
+      "claims": [
+        {
+          "reading": "An impersonal chant gives way to a third-person description of a man. ",
+          "support_ids": [
+            "S014:B002",
+            "S014:B003"
+          ],
+          "speaker_role": "main voice, then narrated figure"
+        },
+        {
+          "reading": "Later blocks move to a different narrated woman and then to a separate lover's self-report. ",
+          "support_ids": [
+            "S026:B004",
+            "S030:B001"
+          ],
+          "speaker_role": "narrator, then first-person suitor"
+        }
+      ],
+      "counterreading": "There is only partial continuity through recurring address and attraction.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 638,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 154,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 792
+    },
+    "cost": 0.0011715,
+    "request_id": "req_2ca4684fbda4498d9de59a50cd208a1d",
+    "response_sha256": "6111fdafa772ab3449b909a592ea16c45f9e67bf6c33cfa1cb571a869fe8f3f0",
+    "exposure_ids": [
+      "S014:B002",
+      "S014:B003",
+      "S014:B004",
+      "S014:B005",
+      "S015:B004",
+      "S016:B007",
+      "S026:B004",
+      "S030:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S014:B002",
+        "position": 1,
+        "block_position": 2
+      },
+      {
+        "source_id": "S014:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S014:B004",
+        "position": 1,
+        "block_position": 4
+      },
+      {
+        "source_id": "S014:B005",
+        "position": 1,
+        "block_position": 5
+      },
+      {
+        "source_id": "S015:B004",
+        "position": 2,
+        "block_position": 4
+      },
+      {
+        "source_id": "S016:B007",
+        "position": 3,
+        "block_position": 7
+      },
+      {
+        "source_id": "S026:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S030:B001",
+        "position": 17,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1400,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S014:B003",
+          "S014:B004",
+          "S014:B005",
+          "S016:B007",
+          "S026:B004",
+          "S015:B004"
+        ],
+        "budget": 900,
+        "used": 893
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          17
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1400,
+        "selected_ids": [
+          "S014:B002",
+          "S014:B003",
+          "S014:B004",
+          "S014:B005",
+          "S015:B004",
+          "S016:B007",
+          "S026:B004",
+          "S030:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S014:B002",
+      "S014:B003",
+      "S026:B004",
+      "S030:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "qualification",
+      "reading": "A speaker's refusal to diminish herself evolves from rejecting romantic pursuit to asserting irreplaceability after relational change.",
+      "claims": [
+        {
+          "reading": "Speaker refuses romantic entanglement and demands independence from a pursuer's expectations.",
+          "support_ids": [
+            "S048:B003",
+            "S048:B007"
+          ],
+          "speaker_role": "woman rejecting suitor"
+        },
+        {
+          "reading": "Same speaker later asserts her value cannot be supplanted, addressing a new partner after prior relationship ended.",
+          "support_ids": [
+            "S051:B006"
+          ],
+          "speaker_role": "woman with new partner, referencing past"
+        }
+      ],
+      "counterreading": "Motif shifts from defensive boundary-setting to offensive self-valorization; temporal progression from rejection to replacement anxiety.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 565,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 230,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001715,
+    "request_id": "req_011Cg5BXZfPVDcjxjKcx8Ekp",
+    "response_sha256": "73fea2dc3eb8d7ed7daae27ca56e3a2e2d44419b3f4f62f3fdf8f5aed37432f5",
+    "exposure_ids": [
+      "S042:B009",
+      "S048:B003",
+      "S048:B004",
+      "S048:B007",
+      "S051:B006"
+    ],
+    "timeline": [
+      {
+        "source_id": "S042:B009",
+        "position": 4,
+        "block_position": 9
+      },
+      {
+        "source_id": "S048:B003",
+        "position": 10,
+        "block_position": 3
+      },
+      {
+        "source_id": "S048:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S048:B007",
+        "position": 10,
+        "block_position": 7
+      },
+      {
+        "source_id": "S051:B006",
+        "position": 13,
+        "block_position": 6
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 887,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S048:B007",
+          "S048:B004",
+          "S048:B003",
+          "S051:B006",
+          "S042:B009"
+        ],
+        "budget": 900,
+        "used": 887
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 887,
+        "selected_ids": [
+          "S042:B009",
+          "S048:B003",
+          "S048:B004",
+          "S048:B007",
+          "S051:B006"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S048:B003",
+      "S048:B007",
+      "S051:B006"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "reading": "An assertive self-protective stance appears first, then shifts into a recall of prior intimacy with replacement now rejected.",
+      "claims": [
+        {
+          "reading": "A speaker refuses to be consumed or diminished, keeping autonomy at the center.",
+          "support_ids": [
+            "S048:B003",
+            "S048:B004"
+          ],
+          "speaker_role": "self-asserting speaker"
+        },
+        {
+          "reading": "Later, a different voice recalls past sexual closeness and says replacement is impossible.",
+          "support_ids": [
+            "S051:B006"
+          ],
+          "speaker_role": "newer intimate speaker"
+        }
+      ],
+      "counterreading": "The motif may just repeat self-protection with no full resolution.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 503,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 638
+    },
+    "cost": 0.00098475,
+    "request_id": "req_3d746bddbcb4416298f8e219a937a203",
+    "response_sha256": "8583066c8566f998ad2ee916354034ef62bd8c7b97c64338d885af6435fdf059",
+    "exposure_ids": [
+      "S042:B009",
+      "S048:B003",
+      "S048:B004",
+      "S048:B007",
+      "S051:B006"
+    ],
+    "timeline": [
+      {
+        "source_id": "S042:B009",
+        "position": 4,
+        "block_position": 9
+      },
+      {
+        "source_id": "S048:B003",
+        "position": 10,
+        "block_position": 3
+      },
+      {
+        "source_id": "S048:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S048:B007",
+        "position": 10,
+        "block_position": 7
+      },
+      {
+        "source_id": "S051:B006",
+        "position": 13,
+        "block_position": 6
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 887,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S048:B007",
+          "S048:B004",
+          "S048:B003",
+          "S051:B006",
+          "S042:B009"
+        ],
+        "budget": 900,
+        "used": 887
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 887,
+        "selected_ids": [
+          "S042:B009",
+          "S048:B003",
+          "S048:B004",
+          "S048:B007",
+          "S051:B006"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S048:B003",
+      "S048:B004",
+      "S051:B006"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "Independence as self-determination shifts to vulnerability seeking reconciliation. Early assertion of autonomy transforms into emotional exposure and plea for connection across speakers.",
+      "claims": [
+        {
+          "reading": "A figure declares refusal to be rescued or constrained, maintaining solitary autonomy.",
+          "support_ids": [
+            "S048:B006"
+          ],
+          "speaker_role": "First speaker asserting independence"
+        },
+        {
+          "reading": "A different figure overcomes pride to confess emotional need and request understanding.",
+          "support_ids": [
+            "S053:B010"
+          ],
+          "speaker_role": "Second speaker reversing stance"
+        }
+      ],
+      "counterreading": "Both speakers could represent the same person at different moments, but lyric evidence preserves distinct voices and reversed positions without establishing continuity.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 617,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 221,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001722,
+    "request_id": "req_011Cg5BXfSeTQwNFC3Tp6Aq1",
+    "response_sha256": "bef4343e5d98fbddf1f04f1f7b20d923d655d7e626c3cfd87bb26c7f7dff129c",
+    "exposure_ids": [
+      "S041:B010",
+      "S048:B006",
+      "S048:B011",
+      "S051:B005",
+      "S053:B010",
+      "S053:B013"
+    ],
+    "timeline": [
+      {
+        "source_id": "S041:B010",
+        "position": 3,
+        "block_position": 10
+      },
+      {
+        "source_id": "S048:B006",
+        "position": 10,
+        "block_position": 6
+      },
+      {
+        "source_id": "S048:B011",
+        "position": 10,
+        "block_position": 11
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      },
+      {
+        "source_id": "S053:B010",
+        "position": 15,
+        "block_position": 10
+      },
+      {
+        "source_id": "S053:B013",
+        "position": 15,
+        "block_position": 13
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 898,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B005",
+          "S048:B006",
+          "S053:B010",
+          "S041:B010",
+          "S048:B011",
+          "S053:B013"
+        ],
+        "budget": 900,
+        "used": 898
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 898,
+        "selected_ids": [
+          "S041:B010",
+          "S048:B006",
+          "S048:B011",
+          "S051:B005",
+          "S053:B010",
+          "S053:B013"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S048:B006",
+      "S053:B010"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "A self-directed, independent stance later gives way to pursuit and reconciliation, but the speaker shifts, so continuity is only partial.",
+      "claims": [
+        {
+          "reading": "Earlier, the voice rejects dependence and insists on self-rule.",
+          "support_ids": [
+            "S048:B006",
+            "S048:B011"
+          ],
+          "speaker_role": "defiant first-person speaker"
+        },
+        {
+          "reading": "Later, another voice asks to lower pride and explain feelings in person.",
+          "support_ids": [
+            "S053:B010",
+            "S053:B013"
+          ],
+          "speaker_role": "appealing reconciler"
+        }
+      ],
+      "counterreading": "These may be separate speakers with only loose motif overlap.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 516,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 651
+    },
+    "cost": 0.0009945,
+    "request_id": "req_dfccb33799214ae19897778ce1d11a1e",
+    "response_sha256": "d0fd722e33c00f739261f7eccffa045899acfb4c5e3088e540383c70ece3ff5f",
+    "exposure_ids": [
+      "S041:B010",
+      "S048:B006",
+      "S048:B011",
+      "S051:B005",
+      "S053:B010",
+      "S053:B013"
+    ],
+    "timeline": [
+      {
+        "source_id": "S041:B010",
+        "position": 3,
+        "block_position": 10
+      },
+      {
+        "source_id": "S048:B006",
+        "position": 10,
+        "block_position": 6
+      },
+      {
+        "source_id": "S048:B011",
+        "position": 10,
+        "block_position": 11
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      },
+      {
+        "source_id": "S053:B010",
+        "position": 15,
+        "block_position": 10
+      },
+      {
+        "source_id": "S053:B013",
+        "position": 15,
+        "block_position": 13
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 898,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B005",
+          "S048:B006",
+          "S053:B010",
+          "S041:B010",
+          "S048:B011",
+          "S053:B013"
+        ],
+        "budget": 900,
+        "used": 898
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 898,
+        "selected_ids": [
+          "S041:B010",
+          "S048:B006",
+          "S048:B011",
+          "S051:B005",
+          "S053:B010",
+          "S053:B013"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S048:B006",
+      "S048:B011",
+      "S053:B010",
+      "S053:B013"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 766,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002016,
+    "request_id": "req_011Cg5BXnreMtwiuHFsbcuQy",
+    "response_sha256": "859b3a221cbd5075891096e95715d457d9d31c5f9514acd0e0c349ab30353816",
+    "exposure_ids": [
+      "S039:B001",
+      "S051:B002",
+      "S051:B005",
+      "S051:B008",
+      "S054:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S039:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S051:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      },
+      {
+        "source_id": "S051:B008",
+        "position": 13,
+        "block_position": 8
+      },
+      {
+        "source_id": "S054:B001",
+        "position": 16,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1341,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B005",
+          "S051:B008",
+          "S051:B002"
+        ],
+        "budget": 900,
+        "used": 886
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1341,
+        "selected_ids": [
+          "S039:B001",
+          "S051:B002",
+          "S051:B005",
+          "S051:B008",
+          "S054:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "reading": "The neighbor-watch motif shifts from hidden access to a more explicit social explanation; the later lines keep the same surveillance idea but change who speaks and why.",
+      "claims": [
+        {
+          "reading": "Early, secrecy is framed as a private proposal under delay.",
+          "support_ids": [
+            "S039:B001"
+          ],
+          "speaker_role": "speaker addresses a likely partner"
+        },
+        {
+          "reading": "Later, the motif becomes neighborhood observation and rivalry, with outside voices reacting to the relationship.",
+          "support_ids": [
+            "S051:B008",
+            "S054:B001"
+          ],
+          "speaker_role": "shifted speaker / outside observer"
+        }
+      ],
+      "counterreading": "It could still be repetition of secrecy without a settled new function.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 638,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 780
+    },
+    "cost": 0.0011175,
+    "request_id": "req_88feee806f974b43a3b3388963db441e",
+    "response_sha256": "a1b1a23da231dee32c642bafa27dbbea4055361c3bec99436675c11de3f35b7f",
+    "exposure_ids": [
+      "S039:B001",
+      "S051:B002",
+      "S051:B005",
+      "S051:B008",
+      "S054:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S039:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S051:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      },
+      {
+        "source_id": "S051:B008",
+        "position": 13,
+        "block_position": 8
+      },
+      {
+        "source_id": "S054:B001",
+        "position": 16,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1341,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B005",
+          "S051:B008",
+          "S051:B002"
+        ],
+        "budget": 900,
+        "used": 886
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1341,
+        "selected_ids": [
+          "S039:B001",
+          "S051:B002",
+          "S051:B005",
+          "S051:B008",
+          "S054:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S039:B001",
+      "S051:B008",
+      "S054:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "Strongest counterevidence: S048 presents a speaker observing detached party behavior; S051 presents a speaker claiming intimate history and present capability, creating incompatible positions.",
+      "claims": [
+        {
+          "reading": "Speaker in S048 describes external observation of creative self-presentation at social gathering.",
+          "support_ids": [
+            "S048:B004"
+          ],
+          "speaker_role": "detached observer"
+        },
+        {
+          "reading": "Speaker in S051 asserts personal sexual history and current relational knowledge with addressee.",
+          "support_ids": [
+            "S051:B004",
+            "S051:B008"
+          ],
+          "speaker_role": "intimate participant"
+        }
+      ],
+      "counterreading": "Observer and intimate participant occupy incompatible epistemic positions regarding the same relational scenario.",
+      "continuity": "unproved—whether S048's party scene and S051's relational tension reference the same event or addressee remains unsupported by supplied evidence."
+    },
+    "usage": {
+      "input_tokens": 558,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001808,
+    "request_id": "req_011Cg5BXvhBHhDCoDRbaVbvT",
+    "response_sha256": "66736f1d85fa950f985aacf529280f39baacb66373a7695e2823cbc749797e46",
+    "exposure_ids": [
+      "S042:B009",
+      "S048:B004",
+      "S051:B004",
+      "S051:B008"
+    ],
+    "timeline": [
+      {
+        "source_id": "S042:B009",
+        "position": 4,
+        "block_position": 9
+      },
+      {
+        "source_id": "S048:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S051:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S051:B008",
+        "position": 13,
+        "block_position": 8
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 891,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B004",
+          "S051:B008",
+          "S048:B004",
+          "S042:B009"
+        ],
+        "budget": 900,
+        "used": 891
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 891,
+        "selected_ids": [
+          "S042:B009",
+          "S048:B004",
+          "S051:B004",
+          "S051:B008"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S048:B004",
+      "S051:B004",
+      "S051:B008"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contradiction",
+      "reading": "The album does not support one continuous speaker with one steadily developing position; the addresses shift across blocks and the stance is presented through different local voices and roles.",
+      "claims": [
+        {
+          "reading": "One address is a direct self-branding introduction in a brief opening role.",
+          "support_ids": [
+            "S042:B009"
+          ],
+          "speaker_role": "opening voice"
+        },
+        {
+          "reading": "Later addresses separate a guarded first-person stance from a conversational third-person frame addressing a neighbor figure.",
+          "support_ids": [
+            "S048:B004",
+            "S051:B004",
+            "S051:B008"
+          ],
+          "speaker_role": "alternating local voice"
+        }
+      ],
+      "counterreading": "A loose thematic throughline remains, but speaker unity is not established.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 503,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 654
+    },
+    "cost": 0.00105675,
+    "request_id": "req_20188f1ff609401c932f4e90787e26da",
+    "response_sha256": "5f518c2c9ec29e4d7cc75eec82b67cf4ac1ba72681f18a7ae9d8f3fa8b243336",
+    "exposure_ids": [
+      "S042:B009",
+      "S048:B004",
+      "S051:B004",
+      "S051:B008"
+    ],
+    "timeline": [
+      {
+        "source_id": "S042:B009",
+        "position": 4,
+        "block_position": 9
+      },
+      {
+        "source_id": "S048:B004",
+        "position": 10,
+        "block_position": 4
+      },
+      {
+        "source_id": "S051:B004",
+        "position": 13,
+        "block_position": 4
+      },
+      {
+        "source_id": "S051:B008",
+        "position": 13,
+        "block_position": 8
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 891,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B004",
+          "S051:B008",
+          "S048:B004",
+          "S042:B009"
+        ],
+        "budget": 900,
+        "used": 891
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1,
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 891,
+        "selected_ids": [
+          "S042:B009",
+          "S048:B004",
+          "S051:B004",
+          "S051:B008"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S042:B009",
+      "S048:B004",
+      "S051:B004",
+      "S051:B008"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 624,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001874,
+    "request_id": "req_011Cg5BY3xF9Ju5vTiTdchH8",
+    "response_sha256": "6e20a7ca720710e673bb129dfd0c62ec840c76cfee7a87d72a59839dc06c2992",
+    "exposure_ids": [
+      "S039:B001",
+      "S040:B009",
+      "S048:B011",
+      "S051:B002",
+      "S051:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S039:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S040:B009",
+        "position": 2,
+        "block_position": 9
+      },
+      {
+        "source_id": "S048:B011",
+        "position": 10,
+        "block_position": 11
+      },
+      {
+        "source_id": "S051:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 897,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B005",
+          "S039:B001",
+          "S051:B002",
+          "S040:B009",
+          "S048:B011"
+        ],
+        "budget": 900,
+        "used": 897
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 897,
+        "selected_ids": [
+          "S039:B001",
+          "S040:B009",
+          "S048:B011",
+          "S051:B002",
+          "S051:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The strongest counterevidence is a sequence of shifts in addressee, stance, and implied scene: early pursuit becomes a later call for support, then a dismissal, then a move to secrecy, and finally jealousy about replacement. That makes one continuous, unified developing speaker unproved.",
+      "claims": [
+        {
+          "reading": "An early address pressures one person into a romantic answer.",
+          "support_ids": [
+            "S039:B001"
+          ],
+          "speaker_role": "pursuing speaker"
+        },
+        {
+          "reading": "Later addresses shift from support to farewell, then to concealment and suspicion.",
+          "support_ids": [
+            "S040:B009",
+            "S048:B011",
+            "S051:B002",
+            "S051:B005"
+          ],
+          "speaker_role": "addressing speaker"
+        }
+      ],
+      "counterreading": "A recurring intimate viewpoint remains possible, but not proven.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 512,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 682
+    },
+    "cost": 0.001149,
+    "request_id": "req_8a930ad6369647d1879c0716edcdd8ec",
+    "response_sha256": "e68ba460f5218a575f326fb6fc6723ead36fb5eca0c4de215dfe702849fc4c1f",
+    "exposure_ids": [
+      "S039:B001",
+      "S040:B009",
+      "S048:B011",
+      "S051:B002",
+      "S051:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S039:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S040:B009",
+        "position": 2,
+        "block_position": 9
+      },
+      {
+        "source_id": "S048:B011",
+        "position": 10,
+        "block_position": 11
+      },
+      {
+        "source_id": "S051:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 897,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S051:B005",
+          "S039:B001",
+          "S051:B002",
+          "S040:B009",
+          "S048:B011"
+        ],
+        "budget": 900,
+        "used": 897
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 897,
+        "selected_ids": [
+          "S039:B001",
+          "S040:B009",
+          "S048:B011",
+          "S051:B002",
+          "S051:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S039:B001",
+      "S040:B009",
+      "S048:B011",
+      "S051:B002",
+      "S051:B005"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.002038,
+    "request_id": "req_011Cg5BYCvjSBeTT5AMZBKuW",
+    "response_sha256": "ad6d82063c086c6761db3020d47440497664c5618d6ec9b649c8ec863ceb1d7d",
+    "exposure_ids": [
+      "S039:B001",
+      "S039:B002",
+      "S051:B002",
+      "S051:B005",
+      "S051:B009",
+      "S054:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S039:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S039:B002",
+        "position": 1,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      },
+      {
+        "source_id": "S051:B009",
+        "position": 13,
+        "block_position": 9
+      },
+      {
+        "source_id": "S054:B001",
+        "position": 16,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1292,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S039:B001",
+          "S051:B005",
+          "S051:B002",
+          "S051:B009"
+        ],
+        "budget": 900,
+        "used": 896
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1292,
+        "selected_ids": [
+          "S039:B001",
+          "S039:B002",
+          "S051:B002",
+          "S051:B005",
+          "S051:B009",
+          "S054:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The album does not support one uninterrupted speaker with one settled position; it instead shows a later accusatory turn and repeated address to different women. Earlier, the speaker courts and persuades, while later lines shift into jealousy, complaint, and outside commentary.",
+      "claims": [
+        {
+          "reading": "An early voice makes a midnight proposal to one woman.",
+          "support_ids": [
+            "S039:B001"
+          ],
+          "speaker_role": "local suitor"
+        },
+        {
+          "reading": "A later voice warns another woman about a deceiver and her improved life.",
+          "support_ids": [
+            "S054:B001"
+          ],
+          "speaker_role": "local admonisher"
+        }
+      ],
+      "counterreading": "Later lines could still reuse a similar jealous stance.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 639,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 146,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 785
+    },
+    "cost": 0.00113625,
+    "request_id": "req_936eec1f601f415fa536bde5f0aab996",
+    "response_sha256": "06541eac3e2f0a5ad3997f6033cc4ca4239872dd0fe1b2bc8dc658c02f6ffea3",
+    "exposure_ids": [
+      "S039:B001",
+      "S039:B002",
+      "S051:B002",
+      "S051:B005",
+      "S051:B009",
+      "S054:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S039:B001",
+        "position": 1,
+        "block_position": 1
+      },
+      {
+        "source_id": "S039:B002",
+        "position": 1,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B002",
+        "position": 13,
+        "block_position": 2
+      },
+      {
+        "source_id": "S051:B005",
+        "position": 13,
+        "block_position": 5
+      },
+      {
+        "source_id": "S051:B009",
+        "position": 13,
+        "block_position": 9
+      },
+      {
+        "source_id": "S054:B001",
+        "position": 16,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1292,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S039:B001",
+          "S051:B005",
+          "S051:B002",
+          "S051:B009"
+        ],
+        "budget": 900,
+        "used": 896
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          16
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1292,
+        "selected_ids": [
+          "S039:B001",
+          "S039:B002",
+          "S051:B002",
+          "S051:B005",
+          "S051:B009",
+          "S054:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S039:B001",
+      "S054:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "qualification",
+      "reading": "A motif of servitude and submission shifts from passive acceptance to active resistance, with speaker identity changing from supplicant to collective agent.",
+      "claims": [
+        {
+          "reading": "Initial speaker pleads with a master figure, accepting promised deception and hearing only hollow laughter.",
+          "support_ids": [
+            "S032:B007"
+          ],
+          "speaker_role": "subordinate petitioner"
+        },
+        {
+          "reading": "Later collective voice rejects conformity through submission, choosing death over obedience, and resists external control through unified action.",
+          "support_ids": [
+            "S038:B001",
+            "S038:B002"
+          ],
+          "speaker_role": "unified resisters"
+        }
+      ],
+      "counterreading": "Servitude language persists across sources without clear resolution of whether resistance succeeds or merely articulates defiance.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 553,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 232,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001713,
+    "request_id": "req_011Cg5BWmFNQ28ks3LLhuChM",
+    "response_sha256": "9ca985a16e0a8db8265469fe2a0c70055d74d831cf32a99363620b51b6486963",
+    "exposure_ids": [
+      "S032:B007",
+      "S034:B007",
+      "S035:B013",
+      "S036:B001",
+      "S038:B001",
+      "S038:B002"
+    ],
+    "timeline": [
+      {
+        "source_id": "S032:B007",
+        "position": 2,
+        "block_position": 7
+      },
+      {
+        "source_id": "S034:B007",
+        "position": 4,
+        "block_position": 7
+      },
+      {
+        "source_id": "S035:B013",
+        "position": 5,
+        "block_position": 13
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B002",
+        "position": 8,
+        "block_position": 2
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 889,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S038:B001",
+          "S036:B001",
+          "S032:B007",
+          "S038:B002",
+          "S035:B013",
+          "S034:B007"
+        ],
+        "budget": 900,
+        "used": 889
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 889,
+        "selected_ids": [
+          "S032:B007",
+          "S034:B007",
+          "S035:B013",
+          "S036:B001",
+          "S038:B001",
+          "S038:B002"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S032:B007",
+      "S038:B001",
+      "S038:B002"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The recurring power/obedience motif shifts from direct address and betrayal to collective defiance; continuity is only partial across speakers.",
+      "claims": [
+        {
+          "reading": "A mocked subordinate voice gives way to a broader rebellion stance.",
+          "support_ids": [
+            "S032:B007",
+            "S038:B001"
+          ],
+          "speaker_role": "addressed/collective voice"
+        },
+        {
+          "reading": "Insults and commands reframe weakness as performative, then as resistance.",
+          "support_ids": [
+            "S035:B013",
+            "S036:B001"
+          ],
+          "speaker_role": "accusing speaker"
+        }
+      ],
+      "counterreading": "The motif may simply intensify without stable speaker continuity.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 480,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 615
+    },
+    "cost": 0.0009675,
+    "request_id": "req_6b8cf0f3f65b4d89a7e8908da7e4b8c5",
+    "response_sha256": "60e9f6caa8e1ce35449e62ecd6bbc9399c816ce72dde200211f9890bd30b2f30",
+    "exposure_ids": [
+      "S032:B007",
+      "S034:B007",
+      "S035:B013",
+      "S036:B001",
+      "S038:B001",
+      "S038:B002"
+    ],
+    "timeline": [
+      {
+        "source_id": "S032:B007",
+        "position": 2,
+        "block_position": 7
+      },
+      {
+        "source_id": "S034:B007",
+        "position": 4,
+        "block_position": 7
+      },
+      {
+        "source_id": "S035:B013",
+        "position": 5,
+        "block_position": 13
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B002",
+        "position": 8,
+        "block_position": 2
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 889,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S038:B001",
+          "S036:B001",
+          "S032:B007",
+          "S038:B002",
+          "S035:B013",
+          "S034:B007"
+        ],
+        "budget": 900,
+        "used": 889
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 889,
+        "selected_ids": [
+          "S032:B007",
+          "S034:B007",
+          "S035:B013",
+          "S036:B001",
+          "S038:B001",
+          "S038:B002"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S032:B007",
+      "S038:B001",
+      "S035:B013",
+      "S036:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "Immobility shifts from psychological entrapment to militarized subjugation, then to performative complicity, finally to bodily resistance. Speaker roles change across positions.",
+      "claims": [
+        {
+          "reading": "Stasis initially represents mental confinement where freedom remains imagined rather than enacted.",
+          "support_ids": [
+            "S034:B001"
+          ],
+          "speaker_role": "confined consciousness"
+        },
+        {
+          "reading": "Later, immobility becomes imposed obedience through hierarchical command, where compliance is demanded and death administered.",
+          "support_ids": [
+            "S035:B007"
+          ],
+          "speaker_role": "subordinate addressed by authority"
+        }
+      ],
+      "counterreading": "Motif progresses from passive mental state to active coercion to bodily choice, suggesting escalation rather than mere repetition.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 539,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001789,
+    "request_id": "req_011Cg5BWuo5ZWYZ3yFnv5Q9T",
+    "response_sha256": "9b0157dc6f14200a7380206ac43938a0df69666c157e319e093d8825c8f04f41",
+    "exposure_ids": [
+      "S034:B001",
+      "S035:B004",
+      "S035:B007",
+      "S036:B001",
+      "S038:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S034:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S035:B004",
+        "position": 5,
+        "block_position": 4
+      },
+      {
+        "source_id": "S035:B007",
+        "position": 5,
+        "block_position": 7
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 880,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S035:B004",
+          "S038:B001",
+          "S034:B001",
+          "S035:B007"
+        ],
+        "budget": 900,
+        "used": 880
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 880,
+        "selected_ids": [
+          "S034:B001",
+          "S035:B004",
+          "S035:B007",
+          "S036:B001",
+          "S038:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S034:B001",
+      "S035:B007"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "turn",
+      "reading": "The recurring motif shifts from frozen sameness to active command, so its function changes rather than merely repeating.",
+      "claims": [
+        {
+          "reading": "An early speaker presents stalled time and repeated dreams as a fixed condition.",
+          "support_ids": [
+            "S034:B001"
+          ],
+          "speaker_role": "observer"
+        },
+        {
+          "reading": "Later voices turn the motif into direct coercion and resistance to conformity.",
+          "support_ids": [
+            "S035:B004",
+            "S035:B007",
+            "S038:B001"
+          ],
+          "speaker_role": "commanding voice / collective voice"
+        }
+      ],
+      "counterreading": "The sameness may still be unresolved across different speakers.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 478,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 608
+    },
+    "cost": 0.0009435,
+    "request_id": "req_65a470bbd4374a4ea4c496a004bb9599",
+    "response_sha256": "fbbf0b35b9b170f39c9612ae728845295559cde3d732a0b2cf7459310bcba463",
+    "exposure_ids": [
+      "S034:B001",
+      "S035:B004",
+      "S035:B007",
+      "S036:B001",
+      "S038:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S034:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S035:B004",
+        "position": 5,
+        "block_position": 4
+      },
+      {
+        "source_id": "S035:B007",
+        "position": 5,
+        "block_position": 7
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 880,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S035:B004",
+          "S038:B001",
+          "S034:B001",
+          "S035:B007"
+        ],
+        "budget": 900,
+        "used": 880
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 880,
+        "selected_ids": [
+          "S034:B001",
+          "S035:B004",
+          "S035:B007",
+          "S036:B001",
+          "S038:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S034:B001",
+      "S035:B004",
+      "S035:B007",
+      "S038:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": {
+      "relation": "qualification",
+      "reading": "Domination motif shifts from predatory violence toward submission-resistance framing across album, with speaker perspective changing from aggressor to resistor.",
+      "claims": [
+        {
+          "reading": "Initial speaker embodies violent dominance through physical overpowering and psychological control.",
+          "support_ids": [
+            "S031:B003",
+            "S032:B009"
+          ],
+          "speaker_role": "aggressor/dominator"
+        },
+        {
+          "reading": "Later speaker reframes submission as choice between conformist compliance and defiant refusal, inverting power's moral valence.",
+          "support_ids": [
+            "S038:B001"
+          ],
+          "speaker_role": "resistor/subject"
+        }
+      ],
+      "counterreading": "Domination persists unchanged; only victim perspective rotates while underlying hierarchy remains constant.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 692,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 227,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001827,
+    "request_id": "req_011Cg5BX3SDFCz8ZnjV1Qe31",
+    "response_sha256": "c7ae93320354f9b2b92276b6875a464faad153011768818ec981ceec32f2e2a9",
+    "exposure_ids": [
+      "S031:B003",
+      "S032:B009",
+      "S034:B001",
+      "S035:B013",
+      "S036:B001",
+      "S036:B002",
+      "S036:B005",
+      "S038:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S032:B009",
+        "position": 2,
+        "block_position": 9
+      },
+      {
+        "source_id": "S034:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S035:B013",
+        "position": 5,
+        "block_position": 13
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B002",
+        "position": 6,
+        "block_position": 2
+      },
+      {
+        "source_id": "S036:B005",
+        "position": 6,
+        "block_position": 5
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1323,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S038:B001",
+          "S036:B005",
+          "S034:B001",
+          "S032:B009"
+        ],
+        "budget": 900,
+        "used": 900
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1323,
+        "selected_ids": [
+          "S031:B003",
+          "S032:B009",
+          "S034:B001",
+          "S035:B013",
+          "S036:B001",
+          "S036:B002",
+          "S036:B005",
+          "S038:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [
+      "S031:B003",
+      "S032:B009",
+      "S038:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "qualification",
+      "reading": "An advancing power-and-submission motif shifts from raw aggression into commanded obedience, then into condemnation of the obedient, before broadening into a forced choice between conformity and honesty.",
+      "claims": [
+        {
+          "reading": "The first source presents violent force as self-propelling dominance.",
+          "support_ids": [
+            "S031:B003"
+          ],
+          "speaker_role": "taunting aggressor"
+        },
+        {
+          "reading": "Later sources shift from commands to submit toward scorn for servility and a stark moral choice.",
+          "support_ids": [
+            "S032:B009",
+            "S035:B013",
+            "S038:B001"
+          ],
+          "speaker_role": "commanding voice, then judging voice"
+        }
+      ],
+      "counterreading": "The pattern may simply repeat coercion without a stable new stance.",
+      "continuity": "supported"
+    },
+    "usage": {
+      "input_tokens": 609,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 762
+    },
+    "cost": 0.00114525,
+    "request_id": "req_63082519e76e4fb19e5038cb7562176e",
+    "response_sha256": "46e451724b946f8f04d774ca9f23f6c3762031bc16757adccee86216e813c037",
+    "exposure_ids": [
+      "S031:B003",
+      "S032:B009",
+      "S034:B001",
+      "S035:B013",
+      "S036:B001",
+      "S036:B002",
+      "S036:B005",
+      "S038:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S032:B009",
+        "position": 2,
+        "block_position": 9
+      },
+      {
+        "source_id": "S034:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S035:B013",
+        "position": 5,
+        "block_position": 13
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B002",
+        "position": 6,
+        "block_position": 2
+      },
+      {
+        "source_id": "S036:B005",
+        "position": 6,
+        "block_position": 5
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1323,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S038:B001",
+          "S036:B005",
+          "S034:B001",
+          "S032:B009"
+        ],
+        "budget": 900,
+        "used": 900
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          1
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1323,
+        "selected_ids": [
+          "S031:B003",
+          "S032:B009",
+          "S034:B001",
+          "S035:B013",
+          "S036:B001",
+          "S036:B002",
+          "S036:B005",
+          "S038:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S031:B003",
+      "S032:B009",
+      "S035:B013",
+      "S038:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 526,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001776,
+    "request_id": "req_011Cg5BXA83hcdoGFbvXYx3g",
+    "response_sha256": "e524fdadc8eb1b37e8a80dfd33089de6ee5f4fedc14db99c29752900652aca7b",
+    "exposure_ids": [
+      "S031:B007",
+      "S034:B001",
+      "S035:B001",
+      "S036:B001",
+      "S038:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B007",
+        "position": 1,
+        "block_position": 7
+      },
+      {
+        "source_id": "S034:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S035:B001",
+        "position": 5,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B005",
+        "position": 8,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 894,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S035:B001",
+          "S038:B005",
+          "S034:B001",
+          "S031:B007"
+        ],
+        "budget": 900,
+        "used": 894
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": []
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 894,
+        "selected_ids": [
+          "S031:B007",
+          "S034:B001",
+          "S035:B001",
+          "S036:B001",
+          "S038:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The strongest counterevidence is that the album shifts among separate addressees and local speaker stances, so a single continuous speaker with one developing position is unproved.",
+      "claims": [
+        {
+          "reading": "One passage addresses an enclosed, immobile place; another directly targets fleeing outsiders.",
+          "support_ids": [
+            "S034:B001",
+            "S038:B005"
+          ],
+          "speaker_role": "implicit addressor"
+        },
+        {
+          "reading": "Another passage sounds like a taunting stage-barker, not the same stable narrator.",
+          "support_ids": [
+            "S036:B001"
+          ],
+          "speaker_role": "performative voice"
+        }
+      ],
+      "counterreading": "Some repeated hostility suggests thematic continuity, but not one unified speaker.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 472,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 145,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 617
+    },
+    "cost": 0.0010065,
+    "request_id": "req_4fd6d6686db44e31961ca1fb959684fb",
+    "response_sha256": "727270c5c054946ddaf2d185e6d0a76eea504a75519edc761c949c40f069aad6",
+    "exposure_ids": [
+      "S031:B007",
+      "S034:B001",
+      "S035:B001",
+      "S036:B001",
+      "S038:B005"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B007",
+        "position": 1,
+        "block_position": 7
+      },
+      {
+        "source_id": "S034:B001",
+        "position": 4,
+        "block_position": 1
+      },
+      {
+        "source_id": "S035:B001",
+        "position": 5,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S038:B005",
+        "position": 8,
+        "block_position": 5
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 894,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S035:B001",
+          "S038:B005",
+          "S034:B001",
+          "S031:B007"
+        ],
+        "budget": 900,
+        "used": 894
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": []
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 894,
+        "selected_ids": [
+          "S031:B007",
+          "S034:B001",
+          "S035:B001",
+          "S036:B001",
+          "S038:B005"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S034:B001",
+      "S038:B005",
+      "S036:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 553,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001803,
+    "request_id": "req_011Cg5BXJw895LD9M7EARLxZ",
+    "response_sha256": "4f41f981d3daa39bdbbf974363806d9b598d01e173df19b8c7cf507159bef857",
+    "exposure_ids": [
+      "S031:B003",
+      "S034:B004",
+      "S034:B007",
+      "S035:B007",
+      "S036:B001",
+      "S036:B007"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S034:B004",
+        "position": 4,
+        "block_position": 4
+      },
+      {
+        "source_id": "S034:B007",
+        "position": 4,
+        "block_position": 7
+      },
+      {
+        "source_id": "S035:B007",
+        "position": 5,
+        "block_position": 7
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B007",
+        "position": 6,
+        "block_position": 7
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 894,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S031:B003",
+          "S036:B007",
+          "S034:B004",
+          "S035:B007",
+          "S034:B007"
+        ],
+        "budget": 900,
+        "used": 894
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          8
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 894,
+        "selected_ids": [
+          "S031:B003",
+          "S034:B004",
+          "S034:B007",
+          "S035:B007",
+          "S036:B001",
+          "S036:B007"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The strongest counterevidence is shifting address and stance across adjacent entries: commands to an opponent, then a collective promise, then mockery of a target, plus a money request. That sequence does not support one stable developing speaker.",
+      "claims": [
+        {
+          "reading": "One passage orders an opponent into submission.",
+          "support_ids": [
+            "S035:B007"
+          ],
+          "speaker_role": "commanding aggressor"
+        },
+        {
+          "reading": "A later passage flatly asks for payment and offers a benefit.",
+          "support_ids": [
+            "S036:B007"
+          ],
+          "speaker_role": "coercive requester"
+        }
+      ],
+      "counterreading": "A limited thread of hostility and dominance remains possible.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 492,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 139,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 631
+    },
+    "cost": 0.0009945,
+    "request_id": "req_de34e89321594aa49c3dc5993081ba4e",
+    "response_sha256": "29cb13d749f58f7284c5542a6184dcd94f49657b1c64953b3d7d56b316aed88d",
+    "exposure_ids": [
+      "S031:B003",
+      "S034:B004",
+      "S034:B007",
+      "S035:B007",
+      "S036:B001",
+      "S036:B007"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S034:B004",
+        "position": 4,
+        "block_position": 4
+      },
+      {
+        "source_id": "S034:B007",
+        "position": 4,
+        "block_position": 7
+      },
+      {
+        "source_id": "S035:B007",
+        "position": 5,
+        "block_position": 7
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B007",
+        "position": 6,
+        "block_position": 7
+      }
+    ],
+    "context_budget": 900,
+    "context_used_utf8_bytes": 894,
+    "expanded": false,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S031:B003",
+          "S036:B007",
+          "S034:B004",
+          "S035:B007",
+          "S034:B007"
+        ],
+        "budget": 900,
+        "used": 894
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          8
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": false,
+        "budget": 900,
+        "used": 894,
+        "selected_ids": [
+          "S031:B003",
+          "S034:B004",
+          "S034:B007",
+          "S035:B007",
+          "S036:B001",
+          "S036:B007"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S035:B007",
+      "S036:B007"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "requested_model": "claude-haiku-4-5-20251001",
+    "parsed": null,
+    "usage": {
+      "input_tokens": 711,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 250,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "cost": 0.001961,
+    "request_id": "req_011Cg5BXRJM56QaK15uQemSq",
+    "response_sha256": "3c1b016f992943d7643c33c5237292480bae1581be2ee9e4a36b729ed313fd27",
+    "exposure_ids": [
+      "S031:B003",
+      "S032:B005",
+      "S034:B004",
+      "S034:B007",
+      "S035:B013",
+      "S036:B001",
+      "S036:B002",
+      "S036:B007",
+      "S038:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S032:B005",
+        "position": 2,
+        "block_position": 5
+      },
+      {
+        "source_id": "S034:B004",
+        "position": 4,
+        "block_position": 4
+      },
+      {
+        "source_id": "S034:B007",
+        "position": 4,
+        "block_position": 7
+      },
+      {
+        "source_id": "S035:B013",
+        "position": 5,
+        "block_position": 13
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B002",
+        "position": 6,
+        "block_position": 2
+      },
+      {
+        "source_id": "S036:B007",
+        "position": 6,
+        "block_position": 7
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1339,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S031:B003",
+          "S036:B007",
+          "S034:B004",
+          "S032:B005",
+          "S034:B007"
+        ],
+        "budget": 900,
+        "used": 898
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          8
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1339,
+        "selected_ids": [
+          "S031:B003",
+          "S032:B005",
+          "S034:B004",
+          "S034:B007",
+          "S035:B013",
+          "S036:B001",
+          "S036:B002",
+          "S036:B007",
+          "S038:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "anthropic"
+      }
+    ],
+    "citation_ids": [],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "requested_model": "gpt-5.4-mini",
+    "parsed": {
+      "relation": "contrast",
+      "reading": "The album does not strongly support one continuous speaker; it repeatedly shifts into commands, accusations, and collective defiance.",
+      "claims": [
+        {
+          "reading": "One address issues orders and threat-like commands to a second person.",
+          "support_ids": [
+            "S032:B005"
+          ],
+          "speaker_role": "dominating speaker"
+        },
+        {
+          "reading": "Another address shifts to collective resistance against outside control.",
+          "support_ids": [
+            "S034:B004",
+            "S038:B001"
+          ],
+          "speaker_role": "collective speaker"
+        }
+      ],
+      "counterreading": "Shared aggression could still suggest a thematic throughline, but not a single developing voice.",
+      "continuity": "unproved"
+    },
+    "usage": {
+      "input_tokens": 623,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 751
+    },
+    "cost": 0.00104325,
+    "request_id": "req_7341d1b1984d46c78f0bb4c84b6b7cdb",
+    "response_sha256": "e767d23e845438be4eca2837ff1cc584e95fd1f2c8c514c5e6b83b8c5b509833",
+    "exposure_ids": [
+      "S031:B003",
+      "S032:B005",
+      "S034:B004",
+      "S034:B007",
+      "S035:B013",
+      "S036:B001",
+      "S036:B002",
+      "S036:B007",
+      "S038:B001"
+    ],
+    "timeline": [
+      {
+        "source_id": "S031:B003",
+        "position": 1,
+        "block_position": 3
+      },
+      {
+        "source_id": "S032:B005",
+        "position": 2,
+        "block_position": 5
+      },
+      {
+        "source_id": "S034:B004",
+        "position": 4,
+        "block_position": 4
+      },
+      {
+        "source_id": "S034:B007",
+        "position": 4,
+        "block_position": 7
+      },
+      {
+        "source_id": "S035:B013",
+        "position": 5,
+        "block_position": 13
+      },
+      {
+        "source_id": "S036:B001",
+        "position": 6,
+        "block_position": 1
+      },
+      {
+        "source_id": "S036:B002",
+        "position": 6,
+        "block_position": 2
+      },
+      {
+        "source_id": "S036:B007",
+        "position": 6,
+        "block_position": 7
+      },
+      {
+        "source_id": "S038:B001",
+        "position": 8,
+        "block_position": 1
+      }
+    ],
+    "context_budget": 1400,
+    "context_used_utf8_bytes": 1339,
+    "expanded": true,
+    "trace": [
+      {
+        "node": "retrieve",
+        "selected_ids": [
+          "S036:B001",
+          "S031:B003",
+          "S036:B007",
+          "S034:B004",
+          "S032:B005",
+          "S034:B007"
+        ],
+        "budget": 900,
+        "used": 898
+      },
+      {
+        "node": "check_missing_addresses",
+        "missing_song_positions": [
+          8
+        ]
+      },
+      {
+        "node": "bounded_expand",
+        "expanded": true,
+        "budget": 1400,
+        "used": 1339,
+        "selected_ids": [
+          "S031:B003",
+          "S032:B005",
+          "S034:B004",
+          "S034:B007",
+          "S035:B013",
+          "S036:B001",
+          "S036:B002",
+          "S036:B007",
+          "S038:B001"
+        ]
+      },
+      {
+        "node": "answer",
+        "provider": "openai"
+      }
+    ],
+    "citation_ids": [
+      "S032:B005",
+      "S034:B004",
+      "S038:B001"
+    ],
+    "citations_in_exposure": true,
+    "relation_cards_sent_to_generator": false
+  }
+]

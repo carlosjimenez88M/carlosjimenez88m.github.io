@@ -1,0 +1,84 @@
+{
+  "cutoff": "2026-10-26",
+  "primary_sources_only": true,
+  "lyric_only_prompts_must_exclude_context": true,
+  "contexts": [
+    {
+      "id": "CTX1998",
+      "album_id": "qotsa1998",
+      "url": "https://qotsa.bandcamp.com/album/queens-of-the-stone-age-1998-version",
+      "kind": "edition_metadata",
+      "paraphrase_es": "La edición oficial se identifica como la versión de 1998 y enumera once piezas. Eso fija el programa del disco; no define la personalidad del hablante.",
+      "use": "edition_control_only"
+    },
+    {
+      "id": "CTX2000",
+      "album_id": "rated2000",
+      "url": "https://www.universalmusic.ca/2019/10/11/queens-of-the-stone-ages-four-interscope-studio-albums-reissued-on-180-gram-vinyl/",
+      "kind": "label_reissue_metadata",
+      "paraphrase_es": "Universal fecha el disco en 2000 y separa Ode to Clarissa como bonus internacional de la reedición. La descripción comercial de un éxito no es anotación temática.",
+      "use": "chronology_and_edition_only"
+    },
+    {
+      "id": "CTX2002",
+      "album_id": "deaf2002",
+      "url": "https://www.universalmusic.ca/2019/10/11/queens-of-the-stone-ages-four-interscope-studio-albums-reissued-on-180-gram-vinyl/",
+      "kind": "label_reissue_metadata",
+      "paraphrase_es": "Universal fecha Songs for the Deaf en 2002 y confirma la participación de Dave Grohl como baterista invitado; no atribuye una voz narrativa única a todo el disco.",
+      "use": "chronology_and_recording_only"
+    },
+    {
+      "id": "CTX2005",
+      "album_id": "lullabies2005",
+      "url": "https://www.universalmusic.it/popular-music/album/lullabies-to-paralyze_30022711428/",
+      "kind": "label_song_credits",
+      "paraphrase_es": "La ficha del sello atribuye voces a Mark Lanegan en This Lullaby y registra varias voces en otras canciones. El catálogo no equivale a un único narrador autobiográfico.",
+      "use": "recording_credit_control_not_narrator_assignment"
+    },
+    {
+      "id": "CTX2007",
+      "album_id": "era2007",
+      "url": "https://www.universalmusic.ca/2019/10/11/queens-of-the-stone-ages-four-interscope-studio-albums-reissued-on-180-gram-vinyl/",
+      "kind": "label_reissue_description",
+      "paraphrase_es": "Universal destaca en Era Vulgaris texturas acústicas y electrónicas y las colaboraciones de Julian Casablancas y Mark Lanegan. Es contexto de producción, no evidencia de una evolución psicológica.",
+      "use": "external_context_arm_only"
+    },
+    {
+      "id": "CTX2013",
+      "album_id": "clockwork2013",
+      "url": "https://qotsa.bandcamp.com/album/like-clockwork",
+      "kind": "artist_statement_and_release_metadata",
+      "paraphrase_es": "La ficha oficial presenta el álbum como documentación sonora de un año agitado y atribuye la producción a Homme y QOTSA. Ese marco puede orientar al lector hacia una crisis; se reserva para el brazo contextual.",
+      "use": "external_context_arm_only"
+    },
+    {
+      "id": "CTX2017",
+      "album_id": "villains2017",
+      "url": "https://qotsa.bandcamp.com/album/villains",
+      "kind": "artist_statement",
+      "paraphrase_es": "Homme distingue la versión propia, la ajena y lo sucedido; relaciona el título con antagonistas y con dejar ir. Es una declaración de encuadre, no una resolución comprobada de cada letra.",
+      "use": "external_context_arm_only"
+    },
+    {
+      "id": "CTX2023",
+      "album_id": "roman2023",
+      "url": "https://qotsa.bandcamp.com/album/in-times-new-roman",
+      "kind": "official_promotional_description",
+      "paraphrase_es": "La presentación oficial combina aspereza, refinamiento y una metáfora de renacimiento. Es lenguaje promocional: no se convierte en etiqueta previa de madurez del corpus.",
+      "use": "external_context_arm_only"
+    },
+    {
+      "id": "CTX2026FUTURE",
+      "album_id": null,
+      "url": "https://qotsa.bandcamp.com/album/perfecth",
+      "kind": "future_release_boundary",
+      "paraphrase_es": "El noveno álbum figura con fecha 30 de octubre de 2026. Se excluye del corpus de ocho discos al corte del día 26. La descripción amorosa promocional y los adelantos ya expuestos impiden afirmar ceguera completa sobre esa futura prueba.",
+      "corroboration": [
+        "https://qotsa.com/",
+        "https://qotsa.lnk.to/perfecth",
+        "https://store.qotsa.com/"
+      ],
+      "use": "exclusion_and_future_exposure_log_only"
+    }
+  ]
+}

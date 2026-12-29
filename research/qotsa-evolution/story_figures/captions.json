@@ -1,0 +1,52 @@
+[
+  {
+    "file": "story-album-map.svg",
+    "title": "Un recorrido temático por ocho discos",
+    "caption_es": "Cada casilla: letras donde el lector seleccionó la categoría / respuestas válidas del disco. Se pidieron hasta tres temas por letra; se conservan seis lecturas OpenAI con cuatro. Son selecciones, no un inventario exhaustivo: no seleccionar no demuestra ausencia. Los tres focos mostrados por disco son una selección editorial posterior, no tópicos automáticos. Filas con separación igual en orden de publicación, sin representar años intermedios. Consecuencias es un rasgo discursivo sin ese cupo."
+  },
+  {
+    "file": "story-adjacent-shifts.svg",
+    "title": "Cambios entre los siete pares de álbumes",
+    "caption_es": "Δ = proporción de selecciones del disco posterior menos proporción del anterior. A y B son lectores separados; se muestran tres contrastes escogidos por transición después del análisis. Se pidieron hasta tres temas por letra; se conservan seis lecturas OpenAI con cuatro. Son selecciones, no un inventario exhaustivo: no seleccionar no demuestra ausencia. Son direcciones de anotación, no diferencias significativas ni cambios de los mismos personajes o canciones, ni efectos causales del año."
+  },
+  {
+    "file": "story-control-over-time.svg",
+    "title": "El control vuelve, pero no ocupa siempre el mismo lugar",
+    "caption_es": "Un punto por álbum y lector; etiqueta / denominador junto al punto. Los tramos verticales unen las dos lecturas de un mismo disco: no son intervalos de confianza. No se trazan valores entre años sin lanzamiento. Se pidieron hasta tres temas por letra; se conservan seis lecturas OpenAI con cuatro. Son selecciones, no un inventario exhaustivo: no seleccionar no demuestra ausencia. El conteo no determina si cada aparición celebra, objeta o teme ese asunto."
+  },
+  {
+    "file": "story-identity-over-time.svg",
+    "title": "La identidad destaca en Era Vulgaris y …Like Clockwork",
+    "caption_es": "Un punto por álbum y lector; etiqueta / denominador junto al punto. Los tramos verticales unen las dos lecturas de un mismo disco: no son intervalos de confianza. No se trazan valores entre años sin lanzamiento. Se pidieron hasta tres temas por letra; se conservan seis lecturas OpenAI con cuatro. Son selecciones, no un inventario exhaustivo: no seleccionar no demuestra ausencia. El conteo no determina si cada aparición celebra, objeta o teme ese asunto."
+  },
+  {
+    "file": "story-consequences-over-time.svg",
+    "title": "¿Cuándo entra en escena el coste de una acción?",
+    "caption_es": "Un punto por álbum y lector; etiqueta / denominador junto al punto. Los tramos verticales unen las dos lecturas de un mismo disco: no son intervalos de confianza. No se trazan valores entre años sin lanzamiento. Este rasgo no tiene el cupo pedido para etiquetas temáticas. No distingue por sí mismo una amenaza de un cuidado ni una consecuencia imaginada de una consumada."
+  },
+  {
+    "file": "story-finitude-loss.svg",
+    "title": "Finitud y pérdida a través de los lanzamientos",
+    "caption_es": "Misma escala de proporciones de selección en ambos paneles, con cuentas y lectores separados. Se pidieron hasta tres temas por letra; se conservan seis lecturas OpenAI con cuatro. Son selecciones, no un inventario exhaustivo: no seleccionar no demuestra ausencia. En 2023 la selección de finitud no alcanza su máximo; pérdida aumenta frente a 2017. No se identifica una madurez creciente. Carnavoyeur importa por cómo trata la finitud, aunque esa categoría no alcance un máximo por álbum."
+  },
+  {
+    "file": "story-paired-mechanisms.svg",
+    "title": "Tres pares de canciones y sus mecanismos",
+    "caption_es": "Los recuadros presentan paráfrasis editoriales y sus IDs de línea; 1 y 2 indican su orden en cada canción. Los embeddings proponen los pares; no acreditan el contraste interpretativo. Son lecturas seleccionadas después de la recuperación y no estiman una tendencia de todo el catálogo. No se identifica un personaje o pareja continua entre discos ni una biografía. Una promesa, un permiso o un deseo no demuestran que su resultado ocurra."
+  },
+  {
+    "file": "story-embedding-bridges.svg",
+    "title": "Siete encuentros sugeridos por las representaciones",
+    "caption_es": "Pares ordenados después del análisis por media de rangos recíprocos simétricos. small/large: OpenAI text-embedding-3-small/large; e5: multilingual-e5-large-instruct. 1 ↔ 2: primer vecino desde la canción izquierda y segundo en la dirección inversa, dentro del otro disco. Se comparan rangos, no cosenos de escalas distintas. Siempre existe un vecino más cercano, incluso sin relación literaria convincente: los encuentros proponen una lectura, no continuidad de historia, voz o personaje."
+  },
+  {
+    "file": "story-two-refuges.svg",
+    "title": "Fortress y Hideaway: amparo, captura y condiciones",
+    "caption_es": "Lectura interpretativa de actos de habla y condiciones: no demuestra cumplimiento, consentimiento ni biografía. Los colores identifican canciones; no califican su valor moral. Las flechas señalan a quién se dirige el acto de habla, no una acción cumplida. Las paráfrasis y sus IDs pertenecen a pasajes de dos canciones del mismo disco; no resumen todas sus relaciones."
+  },
+  {
+    "file": "story-opening-promise.svg",
+    "title": "De la distancia geográfica a la confianza dañada",
+    "caption_es": "En una canción la geografía separa y se promete permanencia; en la otra se desconfía del otro y se rechaza oír amor. Son paráfrasis con IDs, no una pareja continua ni una promesa cumplida. El primer vecino se calcula dentro del álbum opuesto: OpenAI small, large y E5; no dentro del catálogo entero."
+  }
+]

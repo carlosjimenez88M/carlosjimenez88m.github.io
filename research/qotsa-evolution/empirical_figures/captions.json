@@ -1,0 +1,52 @@
+[
+  {
+    "file": "catalogue-umap.svg",
+    "title": "Atlas semántico por fecha",
+    "caption_es": "UMAP es una proyección exploratoria, no una escala de maduración. T(5) mide conservación local; la coincidencia k10 compara vecinos proyectados y originales. Un mapa vistoso puede perder vecindades. Paneles ajustados por separado: ni sus ejes ni sus distancias entre islas son comparables entre encoders."
+  },
+  {
+    "file": "catalogue-pca-distances.svg",
+    "title": "Varianza y distancia entre álbumes",
+    "caption_es": "Cada canción tiene peso uno; los centroides de álbum se calculan en el espacio original y luego se normalizan. La diagonal de las matrices es cero y cada panel tiene escala propia. La fracción de varianza retenida por PCA 3D es limitada: una trayectoria en esos tres ejes ilustra una parte pequeña del repertorio, no una prueba de progreso."
+  },
+  {
+    "file": "catalogue-dispersion.svg",
+    "title": "Dispersión semántica y varianza por álbum",
+    "caption_es": "Arriba, distancia media al centroide unitario; barras: percentiles 2,5–97,5 de 500 remuestreos, sensibilidad a la composición del álbum. Abajo, suma de varianzas de todas las dimensiones (traza muestral). Las magnitudes de encoders distintos no están calibradas; las líneas unen lanzamientos reales. El control posterior de longitud atenúa la asociación temporal: no atribuir el patrón solo a madurez o concentración temática."
+  },
+  {
+    "file": "catalogue-bertopic.svg",
+    "title": "Tópicos por álbum con cobertura explícita",
+    "caption_es": "BERTopic se ajusta globalmente sin títulos, años ni biografía. El grupo −1 conserva canciones no asignadas; no significa ambivalencia. Los IDs son locales a cada encoder: T0 de small no equivale a T0 de large. Palabras como vocalizaciones pueden distinguir registro y repetición más que asunto. Las siluetas originales cercanas a cero exigen leer ejemplos antes de asignar nombres interpretativos."
+  },
+  {
+    "file": "catalogue-reader-themes.svg",
+    "title": "Temas interpretados por proveedor",
+    "caption_es": "Porcentaje de canciones con cada tema entre respuestas parseables de cada álbum y lector. Una canción puede tener varios temas: cada fila no suma 100 %. Se cuentan etiquetas permitidas con al menos una referencia expuesta; dirección válida no prueba apoyo semántico. No seleccionar un tema no demuestra su ausencia. El contraste entre proveedores se conserva, sin convertir el consenso en verdad."
+  },
+  {
+    "file": "catalogue-arcs-discourse.svg",
+    "title": "Arcos y rasgos discursivos",
+    "caption_es": "Izquierda: proporción por mecanismo entre campos de arco válidos. Derecha: positivos / booleanos válidos en cada rasgo. OpenAI etiqueta matiz o límite en 49 canciones; Anthropic en 6: el sesgo entre lectores es parte del resultado. Se verifica vocabulario y referencias, no verdad literaria. Deseos, promesas, condiciones y cambios realizados son distintos; una persona mencionada no acredita una contravoz."
+  },
+  {
+    "file": "catalogue-case-arcs.svg",
+    "title": "Cronogramas de seis canciones",
+    "caption_es": "Los recuadros son paráfrasis originales y las referencias L remiten a líneas del corpus privado de cada canción. Las conexiones punteadas conservan orden de exposición, sin afirmar causalidad. La selección es intencional, no una muestra para estimar prevalencia. Una promesa o aceptación verbal puede ocurrir en el texto aunque el desenlace externo permanezca abierto."
+  },
+  {
+    "file": "catalogue-encoder-agreement.svg",
+    "title": "Acuerdo geométrico y estabilidad de tópicos",
+    "caption_es": "RSA compara el triángulo de las matrices de disimilitud; CKA compara matrices centradas y aquí usa un estimador sesgado; top 5 mide intersección de cinco vecinos por canción. Son acuerdos de estructura, no exactitud literaria. Los pares no son observaciones independientes. La grilla inferior demuestra que el número de tópicos cambia: no elegir una partición porque produzca la historia editorial deseada."
+  },
+  {
+    "file": "catalogue-source-repetition.svg",
+    "title": "Sensibilidad a repetición, transcripción y longitud",
+    "caption_es": "Arriba: mismo encoder/dimensión, cambian líneas repetidas o fuente (86 alternativas, dos principales conservadas). Abajo izquierda: diagnóstico posterior con ventanas contiguas de 50 palabras por canción, tres semillas; no iguala tokens ni conserva el arco completo. Abajo derecha: 12 casos seleccionados por >35 % más tokens; verde/ocre/naranja indican sensibilidad editorial baja/media/contextual. Dos alojamientos no equivalen a verificación independiente."
+  },
+  {
+    "file": "catalogue-rag-workflow.svg",
+    "title": "Workflow ejecutado y exposición de evidencia",
+    "caption_es": "Anclajes seleccionados por revisión editorial, no etiquetas de exactitud. Mismos textos para ambos lectores en cada tarea/política: 12 respuestas no son 12 recuperaciones independientes. Los brazos de texto completo incluyen más material; ordenado y permutado sí conservan la misma evidencia. Citas con dirección válida no prueban apoyo semántico. El contexto externo permanece en su brazo propio."
+  }
+]

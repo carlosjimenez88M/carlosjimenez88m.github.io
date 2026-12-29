@@ -1,0 +1,133 @@
+{
+  "schema": "qotsa-uncapped-subtopic-rubric-1",
+  "phase": "Exploratory secondary protocol, defined after corpus exploration and before this dedicated full-corpus reading. Not held-out confirmation.",
+  "instruction": "Read the entire supplied lyric, including short and repeated lines. Return only the required JSON: exactly six subtopic rows in the supplied order, evaluating each independently. There is NO maximum number of present subtopics: all six, some or none may be present. Do not choose only the most salient topics. Artist, titles, release dates, biography and source filenames are withheld; recognizable lyrics do not authorize remembered context. Apply only the operational definitions, including explicit negations or contested relations when the definition allows them. Present means the defined relation has identifiable textual support, not that its proposed outcome is fulfilled or that the author endorses it. Ambiguous means relevant supplied lines leave the defining relation or attribution genuinely unresolved. Absent means no supplied passage supports the defined relation after reading the whole lyric; a single keyword or a related emotion is insufficient. For present or ambiguous, copy two to four actual supplied opaque line IDs as evidence when possible, with at least one. For absent, evidence must be empty and mechanism must be none; development must be unclear. Counterevidence may contain zero to two supplied IDs that qualify the proposed reading or document a near miss. Do not use counterevidence merely to repeat the same support. Choose one mechanism allowed for that specific subtopic; ambiguous uses unclear. Development concerns that subtopic WITHIN THIS LYRIC, not a comparison between songs or a claim of personal maturity. Distinguish wanting, promising, prescribing, imagining, reporting and accomplishing. A reported change is a change asserted by the text, not a verified biography. A revaluation requires the same recurring object, condition or image under different valuations or roles. For reported_change or revaluation, evidence must support both sides; ordinarily cite at least two different lines in source order. Do not infer another independent voice merely from the word you, a question or a pronoun change. Keep speaker, addressee, singer and writer distinct. Do not output lyric wording, paraphrases, summaries, explanations, confidence scores or additional keys. Every citation must be copied from the supplied lyric, never from a remembered source or from this schema.",
+  "status_values": ["absent", "ambiguous", "present"],
+  "development_values": ["kept", "attempted", "reported_change", "revaluation", "unclear"],
+  "development_definitions": {
+    "kept": "The subtopic relation or position is sustained, repeated or juxtaposed without a supported relevant change. This does not mean an absence of emotion, action or literary value.",
+    "attempted": "A relevant change is sought, offered, prescribed, imagined, conditional or attempted, but its outcome is not established. An attempted remedy can fail; the desired outcome is not silently completed.",
+    "reported_change": "The lyric explicitly reports a change in a relevant represented state or action, with before/after or event support. A claim of change, including a metaphorical report, is not external verification or an accomplished wish inferred by the reader.",
+    "revaluation": "A recurring object, condition or image acquires a different valuation or relational role within the lyric, supported at distinct points. A new word, changed intensity or different object alone is insufficient.",
+    "unclear": "The evidence cannot establish one of these developments, attribution is unresolved, distinct incompatible developments coexist, or the subtopic is absent/ambiguous. Do not manufacture a completed arc."
+  },
+  "subtopics": [
+    {
+      "id": "ST01",
+      "label_es": "Posesión y retención del vínculo",
+      "definition": "An explicit relation about keeping an addressee for oneself, securing exclusive belonging, controlling whether they stay or leave, or forcing their recognition or attention. The relation can be asserted, sought, contested or explicitly denied; presence does not mean endorsement of possession.",
+      "inclusion": [
+        "Claimed exclusivity, ownership, enforced belonging or power over an addressee's departure.",
+        "An explicit attempt to compel recognition or attention from a desired person.",
+        "An explicit acknowledgment that one cannot or should not retain or possess the other."
+      ],
+      "exclusion": [
+        "Desire, sexual attraction, longing or the word you without a relation of retention, exclusivity or compulsion.",
+        "Control over an unrelated object or a general claim of personal power with no relational target.",
+        "An invitation alone, unless it asserts exclusive belonging or restricts a person's options."
+      ],
+      "mechanisms": ["claiming_exclusivity", "limiting_exit_or_belonging", "compelling_recognition", "recognizing_nonpossession", "mixed", "unclear", "none"]
+    },
+    {
+      "id": "ST02",
+      "label_es": "Amparo y protección ofrecidos",
+      "definition": "A speaker or represented role offers, promises or claims to provide another with shelter, safety, protection or interposition against an identifiable vulnerability or threat. The offer may be conditional, unsuccessful, coercive or attached to debt; presence does not establish benevolence or an actual rescue.",
+      "inclusion": [
+        "Making oneself or a place available as refuge against vulnerability or danger.",
+        "Offering to face or delay a threat so another can escape, including a conditional or costly offer.",
+        "A protective claim whose terms reveal capture, debt or domination."
+      ],
+      "exclusion": [
+        "A speaker merely requesting help, affection, company or rescue for themselves.",
+        "A love declaration, invitation or companionship without a protective relation to vulnerability or danger.",
+        "A safe place or protection inferred from biography rather than supplied text."
+      ],
+      "mechanisms": ["available_refuge", "protective_interposition", "guidance_toward_safety", "protection_with_debt_or_capture", "mixed", "unclear", "none"]
+    },
+    {
+      "id": "ST03",
+      "label_es": "Rastros del vínculo: conservar, borrar o revivir",
+      "definition": "A named material or sensory trace of a relationship is kept, replayed, discarded, erased, heard, smelled, seen or otherwise used to evoke or resist a person's presence. The trace must be identifiable as a carrier of presence or memory, such as a photograph, song, letter, voice, scent or mark left on a body.",
+      "inclusion": [
+        "Replaying a song or hearing a voice as a way of sustaining or encountering an absent person's presence.",
+        "Keeping, discarding or erasing a photograph, letter, perfume or bodily trace connected to a relationship.",
+        "An unwanted return of a person through an explicitly named sensory or material carrier."
+      ],
+      "exclusion": [
+        "Absence, grief, memory, longing or having someone in mind without an identifiable sensory/material carrier.",
+        "A generic ocean, road, light or bodily image that does not function as a trace of a relationship.",
+        "A named object that appears without any relation to retaining, removing or evoking a person's presence."
+      ],
+      "mechanisms": ["keeping_or_replaying", "erasing_or_discarding", "unwanted_return_or_intrusion", "mixed", "unclear", "none"]
+    },
+    {
+      "id": "ST04",
+      "label_es": "Credibilidad, secreto y promesa",
+      "definition": "The reliability, concealment or commitment of an utterance matters to a represented relation: a truth or lie is requested or disputed, secrecy or silence is required, a promise is offered or fails, or someone's declaration loses credibility. This concerns what can be believed or trusted, not knowledge uncertainty in general.",
+      "inclusion": [
+        "An explicit truth/lie relation, performed or requested deception, contested appearance or accusation of untrustworthiness.",
+        "An identifiable demand to keep a secret, conceal information or remain silent.",
+        "A relational commitment or assurance, including a failed promise; a future statement counts only when functioning as a commitment."
+      ],
+      "exclusion": [
+        "A generic question, uncertainty, the words know or believe, or an unfulfilled wish without reliability or commitment at stake.",
+        "Mere future tense, prediction, metaphor or an addressee's absence without an assurance or trust relation.",
+        "Interpreting a lyric as deceptive only because an external biography contradicts it."
+      ],
+      "mechanisms": ["assuring_or_promising", "secrecy_or_enforced_silence", "soliciting_or_performing_deception", "accusing_or_withdrawing_trust", "questioning_truth_or_appearance", "mixed", "unclear", "none"]
+    },
+    {
+      "id": "ST05",
+      "label_es": "El yo y el éxito como intercambio o precio",
+      "definition": "Identity, recognition, a person's value or the pursuit of success is explicitly organized through sale, price, ownership, debt, labor, transaction or a named cost of advancement. The relation may be satirical, accepted, resisted or revised; it does not establish the author's actual employment or sale of self.",
+      "inclusion": [
+        "Selling, counterfeiting, pricing or treating the self or another person's identity as merchandise.",
+        "Advancement, work or reward linked to surrender, exploitation, debt or an explicit cost borne by a person.",
+        "A refusal or revaluation of such a transaction, with the exchange relation still identifiable."
+      ],
+      "exclusion": [
+        "Gold, wealth, value, a job or a possession mentioned without a relation to identity, recognition, advancement or human exchange.",
+        "A metaphor of preciousness used solely to praise a beloved person.",
+        "A cost or power relation inferred without exchange, price, labor, debt or transaction support."
+      ],
+      "mechanisms": ["self_as_merchandise", "success_for_submission", "labor_or_transactional_exploitation", "refusing_or_repricing_exchange", "mixed", "unclear", "none"]
+    },
+    {
+      "id": "ST06",
+      "label_es": "Remedio e intervención sobre el estado interno",
+      "definition": "An identifiable remedy or intervention is sought, prescribed, promised, performed, questioned or rejected to alter an internal state: pain, feeling, thought, memory, agitation, impairment or distress. The intervention can be chemical, bodily, ritual or explicitly metaphorical; it need not be effective or clinically literal.",
+      "inclusion": [
+        "A dose, pill, prescription or other intervention linked to a proposed or represented alteration of an internal state.",
+        "Explicit healing, repair or a metaphorical intervention, such as suturing, linked to changing distress or experience.",
+        "Seeking, doubting or rejecting a named intervention, or reporting its failure or side effects."
+      ],
+      "exclusion": [
+        "Being sick, hurt, sad or intoxicated without an identifiable intervention linked to changing the state.",
+        "A substance inventory, chemical image or consumption alone without a therapeutic or state-altering relation established by the text.",
+        "Physical damage or a cutting image alone; do not invent treatment, diagnosis, abstinence or recovery."
+      ],
+      "mechanisms": ["prescribed_alteration", "self_directed_alteration", "healing_or_metaphorical_repair", "rejected_failed_or_costly_remedy", "mixed", "unclear", "none"]
+    }
+  ],
+  "required_shape": {
+    "subtopics": [
+      {"id": "ST01", "status": "one status_values item", "evidence": [], "counterevidence": [], "mechanism": "one ST01 mechanisms item", "development": "one development_values item"},
+      {"id": "ST02", "status": "one status_values item", "evidence": [], "counterevidence": [], "mechanism": "one ST02 mechanisms item", "development": "one development_values item"},
+      {"id": "ST03", "status": "one status_values item", "evidence": [], "counterevidence": [], "mechanism": "one ST03 mechanisms item", "development": "one development_values item"},
+      {"id": "ST04", "status": "one status_values item", "evidence": [], "counterevidence": [], "mechanism": "one ST04 mechanisms item", "development": "one development_values item"},
+      {"id": "ST05", "status": "one status_values item", "evidence": [], "counterevidence": [], "mechanism": "one ST05 mechanisms item", "development": "one development_values item"},
+      {"id": "ST06", "status": "one status_values item", "evidence": [], "counterevidence": [], "mechanism": "one ST06 mechanisms item", "development": "one development_values item"}
+    ]
+  },
+  "rules": [
+    "Evaluate every subtopic independently on every supplied lyric. Do not enforce a topic quota, ranking or sum-to-one constraint.",
+    "Return six rows exactly once and in ST01 through ST06 order, including explicit absences.",
+    "Present and ambiguous require actual supplied evidence IDs. Absent uses evidence=[], mechanism=none, development=unclear; optional counterevidence may identify a near miss.",
+    "Status indicates textual support for the operational relation. It does not indicate positive sentiment, endorsement, fulfillment, quality or maturity.",
+    "Keep mechanism specific to that subtopic. Mechanism=mixed is allowed for distinct functions with supporting evidence; ambiguous uses mechanism=unclear.",
+    "Development describes a within-lyric relation. Do not infer an arc from proximity, repetition, a promising ending or a familiar biography.",
+    "For reported_change or revaluation, cite the relevant initial and later passages in supplied order. A proposed outcome is not a completed external event.",
+    "Do not infer semantic absence from silence in an earlier annotation or from another subtopic being present.",
+    "Only enum labels and supplied IDs belong in the response. Schema strings describe types and must not be copied as literal field values."
+  ]
+}

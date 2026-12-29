@@ -1,0 +1,37 @@
+{
+  "schema": "qotsa-new-subtopic-visual-20261029-v1",
+  "source_sha256": "48f3047294a7a6b0612b20cf8b2972c48f3837f04d92f0fca123ae37e31f2c67",
+  "semantic_audit_sha256": "ecf5fb717a5594a5ed4784368227b6ef8d0275eb5a27f8e275f240877ccdd0f7",
+  "n_songs": 88,
+  "n_readers": 2,
+  "n_subtopics": 6,
+  "band": "intersection_to_union_of_present_song_sets_not_confidence_interval",
+  "ambiguous": "not_counted_as_present",
+  "inference": "descriptive_exploratory_not_population_or_maturity_inference",
+  "figures": [
+    {
+      "file": "revision-subtopics-by-album.svg",
+      "title_es": "Qué cambia entre discos y qué depende del lector",
+      "caption_es": "Censo exploratorio de 88 letras en seis relaciones, sin cuota competitiva de etiquetas. Cada barra va desde las canciones marcadas presentes por ambos lectores hasta las marcadas por al menos uno. Los símbolos son los recuentos de cada lector; las cifras son intersección–unión/N. La banda describe desacuerdo observado: no es intervalo de confianza, probabilidad de verdad ni error de muestreo. No incluye las marcas ambiguas como presentes. Los años corresponden a publicación; no se interpolan años sin disco. El acuerdo puede compartir errores: la auditoría posterior de ST06 no confirmó su incremento de 2017 a 2023.",
+      "mobile": false
+    },
+    {
+      "file": "revision-subtopics-by-album-mobile.svg",
+      "title_es": "Qué cambia entre discos y qué depende del lector",
+      "caption_es": "Censo exploratorio de 88 letras en seis relaciones, sin cuota competitiva de etiquetas. Cada barra va desde las canciones marcadas presentes por ambos lectores hasta las marcadas por al menos uno. Los símbolos son los recuentos de cada lector; las cifras son intersección–unión/N. La banda describe desacuerdo observado: no es intervalo de confianza, probabilidad de verdad ni error de muestreo. No incluye las marcas ambiguas como presentes. Los años corresponden a publicación; no se interpolan años sin disco. El acuerdo puede compartir errores: la auditoría posterior de ST06 no confirmó su incremento de 2017 a 2023.",
+      "mobile": true
+    }
+  ],
+  "layout_checks": [
+    {
+      "figure": "revision-subtopics-by-album.svg",
+      "text_objects_checked": 140,
+      "overflow": 0
+    },
+    {
+      "figure": "revision-subtopics-by-album-mobile.svg",
+      "text_objects_checked": 140,
+      "overflow": 0
+    }
+  ]
+}

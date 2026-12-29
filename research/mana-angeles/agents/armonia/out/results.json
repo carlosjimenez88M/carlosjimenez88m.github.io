@@ -1,0 +1,2443 @@
+{
+ "keys": {
+  "Perro": [
+   [
+    "E maj",
+    0.88
+   ],
+   [
+    "B maj",
+    0.788
+   ],
+   [
+    "Ab min",
+    0.557
+   ],
+   [
+    "A maj",
+    0.449
+   ]
+  ],
+  "Selva": [
+   [
+    "B min",
+    0.855
+   ],
+   [
+    "B maj",
+    0.617
+   ],
+   [
+    "E maj",
+    0.566
+   ],
+   [
+    "A maj",
+    0.532
+   ]
+  ],
+  "Hundido": [
+   [
+    "E maj",
+    0.902
+   ],
+   [
+    "A maj",
+    0.784
+   ],
+   [
+    "C# min",
+    0.567
+   ],
+   [
+    "F# min",
+    0.512
+   ]
+  ],
+  "Reloj": [
+   [
+    "E maj",
+    0.947
+   ],
+   [
+    "B maj",
+    0.745
+   ],
+   [
+    "Ab min",
+    0.71
+   ],
+   [
+    "C# min",
+    0.672
+   ]
+  ],
+  "Dejame": [
+   [
+    "A min",
+    0.801
+   ],
+   [
+    "A maj",
+    0.65
+   ],
+   [
+    "D maj",
+    0.405
+   ],
+   [
+    "C maj",
+    0.319
+   ]
+  ]
+ },
+ "agreement": {
+  "Perro": {
+   "n_beats": 711,
+   "full_label": 0.52,
+   "root_only": 0.623,
+   "full_label_A_smoothed5": 0.577,
+   "chance_full_circshift": 0.173
+  },
+  "Selva": {
+   "n_beats": 577,
+   "full_label": 0.508,
+   "root_only": 0.666,
+   "full_label_A_smoothed5": 0.537,
+   "chance_full_circshift": 0.171
+  },
+  "Hundido": {
+   "n_beats": 772,
+   "full_label": 0.724,
+   "root_only": 0.791,
+   "full_label_A_smoothed5": 0.788,
+   "chance_full_circshift": 0.208
+  },
+  "Reloj": {
+   "n_beats": 703,
+   "full_label": 0.613,
+   "root_only": 0.642,
+   "full_label_A_smoothed5": 0.747,
+   "chance_full_circshift": 0.169
+  },
+  "Dejame": {
+   "n_beats": 494,
+   "full_label": 0.472,
+   "root_only": 0.579,
+   "full_label_A_smoothed5": 0.636,
+   "chance_full_circshift": 0.204
+  }
+ },
+ "songs": {
+  "Perro": {
+   "tonic_readings": {
+    "E maj": {
+     "top_degrees": [
+      [
+       "V7",
+       0.343
+      ],
+      [
+       "I7",
+       0.239
+      ],
+      [
+       "IV7",
+       0.143
+      ],
+      [
+       "VI7",
+       0.091
+      ],
+      [
+       "I",
+       0.058
+      ],
+      [
+       "II7",
+       0.034
+      ],
+      [
+       "IV",
+       0.028
+      ],
+      [
+       "bVII7",
+       0.023
+      ]
+     ],
+     "function_share": {
+      "D": 0.343,
+      "T": 0.321,
+      "S": 0.172,
+      "O": 0.159,
+      "Mod": 0.006
+     }
+    },
+    "B maj": {
+     "top_degrees": [
+      [
+       "I7",
+       0.343
+      ],
+      [
+       "IV7",
+       0.239
+      ],
+      [
+       "bVII7",
+       0.143
+      ],
+      [
+       "II7",
+       0.091
+      ],
+      [
+       "IV",
+       0.058
+      ],
+      [
+       "V7",
+       0.034
+      ],
+      [
+       "bVII",
+       0.028
+      ],
+      [
+       "bIII7",
+       0.023
+      ]
+     ],
+     "function_share": {
+      "T": 0.349,
+      "S": 0.315,
+      "O": 0.266,
+      "D": 0.037,
+      "Mod": 0.034
+     }
+    }
+   },
+   "harmonic_rhythm_changes_per4beats": {
+    "verse": 0.534,
+    "chorus": 1.011,
+    "instr": 0.744
+   },
+   "loop_lag_beats_top": [
+    [
+     2,
+     0.626
+    ],
+    [
+     3,
+     0.45
+    ],
+    [
+     32,
+     0.441
+    ],
+    [
+     33,
+     0.395
+    ]
+   ],
+   "loop_by_section": {
+    "verse": [
+     [
+      32,
+      0.745
+     ],
+     [
+      31,
+      0.682
+     ],
+     [
+      33,
+      0.66
+     ]
+    ],
+    "chorus": [
+     [
+      32,
+      0.863
+     ],
+     [
+      31,
+      0.695
+     ],
+     [
+      33,
+      0.688
+     ]
+    ],
+    "instr": [
+     [
+      64,
+      0.362
+     ],
+     [
+      63,
+      0.358
+     ],
+     [
+      4,
+      0.337
+     ]
+    ]
+   },
+   "entropy": {
+    "deg": {
+     "H0": 2.907,
+     "H1": 1.801,
+     "H2": 0.915,
+     "H1_shuffled": 2.382,
+     "H2_shuffled": 1.291,
+     "n_events": 137,
+     "alphabet": 13
+    },
+    "int": {
+     "H0": 3.276,
+     "H1": 1.906,
+     "H2": 0.768,
+     "H1_shuffled": 2.374,
+     "H2_shuffled": 1.08,
+     "n_events": 136,
+     "alphabet": 20
+    }
+   },
+   "sections": {
+    "verse": {
+     "top_4grams": [
+      [
+       "II7 I7 II7 I7",
+       2
+      ],
+      [
+       "I7 II7 I7 II7",
+       2
+      ],
+      [
+       "V7 IV V7 I",
+       1
+      ]
+     ],
+     "distinct_chords": 7,
+     "H0_deg": 2.617,
+     "beats": 262
+    },
+    "chorus": {
+     "top_4grams": [
+      [
+       "V7 IV7 V7 I7",
+       6
+      ],
+      [
+       "IV7 V7 I7 V7",
+       6
+      ],
+      [
+       "V7 I7 V7 VI7",
+       5
+      ]
+     ],
+     "distinct_chords": 7,
+     "H0_deg": 2.329,
+     "beats": 190
+    },
+    "instr": {
+     "top_4grams": [
+      [
+       "I7 VI7 V7 I7",
+       2
+      ],
+      [
+       "VI7 V7 I7 I7",
+       2
+      ],
+      [
+       "VI7 bIII7 I V7",
+       1
+      ]
+     ],
+     "distinct_chords": 11,
+     "H0_deg": 2.996,
+     "beats": 285
+    }
+   },
+   "line_dur_s": 3.72,
+   "chorus_stanzas": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    9
+   ],
+   "n_stanzas": 12,
+   "mean_IC_per_event_LTM": 5.377,
+   "mean_IC_per_event_STM": 3.448
+  },
+  "Selva": {
+   "tonic_readings": {
+    "B min": {
+     "top_degrees": [
+      [
+       "i",
+       0.286
+      ],
+      [
+       "I7",
+       0.284
+      ],
+      [
+       "bVII",
+       0.156
+      ],
+      [
+       "bVII7",
+       0.078
+      ],
+      [
+       "bVI7",
+       0.049
+      ],
+      [
+       "bIII7",
+       0.047
+      ],
+      [
+       "IV7",
+       0.04
+      ],
+      [
+       "bIII",
+       0.017
+      ]
+     ],
+     "function_share": {
+      "Mod": 0.532,
+      "T": 0.303,
+      "O": 0.106,
+      "S": 0.049,
+      "D": 0.01
+     }
+    }
+   },
+   "harmonic_rhythm_changes_per4beats": {
+    "verse": 0.312,
+    "chorus": 1.102,
+    "instr": 0.575
+   },
+   "loop_lag_beats_top": [
+    [
+     2,
+     0.636
+    ],
+    [
+     3,
+     0.532
+    ],
+    [
+     4,
+     0.469
+    ],
+    [
+     5,
+     0.434
+    ]
+   ],
+   "loop_by_section": {
+    "verse": [
+     [
+      4,
+      0.69
+     ],
+     [
+      5,
+      0.648
+     ],
+     [
+      6,
+      0.608
+     ]
+    ],
+    "chorus": [
+     [
+      16,
+      0.549
+     ],
+     [
+      32,
+      0.485
+     ],
+     [
+      17,
+      0.468
+     ]
+    ],
+    "instr": [
+     [
+      4,
+      0.52
+     ],
+     [
+      5,
+      0.481
+     ],
+     [
+      6,
+      0.468
+     ]
+    ]
+   },
+   "entropy": {
+    "deg": {
+     "H0": 3.14,
+     "H1": 1.859,
+     "H2": 0.991,
+     "H1_shuffled": 2.37,
+     "H2_shuffled": 0.972,
+     "n_events": 107,
+     "alphabet": 14
+    },
+    "int": {
+     "H0": 3.963,
+     "H1": 1.683,
+     "H2": 0.506,
+     "H1_shuffled": 2.295,
+     "H2_shuffled": 0.421,
+     "n_events": 106,
+     "alphabet": 22
+    }
+   },
+   "sections": {
+    "verse": {
+     "top_4grams": [
+      [
+       "bVII IV7 bVII bVII",
+       1
+      ],
+      [
+       "IV7 bVII bVII bVII",
+       1
+      ],
+      [
+       "bVII bVII bVII I7",
+       1
+      ]
+     ],
+     "distinct_chords": 3,
+     "H0_deg": 1.252,
+     "beats": 77
+    },
+    "chorus": {
+     "top_4grams": [
+      [
+       "i bIII bVII7 i",
+       4
+      ],
+      [
+       "i bVII i bIII",
+       3
+      ],
+      [
+       "bVII i bIII bVII7",
+       3
+      ]
+     ],
+     "distinct_chords": 8,
+     "H0_deg": 2.475,
+     "beats": 196
+    },
+    "instr": {
+     "top_4grams": [
+      [
+       "bVI7 bVII7 I7 I7",
+       2
+      ],
+      [
+       "I7 i bVII bVI",
+       1
+      ],
+      [
+       "i bVII bVI i",
+       1
+      ]
+     ],
+     "distinct_chords": 13,
+     "H0_deg": 3.276,
+     "beats": 320
+    }
+   },
+   "line_dur_s": 2.51,
+   "chorus_stanzas": [
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "n_stanzas": 19,
+   "mean_IC_per_event_LTM": 5.157,
+   "mean_IC_per_event_STM": 4.15
+  },
+  "Hundido": {
+   "tonic_readings": {
+    "E maj": {
+     "top_degrees": [
+      [
+       "I",
+       0.352
+      ],
+      [
+       "ii",
+       0.184
+      ],
+      [
+       "bVII",
+       0.111
+      ],
+      [
+       "I7",
+       0.087
+      ],
+      [
+       "IV",
+       0.071
+      ],
+      [
+       "IV7",
+       0.04
+      ],
+      [
+       "VI7",
+       0.038
+      ],
+      [
+       "V7",
+       0.038
+      ]
+     ],
+     "function_share": {
+      "T": 0.455,
+      "S": 0.295,
+      "Mod": 0.144,
+      "O": 0.069,
+      "D": 0.038
+     }
+    },
+    "A maj": {
+     "top_degrees": [
+      [
+       "V",
+       0.352
+      ],
+      [
+       "vi",
+       0.184
+      ],
+      [
+       "IV",
+       0.111
+      ],
+      [
+       "V7",
+       0.087
+      ],
+      [
+       "I",
+       0.071
+      ],
+      [
+       "I7",
+       0.04
+      ],
+      [
+       "III7",
+       0.038
+      ],
+      [
+       "II7",
+       0.038
+      ]
+     ],
+     "function_share": {
+      "D": 0.477,
+      "T": 0.311,
+      "S": 0.175,
+      "O": 0.038
+     }
+    }
+   },
+   "harmonic_rhythm_changes_per4beats": {
+    "verse": 1.005,
+    "chorus": 0.957,
+    "instr": 0.898
+   },
+   "loop_lag_beats_top": [
+    [
+     32,
+     0.546
+    ],
+    [
+     2,
+     0.53
+    ],
+    [
+     33,
+     0.453
+    ],
+    [
+     16,
+     0.451
+    ]
+   ],
+   "loop_by_section": {
+    "verse": [
+     [
+      32,
+      0.462
+     ],
+     [
+      16,
+      0.453
+     ],
+     [
+      33,
+      0.402
+     ]
+    ],
+    "chorus": [
+     [
+      32,
+      0.64
+     ],
+     [
+      33,
+      0.516
+     ],
+     [
+      31,
+      0.508
+     ]
+    ],
+    "instr": [
+     [
+      32,
+      0.65
+     ],
+     [
+      64,
+      0.638
+     ],
+     [
+      16,
+      0.612
+     ]
+    ]
+   },
+   "entropy": {
+    "deg": {
+     "H0": 2.982,
+     "H1": 1.918,
+     "H2": 1.095,
+     "H1_shuffled": 2.57,
+     "H2_shuffled": 1.392,
+     "n_events": 184,
+     "alphabet": 11
+    },
+    "int": {
+     "H0": 3.666,
+     "H1": 1.945,
+     "H2": 0.792,
+     "H1_shuffled": 2.732,
+     "H2_shuffled": 0.938,
+     "n_events": 183,
+     "alphabet": 20
+    }
+   },
+   "sections": {
+    "verse": {
+     "top_4grams": [
+      [
+       "I7 ii I IV",
+       2
+      ],
+      [
+       "v I7 IV I",
+       2
+      ],
+      [
+       "VI7 I ii I",
+       1
+      ]
+     ],
+     "distinct_chords": 11,
+     "H0_deg": 3.038,
+     "beats": 211
+    },
+    "chorus": {
+     "top_4grams": [
+      [
+       "IV I V7 I",
+       3
+      ],
+      [
+       "I V7 I IV",
+       3
+      ],
+      [
+       "V7 I IV I",
+       3
+      ]
+     ],
+     "distinct_chords": 9,
+     "H0_deg": 2.682,
+     "beats": 230
+    },
+    "instr": {
+     "top_4grams": [
+      [
+       "I ii I bVII",
+       4
+      ],
+      [
+       "ii I bVII VI7",
+       3
+      ],
+      [
+       "I bVII VI7 ii",
+       3
+      ]
+     ],
+     "distinct_chords": 11,
+     "H0_deg": 2.777,
+     "beats": 334
+    }
+   },
+   "line_dur_s": 3.83,
+   "chorus_stanzas": [
+    5,
+    6,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18
+   ],
+   "n_stanzas": 19,
+   "mean_IC_per_event_LTM": 4.817,
+   "mean_IC_per_event_STM": 3.498
+  },
+  "Reloj": {
+   "tonic_readings": {
+    "E maj": {
+     "top_degrees": [
+      [
+       "I",
+       0.307
+      ],
+      [
+       "IV",
+       0.183
+      ],
+      [
+       "V7",
+       0.124
+      ],
+      [
+       "V",
+       0.122
+      ],
+      [
+       "vi",
+       0.101
+      ],
+      [
+       "iii",
+       0.073
+      ],
+      [
+       "IV7",
+       0.034
+      ],
+      [
+       "II7",
+       0.021
+      ]
+     ],
+     "function_share": {
+      "T": 0.481,
+      "D": 0.259,
+      "S": 0.22,
+      "O": 0.04
+     }
+    }
+   },
+   "harmonic_rhythm_changes_per4beats": {
+    "verse": 0.386,
+    "chorus": 0.796,
+    "instr": 0.373
+   },
+   "loop_lag_beats_top": [
+    [
+     2,
+     0.738
+    ],
+    [
+     3,
+     0.643
+    ],
+    [
+     4,
+     0.565
+    ],
+    [
+     5,
+     0.494
+    ]
+   ],
+   "loop_by_section": {
+    "verse": [
+     [
+      4,
+      0.671
+     ],
+     [
+      5,
+      0.601
+     ],
+     [
+      64,
+      0.543
+     ]
+    ],
+    "chorus": [
+     [
+      64,
+      0.71
+     ],
+     [
+      32,
+      0.68
+     ],
+     [
+      63,
+      0.625
+     ]
+    ],
+    "instr": [
+     [
+      4,
+      0.698
+     ],
+     [
+      5,
+      0.652
+     ],
+     [
+      6,
+      0.614
+     ]
+    ]
+   },
+   "entropy": {
+    "deg": {
+     "H0": 3.338,
+     "H1": 1.673,
+     "H2": 0.835,
+     "H1_shuffled": 2.343,
+     "H2_shuffled": 0.704,
+     "n_events": 92,
+     "alphabet": 15
+    },
+    "int": {
+     "H0": 4.065,
+     "H1": 1.627,
+     "H2": 0.447,
+     "H1_shuffled": 2.105,
+     "H2_shuffled": 0.303,
+     "n_events": 91,
+     "alphabet": 23
+    }
+   },
+   "sections": {
+    "verse": {
+     "top_4grams": [
+      [
+       "IV7 vi i V7",
+       1
+      ],
+      [
+       "vi i V7 I",
+       1
+      ],
+      [
+       "i V7 I V7",
+       1
+      ]
+     ],
+     "distinct_chords": 11,
+     "H0_deg": 3.151,
+     "beats": 373
+    },
+    "chorus": {
+     "top_4grams": [
+      [
+       "I II7 IV V",
+       3
+      ],
+      [
+       "II7 IV V iii",
+       2
+      ],
+      [
+       "IV V iii vi",
+       2
+      ]
+     ],
+     "distinct_chords": 11,
+     "H0_deg": 3.105,
+     "beats": 221
+    },
+    "instr": {
+     "top_4grams": [
+      [
+       "bVII7 I V I",
+       1
+      ],
+      [
+       "I V I V",
+       1
+      ],
+      [
+       "V I V iii",
+       1
+      ]
+     ],
+     "distinct_chords": 8,
+     "H0_deg": 2.752,
+     "beats": 118
+    }
+   },
+   "line_dur_s": 6.43,
+   "chorus_stanzas": [
+    1,
+    5,
+    8,
+    9
+   ],
+   "n_stanzas": 10,
+   "mean_IC_per_event_LTM": 5.881,
+   "mean_IC_per_event_STM": 4.644
+  },
+  "Dejame": {
+   "tonic_readings": {
+    "A min": {
+     "top_degrees": [
+      [
+       "i",
+       0.395
+      ],
+      [
+       "I7",
+       0.377
+      ],
+      [
+       "IV7",
+       0.099
+      ],
+      [
+       "bVII7",
+       0.051
+      ],
+      [
+       "bIII7",
+       0.04
+      ],
+      [
+       "bII7",
+       0.014
+      ],
+      [
+       "bIII",
+       0.012
+      ],
+      [
+       "bVII",
+       0.01
+      ]
+     ],
+     "function_share": {
+      "Mod": 0.437,
+      "T": 0.407,
+      "S": 0.101,
+      "O": 0.055
+     }
+    }
+   },
+   "harmonic_rhythm_changes_per4beats": {
+    "verse": 0.615,
+    "chorus": 0.298,
+    "instr": 0.353
+   },
+   "loop_lag_beats_top": [
+    [
+     2,
+     0.83
+    ],
+    [
+     3,
+     0.789
+    ],
+    [
+     4,
+     0.756
+    ],
+    [
+     5,
+     0.714
+    ]
+   ],
+   "loop_by_section": {
+    "verse": [
+     [
+      4,
+      0.604
+     ],
+     [
+      5,
+      0.48
+     ],
+     [
+      18,
+      0.455
+     ]
+    ],
+    "chorus": [
+     [
+      30,
+      0.775
+     ],
+     [
+      4,
+      0.774
+     ],
+     [
+      29,
+      0.767
+     ]
+    ],
+    "instr": [
+     [
+      4,
+      0.791
+     ],
+     [
+      5,
+      0.766
+     ],
+     [
+      6,
+      0.738
+     ]
+    ]
+   },
+   "entropy": {
+    "deg": {
+     "H0": 2.851,
+     "H1": 1.344,
+     "H2": 0.679,
+     "H1_shuffled": 1.946,
+     "H2_shuffled": 0.589,
+     "n_events": 46,
+     "alphabet": 9
+    },
+    "int": {
+     "H0": 3.386,
+     "H1": 1.318,
+     "H2": 0.5,
+     "H1_shuffled": 1.782,
+     "H2_shuffled": 0.268,
+     "n_events": 45,
+     "alphabet": 12
+    }
+   },
+   "sections": {
+    "verse": {
+     "top_4grams": [
+      [
+       "bVII I7 bVII i",
+       1
+      ],
+      [
+       "I7 bVII i bVII7",
+       1
+      ],
+      [
+       "bVII i bVII7 IV7",
+       1
+      ]
+     ],
+     "distinct_chords": 6,
+     "H0_deg": 2.446,
+     "beats": 65
+    },
+    "chorus": {
+     "top_4grams": [
+      [
+       "bVII I7 bVII i",
+       1
+      ],
+      [
+       "I7 bVII i bVII7",
+       1
+      ],
+      [
+       "bVII i bVII7 IV7",
+       1
+      ]
+     ],
+     "distinct_chords": 6,
+     "H0_deg": 2.483,
+     "beats": 215
+    },
+    "instr": {
+     "top_4grams": [
+      [
+       "I7 bIII7 I7 bIII7",
+       2
+      ],
+      [
+       "bIII7 I7 bIII7 I7",
+       2
+      ],
+      [
+       "bII7 i IV i",
+       1
+      ]
+     ],
+     "distinct_chords": 7,
+     "H0_deg": 2.571,
+     "beats": 215
+    }
+   },
+   "line_dur_s": 3.77,
+   "chorus_stanzas": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "n_stanzas": 10,
+   "mean_IC_per_event_LTM": 5.051,
+   "mean_IC_per_event_STM": 4.338
+  }
+ },
+ "H1": {
+  "PRIMARY_LTM_sum_before_chorus": {
+   "obs": 0.0228,
+   "null_mean": 0.0009,
+   "z": 0.15,
+   "p_one_sided": 0.4246,
+   "n_entries": 15,
+   "ci95_obs_minus_null": [
+    -0.2754,
+    0.29
+   ]
+  },
+  "dumb_changes_before_chorus": {
+   "obs": -0.0078,
+   "null_mean": 0.0004,
+   "z": -0.34,
+   "p_one_sided": 0.6387,
+   "n_entries": 15,
+   "ci95_obs_minus_null": [
+    -0.0542,
+    0.0375
+   ]
+  },
+  "STM_sum_before_chorus": {
+   "obs": 0.0762,
+   "null_mean": -0.0034,
+   "z": 0.67,
+   "p_one_sided": 0.2476,
+   "n_entries": 15,
+   "ci95_obs_minus_null": [
+    -0.167,
+    0.2995
+   ]
+  },
+  "BOTH_sum_before_chorus": {
+   "obs": 0.0508,
+   "null_mean": -0.0032,
+   "z": 0.49,
+   "p_one_sided": 0.3082,
+   "n_entries": 15,
+   "ci95_obs_minus_null": [
+    -0.1707,
+    0.2553
+   ]
+  },
+  "LTM_max_before_chorus": {
+   "obs": 5.4895,
+   "null_mean": 6.0172,
+   "z": -0.7,
+   "p_one_sided": 0.7637,
+   "n_entries": 15,
+   "ci95_obs_minus_null": [
+    -1.9854,
+    0.9796
+   ]
+  },
+  "LTM_sum_before_verse_entries": {
+   "obs": -0.0279,
+   "null_mean": 0.0066,
+   "z": -0.38,
+   "p_one_sided": 0.649,
+   "n_entries": 29,
+   "ci95_obs_minus_null": [
+    -0.2129,
+    0.1436
+   ]
+  },
+  "essentia_smoothed_LTM_before_chorus": {
+   "obs": 0.0894,
+   "null_mean": 0.0005,
+   "z": 0.44,
+   "p_one_sided": 0.3183,
+   "n_entries": 15,
+   "ci95_obs_minus_null": [
+    -0.3354,
+    0.4511
+   ]
+  },
+  "n_tests": 7,
+  "per_entry": {
+   "Perro": [
+    {
+     "beat": 201,
+     "t": 71.3,
+     "ic_rate_window": 1.769,
+     "ic_rate_song": 0.992,
+     "changes_window": 4,
+     "changes_song_per16": 2.95
+    },
+    {
+     "beat": 361,
+     "t": 128.0,
+     "ic_rate_window": 1.769,
+     "ic_rate_song": 0.992,
+     "changes_window": 4,
+     "changes_song_per16": 2.95
+    },
+    {
+     "beat": 552,
+     "t": 195.7,
+     "ic_rate_window": 0.117,
+     "ic_rate_song": 0.992,
+     "changes_window": 1,
+     "changes_song_per16": 2.95
+    }
+   ],
+   "Selva": [
+    {
+     "beat": 129,
+     "t": 77.1,
+     "ic_rate_window": 0.752,
+     "ic_rate_song": 0.922,
+     "changes_window": 2,
+     "changes_song_per16": 2.86
+    },
+    {
+     "beat": 296,
+     "t": 169.1,
+     "ic_rate_window": 0.542,
+     "ic_rate_song": 0.922,
+     "changes_window": 2,
+     "changes_song_per16": 2.86
+    }
+   ],
+   "Hundido": [
+    {
+     "beat": 176,
+     "t": 79.9,
+     "ic_rate_window": 0.472,
+     "ic_rate_song": 1.137,
+     "changes_window": 4,
+     "changes_song_per16": 3.78
+    },
+    {
+     "beat": 387,
+     "t": 175.9,
+     "ic_rate_window": 1.004,
+     "ic_rate_song": 1.137,
+     "changes_window": 4,
+     "changes_song_per16": 3.78
+    },
+    {
+     "beat": 556,
+     "t": 252.8,
+     "ic_rate_window": 2.115,
+     "ic_rate_song": 1.137,
+     "changes_window": 5,
+     "changes_song_per16": 3.78
+    }
+   ],
+   "Reloj": [
+    {
+     "beat": 88,
+     "t": 36.3,
+     "ic_rate_window": 0.484,
+     "ic_rate_song": 0.752,
+     "changes_window": 2,
+     "changes_song_per16": 2.04
+    },
+    {
+     "beat": 360,
+     "t": 148.2,
+     "ic_rate_window": 1.612,
+     "ic_rate_song": 0.752,
+     "changes_window": 3,
+     "changes_song_per16": 2.04
+    },
+    {
+     "beat": 568,
+     "t": 233.8,
+     "ic_rate_window": 1.556,
+     "ic_rate_song": 0.752,
+     "changes_window": 3,
+     "changes_song_per16": 2.04
+    }
+   ],
+   "Dejame": [
+    {
+     "beat": 40,
+     "t": 20.5,
+     "ic_rate_window": 0.0,
+     "ic_rate_song": 0.459,
+     "changes_window": 0,
+     "changes_song_per16": 1.45
+    },
+    {
+     "beat": 113,
+     "t": 58.5,
+     "ic_rate_window": 0.0,
+     "ic_rate_song": 0.459,
+     "changes_window": 0,
+     "changes_song_per16": 1.45
+    },
+    {
+     "beat": 192,
+     "t": 99.7,
+     "ic_rate_window": 0.475,
+     "ic_rate_song": 0.459,
+     "changes_window": 2,
+     "changes_song_per16": 1.45
+    },
+    {
+     "beat": 328,
+     "t": 170.5,
+     "ic_rate_window": 0.0,
+     "ic_rate_song": 0.459,
+     "changes_window": 0,
+     "changes_song_per16": 1.45
+    }
+   ]
+  },
+  "lag_profile": {
+   "ic_LTM": {
+    "bins_start_beat": [
+     -32,
+     -28,
+     -24,
+     -20,
+     -16,
+     -12,
+     -8,
+     -4,
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28
+    ],
+    "mean_z": [
+     -0.011,
+     0.078,
+     0.067,
+     -0.075,
+     -0.19,
+     -0.126,
+     -0.041,
+     0.331,
+     0.043,
+     0.016,
+     0.365,
+     0.125,
+     -0.08,
+     0.18,
+     -0.108,
+     0.199
+    ]
+   },
+   "chg_series": {
+    "bins_start_beat": [
+     -32,
+     -28,
+     -24,
+     -20,
+     -16,
+     -12,
+     -8,
+     -4,
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28
+    ],
+    "mean_z": [
+     -0.009,
+     0.006,
+     0.102,
+     -0.152,
+     -0.183,
+     -0.067,
+     -0.118,
+     0.236,
+     -0.032,
+     0.151,
+     0.328,
+     0.117,
+     -0.029,
+     0.183,
+     -0.038,
+     0.07
+    ]
+   }
+  }
+ },
+ "surprise_location": {
+  "Perro": {
+   "verse": {
+    "beat_share": 0.342,
+    "top10_share": 0.067
+   },
+   "chorus": {
+    "beat_share": 0.258,
+    "top10_share": 0.333
+   },
+   "instr": {
+    "beat_share": 0.335,
+    "top10_share": 0.467
+   },
+   "prechorus16": {
+    "beat_share": 0.065,
+    "top10_share": 0.133
+   }
+  },
+  "Selva": {
+   "verse": {
+    "beat_share": 0.111,
+    "top10_share": 0.0
+   },
+   "chorus": {
+    "beat_share": 0.331,
+    "top10_share": 0.25
+   },
+   "instr": {
+    "beat_share": 0.504,
+    "top10_share": 0.75
+   },
+   "prechorus16": {
+    "beat_share": 0.054,
+    "top10_share": 0.0
+   }
+  },
+  "Hundido": {
+   "verse": {
+    "beat_share": 0.24,
+    "top10_share": 0.2
+   },
+   "chorus": {
+    "beat_share": 0.297,
+    "top10_share": 0.45
+   },
+   "instr": {
+    "beat_share": 0.401,
+    "top10_share": 0.3
+   },
+   "prechorus16": {
+    "beat_share": 0.062,
+    "top10_share": 0.05
+   }
+  },
+  "Reloj": {
+   "verse": {
+    "beat_share": 0.458,
+    "top10_share": 0.1
+   },
+   "chorus": {
+    "beat_share": 0.31,
+    "top10_share": 0.5
+   },
+   "instr": {
+    "beat_share": 0.164,
+    "top10_share": 0.0
+   },
+   "prechorus16": {
+    "beat_share": 0.067,
+    "top10_share": 0.4
+   }
+  },
+  "Dejame": {
+   "verse": {
+    "beat_share": 0.123,
+    "top10_share": 0.167
+   },
+   "chorus": {
+    "beat_share": 0.434,
+    "top10_share": 0.0
+   },
+   "instr": {
+    "beat_share": 0.313,
+    "top10_share": 0.833
+   },
+   "prechorus16": {
+    "beat_share": 0.129,
+    "top10_share": 0.0
+   }
+  }
+ },
+ "text_vs_harmony": {
+  "stanza_level": {
+   "Perro": [
+    {
+     "stanza": 0,
+     "start": 14.9,
+     "chorus": false,
+     "text_novelty": null,
+     "harm_ic_inside": 0.46,
+     "harm_ic_16before": 2.231
+    },
+    {
+     "stanza": 1,
+     "start": 48.5,
+     "chorus": false,
+     "text_novelty": 0.439,
+     "harm_ic_inside": 0.554,
+     "harm_ic_16before": 1.527
+    },
+    {
+     "stanza": 2,
+     "start": 71.0,
+     "chorus": true,
+     "text_novelty": 0.229,
+     "harm_ic_inside": 1.182,
+     "harm_ic_16before": 1.769
+    },
+    {
+     "stanza": 3,
+     "start": 82.3,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.393,
+     "harm_ic_16before": 1.097
+    },
+    {
+     "stanza": 4,
+     "start": 105.4,
+     "chorus": false,
+     "text_novelty": 0.372,
+     "harm_ic_inside": 0.543,
+     "harm_ic_16before": 0.983
+    },
+    {
+     "stanza": 5,
+     "start": 127.7,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.182,
+     "harm_ic_16before": 1.769
+    },
+    {
+     "stanza": 6,
+     "start": 139.2,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.441,
+     "harm_ic_16before": 1.097
+    },
+    {
+     "stanza": 7,
+     "start": 173.3,
+     "chorus": false,
+     "text_novelty": 0.485,
+     "harm_ic_inside": 0.944,
+     "harm_ic_16before": 0.24
+    },
+    {
+     "stanza": 8,
+     "start": 195.5,
+     "chorus": true,
+     "text_novelty": 0.033,
+     "harm_ic_inside": 1.395,
+     "harm_ic_16before": 0.117
+    },
+    {
+     "stanza": 9,
+     "start": 207.4,
+     "chorus": true,
+     "text_novelty": 0.077,
+     "harm_ic_inside": 1.282,
+     "harm_ic_16before": 1.416
+    },
+    {
+     "stanza": 10,
+     "start": 220.5,
+     "chorus": false,
+     "text_novelty": 0.534,
+     "harm_ic_inside": 1.355,
+     "harm_ic_16before": 1.726
+    },
+    {
+     "stanza": 11,
+     "start": 231.1,
+     "chorus": false,
+     "text_novelty": 0.295,
+     "harm_ic_inside": 0.783,
+     "harm_ic_16before": 1.196
+    }
+   ],
+   "Selva": [
+    {
+     "stanza": 0,
+     "start": 44.3,
+     "chorus": false,
+     "text_novelty": null,
+     "harm_ic_inside": 0.268,
+     "harm_ic_16before": 1.735
+    },
+    {
+     "stanza": 1,
+     "start": 61.0,
+     "chorus": false,
+     "text_novelty": 0.557,
+     "harm_ic_inside": 0.511,
+     "harm_ic_16before": 0.572
+    },
+    {
+     "stanza": 2,
+     "start": 76.7,
+     "chorus": true,
+     "text_novelty": 0.414,
+     "harm_ic_inside": 1.165,
+     "harm_ic_16before": 0.752
+    },
+    {
+     "stanza": 3,
+     "start": 95.9,
+     "chorus": true,
+     "text_novelty": 0.683,
+     "harm_ic_inside": 1.776,
+     "harm_ic_16before": 1.249
+    },
+    {
+     "stanza": 4,
+     "start": 98.2,
+     "chorus": true,
+     "text_novelty": 0.468,
+     "harm_ic_inside": 1.673,
+     "harm_ic_16before": 1.463
+    },
+    {
+     "stanza": 5,
+     "start": 106.1,
+     "chorus": true,
+     "text_novelty": 0.255,
+     "harm_ic_inside": 1.226,
+     "harm_ic_16before": 1.464
+    },
+    {
+     "stanza": 6,
+     "start": 123.5,
+     "chorus": false,
+     "text_novelty": 0.392,
+     "harm_ic_inside": 0.268,
+     "harm_ic_16before": 1.122
+    },
+    {
+     "stanza": 7,
+     "start": 150.5,
+     "chorus": false,
+     "text_novelty": 0.589,
+     "harm_ic_inside": 0.405,
+     "harm_ic_16before": 0.394
+    },
+    {
+     "stanza": 8,
+     "start": 162.2,
+     "chorus": false,
+     "text_novelty": 0.465,
+     "harm_ic_inside": 0.769,
+     "harm_ic_16before": 0.455
+    },
+    {
+     "stanza": 9,
+     "start": 168.7,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.029,
+     "harm_ic_16before": 0.542
+    },
+    {
+     "stanza": 10,
+     "start": 184.7,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.776,
+     "harm_ic_16before": 0.982
+    },
+    {
+     "stanza": 11,
+     "start": 186.9,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.687,
+     "harm_ic_16before": 1.426
+    },
+    {
+     "stanza": 12,
+     "start": 195.4,
+     "chorus": true,
+     "text_novelty": 0.005,
+     "harm_ic_inside": 1.189,
+     "harm_ic_16before": 1.582
+    },
+    {
+     "stanza": 13,
+     "start": 239.7,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 0.106,
+     "harm_ic_16before": 1.519
+    },
+    {
+     "stanza": 14,
+     "start": 254.0,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 4.064,
+     "harm_ic_16before": 0.393
+    },
+    {
+     "stanza": 15,
+     "start": 256.4,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.753,
+     "harm_ic_16before": 1.368
+    },
+    {
+     "stanza": 16,
+     "start": 264.6,
+     "chorus": true,
+     "text_novelty": -0.0,
+     "harm_ic_inside": 1.338,
+     "harm_ic_16before": 1.643
+    },
+    {
+     "stanza": 17,
+     "start": 273.5,
+     "chorus": true,
+     "text_novelty": 0.067,
+     "harm_ic_inside": 1.477,
+     "harm_ic_16before": 1.338
+    },
+    {
+     "stanza": 18,
+     "start": 282.4,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.231,
+     "harm_ic_16before": 1.477
+    }
+   ],
+   "Hundido": [
+    {
+     "stanza": 0,
+     "start": 14.7,
+     "chorus": false,
+     "text_novelty": null,
+     "harm_ic_inside": 1.055,
+     "harm_ic_16before": 0.387
+    },
+    {
+     "stanza": 1,
+     "start": 29.3,
+     "chorus": false,
+     "text_novelty": 0.387,
+     "harm_ic_inside": 0.397,
+     "harm_ic_16before": 1.26
+    },
+    {
+     "stanza": 2,
+     "start": 43.8,
+     "chorus": false,
+     "text_novelty": 0.501,
+     "harm_ic_inside": 1.333,
+     "harm_ic_16before": 0.886
+    },
+    {
+     "stanza": 3,
+     "start": 58.4,
+     "chorus": false,
+     "text_novelty": 0.539,
+     "harm_ic_inside": 0.765,
+     "harm_ic_16before": 1.192
+    },
+    {
+     "stanza": 4,
+     "start": 72.9,
+     "chorus": false,
+     "text_novelty": 0.16,
+     "harm_ic_inside": 0.702,
+     "harm_ic_16before": 0.7
+    },
+    {
+     "stanza": 5,
+     "start": 79.7,
+     "chorus": true,
+     "text_novelty": 0.403,
+     "harm_ic_inside": 1.443,
+     "harm_ic_16before": 0.472
+    },
+    {
+     "stanza": 6,
+     "start": 94.4,
+     "chorus": true,
+     "text_novelty": 0.12,
+     "harm_ic_inside": 1.315,
+     "harm_ic_16before": 0.909
+    },
+    {
+     "stanza": 7,
+     "start": 123.8,
+     "chorus": false,
+     "text_novelty": 0.505,
+     "harm_ic_inside": 1.304,
+     "harm_ic_16before": 1.605
+    },
+    {
+     "stanza": 8,
+     "start": 136.7,
+     "chorus": false,
+     "text_novelty": 0.41,
+     "harm_ic_inside": 1.154,
+     "harm_ic_16before": 1.135
+    },
+    {
+     "stanza": 9,
+     "start": 153.1,
+     "chorus": false,
+     "text_novelty": 0.392,
+     "harm_ic_inside": 1.499,
+     "harm_ic_16before": 0.924
+    },
+    {
+     "stanza": 10,
+     "start": 175.8,
+     "chorus": true,
+     "text_novelty": 0.152,
+     "harm_ic_inside": 1.855,
+     "harm_ic_16before": 1.004
+    },
+    {
+     "stanza": 11,
+     "start": 181.7,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.282,
+     "harm_ic_16before": 1.746
+    },
+    {
+     "stanza": 12,
+     "start": 196.3,
+     "chorus": true,
+     "text_novelty": 0.087,
+     "harm_ic_inside": 1.278,
+     "harm_ic_16before": 1.083
+    },
+    {
+     "stanza": 13,
+     "start": 208.7,
+     "chorus": true,
+     "text_novelty": 0.193,
+     "harm_ic_inside": 0.506,
+     "harm_ic_16before": 1.222
+    },
+    {
+     "stanza": 14,
+     "start": 225.7,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 0.874,
+     "harm_ic_16before": 1.254
+    },
+    {
+     "stanza": 15,
+     "start": 239.8,
+     "chorus": false,
+     "text_novelty": 0.218,
+     "harm_ic_inside": 2.021,
+     "harm_ic_16before": 1.457
+    },
+    {
+     "stanza": 16,
+     "start": 252.6,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 0.763,
+     "harm_ic_16before": 2.115
+    },
+    {
+     "stanza": 17,
+     "start": 284.4,
+     "chorus": true,
+     "text_novelty": 0.423,
+     "harm_ic_inside": 0.0,
+     "harm_ic_16before": 1.527
+    },
+    {
+     "stanza": 18,
+     "start": 285.8,
+     "chorus": true,
+     "text_novelty": 0.0,
+     "harm_ic_inside": 1.388,
+     "harm_ic_16before": 1.527
+    }
+   ],
+   "Reloj": [
+    {
+     "stanza": 0,
+     "start": 10.0,
+     "chorus": false,
+     "text_novelty": null,
+     "harm_ic_inside": 0.565,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 1,
+     "start": 36.3,
+     "chorus": true,
+     "text_novelty": 0.291,
+     "harm_ic_inside": 1.729,
+     "harm_ic_16before": 0.484
+    },
+    {
+     "stanza": 2,
+     "start": 69.8,
+     "chorus": false,
+     "text_novelty": 0.426,
+     "harm_ic_inside": 0.638,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 3,
+     "start": 96.2,
+     "chorus": false,
+     "text_novelty": 0.338,
+     "harm_ic_inside": 0.44,
+     "harm_ic_16before": 0.536
+    },
+    {
+     "stanza": 4,
+     "start": 122.3,
+     "chorus": false,
+     "text_novelty": 0.382,
+     "harm_ic_inside": 0.788,
+     "harm_ic_16before": 0.365
+    },
+    {
+     "stanza": 5,
+     "start": 148.2,
+     "chorus": true,
+     "text_novelty": -0.0,
+     "harm_ic_inside": 0.892,
+     "harm_ic_16before": 1.612
+    },
+    {
+     "stanza": 6,
+     "start": 181.6,
+     "chorus": false,
+     "text_novelty": 0.326,
+     "harm_ic_inside": 0.569,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 7,
+     "start": 207.9,
+     "chorus": false,
+     "text_novelty": 0.475,
+     "harm_ic_inside": 0.576,
+     "harm_ic_16before": 1.024
+    },
+    {
+     "stanza": 8,
+     "start": 233.6,
+     "chorus": true,
+     "text_novelty": -0.0,
+     "harm_ic_inside": 1.149,
+     "harm_ic_16before": 1.556
+    },
+    {
+     "stanza": 9,
+     "start": 246.9,
+     "chorus": true,
+     "text_novelty": 0.101,
+     "harm_ic_inside": 0.941,
+     "harm_ic_16before": 1.279
+    }
+   ],
+   "Dejame": [
+    {
+     "stanza": 0,
+     "start": 20.4,
+     "chorus": true,
+     "text_novelty": null,
+     "harm_ic_inside": 0.609,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 1,
+     "start": 36.9,
+     "chorus": false,
+     "text_novelty": 0.241,
+     "harm_ic_inside": 0.607,
+     "harm_ic_16before": 0.952
+    },
+    {
+     "stanza": 2,
+     "start": 58.0,
+     "chorus": true,
+     "text_novelty": 0.25,
+     "harm_ic_inside": 0.579,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 3,
+     "start": 74.3,
+     "chorus": false,
+     "text_novelty": 0.397,
+     "harm_ic_inside": 0.954,
+     "harm_ic_16before": 0.78
+    },
+    {
+     "stanza": 4,
+     "start": 99.4,
+     "chorus": true,
+     "text_novelty": 0.205,
+     "harm_ic_inside": 0.258,
+     "harm_ic_16before": 0.475
+    },
+    {
+     "stanza": 5,
+     "start": 151.1,
+     "chorus": false,
+     "text_novelty": 0.783,
+     "harm_ic_inside": 0.458,
+     "harm_ic_16before": 0.496
+    },
+    {
+     "stanza": 6,
+     "start": 170.4,
+     "chorus": true,
+     "text_novelty": 0.009,
+     "harm_ic_inside": 0.354,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 7,
+     "start": 187.1,
+     "chorus": true,
+     "text_novelty": 0.013,
+     "harm_ic_inside": 0.451,
+     "harm_ic_16before": 0.058
+    },
+    {
+     "stanza": 8,
+     "start": 211.7,
+     "chorus": true,
+     "text_novelty": 0.057,
+     "harm_ic_inside": 0.0,
+     "harm_ic_16before": 0.0
+    },
+    {
+     "stanza": 9,
+     "start": 220.2,
+     "chorus": true,
+     "text_novelty": 0.084,
+     "harm_ic_inside": 0.0,
+     "harm_ic_16before": 0.0
+    }
+   ]
+  },
+  "rank_corr_text_novelty_vs_harm_inside": {
+   "r": -0.21,
+   "p_two_sided": 0.1404,
+   "null_sd": 0.142
+  },
+  "rank_corr_text_novelty_vs_harm_before": {
+   "r": -0.176,
+   "p_two_sided": 0.1949,
+   "null_sd": 0.136
+  }
+ },
+ "n_tests_total": 9,
+ "selva": {
+  "verse": {
+   "degree_share": [
+    [
+     "I7",
+     0.468
+    ],
+    [
+     "bVII",
+     0.195
+    ],
+    [
+     "IV7",
+     0.169
+    ],
+    [
+     "bIII7",
+     0.169
+    ]
+   ],
+   "changes_per4": 0.312
+  },
+  "chorus": {
+   "degree_share": [
+    [
+     "i",
+     0.485
+    ],
+    [
+     "bVII",
+     0.204
+    ],
+    [
+     "bVII7",
+     0.138
+    ],
+    [
+     "bIII",
+     0.051
+    ],
+    [
+     "bIII7",
+     0.046
+    ],
+    [
+     "I7",
+     0.041
+    ],
+    [
+     "bVI7",
+     0.026
+    ]
+   ],
+   "changes_per4": 1.102
+  },
+  "instr": {
+   "degree_share": [
+    [
+     "I7",
+     0.395
+    ],
+    [
+     "i",
+     0.23
+    ],
+    [
+     "bVII",
+     0.115
+    ],
+    [
+     "bVI7",
+     0.076
+    ],
+    [
+     "bVII7",
+     0.059
+    ],
+    [
+     "I",
+     0.026
+    ],
+    [
+     "IV7",
+     0.026
+    ]
+   ],
+   "changes_per4": 0.575
+  },
+  "stanza_runs": [
+   {
+    "stanza": 0,
+    "chorus": false,
+    "group": 0,
+    "beats": 18,
+    "run": "I7 bVII"
+   },
+   {
+    "stanza": 1,
+    "chorus": false,
+    "group": 1,
+    "beats": 18,
+    "run": "I7 IV7 bVII"
+   },
+   {
+    "stanza": 2,
+    "chorus": true,
+    "group": 2,
+    "beats": 18,
+    "run": "i bVI7 bVII I7"
+   },
+   {
+    "stanza": 3,
+    "chorus": true,
+    "group": 3,
+    "beats": 4,
+    "run": "bVI7 i"
+   },
+   {
+    "stanza": 4,
+    "chorus": true,
+    "group": 4,
+    "beats": 14,
+    "run": "i bVII7 i bIII bVII i"
+   },
+   {
+    "stanza": 5,
+    "chorus": true,
+    "group": 5,
+    "beats": 18,
+    "run": "i bVII7 i bIII bVII7 i"
+   },
+   {
+    "stanza": 6,
+    "chorus": false,
+    "group": 6,
+    "beats": 18,
+    "run": "I7 bVII"
+   },
+   {
+    "stanza": 7,
+    "chorus": false,
+    "group": 7,
+    "beats": 18,
+    "run": "bIII7 bVII"
+   },
+   {
+    "stanza": 8,
+    "chorus": false,
+    "group": 8,
+    "beats": 5,
+    "run": "bVII I7"
+   },
+   {
+    "stanza": 9,
+    "chorus": true,
+    "group": 2,
+    "beats": 18,
+    "run": "bVII I7 IV7 i bVII7"
+   },
+   {
+    "stanza": 10,
+    "chorus": true,
+    "group": 3,
+    "beats": 4,
+    "run": "i"
+   },
+   {
+    "stanza": 11,
+    "chorus": true,
+    "group": 4,
+    "beats": 15,
+    "run": "bVII i bIII7 bVII i"
+   },
+   {
+    "stanza": 12,
+    "chorus": true,
+    "group": 5,
+    "beats": 18,
+    "run": "i bVII i bIII bVII7 i"
+   },
+   {
+    "stanza": 13,
+    "chorus": true,
+    "group": 2,
+    "beats": 18,
+    "run": "bVII i bVII"
+   },
+   {
+    "stanza": 14,
+    "chorus": true,
+    "group": 3,
+    "beats": 4,
+    "run": "bVI7 i"
+   },
+   {
+    "stanza": 15,
+    "chorus": true,
+    "group": 4,
+    "beats": 15,
+    "run": "i bVII7 i bIII7 bVII i"
+   },
+   {
+    "stanza": 16,
+    "chorus": true,
+    "group": 5,
+    "beats": 16,
+    "run": "i bVII i bIII bVII7 i"
+   },
+   {
+    "stanza": 17,
+    "chorus": true,
+    "group": 4,
+    "beats": 16,
+    "run": "i bVII7 bVI7 i bIII7 bVII7 i"
+   },
+   {
+    "stanza": 18,
+    "chorus": true,
+    "group": 5,
+    "beats": 18,
+    "run": "i bVII i bIII bVII7 i"
+   }
+  ]
+ }
+}

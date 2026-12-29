@@ -1,0 +1,2377 @@
+{
+  "contract": {
+    "rubric_sha256": "9066e079e930e21b1867c470ab115ab64e4bdf7f2e949bb54672b95388d3be59",
+    "song_ids": [
+      "Q1998T05",
+      "Q2000T05",
+      "Q2002T07",
+      "Q2005T07",
+      "Q2007T06",
+      "Q2013T05",
+      "Q2017T05",
+      "Q2023T05"
+    ],
+    "models": [
+      [
+        "openai",
+        "gpt-5.4"
+      ],
+      [
+        "anthropic",
+        "claude-sonnet-4-6"
+      ]
+    ],
+    "selection": "Median-position eligible song per album",
+    "metadata_in_prompt": false,
+    "output_cap": 1800
+  },
+  "rows": [
+    {
+      "song_id": "Q1998T05",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Voz fragmentada describe figuras amenazantes y repite una atribución de conocimiento al interlocutor",
+        "themes": [
+          {
+            "label": "social_alienation",
+            "evidence": [
+              "Q1998T05L001",
+              "Q1998T05L011",
+              "Q1998T05L013"
+            ]
+          },
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q1998T05L009",
+              "Q1998T05L010",
+              "Q1998T05L020",
+              "Q1998T05L021"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q1998T05L016",
+          "Q1998T05L026",
+          "Q1998T05L033",
+          "Q1998T05L046"
+        ],
+        "voice": "unclear",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L016",
+            "Q1998T05L026",
+            "Q1998T05L033"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L009",
+            "Q1998T05L011",
+            "Q1998T05L020",
+            "Q1998T05L021"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L011"
+          ]
+        },
+        "external_outcome": "unclear",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L013",
+            "Q1998T05L023",
+            "Q1998T05L024"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Voz autocalificada como robot, unión con otro señalada",
+            "mode": "assertion",
+            "evidence": [
+              "Q1998T05L001",
+              "Q1998T05L003"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Figuras amenazantes con ojos peligrosos reducen al sujeto",
+            "mode": "assertion",
+            "evidence": [
+              "Q1998T05L009",
+              "Q1998T05L011"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Atribución repetida de conocimiento al interlocutor sin resolución",
+            "mode": "unclear",
+            "evidence": [
+              "Q1998T05L033",
+              "Q1998T05L046"
+            ]
+          }
+        ],
+        "counterreading": "La repetición de sabrías puede ser irónica, implicando que el interlocutor en realidad no sabe nada",
+        "unsupported_inference": "El hablante supera la amenaza de las figuras controladoras y recupera autonomía"
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.015609,
+      "exposure_ids": [
+        "Q1998T05L001",
+        "Q1998T05L002",
+        "Q1998T05L003",
+        "Q1998T05L004",
+        "Q1998T05L005",
+        "Q1998T05L006",
+        "Q1998T05L007",
+        "Q1998T05L008",
+        "Q1998T05L009",
+        "Q1998T05L010",
+        "Q1998T05L011",
+        "Q1998T05L012",
+        "Q1998T05L013",
+        "Q1998T05L014",
+        "Q1998T05L015",
+        "Q1998T05L016",
+        "Q1998T05L017",
+        "Q1998T05L018",
+        "Q1998T05L019",
+        "Q1998T05L020",
+        "Q1998T05L021",
+        "Q1998T05L022",
+        "Q1998T05L023",
+        "Q1998T05L024",
+        "Q1998T05L025",
+        "Q1998T05L026",
+        "Q1998T05L027",
+        "Q1998T05L028",
+        "Q1998T05L029",
+        "Q1998T05L030",
+        "Q1998T05L031",
+        "Q1998T05L032",
+        "Q1998T05L033",
+        "Q1998T05L034",
+        "Q1998T05L035",
+        "Q1998T05L036",
+        "Q1998T05L037",
+        "Q1998T05L038",
+        "Q1998T05L039",
+        "Q1998T05L040",
+        "Q1998T05L041",
+        "Q1998T05L042",
+        "Q1998T05L043",
+        "Q1998T05L044",
+        "Q1998T05L045",
+        "Q1998T05L046"
+      ],
+      "response_sha256": "02d9fce11b39866292e084e140b1cf69c8d19d0620aa8c69d2dd24ff8d26d146"
+    },
+    {
+      "song_id": "Q1998T05",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Se presenta una afinidad tensa y fragmentada bajo control y amenaza, sin cambio comprobable.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q1998T05L010",
+              "Q1998T05L011",
+              "Q1998T05L013",
+              "Q1998T05L020",
+              "Q1998T05L021"
+            ]
+          },
+          {
+            "label": "attachment_desire",
+            "evidence": [
+              "Q1998T05L003",
+              "Q1998T05L018"
+            ]
+          },
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q1998T05L001",
+              "Q1998T05L003"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q1998T05L003",
+          "Q1998T05L010",
+          "Q1998T05L018",
+          "Q1998T05L028"
+        ],
+        "voice": "unclear",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L016",
+            "Q1998T05L026",
+            "Q1998T05L028"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L010",
+            "Q1998T05L013",
+            "Q1998T05L023"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L011"
+          ]
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q1998T05L010",
+            "Q1998T05L013",
+            "Q1998T05L023"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "yo mecánico y vínculo afín",
+            "mode": "assertion",
+            "evidence": [
+              "Q1998T05L001",
+              "Q1998T05L003"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "mandatos y figuras amenazantes",
+            "mode": "speech_act",
+            "evidence": [
+              "Q1998T05L010",
+              "Q1998T05L020"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "insistencia en saber ajeno",
+            "mode": "possibility",
+            "evidence": [
+              "Q1998T05L033",
+              "Q1998T05L045"
+            ]
+          }
+        ],
+        "counterreading": "Puede leerse menos como relación íntima y más como collage de imágenes violentas sobre disciplina y vigilancia.",
+        "unsupported_inference": "Que ocurre un enfrentamiento real con armas o una ruptura definitiva."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.0110025,
+      "exposure_ids": [
+        "Q1998T05L001",
+        "Q1998T05L002",
+        "Q1998T05L003",
+        "Q1998T05L004",
+        "Q1998T05L005",
+        "Q1998T05L006",
+        "Q1998T05L007",
+        "Q1998T05L008",
+        "Q1998T05L009",
+        "Q1998T05L010",
+        "Q1998T05L011",
+        "Q1998T05L012",
+        "Q1998T05L013",
+        "Q1998T05L014",
+        "Q1998T05L015",
+        "Q1998T05L016",
+        "Q1998T05L017",
+        "Q1998T05L018",
+        "Q1998T05L019",
+        "Q1998T05L020",
+        "Q1998T05L021",
+        "Q1998T05L022",
+        "Q1998T05L023",
+        "Q1998T05L024",
+        "Q1998T05L025",
+        "Q1998T05L026",
+        "Q1998T05L027",
+        "Q1998T05L028",
+        "Q1998T05L029",
+        "Q1998T05L030",
+        "Q1998T05L031",
+        "Q1998T05L032",
+        "Q1998T05L033",
+        "Q1998T05L034",
+        "Q1998T05L035",
+        "Q1998T05L036",
+        "Q1998T05L037",
+        "Q1998T05L038",
+        "Q1998T05L039",
+        "Q1998T05L040",
+        "Q1998T05L041",
+        "Q1998T05L042",
+        "Q1998T05L043",
+        "Q1998T05L044",
+        "Q1998T05L045",
+        "Q1998T05L046"
+      ],
+      "response_sha256": "58f6d933a7f9790e279f7d3a7b13395dcee41c6027d08c2122d680188dd5f7e7"
+    },
+    {
+      "song_id": "Q2000T05",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Voz que rechaza prescripciones colectivas y reclama autonomía en medio de alienación social.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2000T05L020",
+              "Q2000T05L015",
+              "Q2000T05L003"
+            ]
+          },
+          {
+            "label": "social_alienation",
+            "evidence": [
+              "Q2000T05L010",
+              "Q2000T05L011",
+              "Q2000T05L023",
+              "Q2000T05L024"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "refusal_or_countervoice"
+        ],
+        "arc_evidence": [
+          "Q2000T05L003",
+          "Q2000T05L020",
+          "Q2000T05L010",
+          "Q2000T05L023"
+        ],
+        "voice": "multiple",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L002",
+            "Q2000T05L007",
+            "Q2000T05L014"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L015",
+            "Q2000T05L016",
+            "Q2000T05L018",
+            "Q2000T05L019"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L021",
+            "Q2000T05L017"
+          ]
+        },
+        "external_outcome": "unclear",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L020",
+            "Q2000T05L014"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Prescripción impuesta; duda sobre retorno posible",
+            "mode": "question",
+            "evidence": [
+              "Q2000T05L003",
+              "Q2000T05L007"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Aislamiento paradójico: soledad entre multitud",
+            "mode": "assertion",
+            "evidence": [
+              "Q2000T05L010",
+              "Q2000T05L011"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Voz reclama mente propia; alienación reafirmada",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2000T05L020",
+              "Q2000T05L025"
+            ]
+          }
+        ],
+        "counterreading": "La voz no resiste sino que colapsa bajo presión colectiva; el reclamo de autonomía es ilusorio y autodestructivo.",
+        "unsupported_inference": "El hablante supera la alienación y logra liberación personal efectiva al final."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.014769,
+      "exposure_ids": [
+        "Q2000T05L001",
+        "Q2000T05L002",
+        "Q2000T05L003",
+        "Q2000T05L004",
+        "Q2000T05L005",
+        "Q2000T05L006",
+        "Q2000T05L007",
+        "Q2000T05L008",
+        "Q2000T05L009",
+        "Q2000T05L010",
+        "Q2000T05L011",
+        "Q2000T05L012",
+        "Q2000T05L013",
+        "Q2000T05L014",
+        "Q2000T05L015",
+        "Q2000T05L016",
+        "Q2000T05L017",
+        "Q2000T05L018",
+        "Q2000T05L019",
+        "Q2000T05L020",
+        "Q2000T05L021",
+        "Q2000T05L022",
+        "Q2000T05L023",
+        "Q2000T05L024",
+        "Q2000T05L025"
+      ],
+      "response_sha256": "a90bb2b5e1983bb10584a93db1a39428d8521c2af5684cea943985f8df2e7ca2"
+    },
+    {
+      "song_id": "Q2000T05",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Se cuestiona una salida farmacológica y colectiva mientras la voz afirma recuperar control en un entorno de soledad y masas.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2000T05L014",
+              "Q2000T05L020"
+            ]
+          },
+          {
+            "label": "escape_intoxication",
+            "evidence": [
+              "Q2000T05L001",
+              "Q2000T05L016"
+            ]
+          },
+          {
+            "label": "social_alienation",
+            "evidence": [
+              "Q2000T05L010",
+              "Q2000T05L012"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "qualification",
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q2000T05L002",
+          "Q2000T05L007",
+          "Q2000T05L010",
+          "Q2000T05L023"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L002",
+            "Q2000T05L007",
+            "Q2000T05L014"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L003",
+            "Q2000T05L004",
+            "Q2000T05L015",
+            "Q2000T05L018"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L017",
+            "Q2000T05L021"
+          ]
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2000T05L014",
+            "Q2000T05L020"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Se plantea remedio dudoso y regreso imposible",
+            "mode": "question",
+            "evidence": [
+              "Q2000T05L002",
+              "Q2000T05L007"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Aislamiento entre multitud y revisión de mandato",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2000T05L012",
+              "Q2000T05L014"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Afirma recuperar mente, persiste la soledad",
+            "mode": "assertion",
+            "evidence": [
+              "Q2000T05L020",
+              "Q2000T05L025"
+            ]
+          }
+        ],
+        "counterreading": "Puede leerse como sátira política o religiosa sobre manipulación colectiva, no necesariamente sobre consumo o intoxicación literal.",
+        "unsupported_inference": "Que la voz logra liberarse efectivamente del sistema al final."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.01261,
+      "exposure_ids": [
+        "Q2000T05L001",
+        "Q2000T05L002",
+        "Q2000T05L003",
+        "Q2000T05L004",
+        "Q2000T05L005",
+        "Q2000T05L006",
+        "Q2000T05L007",
+        "Q2000T05L008",
+        "Q2000T05L009",
+        "Q2000T05L010",
+        "Q2000T05L011",
+        "Q2000T05L012",
+        "Q2000T05L013",
+        "Q2000T05L014",
+        "Q2000T05L015",
+        "Q2000T05L016",
+        "Q2000T05L017",
+        "Q2000T05L018",
+        "Q2000T05L019",
+        "Q2000T05L020",
+        "Q2000T05L021",
+        "Q2000T05L022",
+        "Q2000T05L023",
+        "Q2000T05L024",
+        "Q2000T05L025"
+      ],
+      "response_sha256": "9e9d97f57fcbcb0de6e063a24855988421b86333b2616dbfca5c3e76e145d3b1"
+    },
+    {
+      "song_id": "Q2002T07",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Una voz interroga a alguien sobre huir mientras evoca dominio y unión macabra bajo un árbol de horca.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2002T07L020",
+              "Q2002T07L021",
+              "Q2002T07L022"
+            ]
+          },
+          {
+            "label": "attachment_desire",
+            "evidence": [
+              "Q2002T07L011",
+              "Q2002T07L026",
+              "Q2002T07L036"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q2002T07L001",
+          "Q2002T07L008",
+          "Q2002T07L023",
+          "Q2002T07L037"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": "false",
+          "evidence": []
+        },
+        "other_perspective": {
+          "present": "true",
+          "evidence": [
+            "Q2002T07L001",
+            "Q2002T07L002",
+            "Q2002T07L003",
+            "Q2002T07L004"
+          ]
+        },
+        "consequences": {
+          "present": "false",
+          "evidence": []
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": "true",
+          "evidence": [
+            "Q2002T07L001",
+            "Q2002T07L002",
+            "Q2002T07L003",
+            "Q2002T07L004"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Pregunta si el otro huirá lejos",
+            "mode": "question",
+            "evidence": [
+              "Q2002T07L001",
+              "Q2002T07L004"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Imagen de dos unidos bajo árbol de horca; dominio señalado",
+            "mode": "assertion",
+            "evidence": [
+              "Q2002T07L011",
+              "Q2002T07L021"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Repetición sostenida de la unión bajo el árbol",
+            "mode": "assertion",
+            "evidence": [
+              "Q2002T07L036",
+              "Q2002T07L040"
+            ]
+          }
+        ],
+        "counterreading": "La unión bajo el árbol es voluntaria y erótica, no coercitiva; el control es mutuo o ilusorio.",
+        "unsupported_inference": "El hablante ha cometido un acto violento concreto contra la persona interpelada."
+      },
+      "validation_errors": [
+        "boolean_required_consequences",
+        "boolean_required_knowledge_limits",
+        "boolean_required_other_perspective",
+        "boolean_required_speech_act_change",
+        "empty_true_evidence_consequences",
+        "empty_true_evidence_knowledge_limits"
+      ],
+      "estimated_usd": 0.014724,
+      "exposure_ids": [
+        "Q2002T07L001",
+        "Q2002T07L002",
+        "Q2002T07L003",
+        "Q2002T07L004",
+        "Q2002T07L005",
+        "Q2002T07L006",
+        "Q2002T07L007",
+        "Q2002T07L008",
+        "Q2002T07L009",
+        "Q2002T07L010",
+        "Q2002T07L011",
+        "Q2002T07L012",
+        "Q2002T07L013",
+        "Q2002T07L014",
+        "Q2002T07L015",
+        "Q2002T07L016",
+        "Q2002T07L017",
+        "Q2002T07L018",
+        "Q2002T07L019",
+        "Q2002T07L020",
+        "Q2002T07L021",
+        "Q2002T07L022",
+        "Q2002T07L023",
+        "Q2002T07L024",
+        "Q2002T07L025",
+        "Q2002T07L026",
+        "Q2002T07L027",
+        "Q2002T07L028",
+        "Q2002T07L029",
+        "Q2002T07L030",
+        "Q2002T07L031",
+        "Q2002T07L032",
+        "Q2002T07L033",
+        "Q2002T07L034",
+        "Q2002T07L035",
+        "Q2002T07L036",
+        "Q2002T07L037",
+        "Q2002T07L038",
+        "Q2002T07L039",
+        "Q2002T07L040",
+        "Q2002T07L041"
+      ],
+      "response_sha256": "477f00a2b939525447e98ca8b59fa4c9c0cd3c7067e7bb7d655f458134e9dbc5"
+    },
+    {
+      "song_id": "Q2002T07",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Una voz mezcla unión íntima y control inquietante en una escena repetida y ambigua.",
+        "themes": [
+          {
+            "label": "attachment_desire",
+            "evidence": [
+              "Q2002T07L011",
+              "Q2002T07L015"
+            ]
+          },
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2002T07L021",
+              "Q2002T07L022"
+            ]
+          },
+          {
+            "label": "mortality_time",
+            "evidence": [
+              "Q2002T07L008",
+              "Q2002T07L033"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "qualification"
+        ],
+        "arc_evidence": [
+          "Q2002T07L001",
+          "Q2002T07L011",
+          "Q2002T07L017",
+          "Q2002T07L036"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2002T07L001",
+            "Q2002T07L017"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2002T07L001",
+            "Q2002T07L017"
+          ]
+        },
+        "consequences": {
+          "present": false,
+          "evidence": []
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2002T07L001",
+            "Q2002T07L017"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "pregunta por huida y dolor propio",
+            "mode": "question",
+            "evidence": [
+              "Q2002T07L001",
+              "Q2002T07L006"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "fusión de dos en escena fija",
+            "mode": "assertion",
+            "evidence": [
+              "Q2002T07L011",
+              "Q2002T07L023"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "la unión se repite sin cambio",
+            "mode": "assertion",
+            "evidence": [
+              "Q2002T07L036",
+              "Q2002T07L041"
+            ]
+          }
+        ],
+        "counterreading": "No describe dominio real sino fantasía ritual o imagen simbólica de unión peligrosa.",
+        "unsupported_inference": "Que ocurrió una muerte literal o biográfica en ese lugar."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.0097675,
+      "exposure_ids": [
+        "Q2002T07L001",
+        "Q2002T07L002",
+        "Q2002T07L003",
+        "Q2002T07L004",
+        "Q2002T07L005",
+        "Q2002T07L006",
+        "Q2002T07L007",
+        "Q2002T07L008",
+        "Q2002T07L009",
+        "Q2002T07L010",
+        "Q2002T07L011",
+        "Q2002T07L012",
+        "Q2002T07L013",
+        "Q2002T07L014",
+        "Q2002T07L015",
+        "Q2002T07L016",
+        "Q2002T07L017",
+        "Q2002T07L018",
+        "Q2002T07L019",
+        "Q2002T07L020",
+        "Q2002T07L021",
+        "Q2002T07L022",
+        "Q2002T07L023",
+        "Q2002T07L024",
+        "Q2002T07L025",
+        "Q2002T07L026",
+        "Q2002T07L027",
+        "Q2002T07L028",
+        "Q2002T07L029",
+        "Q2002T07L030",
+        "Q2002T07L031",
+        "Q2002T07L032",
+        "Q2002T07L033",
+        "Q2002T07L034",
+        "Q2002T07L035",
+        "Q2002T07L036",
+        "Q2002T07L037",
+        "Q2002T07L038",
+        "Q2002T07L039",
+        "Q2002T07L040",
+        "Q2002T07L041"
+      ],
+      "response_sha256": "21ae0c74131f4b2a757e8cd2c431b40df947106e881f888b0339133c70d8ed37"
+    },
+    {
+      "song_id": "Q2005T07",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Una voz corteja a una mujer solitaria prometiendo comprensión y amor exclusivo.",
+        "themes": [
+          {
+            "label": "attachment_desire",
+            "evidence": [
+              "Q2005T07L005",
+              "Q2005T07L006",
+              "Q2005T07L007"
+            ]
+          },
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2005T07L009",
+              "Q2005T07L010",
+              "Q2005T07L017"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q2005T07L009",
+          "Q2005T07L021",
+          "Q2005T07L017",
+          "Q2005T07L018"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": false,
+          "evidence": []
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2005T07L017"
+          ]
+        },
+        "consequences": {
+          "present": false,
+          "evidence": []
+        },
+        "external_outcome": "desired_or_promised_change",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2005T07L003",
+            "Q2005T07L005",
+            "Q2005T07L006"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Voz llama a mujer solitaria y pide entrar",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2005T07L001",
+              "Q2005T07L003"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Voz promete amor exclusivo y comprensión profunda",
+            "mode": "desire",
+            "evidence": [
+              "Q2005T07L005",
+              "Q2005T07L007"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Estribillo repetido; intimidad descrita; terceros cuestionan la relación",
+            "mode": "assertion",
+            "evidence": [
+              "Q2005T07L017",
+              "Q2005T07L025"
+            ]
+          }
+        ],
+        "counterreading": "La voz no libera sino que ejerce presión sobre una mujer vulnerable, reproduciendo control bajo apariencia de rescate.",
+        "unsupported_inference": "La mujer acepta la propuesta y abandona su aislamiento previo."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.013716,
+      "exposure_ids": [
+        "Q2005T07L001",
+        "Q2005T07L002",
+        "Q2005T07L003",
+        "Q2005T07L004",
+        "Q2005T07L005",
+        "Q2005T07L006",
+        "Q2005T07L007",
+        "Q2005T07L008",
+        "Q2005T07L009",
+        "Q2005T07L010",
+        "Q2005T07L011",
+        "Q2005T07L012",
+        "Q2005T07L013",
+        "Q2005T07L014",
+        "Q2005T07L015",
+        "Q2005T07L016",
+        "Q2005T07L017",
+        "Q2005T07L018",
+        "Q2005T07L019",
+        "Q2005T07L020",
+        "Q2005T07L021",
+        "Q2005T07L022",
+        "Q2005T07L023",
+        "Q2005T07L024",
+        "Q2005T07L025"
+      ],
+      "response_sha256": "ffc094d344d7bd87f9e13810e20c61487d925440640a62c9fa64970bcf4277d0"
+    },
+    {
+      "song_id": "Q2005T07",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Una voz corteja e insta a cambiar de vida frente a juicio externo y cercanía insinuada.",
+        "themes": [
+          {
+            "label": "attachment_desire",
+            "evidence": [
+              "Q2005T07L003",
+              "Q2005T07L005",
+              "Q2005T07L015"
+            ]
+          },
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2005T07L006",
+              "Q2005T07L009",
+              "Q2005T07L022"
+            ]
+          },
+          {
+            "label": "social_alienation",
+            "evidence": [
+              "Q2005T07L017",
+              "Q2005T07L010"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "refusal_or_countervoice"
+        ],
+        "arc_evidence": [
+          "Q2005T07L009",
+          "Q2005T07L017",
+          "Q2005T07L021",
+          "Q2005T07L025"
+        ],
+        "voice": "multiple",
+        "knowledge_limits": {
+          "present": false,
+          "evidence": []
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2005T07L017"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2005T07L017",
+            "Q2005T07L018"
+          ]
+        },
+        "external_outcome": "desired_or_promised_change",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2005T07L003",
+            "Q2005T07L009",
+            "Q2005T07L025"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "acoso afectivo desde afuera",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2005T07L002",
+              "Q2005T07L003"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "promete exclusividad y comprensión",
+            "mode": "assertion",
+            "evidence": [
+              "Q2005T07L006",
+              "Q2005T07L018"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "repite pedido de cambio",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2005T07L021",
+              "Q2005T07L025"
+            ]
+          }
+        ],
+        "counterreading": "Más que rescate, puede ser presión posesiva disfrazada de cuidado y deseo.",
+        "unsupported_inference": "Ella realmente entra en una relación nueva y estable."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.0097575,
+      "exposure_ids": [
+        "Q2005T07L001",
+        "Q2005T07L002",
+        "Q2005T07L003",
+        "Q2005T07L004",
+        "Q2005T07L005",
+        "Q2005T07L006",
+        "Q2005T07L007",
+        "Q2005T07L008",
+        "Q2005T07L009",
+        "Q2005T07L010",
+        "Q2005T07L011",
+        "Q2005T07L012",
+        "Q2005T07L013",
+        "Q2005T07L014",
+        "Q2005T07L015",
+        "Q2005T07L016",
+        "Q2005T07L017",
+        "Q2005T07L018",
+        "Q2005T07L019",
+        "Q2005T07L020",
+        "Q2005T07L021",
+        "Q2005T07L022",
+        "Q2005T07L023",
+        "Q2005T07L024",
+        "Q2005T07L025"
+      ],
+      "response_sha256": "d63ee06acf2551317a63e27da7ecad7ce125b92425b34af933b30acc6d2ebd6b"
+    },
+    {
+      "song_id": "Q2007T06",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Voz confronta colectivo manipulado y declara resistencia corrosiva ante control ajeno",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2007T06L007",
+              "Q2007T06L011",
+              "Q2007T06L015",
+              "Q2007T06L025"
+            ]
+          },
+          {
+            "label": "social_alienation",
+            "evidence": [
+              "Q2007T06L008",
+              "Q2007T06L012",
+              "Q2007T06L017"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q2007T06L015",
+          "Q2007T06L036",
+          "Q2007T06L023",
+          "Q2007T06L034"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": false,
+          "evidence": []
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L031",
+            "Q2007T06L032",
+            "Q2007T06L033"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L018",
+            "Q2007T06L028"
+          ]
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L015",
+            "Q2007T06L016"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "voz declara indiferencia ante el otro manipulado",
+            "mode": "assertion",
+            "evidence": [
+              "Q2007T06L004",
+              "Q2007T06L007"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "voz afirma imposibilidad de ser eliminada o ignorada",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2007T06L015",
+              "Q2007T06L016"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "voz reitera corrosión y aislamiento sin resolución",
+            "mode": "assertion",
+            "evidence": [
+              "Q2007T06L034",
+              "Q2007T06L041"
+            ]
+          }
+        ],
+        "counterreading": "La voz no confronta a otro sino que describe su propio estado de intoxicación y desintegración identitaria interna",
+        "unsupported_inference": "La voz experimenta una liberación o triunfo definitivo sobre el colectivo controlado"
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.014781,
+      "exposure_ids": [
+        "Q2007T06L001",
+        "Q2007T06L002",
+        "Q2007T06L003",
+        "Q2007T06L004",
+        "Q2007T06L005",
+        "Q2007T06L006",
+        "Q2007T06L007",
+        "Q2007T06L008",
+        "Q2007T06L009",
+        "Q2007T06L010",
+        "Q2007T06L011",
+        "Q2007T06L012",
+        "Q2007T06L013",
+        "Q2007T06L014",
+        "Q2007T06L015",
+        "Q2007T06L016",
+        "Q2007T06L017",
+        "Q2007T06L018",
+        "Q2007T06L019",
+        "Q2007T06L020",
+        "Q2007T06L021",
+        "Q2007T06L022",
+        "Q2007T06L023",
+        "Q2007T06L024",
+        "Q2007T06L025",
+        "Q2007T06L026",
+        "Q2007T06L027",
+        "Q2007T06L028",
+        "Q2007T06L029",
+        "Q2007T06L030",
+        "Q2007T06L031",
+        "Q2007T06L032",
+        "Q2007T06L033",
+        "Q2007T06L034",
+        "Q2007T06L035",
+        "Q2007T06L036",
+        "Q2007T06L037",
+        "Q2007T06L038",
+        "Q2007T06L039",
+        "Q2007T06L040",
+        "Q2007T06L041",
+        "Q2007T06L042"
+      ],
+      "response_sha256": "02f036f21e60434011a68a5dadea3112e07d7d304bcd0517e33ce4a500c03622"
+    },
+    {
+      "song_id": "Q2007T06",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Una voz agresiva rechaza al otro, lo deshumaniza y sostiene una confrontación tóxica sin cambio verificable.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2007T06L011",
+              "Q2007T06L012",
+              "Q2007T06L015",
+              "Q2007T06L016"
+            ]
+          },
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q2007T06L007",
+              "Q2007T06L008",
+              "Q2007T06L028",
+              "Q2007T06L029"
+            ]
+          },
+          {
+            "label": "social_alienation",
+            "evidence": [
+              "Q2007T06L033",
+              "Q2007T06L034"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "refusal_or_countervoice"
+        ],
+        "arc_evidence": [
+          "Q2007T06L015",
+          "Q2007T06L016",
+          "Q2007T06L036",
+          "Q2007T06L037"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L013",
+            "Q2007T06L024"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L015",
+            "Q2007T06L016",
+            "Q2007T06L032"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L011",
+            "Q2007T06L012",
+            "Q2007T06L013",
+            "Q2007T06L028",
+            "Q2007T06L029"
+          ]
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2007T06L003",
+            "Q2007T06L004",
+            "Q2007T06L015",
+            "Q2007T06L016"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "ataque y desprecio directo al otro",
+            "mode": "assertion",
+            "evidence": [
+              "Q2007T06L003",
+              "Q2007T06L004"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "denuncia manipulación y arrastre",
+            "mode": "assertion",
+            "evidence": [
+              "Q2007T06L011",
+              "Q2007T06L012"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "repite desafío y hostilidad química",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2007T06L036",
+              "Q2007T06L037"
+            ]
+          }
+        ],
+        "counterreading": "Puede leerse como autodescripción de colapso mental y adicción, no como ataque literal a otra persona.",
+        "unsupported_inference": "Que ocurrió una ruptura amorosa concreta con hechos verificables."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.013955,
+      "exposure_ids": [
+        "Q2007T06L001",
+        "Q2007T06L002",
+        "Q2007T06L003",
+        "Q2007T06L004",
+        "Q2007T06L005",
+        "Q2007T06L006",
+        "Q2007T06L007",
+        "Q2007T06L008",
+        "Q2007T06L009",
+        "Q2007T06L010",
+        "Q2007T06L011",
+        "Q2007T06L012",
+        "Q2007T06L013",
+        "Q2007T06L014",
+        "Q2007T06L015",
+        "Q2007T06L016",
+        "Q2007T06L017",
+        "Q2007T06L018",
+        "Q2007T06L019",
+        "Q2007T06L020",
+        "Q2007T06L021",
+        "Q2007T06L022",
+        "Q2007T06L023",
+        "Q2007T06L024",
+        "Q2007T06L025",
+        "Q2007T06L026",
+        "Q2007T06L027",
+        "Q2007T06L028",
+        "Q2007T06L029",
+        "Q2007T06L030",
+        "Q2007T06L031",
+        "Q2007T06L032",
+        "Q2007T06L033",
+        "Q2007T06L034",
+        "Q2007T06L035",
+        "Q2007T06L036",
+        "Q2007T06L037",
+        "Q2007T06L038",
+        "Q2007T06L039",
+        "Q2007T06L040",
+        "Q2007T06L041",
+        "Q2007T06L042"
+      ],
+      "response_sha256": "f731bf612241946e623ed7e73101ecfff75bdad7955c2f71c1a546a17cbadb13"
+    },
+    {
+      "song_id": "Q2013T05",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Voz poética busca sanación y olvido rindiéndose ante el sol como deidad en un espacio vacío y atemporal.",
+        "themes": [
+          {
+            "label": "escape_intoxication",
+            "evidence": [
+              "Q2013T05L001",
+              "Q2013T05L003",
+              "Q2013T05L004"
+            ]
+          },
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q2013T05L007",
+              "Q2013T05L025",
+              "Q2013T05L027"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q2013T05L006",
+          "Q2013T05L017",
+          "Q2013T05L025",
+          "Q2013T05L027"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2013T05L011",
+            "Q2013T05L012"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2013T05L025",
+            "Q2013T05L027"
+          ]
+        },
+        "consequences": {
+          "present": false,
+          "evidence": []
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": false,
+          "evidence": []
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Deseo de vacío y olvido más allá del camino",
+            "mode": "desire",
+            "evidence": [
+              "Q2013T05L001",
+              "Q2013T05L004"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Devoción repetida al sol como dios sanador",
+            "mode": "assertion",
+            "evidence": [
+              "Q2013T05L007",
+              "Q2013T05L018"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Contraste entre paganos y su anhelo celestial",
+            "mode": "assertion",
+            "evidence": [
+              "Q2013T05L025",
+              "Q2013T05L027"
+            ]
+          }
+        ],
+        "counterreading": "La voz no se identifica con los creyentes sino irónicamente con los paganos que también desean algo del cielo.",
+        "unsupported_inference": "La sanación mencionada implica una herida o trauma personal previo del hablante."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.013818,
+      "exposure_ids": [
+        "Q2013T05L001",
+        "Q2013T05L002",
+        "Q2013T05L003",
+        "Q2013T05L004",
+        "Q2013T05L005",
+        "Q2013T05L006",
+        "Q2013T05L007",
+        "Q2013T05L008",
+        "Q2013T05L009",
+        "Q2013T05L010",
+        "Q2013T05L011",
+        "Q2013T05L012",
+        "Q2013T05L013",
+        "Q2013T05L014",
+        "Q2013T05L015",
+        "Q2013T05L016",
+        "Q2013T05L017",
+        "Q2013T05L018",
+        "Q2013T05L019",
+        "Q2013T05L020",
+        "Q2013T05L021",
+        "Q2013T05L022",
+        "Q2013T05L023",
+        "Q2013T05L024",
+        "Q2013T05L025",
+        "Q2013T05L026",
+        "Q2013T05L027"
+      ],
+      "response_sha256": "1466a247aae96ac33b5a23b47b0708d89491638db06cc7c7db38b369e2798190"
+    },
+    {
+      "song_id": "Q2013T05",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Se exalta un vacío trascendente y un rito solar, con certeza repetida pero límites sobre tiempo y alcance.",
+        "themes": [
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q2013T05L007",
+              "Q2013T05L009",
+              "Q2013T05L018"
+            ]
+          },
+          {
+            "label": "mortality_time",
+            "evidence": [
+              "Q2013T05L001",
+              "Q2013T05L002",
+              "Q2013T05L011",
+              "Q2013T05L012"
+            ]
+          },
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2013T05L006",
+              "Q2013T05L008",
+              "Q2013T05L022"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "qualification"
+        ],
+        "arc_evidence": [
+          "Q2013T05L003",
+          "Q2013T05L011",
+          "Q2013T05L017",
+          "Q2013T05L027"
+        ],
+        "voice": "one",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2013T05L011",
+            "Q2013T05L012"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2013T05L025",
+            "Q2013T05L027"
+          ]
+        },
+        "consequences": {
+          "present": false,
+          "evidence": []
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": false,
+          "evidence": []
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "vacío y final se valoran positivamente",
+            "mode": "assertion",
+            "evidence": [
+              "Q2013T05L002",
+              "Q2013T05L003"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "admite no saber del tiempo",
+            "mode": "assertion",
+            "evidence": [
+              "Q2013T05L011",
+              "Q2013T05L012"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "persiste rito solar y juicio a otros",
+            "mode": "assertion",
+            "evidence": [
+              "Q2013T05L023",
+              "Q2013T05L027"
+            ]
+          }
+        ],
+        "counterreading": "No hay rito religioso estable; podría ser imaginería de purga mental y pequeñez cósmica sin doctrina.",
+        "unsupported_inference": "Ocurre una curación real y efectiva sobre personas concretas."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.00997,
+      "exposure_ids": [
+        "Q2013T05L001",
+        "Q2013T05L002",
+        "Q2013T05L003",
+        "Q2013T05L004",
+        "Q2013T05L005",
+        "Q2013T05L006",
+        "Q2013T05L007",
+        "Q2013T05L008",
+        "Q2013T05L009",
+        "Q2013T05L010",
+        "Q2013T05L011",
+        "Q2013T05L012",
+        "Q2013T05L013",
+        "Q2013T05L014",
+        "Q2013T05L015",
+        "Q2013T05L016",
+        "Q2013T05L017",
+        "Q2013T05L018",
+        "Q2013T05L019",
+        "Q2013T05L020",
+        "Q2013T05L021",
+        "Q2013T05L022",
+        "Q2013T05L023",
+        "Q2013T05L024",
+        "Q2013T05L025",
+        "Q2013T05L026",
+        "Q2013T05L027"
+      ],
+      "response_sha256": "9caacaf6df2167fe0313105eb8f18ad8f10c5947a4602bacd2c931d93f80b594"
+    },
+    {
+      "song_id": "Q2017T05",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Voz caótica mezcla degradación, disfraces sociales y demanda de satisfacción sin resolución clara",
+        "themes": [
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q2017T05L010",
+              "Q2017T05L020",
+              "Q2017T05L031",
+              "Q2017T05L032"
+            ]
+          },
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2017T05L025",
+              "Q2017T05L026",
+              "Q2017T05L029",
+              "Q2017T05L035"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reaffirmation",
+          "juxtaposition"
+        ],
+        "arc_evidence": [
+          "Q2017T05L009",
+          "Q2017T05L022",
+          "Q2017T05L048",
+          "Q2017T05L031"
+        ],
+        "voice": "unclear",
+        "knowledge_limits": {
+          "present": false,
+          "evidence": []
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L020",
+            "Q2017T05L035",
+            "Q2017T05L036"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L005",
+            "Q2017T05L019",
+            "Q2017T05L031"
+          ]
+        },
+        "external_outcome": "unclear",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L025",
+            "Q2017T05L029",
+            "Q2017T05L046"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Mente perturbada, degradación y disfraces presentados",
+            "mode": "assertion",
+            "evidence": [
+              "Q2017T05L001",
+              "Q2017T05L006"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Voz declara pelea y exige satisfacción esta noche",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2017T05L025",
+              "Q2017T05L029"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Supremacía repetida; polarización declarada sin cierre",
+            "mode": "assertion",
+            "evidence": [
+              "Q2017T05L048",
+              "Q2017T05L049"
+            ]
+          }
+        ],
+        "counterreading": "La voz no es agente sino víctima que imita agresividad como mecanismo de defensa ante humillación",
+        "unsupported_inference": "La voz logra la satisfacción demandada y supera su degradación al final"
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.015843,
+      "exposure_ids": [
+        "Q2017T05L001",
+        "Q2017T05L002",
+        "Q2017T05L003",
+        "Q2017T05L004",
+        "Q2017T05L005",
+        "Q2017T05L006",
+        "Q2017T05L007",
+        "Q2017T05L008",
+        "Q2017T05L009",
+        "Q2017T05L010",
+        "Q2017T05L011",
+        "Q2017T05L012",
+        "Q2017T05L013",
+        "Q2017T05L014",
+        "Q2017T05L015",
+        "Q2017T05L016",
+        "Q2017T05L017",
+        "Q2017T05L018",
+        "Q2017T05L019",
+        "Q2017T05L020",
+        "Q2017T05L021",
+        "Q2017T05L022",
+        "Q2017T05L023",
+        "Q2017T05L024",
+        "Q2017T05L025",
+        "Q2017T05L026",
+        "Q2017T05L027",
+        "Q2017T05L028",
+        "Q2017T05L029",
+        "Q2017T05L030",
+        "Q2017T05L031",
+        "Q2017T05L032",
+        "Q2017T05L033",
+        "Q2017T05L034",
+        "Q2017T05L035",
+        "Q2017T05L036",
+        "Q2017T05L037",
+        "Q2017T05L038",
+        "Q2017T05L039",
+        "Q2017T05L040",
+        "Q2017T05L041",
+        "Q2017T05L042",
+        "Q2017T05L043",
+        "Q2017T05L044",
+        "Q2017T05L045",
+        "Q2017T05L046",
+        "Q2017T05L047",
+        "Q2017T05L048",
+        "Q2017T05L049"
+      ],
+      "response_sha256": "986746bfc73b46493ac64c7cb24b5f1dc84c656a4b6674be51d7dd085449ebb8"
+    },
+    {
+      "song_id": "Q2017T05",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Una voz alterna burla, deseo agresivo y resistencia, entre intoxicación, vergüenza y autoimagen extrema sin cierre estable.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2017T05L015",
+              "Q2017T05L025",
+              "Q2017T05L029",
+              "Q2017T05L036"
+            ]
+          },
+          {
+            "label": "escape_intoxication",
+            "evidence": [
+              "Q2017T05L017",
+              "Q2017T05L033",
+              "Q2017T05L034"
+            ]
+          },
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q2017T05L020",
+              "Q2017T05L031",
+              "Q2017T05L032",
+              "Q2017T05L040"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "juxtaposition",
+          "refusal_or_countervoice",
+          "reaffirmation"
+        ],
+        "arc_evidence": [
+          "Q2017T05L015",
+          "Q2017T05L020",
+          "Q2017T05L025",
+          "Q2017T05L038"
+        ],
+        "voice": "multiple",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L003",
+            "Q2017T05L020"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L015",
+            "Q2017T05L020",
+            "Q2017T05L035",
+            "Q2017T05L036"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L005",
+            "Q2017T05L019",
+            "Q2017T05L031"
+          ]
+        },
+        "external_outcome": "desired_or_promised_change",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2017T05L008",
+            "Q2017T05L015",
+            "Q2017T05L029"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "diagnóstico caótico y ofrecimiento ambiguo",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2017T05L001",
+              "Q2017T05L008"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "malestar, negación y defensa performativa",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2017T05L020",
+              "Q2017T05L025"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "provocación sexual y autoafirmación polarizante",
+            "mode": "assertion",
+            "evidence": [
+              "Q2017T05L046",
+              "Q2017T05L049"
+            ]
+          }
+        ],
+        "counterreading": "Más que conflicto real, puede ser una serie de poses grotescas y juegos verbales sobre exceso, sexo y fármacos.",
+        "unsupported_inference": "Que ocurre una reconciliación o mejora psicológica verificable."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.0145525,
+      "exposure_ids": [
+        "Q2017T05L001",
+        "Q2017T05L002",
+        "Q2017T05L003",
+        "Q2017T05L004",
+        "Q2017T05L005",
+        "Q2017T05L006",
+        "Q2017T05L007",
+        "Q2017T05L008",
+        "Q2017T05L009",
+        "Q2017T05L010",
+        "Q2017T05L011",
+        "Q2017T05L012",
+        "Q2017T05L013",
+        "Q2017T05L014",
+        "Q2017T05L015",
+        "Q2017T05L016",
+        "Q2017T05L017",
+        "Q2017T05L018",
+        "Q2017T05L019",
+        "Q2017T05L020",
+        "Q2017T05L021",
+        "Q2017T05L022",
+        "Q2017T05L023",
+        "Q2017T05L024",
+        "Q2017T05L025",
+        "Q2017T05L026",
+        "Q2017T05L027",
+        "Q2017T05L028",
+        "Q2017T05L029",
+        "Q2017T05L030",
+        "Q2017T05L031",
+        "Q2017T05L032",
+        "Q2017T05L033",
+        "Q2017T05L034",
+        "Q2017T05L035",
+        "Q2017T05L036",
+        "Q2017T05L037",
+        "Q2017T05L038",
+        "Q2017T05L039",
+        "Q2017T05L040",
+        "Q2017T05L041",
+        "Q2017T05L042",
+        "Q2017T05L043",
+        "Q2017T05L044",
+        "Q2017T05L045",
+        "Q2017T05L046",
+        "Q2017T05L047",
+        "Q2017T05L048",
+        "Q2017T05L049"
+      ],
+      "response_sha256": "1610b6be2b8706fcc6869e6cd0622c4201fcb7fc865b54306b883106e054304a"
+    },
+    {
+      "song_id": "Q2023T05",
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "returned_model": "claude-sonnet-4-6",
+      "parsed": {
+        "summary": "Voz que rechaza el ascenso corporativo y la sumisión tras reconocer el peso de cadenas ya cortadas.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2023T05L001",
+              "Q2023T05L002",
+              "Q2023T05L004",
+              "Q2023T05L006",
+              "Q2023T05L045"
+            ]
+          },
+          {
+            "label": "material_exchange",
+            "evidence": [
+              "Q2023T05L011",
+              "Q2023T05L012",
+              "Q2023T05L033",
+              "Q2023T05L034",
+              "Q2023T05L035"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reported_transition",
+          "refusal_or_countervoice"
+        ],
+        "arc_evidence": [
+          "Q2023T05L025",
+          "Q2023T05L026",
+          "Q2023T05L045",
+          "Q2023T05L048"
+        ],
+        "voice": "multiple",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L038",
+            "Q2023T05L026"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L016",
+            "Q2023T05L017",
+            "Q2023T05L018",
+            "Q2023T05L032"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L017",
+            "Q2023T05L018",
+            "Q2023T05L019",
+            "Q2023T05L035"
+          ]
+        },
+        "external_outcome": "maintained_state",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L045",
+            "Q2023T05L048"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "Imperativo de sumisión y silencio para ascender",
+            "mode": "assertion",
+            "evidence": [
+              "Q2023T05L002",
+              "Q2023T05L006"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "Visión del triunfador que explota a otros; reconocimiento de cadenas propias",
+            "mode": "assertion",
+            "evidence": [
+              "Q2023T05L018",
+              "Q2023T05L025"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "Rechazo explícito a seguir ese camino",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2023T05L045",
+              "Q2023T05L048"
+            ]
+          }
+        ],
+        "counterreading": "La voz no ha escapado realmente; el rechazo final es deseo o advertencia, no liberación consumada.",
+        "unsupported_inference": "La voz experimenta una transformación personal completa y abandona definitivamente el mundo corporativo."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.016476,
+      "exposure_ids": [
+        "Q2023T05L001",
+        "Q2023T05L002",
+        "Q2023T05L003",
+        "Q2023T05L004",
+        "Q2023T05L005",
+        "Q2023T05L006",
+        "Q2023T05L007",
+        "Q2023T05L008",
+        "Q2023T05L009",
+        "Q2023T05L010",
+        "Q2023T05L011",
+        "Q2023T05L012",
+        "Q2023T05L013",
+        "Q2023T05L014",
+        "Q2023T05L015",
+        "Q2023T05L016",
+        "Q2023T05L017",
+        "Q2023T05L018",
+        "Q2023T05L019",
+        "Q2023T05L020",
+        "Q2023T05L021",
+        "Q2023T05L022",
+        "Q2023T05L023",
+        "Q2023T05L024",
+        "Q2023T05L025",
+        "Q2023T05L026",
+        "Q2023T05L027",
+        "Q2023T05L028",
+        "Q2023T05L029",
+        "Q2023T05L030",
+        "Q2023T05L031",
+        "Q2023T05L032",
+        "Q2023T05L033",
+        "Q2023T05L034",
+        "Q2023T05L035",
+        "Q2023T05L036",
+        "Q2023T05L037",
+        "Q2023T05L038",
+        "Q2023T05L039",
+        "Q2023T05L040",
+        "Q2023T05L041",
+        "Q2023T05L042",
+        "Q2023T05L043",
+        "Q2023T05L044",
+        "Q2023T05L045",
+        "Q2023T05L046",
+        "Q2023T05L047",
+        "Q2023T05L048"
+      ],
+      "response_sha256": "937046ed2f12c5e64d103ac36a978eafbe06d8910e1b8944899942e58126ae16"
+    },
+    {
+      "song_id": "Q2023T05",
+      "provider": "openai",
+      "requested_model": "gpt-5.4",
+      "returned_model": "gpt-5.4-2026-03-05",
+      "parsed": {
+        "summary": "Critica someterse al éxito corporativo y termina con un rechazo a seguir esa vía.",
+        "themes": [
+          {
+            "label": "agency_control",
+            "evidence": [
+              "Q2023T05L002",
+              "Q2023T05L004",
+              "Q2023T05L025",
+              "Q2023T05L045"
+            ]
+          },
+          {
+            "label": "material_exchange",
+            "evidence": [
+              "Q2023T05L011",
+              "Q2023T05L016",
+              "Q2023T05L034",
+              "Q2023T05L035"
+            ]
+          },
+          {
+            "label": "identity_performance",
+            "evidence": [
+              "Q2023T05L014",
+              "Q2023T05L018",
+              "Q2023T05L043"
+            ]
+          }
+        ],
+        "arc_labels": [
+          "reported_transition",
+          "refusal_or_countervoice",
+          "qualification"
+        ],
+        "arc_evidence": [
+          "Q2023T05L025",
+          "Q2023T05L026",
+          "Q2023T05L038",
+          "Q2023T05L045"
+        ],
+        "voice": "multiple",
+        "knowledge_limits": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L038"
+          ]
+        },
+        "other_perspective": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L001",
+            "Q2023T05L032",
+            "Q2023T05L043"
+          ]
+        },
+        "consequences": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L003",
+            "Q2023T05L012",
+            "Q2023T05L035",
+            "Q2023T05L045"
+          ]
+        },
+        "external_outcome": "reported_change",
+        "speech_act_change": {
+          "present": true,
+          "evidence": [
+            "Q2023T05L036",
+            "Q2023T05L045",
+            "Q2023T05L047"
+          ]
+        },
+        "stages": [
+          {
+            "region": "beginning",
+            "state": "mandatos de sumisión para ascender",
+            "mode": "assertion",
+            "evidence": [
+              "Q2023T05L002",
+              "Q2023T05L007"
+            ]
+          },
+          {
+            "region": "middle",
+            "state": "reconoce opresión y apego",
+            "mode": "assertion",
+            "evidence": [
+              "Q2023T05L025",
+              "Q2023T05L029"
+            ]
+          },
+          {
+            "region": "ending",
+            "state": "rechaza seguir al otro",
+            "mode": "speech_act",
+            "evidence": [
+              "Q2023T05L045",
+              "Q2023T05L048"
+            ]
+          }
+        ],
+        "counterreading": "No narra liberación personal estable; puede ser una sátira fragmentaria sobre el costo social del triunfo.",
+        "unsupported_inference": "Que el hablante dejó definitivamente su empleo o relación."
+      },
+      "validation_errors": [],
+      "estimated_usd": 0.0115575,
+      "exposure_ids": [
+        "Q2023T05L001",
+        "Q2023T05L002",
+        "Q2023T05L003",
+        "Q2023T05L004",
+        "Q2023T05L005",
+        "Q2023T05L006",
+        "Q2023T05L007",
+        "Q2023T05L008",
+        "Q2023T05L009",
+        "Q2023T05L010",
+        "Q2023T05L011",
+        "Q2023T05L012",
+        "Q2023T05L013",
+        "Q2023T05L014",
+        "Q2023T05L015",
+        "Q2023T05L016",
+        "Q2023T05L017",
+        "Q2023T05L018",
+        "Q2023T05L019",
+        "Q2023T05L020",
+        "Q2023T05L021",
+        "Q2023T05L022",
+        "Q2023T05L023",
+        "Q2023T05L024",
+        "Q2023T05L025",
+        "Q2023T05L026",
+        "Q2023T05L027",
+        "Q2023T05L028",
+        "Q2023T05L029",
+        "Q2023T05L030",
+        "Q2023T05L031",
+        "Q2023T05L032",
+        "Q2023T05L033",
+        "Q2023T05L034",
+        "Q2023T05L035",
+        "Q2023T05L036",
+        "Q2023T05L037",
+        "Q2023T05L038",
+        "Q2023T05L039",
+        "Q2023T05L040",
+        "Q2023T05L041",
+        "Q2023T05L042",
+        "Q2023T05L043",
+        "Q2023T05L044",
+        "Q2023T05L045",
+        "Q2023T05L046",
+        "Q2023T05L047",
+        "Q2023T05L048"
+      ],
+      "response_sha256": "f52e52e8d2dd3a4e55fe037de2d8a620a611f3309fb0dea9e152464347aa265e"
+    }
+  ],
+  "request_errors": [],
+  "budget": {
+    "ceiling_usd": 5.0,
+    "accounted_usd": 0.57698235,
+    "unsettled_reserved_usd": 0.05379125,
+    "requests": 125,
+    "successful": 120,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

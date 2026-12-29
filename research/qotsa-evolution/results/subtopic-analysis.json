@@ -1,0 +1,3199 @@
+{
+  "schema": "qotsa-subtopic-secondary-analysis-v1",
+  "phase": "exploratory_secondary_after_album_close_readings",
+  "n_songs": 88,
+  "n_readers": 2,
+  "n_subtopics": 6,
+  "competitive_cap": null,
+  "source_sha256": "a09c4d454361ba7ce26a37be130ac27157481d987923f25d3ad97339abf60c0b",
+  "rubric_sha256": "c04d78594c501f6b606de7d4a1afac5824f622dbf8854a529f3d0fb19f8bc675",
+  "warning_es": "Conteos de juicios exploratorios sobre definiciones fijadas después de la primera lectura. Dos lectores presentes no equivalen a verdad; un cero significa no detección según esta regla.",
+  "subtopics": [
+    {
+      "id": "ST01",
+      "label_es": "Posesión y retención del vínculo",
+      "albums": [
+        {
+          "album_id": "qotsa1998",
+          "album": "Queens of the Stone Age",
+          "year": 1998,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "compelling_recognition": 3,
+                "claiming_exclusivity": 1,
+                "limiting_exit_or_belonging": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7,
+              "mechanisms_when_present": {
+                "claiming_exclusivity": 2,
+                "limiting_exit_or_belonging": 3,
+                "compelling_recognition": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 7
+              }
+            }
+          },
+          "present_both": 4,
+          "present_either": 8,
+          "same_status": 6
+        },
+        {
+          "album_id": "rated2000",
+          "album": "Rated R",
+          "year": 2000,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 1,
+              "absent": 7,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "compelling_recognition": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "claiming_exclusivity": 1,
+                "limiting_exit_or_belonging": 3,
+                "recognizing_nonpossession": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 5,
+          "same_status": 6
+        },
+        {
+          "album_id": "deaf2002",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 8,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.5714285714285714,
+              "mechanisms_when_present": {
+                "claiming_exclusivity": 4,
+                "recognizing_nonpossession": 2,
+                "limiting_exit_or_belonging": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 8
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 9,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.6428571428571429,
+              "mechanisms_when_present": {
+                "claiming_exclusivity": 4,
+                "limiting_exit_or_belonging": 4,
+                "compelling_recognition": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 9
+              }
+            }
+          },
+          "present_both": 8,
+          "present_either": 9,
+          "same_status": 13
+        },
+        {
+          "album_id": "lullabies2005",
+          "album": "Lullabies to Paralyze",
+          "year": 2005,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 9,
+              "ambiguous": 2,
+              "absent": 3,
+              "present_fraction": 0.6428571428571429,
+              "mechanisms_when_present": {
+                "mixed": 2,
+                "compelling_recognition": 1,
+                "claiming_exclusivity": 4,
+                "limiting_exit_or_belonging": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 9
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 11,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7857142857142857,
+              "mechanisms_when_present": {
+                "limiting_exit_or_belonging": 6,
+                "claiming_exclusivity": 5
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 9,
+                "attempted": 2
+              }
+            }
+          },
+          "present_both": 8,
+          "present_either": 12,
+          "same_status": 10
+        },
+        {
+          "album_id": "era2007",
+          "album": "Era Vulgaris",
+          "year": 2007,
+          "n": 11,
+          "providers": {
+            "openai": {
+              "n": 11,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.36363636363636365,
+              "mechanisms_when_present": {
+                "compelling_recognition": 1,
+                "limiting_exit_or_belonging": 3
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4
+              }
+            },
+            "anthropic": {
+              "n": 11,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 4,
+              "present_fraction": 0.6363636363636364,
+              "mechanisms_when_present": {
+                "limiting_exit_or_belonging": 4,
+                "recognizing_nonpossession": 1,
+                "compelling_recognition": 1,
+                "claiming_exclusivity": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5,
+                "attempted": 2
+              }
+            }
+          },
+          "present_both": 3,
+          "present_either": 8,
+          "same_status": 6
+        },
+        {
+          "album_id": "clockwork2013",
+          "album": "...Like Clockwork",
+          "year": 2013,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 1,
+              "absent": 4,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "recognizing_nonpossession": 1,
+                "claiming_exclusivity": 2,
+                "limiting_exit_or_belonging": 1,
+                "compelling_recognition": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4,
+                "attempted": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 2,
+              "absent": 3,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "limiting_exit_or_belonging": 3,
+                "claiming_exclusivity": 1,
+                "compelling_recognition": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 4,
+          "present_either": 6,
+          "same_status": 7
+        },
+        {
+          "album_id": "villains2017",
+          "album": "Villains",
+          "year": 2017,
+          "n": 9,
+          "providers": {
+            "openai": {
+              "n": 9,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 2,
+              "present_fraction": 0.7777777777777778,
+              "mechanisms_when_present": {
+                "claiming_exclusivity": 5,
+                "mixed": 1,
+                "limiting_exit_or_belonging": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 7
+              }
+            },
+            "anthropic": {
+              "n": 9,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 2,
+              "present_fraction": 0.7777777777777778,
+              "mechanisms_when_present": {
+                "limiting_exit_or_belonging": 3,
+                "claiming_exclusivity": 2,
+                "compelling_recognition": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 7,
+          "present_either": 7,
+          "same_status": 9
+        },
+        {
+          "album_id": "roman2023",
+          "album": "In Times New Roman...",
+          "year": 2023,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.4,
+              "mechanisms_when_present": {
+                "limiting_exit_or_belonging": 2,
+                "claiming_exclusivity": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 6,
+              "ambiguous": 0,
+              "absent": 4,
+              "present_fraction": 0.6,
+              "mechanisms_when_present": {
+                "limiting_exit_or_belonging": 2,
+                "compelling_recognition": 1,
+                "recognizing_nonpossession": 2,
+                "claiming_exclusivity": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6
+              }
+            }
+          },
+          "present_both": 3,
+          "present_either": 7,
+          "same_status": 6
+        }
+      ],
+      "totals": {
+        "openai": {
+          "present": 44,
+          "ambiguous": 4,
+          "absent": 40
+        },
+        "anthropic": {
+          "present": 57,
+          "ambiguous": 2,
+          "absent": 29
+        }
+      },
+      "status_agreement": 0.7159090909090909,
+      "present_both_ids": [
+        "Q1998T01",
+        "Q1998T03",
+        "Q1998T05",
+        "Q1998T09",
+        "Q2000T02",
+        "Q2000T07",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T04",
+        "Q2002T07",
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T10",
+        "Q2002T12",
+        "Q2005T04",
+        "Q2005T06",
+        "Q2005T07",
+        "Q2005T08",
+        "Q2005T09",
+        "Q2005T11",
+        "Q2005T12",
+        "Q2005T13",
+        "Q2007T02",
+        "Q2007T04",
+        "Q2007T06",
+        "Q2013T02",
+        "Q2013T04",
+        "Q2013T07",
+        "Q2013T09",
+        "Q2017T02",
+        "Q2017T03",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2017T07",
+        "Q2017T08",
+        "Q2017T09",
+        "Q2023T07",
+        "Q2023T08",
+        "Q2023T10"
+      ],
+      "present_either_ids": [
+        "Q1998T01",
+        "Q1998T02",
+        "Q1998T03",
+        "Q1998T05",
+        "Q1998T06",
+        "Q1998T07",
+        "Q1998T09",
+        "Q1998T10",
+        "Q2000T02",
+        "Q2000T03",
+        "Q2000T04",
+        "Q2000T07",
+        "Q2000T08",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T04",
+        "Q2002T06",
+        "Q2002T07",
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T10",
+        "Q2002T12",
+        "Q2005T01",
+        "Q2005T04",
+        "Q2005T05",
+        "Q2005T06",
+        "Q2005T07",
+        "Q2005T08",
+        "Q2005T09",
+        "Q2005T10",
+        "Q2005T11",
+        "Q2005T12",
+        "Q2005T13",
+        "Q2005T14",
+        "Q2007T02",
+        "Q2007T03",
+        "Q2007T04",
+        "Q2007T05",
+        "Q2007T06",
+        "Q2007T07",
+        "Q2007T10",
+        "Q2007T11",
+        "Q2013T02",
+        "Q2013T04",
+        "Q2013T06",
+        "Q2013T07",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2017T02",
+        "Q2017T03",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2017T07",
+        "Q2017T08",
+        "Q2017T09",
+        "Q2023T01",
+        "Q2023T04",
+        "Q2023T05",
+        "Q2023T07",
+        "Q2023T08",
+        "Q2023T09",
+        "Q2023T10"
+      ],
+      "discordant_ids": [
+        "Q1998T02",
+        "Q1998T06",
+        "Q1998T07",
+        "Q1998T10",
+        "Q2000T03",
+        "Q2000T04",
+        "Q2000T08",
+        "Q2000T11",
+        "Q2002T06",
+        "Q2005T01",
+        "Q2005T05",
+        "Q2005T10",
+        "Q2005T14",
+        "Q2007T03",
+        "Q2007T05",
+        "Q2007T07",
+        "Q2007T10",
+        "Q2007T11",
+        "Q2013T06",
+        "Q2013T08",
+        "Q2013T10",
+        "Q2023T01",
+        "Q2023T04",
+        "Q2023T05",
+        "Q2023T09"
+      ]
+    },
+    {
+      "id": "ST02",
+      "label_es": "Amparo y protección ofrecidos",
+      "albums": [
+        {
+          "album_id": "qotsa1998",
+          "album": "Queens of the Stone Age",
+          "year": 1998,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 0,
+              "ambiguous": 1,
+              "absent": 9,
+              "present_fraction": 0.0,
+              "mechanisms_when_present": {},
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {}
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 1,
+              "ambiguous": 0,
+              "absent": 9,
+              "present_fraction": 0.1,
+              "mechanisms_when_present": {
+                "available_refuge": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 1,
+          "same_status": 9
+        },
+        {
+          "album_id": "rated2000",
+          "album": "Rated R",
+          "year": 2000,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 0,
+              "ambiguous": 0,
+              "absent": 10,
+              "present_fraction": 0.0,
+              "mechanisms_when_present": {},
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {}
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 1,
+              "ambiguous": 0,
+              "absent": 9,
+              "present_fraction": 0.1,
+              "mechanisms_when_present": {
+                "available_refuge": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 1,
+          "same_status": 9
+        },
+        {
+          "album_id": "deaf2002",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 0,
+              "ambiguous": 1,
+              "absent": 13,
+              "present_fraction": 0.0,
+              "mechanisms_when_present": {},
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {}
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 1,
+              "ambiguous": 1,
+              "absent": 12,
+              "present_fraction": 0.07142857142857142,
+              "mechanisms_when_present": {
+                "protection_with_debt_or_capture": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 1,
+          "same_status": 11
+        },
+        {
+          "album_id": "lullabies2005",
+          "album": "Lullabies to Paralyze",
+          "year": 2005,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 1,
+              "ambiguous": 1,
+              "absent": 12,
+              "present_fraction": 0.07142857142857142,
+              "mechanisms_when_present": {
+                "protective_interposition": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 1,
+              "ambiguous": 1,
+              "absent": 12,
+              "present_fraction": 0.07142857142857142,
+              "mechanisms_when_present": {
+                "available_refuge": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 2,
+          "same_status": 12
+        },
+        {
+          "album_id": "era2007",
+          "album": "Era Vulgaris",
+          "year": 2007,
+          "n": 11,
+          "providers": {
+            "openai": {
+              "n": 11,
+              "present": 1,
+              "ambiguous": 0,
+              "absent": 10,
+              "present_fraction": 0.09090909090909091,
+              "mechanisms_when_present": {
+                "protective_interposition": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 11,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2727272727272727,
+              "mechanisms_when_present": {
+                "available_refuge": 1,
+                "protective_interposition": 1,
+                "protection_with_debt_or_capture": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1,
+                "kept": 2
+              }
+            }
+          },
+          "present_both": 1,
+          "present_either": 3,
+          "same_status": 9
+        },
+        {
+          "album_id": "clockwork2013",
+          "album": "...Like Clockwork",
+          "year": 2013,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "protective_interposition": 1,
+                "guidance_toward_safety": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "attempted": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.3,
+              "mechanisms_when_present": {
+                "available_refuge": 2
+              },
+              "invalid_mechanism_when_present": 1,
+              "development_when_present": {
+                "attempted": 2,
+                "kept": 1
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 3,
+          "same_status": 9
+        },
+        {
+          "album_id": "villains2017",
+          "album": "Villains",
+          "year": 2017,
+          "n": 9,
+          "providers": {
+            "openai": {
+              "n": 9,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.4444444444444444,
+              "mechanisms_when_present": {
+                "available_refuge": 1,
+                "protective_interposition": 2,
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "attempted": 3
+              }
+            },
+            "anthropic": {
+              "n": 9,
+              "present": 6,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.6666666666666666,
+              "mechanisms_when_present": {
+                "protective_interposition": 2,
+                "available_refuge": 3,
+                "protection_with_debt_or_capture": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3,
+                "attempted": 3
+              }
+            }
+          },
+          "present_both": 4,
+          "present_either": 6,
+          "same_status": 7
+        },
+        {
+          "album_id": "roman2023",
+          "album": "In Times New Roman...",
+          "year": 2023,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 1,
+              "ambiguous": 1,
+              "absent": 8,
+              "present_fraction": 0.1,
+              "mechanisms_when_present": {
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 1,
+              "ambiguous": 1,
+              "absent": 8,
+              "present_fraction": 0.1,
+              "mechanisms_when_present": {
+                "protection_with_debt_or_capture": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 1,
+          "present_either": 1,
+          "same_status": 10
+        }
+      ],
+      "totals": {
+        "openai": {
+          "present": 9,
+          "ambiguous": 4,
+          "absent": 75
+        },
+        "anthropic": {
+          "present": 17,
+          "ambiguous": 3,
+          "absent": 68
+        }
+      },
+      "status_agreement": 0.8636363636363636,
+      "present_both_ids": [
+        "Q2007T10",
+        "Q2013T05",
+        "Q2013T07",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2017T07",
+        "Q2017T09",
+        "Q2023T08"
+      ],
+      "present_either_ids": [
+        "Q1998T01",
+        "Q2000T08",
+        "Q2002T14",
+        "Q2005T07",
+        "Q2005T09",
+        "Q2007T04",
+        "Q2007T10",
+        "Q2007T11",
+        "Q2013T03",
+        "Q2013T05",
+        "Q2013T07",
+        "Q2017T02",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2017T06",
+        "Q2017T07",
+        "Q2017T09",
+        "Q2023T08"
+      ],
+      "discordant_ids": [
+        "Q1998T01",
+        "Q2000T08",
+        "Q2002T04",
+        "Q2002T09",
+        "Q2002T14",
+        "Q2005T07",
+        "Q2005T09",
+        "Q2007T04",
+        "Q2007T11",
+        "Q2013T03",
+        "Q2017T02",
+        "Q2017T06"
+      ]
+    },
+    {
+      "id": "ST03",
+      "label_es": "Rastros del vínculo: conservar, borrar o revivir",
+      "albums": [
+        {
+          "album_id": "qotsa1998",
+          "album": "Queens of the Stone Age",
+          "year": 1998,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 0,
+              "ambiguous": 1,
+              "absent": 9,
+              "present_fraction": 0.0,
+              "mechanisms_when_present": {},
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {}
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.4,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 2,
+                "erasing_or_discarding": 1,
+                "unwanted_return_or_intrusion": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 4,
+          "same_status": 6
+        },
+        {
+          "album_id": "rated2000",
+          "album": "Rated R",
+          "year": 2000,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 0,
+              "ambiguous": 0,
+              "absent": 10,
+              "present_fraction": 0.0,
+              "mechanisms_when_present": {},
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {}
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 2,
+          "same_status": 8
+        },
+        {
+          "album_id": "deaf2002",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 10,
+              "present_fraction": 0.2857142857142857,
+              "mechanisms_when_present": {
+                "mixed": 1,
+                "erasing_or_discarding": 1,
+                "keeping_or_replaying": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "revaluation": 1,
+                "kept": 3
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 6,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.42857142857142855,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 4,
+                "erasing_or_discarding": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 4,
+          "present_either": 6,
+          "same_status": 12
+        },
+        {
+          "album_id": "lullabies2005",
+          "album": "Lullabies to Paralyze",
+          "year": 2005,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 12,
+              "present_fraction": 0.14285714285714285,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 1,
+                "unclear": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 6,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.42857142857142855,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 5,
+                "unwanted_return_or_intrusion": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 6,
+          "same_status": 10
+        },
+        {
+          "album_id": "era2007",
+          "album": "Era Vulgaris",
+          "year": 2007,
+          "n": 11,
+          "providers": {
+            "openai": {
+              "n": 11,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 9,
+              "present_fraction": 0.18181818181818182,
+              "mechanisms_when_present": {
+                "erasing_or_discarding": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "reported_change": 1,
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 11,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.36363636363636365,
+              "mechanisms_when_present": {
+                "erasing_or_discarding": 4
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 2,
+                "kept": 2
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 4,
+          "same_status": 9
+        },
+        {
+          "album_id": "clockwork2013",
+          "album": "...Like Clockwork",
+          "year": 2013,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.3,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 2,
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "reported_change": 2,
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 8,
+              "ambiguous": 0,
+              "absent": 2,
+              "present_fraction": 0.8,
+              "mechanisms_when_present": {
+                "erasing_or_discarding": 5,
+                "keeping_or_replaying": 3
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6,
+                "attempted": 1,
+                "reported_change": 1
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 9,
+          "same_status": 3
+        },
+        {
+          "album_id": "villains2017",
+          "album": "Villains",
+          "year": 2017,
+          "n": 9,
+          "providers": {
+            "openai": {
+              "n": 9,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.3333333333333333,
+              "mechanisms_when_present": {
+                "unwanted_return_or_intrusion": 1,
+                "mixed": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "revaluation": 2
+              }
+            },
+            "anthropic": {
+              "n": 9,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.3333333333333333,
+              "mechanisms_when_present": {
+                "keeping_or_replaying": 2,
+                "erasing_or_discarding": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2,
+                "revaluation": 1
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 4,
+          "same_status": 7
+        },
+        {
+          "album_id": "roman2023",
+          "album": "In Times New Roman...",
+          "year": 2023,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 1,
+              "ambiguous": 0,
+              "absent": 9,
+              "present_fraction": 0.1,
+              "mechanisms_when_present": {
+                "erasing_or_discarding": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7,
+              "mechanisms_when_present": {
+                "erasing_or_discarding": 5,
+                "keeping_or_replaying": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 1,
+          "present_either": 7,
+          "same_status": 4
+        }
+      ],
+      "totals": {
+        "openai": {
+          "present": 15,
+          "ambiguous": 1,
+          "absent": 72
+        },
+        "anthropic": {
+          "present": 40,
+          "ambiguous": 0,
+          "absent": 48
+        }
+      },
+      "status_agreement": 0.6704545454545454,
+      "present_both_ids": [
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T12",
+        "Q2002T13",
+        "Q2005T06",
+        "Q2005T10",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2013T03",
+        "Q2013T09",
+        "Q2017T06",
+        "Q2017T07",
+        "Q2023T09"
+      ],
+      "present_either_ids": [
+        "Q1998T01",
+        "Q1998T04",
+        "Q1998T05",
+        "Q1998T07",
+        "Q2000T02",
+        "Q2000T06",
+        "Q2002T06",
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T11",
+        "Q2002T12",
+        "Q2002T13",
+        "Q2005T01",
+        "Q2005T06",
+        "Q2005T07",
+        "Q2005T10",
+        "Q2005T12",
+        "Q2005T14",
+        "Q2007T05",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2007T10",
+        "Q2013T01",
+        "Q2013T02",
+        "Q2013T03",
+        "Q2013T04",
+        "Q2013T05",
+        "Q2013T06",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2013T10",
+        "Q2017T02",
+        "Q2017T05",
+        "Q2017T06",
+        "Q2017T07",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T03",
+        "Q2023T04",
+        "Q2023T06",
+        "Q2023T08",
+        "Q2023T09"
+      ],
+      "discordant_ids": [
+        "Q1998T01",
+        "Q1998T04",
+        "Q1998T05",
+        "Q1998T07",
+        "Q2000T02",
+        "Q2000T06",
+        "Q2002T06",
+        "Q2002T11",
+        "Q2005T01",
+        "Q2005T07",
+        "Q2005T12",
+        "Q2005T14",
+        "Q2007T05",
+        "Q2007T10",
+        "Q2013T01",
+        "Q2013T02",
+        "Q2013T04",
+        "Q2013T05",
+        "Q2013T06",
+        "Q2013T08",
+        "Q2013T10",
+        "Q2017T02",
+        "Q2017T05",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T03",
+        "Q2023T04",
+        "Q2023T06",
+        "Q2023T08"
+      ]
+    },
+    {
+      "id": "ST04",
+      "label_es": "Credibilidad, secreto y promesa",
+      "albums": [
+        {
+          "album_id": "qotsa1998",
+          "album": "Queens of the Stone Age",
+          "year": 1998,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 2,
+              "absent": 6,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 1,
+                "soliciting_or_performing_deception": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 6,
+              "ambiguous": 3,
+              "absent": 1,
+              "present_fraction": 0.6,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 5,
+                "secrecy_or_enforced_silence": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 6,
+          "same_status": 3
+        },
+        {
+          "album_id": "rated2000",
+          "album": "Rated R",
+          "year": 2000,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 3,
+              "absent": 5,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "secrecy_or_enforced_silence": 1,
+                "questioning_truth_or_appearance": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 6,
+              "ambiguous": 1,
+              "absent": 3,
+              "present_fraction": 0.6,
+              "mechanisms_when_present": {
+                "secrecy_or_enforced_silence": 1,
+                "questioning_truth_or_appearance": 4,
+                "assuring_or_promising": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 6,
+          "same_status": 6
+        },
+        {
+          "album_id": "deaf2002",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 7,
+              "ambiguous": 2,
+              "absent": 5,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "unclear": 1,
+                "questioning_truth_or_appearance": 4,
+                "soliciting_or_performing_deception": 1,
+                "secrecy_or_enforced_silence": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 7
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 11,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7857142857142857,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 7,
+                "soliciting_or_performing_deception": 2,
+                "accusing_or_withdrawing_trust": 1,
+                "assuring_or_promising": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 11
+              }
+            }
+          },
+          "present_both": 7,
+          "present_either": 11,
+          "same_status": 10
+        },
+        {
+          "album_id": "lullabies2005",
+          "album": "Lullabies to Paralyze",
+          "year": 2005,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 7,
+              "ambiguous": 1,
+              "absent": 6,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 4,
+                "secrecy_or_enforced_silence": 1,
+                "mixed": 1,
+                "unclear": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 7
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 10,
+              "ambiguous": 2,
+              "absent": 2,
+              "present_fraction": 0.7142857142857143,
+              "mechanisms_when_present": {
+                "assuring_or_promising": 2,
+                "questioning_truth_or_appearance": 5,
+                "secrecy_or_enforced_silence": 1,
+                "accusing_or_withdrawing_trust": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 2,
+                "kept": 8
+              }
+            }
+          },
+          "present_both": 7,
+          "present_either": 10,
+          "same_status": 10
+        },
+        {
+          "album_id": "era2007",
+          "album": "Era Vulgaris",
+          "year": 2007,
+          "n": 11,
+          "providers": {
+            "openai": {
+              "n": 11,
+              "present": 8,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7272727272727273,
+              "mechanisms_when_present": {
+                "secrecy_or_enforced_silence": 3,
+                "soliciting_or_performing_deception": 3,
+                "questioning_truth_or_appearance": 1,
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 7,
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 11,
+              "present": 11,
+              "ambiguous": 0,
+              "absent": 0,
+              "present_fraction": 1.0,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 6,
+                "secrecy_or_enforced_silence": 3,
+                "soliciting_or_performing_deception": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 11
+              }
+            }
+          },
+          "present_both": 8,
+          "present_either": 11,
+          "same_status": 8
+        },
+        {
+          "album_id": "clockwork2013",
+          "album": "...Like Clockwork",
+          "year": 2013,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 8,
+              "ambiguous": 0,
+              "absent": 2,
+              "present_fraction": 0.8,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 3,
+                "mixed": 3,
+                "accusing_or_withdrawing_trust": 1,
+                "secrecy_or_enforced_silence": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 8
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 9,
+              "ambiguous": 0,
+              "absent": 1,
+              "present_fraction": 0.9,
+              "mechanisms_when_present": {
+                "accusing_or_withdrawing_trust": 2,
+                "questioning_truth_or_appearance": 5,
+                "assuring_or_promising": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 9
+              }
+            }
+          },
+          "present_both": 8,
+          "present_either": 9,
+          "same_status": 9
+        },
+        {
+          "album_id": "villains2017",
+          "album": "Villains",
+          "year": 2017,
+          "n": 9,
+          "providers": {
+            "openai": {
+              "n": 9,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.4444444444444444,
+              "mechanisms_when_present": {
+                "secrecy_or_enforced_silence": 2,
+                "mixed": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4
+              }
+            },
+            "anthropic": {
+              "n": 9,
+              "present": 8,
+              "ambiguous": 1,
+              "absent": 0,
+              "present_fraction": 0.8888888888888888,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 2,
+                "soliciting_or_performing_deception": 2,
+                "assuring_or_promising": 3,
+                "secrecy_or_enforced_silence": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6,
+                "attempted": 2
+              }
+            }
+          },
+          "present_both": 4,
+          "present_either": 8,
+          "same_status": 4
+        },
+        {
+          "album_id": "roman2023",
+          "album": "In Times New Roman...",
+          "year": 2023,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 8,
+              "ambiguous": 0,
+              "absent": 2,
+              "present_fraction": 0.8,
+              "mechanisms_when_present": {
+                "questioning_truth_or_appearance": 3,
+                "accusing_or_withdrawing_trust": 1,
+                "assuring_or_promising": 1,
+                "secrecy_or_enforced_silence": 2,
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1,
+                "kept": 6,
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 9,
+              "ambiguous": 1,
+              "absent": 0,
+              "present_fraction": 0.9,
+              "mechanisms_when_present": {
+                "accusing_or_withdrawing_trust": 4,
+                "questioning_truth_or_appearance": 2,
+                "secrecy_or_enforced_silence": 1,
+                "assuring_or_promising": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 9
+              }
+            }
+          },
+          "present_both": 7,
+          "present_either": 10,
+          "same_status": 7
+        }
+      ],
+      "totals": {
+        "openai": {
+          "present": 46,
+          "ambiguous": 8,
+          "absent": 34
+        },
+        "anthropic": {
+          "present": 70,
+          "ambiguous": 8,
+          "absent": 10
+        }
+      },
+      "status_agreement": 0.6477272727272727,
+      "present_both_ids": [
+        "Q1998T05",
+        "Q1998T07",
+        "Q2000T02",
+        "Q2000T03",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T06",
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T11",
+        "Q2002T12",
+        "Q2005T02",
+        "Q2005T03",
+        "Q2005T05",
+        "Q2005T07",
+        "Q2005T08",
+        "Q2005T09",
+        "Q2005T13",
+        "Q2007T01",
+        "Q2007T03",
+        "Q2007T04",
+        "Q2007T06",
+        "Q2007T07",
+        "Q2007T08",
+        "Q2007T09",
+        "Q2007T10",
+        "Q2013T01",
+        "Q2013T02",
+        "Q2013T03",
+        "Q2013T06",
+        "Q2013T07",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2013T10",
+        "Q2017T01",
+        "Q2017T03",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T03",
+        "Q2023T04",
+        "Q2023T06",
+        "Q2023T07",
+        "Q2023T10"
+      ],
+      "present_either_ids": [
+        "Q1998T04",
+        "Q1998T05",
+        "Q1998T06",
+        "Q1998T07",
+        "Q1998T09",
+        "Q1998T11",
+        "Q2000T02",
+        "Q2000T03",
+        "Q2000T04",
+        "Q2000T05",
+        "Q2000T08",
+        "Q2000T11",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T05",
+        "Q2002T06",
+        "Q2002T08",
+        "Q2002T09",
+        "Q2002T10",
+        "Q2002T11",
+        "Q2002T12",
+        "Q2002T13",
+        "Q2002T14",
+        "Q2005T01",
+        "Q2005T02",
+        "Q2005T03",
+        "Q2005T05",
+        "Q2005T07",
+        "Q2005T08",
+        "Q2005T09",
+        "Q2005T10",
+        "Q2005T12",
+        "Q2005T13",
+        "Q2007T01",
+        "Q2007T02",
+        "Q2007T03",
+        "Q2007T04",
+        "Q2007T05",
+        "Q2007T06",
+        "Q2007T07",
+        "Q2007T08",
+        "Q2007T09",
+        "Q2007T10",
+        "Q2007T11",
+        "Q2013T01",
+        "Q2013T02",
+        "Q2013T03",
+        "Q2013T04",
+        "Q2013T06",
+        "Q2013T07",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2013T10",
+        "Q2017T01",
+        "Q2017T03",
+        "Q2017T04",
+        "Q2017T05",
+        "Q2017T06",
+        "Q2017T07",
+        "Q2017T08",
+        "Q2017T09",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T03",
+        "Q2023T04",
+        "Q2023T05",
+        "Q2023T06",
+        "Q2023T07",
+        "Q2023T08",
+        "Q2023T09",
+        "Q2023T10"
+      ],
+      "discordant_ids": [
+        "Q1998T01",
+        "Q1998T02",
+        "Q1998T03",
+        "Q1998T04",
+        "Q1998T06",
+        "Q1998T09",
+        "Q1998T11",
+        "Q2000T04",
+        "Q2000T05",
+        "Q2000T08",
+        "Q2000T11",
+        "Q2002T05",
+        "Q2002T10",
+        "Q2002T13",
+        "Q2002T14",
+        "Q2005T01",
+        "Q2005T04",
+        "Q2005T10",
+        "Q2005T12",
+        "Q2007T02",
+        "Q2007T05",
+        "Q2007T11",
+        "Q2013T04",
+        "Q2017T02",
+        "Q2017T06",
+        "Q2017T07",
+        "Q2017T08",
+        "Q2017T09",
+        "Q2023T05",
+        "Q2023T08",
+        "Q2023T09"
+      ]
+    },
+    {
+      "id": "ST05",
+      "label_es": "El yo y el éxito como intercambio o precio",
+      "albums": [
+        {
+          "album_id": "qotsa1998",
+          "album": "Queens of the Stone Age",
+          "year": 1998,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "refusing_or_repricing_exchange": 1,
+                "self_as_merchandise": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "unclear": 1,
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 3,
+                "success_for_submission": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5
+              }
+            }
+          },
+          "present_both": 1,
+          "present_either": 6,
+          "same_status": 5
+        },
+        {
+          "album_id": "rated2000",
+          "album": "Rated R",
+          "year": 2000,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 0,
+              "ambiguous": 0,
+              "absent": 10,
+              "present_fraction": 0.0,
+              "mechanisms_when_present": {},
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {}
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 3,
+                "success_for_submission": 1,
+                "labor_or_transactional_exploitation": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 0,
+          "present_either": 5,
+          "same_status": 5
+        },
+        {
+          "album_id": "deaf2002",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 1,
+              "ambiguous": 0,
+              "absent": 13,
+              "present_fraction": 0.07142857142857142,
+              "mechanisms_when_present": {
+                "success_for_submission": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 5,
+                "success_for_submission": 1,
+                "labor_or_transactional_exploitation": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 4,
+                "revaluation": 1,
+                "reported_change": 1,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 1,
+          "present_either": 7,
+          "same_status": 8
+        },
+        {
+          "album_id": "lullabies2005",
+          "album": "Lullabies to Paralyze",
+          "year": 2005,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 2,
+              "ambiguous": 1,
+              "absent": 11,
+              "present_fraction": 0.14285714285714285,
+              "mechanisms_when_present": {
+                "refusing_or_repricing_exchange": 1,
+                "success_for_submission": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 11,
+              "present_fraction": 0.21428571428571427,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 2,
+                "success_for_submission": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3
+              }
+            }
+          },
+          "present_both": 1,
+          "present_either": 4,
+          "same_status": 11
+        },
+        {
+          "album_id": "era2007",
+          "album": "Era Vulgaris",
+          "year": 2007,
+          "n": 11,
+          "providers": {
+            "openai": {
+              "n": 11,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 9,
+              "present_fraction": 0.18181818181818182,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 1,
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 11,
+              "present": 6,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.5454545454545454,
+              "mechanisms_when_present": {
+                "refusing_or_repricing_exchange": 1,
+                "success_for_submission": 1,
+                "mixed": 1,
+                "self_as_merchandise": 1,
+                "labor_or_transactional_exploitation": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5,
+                "revaluation": 1
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 6,
+          "same_status": 7
+        },
+        {
+          "album_id": "clockwork2013",
+          "album": "...Like Clockwork",
+          "year": 2013,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.3,
+              "mechanisms_when_present": {
+                "labor_or_transactional_exploitation": 1,
+                "success_for_submission": 1,
+                "refusing_or_repricing_exchange": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.3,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 2,
+                "refusing_or_repricing_exchange": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "revaluation": 2
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 4,
+          "same_status": 8
+        },
+        {
+          "album_id": "villains2017",
+          "album": "Villains",
+          "year": 2017,
+          "n": 9,
+          "providers": {
+            "openai": {
+              "n": 9,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.3333333333333333,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 1,
+                "success_for_submission": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "revaluation": 1,
+                "attempted": 1,
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 9,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.4444444444444444,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 3,
+                "success_for_submission": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3,
+                "revaluation": 1
+              }
+            }
+          },
+          "present_both": 3,
+          "present_either": 4,
+          "same_status": 8
+        },
+        {
+          "album_id": "roman2023",
+          "album": "In Times New Roman...",
+          "year": 2023,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "success_for_submission": 1,
+                "labor_or_transactional_exploitation": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7,
+              "mechanisms_when_present": {
+                "self_as_merchandise": 5,
+                "success_for_submission": 1,
+                "refusing_or_repricing_exchange": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6,
+                "revaluation": 1
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 7,
+          "same_status": 5
+        }
+      ],
+      "totals": {
+        "openai": {
+          "present": 15,
+          "ambiguous": 1,
+          "absent": 72
+        },
+        "anthropic": {
+          "present": 40,
+          "ambiguous": 0,
+          "absent": 48
+        }
+      },
+      "status_agreement": 0.6477272727272727,
+      "present_both_ids": [
+        "Q1998T09",
+        "Q2002T05",
+        "Q2005T11",
+        "Q2007T03",
+        "Q2007T05",
+        "Q2013T04",
+        "Q2013T08",
+        "Q2017T03",
+        "Q2017T05",
+        "Q2017T07",
+        "Q2023T05",
+        "Q2023T09"
+      ],
+      "present_either_ids": [
+        "Q1998T04",
+        "Q1998T06",
+        "Q1998T07",
+        "Q1998T09",
+        "Q1998T10",
+        "Q1998T11",
+        "Q2000T01",
+        "Q2000T03",
+        "Q2000T05",
+        "Q2000T09",
+        "Q2000T11",
+        "Q2002T01",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T05",
+        "Q2002T08",
+        "Q2002T12",
+        "Q2002T14",
+        "Q2005T02",
+        "Q2005T08",
+        "Q2005T11",
+        "Q2005T12",
+        "Q2007T01",
+        "Q2007T02",
+        "Q2007T03",
+        "Q2007T05",
+        "Q2007T09",
+        "Q2007T10",
+        "Q2013T04",
+        "Q2013T06",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2017T02",
+        "Q2017T03",
+        "Q2017T05",
+        "Q2017T07",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T05",
+        "Q2023T07",
+        "Q2023T08",
+        "Q2023T09",
+        "Q2023T10"
+      ],
+      "discordant_ids": [
+        "Q1998T04",
+        "Q1998T06",
+        "Q1998T07",
+        "Q1998T10",
+        "Q1998T11",
+        "Q2000T01",
+        "Q2000T03",
+        "Q2000T05",
+        "Q2000T09",
+        "Q2000T11",
+        "Q2002T01",
+        "Q2002T02",
+        "Q2002T03",
+        "Q2002T08",
+        "Q2002T12",
+        "Q2002T14",
+        "Q2005T02",
+        "Q2005T08",
+        "Q2005T12",
+        "Q2007T01",
+        "Q2007T02",
+        "Q2007T09",
+        "Q2007T10",
+        "Q2013T06",
+        "Q2013T09",
+        "Q2017T02",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T07",
+        "Q2023T08",
+        "Q2023T10"
+      ]
+    },
+    {
+      "id": "ST06",
+      "label_es": "Remedio e intervención sobre el estado interno",
+      "albums": [
+        {
+          "album_id": "qotsa1998",
+          "album": "Queens of the Stone Age",
+          "year": 1998,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "rejected_failed_or_costly_remedy": 1,
+                "self_directed_alteration": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 5,
+              "ambiguous": 0,
+              "absent": 5,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "self_directed_alteration": 2,
+                "rejected_failed_or_costly_remedy": 3
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1,
+                "kept": 4
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 5,
+          "same_status": 7
+        },
+        {
+          "album_id": "rated2000",
+          "album": "Rated R",
+          "year": 2000,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 8,
+              "present_fraction": 0.2,
+              "mechanisms_when_present": {
+                "prescribed_alteration": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 1,
+                "kept": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 6,
+              "ambiguous": 1,
+              "absent": 3,
+              "present_fraction": 0.6,
+              "mechanisms_when_present": {
+                "prescribed_alteration": 3,
+                "self_directed_alteration": 2,
+                "rejected_failed_or_costly_remedy": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3,
+                "attempted": 3
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 6,
+          "same_status": 5
+        },
+        {
+          "album_id": "deaf2002",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 4,
+              "ambiguous": 0,
+              "absent": 10,
+              "present_fraction": 0.2857142857142857,
+              "mechanisms_when_present": {
+                "prescribed_alteration": 1,
+                "rejected_failed_or_costly_remedy": 2,
+                "unclear": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3,
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 10,
+              "ambiguous": 0,
+              "absent": 4,
+              "present_fraction": 0.7142857142857143,
+              "mechanisms_when_present": {
+                "self_directed_alteration": 2,
+                "prescribed_alteration": 3,
+                "rejected_failed_or_costly_remedy": 5
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 8,
+                "reported_change": 1,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 4,
+          "present_either": 10,
+          "same_status": 8
+        },
+        {
+          "album_id": "lullabies2005",
+          "album": "Lullabies to Paralyze",
+          "year": 2005,
+          "n": 14,
+          "providers": {
+            "openai": {
+              "n": 14,
+              "present": 2,
+              "ambiguous": 0,
+              "absent": 12,
+              "present_fraction": 0.14285714285714285,
+              "mechanisms_when_present": {
+                "prescribed_alteration": 1,
+                "unclear": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 14,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.5,
+              "mechanisms_when_present": {
+                "prescribed_alteration": 2,
+                "rejected_failed_or_costly_remedy": 4,
+                "self_directed_alteration": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 5,
+                "attempted": 2
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 7,
+          "same_status": 9
+        },
+        {
+          "album_id": "era2007",
+          "album": "Era Vulgaris",
+          "year": 2007,
+          "n": 11,
+          "providers": {
+            "openai": {
+              "n": 11,
+              "present": 2,
+              "ambiguous": 1,
+              "absent": 8,
+              "present_fraction": 0.18181818181818182,
+              "mechanisms_when_present": {
+                "rejected_failed_or_costly_remedy": 1,
+                "mixed": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 11,
+              "present": 5,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.45454545454545453,
+              "mechanisms_when_present": {
+                "self_directed_alteration": 1,
+                "rejected_failed_or_costly_remedy": 1,
+                "prescribed_alteration": 2,
+                "healing_or_metaphorical_repair": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3,
+                "attempted": 2
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 5,
+          "same_status": 8
+        },
+        {
+          "album_id": "clockwork2013",
+          "album": "...Like Clockwork",
+          "year": 2013,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 7,
+              "present_fraction": 0.3,
+              "mechanisms_when_present": {
+                "rejected_failed_or_costly_remedy": 1,
+                "prescribed_alteration": 1,
+                "healing_or_metaphorical_repair": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 3
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 7,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.7,
+              "mechanisms_when_present": {
+                "rejected_failed_or_costly_remedy": 3,
+                "healing_or_metaphorical_repair": 1,
+                "self_directed_alteration": 2,
+                "prescribed_alteration": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "attempted": 4,
+                "reported_change": 1,
+                "kept": 2
+              }
+            }
+          },
+          "present_both": 2,
+          "present_either": 8,
+          "same_status": 4
+        },
+        {
+          "album_id": "villains2017",
+          "album": "Villains",
+          "year": 2017,
+          "n": 9,
+          "providers": {
+            "openai": {
+              "n": 9,
+              "present": 3,
+              "ambiguous": 0,
+              "absent": 6,
+              "present_fraction": 0.3333333333333333,
+              "mechanisms_when_present": {
+                "prescribed_alteration": 1,
+                "healing_or_metaphorical_repair": 1,
+                "rejected_failed_or_costly_remedy": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 1,
+                "attempted": 1,
+                "unclear": 1
+              }
+            },
+            "anthropic": {
+              "n": 9,
+              "present": 6,
+              "ambiguous": 0,
+              "absent": 3,
+              "present_fraction": 0.6666666666666666,
+              "mechanisms_when_present": {
+                "unclear": 1,
+                "prescribed_alteration": 2,
+                "self_directed_alteration": 2,
+                "rejected_failed_or_costly_remedy": 1
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 2,
+                "attempted": 4
+              }
+            }
+          },
+          "present_both": 3,
+          "present_either": 6,
+          "same_status": 6
+        },
+        {
+          "album_id": "roman2023",
+          "album": "In Times New Roman...",
+          "year": 2023,
+          "n": 10,
+          "providers": {
+            "openai": {
+              "n": 10,
+              "present": 6,
+              "ambiguous": 1,
+              "absent": 3,
+              "present_fraction": 0.6,
+              "mechanisms_when_present": {
+                "rejected_failed_or_costly_remedy": 4,
+                "prescribed_alteration": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "unclear": 2,
+                "attempted": 2,
+                "kept": 1,
+                "reported_change": 1
+              }
+            },
+            "anthropic": {
+              "n": 10,
+              "present": 9,
+              "ambiguous": 0,
+              "absent": 1,
+              "present_fraction": 0.9,
+              "mechanisms_when_present": {
+                "rejected_failed_or_costly_remedy": 5,
+                "unclear": 1,
+                "self_directed_alteration": 1,
+                "prescribed_alteration": 2
+              },
+              "invalid_mechanism_when_present": 0,
+              "development_when_present": {
+                "kept": 6,
+                "reported_change": 2,
+                "attempted": 1
+              }
+            }
+          },
+          "present_both": 5,
+          "present_either": 10,
+          "same_status": 5
+        }
+      ],
+      "totals": {
+        "openai": {
+          "present": 24,
+          "ambiguous": 2,
+          "absent": 62
+        },
+        "anthropic": {
+          "present": 55,
+          "ambiguous": 1,
+          "absent": 32
+        }
+      },
+      "status_agreement": 0.5909090909090909,
+      "present_both_ids": [
+        "Q1998T05",
+        "Q1998T09",
+        "Q2000T05",
+        "Q2000T11",
+        "Q2002T02",
+        "Q2002T09",
+        "Q2002T10",
+        "Q2002T12",
+        "Q2005T02",
+        "Q2005T03",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2013T02",
+        "Q2013T05",
+        "Q2017T05",
+        "Q2017T06",
+        "Q2017T09",
+        "Q2023T01",
+        "Q2023T05",
+        "Q2023T08",
+        "Q2023T09",
+        "Q2023T10"
+      ],
+      "present_either_ids": [
+        "Q1998T03",
+        "Q1998T05",
+        "Q1998T06",
+        "Q1998T09",
+        "Q1998T11",
+        "Q2000T01",
+        "Q2000T04",
+        "Q2000T05",
+        "Q2000T08",
+        "Q2000T09",
+        "Q2000T11",
+        "Q2002T01",
+        "Q2002T02",
+        "Q2002T04",
+        "Q2002T05",
+        "Q2002T09",
+        "Q2002T10",
+        "Q2002T11",
+        "Q2002T12",
+        "Q2002T13",
+        "Q2002T14",
+        "Q2005T02",
+        "Q2005T03",
+        "Q2005T04",
+        "Q2005T06",
+        "Q2005T08",
+        "Q2005T10",
+        "Q2005T14",
+        "Q2007T01",
+        "Q2007T02",
+        "Q2007T05",
+        "Q2007T06",
+        "Q2007T09",
+        "Q2013T01",
+        "Q2013T02",
+        "Q2013T04",
+        "Q2013T05",
+        "Q2013T06",
+        "Q2013T07",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2017T01",
+        "Q2017T05",
+        "Q2017T06",
+        "Q2017T07",
+        "Q2017T08",
+        "Q2017T09",
+        "Q2023T01",
+        "Q2023T02",
+        "Q2023T03",
+        "Q2023T04",
+        "Q2023T05",
+        "Q2023T06",
+        "Q2023T07",
+        "Q2023T08",
+        "Q2023T09",
+        "Q2023T10"
+      ],
+      "discordant_ids": [
+        "Q1998T03",
+        "Q1998T06",
+        "Q1998T11",
+        "Q2000T01",
+        "Q2000T04",
+        "Q2000T06",
+        "Q2000T08",
+        "Q2000T09",
+        "Q2002T01",
+        "Q2002T04",
+        "Q2002T05",
+        "Q2002T11",
+        "Q2002T13",
+        "Q2002T14",
+        "Q2005T04",
+        "Q2005T06",
+        "Q2005T08",
+        "Q2005T10",
+        "Q2005T14",
+        "Q2007T01",
+        "Q2007T02",
+        "Q2007T05",
+        "Q2013T01",
+        "Q2013T04",
+        "Q2013T06",
+        "Q2013T07",
+        "Q2013T08",
+        "Q2013T09",
+        "Q2017T01",
+        "Q2017T07",
+        "Q2017T08",
+        "Q2023T02",
+        "Q2023T03",
+        "Q2023T04",
+        "Q2023T06",
+        "Q2023T07"
+      ]
+    }
+  ],
+  "descriptive_neighbor_diagnostic": [
+    {
+      "subtopic_id": "ST01",
+      "encoder": "small",
+      "consensus_songs": 39,
+      "mean_same_subtopic_among_5_neighbors": 0.5743589743589742,
+      "uniform_without_replacement_baseline": 0.4367816091954023,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST01",
+      "encoder": "large",
+      "consensus_songs": 39,
+      "mean_same_subtopic_among_5_neighbors": 0.6153846153846155,
+      "uniform_without_replacement_baseline": 0.4367816091954023,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST01",
+      "encoder": "e5",
+      "consensus_songs": 39,
+      "mean_same_subtopic_among_5_neighbors": 0.6666666666666666,
+      "uniform_without_replacement_baseline": 0.4367816091954023,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST02",
+      "encoder": "small",
+      "consensus_songs": 8,
+      "mean_same_subtopic_among_5_neighbors": 0.175,
+      "uniform_without_replacement_baseline": 0.08045977011494253,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST02",
+      "encoder": "large",
+      "consensus_songs": 8,
+      "mean_same_subtopic_among_5_neighbors": 0.1,
+      "uniform_without_replacement_baseline": 0.08045977011494253,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST02",
+      "encoder": "e5",
+      "consensus_songs": 8,
+      "mean_same_subtopic_among_5_neighbors": 0.1,
+      "uniform_without_replacement_baseline": 0.08045977011494253,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST03",
+      "encoder": "small",
+      "consensus_songs": 13,
+      "mean_same_subtopic_among_5_neighbors": 0.18461538461538465,
+      "uniform_without_replacement_baseline": 0.13793103448275862,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST03",
+      "encoder": "large",
+      "consensus_songs": 13,
+      "mean_same_subtopic_among_5_neighbors": 0.3076923076923077,
+      "uniform_without_replacement_baseline": 0.13793103448275862,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST03",
+      "encoder": "e5",
+      "consensus_songs": 13,
+      "mean_same_subtopic_among_5_neighbors": 0.2461538461538462,
+      "uniform_without_replacement_baseline": 0.13793103448275862,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST04",
+      "encoder": "small",
+      "consensus_songs": 45,
+      "mean_same_subtopic_among_5_neighbors": 0.6355555555555555,
+      "uniform_without_replacement_baseline": 0.5057471264367817,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST04",
+      "encoder": "large",
+      "consensus_songs": 45,
+      "mean_same_subtopic_among_5_neighbors": 0.6400000000000001,
+      "uniform_without_replacement_baseline": 0.5057471264367817,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST04",
+      "encoder": "e5",
+      "consensus_songs": 45,
+      "mean_same_subtopic_among_5_neighbors": 0.671111111111111,
+      "uniform_without_replacement_baseline": 0.5057471264367817,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST05",
+      "encoder": "small",
+      "consensus_songs": 12,
+      "mean_same_subtopic_among_5_neighbors": 0.25000000000000006,
+      "uniform_without_replacement_baseline": 0.12643678160919541,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST05",
+      "encoder": "large",
+      "consensus_songs": 12,
+      "mean_same_subtopic_among_5_neighbors": 0.23333333333333336,
+      "uniform_without_replacement_baseline": 0.12643678160919541,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST05",
+      "encoder": "e5",
+      "consensus_songs": 12,
+      "mean_same_subtopic_among_5_neighbors": 0.13333333333333333,
+      "uniform_without_replacement_baseline": 0.12643678160919541,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST06",
+      "encoder": "small",
+      "consensus_songs": 22,
+      "mean_same_subtopic_among_5_neighbors": 0.3363636363636364,
+      "uniform_without_replacement_baseline": 0.2413793103448276,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST06",
+      "encoder": "large",
+      "consensus_songs": 22,
+      "mean_same_subtopic_among_5_neighbors": 0.28181818181818186,
+      "uniform_without_replacement_baseline": 0.2413793103448276,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    },
+    {
+      "subtopic_id": "ST06",
+      "encoder": "e5",
+      "consensus_songs": 22,
+      "mean_same_subtopic_among_5_neighbors": 0.4636363636363636,
+      "uniform_without_replacement_baseline": 0.2413793103448276,
+      "warning": "Same exploratory labels used as reference; not accuracy or independent validation. No album or length adjustment."
+    }
+  ],
+  "structural_repair_sensitivity": {
+    "initial_rows": 175,
+    "final_rows": 176,
+    "changed_status_fields": [
+      {
+        "song_id": "Q2000T05",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2000T05",
+        "provider": "openai",
+        "subtopic_id": "ST05",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2000T08",
+        "provider": "anthropic",
+        "subtopic_id": "ST01",
+        "before": "absent",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2000T08",
+        "provider": "anthropic",
+        "subtopic_id": "ST02",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2000T11",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "present",
+        "after": "ambiguous"
+      },
+      {
+        "song_id": "Q2002T04",
+        "provider": "anthropic",
+        "subtopic_id": "ST02",
+        "before": "absent",
+        "after": "ambiguous"
+      },
+      {
+        "song_id": "Q2002T04",
+        "provider": "anthropic",
+        "subtopic_id": "ST04",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2002T11",
+        "provider": "openai",
+        "subtopic_id": "ST03",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2002T11",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2002T11",
+        "provider": "openai",
+        "subtopic_id": "ST06",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2005T02",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2005T02",
+        "provider": "openai",
+        "subtopic_id": "ST02",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2005T02",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2005T02",
+        "provider": "openai",
+        "subtopic_id": "ST05",
+        "before": "absent",
+        "after": "ambiguous"
+      },
+      {
+        "song_id": "Q2005T13",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "absent",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2005T13",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2005T14",
+        "provider": "openai",
+        "subtopic_id": "ST03",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2005T14",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2007T10",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2007T11",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2007T11",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2013T05",
+        "provider": "anthropic",
+        "subtopic_id": "ST03",
+        "before": "absent",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2013T05",
+        "provider": "anthropic",
+        "subtopic_id": "ST04",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2013T09",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2017T03",
+        "provider": "anthropic",
+        "subtopic_id": "ST03",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2017T04",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "ambiguous",
+        "after": "present"
+      },
+      {
+        "song_id": "Q2023T02",
+        "provider": "anthropic",
+        "subtopic_id": "ST01",
+        "before": "present",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2023T09",
+        "provider": "openai",
+        "subtopic_id": "ST01",
+        "before": "ambiguous",
+        "after": "absent"
+      },
+      {
+        "song_id": "Q2023T09",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "before": "absent",
+        "after": "present"
+      }
+    ],
+    "added_rows": [
+      {
+        "song_id": "Q2005T06",
+        "provider": "openai",
+        "initial_missing_or_unparseable": true
+      },
+      {
+        "song_id": "Q2013T10",
+        "provider": "openai",
+        "initial_missing_or_unparseable": true
+      }
+    ]
+  },
+  "field_validation": {
+    "status_fields_usable": 1056,
+    "unusable_status_fields": 0,
+    "excluded_mechanism_fields": [
+      {
+        "song_id": "Q2013T05",
+        "provider": "anthropic",
+        "subtopic_id": "ST02",
+        "field": "mechanism",
+        "action": "excluded_from_mechanism_counts"
+      }
+    ],
+    "excluded_empty_source_references": [
+      {
+        "song_id": "Q1998T05",
+        "provider": "openai",
+        "subtopic_id": "ST06",
+        "field": "evidence",
+        "address": "Q1998T05L007",
+        "action": "excluded_as_empty_or_section_only_source"
+      },
+      {
+        "song_id": "Q2002T08",
+        "provider": "openai",
+        "subtopic_id": "ST04",
+        "field": "evidence",
+        "address": "Q2002T08L005",
+        "action": "excluded_as_empty_or_section_only_source"
+      }
+    ]
+  }
+}

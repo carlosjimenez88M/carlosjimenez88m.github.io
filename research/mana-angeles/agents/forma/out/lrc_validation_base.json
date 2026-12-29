@@ -1,0 +1,186 @@
+{
+ "Como Un Perro Enloquecido": {
+  "n_lines": 44,
+  "median_abs_err": 0.7600000000000193,
+  "median_signed": 0.3950000000000049,
+  "share_within_0_5s": 0.3409090909090909,
+  "share_within_1s": 0.7045454545454546,
+  "null_median_abs": 0.9774467741157125,
+  "null_within_0_5s": 0.2,
+  "n_isolated_onsets": 7,
+  "isolated_median_abs_err": 0.4800000000000004,
+  "isolated_median_signed": 0.4800000000000004,
+  "segmentation": {
+   "20": {
+    "instr_share_stem": 0.27709476073387557,
+    "instr_share_lrc": 0.31341025156043123,
+    "agree": 0.9394741819557405,
+    "lrc_gap_but_voice": 0.13035606517803258,
+    "lrc_sung_but_stem_gap": 0.017630853994490357
+   },
+   "25": {
+    "instr_share_stem": 0.259126158501986,
+    "instr_share_lrc": 0.31341025156043123,
+    "agree": 0.9249101569888406,
+    "lrc_gap_but_voice": 0.140012070006035,
+    "lrc_sung_but_stem_gap": 0.015151515151515152
+   },
+   "30": {
+    "instr_share_stem": 0.24285984490259127,
+    "instr_share_lrc": 0.31341025156043123,
+    "agree": 0.9124267070172121,
+    "lrc_gap_but_voice": 0.15027157513578757,
+    "lrc_sung_but_stem_gap": 0.012396694214876033
+   }
+  }
+ },
+ "Selva Negra": {
+  "n_lines": 64,
+  "median_abs_err": 0.7400000000000126,
+  "median_signed": 0.10500000000001108,
+  "share_within_0_5s": 0.421875,
+  "share_within_1s": 0.640625,
+  "null_median_abs": 1.12781192634354,
+  "null_within_0_5s": 0.246875,
+  "n_isolated_onsets": 6,
+  "isolated_median_abs_err": 0.34499999999999886,
+  "isolated_median_signed": 0.27000000000001734,
+  "segmentation": {
+   "20": {
+    "instr_share_stem": 0.43306744017403914,
+    "instr_share_lrc": 0.4527918781725888,
+    "agree": 0.8482958665699782,
+    "lrc_gap_but_voice": 0.15502882767456758,
+    "lrc_sung_but_stem_gap": 0.12059369202226346
+   },
+   "25": {
+    "instr_share_stem": 0.42480058013052935,
+    "instr_share_lrc": 0.4527918781725888,
+    "agree": 0.8426395939086294,
+    "lrc_gap_but_voice": 0.19538757206918642,
+    "lrc_sung_but_stem_gap": 0.11820832228995494
+   },
+   "30": {
+    "instr_share_stem": 0.4158085569253082,
+    "instr_share_lrc": 0.4527918781725888,
+    "agree": 0.8365482233502538,
+    "lrc_gap_but_voice": 0.21332479180012812,
+    "lrc_sung_but_stem_gap": 0.11555791147627882
+   }
+  }
+ },
+ "Hundido en Un Rincón": {
+  "n_lines": 57,
+  "median_abs_err": 0.3900000000000148,
+  "median_signed": 0.3300000000000125,
+  "share_within_0_5s": 0.631578947368421,
+  "share_within_1s": 0.8771929824561403,
+  "null_median_abs": 1.0036372599432823,
+  "null_within_0_5s": 0.2631578947368421,
+  "n_isolated_onsets": 15,
+  "isolated_median_abs_err": 0.23000000000000043,
+  "isolated_median_signed": 0.23000000000000043,
+  "segmentation": {
+   "20": {
+    "instr_share_stem": 0.3300307005302819,
+    "instr_share_lrc": 0.3438459391571309,
+    "agree": 0.8898967345799609,
+    "lrc_gap_but_voice": 0.13717532467532467,
+    "lrc_sung_but_stem_gap": 0.07337303275202042
+   },
+   "25": {
+    "instr_share_stem": 0.3269606475020932,
+    "instr_share_lrc": 0.3438459391571309,
+    "agree": 0.891571308958973,
+    "lrc_gap_but_voice": 0.1416396103896104,
+    "lrc_sung_but_stem_gap": 0.06975754997873246
+   },
+   "30": {
+    "instr_share_stem": 0.3245883337984929,
+    "instr_share_lrc": 0.3438459391571309,
+    "agree": 0.8925481440133965,
+    "lrc_gap_but_voice": 0.14772727272727273,
+    "lrc_sung_but_stem_gap": 0.06720544449170565
+   }
+  }
+ },
+ "El Reloj Cucú": {
+  "n_lines": 40,
+  "median_abs_err": 0.1349999999999909,
+  "median_signed": 0.1349999999999909,
+  "share_within_0_5s": 1.0,
+  "share_within_1s": 1.0,
+  "null_median_abs": 0.9596051150635674,
+  "null_within_0_5s": 0.275,
+  "n_isolated_onsets": 24,
+  "isolated_median_abs_err": 0.125,
+  "isolated_median_signed": 0.125,
+  "segmentation": {
+   "20": {
+    "instr_share_stem": 0.16888077050813682,
+    "instr_share_lrc": 0.1655596147459316,
+    "agree": 0.9897044171371637,
+    "lrc_gap_but_voice": 0.02106318956870612,
+    "lrc_sung_but_stem_gap": 0.008159203980099502
+   },
+   "25": {
+    "instr_share_stem": 0.16821653935569578,
+    "instr_share_lrc": 0.1655596147459316,
+    "agree": 0.9900365327133842,
+    "lrc_gap_but_voice": 0.022066198595787363,
+    "lrc_sung_but_stem_gap": 0.007562189054726368
+   },
+   "30": {
+    "instr_share_stem": 0.167718365991365,
+    "instr_share_lrc": 0.1655596147459316,
+    "agree": 0.9902025905014945,
+    "lrc_gap_but_voice": 0.023069207622868605,
+    "lrc_sung_but_stem_gap": 0.007164179104477612
+   }
+  }
+ },
+ "Déjame Entrar": {
+  "n_lines": 41,
+  "median_abs_err": 0.30000000000000426,
+  "median_signed": 0.22000000000001307,
+  "share_within_0_5s": 0.7560975609756098,
+  "share_within_1s": 0.8292682926829268,
+  "null_median_abs": 0.9375024441869257,
+  "null_within_0_5s": 0.28292682926829266,
+  "n_isolated_onsets": 13,
+  "isolated_median_abs_err": 0.25000000000000355,
+  "isolated_median_signed": 0.25000000000000355,
+  "segmentation": {
+   "20": {
+    "instr_share_stem": 0.34541293152775127,
+    "instr_share_lrc": 0.40701888231928285,
+    "agree": 0.908640091550639,
+    "lrc_gap_but_voice": 0.052014995313964384,
+    "lrc_sung_but_stem_gap": 0.025088452878739145
+   },
+   "25": {
+    "instr_share_stem": 0.3436963570474919,
+    "instr_share_lrc": 0.40701888231928285,
+    "agree": 0.9084493610528324,
+    "lrc_gap_but_voice": 0.05670103092783505,
+    "lrc_sung_but_stem_gap": 0.023801865551624318
+   },
+   "30": {
+    "instr_share_stem": 0.32710280373831774,
+    "instr_share_lrc": 0.40701888231928285,
+    "agree": 0.8960518786954034,
+    "lrc_gap_but_voice": 0.06091846298031865,
+    "lrc_sung_but_stem_gap": 0.02026375040205854
+   }
+  }
+ },
+ "_pooled": {
+  "n": 246,
+  "median_abs_err": 0.3800000000000061,
+  "p90_abs": 1.6700000000000017,
+  "median_signed": 0.21999999999999886,
+  "within_0_5": 0.6056910569105691,
+  "null_median_abs": 0.9996469380240853,
+  "null_within_0_5": 0.2528455284552846
+ }
+}

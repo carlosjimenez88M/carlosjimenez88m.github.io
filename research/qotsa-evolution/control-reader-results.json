@@ -1,0 +1,180 @@
+{
+  "control_sha256": "ddda62b8a9a12e361a0ba7af9b4202d9335428ab00f2014568db6d01dcb074a7",
+  "scope": "Original sentence controls only; no lyrics or QOTSA findings.",
+  "a_b_order": "Preserving A on even-indexed items and B on odd-indexed items; labels/rationales withheld.",
+  "agreement_is_validation_truth": false,
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "agreement_count": 12,
+      "items_count": 12,
+      "rows": [
+        {
+          "id": "negation_promise_scope",
+          "choice": "A",
+          "reason": "It matches the denial of any promise to leave the workshop.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "negation_quantifier_scope",
+          "choice": "B",
+          "reason": "It preserves that at least one visitor did not trust the guide.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "participant_persuasion",
+          "choice": "A",
+          "reason": "It keeps Nora as the persuader and Ivo as the one persuaded.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "participant_blame",
+          "choice": "B",
+          "reason": "It preserves that the curator blamed the restorer.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "time_relative_past_future",
+          "choice": "A",
+          "reason": "It states the same past repair on yesterday.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "time_absolute_past_future",
+          "choice": "B",
+          "reason": "It matches the 2020 bridge closure.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "modality_tank_possibility",
+          "choice": "A",
+          "reason": "It preserves that water is only described as a possibility.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "modality_valve_cause",
+          "choice": "B",
+          "reason": "It keeps the valve fault as a possible cause, not a definite one.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "promise_compass_return",
+          "choice": "A",
+          "reason": "It restates the promise to return the borrowed compass.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "promise_reimbursement_pending",
+          "choice": "B",
+          "reason": "It preserves the promise and the fact that payment has not yet been made.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "valuation_working_alone",
+          "choice": "A",
+          "reason": "It matches the positive valuation of working alone as freedom.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "valuation_quiet_streets",
+          "choice": "B",
+          "reason": "It preserves that the quiet streets are seen as welcome peace.",
+          "agrees_with_constructed_preference": true
+        }
+      ],
+      "estimated_usd": 0.002073
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "agreement_count": 12,
+      "items_count": 12,
+      "rows": [
+        {
+          "id": "negation_promise_scope",
+          "choice": "A",
+          "reason": "Both state that Mara made no promise to leave; B contradicts by stating she promised not to leave.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "negation_quantifier_scope",
+          "choice": "B",
+          "reason": "The anchor's negation of 'every' means at least one exception; A overstates by claiming none trusted.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "participant_persuasion",
+          "choice": "A",
+          "reason": "Both express the same persuasion relationship with Nora as persuader and Ivo as persuaded.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "participant_blame",
+          "choice": "B",
+          "reason": "Both identify the restorer as the blamed party and the curator as the blamer.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "time_relative_past_future",
+          "choice": "A",
+          "reason": "Both place the repair action in the past (yesterday); B shifts it to future (tomorrow).",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "time_absolute_past_future",
+          "choice": "B",
+          "reason": "Both place the bridge closure in 2020; A shifts to 2030 and changes to future tense.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "modality_tank_possibility",
+          "choice": "A",
+          "reason": "Both express water as a possibility rather than certainty; B removes the modal qualification.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "modality_valve_cause",
+          "choice": "B",
+          "reason": "Both express the valve fault as a possible cause; A removes the modal and states it as definite.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "promise_compass_return",
+          "choice": "A",
+          "reason": "Both express Oren's commitment to return the compass; B states the action was completed.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "promise_reimbursement_pending",
+          "choice": "B",
+          "reason": "Both express the promise and its unfulfilled status; A contradicts by stating payment was made.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "valuation_working_alone",
+          "choice": "A",
+          "reason": "Both convey Anya's positive valuation of solitary work; B reverses to negative valuation.",
+          "agrees_with_constructed_preference": true
+        },
+        {
+          "id": "valuation_quiet_streets",
+          "choice": "B",
+          "reason": "Both express Rafi's positive interpretation of quiet streets as peace; A reverses to negative interpretation.",
+          "agrees_with_constructed_preference": true
+        }
+      ],
+      "estimated_usd": 0.00418
+    }
+  ],
+  "budget": {
+    "ceiling_usd": 1.0,
+    "accounted_usd": 0.0066159,
+    "unsettled_reserved_usd": 0,
+    "requests": 10,
+    "successful": 9,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

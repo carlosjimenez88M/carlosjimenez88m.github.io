@@ -1,0 +1,41 @@
+# Una segunda lectura: lo que hacemos con lo que queda
+
+Propuesta editorial para integrar la capa de subtemas en el post. El archivo acompañante conserva seis definiciones operativas, ocho paradas por definición, 47 notas de casos y tres comparaciones nuevas. Es lectura exploratoria de un agente, independiente de consultar las salidas del nuevo censo. No convierte los pasajes seleccionados en frecuencias ni sus interpretaciones en etiquetas oro. Los tres hilos del mapa son rastros, credibilidad y remedios; los seis subtemas del censo son una operación distinta.
+
+## Lo que todavía falta explicar
+
+El argumento gana profundidad si deja de identificar cada canción con su asunto dominante y pregunta qué hace una voz con él. Que dos letras contengan ausencia no explica si una intenta conservar al otro, exigirle que vuelva, desacreditar su promesa o borrar el olor que dejó. Tampoco dos remedios cumplen la misma función porque ambos se expresen en lenguaje médico. Hay que mantener juntos objeto, agente, destinatario, modalidad y consecuencia. La evolución que podemos mostrar es una redistribución de esas relaciones; una mejoría psicológica de los integrantes exigiría otra evidencia.
+
+No conviene narrar los ocho álbumes como ocho estaciones obligatorias de cada subtema. En el primer disco no he seleccionado un soporte inequívoco del recuerdo para ST03; eso no demuestra que el asunto falte. En *Rated R*, los cuadros torcidos de «In the Fade» son parte del entorno, sin que ese pasaje los convierta en recuerdos de alguien (Q2000T08L001). El hueco del mapa es preferible a una genealogía construida por asociación de palabras. El censo completo evalúa otra pregunta, con sus propios errores posibles.
+
+## Primer hallazgo: la persona se va; el soporte del vínculo sigue trabajando
+
+«Go With the Flow» no presenta una sola posición ante la pérdida. Rebaja las fotografías, admite que no se puede retener al otro y afirma que su marca no sale de la piel (Q2002T08L002–004). Una foto puede declararse insignificante; un cuerpo no tiene por qué obedecer esa declaración. Además, el comienzo introduce habla referida y no delimita con certeza cuánto abarca (L001). La oposición entre restos importa más que adjudicar todo el pasaje a un sujeto perfectamente unificado.
+
+En «In My Head», el soporte pasa a ser una práctica elegida: reproducir una canción compartida y subir su volumen durante la ausencia (Q2005T06L005–008). El hablante puede manejar el sonido; no por ello maneja el regreso de la persona. El mismo álbum ofrece una variación más incómoda en «Long Slow Goodbye»: la voz ausente se oye en cada voz ajena, mientras continúan la espera al teléfono y el insomnio (Q2005T14L018–020). No es lo mismo poner un disco para recordar que encontrar al otro en todo lo que suena. Nada obliga a diagnosticar esa escucha; basta reconocer una agencia distinta del recuerdo.
+
+«Suture Up Your Future» introduce el descarte, aunque no como una victoria sencilla. Haber quemado y enterrado una carga está relatado; enterrar una fotografía aparece después como instrucción (Q2007T09L005, L013, L016). No debemos prestar a esa fotografía el pasado verbal de otra acción. En 2023, «Emotion Sickness» distingue de nuevo los tiempos: dejarla ir se declara retrospectivamente; aspirar el perfume se anuncia como algo por hacer (Q2023T09L015, L020–022). La limpieza no está terminada porque la frase suene resuelta. La duda posterior sobre cuánto duran las presencias mantiene abierta la escena (L030–032).
+
+Esta comparación ofrece algo más preciso que «las letras se vuelven más maduras». El vínculo se reproduce, invade la percepción, se manda enterrar o se proyecta retirar. Borrar ya aparece en 2007; conservar no queda confinado a los primeros discos. La historia no es una marcha del apego al desprendimiento, sino una disputa persistente sobre quién puede disponer del resto sensible de una relación.
+
+## Segundo hallazgo: el remedio también puede ser el problema
+
+Hay que separar la existencia de una intervención de su éxito. «Better Living Through Chemistry» atribuye poder a una píldora y aproxima la prescripción a una religión; después aparece la proclamación de recuperar la mente (Q2000T05L001–003, L020). El lenguaje posterior de destrucción impide convertirla automáticamente en recuperación del bienestar (L021). «Song for the Deaf» ya niega que hablar pueda curar lo perdido o salvar lo restante (Q2002T13L022–023). La negación del remedio es un modo de tematizarlo, no una ausencia del subtema.
+
+«Medication» añade un detalle social que merece explicarse: un nosotros anuncia que tomará la medicación porque la desea, mientras el texto afirma una transformación de los relegados (Q2005T02L001–003, L011–015). El cambio de pertenencia está enunciado; el efecto farmacológico sobre un estado interno no se demuestra. La cercanía de ambas cosas no es un ensayo causal. «My God Is the Sun» redistribuye otra vez la agencia: la invocación pide sanar a terceros, con imágenes de disparo y fuego (Q2013T05L006–008). No pide solamente curar al yo; tampoco certifica una cura benigna.
+
+El giro más nítido dentro de una misma imagen aparece en «Un-Reborn Again». La juventud posible y la fuente casi alcanzable dan paso a la visión de todos ahogándose en esa fuente (Q2017T06L022, L028, L064–070). El mismo objeto que prometía salida aloja el daño. Esa inversión figurada sí muestra una transformación de función; no necesita fingir una muerte literal ni un diagnóstico. En «Obscenery», en cambio, rechazar la autoayuda viene acompañado de acusar al otro de diseñar sus desgracias (Q2023T01L027–031). El sarcasmo puede revelar la crueldad del que diagnostica tanto como la insuficiencia del remedio.
+
+«Emotion Sickness» debe quedar como contraprueba metodológica: una dosis nombra el malestar y la fiebre baja, pero no se identifica qué intervención produjo el cambio (Q2023T09L003–004). Contarla como cura lograda sería añadir la causa que falta. Esta frontera es importante al leer cualquier crecimiento cuantitativo de ST06: más clasificaciones no prueban que el repertorio se haya vuelto más terapéutico.
+
+## Tercer hallazgo: propiedad, precio y posición del yo
+
+«If I Had a Tail» rodea una fantasía de dominio con apariencia y consumo de lujo (Q2013T04L011, L014, L024–025). El condicional importa: poseer la noche se imagina, no se conquista. «Domesticated Animals» vuelve más explícito el reparto del poder: pregunta a quién pertenece alguien, ofrece ayudar a gobernar y termina ordenando inclinarse (Q2017T03L022, L025, L040). La libertad sigue sin encontrarse (L034–036). El oro funciona en esa relación, no como un mero indicador de riqueza.
+
+«Sicily» permite una comparación nueva, pero exige conservar su frontera. El yo se presenta usado, objetivado y ligado a un coste corporal; también rechaza el rescate y afirma una atadura (Q2023T08L001–005, L015, L018). Cambia la posición del yo frente al imaginario de propiedad: de fantasear con disponer del mundo a escenificar que se dispone del propio cuerpo. No aparece, sin embargo, una compraventa identificable. Puede ser una mascarada erótica; clasificarla automáticamente como intercambio económico sería exagerar la metáfora. «Made to Parade» ofrece un contraste más firme entre recompensa prometida y cadena cortada declarada (Q2023T05L016–025), sin hacer de ambas frases resultados de una misma biografía.
+
+## Cómo convertirlo en lectura y figuras
+
+Insertaría los dos primeros hilos después de presentar las transiciones entre álbumes y antes de evaluar a los lectores. El mapa enlaza ejemplos, sin barras de intensidad: cada parada nombra una operación y conserva su modalidad. Las tres comparaciones amplían el mecanismo con dos pasajes por canción y una contralectura visible. El censo sin cupo puede venir después, para preguntar cuánto de estas relaciones logran recuperar los modelos, sin convertir su acuerdo en veredicto.
+
+La conclusión se beneficia de este orden: los asuntos persisten, pero no actúan siempre del mismo modo. Lo que una voz puede repetir, prometer, poseer, limpiar o curar cambia los términos de la relación. Mostrar ese cambio exige conservar también el deseo no cumplido, el remedio discutido y la promesa a la que otra voz no da crédito. Ahí hay una evolución legible sin inventar una mejora uniforme.

@@ -1,0 +1,158 @@
+{
+  "schema": "qotsa-context-probe-source-display-guide-1",
+  "phase": "Post-execution display paraphrases of all eighteen late-window lines; not a new label set, metric input or selected subset.",
+  "source_design_sha256": "f2927c2a8c56968280e31078afeb27730d81403d68f791d2fbf93931ee645c87",
+  "rows": [
+    {
+      "case_id": "CP01",
+      "anchor_id": "Q2017T06L070",
+      "lines": [
+        {
+          "line_id": "Q2017T06L068",
+          "paraphrase_es": "Comparación de escala y un momento de verdad.",
+          "anchor": false,
+          "words": 9,
+          "exact_text_occurrences_in_window": 1
+        },
+        {
+          "line_id": "Q2017T06L069",
+          "paraphrase_es": "Inmovilidad figurada como fijación permanente.",
+          "anchor": false,
+          "words": 8,
+          "exact_text_occurrences_in_window": 1
+        },
+        {
+          "line_id": "Q2017T06L070",
+          "paraphrase_es": "Ahogo colectivo en el objeto de renovación deseado.",
+          "anchor": true,
+          "words": 8,
+          "exact_text_occurrences_in_window": 1
+        },
+        {
+          "line_id": "Q2017T06L071",
+          "paraphrase_es": "Cercanía a la renovación con acceso todavía bloqueado.",
+          "anchor": false,
+          "words": 12,
+          "exact_text_occurrences_in_window": 1
+        },
+        {
+          "line_id": "Q2017T06L073",
+          "paraphrase_es": "Se nombra un grito seguido de vocables.",
+          "anchor": false,
+          "words": 10,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2017T06L074",
+          "paraphrase_es": "Se repite el grito seguido de vocables.",
+          "anchor": false,
+          "words": 10,
+          "exact_text_occurrences_in_window": 2
+        }
+      ]
+    },
+    {
+      "case_id": "CP02",
+      "anchor_id": "Q2013T02L032",
+      "lines": [
+        {
+          "line_id": "Q2013T02L026",
+          "paraphrase_es": "La voz reúne dos participantes y una mentira.",
+          "anchor": false,
+          "words": 5,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2013T02L027",
+          "paraphrase_es": "Paso distante de los participantes junto al silencio.",
+          "anchor": false,
+          "words": 9,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2013T02L028",
+          "paraphrase_es": "Vuelve la enumeración de dos participantes y una mentira.",
+          "anchor": false,
+          "words": 5,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2013T02L029",
+          "paraphrase_es": "Vuelve el paso distante junto al silencio.",
+          "anchor": false,
+          "words": 9,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2013T02L030",
+          "paraphrase_es": "Luz y falta de un lugar donde ocultarse.",
+          "anchor": false,
+          "words": 8,
+          "exact_text_occurrences_in_window": 1
+        },
+        {
+          "line_id": "Q2013T02L032",
+          "paraphrase_es": "Proximidad creciente y colisión figurada.",
+          "anchor": true,
+          "words": 9,
+          "exact_text_occurrences_in_window": 1
+        }
+      ]
+    },
+    {
+      "case_id": "CP03",
+      "anchor_id": "Q2017T04L050",
+      "lines": [
+        {
+          "line_id": "Q2017T04L048",
+          "paraphrase_es": "Seguridad afirmada en el espacio de la voz.",
+          "anchor": false,
+          "words": 5,
+          "exact_text_occurrences_in_window": 3
+        },
+        {
+          "line_id": "Q2017T04L049",
+          "paraphrase_es": "Posible derrumbe del espacio del destinatario.",
+          "anchor": false,
+          "words": 5,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2017T04L050",
+          "paraphrase_es": "Se repite la seguridad en el espacio de la voz.",
+          "anchor": true,
+          "words": 5,
+          "exact_text_occurrences_in_window": 3
+        },
+        {
+          "line_id": "Q2017T04L051",
+          "paraphrase_es": "Se repite la condición de posible derrumbe.",
+          "anchor": false,
+          "words": 5,
+          "exact_text_occurrences_in_window": 2
+        },
+        {
+          "line_id": "Q2017T04L052",
+          "paraphrase_es": "Vuelve a afirmarse seguridad en el espacio de la voz.",
+          "anchor": false,
+          "words": 5,
+          "exact_text_occurrences_in_window": 3
+        },
+        {
+          "line_id": "Q2017T04L053",
+          "paraphrase_es": "Invitación a entrar.",
+          "anchor": false,
+          "words": 3,
+          "exact_text_occurrences_in_window": 1
+        }
+      ]
+    }
+  ],
+  "limits_es": [
+    "Los recuentos de duplicación son igualdad textual, no equivalencia de función.",
+    "Fortress distribuye la misma oferta en tres líneas y la condición en dos: quitar una ocurrencia no retira toda la oferta.",
+    "En CP01 yCP02 los marcos previos conviven con el nuevo pasaje.",
+    "Las paráfrasis no sustituyen las fuentes ni convierten las imágenes en hechos externos."
+  ],
+  "word_count_rule": "Same Unicode word-token regex as the frozen runner; repeated vocables split by hyphens contribute separate word tokens."
+}

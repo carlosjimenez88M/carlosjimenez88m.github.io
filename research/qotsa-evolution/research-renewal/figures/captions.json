@@ -1,0 +1,128 @@
+[
+  {
+    "file": "renewal-narrative-types.svg",
+    "title_es": "Un motivo puede volver de maneras distintas",
+    "caption_es": "Lecturas de anclajes fijadas antes de consultar los nuevos vectores. Las flechas siguen orden de exposición, sin convertir la imagen en un hecho literal. En la fuente coexisten acceso bloqueado y ahogo; las naves intensifican una relación; la fortaleza cambia de posesor. La persistencia es otra posibilidad, no un arco incompleto.",
+    "mobile": false,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-narrative-types-mobile.svg",
+    "title_es": "Un motivo puede volver de maneras distintas",
+    "caption_es": "Lecturas de anclajes fijadas antes de consultar los nuevos vectores. Las flechas siguen orden de exposición, sin convertir la imagen en un hecho literal. En la fuente coexisten acceso bloqueado y ahogo; las naves intensifican una relación; la fortaleza cambia de posesor. La persistencia es otra posibilidad, no un arco incompleto.",
+    "mobile": true,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-controls.svg",
+    "title_es": "Parecerse no basta para conservar una afirmación",
+    "caption_es": "Doce tripletas originales, fijadas antes de su ejecución y ajenas a QOTSA. El margen es coseno con la paráfrasis que conserva la afirmación menos coseno con una alternativa que modifica roles, modalidad, tiempo, cumplimiento o valoración. Positivo favorece la conservación en ese caso; no es una tasa general de comprensión narrativa. La alternativa modificada conserva deliberadamente mucho léxico. TF–IDF es una referencia léxica.",
+    "mobile": false,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-controls-mobile.svg",
+    "title_es": "Parecerse no basta para conservar una afirmación",
+    "caption_es": "Doce tripletas originales, fijadas antes de su ejecución y ajenas a QOTSA. El margen es coseno con la paráfrasis que conserva la afirmación menos coseno con una alternativa que modifica roles, modalidad, tiempo, cumplimiento o valoración. Positivo favorece la conservación en ese caso; no es una tasa general de comprensión narrativa. La alternativa modificada conserva deliberadamente mucho léxico. TF–IDF es una referencia léxica.",
+    "mobile": true,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-context-affinities.svg",
+    "title_es": "Qué conserva el contexto cuando la imagen vuelve",
+    "caption_es": "Contextos de seis líneas, el máximo fijado en el diseño, para los tres cambios seleccionados. Cada segmento une las dos redacciones contrastadas del mismo marco; no es un intervalo estadístico. Se muestran los cosenos con ambos marcos, porque estos pueden coexistir. Círculos vacíos: primer anclaje; llenos: retorno. Los colores son marcos funcionales, no emociones. Las escalas se leen dentro de cada encoder; el coseno no es una probabilidad. La figura de escalera conserva también las ventanas de una y tres líneas y las persistencias.",
+    "mobile": false,
+    "suggested_placement": "optional_raw_affinity_profile"
+  },
+  {
+    "file": "renewal-context-affinities-mobile.svg",
+    "title_es": "Qué conserva el contexto cuando la imagen vuelve",
+    "caption_es": "Contextos de seis líneas, el máximo fijado en el diseño, para los tres cambios seleccionados. Cada segmento une las dos redacciones contrastadas del mismo marco; no es un intervalo estadístico. Se muestran los cosenos con ambos marcos, porque estos pueden coexistir. Círculos vacíos: primer anclaje; llenos: retorno. Los colores son marcos funcionales, no emociones. Las escalas se leen dentro de cada encoder; el coseno no es una probabilidad. La figura de escalera conserva también las ventanas de una y tres líneas y las persistencias.",
+    "mobile": true,
+    "suggested_placement": "optional_raw_affinity_profile"
+  },
+  {
+    "file": "renewal-context-ladder.svg",
+    "title_es": "Cómo cambia la afinidad al ampliar el contexto",
+    "caption_es": "Todos los seis casos, ventanas de 1, 3 y 6 líneas y ambas redacciones de prototipos. Margen = coseno con marco 2 menos coseno con marco 1. Azul: primer anclaje; naranja: retorno. Trazo continuo y discontinuo: redacciones contrastadas I y II. Cero es igualdad de afinidades, no frontera de verdad ni de madurez. Un margen positivo no excluye el marco 1. Las persistencias se refieren a una función acotada y no requieren invariancia de vectores. La ventana 0 idéntica se conserva en resultados, sin convertir su identidad construida en descubrimiento.",
+    "mobile": false,
+    "suggested_placement": "methods_support"
+  },
+  {
+    "file": "renewal-context-ladder-mobile.svg",
+    "title_es": "Cómo cambia la afinidad al ampliar el contexto",
+    "caption_es": "Todos los seis casos, ventanas de 1, 3 y 6 líneas y ambas redacciones de prototipos. Margen = coseno con marco 2 menos coseno con marco 1. Azul: primer anclaje; naranja: retorno. Trazo continuo y discontinuo: redacciones contrastadas I y II. Cero es igualdad de afinidades, no frontera de verdad ni de madurez. Un margen positivo no excluye el marco 1. Las persistencias se refieren a una función acotada y no requieren invariancia de vectores. La ventana 0 idéntica se conserva en resultados, sin convertir su identidad construida en descubrimiento.",
+    "mobile": true,
+    "suggested_placement": "methods_support"
+  },
+  {
+    "file": "renewal-window-paradox.svg",
+    "title_es": "Más contexto puede devolver el parecido hacia la distancia",
+    "caption_es": "Caso fijado CP02, I Sat by the Ocean. El margen es coseno con el perfil de colisión menos coseno con el perfil de paso sin encuentro. Azul: primer anclaje; naranja: retorno. Trazo continuo y discontinuo: redacciones I y II. Las ventanas contienen 1, 3 o 6 líneas no vacías y se ajustan al borde de la letra. La ampliación tardía conserva dos retornos del paso distante junto a una colisión. Que el ranking cambie no prueba información ausente, ni convierte esos marcos coexistentes en alternativas literarias exclusivas. Redacción I: juego A del protocolo; II: juego B.",
+    "mobile": false,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-window-paradox-mobile.svg",
+    "title_es": "Más contexto puede devolver el parecido hacia la distancia",
+    "caption_es": "Caso fijado CP02, I Sat by the Ocean. El margen es coseno con el perfil de colisión menos coseno con el perfil de paso sin encuentro. Azul: primer anclaje; naranja: retorno. Trazo continuo y discontinuo: redacciones I y II. Las ventanas contienen 1, 3 o 6 líneas no vacías y se ajustan al borde de la letra. La ampliación tardía conserva dos retornos del paso distante junto a una colisión. Que el ranking cambie no prueba información ausente, ni convierte esos marcos coexistentes en alternativas literarias exclusivas. Redacción I: juego A del protocolo; II: juego B.",
+    "mobile": true,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-line-ablation.svg",
+    "title_es": "Qué línea sostiene la afinidad con el marco del retorno",
+    "caption_es": "En cada contexto tardío de seis líneas se elimina una línea cada vez. Impacto = coseno con el marco 2 del contexto completo menos coseno después de quitar esa línea. Cada segmento une las dos redacciones contrastadas, no un intervalo estadístico. Naranja identifica el anclaje narrativo fijado antes de los vectores; gris, las otras líneas. Se conserva cuántas palabras se retiran. Quitar una línea cambia léxico, longitud y normalización: esta influencia no acredita causalidad literaria ni un mecanismo neuronal.",
+    "mobile": false,
+    "suggested_placement": "methods_support"
+  },
+  {
+    "file": "renewal-line-ablation-mobile.svg",
+    "title_es": "Qué línea sostiene la afinidad con el marco del retorno",
+    "caption_es": "En cada contexto tardío de seis líneas se elimina una línea cada vez. Impacto = coseno con el marco 2 del contexto completo menos coseno después de quitar esa línea. Cada segmento une las dos redacciones contrastadas, no un intervalo estadístico. Naranja identifica el anclaje narrativo fijado antes de los vectores; gris, las otras líneas. Se conserva cuántas palabras se retiran. Quitar una línea cambia léxico, longitud y normalización: esta influencia no acredita causalidad literaria ni un mecanismo neuronal.",
+    "mobile": true,
+    "suggested_placement": "methods_support"
+  },
+  {
+    "file": "renewal-ablation-diagnostic.svg",
+    "title_es": "Una línea puede importar sin dominar el parecido total",
+    "caption_es": "Diagnóstico posterior para explicar el ensayo fijado, sin alterar sus métricas. Δcos 2 = coseno completo con el perfil 2 menos coseno al eliminar el anclaje. Δmargen = margen completo menos margen sin esa línea. Rango 1/6 significa mayor impacto entre las seis eliminaciones, no comprensión perfecta. I y II son las redacciones contrastadas. En las naves, el anclaje tiene rango 1 en impacto sobre margen en los seis pares densos; para coseno 2, small-I queda en rango 2. Fortress ilustra redundancia textual. No son pesos de atención ni una atribución causal de significado.",
+    "mobile": false,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-ablation-diagnostic-mobile.svg",
+    "title_es": "Una línea puede importar sin dominar el parecido total",
+    "caption_es": "Diagnóstico posterior para explicar el ensayo fijado, sin alterar sus métricas. Δcos 2 = coseno completo con el perfil 2 menos coseno al eliminar el anclaje. Δmargen = margen completo menos margen sin esa línea. Rango 1/6 significa mayor impacto entre las seis eliminaciones, no comprensión perfecta. I y II son las redacciones contrastadas. En las naves, el anclaje tiene rango 1 en impacto sobre margen en los seis pares densos; para coseno 2, small-I queda en rango 2. Fortress ilustra redundancia textual. No son pesos de atención ni una atribución causal de significado.",
+    "mobile": true,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-context-graph.svg",
+    "title_es": "Mismo texto, dos operaciones diferentes",
+    "caption_es": "La rama izquierda mide representaciones y cosenos; la derecha muestra los tres nodos del LangGraph ejecutado. Ambas parten de los mismos contextos fijados: los lectores reciben líneas y perfiles, no vectores. Los anclajes fueron elegidos editorialmente; no se evaluó descubrimiento autónomo ni recuperación semántica. Validar una dirección verifica dónde apunta, no que la inferencia esté sostenida por el pasaje. La revisión semántica de fuentes se realiza aparte del validador automático.",
+    "mobile": false,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-context-graph-mobile.svg",
+    "title_es": "Mismo texto, dos operaciones diferentes",
+    "caption_es": "La rama izquierda mide representaciones y cosenos; la derecha muestra los tres nodos del LangGraph ejecutado. Ambas parten de los mismos contextos fijados: los lectores reciben líneas y perfiles, no vectores. Los anclajes fueron elegidos editorialmente; no se evaluó descubrimiento autónomo ni recuperación semántica. Validar una dirección verifica dónde apunta, no que la inferencia esté sostenida por el pasaje. La revisión semántica de fuentes se realiza aparte del validador automático.",
+    "mobile": true,
+    "suggested_placement": "article"
+  },
+  {
+    "file": "renewal-temporal-atlas.svg",
+    "title_es": "Lo que reaparece cambia de operación, con retornos y dudas",
+    "caption_es": "Atlas editorial de doce casos distribuidos entre los ocho discos, elegido sin mirar los nuevos vectores. Cada caso conserva un motivo, una relación, una modalidad y dos anclajes de exposición. No es un censo de funciones de las 88 letras ni una medida de prevalencia, calidad o madurez. La fecha es la de publicación, no la de escritura; las filas están espaciadas por legibilidad, sin interpolar años. Las tarjetas describen el foco de cada contraste: que su resultado siga pendiente no niega otros cambios afirmados en la letra. Los casos no forman la biografía de un mismo hablante. Los límites y contrapruebas completos están en el atlas de datos.",
+    "mobile": false,
+    "suggested_placement": "methods_support"
+  },
+  {
+    "file": "renewal-temporal-atlas-mobile.svg",
+    "title_es": "Lo que reaparece cambia de operación, con retornos y dudas",
+    "caption_es": "Atlas editorial de doce casos distribuidos entre los ocho discos, elegido sin mirar los nuevos vectores. Cada caso conserva un motivo, una relación, una modalidad y dos anclajes de exposición. No es un censo de funciones de las 88 letras ni una medida de prevalencia, calidad o madurez. La fecha es la de publicación, no la de escritura; las filas están espaciadas por legibilidad, sin interpolar años. Las tarjetas describen el foco de cada contraste: que su resultado siga pendiente no niega otros cambios afirmados en la letra. Los casos no forman la biografía de un mismo hablante. Los límites y contrapruebas completos están en el atlas de datos.",
+    "mobile": true,
+    "suggested_placement": "methods_support"
+  }
+]

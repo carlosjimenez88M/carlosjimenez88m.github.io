@@ -1,0 +1,33 @@
+{
+  "design_sha256": "6caf038ff08d284d99e059dc98df37a652330146fb6cd15bd8ff09a96967ffdb",
+  "models": [
+    {
+      "model": "text-embedding-3-small",
+      "usage": {
+        "prompt_tokens": 662,
+        "total_tokens": 662
+      },
+      "cost": 1.324e-05,
+      "request_id": "req_7c31a06efe3949b7b9bece68d6fd286a"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "usage": {
+        "prompt_tokens": 662,
+        "total_tokens": 662
+      },
+      "cost": 8.606e-05,
+      "request_id": "req_38ec9b9e8eae44d585484bd46c7c2e59"
+    }
+  ],
+  "ledger": {
+    "ceiling_usd": 1.0,
+    "accounted_usd": 0.59965462,
+    "unsettled_reserved_usd": 0,
+    "requests": 346,
+    "successful": 342,
+    "rejected": 1,
+    "not_transmitted": 3,
+    "unknown": 0
+  }
+}

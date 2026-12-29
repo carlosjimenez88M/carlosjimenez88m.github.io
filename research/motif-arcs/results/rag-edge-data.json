@@ -1,0 +1,339 @@
+[
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "turn",
+    "start": 4,
+    "end": 8,
+    "source_ids": [
+      "S004:B001",
+      "S006:B003",
+      "S007:B002",
+      "S008:B006"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "anthropic",
+    "relation": "contrast",
+    "start": 11,
+    "end": 13,
+    "source_ids": [
+      "S011:B002",
+      "S012:B002",
+      "S013:B005"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "relation": "turn",
+    "start": 11,
+    "end": 13,
+    "source_ids": [
+      "S011:B002",
+      "S012:B002",
+      "S013:B005"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "relation": "qualification",
+    "start": 1,
+    "end": 2,
+    "source_ids": [
+      "S001:B008",
+      "S002:B005"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "turn",
+    "start": 2,
+    "end": 4,
+    "source_ids": [
+      "S002:B005",
+      "S004:B003"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "turn",
+    "start": 11,
+    "end": 13,
+    "source_ids": [
+      "S011:B002",
+      "S013:B005"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "insufficient",
+    "start": 2,
+    "end": 3,
+    "source_ids": [
+      "S002:B001",
+      "S003:B006"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "insufficient",
+    "start": 8,
+    "end": 10,
+    "source_ids": [
+      "S008:B006",
+      "S010:B004"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "anthropic",
+    "relation": "contrast",
+    "start": 10,
+    "end": 11,
+    "source_ids": [
+      "S010:B004",
+      "S011:B002"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 10,
+    "end": 11,
+    "source_ids": [
+      "S010:B004",
+      "S011:B002"
+    ]
+  },
+  {
+    "album_id": "beatles1964",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 11,
+    "end": 13,
+    "source_ids": [
+      "S011:B004",
+      "S012:B002",
+      "S013:B005"
+    ]
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 3,
+    "end": 9,
+    "source_ids": [
+      "S016:B008",
+      "S022:B001"
+    ]
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 5,
+    "end": 14,
+    "source_ids": [
+      "S026:B002",
+      "S026:B004",
+      "S018:B009",
+      "S027:B001"
+    ]
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "unresolved",
+    "start": 13,
+    "end": 17,
+    "source_ids": [
+      "S026:B002",
+      "S030:B001"
+    ]
+  },
+  {
+    "album_id": "beatles1969",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 13,
+    "end": 17,
+    "source_ids": [
+      "S026:B004",
+      "S030:B001"
+    ]
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "turn",
+    "start": 13,
+    "end": 16,
+    "source_ids": [
+      "S051:B008",
+      "S054:B001"
+    ]
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "contradiction",
+    "start": 10,
+    "end": 13,
+    "source_ids": [
+      "S048:B004",
+      "S051:B004",
+      "S051:B008"
+    ]
+  },
+  {
+    "album_id": "maluma2019",
+    "question_id": "single_voice_counterevidence",
+    "policy": "dense",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 2,
+    "end": 13,
+    "source_ids": [
+      "S040:B009",
+      "S048:B011",
+      "S051:B002",
+      "S051:B005"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 2,
+    "end": 8,
+    "source_ids": [
+      "S032:B007",
+      "S038:B001"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 5,
+    "end": 6,
+    "source_ids": [
+      "S035:B013",
+      "S036:B001"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "dense",
+    "provider": "openai",
+    "relation": "turn",
+    "start": 5,
+    "end": 8,
+    "source_ids": [
+      "S035:B004",
+      "S035:B007",
+      "S038:B001"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "anthropic",
+    "relation": "qualification",
+    "start": 1,
+    "end": 2,
+    "source_ids": [
+      "S031:B003",
+      "S032:B009"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "motif_change",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "qualification",
+    "start": 2,
+    "end": 8,
+    "source_ids": [
+      "S032:B009",
+      "S035:B013",
+      "S038:B001"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "bm25",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 4,
+    "end": 8,
+    "source_ids": [
+      "S034:B001",
+      "S038:B005"
+    ]
+  },
+  {
+    "album_id": "metallica1986",
+    "question_id": "single_voice_counterevidence",
+    "policy": "ordered_rag",
+    "provider": "openai",
+    "relation": "contrast",
+    "start": 4,
+    "end": 8,
+    "source_ids": [
+      "S034:B004",
+      "S038:B001"
+    ]
+  }
+]

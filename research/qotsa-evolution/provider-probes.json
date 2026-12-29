@@ -1,0 +1,67 @@
+{
+  "scope": "Availability probes, not evidence about QOTSA lyrics or model accuracy.",
+  "credential_sources": {
+    "openai": "authorized_external_file",
+    "anthropic": "authorized_external_file",
+    "gemini": "project_env",
+    "genius": "project_env"
+  },
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "success": true,
+      "parsed": {
+        "departure_observed": false
+      },
+      "estimated_usd": 0.000111,
+      "lyrics_sent": false
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-2",
+      "lyrics_sent": false,
+      "original_probe_only": true,
+      "http_status": 429,
+      "success": false,
+      "reused_previous_status": true,
+      "note": "Unchanged Google credential; no automatic retry of the quota rejection."
+    },
+    {
+      "provider": "openai",
+      "model": "text-embedding-3-small",
+      "success": true,
+      "returned_dimensions": 1024,
+      "estimated_usd": 2.8e-07,
+      "lyrics_sent": false
+    },
+    {
+      "provider": "openai",
+      "model": "text-embedding-3-large",
+      "success": true,
+      "returned_dimensions": 1024,
+      "estimated_usd": 1.8200000000000002e-06,
+      "lyrics_sent": false
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "success": true,
+      "parsed": {
+        "departure_observed": false
+      },
+      "estimated_usd": 7.875e-05,
+      "lyrics_sent": false
+    }
+  ],
+  "budget": {
+    "ceiling_usd": 1.0,
+    "accounted_usd": 0.00030185,
+    "unsettled_reserved_usd": 0,
+    "requests": 6,
+    "successful": 5,
+    "rejected": 1,
+    "not_transmitted": 0,
+    "unknown": 0
+  }
+}

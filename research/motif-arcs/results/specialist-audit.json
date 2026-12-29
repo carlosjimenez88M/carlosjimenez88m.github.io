@@ -1,0 +1,146 @@
+{
+  "date_local": "2026-10-16",
+  "scope": "Editorial and source-position review; frozen prompts and model outputs unchanged",
+  "context_positions": [
+    {
+      "case_id": "love_constant",
+      "first": "S005:B002",
+      "return": "S005:B004",
+      "strictly_intervening_blocks": 1,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S005:B003"
+        ],
+        "return_target": [],
+        "after_return": []
+      }
+    },
+    {
+      "case_id": "dance_discovery",
+      "first": "S004:B002",
+      "return": "S004:B005",
+      "strictly_intervening_blocks": 2,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S004:B003"
+        ],
+        "return_target": [
+          "S004:B005"
+        ],
+        "after_return": []
+      }
+    },
+    {
+      "case_id": "love_uncertainty",
+      "first": "S015:B001",
+      "return": "S015:B003",
+      "strictly_intervening_blocks": 1,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S015:B002"
+        ],
+        "return_target": [
+          "S015:B003"
+        ],
+        "after_return": []
+      }
+    },
+    {
+      "case_id": "nowhere_valuation",
+      "first": "S022:B002",
+      "return": "S022:B003",
+      "strictly_intervening_blocks": 0,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [],
+        "return_target": [
+          "S022:B003"
+        ],
+        "after_return": [
+          "S022:B004"
+        ]
+      }
+    },
+    {
+      "case_id": "master_address",
+      "first": "S032:B003",
+      "return": "S032:B010",
+      "strictly_intervening_blocks": 6,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S032:B007",
+          "S032:B008",
+          "S032:B009"
+        ],
+        "return_target": [],
+        "after_return": []
+      }
+    },
+    {
+      "case_id": "sanitarium_plea",
+      "first": "S034:B003",
+      "return": "S034:B005",
+      "strictly_intervening_blocks": 1,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S034:B004"
+        ],
+        "return_target": [],
+        "after_return": [
+          "S034:B006"
+        ]
+      }
+    },
+    {
+      "case_id": "hp_autonomy",
+      "first": "S040:B001",
+      "return": "S040:B008",
+      "strictly_intervening_blocks": 6,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S040:B003",
+          "S040:B005"
+        ],
+        "return_target": [],
+        "after_return": [
+          "S040:B009"
+        ]
+      }
+    },
+    {
+      "case_id": "puesto_reply",
+      "first": "S053:B002",
+      "return": "S053:B012",
+      "strictly_intervening_blocks": 9,
+      "legacy_editorial_bridge_ids_by_actual_position": {
+        "before": [],
+        "earlier_target": [],
+        "strictly_between": [
+          "S053:B006",
+          "S053:B007",
+          "S053:B011"
+        ],
+        "return_target": [
+          "S053:B012"
+        ],
+        "after_return": []
+      }
+    }
+  ],
+  "cases_with_post_return_context": 3,
+  "causal_order_effect_tested": false,
+  "v1_v2_change_is_single_factor": false
+}

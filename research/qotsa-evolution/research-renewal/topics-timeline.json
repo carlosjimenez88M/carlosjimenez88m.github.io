@@ -1,0 +1,1072 @@
+{
+ "schema": "qotsa-topics-timeline-v1",
+ "topics_rubric": "annotation-rubric.json (fixed before catalogue readings)",
+ "subtopics_rubric": "subtopic-rubric.json (exploratory, after corpus exploration)",
+ "readers": {
+  "Mini": "gpt-5.4-mini",
+  "Haiku": "claude-haiku-4-5-20251001"
+ },
+ "nesting_rule": "Parent = topic with highest lift given the subtopic, requiring at least five co-labels, pooled over readers.",
+ "topics": {
+  "attachment_desire": {
+   "label_es": "Deseo y apego",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 7,
+     "Haiku": 7,
+     "both": 4,
+     "either": 10
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 6,
+     "Haiku": 3,
+     "both": 3,
+     "either": 6
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 10,
+     "Haiku": 8,
+     "both": 8,
+     "either": 10
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 10,
+     "Haiku": 10,
+     "both": 9,
+     "either": 11
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 5,
+     "Haiku": 4,
+     "both": 4,
+     "either": 5
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 7,
+     "Haiku": 6,
+     "both": 6,
+     "either": 7
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 8,
+     "Haiku": 6,
+     "both": 6,
+     "either": 8
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 4,
+     "both": 3,
+     "either": 6
+    }
+   ]
+  },
+  "loss_separation": {
+   "label_es": "Pérdida y separación",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 2,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 4,
+     "Haiku": 2,
+     "both": 1,
+     "either": 5
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 6,
+     "Haiku": 5,
+     "both": 4,
+     "either": 7
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 8,
+     "Haiku": 7,
+     "both": 4,
+     "either": 11
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 4,
+     "Haiku": 4,
+     "both": 3,
+     "either": 5
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 4,
+     "both": 3,
+     "either": 6
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 3,
+     "Haiku": 1,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 4,
+     "both": 3,
+     "either": 6
+    }
+   ]
+  },
+  "agency_control": {
+   "label_es": "Poder y control",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 7,
+     "Haiku": 5,
+     "both": 5,
+     "either": 7
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 7,
+     "Haiku": 6,
+     "both": 5,
+     "either": 8
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 10,
+     "Haiku": 5,
+     "both": 4,
+     "either": 11
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 8,
+     "Haiku": 6,
+     "both": 6,
+     "either": 8
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 9,
+     "Haiku": 8,
+     "both": 8,
+     "either": 9
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 6,
+     "Haiku": 3,
+     "both": 3,
+     "either": 6
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 9,
+     "Haiku": 6,
+     "both": 6,
+     "either": 9
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 9,
+     "Haiku": 7,
+     "both": 7,
+     "either": 9
+    }
+   ]
+  },
+  "escape_intoxication": {
+   "label_es": "Evasión y alteración",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 5,
+     "both": 0,
+     "either": 5
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 4,
+     "Haiku": 5,
+     "both": 4,
+     "either": 5
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 1,
+     "Haiku": 3,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 1,
+     "Haiku": 3,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 1,
+     "Haiku": 2,
+     "both": 1,
+     "either": 2
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 1,
+     "Haiku": 1,
+     "both": 0,
+     "either": 2
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 0,
+     "Haiku": 3,
+     "both": 0,
+     "either": 3
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 1,
+     "Haiku": 3,
+     "both": 1,
+     "either": 3
+    }
+   ]
+  },
+  "identity_performance": {
+   "label_es": "Identidad y máscara",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 2,
+     "both": 2,
+     "either": 5
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 1,
+     "both": 1,
+     "either": 5
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 3,
+     "Haiku": 1,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 4,
+     "Haiku": 2,
+     "both": 2,
+     "either": 4
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 7,
+     "Haiku": 6,
+     "both": 5,
+     "either": 8
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 6,
+     "Haiku": 6,
+     "both": 5,
+     "either": 7
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 3,
+     "Haiku": 3,
+     "both": 2,
+     "either": 4
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 3,
+     "both": 1,
+     "either": 4
+    }
+   ]
+  },
+  "mortality_time": {
+   "label_es": "Muerte y tiempo",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 1,
+     "both": 1,
+     "either": 2
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 3,
+     "both": 0,
+     "either": 3
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 4,
+     "Haiku": 6,
+     "both": 4,
+     "either": 6
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 4,
+     "Haiku": 2,
+     "both": 2,
+     "either": 4
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 2,
+     "Haiku": 0,
+     "both": 0,
+     "either": 2
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 1,
+     "Haiku": 2,
+     "both": 0,
+     "either": 3
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 2,
+     "Haiku": 2,
+     "both": 2,
+     "either": 2
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 1,
+     "both": 1,
+     "either": 2
+    }
+   ]
+  },
+  "social_alienation": {
+   "label_es": "Alienación social",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 3,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 3,
+     "Haiku": 1,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 4,
+     "Haiku": 4,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 5,
+     "Haiku": 3,
+     "both": 3,
+     "either": 5
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 2,
+     "Haiku": 2,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 4,
+     "Haiku": 5,
+     "both": 3,
+     "either": 6
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 1,
+     "Haiku": 3,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 4,
+     "Haiku": 4,
+     "both": 2,
+     "either": 6
+    }
+   ]
+  },
+  "material_exchange": {
+   "label_es": "Intercambio material",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 0,
+     "both": 0,
+     "either": 0
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 0,
+     "both": 0,
+     "either": 0
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 0,
+     "Haiku": 2,
+     "both": 0,
+     "either": 2
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 0,
+     "Haiku": 0,
+     "both": 0,
+     "either": 0
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 1,
+     "Haiku": 1,
+     "both": 1,
+     "either": 1
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 1,
+     "both": 0,
+     "either": 1
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 1,
+     "Haiku": 1,
+     "both": 1,
+     "either": 1
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 1,
+     "Haiku": 2,
+     "both": 1,
+     "either": 2
+    }
+   ]
+  }
+ },
+ "subtopics": {
+  "ST01": {
+   "label_es": "Retención del vínculo",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 7,
+     "both": 4,
+     "either": 8
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 5,
+     "both": 2,
+     "either": 5
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 8,
+     "Haiku": 9,
+     "both": 8,
+     "either": 9
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 9,
+     "Haiku": 11,
+     "both": 8,
+     "either": 12
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 4,
+     "Haiku": 7,
+     "both": 3,
+     "either": 8
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 5,
+     "Haiku": 5,
+     "both": 4,
+     "either": 6
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 7,
+     "Haiku": 7,
+     "both": 7,
+     "either": 7
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 4,
+     "Haiku": 6,
+     "both": 3,
+     "either": 7
+    }
+   ]
+  },
+  "ST02": {
+   "label_es": "Amparo ofrecido",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 1,
+     "both": 0,
+     "either": 1
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 1,
+     "both": 0,
+     "either": 1
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 0,
+     "Haiku": 1,
+     "both": 0,
+     "either": 1
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 1,
+     "Haiku": 1,
+     "both": 0,
+     "either": 2
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 1,
+     "Haiku": 3,
+     "both": 1,
+     "either": 3
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 3,
+     "both": 2,
+     "either": 3
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 4,
+     "Haiku": 6,
+     "both": 4,
+     "either": 6
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 1,
+     "Haiku": 1,
+     "both": 1,
+     "either": 1
+    }
+   ]
+  },
+  "ST03": {
+   "label_es": "Rastros del vínculo",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 4,
+     "both": 0,
+     "either": 4
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 2,
+     "both": 0,
+     "either": 2
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 4,
+     "Haiku": 6,
+     "both": 4,
+     "either": 6
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 2,
+     "Haiku": 6,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 2,
+     "Haiku": 4,
+     "both": 2,
+     "either": 4
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 3,
+     "Haiku": 8,
+     "both": 2,
+     "either": 9
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 3,
+     "Haiku": 3,
+     "both": 2,
+     "either": 4
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 1,
+     "Haiku": 7,
+     "both": 1,
+     "either": 7
+    }
+   ]
+  },
+  "ST04": {
+   "label_es": "Credibilidad y promesa",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 6,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 6,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 7,
+     "Haiku": 11,
+     "both": 7,
+     "either": 11
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 7,
+     "Haiku": 10,
+     "both": 7,
+     "either": 10
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 8,
+     "Haiku": 11,
+     "both": 8,
+     "either": 11
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 8,
+     "Haiku": 9,
+     "both": 8,
+     "either": 9
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 4,
+     "Haiku": 8,
+     "both": 4,
+     "either": 8
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 8,
+     "Haiku": 9,
+     "both": 7,
+     "either": 10
+    }
+   ]
+  },
+  "ST05": {
+   "label_es": "El yo como precio",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 5,
+     "both": 1,
+     "either": 6
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 0,
+     "Haiku": 5,
+     "both": 0,
+     "either": 5
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 1,
+     "Haiku": 7,
+     "both": 1,
+     "either": 7
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 2,
+     "Haiku": 3,
+     "both": 1,
+     "either": 4
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 2,
+     "Haiku": 6,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 3,
+     "Haiku": 3,
+     "both": 2,
+     "either": 4
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 3,
+     "Haiku": 4,
+     "both": 3,
+     "either": 4
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 7,
+     "both": 2,
+     "either": 7
+    }
+   ]
+  },
+  "ST06": {
+   "label_es": "Remedio",
+   "series": [
+    {
+     "year": 1998,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 5,
+     "both": 2,
+     "either": 5
+    },
+    {
+     "year": 2000,
+     "n": 10,
+     "Mini": 2,
+     "Haiku": 6,
+     "both": 2,
+     "either": 6
+    },
+    {
+     "year": 2002,
+     "n": 14,
+     "Mini": 4,
+     "Haiku": 10,
+     "both": 4,
+     "either": 10
+    },
+    {
+     "year": 2005,
+     "n": 14,
+     "Mini": 2,
+     "Haiku": 7,
+     "both": 2,
+     "either": 7
+    },
+    {
+     "year": 2007,
+     "n": 11,
+     "Mini": 2,
+     "Haiku": 5,
+     "both": 2,
+     "either": 5
+    },
+    {
+     "year": 2013,
+     "n": 10,
+     "Mini": 3,
+     "Haiku": 7,
+     "both": 2,
+     "either": 8
+    },
+    {
+     "year": 2017,
+     "n": 9,
+     "Mini": 3,
+     "Haiku": 6,
+     "both": 3,
+     "either": 6
+    },
+    {
+     "year": 2023,
+     "n": 10,
+     "Mini": 6,
+     "Haiku": 9,
+     "both": 5,
+     "either": 10
+    }
+   ]
+  }
+ },
+ "nesting": {
+  "ST01": {
+   "lift": {
+    "attachment_desire": 1.282,
+    "loss_separation": 1.03,
+    "agency_control": 1.099,
+    "escape_intoxication": 0.615,
+    "identity_performance": 0.679,
+    "mortality_time": 0.923,
+    "social_alienation": 0.789,
+    "material_exchange": 1.046
+   },
+   "parent": "attachment_desire",
+   "parent_es": "Deseo y apego",
+   "co_labels": 78
+  },
+  "ST02": {
+   "lift": {
+    "attachment_desire": 1.149,
+    "loss_separation": 0.923,
+    "agency_control": 1.098,
+    "escape_intoxication": 0.995,
+    "identity_performance": 0.918,
+    "mortality_time": 0.995,
+    "social_alienation": 0.766,
+    "material_exchange": 0.677
+   },
+   "parent": "attachment_desire",
+   "parent_es": "Deseo y apego",
+   "co_labels": 18
+  },
+  "ST03": {
+   "lift": {
+    "attachment_desire": 1.147,
+    "loss_separation": 1.358,
+    "agency_control": 0.894,
+    "escape_intoxication": 1.129,
+    "identity_performance": 1.085,
+    "mortality_time": 0.847,
+    "social_alienation": 0.543,
+    "material_exchange": 0.64
+   },
+   "parent": "loss_separation",
+   "parent_es": "Pérdida y separación",
+   "co_labels": 28
+  },
+  "ST04": {
+   "lift": {
+    "attachment_desire": 0.902,
+    "loss_separation": 1.08,
+    "agency_control": 1.039,
+    "escape_intoxication": 0.982,
+    "identity_performance": 0.977,
+    "mortality_time": 0.892,
+    "social_alienation": 1.174,
+    "material_exchange": 1.062
+   },
+   "parent": "social_alienation",
+   "parent_es": "Alienación social",
+   "co_labels": 41
+  },
+  "ST05": {
+   "lift": {
+    "attachment_desire": 0.694,
+    "loss_separation": 0.824,
+    "agency_control": 1.211,
+    "escape_intoxication": 1.412,
+    "identity_performance": 0.814,
+    "mortality_time": 0.753,
+    "social_alienation": 1.087,
+    "material_exchange": 3.2
+   },
+   "parent": "material_exchange",
+   "parent_es": "Intercambio material",
+   "co_labels": 10
+  },
+  "ST06": {
+   "lift": {
+    "attachment_desire": 0.925,
+    "loss_separation": 0.979,
+    "agency_control": 0.943,
+    "escape_intoxication": 1.769,
+    "identity_performance": 0.944,
+    "mortality_time": 0.917,
+    "social_alienation": 0.967,
+    "material_exchange": 1.114
+   },
+   "parent": "escape_intoxication",
+   "parent_es": "Evasión y alteración",
+   "co_labels": 27
+  }
+ }
+}

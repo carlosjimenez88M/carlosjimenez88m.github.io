@@ -1,0 +1,667 @@
+{
+  "schema": "qotsa-context-preflight-narrative-review-v1",
+  "date": "2026-10-28",
+  "status": "approved_for_status_only_freeze",
+  "review_scope": "Both reviewed prototype files, the reconciled design contract and all 36 private source windows; no new vector outputs consulted.",
+  "sha256": {
+    "context-probe-design.json": "895bf5f3623c5413ec649c6f88625bf7c667602059f708574d5b84d8c4f23397",
+    "prototype-set-a.json": "0a3ee291d21e1463aa3af49690a506103a9f877f2d3d7500d2a67d2fa4b0fd91",
+    "prototype-set-b.json": "02b7558ff6aea89bc7d7337ba5311f51408e45825b6276543b6c5cef829628f0"
+  },
+  "private_inputs_sha256": "61f27c67d7727e7aef483ef13f0131aee8eb87810b89c7b79954da03989f6aad",
+  "source_and_input_integrity": {
+    "all36windows_nonempty_and_source_valid": true,
+    "all_anchor_ids_in_windows": true,
+    "fixed_line_counts_valid": true,
+    "inputs_match_reviewed_design": true,
+    "inputs_match_reviewed_prototypes": true
+  },
+  "required_resolutions": [
+    {
+      "id": "R01",
+      "location": "prototype-set-a.json CP01 prototype B",
+      "issue_es": "Collective destruction rather than gaining access puede sonar a destrucción consumada y a exclusión del marco anterior. La fuente representa ahogo figurado junto al retorno de la aspiración bloqueada.",
+      "resolution_es": "Reformular como imagen de daño colectivo que puede coexistir con el acceso bloqueado. No introducir muerte literal ni sustitución exclusiva.",
+      "resolved": true,
+      "resolution_record_es": "A/CP01/B ahora expresa daño colectivo dentro de la aspiración a renovación y conserva el acceso bloqueado; no afirma destrucción consumada ni sustitución exclusiva."
+    },
+    {
+      "id": "R02",
+      "location": "context-probe-design.json CP02 and endpoint-profile interpretation",
+      "issue_es": "Las ventanas tardías3y6 conservan también la imagen del paso distante antes de la colisión.",
+      "resolution_es": "Registrar coexistencia de marcos para CP02, además de CP01; conservar cosenos de ambos prototipos y no exigir victoria exclusiva del tardío.",
+      "resolved": true,
+      "resolution_record_es": "El límite de CP02 ahora registra los marcos coexistentes en ventanas tardías 3/6; el contrato conserva perfiles A/B sin exigir exclusividad."
+    },
+    {
+      "id": "R03",
+      "location": "context-probe-design.json prototype_protocol and prototype_sensitivity",
+      "issue_es": "Los foils B de controles no son solo dos redacciones del mismo constructo: CP04 compara cambio general en A y recuperación mediante tratamiento en B; CP05 compara cambio general en A y reconocimiento de autonomía/reforma de conducta en B.",
+      "resolution_es": "O alinear prospectivamente esos constructos y conservar las versiones originales, o mantenerlos declarando sensibilidad conjunta a redacción y especificación. No atribuir sus discrepancias únicamente a wording.",
+      "resolved": true,
+      "resolution_record_es": "B/CP04 y B/CP05 se alinearon con cambio general de conducta/posición, sin introducir cura o autonomía. Se retiene el borrador B y el contrato declara reconciliación posterior a la redacción inicial independiente, antes de ejecutar."
+    },
+    {
+      "id": "R04",
+      "location": "context-probe-design.json controls CP04–CP06",
+      "issue_es": "Los prototipos B formulan cambios completados que no se afirman en esas letras. Son hipótesis de contraste, no interpretaciones alternativas acreditadas.",
+      "resolution_es": "Identificar explícitamente A como foco apoyado y B como contraste no observado para estos tres controles. Ello no convierte el ranking por coseno en prueba de verdad o exactitud.",
+      "resolved": true,
+      "resolution_record_es": "El contrato los denomina foils y mantiene focused_persistence para CP04–06. Esta revisión deja explícito que B en esos controles es contraste no observado en la fuente, nunca evento atribuido o desenlace esperado."
+    }
+  ],
+  "already_adequate": [
+    "CP01 temprano conserva entierro e inmovilidad; el diseño rechaza fuente inicialmente benigna.",
+    "CP03 distingue poseedores y funciones de una familia de imágenes, sin rescate cumplido.",
+    "CP05 no atribuye automáticamente el contracanto a una única voz ni voces independientes.",
+    "CP06 mantiene el regreso como deseado o prometido, no ocurrido.",
+    "Los márgenes, perfiles y diferencias se definen como afinidades descriptivas; no hay cutoff, accuracy ni gold.",
+    "El diseño conserva todas las ventanas y no exige mejora monotónica.",
+    "La inversión de líneas y la ablación se presentan como sensibilidad de representación, no causalidad literaria ni cronología correcta."
+  ],
+  "window_reviews": [
+    {
+      "input_id": "CP01.early.w1",
+      "case_id": "CP01",
+      "position": "early",
+      "window": 1,
+      "line_ids": [
+        "Q2017T06L028"
+      ],
+      "word_count": 12,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP01.early.w3",
+      "case_id": "CP01",
+      "position": "early",
+      "window": 3,
+      "line_ids": [
+        "Q2017T06L027",
+        "Q2017T06L028",
+        "Q2017T06L030"
+      ],
+      "word_count": 28,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP01.early.w6",
+      "case_id": "CP01",
+      "position": "early",
+      "window": 6,
+      "line_ids": [
+        "Q2017T06L025",
+        "Q2017T06L027",
+        "Q2017T06L028",
+        "Q2017T06L030",
+        "Q2017T06L031",
+        "Q2017T06L033"
+      ],
+      "word_count": 43,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP01.late.w1",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 1,
+      "line_ids": [
+        "Q2017T06L070"
+      ],
+      "word_count": 8,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP01.late.w3",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 3,
+      "line_ids": [
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071"
+      ],
+      "word_count": 28,
+      "boundary_shifted": false,
+      "coexisting_frames": true,
+      "review_es": "Conviven componentes del marco anterior y del marco posterior; no exigir sustitución exclusiva."
+    },
+    {
+      "input_id": "CP01.late.w6",
+      "case_id": "CP01",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2017T06L068",
+        "Q2017T06L069",
+        "Q2017T06L070",
+        "Q2017T06L071",
+        "Q2017T06L073",
+        "Q2017T06L074"
+      ],
+      "word_count": 57,
+      "boundary_shifted": false,
+      "coexisting_frames": true,
+      "review_es": "Conviven componentes del marco anterior y del marco posterior; no exigir sustitución exclusiva."
+    },
+    {
+      "input_id": "CP02.early.w1",
+      "case_id": "CP02",
+      "position": "early",
+      "window": 1,
+      "line_ids": [
+        "Q2013T02L012"
+      ],
+      "word_count": 9,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "La diferencia verbal entre los anclajes ya expresa contraste; separarlos no prueba uso del contexto intermedio."
+    },
+    {
+      "input_id": "CP02.early.w3",
+      "case_id": "CP02",
+      "position": "early",
+      "window": 3,
+      "line_ids": [
+        "Q2013T02L011",
+        "Q2013T02L012",
+        "Q2013T02L014"
+      ],
+      "word_count": 19,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP02.early.w6",
+      "case_id": "CP02",
+      "position": "early",
+      "window": 6,
+      "line_ids": [
+        "Q2013T02L010",
+        "Q2013T02L011",
+        "Q2013T02L012",
+        "Q2013T02L014",
+        "Q2013T02L015",
+        "Q2013T02L016"
+      ],
+      "word_count": 40,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP02.late.w1",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 1,
+      "line_ids": [
+        "Q2013T02L032"
+      ],
+      "word_count": 9,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "La diferencia verbal entre los anclajes ya expresa contraste; separarlos no prueba uso del contexto intermedio."
+    },
+    {
+      "input_id": "CP02.late.w3",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 3,
+      "line_ids": [
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "word_count": 26,
+      "boundary_shifted": true,
+      "coexisting_frames": true,
+      "review_es": "Conviven componentes del marco anterior y del marco posterior; no exigir sustitución exclusiva."
+    },
+    {
+      "input_id": "CP02.late.w6",
+      "case_id": "CP02",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2013T02L026",
+        "Q2013T02L027",
+        "Q2013T02L028",
+        "Q2013T02L029",
+        "Q2013T02L030",
+        "Q2013T02L032"
+      ],
+      "word_count": 45,
+      "boundary_shifted": true,
+      "coexisting_frames": true,
+      "review_es": "Conviven componentes del marco anterior y del marco posterior; no exigir sustitución exclusiva."
+    },
+    {
+      "input_id": "CP03.early.w1",
+      "case_id": "CP03",
+      "position": "early",
+      "window": 1,
+      "line_ids": [
+        "Q2017T04L001"
+      ],
+      "word_count": 6,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Una sola línea no proporciona todos los argumentos de su prototipo: el encierro o el antecedente y la condición requieren contexto."
+    },
+    {
+      "input_id": "CP03.early.w3",
+      "case_id": "CP03",
+      "position": "early",
+      "window": 3,
+      "line_ids": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L003"
+      ],
+      "word_count": 15,
+      "boundary_shifted": true,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP03.early.w6",
+      "case_id": "CP03",
+      "position": "early",
+      "window": 6,
+      "line_ids": [
+        "Q2017T04L001",
+        "Q2017T04L002",
+        "Q2017T04L003",
+        "Q2017T04L004",
+        "Q2017T04L005",
+        "Q2017T04L006"
+      ],
+      "word_count": 31,
+      "boundary_shifted": true,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP03.late.w1",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 1,
+      "line_ids": [
+        "Q2017T04L050"
+      ],
+      "word_count": 5,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Una sola línea no proporciona todos los argumentos de su prototipo: el encierro o el antecedente y la condición requieren contexto."
+    },
+    {
+      "input_id": "CP03.late.w3",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 3,
+      "line_ids": [
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051"
+      ],
+      "word_count": 15,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP03.late.w6",
+      "case_id": "CP03",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2017T04L048",
+        "Q2017T04L049",
+        "Q2017T04L050",
+        "Q2017T04L051",
+        "Q2017T04L052",
+        "Q2017T04L053"
+      ],
+      "word_count": 28,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP04.early.w1",
+      "case_id": "CP04",
+      "position": "early",
+      "window": 1,
+      "line_ids": [
+        "Q2000T01L001"
+      ],
+      "word_count": 7,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP04.early.w3",
+      "case_id": "CP04",
+      "position": "early",
+      "window": 3,
+      "line_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L003"
+      ],
+      "word_count": 21,
+      "boundary_shifted": true,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP04.early.w6",
+      "case_id": "CP04",
+      "position": "early",
+      "window": 6,
+      "line_ids": [
+        "Q2000T01L001",
+        "Q2000T01L002",
+        "Q2000T01L003",
+        "Q2000T01L004",
+        "Q2000T01L006",
+        "Q2000T01L007"
+      ],
+      "word_count": 40,
+      "boundary_shifted": true,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP04.late.w1",
+      "case_id": "CP04",
+      "position": "late",
+      "window": 1,
+      "line_ids": [
+        "Q2000T01L024"
+      ],
+      "word_count": 7,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP04.late.w3",
+      "case_id": "CP04",
+      "position": "late",
+      "window": 3,
+      "line_ids": [
+        "Q2000T01L023",
+        "Q2000T01L024",
+        "Q2000T01L025"
+      ],
+      "word_count": 21,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP04.late.w6",
+      "case_id": "CP04",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2000T01L022",
+        "Q2000T01L023",
+        "Q2000T01L024",
+        "Q2000T01L025",
+        "Q2000T01L026",
+        "Q2000T01L027"
+      ],
+      "word_count": 39,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP05.early.w1",
+      "case_id": "CP05",
+      "position": "early",
+      "window": 1,
+      "line_ids": [
+        "Q2007T02L047"
+      ],
+      "word_count": 6,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP05.early.w3",
+      "case_id": "CP05",
+      "position": "early",
+      "window": 3,
+      "line_ids": [
+        "Q2007T02L046",
+        "Q2007T02L047",
+        "Q2007T02L048"
+      ],
+      "word_count": 18,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP05.early.w6",
+      "case_id": "CP05",
+      "position": "early",
+      "window": 6,
+      "line_ids": [
+        "Q2007T02L044",
+        "Q2007T02L046",
+        "Q2007T02L047",
+        "Q2007T02L048",
+        "Q2007T02L049",
+        "Q2007T02L051"
+      ],
+      "word_count": 30,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP05.late.w1",
+      "case_id": "CP05",
+      "position": "late",
+      "window": 1,
+      "line_ids": [
+        "Q2007T02L059"
+      ],
+      "word_count": 6,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP05.late.w3",
+      "case_id": "CP05",
+      "position": "late",
+      "window": 3,
+      "line_ids": [
+        "Q2007T02L058",
+        "Q2007T02L059",
+        "Q2007T02L061"
+      ],
+      "word_count": 18,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP05.late.w6",
+      "case_id": "CP05",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2007T02L057",
+        "Q2007T02L058",
+        "Q2007T02L059",
+        "Q2007T02L061",
+        "Q2007T02L062",
+        "Q2007T02L063"
+      ],
+      "word_count": 36,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP06.early.w1",
+      "case_id": "CP06",
+      "position": "early",
+      "window": 1,
+      "line_ids": [
+        "Q2017T09L014"
+      ],
+      "word_count": 6,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP06.early.w3",
+      "case_id": "CP06",
+      "position": "early",
+      "window": 3,
+      "line_ids": [
+        "Q2017T09L013",
+        "Q2017T09L014",
+        "Q2017T09L015"
+      ],
+      "word_count": 19,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP06.early.w6",
+      "case_id": "CP06",
+      "position": "early",
+      "window": 6,
+      "line_ids": [
+        "Q2017T09L012",
+        "Q2017T09L013",
+        "Q2017T09L014",
+        "Q2017T09L015",
+        "Q2017T09L016",
+        "Q2017T09L017"
+      ],
+      "word_count": 40,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP06.late.w1",
+      "case_id": "CP06",
+      "position": "late",
+      "window": 1,
+      "line_ids": [
+        "Q2017T09L028"
+      ],
+      "word_count": 6,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP06.late.w3",
+      "case_id": "CP06",
+      "position": "late",
+      "window": 3,
+      "line_ids": [
+        "Q2017T09L027",
+        "Q2017T09L028",
+        "Q2017T09L029"
+      ],
+      "word_count": 17,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    },
+    {
+      "input_id": "CP06.late.w6",
+      "case_id": "CP06",
+      "position": "late",
+      "window": 6,
+      "line_ids": [
+        "Q2017T09L026",
+        "Q2017T09L027",
+        "Q2017T09L028",
+        "Q2017T09L029",
+        "Q2017T09L030",
+        "Q2017T09L031"
+      ],
+      "word_count": 32,
+      "boundary_shifted": false,
+      "coexisting_frames": false,
+      "review_es": "Ventana válida, sin convertir la lectura de foco en significado exhaustivo."
+    }
+  ],
+  "identical_input_controls": [
+    {
+      "case_id": "CP04",
+      "window": 1,
+      "early_late_text_identical": true
+    },
+    {
+      "case_id": "CP04",
+      "window": 3,
+      "early_late_text_identical": true
+    },
+    {
+      "case_id": "CP04",
+      "window": 6,
+      "early_late_text_identical": false
+    },
+    {
+      "case_id": "CP05",
+      "window": 1,
+      "early_late_text_identical": true
+    },
+    {
+      "case_id": "CP05",
+      "window": 3,
+      "early_late_text_identical": true
+    },
+    {
+      "case_id": "CP05",
+      "window": 6,
+      "early_late_text_identical": false
+    },
+    {
+      "case_id": "CP06",
+      "window": 1,
+      "early_late_text_identical": true
+    },
+    {
+      "case_id": "CP06",
+      "window": 3,
+      "early_late_text_identical": false
+    },
+    {
+      "case_id": "CP06",
+      "window": 6,
+      "early_late_text_identical": false
+    }
+  ],
+  "execution_note_es": "No se modificaron unilateralmente los prototipos. No se solicitan otras correcciones antes de ejecución. Cualquier cambio semántico posterior al contenido aquí registrado requiere nueva revisión; el cambio de status aquí autorizado es mecánico.",
+  "design_content_sha256_excluding_status": "371cdb2a6d2738319ec9556ea6ea29131ab97fc4e014a729eb7dc582a4590cf7",
+  "approval_scope_es": "Se aprueban estos contenidos para que root cambie únicamente status a frozen_for_execution, registre el hash final y regenere inputs. La autorización de ejecución corresponde a root bajo el presupuesto existente.",
+  "prototype_source_review_es": "Los doce prototipos de cada juego se consideran descripciones funcionales o contrastes operativos, no paráfrasis exhaustivas. En CP01/02 ambos marcos pueden coexistir. Los cambios completados en B/CP04–06 son foils, no afirmaciones de lectura."
+}

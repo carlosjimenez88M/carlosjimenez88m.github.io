@@ -1,0 +1,51 @@
+{
+  "schema": "qotsa-context-prototype-set-1",
+  "set_id": "A",
+  "origin": "Original English functional descriptions by the embedding-audit agent, formulated without reading prototype-set-b.json or new embedding results.",
+  "not_gold": true,
+  "cases": [
+    {
+      "case_id": "CP01",
+      "prototypes": {
+        "A": "A desirable renewal is almost within reach, yet access remains blocked by confinement and immobility.",
+        "B": "Collective harm appears within the same imagined route to renewal, while blocked access remains present."
+      }
+    },
+    {
+      "case_id": "CP02",
+      "prototypes": {
+        "A": "The relationship is figured as distant passage, with no encounter between the participants.",
+        "B": "The relationship is figured as a damaging encounter, with the participants moving into conflict."
+      }
+    },
+    {
+      "case_id": "CP03",
+      "prototypes": {
+        "A": "Another person's emotional defenses keep their feelings contained, while the safety of that arrangement is questioned.",
+        "B": "The speaker makes their own protection available if the other person's defenses collapse, without reporting a rescue."
+      }
+    },
+    {
+      "case_id": "CP04",
+      "prototypes": {
+        "A": "Items are enumerated repeatedly without a stated causal sequence, personal goal or resolved outcome.",
+        "B": "A person recounts changing their conduct and reaching a new condition through successive actions."
+      }
+    },
+    {
+      "case_id": "CP05",
+      "prototypes": {
+        "A": "An injunction against resistance coexists with an explicit refusal to change or choose, without resolving who voices each position.",
+        "B": "A previously sustained position is abandoned in favor of a new choice and a different course of action."
+      }
+    },
+    {
+      "case_id": "CP06",
+      "prototypes": {
+        "A": "A mutual pledge is renewed while being together remains wished for rather than accomplished.",
+        "B": "The promised reunion is recounted as an accomplished event that has ended the separation."
+      }
+    }
+  ],
+  "pre_execution_review_note": "Narrative source review narrowed CP01 B from an exclusive destruction-versus-access formulation to coexistence. No new vector result was inspected."
+}

@@ -1,0 +1,3277 @@
+{
+  "unit": "song, equal weight within each album; multi-label percentages need not sum to 1",
+  "warning": "Labels are reader/rubric outputs with address checks, not verified truths or measures of psychological maturity.",
+  "providers": {
+    "openai": {
+      "n": 88,
+      "themes": {
+        "attachment_desire": {
+          "count": 58,
+          "n": 88,
+          "proportion": 0.6590909090909091
+        },
+        "loss_separation": {
+          "count": 37,
+          "n": 88,
+          "proportion": 0.42045454545454547
+        },
+        "agency_control": {
+          "count": 65,
+          "n": 88,
+          "proportion": 0.7386363636363636
+        },
+        "escape_intoxication": {
+          "count": 9,
+          "n": 88,
+          "proportion": 0.10227272727272728
+        },
+        "identity_performance": {
+          "count": 35,
+          "n": 88,
+          "proportion": 0.3977272727272727
+        },
+        "mortality_time": {
+          "count": 17,
+          "n": 88,
+          "proportion": 0.19318181818181818
+        },
+        "social_alienation": {
+          "count": 28,
+          "n": 88,
+          "proportion": 0.3181818181818182
+        },
+        "material_exchange": {
+          "count": 3,
+          "n": 88,
+          "proportion": 0.03409090909090909
+        },
+        "other_unclear": {
+          "count": 6,
+          "n": 88,
+          "proportion": 0.06818181818181818
+        }
+      },
+      "arcs": {
+        "reaffirmation": {
+          "count": 86,
+          "n": 88,
+          "proportion": 0.9772727272727273
+        },
+        "qualification": {
+          "count": 49,
+          "n": 88,
+          "proportion": 0.5568181818181818
+        },
+        "refusal_or_countervoice": {
+          "count": 30,
+          "n": 88,
+          "proportion": 0.3409090909090909
+        },
+        "revaluation": {
+          "count": 1,
+          "n": 88,
+          "proportion": 0.011363636363636364
+        },
+        "reported_transition": {
+          "count": 2,
+          "n": 88,
+          "proportion": 0.022727272727272728
+        },
+        "juxtaposition": {
+          "count": 54,
+          "n": 88,
+          "proportion": 0.6136363636363636
+        },
+        "indeterminate": {
+          "count": 23,
+          "n": 88,
+          "proportion": 0.26136363636363635
+        }
+      },
+      "flags": {
+        "knowledge_limits": {
+          "count": 79,
+          "n": 88,
+          "proportion": 0.8977272727272727,
+          "unusable": 0
+        },
+        "other_perspective": {
+          "count": 80,
+          "n": 87,
+          "proportion": 0.9195402298850575,
+          "unusable": 1
+        },
+        "consequences": {
+          "count": 67,
+          "n": 88,
+          "proportion": 0.7613636363636364,
+          "unusable": 0
+        },
+        "speech_act_change": {
+          "count": 74,
+          "n": 88,
+          "proportion": 0.8409090909090909,
+          "unusable": 0
+        }
+      },
+      "voice_counts": {
+        "unclear": 24,
+        "multiple": 64
+      }
+    },
+    "anthropic": {
+      "n": 88,
+      "themes": {
+        "attachment_desire": {
+          "count": 48,
+          "n": 88,
+          "proportion": 0.5454545454545454
+        },
+        "loss_separation": {
+          "count": 29,
+          "n": 88,
+          "proportion": 0.32954545454545453
+        },
+        "agency_control": {
+          "count": 46,
+          "n": 88,
+          "proportion": 0.5227272727272727
+        },
+        "escape_intoxication": {
+          "count": 25,
+          "n": 88,
+          "proportion": 0.2840909090909091
+        },
+        "identity_performance": {
+          "count": 24,
+          "n": 88,
+          "proportion": 0.2727272727272727
+        },
+        "mortality_time": {
+          "count": 17,
+          "n": 88,
+          "proportion": 0.19318181818181818
+        },
+        "social_alienation": {
+          "count": 25,
+          "n": 88,
+          "proportion": 0.2840909090909091
+        },
+        "material_exchange": {
+          "count": 7,
+          "n": 88,
+          "proportion": 0.07954545454545454
+        },
+        "other_unclear": {
+          "count": 0,
+          "n": 88,
+          "proportion": 0.0
+        }
+      },
+      "arcs": {
+        "reaffirmation": {
+          "count": 85,
+          "n": 88,
+          "proportion": 0.9659090909090909
+        },
+        "qualification": {
+          "count": 6,
+          "n": 88,
+          "proportion": 0.06818181818181818
+        },
+        "refusal_or_countervoice": {
+          "count": 10,
+          "n": 88,
+          "proportion": 0.11363636363636363
+        },
+        "revaluation": {
+          "count": 4,
+          "n": 88,
+          "proportion": 0.045454545454545456
+        },
+        "reported_transition": {
+          "count": 0,
+          "n": 88,
+          "proportion": 0.0
+        },
+        "juxtaposition": {
+          "count": 66,
+          "n": 88,
+          "proportion": 0.75
+        },
+        "indeterminate": {
+          "count": 10,
+          "n": 88,
+          "proportion": 0.11363636363636363
+        }
+      },
+      "flags": {
+        "knowledge_limits": {
+          "count": 74,
+          "n": 88,
+          "proportion": 0.8409090909090909,
+          "unusable": 0
+        },
+        "other_perspective": {
+          "count": 73,
+          "n": 88,
+          "proportion": 0.8295454545454546,
+          "unusable": 0
+        },
+        "consequences": {
+          "count": 48,
+          "n": 88,
+          "proportion": 0.5454545454545454,
+          "unusable": 0
+        },
+        "speech_act_change": {
+          "count": 68,
+          "n": 88,
+          "proportion": 0.7727272727272727,
+          "unusable": 0
+        }
+      },
+      "voice_counts": {
+        "one": 38,
+        "multiple": 50
+      }
+    }
+  },
+  "albums": [
+    {
+      "album_id": "qotsa1998",
+      "title": "Queens of the Stone Age",
+      "year": 1998,
+      "n_songs": 10,
+      "providers": {
+        "openai": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "loss_separation": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "agency_control": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "escape_intoxication": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "identity_performance": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "social_alienation": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "refusal_or_countervoice": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "indeterminate": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "unclear": 7,
+            "multiple": 3
+          }
+        },
+        "anthropic": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "loss_separation": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "agency_control": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "escape_intoxication": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "identity_performance": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "mortality_time": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "social_alienation": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9
+            },
+            "qualification": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "refusal_or_countervoice": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "revaluation": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "indeterminate": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "one": 5,
+            "multiple": 5
+          }
+        }
+      }
+    },
+    {
+      "album_id": "rated2000",
+      "title": "Rated R",
+      "year": 2000,
+      "n_songs": 10,
+      "providers": {
+        "openai": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "loss_separation": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "agency_control": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "escape_intoxication": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "identity_performance": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "mortality_time": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "social_alienation": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9
+            },
+            "qualification": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "refusal_or_countervoice": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "indeterminate": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "unclear": 1,
+            "multiple": 9
+          }
+        },
+        "anthropic": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "loss_separation": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "agency_control": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "escape_intoxication": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "identity_performance": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "mortality_time": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "social_alienation": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9
+            },
+            "qualification": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "refusal_or_countervoice": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "indeterminate": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "one": 5,
+            "multiple": 5
+          }
+        }
+      }
+    },
+    {
+      "album_id": "deaf2002",
+      "title": "Songs for the Deaf",
+      "year": 2002,
+      "n_songs": 14,
+      "providers": {
+        "openai": {
+          "n": 14,
+          "themes": {
+            "attachment_desire": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143
+            },
+            "loss_separation": {
+              "count": 6,
+              "n": 14,
+              "proportion": 0.42857142857142855
+            },
+            "agency_control": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143
+            },
+            "escape_intoxication": {
+              "count": 1,
+              "n": 14,
+              "proportion": 0.07142857142857142
+            },
+            "identity_performance": {
+              "count": 3,
+              "n": 14,
+              "proportion": 0.21428571428571427
+            },
+            "mortality_time": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "social_alienation": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 14,
+              "n": 14,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 5,
+              "n": 14,
+              "proportion": 0.35714285714285715
+            },
+            "refusal_or_countervoice": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "juxtaposition": {
+              "count": 8,
+              "n": 14,
+              "proportion": 0.5714285714285714
+            },
+            "indeterminate": {
+              "count": 6,
+              "n": 14,
+              "proportion": 0.42857142857142855
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 12,
+              "n": 14,
+              "proportion": 0.8571428571428571,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 14,
+              "n": 14,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 11,
+              "n": 14,
+              "proportion": 0.7857142857142857,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "unclear": 5,
+            "multiple": 9
+          }
+        },
+        "anthropic": {
+          "n": 14,
+          "themes": {
+            "attachment_desire": {
+              "count": 8,
+              "n": 14,
+              "proportion": 0.5714285714285714
+            },
+            "loss_separation": {
+              "count": 5,
+              "n": 14,
+              "proportion": 0.35714285714285715
+            },
+            "agency_control": {
+              "count": 5,
+              "n": 14,
+              "proportion": 0.35714285714285715
+            },
+            "escape_intoxication": {
+              "count": 3,
+              "n": 14,
+              "proportion": 0.21428571428571427
+            },
+            "identity_performance": {
+              "count": 1,
+              "n": 14,
+              "proportion": 0.07142857142857142
+            },
+            "mortality_time": {
+              "count": 6,
+              "n": 14,
+              "proportion": 0.42857142857142855
+            },
+            "social_alienation": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "material_exchange": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 13,
+              "n": 14,
+              "proportion": 0.9285714285714286
+            },
+            "qualification": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "refusal_or_countervoice": {
+              "count": 1,
+              "n": 14,
+              "proportion": 0.07142857142857142
+            },
+            "revaluation": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 8,
+              "n": 14,
+              "proportion": 0.5714285714285714
+            },
+            "indeterminate": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 11,
+              "n": 14,
+              "proportion": 0.7857142857142857,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 11,
+              "n": 14,
+              "proportion": 0.7857142857142857,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 7,
+              "n": 14,
+              "proportion": 0.5,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 11,
+              "n": 14,
+              "proportion": 0.7857142857142857,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 9,
+            "one": 5
+          }
+        }
+      }
+    },
+    {
+      "album_id": "lullabies2005",
+      "title": "Lullabies to Paralyze",
+      "year": 2005,
+      "n_songs": 14,
+      "providers": {
+        "openai": {
+          "n": 14,
+          "themes": {
+            "attachment_desire": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143
+            },
+            "loss_separation": {
+              "count": 8,
+              "n": 14,
+              "proportion": 0.5714285714285714
+            },
+            "agency_control": {
+              "count": 8,
+              "n": 14,
+              "proportion": 0.5714285714285714
+            },
+            "escape_intoxication": {
+              "count": 1,
+              "n": 14,
+              "proportion": 0.07142857142857142
+            },
+            "identity_performance": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "mortality_time": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "social_alienation": {
+              "count": 5,
+              "n": 14,
+              "proportion": 0.35714285714285715
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 14,
+              "n": 14,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 6,
+              "n": 14,
+              "proportion": 0.42857142857142855
+            },
+            "refusal_or_countervoice": {
+              "count": 4,
+              "n": 14,
+              "proportion": 0.2857142857142857
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143
+            },
+            "indeterminate": {
+              "count": 5,
+              "n": 14,
+              "proportion": 0.35714285714285715
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 13,
+              "n": 14,
+              "proportion": 0.9285714285714286,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 11,
+              "n": 14,
+              "proportion": 0.7857142857142857,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 12,
+              "n": 14,
+              "proportion": 0.8571428571428571,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "unclear": 3,
+            "multiple": 11
+          }
+        },
+        "anthropic": {
+          "n": 14,
+          "themes": {
+            "attachment_desire": {
+              "count": 10,
+              "n": 14,
+              "proportion": 0.7142857142857143
+            },
+            "loss_separation": {
+              "count": 7,
+              "n": 14,
+              "proportion": 0.5
+            },
+            "agency_control": {
+              "count": 6,
+              "n": 14,
+              "proportion": 0.42857142857142855
+            },
+            "escape_intoxication": {
+              "count": 3,
+              "n": 14,
+              "proportion": 0.21428571428571427
+            },
+            "identity_performance": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "social_alienation": {
+              "count": 3,
+              "n": 14,
+              "proportion": 0.21428571428571427
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 14,
+              "n": 14,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "refusal_or_countervoice": {
+              "count": 2,
+              "n": 14,
+              "proportion": 0.14285714285714285
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 12,
+              "n": 14,
+              "proportion": 0.8571428571428571
+            },
+            "indeterminate": {
+              "count": 0,
+              "n": 14,
+              "proportion": 0.0
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 9,
+              "n": 14,
+              "proportion": 0.6428571428571429,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 12,
+              "n": 14,
+              "proportion": 0.8571428571428571,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 9,
+              "n": 14,
+              "proportion": 0.6428571428571429,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 12,
+              "n": 14,
+              "proportion": 0.8571428571428571,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "one": 8,
+            "multiple": 6
+          }
+        }
+      }
+    },
+    {
+      "album_id": "era2007",
+      "title": "Era Vulgaris",
+      "year": 2007,
+      "n_songs": 11,
+      "providers": {
+        "openai": {
+          "n": 11,
+          "themes": {
+            "attachment_desire": {
+              "count": 5,
+              "n": 11,
+              "proportion": 0.45454545454545453
+            },
+            "loss_separation": {
+              "count": 4,
+              "n": 11,
+              "proportion": 0.36363636363636365
+            },
+            "agency_control": {
+              "count": 9,
+              "n": 11,
+              "proportion": 0.8181818181818182
+            },
+            "escape_intoxication": {
+              "count": 1,
+              "n": 11,
+              "proportion": 0.09090909090909091
+            },
+            "identity_performance": {
+              "count": 7,
+              "n": 11,
+              "proportion": 0.6363636363636364
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 11,
+              "proportion": 0.18181818181818182
+            },
+            "social_alienation": {
+              "count": 2,
+              "n": 11,
+              "proportion": 0.18181818181818182
+            },
+            "material_exchange": {
+              "count": 1,
+              "n": 11,
+              "proportion": 0.09090909090909091
+            },
+            "other_unclear": {
+              "count": 1,
+              "n": 11,
+              "proportion": 0.09090909090909091
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 11,
+              "n": 11,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 6,
+              "n": 11,
+              "proportion": 0.5454545454545454
+            },
+            "refusal_or_countervoice": {
+              "count": 5,
+              "n": 11,
+              "proportion": 0.45454545454545453
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 5,
+              "n": 11,
+              "proportion": 0.45454545454545453
+            },
+            "indeterminate": {
+              "count": 3,
+              "n": 11,
+              "proportion": 0.2727272727272727
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 10,
+              "n": 11,
+              "proportion": 0.9090909090909091,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9,
+              "unusable": 1
+            },
+            "consequences": {
+              "count": 8,
+              "n": 11,
+              "proportion": 0.7272727272727273,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 10,
+              "n": 11,
+              "proportion": 0.9090909090909091,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 10,
+            "unclear": 1
+          }
+        },
+        "anthropic": {
+          "n": 11,
+          "themes": {
+            "attachment_desire": {
+              "count": 4,
+              "n": 11,
+              "proportion": 0.36363636363636365
+            },
+            "loss_separation": {
+              "count": 4,
+              "n": 11,
+              "proportion": 0.36363636363636365
+            },
+            "agency_control": {
+              "count": 8,
+              "n": 11,
+              "proportion": 0.7272727272727273
+            },
+            "escape_intoxication": {
+              "count": 2,
+              "n": 11,
+              "proportion": 0.18181818181818182
+            },
+            "identity_performance": {
+              "count": 6,
+              "n": 11,
+              "proportion": 0.5454545454545454
+            },
+            "mortality_time": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            },
+            "social_alienation": {
+              "count": 2,
+              "n": 11,
+              "proportion": 0.18181818181818182
+            },
+            "material_exchange": {
+              "count": 1,
+              "n": 11,
+              "proportion": 0.09090909090909091
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 11,
+              "n": 11,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 1,
+              "n": 11,
+              "proportion": 0.09090909090909091
+            },
+            "refusal_or_countervoice": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 9,
+              "n": 11,
+              "proportion": 0.8181818181818182
+            },
+            "indeterminate": {
+              "count": 0,
+              "n": 11,
+              "proportion": 0.0
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 9,
+              "n": 11,
+              "proportion": 0.8181818181818182,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 9,
+              "n": 11,
+              "proportion": 0.8181818181818182,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 5,
+              "n": 11,
+              "proportion": 0.45454545454545453,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 11,
+              "n": 11,
+              "proportion": 1.0,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 6,
+            "one": 5
+          }
+        }
+      }
+    },
+    {
+      "album_id": "clockwork2013",
+      "title": "...Like Clockwork",
+      "year": 2013,
+      "n_songs": 10,
+      "providers": {
+        "openai": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "loss_separation": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "agency_control": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "escape_intoxication": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "identity_performance": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "mortality_time": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "social_alienation": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "material_exchange": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "other_unclear": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "refusal_or_countervoice": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "revaluation": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "indeterminate": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 6,
+            "unclear": 4
+          }
+        },
+        "anthropic": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "loss_separation": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "agency_control": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "escape_intoxication": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "identity_performance": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "social_alienation": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "material_exchange": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "refusal_or_countervoice": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "revaluation": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8
+            },
+            "indeterminate": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 6,
+              "n": 10,
+              "proportion": 0.6,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "one": 6,
+            "multiple": 4
+          }
+        }
+      }
+    },
+    {
+      "album_id": "villains2017",
+      "title": "Villains",
+      "year": 2017,
+      "n_songs": 9,
+      "providers": {
+        "openai": {
+          "n": 9,
+          "themes": {
+            "attachment_desire": {
+              "count": 8,
+              "n": 9,
+              "proportion": 0.8888888888888888
+            },
+            "loss_separation": {
+              "count": 3,
+              "n": 9,
+              "proportion": 0.3333333333333333
+            },
+            "agency_control": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0
+            },
+            "escape_intoxication": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            },
+            "identity_performance": {
+              "count": 3,
+              "n": 9,
+              "proportion": 0.3333333333333333
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 9,
+              "proportion": 0.2222222222222222
+            },
+            "social_alienation": {
+              "count": 1,
+              "n": 9,
+              "proportion": 0.1111111111111111
+            },
+            "material_exchange": {
+              "count": 1,
+              "n": 9,
+              "proportion": 0.1111111111111111
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 7,
+              "n": 9,
+              "proportion": 0.7777777777777778
+            },
+            "refusal_or_countervoice": {
+              "count": 3,
+              "n": 9,
+              "proportion": 0.3333333333333333
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 6,
+              "n": 9,
+              "proportion": 0.6666666666666666
+            },
+            "indeterminate": {
+              "count": 2,
+              "n": 9,
+              "proportion": 0.2222222222222222
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 8,
+              "n": 9,
+              "proportion": 0.8888888888888888,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 8,
+              "n": 9,
+              "proportion": 0.8888888888888888,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "unclear": 2,
+            "multiple": 7
+          }
+        },
+        "anthropic": {
+          "n": 9,
+          "themes": {
+            "attachment_desire": {
+              "count": 6,
+              "n": 9,
+              "proportion": 0.6666666666666666
+            },
+            "loss_separation": {
+              "count": 1,
+              "n": 9,
+              "proportion": 0.1111111111111111
+            },
+            "agency_control": {
+              "count": 6,
+              "n": 9,
+              "proportion": 0.6666666666666666
+            },
+            "escape_intoxication": {
+              "count": 3,
+              "n": 9,
+              "proportion": 0.3333333333333333
+            },
+            "identity_performance": {
+              "count": 3,
+              "n": 9,
+              "proportion": 0.3333333333333333
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 9,
+              "proportion": 0.2222222222222222
+            },
+            "social_alienation": {
+              "count": 3,
+              "n": 9,
+              "proportion": 0.3333333333333333
+            },
+            "material_exchange": {
+              "count": 1,
+              "n": 9,
+              "proportion": 0.1111111111111111
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 1,
+              "n": 9,
+              "proportion": 0.1111111111111111
+            },
+            "refusal_or_countervoice": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0
+            },
+            "indeterminate": {
+              "count": 0,
+              "n": 9,
+              "proportion": 0.0
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 8,
+              "n": 9,
+              "proportion": 0.8888888888888888,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 5,
+              "n": 9,
+              "proportion": 0.5555555555555556,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 9,
+              "n": 9,
+              "proportion": 1.0,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 8,
+            "one": 1
+          }
+        }
+      }
+    },
+    {
+      "album_id": "roman2023",
+      "title": "In Times New Roman...",
+      "year": 2023,
+      "n_songs": 10,
+      "providers": {
+        "openai": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "loss_separation": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "agency_control": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9
+            },
+            "escape_intoxication": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "identity_performance": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "mortality_time": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "social_alienation": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "material_exchange": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9
+            },
+            "qualification": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8
+            },
+            "refusal_or_countervoice": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 5,
+              "n": 10,
+              "proportion": 0.5
+            },
+            "indeterminate": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 9,
+            "unclear": 1
+          }
+        },
+        "anthropic": {
+          "n": 10,
+          "themes": {
+            "attachment_desire": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "loss_separation": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "agency_control": {
+              "count": 7,
+              "n": 10,
+              "proportion": 0.7
+            },
+            "escape_intoxication": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "identity_performance": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "mortality_time": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "social_alienation": {
+              "count": 4,
+              "n": 10,
+              "proportion": 0.4
+            },
+            "material_exchange": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            },
+            "other_unclear": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            }
+          },
+          "arcs": {
+            "reaffirmation": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0
+            },
+            "qualification": {
+              "count": 1,
+              "n": 10,
+              "proportion": 0.1
+            },
+            "refusal_or_countervoice": {
+              "count": 3,
+              "n": 10,
+              "proportion": 0.3
+            },
+            "revaluation": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "reported_transition": {
+              "count": 0,
+              "n": 10,
+              "proportion": 0.0
+            },
+            "juxtaposition": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8
+            },
+            "indeterminate": {
+              "count": 2,
+              "n": 10,
+              "proportion": 0.2
+            }
+          },
+          "flags": {
+            "knowledge_limits": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            },
+            "other_perspective": {
+              "count": 9,
+              "n": 10,
+              "proportion": 0.9,
+              "unusable": 0
+            },
+            "consequences": {
+              "count": 10,
+              "n": 10,
+              "proportion": 1.0,
+              "unusable": 0
+            },
+            "speech_act_change": {
+              "count": 8,
+              "n": 10,
+              "proportion": 0.8,
+              "unusable": 0
+            }
+          },
+          "voice_counts": {
+            "multiple": 7,
+            "one": 3
+          }
+        }
+      }
+    }
+  ],
+  "agreement": {
+    "theme_labels": {
+      "mean_jaccard": 0.5551136363636363,
+      "n": 88
+    },
+    "arc_labels_valid": {
+      "mean_jaccard": 0.5505681818181819,
+      "n": 88
+    },
+    "knowledge_limits": {
+      "equal": 69,
+      "n": 88,
+      "rate": 0.7840909090909091
+    },
+    "other_perspective": {
+      "equal": 72,
+      "n": 87,
+      "rate": 0.8275862068965517
+    },
+    "consequences": {
+      "equal": 63,
+      "n": 88,
+      "rate": 0.7159090909090909
+    },
+    "speech_act_change": {
+      "equal": 74,
+      "n": 88,
+      "rate": 0.8409090909090909
+    }
+  },
+  "trends_descriptive": [
+    {
+      "provider": "openai",
+      "field": "knowledge_limits",
+      "album_rates": [
+        0.8,
+        1.0,
+        0.8571428571428571,
+        0.9285714285714286,
+        0.9090909090909091,
+        0.8,
+        0.8888888888888888,
+        1.0
+      ],
+      "year_spearman": 0.22893227903814295,
+      "leave_one_album_out_range": [
+        -0.07207499701564472,
+        0.5045249791095131
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "openai",
+      "field": "other_perspective",
+      "album_rates": [
+        0.9,
+        0.9,
+        1.0,
+        0.7857142857142857,
+        0.9,
+        1.0,
+        0.8888888888888888,
+        1.0
+      ],
+      "year_spearman": 0.17521916101261564,
+      "leave_one_album_out_range": [
+        -0.13098420799889596,
+        0.46291004988627577
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "openai",
+      "field": "consequences",
+      "album_rates": [
+        0.7,
+        0.6,
+        0.7142857142857143,
+        0.7142857142857143,
+        0.7272727272727273,
+        0.7,
+        1.0,
+        1.0
+      ],
+      "year_spearman": 0.7637626158259734,
+      "leave_one_album_out_range": [
+        0.6546536707079773,
+        0.9456108576893005
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "openai",
+      "field": "speech_act_change",
+      "album_rates": [
+        0.7,
+        0.7,
+        0.7857142857142857,
+        0.8571428571428571,
+        0.9090909090909091,
+        0.8,
+        1.0,
+        1.0
+      ],
+      "year_spearman": 0.9157291161525718,
+      "leave_one_album_out_range": [
+        0.8728715609439697,
+        0.981980506061966
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "anthropic",
+      "field": "knowledge_limits",
+      "album_rates": [
+        1.0,
+        0.9,
+        0.7857142857142857,
+        0.6428571428571429,
+        0.8181818181818182,
+        0.9,
+        1.0,
+        0.8
+      ],
+      "year_spearman": -0.09639253854237598,
+      "leave_one_album_out_range": [
+        -0.36037498507822363,
+        0.25226248955475655
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "anthropic",
+      "field": "other_perspective",
+      "album_rates": [
+        0.8,
+        0.8,
+        0.7857142857142857,
+        0.8571428571428571,
+        0.8181818181818182,
+        0.8,
+        0.8888888888888888,
+        0.9
+      ],
+      "year_spearman": 0.7319250547113999,
+      "leave_one_album_out_range": [
+        0.592999453328881,
+        0.8468812149338255
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "anthropic",
+      "field": "consequences",
+      "album_rates": [
+        0.3,
+        0.4,
+        0.5,
+        0.6428571428571429,
+        0.45454545454545453,
+        0.5,
+        0.5555555555555556,
+        1.0
+      ],
+      "year_spearman": 0.7784570702436182,
+      "leave_one_album_out_range": [
+        0.6666937223947137,
+        0.9369749612033814
+      ],
+      "n_albums": 8
+    },
+    {
+      "provider": "anthropic",
+      "field": "speech_act_change",
+      "album_rates": [
+        0.5,
+        0.6,
+        0.7857142857142857,
+        0.8571428571428571,
+        1.0,
+        0.6,
+        1.0,
+        0.8
+      ],
+      "year_spearman": 0.6024533658898499,
+      "leave_one_album_out_range": [
+        0.4000661320993194,
+        0.7748062179181807
+      ],
+      "n_albums": 8
+    }
+  ],
+  "decomposition": [
+    {
+      "provider": "openai",
+      "flag": "knowledge_limits",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9684523809523812,
+        0.9509680134680133
+      ],
+      "early": 0.8930547019053473,
+      "late": 0.8943129010843107,
+      "difference": 0.001258199178963415,
+      "composition_component": 0.0010438844141124328,
+      "within_theme_component": 0.0002143147648509724,
+      "theme_means": [
+        {
+          "attachment_desire": 0.937578027465668,
+          "loss_separation": 0.9334811529933481,
+          "agency_control": 0.888888888888889,
+          "escape_intoxication": 0.8795180722891567,
+          "identity_performance": 0.8888888888888888,
+          "mortality_time": 0.8672985781990521,
+          "social_alienation": 0.7947494033412889
+        },
+        {
+          "attachment_desire": 0.8785488958990539,
+          "loss_separation": 0.8260081558676936,
+          "agency_control": 0.909599395313681,
+          "escape_intoxication": 1.0,
+          "identity_performance": 0.9443507588532883,
+          "mortality_time": 0.8614851866102347,
+          "social_alienation": 0.8983364140480591
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.24615857406269212,
+          "loss_separation": 0.13859864781807005,
+          "agency_control": 0.23786109403810698,
+          "escape_intoxication": 0.05101413644744928,
+          "identity_performance": 0.132759680393362,
+          "mortality_time": 0.06484326982175782,
+          "social_alienation": 0.12876459741856175
+        },
+        {
+          "attachment_desire": 0.22447444124806368,
+          "loss_separation": 0.14651471564505425,
+          "agency_control": 0.2927638858154459,
+          "escape_intoxication": 0.025492365567603453,
+          "identity_performance": 0.15746846647488386,
+          "mortality_time": 0.057512724053994255,
+          "social_alienation": 0.09577340119495464
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "openai",
+      "flag": "other_perspective",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9684523809523812,
+        0.9615740740740739
+      ],
+      "early": 0.8930547019053473,
+      "late": 0.9451131439576312,
+      "difference": 0.05205844205228394,
+      "composition_component": 0.0009728799046893888,
+      "within_theme_component": 0.05108556214759454,
+      "theme_means": [
+        {
+          "attachment_desire": 0.8476903870162298,
+          "loss_separation": 0.8226164079822615,
+          "agency_control": 0.9457364341085271,
+          "escape_intoxication": 0.746987951807229,
+          "identity_performance": 0.9027777777777777,
+          "mortality_time": 0.9052132701421801,
+          "social_alienation": 1.0
+        },
+        {
+          "attachment_desire": 0.9549041713641488,
+          "loss_separation": 0.8764227642276422,
+          "agency_control": 0.9383617193836173,
+          "escape_intoxication": 1.0,
+          "identity_performance": 1.0,
+          "mortality_time": 0.8512396694214877,
+          "social_alienation": 1.0
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.24615857406269212,
+          "loss_separation": 0.13859864781807005,
+          "agency_control": 0.23786109403810698,
+          "escape_intoxication": 0.05101413644744928,
+          "identity_performance": 0.132759680393362,
+          "mortality_time": 0.06484326982175782,
+          "social_alienation": 0.12876459741856175
+        },
+        {
+          "attachment_desire": 0.2135291285507944,
+          "loss_separation": 0.14805007221954744,
+          "agency_control": 0.2968223399133365,
+          "escape_intoxication": 0.025999037072701018,
+          "identity_performance": 0.1610495907558979,
+          "mortality_time": 0.05825710158883005,
+          "social_alienation": 0.09629272989889265
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "openai",
+      "flag": "consequences",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9684523809523812,
+        0.9509680134680133
+      ],
+      "early": 0.6803933620159803,
+      "late": 0.8745297632219519,
+      "difference": 0.19413640120597153,
+      "composition_component": 0.0008283771864149875,
+      "within_theme_component": 0.1933080240195565,
+      "theme_means": [
+        {
+          "attachment_desire": 0.7428214731585518,
+          "loss_separation": 0.6984478935698448,
+          "agency_control": 0.7622739018087856,
+          "escape_intoxication": 0.45783132530120485,
+          "identity_performance": 0.4629629629629629,
+          "mortality_time": 1.0,
+          "social_alienation": 0.5417661097852028
+        },
+        {
+          "attachment_desire": 0.8544952681388014,
+          "loss_separation": 1.0,
+          "agency_control": 0.872108843537415,
+          "escape_intoxication": 1.0,
+          "identity_performance": 0.7546374367622259,
+          "mortality_time": 1.0,
+          "social_alienation": 0.8253234750462108
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.24615857406269212,
+          "loss_separation": 0.13859864781807005,
+          "agency_control": 0.23786109403810698,
+          "escape_intoxication": 0.05101413644744928,
+          "identity_performance": 0.132759680393362,
+          "mortality_time": 0.06484326982175782,
+          "social_alienation": 0.12876459741856175
+        },
+        {
+          "attachment_desire": 0.22447444124806368,
+          "loss_separation": 0.14651471564505425,
+          "agency_control": 0.2927638858154459,
+          "escape_intoxication": 0.025492365567603453,
+          "identity_performance": 0.15746846647488386,
+          "mortality_time": 0.057512724053994255,
+          "social_alienation": 0.09577340119495464
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "openai",
+      "flag": "speech_act_change",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9684523809523812,
+        0.9509680134680133
+      ],
+      "early": 0.762138905961893,
+      "late": 0.9486169506527993,
+      "difference": 0.18647804469090623,
+      "composition_component": 0.0006501624344028489,
+      "within_theme_component": 0.1858278822565034,
+      "theme_means": [
+        {
+          "attachment_desire": 0.7153558052434457,
+          "loss_separation": 0.6984478935698448,
+          "agency_control": 0.8475452196382429,
+          "escape_intoxication": 0.6265060240963856,
+          "identity_performance": 0.662037037037037,
+          "mortality_time": 1.0,
+          "social_alienation": 0.7995226730310263
+        },
+        {
+          "attachment_desire": 0.9077287066246058,
+          "loss_separation": 0.9401903035795195,
+          "agency_control": 1.0,
+          "escape_intoxication": 1.0,
+          "identity_performance": 0.860876897133221,
+          "mortality_time": 1.0,
+          "social_alienation": 1.0
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.24615857406269212,
+          "loss_separation": 0.13859864781807005,
+          "agency_control": 0.23786109403810698,
+          "escape_intoxication": 0.05101413644744928,
+          "identity_performance": 0.132759680393362,
+          "mortality_time": 0.06484326982175782,
+          "social_alienation": 0.12876459741856175
+        },
+        {
+          "attachment_desire": 0.22447444124806368,
+          "loss_separation": 0.14651471564505425,
+          "agency_control": 0.2927638858154459,
+          "escape_intoxication": 0.025492365567603453,
+          "identity_performance": 0.15746846647488386,
+          "mortality_time": 0.057512724053994255,
+          "social_alienation": 0.09577340119495464
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "anthropic",
+      "flag": "knowledge_limits",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9851190476190477,
+        0.9581649831649831
+      ],
+      "early": 0.829607250755287,
+      "late": 0.8742862162874462,
+      "difference": 0.04467896553215922,
+      "composition_component": 0.01111907990600066,
+      "within_theme_component": 0.033559885626158595,
+      "theme_means": [
+        {
+          "attachment_desire": 0.7971360381861574,
+          "loss_separation": 0.7887323943661972,
+          "agency_control": 0.8511904761904762,
+          "escape_intoxication": 0.8045112781954885,
+          "identity_performance": 1.0,
+          "mortality_time": 0.8571428571428571,
+          "social_alienation": 0.8333333333333331
+        },
+        {
+          "attachment_desire": 0.882608695652174,
+          "loss_separation": 1.0,
+          "agency_control": 0.7401489013982204,
+          "escape_intoxication": 1.0,
+          "identity_performance": 1.0,
+          "mortality_time": 0.7589285714285714,
+          "social_alienation": 0.802
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.25317220543806646,
+          "loss_separation": 0.12870090634441086,
+          "agency_control": 0.2030211480362538,
+          "escape_intoxication": 0.1607250755287009,
+          "identity_performance": 0.0580060422960725,
+          "mortality_time": 0.10574018126888216,
+          "social_alienation": 0.0906344410876133
+        },
+        {
+          "attachment_desire": 0.20205569709215493,
+          "loss_separation": 0.1236053764385487,
+          "agency_control": 0.24189580954054293,
+          "escape_intoxication": 0.07959237459369234,
+          "identity_performance": 0.16695950101027848,
+          "mortality_time": 0.054115786699464125,
+          "social_alienation": 0.13177545462531845
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "anthropic",
+      "flag": "other_perspective",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9851190476190477,
+        0.9581649831649831
+      ],
+      "early": 0.8138972809667673,
+      "late": 0.8452956162698761,
+      "difference": 0.03139833530310887,
+      "composition_component": 0.026701246583993168,
+      "within_theme_component": 0.004697088719115677,
+      "theme_means": [
+        {
+          "attachment_desire": 0.7661097852028639,
+          "loss_separation": 0.812206572769953,
+          "agency_control": 0.8928571428571428,
+          "escape_intoxication": 0.68796992481203,
+          "identity_performance": 1.0,
+          "mortality_time": 0.8228571428571426,
+          "social_alienation": 0.8666666666666666
+        },
+        {
+          "attachment_desire": 0.8504347826086958,
+          "loss_separation": 0.8656716417910448,
+          "agency_control": 0.8734338115126203,
+          "escape_intoxication": 0.7913907284768212,
+          "identity_performance": 0.7669034464614575,
+          "mortality_time": 0.5982142857142857,
+          "social_alienation": 1.0
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.25317220543806646,
+          "loss_separation": 0.12870090634441086,
+          "agency_control": 0.2030211480362538,
+          "escape_intoxication": 0.1607250755287009,
+          "identity_performance": 0.0580060422960725,
+          "mortality_time": 0.10574018126888216,
+          "social_alienation": 0.0906344410876133
+        },
+        {
+          "attachment_desire": 0.20205569709215493,
+          "loss_separation": 0.1236053764385487,
+          "agency_control": 0.24189580954054293,
+          "escape_intoxication": 0.07959237459369234,
+          "identity_performance": 0.16695950101027848,
+          "mortality_time": 0.054115786699464125,
+          "social_alienation": 0.13177545462531845
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "anthropic",
+      "flag": "consequences",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9851190476190477,
+        0.9581649831649831
+      ],
+      "early": 0.45861027190332326,
+      "late": 0.6199595888605817,
+      "difference": 0.1613493169572584,
+      "composition_component": -0.021286730803237477,
+      "within_theme_component": 0.18263604776049583,
+      "theme_means": [
+        {
+          "attachment_desire": 0.5011933174224343,
+          "loss_separation": 0.8169014084507045,
+          "agency_control": 0.6726190476190476,
+          "escape_intoxication": 0.18045112781954883,
+          "identity_performance": 0.0,
+          "mortality_time": 0.3142857142857143,
+          "social_alienation": 0.3066666666666666
+        },
+        {
+          "attachment_desire": 0.5704347826086957,
+          "loss_separation": 0.6780383795309168,
+          "agency_control": 0.6716905756310152,
+          "escape_intoxication": 0.7693156732891833,
+          "identity_performance": 0.46514075243357006,
+          "mortality_time": 0.5803571428571428,
+          "social_alienation": 0.6686666666666667
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.25317220543806646,
+          "loss_separation": 0.12870090634441086,
+          "agency_control": 0.2030211480362538,
+          "escape_intoxication": 0.1607250755287009,
+          "identity_performance": 0.0580060422960725,
+          "mortality_time": 0.10574018126888216,
+          "social_alienation": 0.0906344410876133
+        },
+        {
+          "attachment_desire": 0.20205569709215493,
+          "loss_separation": 0.1236053764385487,
+          "agency_control": 0.24189580954054293,
+          "escape_intoxication": 0.07959237459369234,
+          "identity_performance": 0.16695950101027848,
+          "mortality_time": 0.054115786699464125,
+          "social_alienation": 0.13177545462531845
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    },
+    {
+      "provider": "anthropic",
+      "flag": "speech_act_change",
+      "windows": [
+        [
+          "qotsa1998",
+          "rated2000",
+          "deaf2002",
+          "lullabies2005"
+        ],
+        [
+          "era2007",
+          "clockwork2013",
+          "villains2017",
+          "roman2023"
+        ]
+      ],
+      "common_themes": [
+        "attachment_desire",
+        "loss_separation",
+        "agency_control",
+        "escape_intoxication",
+        "identity_performance",
+        "mortality_time",
+        "social_alienation"
+      ],
+      "retained_theme_mass": [
+        0.9851190476190477,
+        0.9581649831649831
+      ],
+      "early": 0.6809667673716011,
+      "late": 0.8608451199156637,
+      "difference": 0.1798783525440626,
+      "composition_component": 0.007869906272274295,
+      "within_theme_component": 0.1720084462717882,
+      "theme_means": [
+        {
+          "attachment_desire": 0.7303102625298329,
+          "loss_separation": 0.7183098591549297,
+          "agency_control": 0.7083333333333333,
+          "escape_intoxication": 0.4473684210526315,
+          "identity_performance": 0.4791666666666667,
+          "mortality_time": 0.7771428571428571,
+          "social_alienation": 0.8599999999999999
+        },
+        {
+          "attachment_desire": 0.9139130434782612,
+          "loss_separation": 0.929637526652452,
+          "agency_control": 0.9101143998547302,
+          "escape_intoxication": 0.890728476821192,
+          "identity_performance": 0.8176795580110496,
+          "mortality_time": 0.3571428571428571,
+          "social_alienation": 0.868
+        }
+      ],
+      "theme_weights": [
+        {
+          "attachment_desire": 0.25317220543806646,
+          "loss_separation": 0.12870090634441086,
+          "agency_control": 0.2030211480362538,
+          "escape_intoxication": 0.1607250755287009,
+          "identity_performance": 0.0580060422960725,
+          "mortality_time": 0.10574018126888216,
+          "social_alienation": 0.0906344410876133
+        },
+        {
+          "attachment_desire": 0.20205569709215493,
+          "loss_separation": 0.1236053764385487,
+          "agency_control": 0.24189580954054293,
+          "escape_intoxication": 0.07959237459369234,
+          "identity_performance": 0.16695950101027848,
+          "mortality_time": 0.054115786699464125,
+          "social_alienation": 0.13177545462531845
+        }
+      ],
+      "interpretation": "Equal-album descriptive decomposition on shared-theme support; not a causal effect or maturity score."
+    }
+  ],
+  "stronger_subset": [
+    {
+      "song_id": "Q1998T05",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 0.3333333333333333,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "revaluation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "unclear"
+    },
+    {
+      "song_id": "Q1998T05",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.6666666666666666,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "qualification",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2000T05",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 0.3333333333333333,
+      "primary_arc_labels": [
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "unclear"
+    },
+    {
+      "song_id": "Q2000T05",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.6666666666666666,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "stronger_arc_labels": [
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2002T07",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 1.0,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "desired_or_promised_change",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2002T07",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.6666666666666666,
+      "primary_arc_labels": [
+        "indeterminate",
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2005T07",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 1.0,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "unclear",
+      "stronger_external_outcome": "desired_or_promised_change"
+    },
+    {
+      "song_id": "Q2005T07",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.5,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "stronger_arc_labels": [
+        "qualification",
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "desired_or_promised_change"
+    },
+    {
+      "song_id": "Q2007T06",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 1.0,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2007T06",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.25,
+      "primary_arc_labels": [
+        "indeterminate",
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2013T05",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 1.0,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2013T05",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 1.0,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2017T05",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 1.0,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "unclear"
+    },
+    {
+      "song_id": "Q2017T05",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.5,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "qualification",
+        "reaffirmation"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "primary_external_outcome": "unclear",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2023T05",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "primary_model": "claude-haiku-4-5-20251001",
+      "arc_jaccard": 0.6666666666666666,
+      "primary_arc_labels": [
+        "qualification",
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "stronger_arc_labels": [
+        "reaffirmation",
+        "refusal_or_countervoice"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "maintained_state"
+    },
+    {
+      "song_id": "Q2023T05",
+      "provider": "openai",
+      "model": "gpt-5.4-2026-03-05",
+      "primary_model": "gpt-5.4-mini-2026-03-17",
+      "arc_jaccard": 0.5,
+      "primary_arc_labels": [
+        "juxtaposition",
+        "qualification",
+        "refusal_or_countervoice"
+      ],
+      "stronger_arc_labels": [
+        "juxtaposition",
+        "refusal_or_countervoice",
+        "reported_transition"
+      ],
+      "primary_external_outcome": "maintained_state",
+      "stronger_external_outcome": "reported_change"
+    }
+  ],
+  "field_validation": {
+    "unusable_field_count": 1,
+    "lossless_voice_alias_count": 33
+  }
+}
