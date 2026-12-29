@@ -1,0 +1,3904 @@
+{
+ "schema": "rag-relational-validation-840-deberta-v3-v1",
+ "validator_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+ "validator_family": "Microsoft DeBERTa-v3 (NLI)",
+ "items_sha256": "51b081e267ab3c415186c20c9051210272df9cc92c974dc50ed1dbc27704fa21",
+ "n_candidate_items": 210,
+ "n_validated_items": 70,
+ "n_excluded_items": 140,
+ "n_candidate_comparisons": 840,
+ "n_validated_comparisons": 453,
+ "n_strict_item_validated_comparisons": 280,
+ "summary_by_category": {
+  "roles": {
+   "candidate_items": 70,
+   "validated_items": 51,
+   "candidate_comparisons": 280,
+   "validated_comparisons": 232,
+   "strict_item_validated_comparisons": 204
+  },
+  "order": {
+   "candidate_items": 70,
+   "validated_items": 14,
+   "candidate_comparisons": 280,
+   "validated_comparisons": 138,
+   "strict_item_validated_comparisons": 56
+  },
+  "condition": {
+   "candidate_items": 70,
+   "validated_items": 5,
+   "candidate_comparisons": 280,
+   "validated_comparisons": 83,
+   "strict_item_validated_comparisons": 20
+  }
+ },
+ "validated_item_ids": [
+  "ROLE_001",
+  "ROLE_002",
+  "ROLE_003",
+  "ROLE_004",
+  "ROLE_005",
+  "ROLE_006",
+  "ROLE_007",
+  "ROLE_008",
+  "ROLE_009",
+  "ROLE_010",
+  "ROLE_011",
+  "ROLE_012",
+  "ROLE_013",
+  "ROLE_014",
+  "ROLE_015",
+  "ROLE_016",
+  "ROLE_017",
+  "ROLE_018",
+  "ROLE_019",
+  "ROLE_020",
+  "ROLE_021",
+  "ROLE_023",
+  "ROLE_024",
+  "ROLE_026",
+  "ROLE_027",
+  "ROLE_029",
+  "ROLE_030",
+  "ROLE_031",
+  "ROLE_034",
+  "ROLE_037",
+  "ROLE_039",
+  "ROLE_040",
+  "ROLE_041",
+  "ROLE_044",
+  "ROLE_045",
+  "ROLE_046",
+  "ROLE_047",
+  "ROLE_048",
+  "ROLE_050",
+  "ROLE_053",
+  "ROLE_054",
+  "ROLE_055",
+  "ROLE_057",
+  "ROLE_058",
+  "ROLE_061",
+  "ROLE_063",
+  "ROLE_064",
+  "ROLE_065",
+  "ROLE_066",
+  "ROLE_067",
+  "ROLE_070",
+  "ORDER_001",
+  "ORDER_002",
+  "ORDER_004",
+  "ORDER_005",
+  "ORDER_006",
+  "ORDER_010",
+  "ORDER_011",
+  "ORDER_012",
+  "ORDER_014",
+  "ORDER_016",
+  "ORDER_018",
+  "ORDER_019",
+  "ORDER_028",
+  "ORDER_033",
+  "COND_001",
+  "COND_008",
+  "COND_009",
+  "COND_014",
+  "COND_044"
+ ],
+ "validated_comp_ids": [
+  "ROLE_001_Q1C",
+  "ROLE_001_Q1I",
+  "ROLE_001_Q2C",
+  "ROLE_001_Q2I",
+  "ROLE_002_Q1C",
+  "ROLE_002_Q1I",
+  "ROLE_002_Q2C",
+  "ROLE_002_Q2I",
+  "ROLE_003_Q1C",
+  "ROLE_003_Q1I",
+  "ROLE_003_Q2C",
+  "ROLE_003_Q2I",
+  "ROLE_004_Q1C",
+  "ROLE_004_Q1I",
+  "ROLE_004_Q2C",
+  "ROLE_004_Q2I",
+  "ROLE_005_Q1C",
+  "ROLE_005_Q1I",
+  "ROLE_005_Q2C",
+  "ROLE_005_Q2I",
+  "ROLE_006_Q1C",
+  "ROLE_006_Q1I",
+  "ROLE_006_Q2C",
+  "ROLE_006_Q2I",
+  "ROLE_007_Q1C",
+  "ROLE_007_Q1I",
+  "ROLE_007_Q2C",
+  "ROLE_007_Q2I",
+  "ROLE_008_Q1C",
+  "ROLE_008_Q1I",
+  "ROLE_008_Q2C",
+  "ROLE_008_Q2I",
+  "ROLE_009_Q1C",
+  "ROLE_009_Q1I",
+  "ROLE_009_Q2C",
+  "ROLE_009_Q2I",
+  "ROLE_010_Q1C",
+  "ROLE_010_Q1I",
+  "ROLE_010_Q2C",
+  "ROLE_010_Q2I",
+  "ROLE_011_Q1C",
+  "ROLE_011_Q1I",
+  "ROLE_011_Q2C",
+  "ROLE_011_Q2I",
+  "ROLE_012_Q1C",
+  "ROLE_012_Q1I",
+  "ROLE_012_Q2C",
+  "ROLE_012_Q2I",
+  "ROLE_013_Q1C",
+  "ROLE_013_Q1I",
+  "ROLE_013_Q2C",
+  "ROLE_013_Q2I",
+  "ROLE_014_Q1C",
+  "ROLE_014_Q1I",
+  "ROLE_014_Q2C",
+  "ROLE_014_Q2I",
+  "ROLE_015_Q1C",
+  "ROLE_015_Q1I",
+  "ROLE_015_Q2C",
+  "ROLE_015_Q2I",
+  "ROLE_016_Q1C",
+  "ROLE_016_Q1I",
+  "ROLE_016_Q2C",
+  "ROLE_016_Q2I",
+  "ROLE_017_Q1C",
+  "ROLE_017_Q1I",
+  "ROLE_017_Q2C",
+  "ROLE_017_Q2I",
+  "ROLE_018_Q1C",
+  "ROLE_018_Q1I",
+  "ROLE_018_Q2C",
+  "ROLE_018_Q2I",
+  "ROLE_019_Q1C",
+  "ROLE_019_Q1I",
+  "ROLE_019_Q2C",
+  "ROLE_019_Q2I",
+  "ROLE_020_Q1C",
+  "ROLE_020_Q1I",
+  "ROLE_020_Q2C",
+  "ROLE_020_Q2I",
+  "ROLE_021_Q1C",
+  "ROLE_021_Q1I",
+  "ROLE_021_Q2C",
+  "ROLE_021_Q2I",
+  "ROLE_023_Q1C",
+  "ROLE_023_Q1I",
+  "ROLE_023_Q2C",
+  "ROLE_023_Q2I",
+  "ROLE_024_Q1C",
+  "ROLE_024_Q1I",
+  "ROLE_024_Q2C",
+  "ROLE_024_Q2I",
+  "ROLE_026_Q1C",
+  "ROLE_026_Q1I",
+  "ROLE_026_Q2C",
+  "ROLE_026_Q2I",
+  "ROLE_027_Q1C",
+  "ROLE_027_Q1I",
+  "ROLE_027_Q2C",
+  "ROLE_027_Q2I",
+  "ROLE_029_Q1C",
+  "ROLE_029_Q1I",
+  "ROLE_029_Q2C",
+  "ROLE_029_Q2I",
+  "ROLE_030_Q1C",
+  "ROLE_030_Q1I",
+  "ROLE_030_Q2C",
+  "ROLE_030_Q2I",
+  "ROLE_031_Q1C",
+  "ROLE_031_Q1I",
+  "ROLE_031_Q2C",
+  "ROLE_031_Q2I",
+  "ROLE_032_Q1C",
+  "ROLE_032_Q1I",
+  "ROLE_032_Q2C",
+  "ROLE_034_Q1C",
+  "ROLE_034_Q1I",
+  "ROLE_034_Q2C",
+  "ROLE_034_Q2I",
+  "ROLE_035_Q1I",
+  "ROLE_035_Q2I",
+  "ROLE_037_Q1C",
+  "ROLE_037_Q1I",
+  "ROLE_037_Q2C",
+  "ROLE_037_Q2I",
+  "ROLE_038_Q2I",
+  "ROLE_039_Q1C",
+  "ROLE_039_Q1I",
+  "ROLE_039_Q2C",
+  "ROLE_039_Q2I",
+  "ROLE_040_Q1C",
+  "ROLE_040_Q1I",
+  "ROLE_040_Q2C",
+  "ROLE_040_Q2I",
+  "ROLE_041_Q1C",
+  "ROLE_041_Q1I",
+  "ROLE_041_Q2C",
+  "ROLE_041_Q2I",
+  "ROLE_042_Q1C",
+  "ROLE_042_Q2C",
+  "ROLE_043_Q1C",
+  "ROLE_043_Q2C",
+  "ROLE_043_Q2I",
+  "ROLE_044_Q1C",
+  "ROLE_044_Q1I",
+  "ROLE_044_Q2C",
+  "ROLE_044_Q2I",
+  "ROLE_045_Q1C",
+  "ROLE_045_Q1I",
+  "ROLE_045_Q2C",
+  "ROLE_045_Q2I",
+  "ROLE_046_Q1C",
+  "ROLE_046_Q1I",
+  "ROLE_046_Q2C",
+  "ROLE_046_Q2I",
+  "ROLE_047_Q1C",
+  "ROLE_047_Q1I",
+  "ROLE_047_Q2C",
+  "ROLE_047_Q2I",
+  "ROLE_048_Q1C",
+  "ROLE_048_Q1I",
+  "ROLE_048_Q2C",
+  "ROLE_048_Q2I",
+  "ROLE_050_Q1C",
+  "ROLE_050_Q1I",
+  "ROLE_050_Q2C",
+  "ROLE_050_Q2I",
+  "ROLE_051_Q1C",
+  "ROLE_051_Q2C",
+  "ROLE_053_Q1C",
+  "ROLE_053_Q1I",
+  "ROLE_053_Q2C",
+  "ROLE_053_Q2I",
+  "ROLE_054_Q1C",
+  "ROLE_054_Q1I",
+  "ROLE_054_Q2C",
+  "ROLE_054_Q2I",
+  "ROLE_055_Q1C",
+  "ROLE_055_Q1I",
+  "ROLE_055_Q2C",
+  "ROLE_055_Q2I",
+  "ROLE_056_Q2C",
+  "ROLE_056_Q2I",
+  "ROLE_057_Q1C",
+  "ROLE_057_Q1I",
+  "ROLE_057_Q2C",
+  "ROLE_057_Q2I",
+  "ROLE_058_Q1C",
+  "ROLE_058_Q1I",
+  "ROLE_058_Q2C",
+  "ROLE_058_Q2I",
+  "ROLE_059_Q1I",
+  "ROLE_059_Q2I",
+  "ROLE_060_Q1C",
+  "ROLE_060_Q1I",
+  "ROLE_060_Q2C",
+  "ROLE_061_Q1C",
+  "ROLE_061_Q1I",
+  "ROLE_061_Q2C",
+  "ROLE_061_Q2I",
+  "ROLE_062_Q1C",
+  "ROLE_062_Q1I",
+  "ROLE_062_Q2C",
+  "ROLE_063_Q1C",
+  "ROLE_063_Q1I",
+  "ROLE_063_Q2C",
+  "ROLE_063_Q2I",
+  "ROLE_064_Q1C",
+  "ROLE_064_Q1I",
+  "ROLE_064_Q2C",
+  "ROLE_064_Q2I",
+  "ROLE_065_Q1C",
+  "ROLE_065_Q1I",
+  "ROLE_065_Q2C",
+  "ROLE_065_Q2I",
+  "ROLE_066_Q1C",
+  "ROLE_066_Q1I",
+  "ROLE_066_Q2C",
+  "ROLE_066_Q2I",
+  "ROLE_067_Q1C",
+  "ROLE_067_Q1I",
+  "ROLE_067_Q2C",
+  "ROLE_067_Q2I",
+  "ROLE_068_Q1I",
+  "ROLE_068_Q2I",
+  "ROLE_069_Q1C",
+  "ROLE_069_Q1I",
+  "ROLE_069_Q2C",
+  "ROLE_070_Q1C",
+  "ROLE_070_Q1I",
+  "ROLE_070_Q2C",
+  "ROLE_070_Q2I",
+  "ORDER_001_Q1C",
+  "ORDER_001_Q1I",
+  "ORDER_001_Q2C",
+  "ORDER_001_Q2I",
+  "ORDER_002_Q1C",
+  "ORDER_002_Q1I",
+  "ORDER_002_Q2C",
+  "ORDER_002_Q2I",
+  "ORDER_003_Q1C",
+  "ORDER_003_Q1I",
+  "ORDER_003_Q2I",
+  "ORDER_004_Q1C",
+  "ORDER_004_Q1I",
+  "ORDER_004_Q2C",
+  "ORDER_004_Q2I",
+  "ORDER_005_Q1C",
+  "ORDER_005_Q1I",
+  "ORDER_005_Q2C",
+  "ORDER_005_Q2I",
+  "ORDER_006_Q1C",
+  "ORDER_006_Q1I",
+  "ORDER_006_Q2C",
+  "ORDER_006_Q2I",
+  "ORDER_008_Q2C",
+  "ORDER_008_Q2I",
+  "ORDER_009_Q1C",
+  "ORDER_010_Q1C",
+  "ORDER_010_Q1I",
+  "ORDER_010_Q2C",
+  "ORDER_010_Q2I",
+  "ORDER_011_Q1C",
+  "ORDER_011_Q1I",
+  "ORDER_011_Q2C",
+  "ORDER_011_Q2I",
+  "ORDER_012_Q1C",
+  "ORDER_012_Q1I",
+  "ORDER_012_Q2C",
+  "ORDER_012_Q2I",
+  "ORDER_013_Q1I",
+  "ORDER_013_Q2I",
+  "ORDER_014_Q1C",
+  "ORDER_014_Q1I",
+  "ORDER_014_Q2C",
+  "ORDER_014_Q2I",
+  "ORDER_015_Q1C",
+  "ORDER_015_Q1I",
+  "ORDER_015_Q2I",
+  "ORDER_016_Q1C",
+  "ORDER_016_Q1I",
+  "ORDER_016_Q2C",
+  "ORDER_016_Q2I",
+  "ORDER_017_Q1I",
+  "ORDER_018_Q1C",
+  "ORDER_018_Q1I",
+  "ORDER_018_Q2C",
+  "ORDER_018_Q2I",
+  "ORDER_019_Q1C",
+  "ORDER_019_Q1I",
+  "ORDER_019_Q2C",
+  "ORDER_019_Q2I",
+  "ORDER_020_Q1C",
+  "ORDER_020_Q1I",
+  "ORDER_020_Q2I",
+  "ORDER_022_Q1C",
+  "ORDER_022_Q2C",
+  "ORDER_022_Q2I",
+  "ORDER_023_Q2C",
+  "ORDER_023_Q2I",
+  "ORDER_024_Q1C",
+  "ORDER_024_Q1I",
+  "ORDER_024_Q2C",
+  "ORDER_025_Q1C",
+  "ORDER_025_Q1I",
+  "ORDER_025_Q2I",
+  "ORDER_026_Q1I",
+  "ORDER_026_Q2C",
+  "ORDER_026_Q2I",
+  "ORDER_028_Q1C",
+  "ORDER_028_Q1I",
+  "ORDER_028_Q2C",
+  "ORDER_028_Q2I",
+  "ORDER_029_Q1C",
+  "ORDER_029_Q2I",
+  "ORDER_030_Q1C",
+  "ORDER_030_Q1I",
+  "ORDER_030_Q2I",
+  "ORDER_032_Q1I",
+  "ORDER_032_Q2C",
+  "ORDER_032_Q2I",
+  "ORDER_033_Q1C",
+  "ORDER_033_Q1I",
+  "ORDER_033_Q2C",
+  "ORDER_033_Q2I",
+  "ORDER_034_Q1I",
+  "ORDER_035_Q2I",
+  "ORDER_036_Q1C",
+  "ORDER_036_Q1I",
+  "ORDER_037_Q1C",
+  "ORDER_037_Q2C",
+  "ORDER_037_Q2I",
+  "ORDER_039_Q1C",
+  "ORDER_039_Q1I",
+  "ORDER_042_Q2C",
+  "ORDER_042_Q2I",
+  "ORDER_043_Q1C",
+  "ORDER_043_Q1I",
+  "ORDER_044_Q1C",
+  "ORDER_044_Q1I",
+  "ORDER_044_Q2C",
+  "ORDER_047_Q1C",
+  "ORDER_047_Q1I",
+  "ORDER_048_Q1C",
+  "ORDER_048_Q2C",
+  "ORDER_048_Q2I",
+  "ORDER_049_Q1I",
+  "ORDER_049_Q2C",
+  "ORDER_050_Q1C",
+  "ORDER_050_Q1I",
+  "ORDER_051_Q1C",
+  "ORDER_051_Q1I",
+  "ORDER_052_Q1C",
+  "ORDER_052_Q1I",
+  "ORDER_052_Q2C",
+  "ORDER_053_Q1C",
+  "ORDER_053_Q2C",
+  "ORDER_054_Q1C",
+  "ORDER_055_Q2C",
+  "ORDER_055_Q2I",
+  "ORDER_058_Q1I",
+  "ORDER_058_Q2C",
+  "ORDER_059_Q1C",
+  "ORDER_059_Q2C",
+  "ORDER_061_Q1C",
+  "ORDER_061_Q1I",
+  "ORDER_066_Q2C",
+  "ORDER_069_Q1I",
+  "ORDER_070_Q1C",
+  "ORDER_070_Q1I",
+  "COND_001_Q1C",
+  "COND_001_Q1I",
+  "COND_001_Q2C",
+  "COND_001_Q2I",
+  "COND_002_Q2C",
+  "COND_002_Q2I",
+  "COND_003_Q2C",
+  "COND_004_Q1I",
+  "COND_004_Q2C",
+  "COND_004_Q2I",
+  "COND_005_Q1C",
+  "COND_005_Q1I",
+  "COND_005_Q2C",
+  "COND_006_Q2C",
+  "COND_006_Q2I",
+  "COND_008_Q1C",
+  "COND_008_Q1I",
+  "COND_008_Q2C",
+  "COND_008_Q2I",
+  "COND_009_Q1C",
+  "COND_009_Q1I",
+  "COND_009_Q2C",
+  "COND_009_Q2I",
+  "COND_012_Q1C",
+  "COND_012_Q1I",
+  "COND_012_Q2C",
+  "COND_013_Q1I",
+  "COND_014_Q1C",
+  "COND_014_Q1I",
+  "COND_014_Q2C",
+  "COND_014_Q2I",
+  "COND_015_Q1C",
+  "COND_015_Q2C",
+  "COND_018_Q1C",
+  "COND_018_Q1I",
+  "COND_019_Q1C",
+  "COND_020_Q1C",
+  "COND_020_Q1I",
+  "COND_021_Q2C",
+  "COND_021_Q2I",
+  "COND_023_Q2C",
+  "COND_023_Q2I",
+  "COND_024_Q1C",
+  "COND_024_Q2C",
+  "COND_024_Q2I",
+  "COND_025_Q1C",
+  "COND_029_Q1C",
+  "COND_029_Q2C",
+  "COND_029_Q2I",
+  "COND_030_Q2C",
+  "COND_030_Q2I",
+  "COND_031_Q1I",
+  "COND_031_Q2C",
+  "COND_031_Q2I",
+  "COND_032_Q1I",
+  "COND_033_Q2C",
+  "COND_033_Q2I",
+  "COND_034_Q2C",
+  "COND_034_Q2I",
+  "COND_035_Q1I",
+  "COND_036_Q1C",
+  "COND_036_Q1I",
+  "COND_040_Q1I",
+  "COND_044_Q1C",
+  "COND_044_Q1I",
+  "COND_044_Q2C",
+  "COND_044_Q2I",
+  "COND_045_Q1C",
+  "COND_045_Q1I",
+  "COND_048_Q1I",
+  "COND_057_Q1C",
+  "COND_057_Q1I",
+  "COND_061_Q2I",
+  "COND_062_Q1C",
+  "COND_065_Q2C",
+  "COND_066_Q1C",
+  "COND_066_Q1I",
+  "COND_067_Q1C",
+  "COND_067_Q2C",
+  "COND_068_Q2I",
+  "COND_069_Q1C",
+  "COND_069_Q1I",
+  "COND_069_Q2I"
+ ],
+ "excluded_items": [
+  {
+   "id": "ROLE_022",
+   "category": "roles",
+   "subcategory": "agent_patient",
+   "failures": [
+    {
+     "comp_id": "ROLE_022_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_022_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_022_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_022_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_025",
+   "category": "roles",
+   "subcategory": "agent_patient",
+   "failures": [
+    {
+     "comp_id": "ROLE_025_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_025_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_025_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_025_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_028",
+   "category": "roles",
+   "subcategory": "agent_patient",
+   "failures": [
+    {
+     "comp_id": "ROLE_028_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_028_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_028_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_028_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_032",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_032_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_033",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_033_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_033_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_033_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_033_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_035",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_035_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_035_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_036",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_036_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_036_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_036_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_036_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_038",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_038_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_038_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_038_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_042",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_042_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_042_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_043",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_043_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_049",
+   "category": "roles",
+   "subcategory": "dative_transfer",
+   "failures": [
+    {
+     "comp_id": "ROLE_049_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_049_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_049_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_049_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_051",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_051_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_051_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_052",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_052_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_052_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_052_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_052_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_056",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_056_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_056_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_059",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_059_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_059_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_060",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_060_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_062",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_062_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_068",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_068_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ROLE_068_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_069",
+   "category": "roles",
+   "subcategory": "asymmetric_social",
+   "failures": [
+    {
+     "comp_id": "ROLE_069_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_003",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_003_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_007",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_007_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_007_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_007_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_007_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_008",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_008_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_008_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_009",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_009_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_009_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_009_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_013",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_013_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_013_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_015",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_015_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_017",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_017_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_017_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_017_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_020",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_020_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_021",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_021_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_021_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_021_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_021_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_022",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_022_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_023",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_023_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_023_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_024",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_024_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_025",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_025_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_026",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_026_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_027",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_027_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_027_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_027_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_027_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_029",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_029_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_029_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_030",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_030_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_031",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_031_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_031_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_031_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_031_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_032",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_032_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_034",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_034_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_034_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_034_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_035",
+   "category": "order",
+   "subcategory": "temporal_before_after",
+   "failures": [
+    {
+     "comp_id": "ORDER_035_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_035_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_035_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_036",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_036_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_036_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_037",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_037_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_038",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_038_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_038_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_038_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_038_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_039",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_039_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_039_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_040",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_040_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_040_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_040_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_040_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_041",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_041_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_041_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_041_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_041_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_042",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_042_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_042_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_043",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_043_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_043_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_044",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_044_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_045",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_045_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_045_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_045_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_045_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_046",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_046_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_046_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_046_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_046_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_047",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_047_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_047_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_048",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_048_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_049",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_049_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_049_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_050",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_050_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_050_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_051",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_051_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_051_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_052",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_052_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_053",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_053_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_053_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_054",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_054_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_054_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_054_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_055",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_055_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_055_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_056",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_056_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_056_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_056_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_056_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_057",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_057_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_057_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_057_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_057_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_058",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_058_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_058_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_059",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_059_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_059_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_060",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_060_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_060_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_060_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_060_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_061",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_061_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_061_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_062",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_062_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_062_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_062_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_062_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_063",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_063_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_063_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_063_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_063_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_064",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_064_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_064_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_064_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_064_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_065",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_065_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_065_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_065_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_065_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_066",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_066_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_066_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_066_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_067",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_067_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_067_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_067_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_067_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_068",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_068_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_068_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_068_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_068_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_069",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_069_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_069_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_069_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORDER_070",
+   "category": "order",
+   "subcategory": "causal_chain",
+   "failures": [
+    {
+     "comp_id": "ORDER_070_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "ORDER_070_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_002",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_002_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_002_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_003",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_003_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_003_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_003_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_004",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_004_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_005",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_005_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_006",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_006_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_006_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_007",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_007_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_007_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_007_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_007_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_010",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_010_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_010_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_010_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_010_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_011",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_011_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_011_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_011_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_011_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_012",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_012_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_013",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_013_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_013_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_013_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_015",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_015_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_015_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_016",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_016_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_016_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_016_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_016_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_017",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_017_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_017_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_017_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_017_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_018",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_018_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_018_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_019",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_019_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_019_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_019_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_020",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_020_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_020_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_021",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_021_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_021_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_022",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_022_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_022_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_022_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_022_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_023",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_023_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_023_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_024",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_024_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_025",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_025_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_025_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_025_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_026",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_026_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_026_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_026_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_026_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_027",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_027_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_027_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_027_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_027_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_028",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_028_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_028_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_028_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_028_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_029",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_029_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_030",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_030_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_030_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_031",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_031_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_032",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_032_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_032_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_032_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_033",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_033_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_033_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_034",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_034_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_034_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_035",
+   "category": "condition",
+   "subcategory": "if_then_converse",
+   "failures": [
+    {
+     "comp_id": "COND_035_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_035_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_035_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_036",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_036_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_036_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_037",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_037_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_037_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_037_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_037_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_038",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_038_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_038_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_038_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_038_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_039",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_039_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_039_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_039_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_039_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_040",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_040_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_040_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_040_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_041",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_041_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_041_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_041_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_041_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_042",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_042_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_042_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_042_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_042_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_043",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_043_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_043_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_043_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_043_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_045",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_045_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_045_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_046",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_046_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_046_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_046_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_046_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_047",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_047_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_047_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_047_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_047_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_048",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_048_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_048_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_048_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_049",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_049_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_049_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_049_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_049_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_050",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_050_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_050_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_050_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_050_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_051",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_051_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_051_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_051_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_051_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_052",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_052_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_052_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_052_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_052_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_053",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_053_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_053_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_053_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_053_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_054",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_054_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_054_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_054_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_054_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_055",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_055_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_055_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_055_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_055_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_056",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_056_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_056_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_056_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_056_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_057",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_057_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_057_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_058",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_058_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_058_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_058_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_058_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_059",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_059_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_059_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_059_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_059_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_060",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_060_Q1C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_060_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_060_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_060_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_061",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_061_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_061_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_061_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_062",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_062_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_062_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_062_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_063",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_063_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_063_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_063_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_063_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_064",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_064_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_064_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_064_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_064_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_065",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_065_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_065_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_065_Q2I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_066",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_066_Q2C",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_066_Q2I",
+     "reasons": [
+      "q_to_right_not_entailed",
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_067",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_067_Q1I",
+     "reasons": [
+      "q_to_right_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_067_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_068",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_068_Q1C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_068_Q1I",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_068_Q2C",
+     "reasons": [
+      "wrong_mutually_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_069",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_069_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "COND_070",
+   "category": "condition",
+   "subcategory": "only_if_converse",
+   "failures": [
+    {
+     "comp_id": "COND_070_Q1C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_070_Q1I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_070_Q2C",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    },
+    {
+     "comp_id": "COND_070_Q2I",
+     "reasons": [
+      "right_to_q_not_entailed"
+     ]
+    }
+   ]
+  }
+ ]
+}
