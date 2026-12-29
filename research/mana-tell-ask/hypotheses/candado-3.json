@@ -1,0 +1,177 @@
+{
+ "fijado": "2026-12-29T12:36:26-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "regla": "Canciones de 1981, 1983 y 1987 con letra en la carpeta local. Fuera: textos con la mitad o mas de sus lineas unicas en una cancion ya incluida. Las 9 regrabaciones de 2025 no entran en ninguna prueba. Se corren C1, C2, C3, H6 y H7 sin cambios (regla escrita en HIPOTESIS-2.md, candado de las 12:33).",
+ "estado": "letras de 1981-1987 sin leer y sin medir",
+ "sha256": {
+  "tempranos.py": "c766ecb2c8cf736f2c6c008e40dcbcb87c717dc5db351b7b54454faa8b8e3ecb",
+  "local_sets.py": "bf6e0f3bc3322e465ee066e30810e1bf7379985f76b893f07157941a3a16485e"
+ },
+ "canciones": [
+  {
+   "anio": 1981,
+   "n": 1,
+   "titulo": "Nunca Más",
+   "lrclib_id": 6398395,
+   "sha256_texto": "f68e245c96a17375aeaa3e4469d3b897ceca32ba492b166a0942120e7e0c182b",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 3,
+   "titulo": "Kitty Poo",
+   "lrclib_id": 36119729,
+   "sha256_texto": "f906e2c33e462db992857b7d71d00691bf874b01cb37f1645696ff3515baa526",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 4,
+   "titulo": "Long Time",
+   "lrclib_id": 32219739,
+   "sha256_texto": "5e8e2060f0de532d46c92a9dd01a7fe227b0e088b766dfcfa286c052771f2d18",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 5,
+   "titulo": "Ascensor",
+   "lrclib_id": 29874480,
+   "sha256_texto": "7dc260a6522e89870921fa07ea69348f314ca4a14a17c05c8f6046cbfbfd3fe4",
+   "mas_parecida": [
+    "Buscándola",
+    0.1
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 6,
+   "titulo": "Despiértate",
+   "lrclib_id": 30280264,
+   "sha256_texto": "2210780f491178fd70a945d1fd97b3ec2f6a6e86689024de6e99209e1557a64a",
+   "mas_parecida": [
+    "Mis Ojos",
+    0.05
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 7,
+   "titulo": "U-La-La-La",
+   "lrclib_id": 32089923,
+   "sha256_texto": "e37ca4c0c58e14b795f670912e693609376cab93bab3c95964cd05d9c4aa2dd3",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 8,
+   "titulo": "Concierto",
+   "lrclib_id": 30911862,
+   "sha256_texto": "4ab9156a2b3f016b381ac624b96c2ce25337c6393cc3fd843c3da6593a1484c6",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 9,
+   "titulo": "Lo Siento",
+   "lrclib_id": 30659940,
+   "sha256_texto": "90e4299f0cd98df34fe97bc4e8b853ec3d95d6e6ad01e346cc2eb25596cb79f2",
+   "mas_parecida": [
+    "Mis Ojos",
+    0.07
+   ]
+  },
+  {
+   "anio": 1981,
+   "n": 10,
+   "titulo": "Vampiro",
+   "lrclib_id": 15020742,
+   "sha256_texto": "973c82e0eb0fdca62ced09dedc97707f3beb66046216db414778e3c4b42d56f0",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1983,
+   "n": 10,
+   "titulo": "El Espejo",
+   "lrclib_id": 33555155,
+   "sha256_texto": "0c3000b573c5789fb284113b0fe3ab4bf6032faecc6f2652f1d6c99f66e77324",
+   "mas_parecida": [
+    "El Espejo",
+    0.44
+   ]
+  },
+  {
+   "anio": 1987,
+   "n": 1,
+   "titulo": "Robot",
+   "lrclib_id": 6492522,
+   "sha256_texto": "e6110040b109c4f999953394e2b13b512f28c4be58770748761f448dc562a8e5",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1987,
+   "n": 3,
+   "titulo": "Bailando",
+   "lrclib_id": 6395756,
+   "sha256_texto": "f1101d0376ee076987850ea952460fb32278e4e51fa93c8cb2da56f81f9f21cf",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1987,
+   "n": 7,
+   "titulo": "Mueve tus caderas",
+   "lrclib_id": 6398178,
+   "sha256_texto": "f0a322133bda9207b2c2f0ed53bf5921ef63a1e976d8b8c94e9b69e1917593b1",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1987,
+   "n": 8,
+   "titulo": "En la playa",
+   "lrclib_id": 6396651,
+   "sha256_texto": "eb7f12647bb08b471247b03745ca822e68259c4b6ecd6dbf1e587575dc963886",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  },
+  {
+   "anio": 1987,
+   "n": 10,
+   "titulo": "Queremos paz",
+   "lrclib_id": 18914759,
+   "sha256_texto": "b4f5dde3898874ecc035f51a8d6b0a7fe594da748cbd28b23a2b4c9ef47821da",
+   "mas_parecida": [
+    "Como un Perro Enloquecido",
+    0.0
+   ]
+  }
+ ]
+}

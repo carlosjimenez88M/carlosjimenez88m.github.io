@@ -1,0 +1,224 @@
+{
+ "bloques_mediana": {
+  "canciones": 7.0,
+  "biografías": 20.0
+ },
+ "pasado": {
+  "puntaje, canciones": {
+   "n": 67,
+   "media": -0.56,
+   "p": 0.0
+  },
+  "puntaje, biografías en 20 frases": {
+   "n": 297,
+   "media": -0.586,
+   "p": 0.0
+  },
+  "puntaje, biografías en 7 bloques": {
+   "n": 297,
+   "media": -0.583,
+   "p": 0.0
+  },
+  "correlación, canciones": {
+   "n": 67,
+   "media": -0.24,
+   "p": 0.0
+  },
+  "correlación, biografías en 20 frases": {
+   "n": 297,
+   "media": -0.134,
+   "p": 0.0
+  },
+  "correlación, biografías en 7 bloques": {
+   "n": 297,
+   "media": -0.238,
+   "p": 0.0
+  },
+  "canciones - biografías": {
+   "puntaje (20)": {
+    "dif": 0.026,
+    "p": 0.8617,
+    "n": [
+     67,
+     297
+    ]
+   },
+   "puntaje (7)": {
+    "dif": 0.023,
+    "p": 0.8737,
+    "n": [
+     67,
+     297
+    ]
+   },
+   "correlación (20)": {
+    "dif": -0.106,
+    "p": 0.0053,
+    "n": [
+     67,
+     297
+    ]
+   },
+   "correlación (7)": {
+    "dif": -0.002,
+    "p": 0.9664,
+    "n": [
+     67,
+     297
+    ]
+   }
+  }
+ },
+ "adelante": {
+  "puntaje, canciones": {
+   "n": 83,
+   "media": 0.441,
+   "p": 0.0
+  },
+  "puntaje, biografías en 20 frases": {
+   "n": 107,
+   "media": 0.281,
+   "p": 0.0055
+  },
+  "puntaje, biografías en 7 bloques": {
+   "n": 107,
+   "media": 0.159,
+   "p": 0.1018
+  },
+  "correlación, canciones": {
+   "n": 83,
+   "media": 0.191,
+   "p": 0.0
+  },
+  "correlación, biografías en 20 frases": {
+   "n": 107,
+   "media": 0.064,
+   "p": 0.0056
+  },
+  "correlación, biografías en 7 bloques": {
+   "n": 107,
+   "media": 0.065,
+   "p": 0.1018
+  },
+  "canciones - biografías": {
+   "puntaje (20)": {
+    "dif": 0.16,
+    "p": 0.2686,
+    "n": [
+     83,
+     107
+    ]
+   },
+   "puntaje (7)": {
+    "dif": 0.282,
+    "p": 0.0452,
+    "n": [
+     83,
+     107
+    ]
+   },
+   "correlación (20)": {
+    "dif": 0.127,
+    "p": 0.006,
+    "n": [
+     83,
+     107
+    ]
+   },
+   "correlación (7)": {
+    "dif": 0.126,
+    "p": 0.0304,
+    "n": [
+     83,
+     107
+    ]
+   }
+  }
+ },
+ "giro": {
+  "puntaje, canciones": {
+   "n": 90,
+   "media": 0.564,
+   "p": 0.0
+  },
+  "puntaje, biografías en 20 frases": {
+   "n": 297,
+   "media": 0.597,
+   "p": 0.0
+  },
+  "puntaje, biografías en 7 bloques": {
+   "n": 297,
+   "media": 0.579,
+   "p": 0.0
+  },
+  "correlación, canciones": {
+   "n": 90,
+   "media": 0.246,
+   "p": 0.0
+  },
+  "correlación, biografías en 20 frases": {
+   "n": 297,
+   "media": 0.137,
+   "p": 0.0
+  },
+  "correlación, biografías en 7 bloques": {
+   "n": 297,
+   "media": 0.236,
+   "p": 0.0
+  },
+  "canciones - biografías": {
+   "puntaje (20)": {
+    "dif": -0.033,
+    "p": 0.7972,
+    "n": [
+     90,
+     297
+    ]
+   },
+   "puntaje (7)": {
+    "dif": -0.015,
+    "p": 0.9093,
+    "n": [
+     90,
+     297
+    ]
+   },
+   "correlación (20)": {
+    "dif": 0.109,
+    "p": 0.0032,
+    "n": [
+     90,
+     297
+    ]
+   },
+   "correlación (7)": {
+    "dif": 0.01,
+    "p": 0.8522,
+    "n": [
+     90,
+     297
+    ]
+   }
+  }
+ },
+ "eje": {
+  "puntaje, canciones": {
+   "n": 94,
+   "media": 0.46,
+   "p": 0.0
+  },
+  "puntaje, biografías en 7 bloques": {
+   "n": 297,
+   "media": 0.495,
+   "p": 0.0
+  },
+  "canciones - biografías": {
+   "dif": -0.035,
+   "p": 0.7559,
+   "n": [
+    94,
+    297
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "segundo codificador": {
+  "social": 0.513,
+  "amor": 0.52,
+  "n": [
+   14,
+   32
+  ],
+  "dif": -0.007,
+  "p_una_cola": 0.5164,
+  "p_dos_colas": 0.9692,
+  "pendiente": {
+   "futuro": {
+    "social": 0.048,
+    "amor": 0.242,
+    "dif": -0.193,
+    "p": 0.5835,
+    "n": [
+     16,
+     30
+    ]
+   },
+   "orden": {
+    "social": 0.17,
+    "amor": 0.138,
+    "dif": 0.032,
+    "p": 0.9198,
+    "n": [
+     15,
+     32
+    ]
+   }
+  }
+ }
+}

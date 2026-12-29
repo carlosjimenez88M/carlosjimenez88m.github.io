@@ -1,0 +1,54 @@
+{
+ "otra_transcripcion": {
+  "letras": 94,
+  "cambian_las_palabras": 29
+ },
+ "mitades": {
+  "medibles": 90,
+  "hacia_pedir": 63,
+  "hacia_contar": 25,
+  "en_medio": 2,
+  "con_las_dos": 30,
+  "de_1995": {
+   "hacia_pedir": 9,
+   "con_las_dos": 6
+  }
+ },
+ "no_medibles": {
+  "Soledad": {
+   "pasado": 0.0,
+   "adelante": 0.0
+  },
+  "Vivir Sin Aire": {
+   "pasado": 0.0,
+   "adelante": 0.0
+  },
+  "La Sirena": {
+   "pasado": 1.0,
+   "adelante": 0.0
+  },
+  "Labios Compartidos": {
+   "pasado": 0.0,
+   "adelante": 0.0
+  }
+ },
+ "giro_por_tema": {
+  "social": 0.761,
+  "amor": 0.534,
+  "dif": 0.227,
+  "p": 0.3385,
+  "n": [
+   21,
+   58
+  ]
+ },
+ "cartas": {
+  "total": 109,
+  "con_fecha_18xx_en_el_titulo": 61
+ },
+ "prende_la_luz": {
+  "versos_distintos": 4,
+  "como_orden": 0,
+  "como_presente": 4
+ }
+}

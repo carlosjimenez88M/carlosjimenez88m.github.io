@@ -1,0 +1,129 @@
+{
+ "fijado": "2026-12-29T13:06:23-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "visto_en_mana": {
+  "segundo codificador": {
+   "social": 0.625,
+   "amor": 0.257,
+   "n": [
+    14,
+    40
+   ],
+   "dif": 0.368,
+   "p_una_cola": 0.0041,
+   "p_dos_colas": 0.0063,
+   "pendiente": {
+    "futuro": {
+     "social": 0.532,
+     "amor": 0.075,
+     "dif": 0.458,
+     "p": 0.1189,
+     "n": [
+      17,
+      26
+     ]
+    },
+    "orden": {
+     "social": 0.565,
+     "amor": 0.38,
+     "dif": 0.186,
+     "p": 0.5043,
+     "n": [
+      10,
+      42
+     ]
+    }
+   }
+  },
+  "primer codificador, amplio": {
+   "social": 0.578,
+   "amor": 0.314,
+   "n": [
+    15,
+    45
+   ],
+   "dif": 0.264,
+   "p_una_cola": 0.0182,
+   "p_dos_colas": 0.0326,
+   "pendiente": {
+    "futuro": {
+     "social": 0.635,
+     "amor": 0.178,
+     "dif": 0.457,
+     "p": 0.1226,
+     "n": [
+      15,
+      32
+     ]
+    },
+    "orden": {
+     "social": 0.485,
+     "amor": 0.349,
+     "dif": 0.136,
+     "p": 0.6506,
+     "n": [
+      11,
+      45
+     ]
+    }
+   }
+  },
+  "primer codificador, estricto": {
+   "social": 0.657,
+   "amor": 0.314,
+   "n": [
+    9,
+    45
+   ],
+   "dif": 0.344,
+   "p_una_cola": 0.0142,
+   "p_dos_colas": 0.0232,
+   "pendiente": {
+    "futuro": {
+     "social": 0.64,
+     "amor": 0.178,
+     "dif": 0.462,
+     "p": 0.1975,
+     "n": [
+      10,
+      32
+     ]
+    },
+    "orden": {
+     "social": 0.511,
+     "amor": 0.349,
+     "dif": 0.162,
+     "p": 0.6668,
+     "n": [
+      7,
+      45
+     ]
+    }
+   }
+  },
+  "por_cancion_social": {
+   "Selva Negra (1995)": 0.75,
+   "Ana (1995)": 1.0,
+   "Siembra el Amor (1995)": 0.67,
+   "Cuando los Ángeles Lloran (1995)": 1.0,
+   "Antifaz (1995)": 0.5,
+   "El Desierto (1992)": 1.0,
+   "Me Vale (1992)": 0.25,
+   "Me Voy a Convertir en un Ave (1997)": 1.0,
+   "Justicia, Tierra y Libertad (2002)": 0.5,
+   "Fe (2002)": 0.0,
+   "Ángel de Amor (2002)": 0.0,
+   "Combatiente (2006)": 1.0,
+   "Sor María (2011)": 0.0,
+   "Latinoamérica (2011)": 0.5,
+   "Contra Todo (2011)": 0.5
+  }
+ },
+ "no_visto": "nada de esto por tema en las bandas de rock",
+ "H13": "En las 16 bandas de rock, en el ultimo tercio de la letra, futuro / (futuro + orden) es mayor en las canciones sociales que en las de amor (segundo codificador, permutacion de canciones, una cola, alfa 0,05).",
+ "lectura": "Si se cumple, es un rasgo de la cancion social en general. Si falla, lo de Maná queda como lectura exploratoria de 94 canciones.",
+ "sha256": {
+  "final.py": "a4f8cf1cebd1bca24f162ba140bbcec7cf91866c9faa3eeadc86fbab9d8414b3",
+  "partes.py": "f6b76cb0546e51fc9021896593e5bff096037a588518b076037b35fa66c9a068"
+ }
+}

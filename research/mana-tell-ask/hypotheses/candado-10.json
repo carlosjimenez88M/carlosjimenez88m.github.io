@@ -1,0 +1,14 @@
+{
+ "fijado": "2026-12-29T14:28:16-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "sha256": {
+  "vecinos2.py": "889a91d6fea11f09c8368868e04be64c8605d6d9a1601969da1bf98b747b2215"
+ },
+ "visto": "vecinos.py entero: en las entradillas el eje baja (-0,23) y no repite el +0,51 de la revisión",
+ "no_visto": "ninguna medida en los artículos completos",
+ "predicciones": {
+  "W1": "el eje contar -> pedir sube, porque el artículo deja el pasado",
+  "W2": "a1 sube y a2 no",
+  "W3": "órdenes, ruegos y futuros no suben"
+ }
+}

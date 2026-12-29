@@ -1,0 +1,4114 @@
+{
+  "palabras": {
+    "estrofas": 116,
+    "lemas": 66,
+    "pares": 2145,
+    "uniones": [
+      {
+        "item1": "perro",
+        "item2": "traer",
+        "phi": 0.69437,
+        "n": 4,
+        "q": 0.00262,
+        "canciones": "Como un Perro Enloquecido"
+      },
+      {
+        "item1": "perro",
+        "item2": "enloquecer",
+        "phi": 0.69437,
+        "n": 4,
+        "q": 0.00262,
+        "canciones": "Como un Perro Enloquecido"
+      },
+      {
+        "item1": "traer",
+        "item2": "enloquecer",
+        "phi": 1,
+        "n": 4,
+        "q": 0.0001,
+        "canciones": "Como un Perro Enloquecido"
+      },
+      {
+        "item1": "selva",
+        "item2": "negro",
+        "phi": 0.83751,
+        "n": 5,
+        "q": 0.0001,
+        "canciones": "Selva Negra"
+      },
+      {
+        "item1": "pasar",
+        "item2": "qué",
+        "phi": 0.58175,
+        "n": 7,
+        "q": 0.00078,
+        "canciones": "No Ha Parado de Llover|Selva Negra"
+      },
+      {
+        "item1": "qué",
+        "item2": "decir",
+        "phi": 0.49191,
+        "n": 8,
+        "q": 0.00335,
+        "canciones": "Antifaz|No Ha Parado de Llover|Selva Negra"
+      },
+      {
+        "item1": "rincón",
+        "item2": "hundir",
+        "phi": 0.6123,
+        "n": 4,
+        "q": 0.00536,
+        "canciones": "Hundido en un Rincón"
+      },
+      {
+        "item1": "seguir",
+        "item2": "corazón",
+        "phi": 0.51084,
+        "n": 4,
+        "q": 0.01878,
+        "canciones": "No Ha Parado de Llover"
+      },
+      {
+        "item1": "cucú",
+        "item2": "papá",
+        "phi": 0.86218,
+        "n": 3,
+        "q": 0.00335,
+        "canciones": "El Reloj Cucú"
+      },
+      {
+        "item1": "cucú",
+        "item2": "luz",
+        "phi": 0.86218,
+        "n": 3,
+        "q": 0.00335,
+        "canciones": "El Reloj Cucú"
+      },
+      {
+        "item1": "papá",
+        "item2": "luz",
+        "phi": 0.74107,
+        "n": 3,
+        "q": 0.00641,
+        "canciones": "El Reloj Cucú"
+      },
+      {
+        "item1": "seguir",
+        "item2": "llover",
+        "phi": 0.6123,
+        "n": 4,
+        "q": 0.00536,
+        "canciones": "No Ha Parado de Llover"
+      },
+      {
+        "item1": "parar",
+        "item2": "llover",
+        "phi": 0.55692,
+        "n": 5,
+        "q": 0.00536,
+        "canciones": "No Ha Parado de Llover"
+      },
+      {
+        "item1": "vivir",
+        "item2": "casa",
+        "phi": 0.74107,
+        "n": 3,
+        "q": 0.00641,
+        "canciones": "Ana|Déjame Entrar"
+      },
+      {
+        "item1": "morir",
+        "item2": "ángel",
+        "phi": 0.48301,
+        "n": 4,
+        "q": 0.03324,
+        "canciones": "Cuando los Ángeles Lloran"
+      },
+      {
+        "item1": "morir",
+        "item2": "caer",
+        "phi": 0.53049,
+        "n": 3,
+        "q": 0.03627,
+        "canciones": "Cuando los Ángeles Lloran"
+      },
+      {
+        "item1": "ángel",
+        "item2": "caer",
+        "phi": 0.69766,
+        "n": 3,
+        "q": 0.00769,
+        "canciones": "Cuando los Ángeles Lloran"
+      },
+      {
+        "item1": "dejar",
+        "item2": "entrar",
+        "phi": 0.70623,
+        "n": 8,
+        "q": 0.00002,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "dejar",
+        "item2": "alberca",
+        "phi": 0.55073,
+        "n": 5,
+        "q": 0.00335,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "entrar",
+        "item2": "alberca",
+        "phi": 0.6123,
+        "n": 4,
+        "q": 0.00536,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "dejar",
+        "item2": "ombligo",
+        "phi": 0.49038,
+        "n": 4,
+        "q": 0.01704,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "ojo",
+        "item2": "ombligo",
+        "phi": 0.49038,
+        "n": 4,
+        "q": 0.01704,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "alberca",
+        "item2": "ombligo",
+        "phi": 0.89043,
+        "n": 4,
+        "q": 0.00037,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "ya",
+        "item2": "clavar",
+        "phi": 0.53049,
+        "n": 3,
+        "q": 0.03627,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "alberca",
+        "item2": "clavar",
+        "phi": 0.76771,
+        "n": 3,
+        "q": 0.00536,
+        "canciones": "Déjame Entrar"
+      },
+      {
+        "item1": "entender",
+        "item2": "simple",
+        "phi": 0.76771,
+        "n": 3,
+        "q": 0.00536,
+        "canciones": "Antifaz"
+      },
+      {
+        "item1": "entender",
+        "item2": "humano",
+        "phi": 0.76771,
+        "n": 3,
+        "q": 0.00536,
+        "canciones": "Antifaz"
+      },
+      {
+        "item1": "simple",
+        "item2": "humano",
+        "phi": 1,
+        "n": 3,
+        "q": 0.00141,
+        "canciones": "Antifaz"
+      }
+    ],
+    "nodos": [
+      {
+        "lema": "perro",
+        "x": 6.96821,
+        "y": 0.25012
+      },
+      {
+        "lema": "traer",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "lema": "enloquecer",
+        "x": 6.2675,
+        "y": 0.96356
+      },
+      {
+        "lema": "selva",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "lema": "negro",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "lema": "pasar",
+        "x": 9.96719,
+        "y": 0.0349
+      },
+      {
+        "lema": "qué",
+        "x": 8.96755,
+        "y": 0
+      },
+      {
+        "lema": "decir",
+        "x": 7.96821,
+        "y": 0.04273
+      },
+      {
+        "lema": "rincón",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "lema": "hundir",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "lema": "seguir",
+        "x": 18.92002,
+        "y": 0.08225
+      },
+      {
+        "lema": "corazón",
+        "x": 19.91727,
+        "y": 0
+      },
+      {
+        "lema": "cucú",
+        "x": 11.95185,
+        "y": 0.17452
+      },
+      {
+        "lema": "papá",
+        "x": 10.96719,
+        "y": 0
+      },
+      {
+        "lema": "luz",
+        "x": 11.30839,
+        "y": 0.93999
+      },
+      {
+        "lema": "llover",
+        "x": 17.9198,
+        "y": 0.05851
+      },
+      {
+        "lema": "parar",
+        "x": 16.91971,
+        "y": 0.05705
+      },
+      {
+        "lema": "vivir",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "lema": "casa",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "lema": "morir",
+        "x": 13.93233,
+        "y": 0.19662
+      },
+      {
+        "lema": "ángel",
+        "x": 12.95185,
+        "y": 0
+      },
+      {
+        "lema": "caer",
+        "x": 13.27181,
+        "y": 0.94743
+      },
+      {
+        "lema": "dejar",
+        "x": 23.69266,
+        "y": 1.64633
+      },
+      {
+        "lema": "entrar",
+        "x": 22.90349,
+        "y": 2.2446
+      },
+      {
+        "lema": "alberca",
+        "x": 22.85475,
+        "y": 1.14162
+      },
+      {
+        "lema": "ombligo",
+        "x": 23.81295,
+        "y": 0.63446
+      },
+      {
+        "lema": "ojo",
+        "x": 24.63829,
+        "y": 0
+      },
+      {
+        "lema": "ya",
+        "x": 20.91727,
+        "y": 0.35662
+      },
+      {
+        "lema": "clavar",
+        "x": 21.87771,
+        "y": 0.70541
+      },
+      {
+        "lema": "entender",
+        "x": 15.91971,
+        "y": 0.15838
+      },
+      {
+        "lema": "simple",
+        "x": 14.93233,
+        "y": 0
+      },
+      {
+        "lema": "humano",
+        "x": 15.28886,
+        "y": 0.93428
+      }
+    ]
+  },
+  "canciones": {
+    "siguen_juntas": 0.23416,
+    "siguen_sorteos": [0.27135, 0.17457],
+    "siguen_por_azar": 0.12922,
+    "uniones": [
+      {
+        "from": "ang-01",
+        "to": "ang-05",
+        "similarity": 0.11732
+      },
+      {
+        "from": "ang-01",
+        "to": "com-02",
+        "similarity": 0.11579
+      },
+      {
+        "from": "ang-01",
+        "to": "ang-10",
+        "similarity": 0.09962
+      },
+      {
+        "from": "ang-02",
+        "to": "ang-08",
+        "similarity": 0.09672
+      },
+      {
+        "from": "ang-02",
+        "to": "sue-04",
+        "similarity": 0.09573
+      },
+      {
+        "from": "ang-02",
+        "to": "ang-07",
+        "similarity": 0.07591
+      },
+      {
+        "from": "ang-03",
+        "to": "nin-04",
+        "similarity": 0.15026
+      },
+      {
+        "from": "ang-03",
+        "to": "nin-11",
+        "similarity": 0.13715
+      },
+      {
+        "from": "ang-03",
+        "to": "sue-03",
+        "similarity": 0.13655
+      },
+      {
+        "from": "ang-04",
+        "to": "dra-02",
+        "similarity": 0.1115
+      },
+      {
+        "from": "ang-04",
+        "to": "rev-06",
+        "similarity": 0.11001
+      },
+      {
+        "from": "ang-04",
+        "to": "rev-04",
+        "similarity": 0.10729
+      },
+      {
+        "from": "ang-05",
+        "to": "cam-05",
+        "similarity": 0.16866
+      },
+      {
+        "from": "ang-05",
+        "to": "com-02",
+        "similarity": 0.16502
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-03",
+        "similarity": 0.15878
+      },
+      {
+        "from": "ang-06",
+        "to": "fal-03",
+        "similarity": 0.09448
+      },
+      {
+        "from": "ang-06",
+        "to": "nin-04",
+        "similarity": 0.09403
+      },
+      {
+        "from": "ang-06",
+        "to": "nin-10",
+        "similarity": 0.08979
+      },
+      {
+        "from": "ang-07",
+        "to": "dra-07",
+        "similarity": 0.21786
+      },
+      {
+        "from": "ang-07",
+        "to": "sue-12",
+        "similarity": 0.14155
+      },
+      {
+        "from": "ang-07",
+        "to": "dra-11",
+        "similarity": 0.11995
+      },
+      {
+        "from": "ang-08",
+        "to": "rev-11",
+        "similarity": 0.19403
+      },
+      {
+        "from": "ang-08",
+        "to": "dra-06",
+        "similarity": 0.14646
+      },
+      {
+        "from": "ang-08",
+        "to": "com-03",
+        "similarity": 0.10742
+      },
+      {
+        "from": "ang-09",
+        "to": "sue-12",
+        "similarity": 0.17948
+      },
+      {
+        "from": "ang-03",
+        "to": "ang-09",
+        "similarity": 0.13011
+      },
+      {
+        "from": "ang-09",
+        "to": "com-01",
+        "similarity": 0.10459
+      },
+      {
+        "from": "ang-10",
+        "to": "com-03",
+        "similarity": 0.19038
+      },
+      {
+        "from": "ang-10",
+        "to": "com-01",
+        "similarity": 0.16207
+      },
+      {
+        "from": "ang-10",
+        "to": "com-04",
+        "similarity": 0.11704
+      },
+      {
+        "from": "ang-11",
+        "to": "fal-09",
+        "similarity": 0.12411
+      },
+      {
+        "from": "ang-11",
+        "to": "sue-12",
+        "similarity": 0.09028
+      },
+      {
+        "from": "ang-09",
+        "to": "ang-11",
+        "similarity": 0.09021
+      },
+      {
+        "from": "ang-12",
+        "to": "sue-06",
+        "similarity": 0.10528
+      },
+      {
+        "from": "ang-12",
+        "to": "nin-07",
+        "similarity": 0.0917
+      },
+      {
+        "from": "ang-05",
+        "to": "ang-12",
+        "similarity": 0.07825
+      },
+      {
+        "from": "cam-01",
+        "to": "dra-11",
+        "similarity": 0.2072
+      },
+      {
+        "from": "cam-01",
+        "to": "nin-03",
+        "similarity": 0.17116
+      },
+      {
+        "from": "cam-01",
+        "to": "dra-12",
+        "similarity": 0.09988
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-06",
+        "similarity": 0.13799
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-04",
+        "similarity": 0.12061
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-02",
+        "similarity": 0.10952
+      },
+      {
+        "from": "cam-03",
+        "to": "com-04",
+        "similarity": 0.16544
+      },
+      {
+        "from": "cam-03",
+        "to": "com-02",
+        "similarity": 0.12264
+      },
+      {
+        "from": "cam-03",
+        "to": "rev-07",
+        "similarity": 0.10662
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-07",
+        "similarity": 0.18224
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-06",
+        "similarity": 0.16667
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-10",
+        "similarity": 0.14072
+      },
+      {
+        "from": "cam-05",
+        "to": "com-12",
+        "similarity": 0.1734
+      },
+      {
+        "from": "cam-05",
+        "to": "rev-10",
+        "similarity": 0.1718
+      },
+      {
+        "from": "cam-06",
+        "to": "nin-09",
+        "similarity": 0.12946
+      },
+      {
+        "from": "cam-06",
+        "to": "dra-02",
+        "similarity": 0.11094
+      },
+      {
+        "from": "cam-06",
+        "to": "dra-10",
+        "similarity": 0.10917
+      },
+      {
+        "from": "cam-07",
+        "to": "fal-10",
+        "similarity": 0.1355
+      },
+      {
+        "from": "cam-07",
+        "to": "rev-10",
+        "similarity": 0.12324
+      },
+      {
+        "from": "cam-07",
+        "to": "dra-07",
+        "similarity": 0.12085
+      },
+      {
+        "from": "cam-08",
+        "to": "dra-11",
+        "similarity": 0.09728
+      },
+      {
+        "from": "cam-05",
+        "to": "cam-08",
+        "similarity": 0.09371
+      },
+      {
+        "from": "cam-08",
+        "to": "sue-10",
+        "similarity": 0.07734
+      },
+      {
+        "from": "cam-05",
+        "to": "cam-09",
+        "similarity": 0.10225
+      },
+      {
+        "from": "cam-09",
+        "to": "dra-11",
+        "similarity": 0.093
+      },
+      {
+        "from": "cam-09",
+        "to": "com-02",
+        "similarity": 0.0863
+      },
+      {
+        "from": "cam-10",
+        "to": "com-11",
+        "similarity": 0.10739
+      },
+      {
+        "from": "cam-10",
+        "to": "rev-05",
+        "similarity": 0.09037
+      },
+      {
+        "from": "cam-10",
+        "to": "dra-03",
+        "similarity": 0.06217
+      },
+      {
+        "from": "com-01",
+        "to": "rev-06",
+        "similarity": 0.13262
+      },
+      {
+        "from": "com-01",
+        "to": "com-03",
+        "similarity": 0.13141
+      },
+      {
+        "from": "com-02",
+        "to": "rev-04",
+        "similarity": 0.13908
+      },
+      {
+        "from": "com-03",
+        "to": "sue-11",
+        "similarity": 0.17032
+      },
+      {
+        "from": "com-03",
+        "to": "com-12",
+        "similarity": 0.14413
+      },
+      {
+        "from": "com-04",
+        "to": "dra-03",
+        "similarity": 0.23526
+      },
+      {
+        "from": "com-04",
+        "to": "com-11",
+        "similarity": 0.15479
+      },
+      {
+        "from": "com-05",
+        "to": "sue-11",
+        "similarity": 0.1735
+      },
+      {
+        "from": "com-05",
+        "to": "rev-06",
+        "similarity": 0.16598
+      },
+      {
+        "from": "com-05",
+        "to": "rev-03",
+        "similarity": 0.14795
+      },
+      {
+        "from": "com-06",
+        "to": "nin-06",
+        "similarity": 0.13467
+      },
+      {
+        "from": "ang-10",
+        "to": "com-06",
+        "similarity": 0.10338
+      },
+      {
+        "from": "com-06",
+        "to": "com-11",
+        "similarity": 0.09862
+      },
+      {
+        "from": "com-07",
+        "to": "dra-06",
+        "similarity": 0.12446
+      },
+      {
+        "from": "com-07",
+        "to": "rev-09",
+        "similarity": 0.12089
+      },
+      {
+        "from": "com-07",
+        "to": "sue-07",
+        "similarity": 0.10382
+      },
+      {
+        "from": "com-08",
+        "to": "nin-06",
+        "similarity": 0.13194
+      },
+      {
+        "from": "com-08",
+        "to": "com-11",
+        "similarity": 0.11105
+      },
+      {
+        "from": "com-08",
+        "to": "dra-13",
+        "similarity": 0.11003
+      },
+      {
+        "from": "com-09",
+        "to": "fal-09",
+        "similarity": 0.09192
+      },
+      {
+        "from": "com-09",
+        "to": "com-12",
+        "similarity": 0.08652
+      },
+      {
+        "from": "com-09",
+        "to": "nin-12",
+        "similarity": 0.06207
+      },
+      {
+        "from": "com-10",
+        "to": "nin-07",
+        "similarity": 0.07729
+      },
+      {
+        "from": "com-10",
+        "to": "sue-09",
+        "similarity": 0.07678
+      },
+      {
+        "from": "com-10",
+        "to": "sue-12",
+        "similarity": 0.0767
+      },
+      {
+        "from": "com-11",
+        "to": "dra-03",
+        "similarity": 0.15354
+      },
+      {
+        "from": "com-11",
+        "to": "nin-09",
+        "similarity": 0.13331
+      },
+      {
+        "from": "com-12",
+        "to": "nin-07",
+        "similarity": 0.13314
+      },
+      {
+        "from": "dra-01",
+        "to": "dra-07",
+        "similarity": 0.20552
+      },
+      {
+        "from": "dra-01",
+        "to": "rev-06",
+        "similarity": 0.17135
+      },
+      {
+        "from": "com-04",
+        "to": "dra-01",
+        "similarity": 0.13922
+      },
+      {
+        "from": "ang-05",
+        "to": "dra-02",
+        "similarity": 0.13394
+      },
+      {
+        "from": "com-04",
+        "to": "dra-02",
+        "similarity": 0.1226
+      },
+      {
+        "from": "com-05",
+        "to": "dra-02",
+        "similarity": 0.12192
+      },
+      {
+        "from": "dra-03",
+        "to": "rev-10",
+        "similarity": 0.15048
+      },
+      {
+        "from": "dra-04",
+        "to": "dra-05",
+        "similarity": 0.11916
+      },
+      {
+        "from": "dra-04",
+        "to": "nin-10",
+        "similarity": 0.11844
+      },
+      {
+        "from": "dra-04",
+        "to": "fal-09",
+        "similarity": 0.09844
+      },
+      {
+        "from": "ang-05",
+        "to": "dra-05",
+        "similarity": 0.12256
+      },
+      {
+        "from": "dra-02",
+        "to": "dra-05",
+        "similarity": 0.09225
+      },
+      {
+        "from": "dra-06",
+        "to": "rev-09",
+        "similarity": 0.17043
+      },
+      {
+        "from": "dra-07",
+        "to": "dra-08",
+        "similarity": 0.12835
+      },
+      {
+        "from": "dra-08",
+        "to": "rev-12",
+        "similarity": 0.08583
+      },
+      {
+        "from": "dra-08",
+        "to": "rev-03",
+        "similarity": 0.07065
+      },
+      {
+        "from": "dra-09",
+        "to": "dra-11",
+        "similarity": 0.11471
+      },
+      {
+        "from": "dra-09",
+        "to": "nin-10",
+        "similarity": 0.1022
+      },
+      {
+        "from": "dra-03",
+        "to": "dra-09",
+        "similarity": 0.08734
+      },
+      {
+        "from": "dra-10",
+        "to": "nin-09",
+        "similarity": 0.11623
+      },
+      {
+        "from": "dra-11",
+        "to": "nin-03",
+        "similarity": 0.11925
+      },
+      {
+        "from": "dra-12",
+        "to": "nin-11",
+        "similarity": 0.17642
+      },
+      {
+        "from": "dra-06",
+        "to": "dra-12",
+        "similarity": 0.1417
+      },
+      {
+        "from": "dra-12",
+        "to": "rev-09",
+        "similarity": 0.13349
+      },
+      {
+        "from": "com-01",
+        "to": "dra-13",
+        "similarity": 0.08587
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-13",
+        "similarity": 0.0812
+      },
+      {
+        "from": "com-12",
+        "to": "fal-01",
+        "similarity": 0.13191
+      },
+      {
+        "from": "fal-01",
+        "to": "sue-06",
+        "similarity": 0.12754
+      },
+      {
+        "from": "fal-01",
+        "to": "nin-10",
+        "similarity": 0.11501
+      },
+      {
+        "from": "fal-02",
+        "to": "fal-09",
+        "similarity": 0.11708
+      },
+      {
+        "from": "fal-02",
+        "to": "fal-03",
+        "similarity": 0.09089
+      },
+      {
+        "from": "dra-07",
+        "to": "fal-02",
+        "similarity": 0.09084
+      },
+      {
+        "from": "fal-03",
+        "to": "sue-03",
+        "similarity": 0.14989
+      },
+      {
+        "from": "com-12",
+        "to": "fal-03",
+        "similarity": 0.13053
+      },
+      {
+        "from": "fal-03",
+        "to": "sue-06",
+        "similarity": 0.12984
+      },
+      {
+        "from": "fal-04",
+        "to": "nin-11",
+        "similarity": 0.10729
+      },
+      {
+        "from": "fal-03",
+        "to": "fal-04",
+        "similarity": 0.10407
+      },
+      {
+        "from": "fal-04",
+        "to": "nin-10",
+        "similarity": 0.10201
+      },
+      {
+        "from": "fal-05",
+        "to": "rev-04",
+        "similarity": 0.26337
+      },
+      {
+        "from": "fal-05",
+        "to": "nin-06",
+        "similarity": 0.14179
+      },
+      {
+        "from": "ang-03",
+        "to": "fal-05",
+        "similarity": 0.1023
+      },
+      {
+        "from": "fal-06",
+        "to": "sue-03",
+        "similarity": 0.11129
+      },
+      {
+        "from": "ang-10",
+        "to": "fal-06",
+        "similarity": 0.11104
+      },
+      {
+        "from": "ang-03",
+        "to": "fal-06",
+        "similarity": 0.09843
+      },
+      {
+        "from": "com-12",
+        "to": "fal-07",
+        "similarity": 0.12565
+      },
+      {
+        "from": "fal-07",
+        "to": "rev-08",
+        "similarity": 0.08671
+      },
+      {
+        "from": "fal-07",
+        "to": "nin-01",
+        "similarity": 0.07598
+      },
+      {
+        "from": "fal-08",
+        "to": "nin-10",
+        "similarity": 0.11495
+      },
+      {
+        "from": "fal-08",
+        "to": "sue-08",
+        "similarity": 0.10929
+      },
+      {
+        "from": "com-08",
+        "to": "fal-08",
+        "similarity": 0.0917
+      },
+      {
+        "from": "ang-03",
+        "to": "fal-09",
+        "similarity": 0.10319
+      },
+      {
+        "from": "fal-10",
+        "to": "nin-07",
+        "similarity": 0.1267
+      },
+      {
+        "from": "fal-10",
+        "to": "sue-01",
+        "similarity": 0.08333
+      },
+      {
+        "from": "fal-11",
+        "to": "sue-04",
+        "similarity": 0.11203
+      },
+      {
+        "from": "ang-05",
+        "to": "fal-11",
+        "similarity": 0.09492
+      },
+      {
+        "from": "fal-11",
+        "to": "sue-03",
+        "similarity": 0.08638
+      },
+      {
+        "from": "nin-01",
+        "to": "nin-08",
+        "similarity": 0.17812
+      },
+      {
+        "from": "com-05",
+        "to": "nin-01",
+        "similarity": 0.11978
+      },
+      {
+        "from": "nin-01",
+        "to": "nin-03",
+        "similarity": 0.08426
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-08",
+        "similarity": 0.14043
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-06",
+        "similarity": 0.13459
+      },
+      {
+        "from": "cam-05",
+        "to": "nin-02",
+        "similarity": 0.11887
+      },
+      {
+        "from": "com-04",
+        "to": "nin-03",
+        "similarity": 0.14275
+      },
+      {
+        "from": "nin-03",
+        "to": "rev-06",
+        "similarity": 0.12982
+      },
+      {
+        "from": "nin-04",
+        "to": "sue-09",
+        "similarity": 0.13006
+      },
+      {
+        "from": "nin-04",
+        "to": "sue-10",
+        "similarity": 0.12551
+      },
+      {
+        "from": "fal-01",
+        "to": "nin-05",
+        "similarity": 0.11495
+      },
+      {
+        "from": "nin-05",
+        "to": "sue-09",
+        "similarity": 0.10361
+      },
+      {
+        "from": "dra-01",
+        "to": "nin-05",
+        "similarity": 0.1006
+      },
+      {
+        "from": "nin-06",
+        "to": "rev-08",
+        "similarity": 0.14455
+      },
+      {
+        "from": "nin-07",
+        "to": "nin-09",
+        "similarity": 0.13572
+      },
+      {
+        "from": "nin-08",
+        "to": "sue-02",
+        "similarity": 0.16286
+      },
+      {
+        "from": "com-01",
+        "to": "nin-08",
+        "similarity": 0.12581
+      },
+      {
+        "from": "ang-05",
+        "to": "nin-09",
+        "similarity": 0.15247
+      },
+      {
+        "from": "nin-09",
+        "to": "sue-06",
+        "similarity": 0.14328
+      },
+      {
+        "from": "dra-06",
+        "to": "nin-09",
+        "similarity": 0.14266
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-06",
+        "similarity": 0.19633
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-03",
+        "similarity": 0.15896
+      },
+      {
+        "from": "nin-10",
+        "to": "rev-10",
+        "similarity": 0.13285
+      },
+      {
+        "from": "nin-11",
+        "to": "rev-08",
+        "similarity": 0.21235
+      },
+      {
+        "from": "nin-11",
+        "to": "sue-12",
+        "similarity": 0.15546
+      },
+      {
+        "from": "nin-02",
+        "to": "nin-12",
+        "similarity": 0.11011
+      },
+      {
+        "from": "ang-09",
+        "to": "nin-12",
+        "similarity": 0.09285
+      },
+      {
+        "from": "com-12",
+        "to": "nin-12",
+        "similarity": 0.08541
+      },
+      {
+        "from": "com-01",
+        "to": "rev-01",
+        "similarity": 0.12326
+      },
+      {
+        "from": "nin-08",
+        "to": "rev-01",
+        "similarity": 0.1041
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-01",
+        "similarity": 0.0887
+      },
+      {
+        "from": "rev-02",
+        "to": "sue-03",
+        "similarity": 0.11811
+      },
+      {
+        "from": "dra-11",
+        "to": "rev-02",
+        "similarity": 0.10751
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-03",
+        "similarity": 0.10294
+      },
+      {
+        "from": "nin-04",
+        "to": "rev-03",
+        "similarity": 0.10061
+      },
+      {
+        "from": "rev-04",
+        "to": "rev-06",
+        "similarity": 0.12996
+      },
+      {
+        "from": "nin-06",
+        "to": "rev-05",
+        "similarity": 0.09859
+      },
+      {
+        "from": "dra-04",
+        "to": "rev-05",
+        "similarity": 0.08503
+      },
+      {
+        "from": "rev-06",
+        "to": "rev-08",
+        "similarity": 0.19751
+      },
+      {
+        "from": "dra-01",
+        "to": "rev-07",
+        "similarity": 0.13563
+      },
+      {
+        "from": "com-02",
+        "to": "rev-07",
+        "similarity": 0.11736
+      },
+      {
+        "from": "dra-07",
+        "to": "rev-07",
+        "similarity": 0.10967
+      },
+      {
+        "from": "com-04",
+        "to": "rev-08",
+        "similarity": 0.15467
+      },
+      {
+        "from": "rev-09",
+        "to": "rev-11",
+        "similarity": 0.18546
+      },
+      {
+        "from": "dra-07",
+        "to": "rev-09",
+        "similarity": 0.17471
+      },
+      {
+        "from": "rev-10",
+        "to": "sue-01",
+        "similarity": 0.13831
+      },
+      {
+        "from": "dra-06",
+        "to": "rev-11",
+        "similarity": 0.14605
+      },
+      {
+        "from": "com-03",
+        "to": "rev-12",
+        "similarity": 0.10988
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-12",
+        "similarity": 0.10888
+      },
+      {
+        "from": "nin-06",
+        "to": "rev-12",
+        "similarity": 0.10072
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-01",
+        "similarity": 0.12871
+      },
+      {
+        "from": "com-02",
+        "to": "sue-01",
+        "similarity": 0.10349
+      },
+      {
+        "from": "com-12",
+        "to": "sue-02",
+        "similarity": 0.09254
+      },
+      {
+        "from": "rev-09",
+        "to": "sue-02",
+        "similarity": 0.08557
+      },
+      {
+        "from": "dra-06",
+        "to": "sue-04",
+        "similarity": 0.10374
+      },
+      {
+        "from": "nin-09",
+        "to": "sue-04",
+        "similarity": 0.10272
+      },
+      {
+        "from": "sue-05",
+        "to": "sue-12",
+        "similarity": 0.15627
+      },
+      {
+        "from": "cam-05",
+        "to": "sue-05",
+        "similarity": 0.12848
+      },
+      {
+        "from": "rev-06",
+        "to": "sue-05",
+        "similarity": 0.12207
+      },
+      {
+        "from": "dra-07",
+        "to": "sue-06",
+        "similarity": 0.13762
+      },
+      {
+        "from": "cam-07",
+        "to": "sue-07",
+        "similarity": 0.10682
+      },
+      {
+        "from": "com-05",
+        "to": "sue-07",
+        "similarity": 0.10009
+      },
+      {
+        "from": "com-04",
+        "to": "sue-08",
+        "similarity": 0.13802
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-08",
+        "similarity": 0.1013
+      },
+      {
+        "from": "sue-09",
+        "to": "sue-11",
+        "similarity": 0.09859
+      },
+      {
+        "from": "ang-03",
+        "to": "sue-10",
+        "similarity": 0.10802
+      },
+      {
+        "from": "com-12",
+        "to": "sue-10",
+        "similarity": 0.09714
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-11",
+        "similarity": 0.1237
+      },
+      {
+        "from": "dra-07",
+        "to": "sue-12",
+        "similarity": 0.17
+      }
+    ],
+    "uniones_1": [
+      {
+        "from": "ang-01",
+        "to": "ang-10"
+      },
+      {
+        "from": "ang-01",
+        "to": "com-06"
+      },
+      {
+        "from": "ang-01",
+        "to": "com-02"
+      },
+      {
+        "from": "ang-02",
+        "to": "rev-06"
+      },
+      {
+        "from": "ang-02",
+        "to": "com-08"
+      },
+      {
+        "from": "ang-02",
+        "to": "com-01"
+      },
+      {
+        "from": "ang-03",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-03",
+        "to": "ang-09"
+      },
+      {
+        "from": "ang-03",
+        "to": "fal-03"
+      },
+      {
+        "from": "ang-04",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-04",
+        "to": "nin-01"
+      },
+      {
+        "from": "ang-04",
+        "to": "fal-03"
+      },
+      {
+        "from": "ang-05",
+        "to": "nin-09"
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-05",
+        "to": "dra-04"
+      },
+      {
+        "from": "ang-06",
+        "to": "nin-04"
+      },
+      {
+        "from": "ang-06",
+        "to": "cam-01"
+      },
+      {
+        "from": "ang-06",
+        "to": "cam-04"
+      },
+      {
+        "from": "ang-07",
+        "to": "dra-07"
+      },
+      {
+        "from": "ang-07",
+        "to": "rev-03"
+      },
+      {
+        "from": "ang-06",
+        "to": "ang-07"
+      },
+      {
+        "from": "ang-08",
+        "to": "rev-11"
+      },
+      {
+        "from": "ang-08",
+        "to": "dra-06"
+      },
+      {
+        "from": "ang-08",
+        "to": "rev-09"
+      },
+      {
+        "from": "ang-09",
+        "to": "sue-12"
+      },
+      {
+        "from": "ang-09",
+        "to": "com-01"
+      },
+      {
+        "from": "ang-10",
+        "to": "cam-04"
+      },
+      {
+        "from": "ang-10",
+        "to": "com-06"
+      },
+      {
+        "from": "ang-11",
+        "to": "fal-09"
+      },
+      {
+        "from": "ang-11",
+        "to": "dra-02"
+      },
+      {
+        "from": "ang-11",
+        "to": "sue-12"
+      },
+      {
+        "from": "ang-12",
+        "to": "sue-06"
+      },
+      {
+        "from": "ang-12",
+        "to": "dra-07"
+      },
+      {
+        "from": "ang-12",
+        "to": "nin-10"
+      },
+      {
+        "from": "cam-01",
+        "to": "nin-03"
+      },
+      {
+        "from": "cam-01",
+        "to": "dra-11"
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-06"
+      },
+      {
+        "from": "cam-02",
+        "to": "fal-03"
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-04"
+      },
+      {
+        "from": "cam-03",
+        "to": "com-04"
+      },
+      {
+        "from": "cam-03",
+        "to": "fal-05"
+      },
+      {
+        "from": "cam-03",
+        "to": "cam-06"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-07"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-06"
+      },
+      {
+        "from": "cam-05",
+        "to": "rev-06"
+      },
+      {
+        "from": "cam-05",
+        "to": "sue-05"
+      },
+      {
+        "from": "cam-05",
+        "to": "rev-10"
+      },
+      {
+        "from": "cam-06",
+        "to": "nin-09"
+      },
+      {
+        "from": "cam-06",
+        "to": "com-12"
+      },
+      {
+        "from": "cam-06",
+        "to": "dra-10"
+      },
+      {
+        "from": "cam-07",
+        "to": "dra-03"
+      },
+      {
+        "from": "cam-07",
+        "to": "rev-10"
+      },
+      {
+        "from": "cam-07",
+        "to": "sue-07"
+      },
+      {
+        "from": "cam-08",
+        "to": "sue-10"
+      },
+      {
+        "from": "cam-08",
+        "to": "dra-11"
+      },
+      {
+        "from": "cam-04",
+        "to": "cam-08"
+      },
+      {
+        "from": "cam-09",
+        "to": "com-02"
+      },
+      {
+        "from": "cam-09",
+        "to": "rev-07"
+      },
+      {
+        "from": "cam-03",
+        "to": "cam-09"
+      },
+      {
+        "from": "cam-10",
+        "to": "dra-02"
+      },
+      {
+        "from": "cam-10",
+        "to": "com-11"
+      },
+      {
+        "from": "cam-05",
+        "to": "cam-10"
+      },
+      {
+        "from": "com-01",
+        "to": "rev-06"
+      },
+      {
+        "from": "com-01",
+        "to": "com-03"
+      },
+      {
+        "from": "com-01",
+        "to": "com-11"
+      },
+      {
+        "from": "com-02",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-05",
+        "to": "com-02"
+      },
+      {
+        "from": "com-03",
+        "to": "sue-11"
+      },
+      {
+        "from": "com-03",
+        "to": "com-04"
+      },
+      {
+        "from": "com-04",
+        "to": "dra-03"
+      },
+      {
+        "from": "com-04",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-10",
+        "to": "com-04"
+      },
+      {
+        "from": "com-05",
+        "to": "nin-01"
+      },
+      {
+        "from": "com-05",
+        "to": "rev-03"
+      },
+      {
+        "from": "com-05",
+        "to": "sue-11"
+      },
+      {
+        "from": "com-06",
+        "to": "nin-06"
+      },
+      {
+        "from": "com-07",
+        "to": "rev-09"
+      },
+      {
+        "from": "com-07",
+        "to": "fal-08"
+      },
+      {
+        "from": "com-07",
+        "to": "dra-02"
+      },
+      {
+        "from": "com-08",
+        "to": "dra-13"
+      },
+      {
+        "from": "com-08",
+        "to": "sue-01"
+      },
+      {
+        "from": "ang-05",
+        "to": "com-08"
+      },
+      {
+        "from": "com-09",
+        "to": "fal-09"
+      },
+      {
+        "from": "com-09",
+        "to": "rev-06"
+      },
+      {
+        "from": "com-09",
+        "to": "rev-07"
+      },
+      {
+        "from": "com-10",
+        "to": "nin-07"
+      },
+      {
+        "from": "com-10",
+        "to": "sue-09"
+      },
+      {
+        "from": "cam-06",
+        "to": "com-10"
+      },
+      {
+        "from": "com-11",
+        "to": "nin-02"
+      },
+      {
+        "from": "com-11",
+        "to": "sue-12"
+      },
+      {
+        "from": "com-12",
+        "to": "nin-07"
+      },
+      {
+        "from": "com-12",
+        "to": "fal-03"
+      },
+      {
+        "from": "dra-01",
+        "to": "dra-07"
+      },
+      {
+        "from": "dra-01",
+        "to": "rev-06"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-01"
+      },
+      {
+        "from": "cam-06",
+        "to": "dra-02"
+      },
+      {
+        "from": "ang-05",
+        "to": "dra-02"
+      },
+      {
+        "from": "dra-02",
+        "to": "sue-11"
+      },
+      {
+        "from": "dra-03",
+        "to": "rev-10"
+      },
+      {
+        "from": "dra-04",
+        "to": "dra-05"
+      },
+      {
+        "from": "dra-04",
+        "to": "nin-09"
+      },
+      {
+        "from": "dra-05",
+        "to": "nin-12"
+      },
+      {
+        "from": "ang-05",
+        "to": "dra-05"
+      },
+      {
+        "from": "dra-06",
+        "to": "rev-11"
+      },
+      {
+        "from": "dra-06",
+        "to": "dra-07"
+      },
+      {
+        "from": "dra-07",
+        "to": "rev-12"
+      },
+      {
+        "from": "dra-07",
+        "to": "dra-08"
+      },
+      {
+        "from": "dra-08",
+        "to": "rev-03"
+      },
+      {
+        "from": "dra-08",
+        "to": "nin-06"
+      },
+      {
+        "from": "dra-03",
+        "to": "dra-09"
+      },
+      {
+        "from": "dra-01",
+        "to": "dra-09"
+      },
+      {
+        "from": "com-04",
+        "to": "dra-09"
+      },
+      {
+        "from": "dra-10",
+        "to": "sue-11"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-10"
+      },
+      {
+        "from": "ang-05",
+        "to": "dra-11"
+      },
+      {
+        "from": "dra-11",
+        "to": "nin-03"
+      },
+      {
+        "from": "dra-12",
+        "to": "sue-11"
+      },
+      {
+        "from": "dra-12",
+        "to": "nin-11"
+      },
+      {
+        "from": "dra-06",
+        "to": "dra-12"
+      },
+      {
+        "from": "dra-13",
+        "to": "rev-09"
+      },
+      {
+        "from": "com-01",
+        "to": "dra-13"
+      },
+      {
+        "from": "fal-01",
+        "to": "nin-10"
+      },
+      {
+        "from": "fal-01",
+        "to": "sue-06"
+      },
+      {
+        "from": "fal-01",
+        "to": "rev-10"
+      },
+      {
+        "from": "fal-02",
+        "to": "nin-08"
+      },
+      {
+        "from": "dra-07",
+        "to": "fal-02"
+      },
+      {
+        "from": "ang-05",
+        "to": "fal-02"
+      },
+      {
+        "from": "fal-03",
+        "to": "sue-03"
+      },
+      {
+        "from": "fal-03",
+        "to": "sue-06"
+      },
+      {
+        "from": "fal-03",
+        "to": "nin-10"
+      },
+      {
+        "from": "fal-04",
+        "to": "sue-09"
+      },
+      {
+        "from": "fal-03",
+        "to": "fal-04"
+      },
+      {
+        "from": "fal-04",
+        "to": "sue-11"
+      },
+      {
+        "from": "fal-05",
+        "to": "nin-06"
+      },
+      {
+        "from": "fal-05",
+        "to": "rev-04"
+      },
+      {
+        "from": "ang-10",
+        "to": "fal-06"
+      },
+      {
+        "from": "com-06",
+        "to": "fal-06"
+      },
+      {
+        "from": "ang-01",
+        "to": "fal-06"
+      },
+      {
+        "from": "dra-07",
+        "to": "fal-07"
+      },
+      {
+        "from": "com-03",
+        "to": "fal-07"
+      },
+      {
+        "from": "ang-06",
+        "to": "fal-07"
+      },
+      {
+        "from": "fal-08",
+        "to": "nin-09"
+      },
+      {
+        "from": "com-08",
+        "to": "fal-08"
+      },
+      {
+        "from": "fal-09",
+        "to": "rev-07"
+      },
+      {
+        "from": "fal-10",
+        "to": "nin-07"
+      },
+      {
+        "from": "fal-10",
+        "to": "nin-08"
+      },
+      {
+        "from": "cam-07",
+        "to": "fal-10"
+      },
+      {
+        "from": "dra-11",
+        "to": "fal-11"
+      },
+      {
+        "from": "cam-08",
+        "to": "fal-11"
+      },
+      {
+        "from": "dra-13",
+        "to": "fal-11"
+      },
+      {
+        "from": "nin-01",
+        "to": "rev-04"
+      },
+      {
+        "from": "nin-02",
+        "to": "nin-12"
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-06"
+      },
+      {
+        "from": "com-04",
+        "to": "nin-03"
+      },
+      {
+        "from": "nin-04",
+        "to": "nin-10"
+      },
+      {
+        "from": "nin-04",
+        "to": "rev-07"
+      },
+      {
+        "from": "dra-11",
+        "to": "nin-05"
+      },
+      {
+        "from": "nin-05",
+        "to": "rev-06"
+      },
+      {
+        "from": "nin-05",
+        "to": "rev-07"
+      },
+      {
+        "from": "nin-06",
+        "to": "nin-11"
+      },
+      {
+        "from": "nin-07",
+        "to": "nin-09"
+      },
+      {
+        "from": "nin-08",
+        "to": "sue-02"
+      },
+      {
+        "from": "nin-01",
+        "to": "nin-08"
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-06"
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-03"
+      },
+      {
+        "from": "nin-10",
+        "to": "rev-10"
+      },
+      {
+        "from": "nin-11",
+        "to": "sue-12"
+      },
+      {
+        "from": "nin-11",
+        "to": "rev-08"
+      },
+      {
+        "from": "dra-07",
+        "to": "nin-12"
+      },
+      {
+        "from": "com-01",
+        "to": "rev-01"
+      },
+      {
+        "from": "nin-08",
+        "to": "rev-01"
+      },
+      {
+        "from": "com-10",
+        "to": "rev-01"
+      },
+      {
+        "from": "nin-10",
+        "to": "rev-02"
+      },
+      {
+        "from": "rev-02",
+        "to": "sue-03"
+      },
+      {
+        "from": "rev-02",
+        "to": "rev-05"
+      },
+      {
+        "from": "rev-03",
+        "to": "rev-12"
+      },
+      {
+        "from": "rev-04",
+        "to": "sue-03"
+      },
+      {
+        "from": "nin-06",
+        "to": "rev-05"
+      },
+      {
+        "from": "rev-05",
+        "to": "rev-10"
+      },
+      {
+        "from": "rev-06",
+        "to": "sue-11"
+      },
+      {
+        "from": "rev-07",
+        "to": "sue-01"
+      },
+      {
+        "from": "com-04",
+        "to": "rev-08"
+      },
+      {
+        "from": "rev-06",
+        "to": "rev-08"
+      },
+      {
+        "from": "dra-06",
+        "to": "rev-09"
+      },
+      {
+        "from": "rev-09",
+        "to": "rev-11"
+      },
+      {
+        "from": "com-03",
+        "to": "rev-12"
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-01"
+      },
+      {
+        "from": "rev-10",
+        "to": "sue-01"
+      },
+      {
+        "from": "nin-01",
+        "to": "sue-02"
+      },
+      {
+        "from": "dra-13",
+        "to": "sue-02"
+      },
+      {
+        "from": "nin-09",
+        "to": "sue-04"
+      },
+      {
+        "from": "dra-06",
+        "to": "sue-04"
+      },
+      {
+        "from": "cam-04",
+        "to": "sue-04"
+      },
+      {
+        "from": "dra-07",
+        "to": "sue-05"
+      },
+      {
+        "from": "sue-05",
+        "to": "sue-12"
+      },
+      {
+        "from": "sue-07",
+        "to": "sue-08"
+      },
+      {
+        "from": "nin-09",
+        "to": "sue-07"
+      },
+      {
+        "from": "com-11",
+        "to": "sue-08"
+      },
+      {
+        "from": "fal-08",
+        "to": "sue-08"
+      },
+      {
+        "from": "nin-04",
+        "to": "sue-09"
+      },
+      {
+        "from": "dra-05",
+        "to": "sue-10"
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-10"
+      }
+    ],
+    "uniones_2": [
+      {
+        "from": "ang-01",
+        "to": "com-12"
+      },
+      {
+        "from": "ang-01",
+        "to": "com-11"
+      },
+      {
+        "from": "ang-01",
+        "to": "fal-03"
+      },
+      {
+        "from": "ang-02",
+        "to": "nin-05"
+      },
+      {
+        "from": "ang-02",
+        "to": "com-12"
+      },
+      {
+        "from": "ang-02",
+        "to": "fal-06"
+      },
+      {
+        "from": "ang-03",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-03",
+        "to": "ang-05"
+      },
+      {
+        "from": "ang-03",
+        "to": "fal-05"
+      },
+      {
+        "from": "ang-04",
+        "to": "sue-05"
+      },
+      {
+        "from": "ang-04",
+        "to": "dra-02"
+      },
+      {
+        "from": "ang-04",
+        "to": "dra-01"
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-03"
+      },
+      {
+        "from": "ang-05",
+        "to": "nin-11"
+      },
+      {
+        "from": "ang-06",
+        "to": "nin-04"
+      },
+      {
+        "from": "ang-06",
+        "to": "fal-03"
+      },
+      {
+        "from": "ang-06",
+        "to": "nin-10"
+      },
+      {
+        "from": "ang-07",
+        "to": "dra-07"
+      },
+      {
+        "from": "ang-07",
+        "to": "dra-11"
+      },
+      {
+        "from": "ang-07",
+        "to": "nin-11"
+      },
+      {
+        "from": "ang-08",
+        "to": "rev-11"
+      },
+      {
+        "from": "ang-08",
+        "to": "dra-06"
+      },
+      {
+        "from": "ang-08",
+        "to": "com-03"
+      },
+      {
+        "from": "ang-09",
+        "to": "dra-09"
+      },
+      {
+        "from": "ang-09",
+        "to": "sue-12"
+      },
+      {
+        "from": "ang-09",
+        "to": "com-12"
+      },
+      {
+        "from": "ang-10",
+        "to": "com-01"
+      },
+      {
+        "from": "ang-10",
+        "to": "sue-08"
+      },
+      {
+        "from": "ang-10",
+        "to": "rev-06"
+      },
+      {
+        "from": "ang-11",
+        "to": "com-04"
+      },
+      {
+        "from": "ang-11",
+        "to": "rev-11"
+      },
+      {
+        "from": "ang-11",
+        "to": "fal-09"
+      },
+      {
+        "from": "ang-12",
+        "to": "sue-06"
+      },
+      {
+        "from": "ang-12",
+        "to": "nin-07"
+      },
+      {
+        "from": "ang-12",
+        "to": "com-04"
+      },
+      {
+        "from": "cam-01",
+        "to": "dra-11"
+      },
+      {
+        "from": "cam-01",
+        "to": "cam-09"
+      },
+      {
+        "from": "cam-01",
+        "to": "dra-12"
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-04"
+      },
+      {
+        "from": "cam-02",
+        "to": "rev-06"
+      },
+      {
+        "from": "cam-02",
+        "to": "fal-05"
+      },
+      {
+        "from": "cam-03",
+        "to": "com-04"
+      },
+      {
+        "from": "cam-03",
+        "to": "com-02"
+      },
+      {
+        "from": "cam-03",
+        "to": "com-03"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-03"
+      },
+      {
+        "from": "cam-04",
+        "to": "rev-04"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-07"
+      },
+      {
+        "from": "cam-05",
+        "to": "cam-08"
+      },
+      {
+        "from": "cam-05",
+        "to": "rev-08"
+      },
+      {
+        "from": "cam-05",
+        "to": "rev-06"
+      },
+      {
+        "from": "cam-05",
+        "to": "cam-06"
+      },
+      {
+        "from": "cam-06",
+        "to": "dra-10"
+      },
+      {
+        "from": "cam-06",
+        "to": "nin-11"
+      },
+      {
+        "from": "cam-07",
+        "to": "fal-10"
+      },
+      {
+        "from": "cam-07",
+        "to": "dra-03"
+      },
+      {
+        "from": "cam-07",
+        "to": "nin-07"
+      },
+      {
+        "from": "cam-08",
+        "to": "dra-11"
+      },
+      {
+        "from": "ang-07",
+        "to": "cam-08"
+      },
+      {
+        "from": "cam-09",
+        "to": "com-02"
+      },
+      {
+        "from": "cam-03",
+        "to": "cam-09"
+      },
+      {
+        "from": "cam-10",
+        "to": "rev-01"
+      },
+      {
+        "from": "cam-10",
+        "to": "dra-03"
+      },
+      {
+        "from": "cam-10",
+        "to": "dra-08"
+      },
+      {
+        "from": "com-01",
+        "to": "com-03"
+      },
+      {
+        "from": "com-01",
+        "to": "com-12"
+      },
+      {
+        "from": "com-02",
+        "to": "sue-03"
+      },
+      {
+        "from": "com-02",
+        "to": "rev-04"
+      },
+      {
+        "from": "com-03",
+        "to": "com-12"
+      },
+      {
+        "from": "com-03",
+        "to": "sue-02"
+      },
+      {
+        "from": "com-04",
+        "to": "sue-08"
+      },
+      {
+        "from": "com-04",
+        "to": "nin-03"
+      },
+      {
+        "from": "com-04",
+        "to": "rev-08"
+      },
+      {
+        "from": "com-05",
+        "to": "rev-03"
+      },
+      {
+        "from": "com-05",
+        "to": "sue-11"
+      },
+      {
+        "from": "com-05",
+        "to": "rev-09"
+      },
+      {
+        "from": "com-06",
+        "to": "sue-02"
+      },
+      {
+        "from": "com-06",
+        "to": "nin-06"
+      },
+      {
+        "from": "ang-10",
+        "to": "com-06"
+      },
+      {
+        "from": "com-07",
+        "to": "rev-09"
+      },
+      {
+        "from": "com-07",
+        "to": "sue-07"
+      },
+      {
+        "from": "com-07",
+        "to": "dra-06"
+      },
+      {
+        "from": "com-08",
+        "to": "dra-03"
+      },
+      {
+        "from": "com-08",
+        "to": "rev-08"
+      },
+      {
+        "from": "com-08",
+        "to": "nin-11"
+      },
+      {
+        "from": "com-09",
+        "to": "nin-12"
+      },
+      {
+        "from": "com-09",
+        "to": "com-12"
+      },
+      {
+        "from": "com-09",
+        "to": "rev-01"
+      },
+      {
+        "from": "cam-04",
+        "to": "com-10"
+      },
+      {
+        "from": "ang-03",
+        "to": "com-10"
+      },
+      {
+        "from": "com-10",
+        "to": "sue-08"
+      },
+      {
+        "from": "com-11",
+        "to": "dra-03"
+      },
+      {
+        "from": "com-11",
+        "to": "nin-09"
+      },
+      {
+        "from": "com-04",
+        "to": "com-11"
+      },
+      {
+        "from": "com-12",
+        "to": "fal-03"
+      },
+      {
+        "from": "com-12",
+        "to": "dra-07"
+      },
+      {
+        "from": "com-12",
+        "to": "rev-06"
+      },
+      {
+        "from": "com-04",
+        "to": "dra-01"
+      },
+      {
+        "from": "dra-01",
+        "to": "rev-06"
+      },
+      {
+        "from": "com-05",
+        "to": "dra-01"
+      },
+      {
+        "from": "dra-01",
+        "to": "dra-02"
+      },
+      {
+        "from": "dra-02",
+        "to": "nin-10"
+      },
+      {
+        "from": "com-04",
+        "to": "dra-03"
+      },
+      {
+        "from": "dra-04",
+        "to": "dra-05"
+      },
+      {
+        "from": "dra-04",
+        "to": "nin-10"
+      },
+      {
+        "from": "dra-04",
+        "to": "fal-09"
+      },
+      {
+        "from": "dra-05",
+        "to": "dra-06"
+      },
+      {
+        "from": "dra-05",
+        "to": "nin-12"
+      },
+      {
+        "from": "dra-06",
+        "to": "rev-09"
+      },
+      {
+        "from": "dra-06",
+        "to": "rev-11"
+      },
+      {
+        "from": "dra-06",
+        "to": "dra-12"
+      },
+      {
+        "from": "dra-07",
+        "to": "dra-08"
+      },
+      {
+        "from": "dra-07",
+        "to": "fal-03"
+      },
+      {
+        "from": "dra-08",
+        "to": "rev-12"
+      },
+      {
+        "from": "dra-08",
+        "to": "sue-06"
+      },
+      {
+        "from": "com-12",
+        "to": "dra-09"
+      },
+      {
+        "from": "dra-09",
+        "to": "dra-11"
+      },
+      {
+        "from": "dra-10",
+        "to": "nin-09"
+      },
+      {
+        "from": "cam-04",
+        "to": "dra-10"
+      },
+      {
+        "from": "com-11",
+        "to": "dra-10"
+      },
+      {
+        "from": "dra-12",
+        "to": "nin-11"
+      },
+      {
+        "from": "dra-12",
+        "to": "nin-07"
+      },
+      {
+        "from": "cam-05",
+        "to": "dra-13"
+      },
+      {
+        "from": "com-08",
+        "to": "dra-13"
+      },
+      {
+        "from": "com-11",
+        "to": "dra-13"
+      },
+      {
+        "from": "fal-01",
+        "to": "nin-05"
+      },
+      {
+        "from": "fal-01",
+        "to": "sue-06"
+      },
+      {
+        "from": "dra-01",
+        "to": "fal-01"
+      },
+      {
+        "from": "fal-02",
+        "to": "fal-09"
+      },
+      {
+        "from": "fal-02",
+        "to": "fal-03"
+      },
+      {
+        "from": "dra-07",
+        "to": "fal-02"
+      },
+      {
+        "from": "fal-03",
+        "to": "sue-03"
+      },
+      {
+        "from": "fal-03",
+        "to": "rev-09"
+      },
+      {
+        "from": "fal-04",
+        "to": "nin-11"
+      },
+      {
+        "from": "fal-03",
+        "to": "fal-04"
+      },
+      {
+        "from": "fal-04",
+        "to": "sue-02"
+      },
+      {
+        "from": "fal-05",
+        "to": "rev-04"
+      },
+      {
+        "from": "com-04",
+        "to": "fal-05"
+      },
+      {
+        "from": "ang-03",
+        "to": "fal-06"
+      },
+      {
+        "from": "fal-06",
+        "to": "nin-05"
+      },
+      {
+        "from": "dra-07",
+        "to": "fal-07"
+      },
+      {
+        "from": "com-12",
+        "to": "fal-07"
+      },
+      {
+        "from": "ang-07",
+        "to": "fal-07"
+      },
+      {
+        "from": "fal-08",
+        "to": "sue-08"
+      },
+      {
+        "from": "fal-08",
+        "to": "nin-10"
+      },
+      {
+        "from": "com-08",
+        "to": "fal-08"
+      },
+      {
+        "from": "fal-09",
+        "to": "sue-09"
+      },
+      {
+        "from": "fal-10",
+        "to": "nin-07"
+      },
+      {
+        "from": "fal-10",
+        "to": "sue-01"
+      },
+      {
+        "from": "fal-11",
+        "to": "sue-03"
+      },
+      {
+        "from": "fal-11",
+        "to": "sue-08"
+      },
+      {
+        "from": "fal-03",
+        "to": "fal-11"
+      },
+      {
+        "from": "fal-03",
+        "to": "nin-01"
+      },
+      {
+        "from": "nin-01",
+        "to": "rev-04"
+      },
+      {
+        "from": "com-05",
+        "to": "nin-01"
+      },
+      {
+        "from": "nin-02",
+        "to": "rev-08"
+      },
+      {
+        "from": "cam-05",
+        "to": "nin-02"
+      },
+      {
+        "from": "com-08",
+        "to": "nin-02"
+      },
+      {
+        "from": "dra-03",
+        "to": "nin-03"
+      },
+      {
+        "from": "nin-03",
+        "to": "sue-12"
+      },
+      {
+        "from": "nin-04",
+        "to": "sue-10"
+      },
+      {
+        "from": "nin-04",
+        "to": "rev-03"
+      },
+      {
+        "from": "dra-01",
+        "to": "nin-05"
+      },
+      {
+        "from": "fal-05",
+        "to": "nin-06"
+      },
+      {
+        "from": "com-08",
+        "to": "nin-06"
+      },
+      {
+        "from": "nin-07",
+        "to": "rev-06"
+      },
+      {
+        "from": "com-12",
+        "to": "nin-07"
+      },
+      {
+        "from": "fal-10",
+        "to": "nin-08"
+      },
+      {
+        "from": "nin-08",
+        "to": "sue-05"
+      },
+      {
+        "from": "ang-09",
+        "to": "nin-08"
+      },
+      {
+        "from": "nin-09",
+        "to": "sue-12"
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-06"
+      },
+      {
+        "from": "nin-10",
+        "to": "sue-03"
+      },
+      {
+        "from": "nin-10",
+        "to": "rev-10"
+      },
+      {
+        "from": "nin-11",
+        "to": "sue-12"
+      },
+      {
+        "from": "ang-03",
+        "to": "nin-11"
+      },
+      {
+        "from": "com-12",
+        "to": "nin-12"
+      },
+      {
+        "from": "dra-07",
+        "to": "nin-12"
+      },
+      {
+        "from": "nin-11",
+        "to": "rev-01"
+      },
+      {
+        "from": "ang-07",
+        "to": "rev-01"
+      },
+      {
+        "from": "rev-02",
+        "to": "sue-03"
+      },
+      {
+        "from": "dra-11",
+        "to": "rev-02"
+      },
+      {
+        "from": "com-02",
+        "to": "rev-02"
+      },
+      {
+        "from": "rev-03",
+        "to": "rev-11"
+      },
+      {
+        "from": "fal-07",
+        "to": "rev-05"
+      },
+      {
+        "from": "fal-01",
+        "to": "rev-05"
+      },
+      {
+        "from": "com-04",
+        "to": "rev-05"
+      },
+      {
+        "from": "rev-06",
+        "to": "rev-08"
+      },
+      {
+        "from": "com-05",
+        "to": "rev-07"
+      },
+      {
+        "from": "dra-03",
+        "to": "rev-07"
+      },
+      {
+        "from": "rev-07",
+        "to": "rev-09"
+      },
+      {
+        "from": "nin-11",
+        "to": "rev-08"
+      },
+      {
+        "from": "rev-09",
+        "to": "rev-11"
+      },
+      {
+        "from": "dra-03",
+        "to": "rev-10"
+      },
+      {
+        "from": "rev-10",
+        "to": "sue-12"
+      },
+      {
+        "from": "com-03",
+        "to": "rev-12"
+      },
+      {
+        "from": "dra-03",
+        "to": "rev-12"
+      },
+      {
+        "from": "nin-07",
+        "to": "sue-01"
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-01"
+      },
+      {
+        "from": "ang-03",
+        "to": "sue-02"
+      },
+      {
+        "from": "com-12",
+        "to": "sue-02"
+      },
+      {
+        "from": "ang-07",
+        "to": "sue-04"
+      },
+      {
+        "from": "dra-01",
+        "to": "sue-04"
+      },
+      {
+        "from": "com-04",
+        "to": "sue-04"
+      },
+      {
+        "from": "com-12",
+        "to": "sue-05"
+      },
+      {
+        "from": "rev-06",
+        "to": "sue-05"
+      },
+      {
+        "from": "dra-07",
+        "to": "sue-06"
+      },
+      {
+        "from": "fal-03",
+        "to": "sue-06"
+      },
+      {
+        "from": "com-05",
+        "to": "sue-07"
+      },
+      {
+        "from": "nin-09",
+        "to": "sue-07"
+      },
+      {
+        "from": "nin-05",
+        "to": "sue-09"
+      },
+      {
+        "from": "ang-05",
+        "to": "sue-09"
+      },
+      {
+        "from": "com-12",
+        "to": "sue-10"
+      },
+      {
+        "from": "ang-03",
+        "to": "sue-10"
+      },
+      {
+        "from": "com-03",
+        "to": "sue-11"
+      },
+      {
+        "from": "dra-03",
+        "to": "sue-11"
+      },
+      {
+        "from": "dra-07",
+        "to": "sue-12"
+      }
+    ],
+    "uniones_conservadas": 0.45475,
+    "modularidad": 0.45921,
+    "ari_medio": 0.11575,
+    "ari_sorteos": [0.15407, 0.07161],
+    "nodos": [
+      {
+        "id": "ang-01",
+        "titulo": "Como un Perro Enloquecido",
+        "x": -1.07903,
+        "y": -8.69647,
+        "grupo": 6,
+        "sorteo_1": 2,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.01
+      },
+      {
+        "id": "ang-02",
+        "titulo": "Selva Negra",
+        "x": -10.5391,
+        "y": 7.68908,
+        "grupo": 8,
+        "sorteo_1": 1,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "ang-03",
+        "titulo": "Hundido en un Rincón",
+        "x": 5.23896,
+        "y": 1.14759,
+        "grupo": 1,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.065
+      },
+      {
+        "id": "ang-04",
+        "titulo": "El Reloj Cucú",
+        "x": 2.02737,
+        "y": -8.85387,
+        "grupo": 3,
+        "sorteo_1": 4,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "ang-05",
+        "titulo": "Mis Ojos",
+        "x": -4.23294,
+        "y": -3.31672,
+        "grupo": 6,
+        "sorteo_1": 5,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.45
+      },
+      {
+        "id": "ang-06",
+        "titulo": "Ana",
+        "x": -0.57749,
+        "y": 4.78606,
+        "grupo": 1,
+        "sorteo_1": 6,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "ang-07",
+        "titulo": "Siembra el Amor",
+        "x": -4.14784,
+        "y": 4.40342,
+        "grupo": 7,
+        "sorteo_1": 6,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0.025
+      },
+      {
+        "id": "ang-08",
+        "titulo": "Cuando los Ángeles Lloran",
+        "x": -5.47688,
+        "y": 7.30932,
+        "grupo": 8,
+        "sorteo_1": 8,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "ang-09",
+        "titulo": "Déjame Entrar",
+        "x": 6.26595,
+        "y": 5.46407,
+        "grupo": 7,
+        "sorteo_1": 1,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.07
+      },
+      {
+        "id": "ang-10",
+        "titulo": "No Ha Parado de Llover",
+        "x": 3.14491,
+        "y": -5.02777,
+        "grupo": 5,
+        "sorteo_1": 2,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0.05
+      },
+      {
+        "id": "ang-11",
+        "titulo": "Antifaz",
+        "x": 5.86985,
+        "y": 9.51478,
+        "grupo": 7,
+        "sorteo_1": 7,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "ang-12",
+        "titulo": "El Borracho",
+        "x": -9.94011,
+        "y": 0.66806,
+        "grupo": 2,
+        "sorteo_1": 4,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "cam-01",
+        "titulo": "Adicto a tu amor",
+        "x": -1.22684,
+        "y": 0.3066,
+        "grupo": 4,
+        "sorteo_1": 5,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "cam-02",
+        "titulo": "La cama incendiada",
+        "x": 6.97177,
+        "y": -8.51798,
+        "grupo": 3,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "cam-03",
+        "titulo": "La prisión",
+        "x": -4.03908,
+        "y": -10.38926,
+        "grupo": 4,
+        "sorteo_1": 2,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "cam-04",
+        "titulo": "Ironía",
+        "x": -7.77889,
+        "y": 1.03437,
+        "grupo": 7,
+        "sorteo_1": 6,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.075
+      },
+      {
+        "id": "cam-05",
+        "titulo": "Peligrosa",
+        "x": 0.55852,
+        "y": -1.37278,
+        "grupo": 6,
+        "sorteo_1": 1,
+        "sorteo_2": 8,
+        "entre_las_cinco": 0.13
+      },
+      {
+        "id": "cam-06",
+        "titulo": "Mi verdad (feat. Shakira)",
+        "x": -10.61398,
+        "y": -4.68814,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "cam-07",
+        "titulo": "Suavecito",
+        "x": -8.79438,
+        "y": 2.19532,
+        "grupo": 2,
+        "sorteo_1": 2,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "cam-08",
+        "titulo": "La telaraña",
+        "x": 4.54459,
+        "y": -0.63371,
+        "grupo": 4,
+        "sorteo_1": 5,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "cam-09",
+        "titulo": "Electrizado",
+        "x": 0.29382,
+        "y": -6.97562,
+        "grupo": 6,
+        "sorteo_1": 2,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "cam-10",
+        "titulo": "Somos más americanos",
+        "x": -3.29669,
+        "y": -14.67318,
+        "grupo": 4,
+        "sorteo_1": 1,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "com-01",
+        "titulo": "Manda una Señal",
+        "x": 6.28731,
+        "y": -0.7297,
+        "grupo": 5,
+        "sorteo_1": 1,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0.075
+      },
+      {
+        "id": "com-02",
+        "titulo": "Labios Compartidos",
+        "x": -2.66647,
+        "y": -7.7063,
+        "grupo": 6,
+        "sorteo_1": 2,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.03
+      },
+      {
+        "id": "com-03",
+        "titulo": "Ojalá Pudiera Borrarte",
+        "x": 2.17471,
+        "y": 0.86092,
+        "grupo": 5,
+        "sorteo_1": 1,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0.145
+      },
+      {
+        "id": "com-04",
+        "titulo": "Arráncame el Corazón",
+        "x": -1.65647,
+        "y": -6.56162,
+        "grupo": 4,
+        "sorteo_1": 2,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.405
+      },
+      {
+        "id": "com-05",
+        "titulo": "Tengo Muchas Alas",
+        "x": 1.30759,
+        "y": 0.44066,
+        "grupo": 5,
+        "sorteo_1": 4,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.13
+      },
+      {
+        "id": "com-06",
+        "titulo": "Dime Luna",
+        "x": 2.2566,
+        "y": -11.22398,
+        "grupo": 3,
+        "sorteo_1": 2,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "com-07",
+        "titulo": "Bendita Tu Luz",
+        "x": -9.00859,
+        "y": 9.92575,
+        "grupo": 8,
+        "sorteo_1": 8,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "com-08",
+        "titulo": "Tu Me Salvaste",
+        "x": -0.76809,
+        "y": -10.93828,
+        "grupo": 4,
+        "sorteo_1": 5,
+        "sorteo_2": 8,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "com-09",
+        "titulo": "Combatiente",
+        "x": 7.85705,
+        "y": 8.58132,
+        "grupo": 1,
+        "sorteo_1": 7,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "com-10",
+        "titulo": "El Rey Tiburón",
+        "x": -2.63176,
+        "y": 10.72889,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "com-11",
+        "titulo": "Somos Mar y Arena",
+        "x": -4.01004,
+        "y": -9.18624,
+        "grupo": 4,
+        "sorteo_1": 1,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.03
+      },
+      {
+        "id": "com-12",
+        "titulo": "Relax",
+        "x": 2.26374,
+        "y": 4.10617,
+        "grupo": 1,
+        "sorteo_1": 3,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.16
+      },
+      {
+        "id": "dra-01",
+        "titulo": "Lluvía al Corazón",
+        "x": -1.50805,
+        "y": -0.99155,
+        "grupo": 7,
+        "sorteo_1": 6,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0.07
+      },
+      {
+        "id": "dra-02",
+        "titulo": "Amor Clandestino",
+        "x": -3.30009,
+        "y": -5.37396,
+        "grupo": 5,
+        "sorteo_1": 1,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0.015
+      },
+      {
+        "id": "dra-03",
+        "titulo": "Mi Reina del dolor",
+        "x": -5.31215,
+        "y": -8.84632,
+        "grupo": 4,
+        "sorteo_1": 2,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.055
+      },
+      {
+        "id": "dra-04",
+        "titulo": "El Espejo",
+        "x": 0.49199,
+        "y": -4.62318,
+        "grupo": 6,
+        "sorteo_1": 5,
+        "sorteo_2": 9,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "dra-05",
+        "titulo": "Sor María",
+        "x": -4.17773,
+        "y": -7.33219,
+        "grupo": 6,
+        "sorteo_1": 5,
+        "sorteo_2": 9,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "dra-06",
+        "titulo": "Vuela Libre Paloma",
+        "x": -8.11102,
+        "y": 5.76403,
+        "grupo": 8,
+        "sorteo_1": 8,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0.235
+      },
+      {
+        "id": "dra-07",
+        "titulo": "No Te Rindas",
+        "x": -3.451,
+        "y": 2.93417,
+        "grupo": 7,
+        "sorteo_1": 6,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0.39
+      },
+      {
+        "id": "dra-08",
+        "titulo": "Latinoamérica",
+        "x": 3.3256,
+        "y": 2.76535,
+        "grupo": 7,
+        "sorteo_1": 6,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "dra-09",
+        "titulo": "El Dragon",
+        "x": -6.6285,
+        "y": -6.09506,
+        "grupo": 4,
+        "sorteo_1": 2,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "dra-10",
+        "titulo": "El Verdadero Amor Perdóna",
+        "x": -12.60003,
+        "y": -1.56256,
+        "grupo": 2,
+        "sorteo_1": 1,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "dra-11",
+        "titulo": "Envenename",
+        "x": -1.3292,
+        "y": -2.61448,
+        "grupo": 4,
+        "sorteo_1": 5,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0.015
+      },
+      {
+        "id": "dra-12",
+        "titulo": "Mi Corazón No Sabe Olvídar",
+        "x": -3.28908,
+        "y": 5.74006,
+        "grupo": 8,
+        "sorteo_1": 1,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "dra-13",
+        "titulo": "Contra Todo",
+        "x": -0.92927,
+        "y": -4.81002,
+        "grupo": 4,
+        "sorteo_1": 5,
+        "sorteo_2": 8,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-01",
+        "titulo": "Gitana",
+        "x": -2.96061,
+        "y": 3.5851,
+        "grupo": 1,
+        "sorteo_1": 4,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-02",
+        "titulo": "Refrigerador",
+        "x": 0.23842,
+        "y": 7.70874,
+        "grupo": 1,
+        "sorteo_1": 3,
+        "sorteo_2": 9,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-03",
+        "titulo": "Rayando el Sol",
+        "x": -1.70104,
+        "y": 3.10307,
+        "grupo": 1,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.095
+      },
+      {
+        "id": "fal-04",
+        "titulo": "Buscándola",
+        "x": -3.78043,
+        "y": 1.37104,
+        "grupo": 1,
+        "sorteo_1": 7,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "fal-05",
+        "titulo": "Soledad",
+        "x": 7.34504,
+        "y": -6.56784,
+        "grupo": 3,
+        "sorteo_1": 2,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-06",
+        "titulo": "Falta Amor",
+        "x": 5.77949,
+        "y": -3.7315,
+        "grupo": 1,
+        "sorteo_1": 2,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-07",
+        "titulo": "Estoy Agotado",
+        "x": 8.12982,
+        "y": 2.14847,
+        "grupo": 1,
+        "sorteo_1": 6,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-08",
+        "titulo": "Perdido en un Barco",
+        "x": -6.44757,
+        "y": -9.87153,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "fal-09",
+        "titulo": "La Puerta Azul",
+        "x": 4.30535,
+        "y": 4.75297,
+        "grupo": 1,
+        "sorteo_1": 7,
+        "sorteo_2": 9,
+        "entre_las_cinco": 0.02
+      },
+      {
+        "id": "fal-10",
+        "titulo": "Maneo",
+        "x": -11.65791,
+        "y": 1.22362,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "fal-11",
+        "titulo": "No Me Mires Así",
+        "x": -9.03514,
+        "y": -1.26454,
+        "grupo": 8,
+        "sorteo_1": 5,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "nin-01",
+        "titulo": "De Pies a Cabeza",
+        "x": 7.48692,
+        "y": 0.88609,
+        "grupo": 5,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "nin-02",
+        "titulo": "Oye Mi Amor",
+        "x": 7.40289,
+        "y": -0.481,
+        "grupo": 3,
+        "sorteo_1": 1,
+        "sorteo_2": 8,
+        "entre_las_cinco": 0.075
+      },
+      {
+        "id": "nin-03",
+        "titulo": "Cachito",
+        "x": 1.82955,
+        "y": -2.96285,
+        "grupo": 4,
+        "sorteo_1": 5,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.01
+      },
+      {
+        "id": "nin-04",
+        "titulo": "Vivir Sin Aire",
+        "x": 4.79156,
+        "y": 6.47099,
+        "grupo": 1,
+        "sorteo_1": 7,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0.04
+      },
+      {
+        "id": "nin-05",
+        "titulo": "¿Dónde Jugarán los Niños?",
+        "x": -1.62176,
+        "y": 6.70495,
+        "grupo": 1,
+        "sorteo_1": 5,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "nin-06",
+        "titulo": "El Desierto",
+        "x": 4.70362,
+        "y": -8.96441,
+        "grupo": 3,
+        "sorteo_1": 2,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0.005
+      },
+      {
+        "id": "nin-07",
+        "titulo": "La Chula",
+        "x": -6.2548,
+        "y": 3.8738,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.02
+      },
+      {
+        "id": "nin-08",
+        "titulo": "Como Te Deseo",
+        "x": 9.2063,
+        "y": 4.01427,
+        "grupo": 5,
+        "sorteo_1": 3,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0.015
+      },
+      {
+        "id": "nin-09",
+        "titulo": "Te Lloré un Río",
+        "x": -8.18524,
+        "y": -1.13693,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.185
+      },
+      {
+        "id": "nin-10",
+        "titulo": "Cómo Díablos",
+        "x": -4.37186,
+        "y": -2.34156,
+        "grupo": 2,
+        "sorteo_1": 4,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0.275
+      },
+      {
+        "id": "nin-11",
+        "titulo": "Huele a Tristeza",
+        "x": 1.17088,
+        "y": 2.36421,
+        "grupo": 3,
+        "sorteo_1": 1,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0.18
+      },
+      {
+        "id": "nin-12",
+        "titulo": "Me Vale",
+        "x": 9.22352,
+        "y": 5.43797,
+        "grupo": 3,
+        "sorteo_1": 1,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "rev-01",
+        "titulo": "Justicia, Tierra y Libertad",
+        "x": 11.83441,
+        "y": 0.71378,
+        "grupo": 5,
+        "sorteo_1": 3,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "rev-02",
+        "titulo": "Ay, Doctor",
+        "x": 2.83649,
+        "y": -6.56474,
+        "grupo": 1,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "rev-03",
+        "titulo": "Fe",
+        "x": 6.28152,
+        "y": 3.07278,
+        "grupo": 5,
+        "sorteo_1": 6,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "rev-04",
+        "titulo": "Sábanas Frías",
+        "x": 4.20833,
+        "y": -8.22496,
+        "grupo": 3,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.05
+      },
+      {
+        "id": "rev-05",
+        "titulo": "Pobre Juan",
+        "x": 1.58334,
+        "y": -12.89829,
+        "grupo": 6,
+        "sorteo_1": 2,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "rev-06",
+        "titulo": "¿Por Qué Te Vas?",
+        "x": 3.97548,
+        "y": -3.67801,
+        "grupo": 3,
+        "sorteo_1": 1,
+        "sorteo_2": 8,
+        "entre_las_cinco": 0.385
+      },
+      {
+        "id": "rev-07",
+        "titulo": "Mariposa Traicionera",
+        "x": -4.45755,
+        "y": -4.48325,
+        "grupo": 7,
+        "sorteo_1": 7,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.03
+      },
+      {
+        "id": "rev-08",
+        "titulo": "Sin Tu Cariño",
+        "x": 3.88128,
+        "y": -2.81872,
+        "grupo": 3,
+        "sorteo_1": 1,
+        "sorteo_2": 8,
+        "entre_las_cinco": 0.21
+      },
+      {
+        "id": "rev-09",
+        "titulo": "Eres Mi Religión",
+        "x": -4.68031,
+        "y": 8.41922,
+        "grupo": 8,
+        "sorteo_1": 8,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0.17
+      },
+      {
+        "id": "rev-10",
+        "titulo": "No Voy a Ser Tu Esclavo",
+        "x": -5.95782,
+        "y": -3.34149,
+        "grupo": 6,
+        "sorteo_1": 2,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0.01
+      },
+      {
+        "id": "rev-11",
+        "titulo": "Ángel de Amor",
+        "x": -7.52658,
+        "y": 10.15705,
+        "grupo": 8,
+        "sorteo_1": 8,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0.015
+      },
+      {
+        "id": "rev-12",
+        "titulo": "Nada Que Perder",
+        "x": 7.05677,
+        "y": -2.86287,
+        "grupo": 3,
+        "sorteo_1": 6,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "sue-01",
+        "titulo": "Hechicera",
+        "x": -8.55049,
+        "y": -4.74643,
+        "grupo": 6,
+        "sorteo_1": 5,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "sue-02",
+        "titulo": "Un Lobo por Tu Amor",
+        "x": 4.25033,
+        "y": 8.30429,
+        "grupo": 5,
+        "sorteo_1": 3,
+        "sorteo_2": 7,
+        "entre_las_cinco": 0.01
+      },
+      {
+        "id": "sue-03",
+        "titulo": "Cómo Dueles en los Labios",
+        "x": -0.51289,
+        "y": -1.89697,
+        "grupo": 1,
+        "sorteo_1": 4,
+        "sorteo_2": 4,
+        "entre_las_cinco": 0.17
+      },
+      {
+        "id": "sue-04",
+        "titulo": "Chamán",
+        "x": -11.95707,
+        "y": 3.34746,
+        "grupo": 8,
+        "sorteo_1": 3,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "sue-05",
+        "titulo": "Tú Tienes Lo Que Quiero",
+        "x": 3.68244,
+        "y": 1.41799,
+        "grupo": 7,
+        "sorteo_1": 1,
+        "sorteo_2": 5,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "sue-06",
+        "titulo": "Clavado en un Bar",
+        "x": -6.03232,
+        "y": 1.16069,
+        "grupo": 2,
+        "sorteo_1": 4,
+        "sorteo_2": 3,
+        "entre_las_cinco": 0.04
+      },
+      {
+        "id": "sue-07",
+        "titulo": "Róbame el Alma",
+        "x": -6.1407,
+        "y": 5.76983,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0.025
+      },
+      {
+        "id": "sue-08",
+        "titulo": "En el Muelle de San Blás",
+        "x": -6.8331,
+        "y": -8.15649,
+        "grupo": 2,
+        "sorteo_1": 3,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.01
+      },
+      {
+        "id": "sue-09",
+        "titulo": "La Sirena",
+        "x": 1.14034,
+        "y": 9.36577,
+        "grupo": 1,
+        "sorteo_1": 7,
+        "sorteo_2": 9,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "sue-10",
+        "titulo": "Me Voy a Convertir en un Ave",
+        "x": 7.31656,
+        "y": 4.58766,
+        "grupo": 1,
+        "sorteo_1": 5,
+        "sorteo_2": 6,
+        "entre_las_cinco": 0
+      },
+      {
+        "id": "sue-11",
+        "titulo": "Cómo Te Extraño Corazón",
+        "x": -0.40178,
+        "y": 2.54165,
+        "grupo": 5,
+        "sorteo_1": 1,
+        "sorteo_2": 2,
+        "entre_las_cinco": 0.07
+      },
+      {
+        "id": "sue-12",
+        "titulo": "Ámame Hasta Que Me Muera",
+        "x": 1.19899,
+        "y": 5.86335,
+        "grupo": 7,
+        "sorteo_1": 1,
+        "sorteo_2": 1,
+        "entre_las_cinco": 0.21
+      }
+    ]
+  }
+}

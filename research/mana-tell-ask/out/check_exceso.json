@@ -1,0 +1,110 @@
+{
+ "ang": {
+  "unicas": {
+   "unidades": 116,
+   "pares": 301,
+   "obs": 15,
+   "uniforme": 15.05,
+   "esperado_exacto": 4.62,
+   "N1": {
+    "media": 4.58,
+    "p95": 8,
+    "p": 0.0007
+   },
+   "N2_longitud": {
+    "media": 5.83,
+    "p95": 10,
+    "p": 0.001
+   }
+  },
+  "sin_variantes": {
+   "unidades": 94,
+   "pares": 296,
+   "obs": 10,
+   "uniforme": 14.8,
+   "esperado_exacto": 5.06,
+   "N1": {
+    "media": 4.96,
+    "p95": 9,
+    "p": 0.0253
+   },
+   "N2_longitud": {
+    "media": 6.45,
+    "p95": 10,
+    "p": 0.1116
+   }
+  }
+ },
+ "nin": {
+  "unicas": {
+   "unidades": 95,
+   "pares": 261,
+   "obs": 13,
+   "uniforme": 13.05,
+   "esperado_exacto": 3.65,
+   "N1": {
+    "media": 3.66,
+    "p95": 7,
+    "p": 0.0003
+   },
+   "N2_longitud": {
+    "media": 3.82,
+    "p95": 7,
+    "p": 0.0007
+   }
+  },
+  "sin_variantes": {
+   "unidades": 81,
+   "pares": 230,
+   "obs": 8,
+   "uniforme": 11.5,
+   "esperado_exacto": 3.51,
+   "N1": {
+    "media": 3.51,
+    "p95": 7,
+    "p": 0.0227
+   },
+   "N2_longitud": {
+    "media": 3.23,
+    "p95": 6,
+    "p": 0.012
+   }
+  }
+ },
+ "fal": {
+  "unicas": {
+   "unidades": 76,
+   "pares": 229,
+   "obs": 9,
+   "uniforme": 11.45,
+   "esperado_exacto": 3.62,
+   "N1": {
+    "media": 3.59,
+    "p95": 7,
+    "p": 0.0117
+   },
+   "N2_longitud": {
+    "media": 4.16,
+    "p95": 8,
+    "p": 0.024
+   }
+  },
+  "sin_variantes": {
+   "unidades": 66,
+   "pares": 219,
+   "obs": 4,
+   "uniforme": 10.95,
+   "esperado_exacto": 2.91,
+   "N1": {
+    "media": 2.96,
+    "p95": 6,
+    "p": 0.3396
+   },
+   "N2_longitud": {
+    "media": 2.95,
+    "p95": 6,
+    "p": 0.3379
+   }
+  }
+ }
+}

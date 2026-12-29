@@ -1,0 +1,26 @@
+{
+ "fijado": "2026-12-29T12:44:34-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "artistas": [
+  "Luis Miguel",
+  "Alejandro Sanz",
+  "Ricardo Arjona",
+  "Juanes",
+  "Shakira",
+  "Chayanne",
+  "Cristian Castro",
+  "Reik",
+  "Camila",
+  "Sin Bandera",
+  "La Oreja de Van Gogh",
+  "Alejandro Fernández",
+  "Juan Gabriel",
+  "Marco Antonio Solís",
+  "Franco de Vita",
+  "Ricardo Montaner"
+ ],
+ "canciones_por_artista": 8,
+ "regla": "Misma regla que las 16 bandas de rock (HIPOTESIS.md): las 8 primeras canciones distintas de iTunes con letra en español en LRCLIB.",
+ "pregunta": "¿El retiro del pasado es de Maná o de la balada romantica en español? Se añadio despues de ver que las 16 bandas de rock no lo tienen, y antes de bajar estas letras.",
+ "lectura": "Si el pasado tambien se retira aqui con una fuerza parecida (diferencia con Maná no distinguible de cero y pendiente propia < 0 con p < 0,05), el rasgo es de la balada. Si no, sigue en pie que sea propio de Maná."
+}

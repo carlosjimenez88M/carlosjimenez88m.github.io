@@ -1,0 +1,58 @@
+{
+ "H6": {
+  "que": "pendiente de «pasado» < 0",
+  "n": 42,
+  "est": -0.456,
+  "p": 0.0016,
+  "p_holm": 0.0064
+ },
+ "H7": {
+  "que": "pendiente de «adelante» > 0",
+  "n": 53,
+  "est": 0.338,
+  "p": 0.006,
+  "p_holm": 0.018
+ },
+ "H8": {
+  "que": "pasado: 1995 > discos nuevos",
+  "n": [
+   12,
+   58
+  ],
+  "est": 0.097,
+  "a1995": 0.276,
+  "nuevos": 0.179,
+  "p": 0.09889,
+  "p_holm": 0.09889
+ },
+ "H9": {
+  "que": "eje colectivo: 1995 > discos nuevos",
+  "n": [
+   12,
+   58
+  ],
+  "est": 0.782,
+  "a1995": 0.648,
+  "nuevos": -0.134,
+  "p": 0.0077,
+  "p_holm": 0.018
+ },
+ "H10": {
+  "que": "red de canciones: beta de persona > 0",
+  "n": 58,
+  "est": 0.104,
+  "p": 0.0001,
+  "p_holm": 0.0006
+ },
+ "H11": {
+  "que": "red de canciones: beta de tema > 0",
+  "n": 58,
+  "est": 0.154,
+  "p": 0.0001,
+  "p_holm": 0.0006
+ },
+ "disco_en_la_red": {
+  "beta": 0.032,
+  "p": 0.2078
+ }
+}
