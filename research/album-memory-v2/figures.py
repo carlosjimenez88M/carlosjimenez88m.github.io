@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 import pandas as pd,numpy as np
 from prepare import *
+from analyze import corrected_targets
 DEST=ROOT/'static/img/album-memory-v2';DEST.mkdir(parents=True,exist_ok=True)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'svg.fonttype':'none','axes.spines.top':False,'axes.spines.right':False,'figure.facecolor':'#faf9f6','axes.facecolor':'#faf9f6'})
 COLORS=dict(full='#283f55',recent='#bb6b45',summary='#848a72',tfidf='#448b8b',embedding='#b19238',relational='#755b93',adaptive='#b44662')
@@ -53,7 +54,7 @@ def main():
  rows=read(OUT/'runs.json');points=[]
  for r in rows:
   if r['policy']=='adaptive' and r['threshold']!=3:continue
-  pos=[int(s[1:]) for s in r['question']['target_ids']]
+  pos=[int(s[1:]) for s in corrected_targets(r)]
   if len(pos)>=2:points.append(dict(policy=r['policy'],distance=max(pos)-min(pos),success=r['metrics']['model_verified_supported']))
  d=pd.DataFrame(points);fig,ax=plt.subplots(figsize=(10,5));fig.subplots_adjust(bottom=.23)
  for policy in ['full','tfidf','embedding','relational','adaptive']:
@@ -74,13 +75,13 @@ def economics():
  ax.set_xticks(range(len(choices)),['Full','TF-IDF 800','Embedding 1600','Adaptive relational'])
  ax.set_ylabel('Mean input + output tokens per complete trajectory');ax.set_title('The controller and verifier belong in the bill',loc='left',fontsize=15);ax.legend(frameon=False)
  save(fig,'trajectory-economics')
- old=pd.read_csv(OLD/'policy_means.csv');full=float(old[old.policy=='full'].input_tokens.iloc[0]);summary=float(old[old.policy=='summary'].input_tokens.iloc[0]);upfront=read(OLD/'usage_by_stage.json')['summary']['input_tokens']
+ old=pd.read_csv(OLD/'policy_means.csv');full=float(old[old.policy=='full'].input_tokens.iloc[0]);summary=float(old[old.policy=='summary'].input_tokens.iloc[0]);recall=float(old[old.policy=='summary'].evidence_recall.iloc[0]);upfront=read(OLD/'usage_by_stage.json')['summary']['input_tokens']
  q=np.arange(0,31);cross=upfront/(full-summary)
  fig,ax=plt.subplots(figsize=(10,5));fig.subplots_adjust(bottom=.23)
  ax.plot(q,q*full,label='Full-card answer input',color=COLORS['full']);ax.plot(q,upfront+q*summary,label='Build four summaries + answer input',color=COLORS['summary'])
  ax.axvline(cross,linestyle='--',color='#888');ax.text(cross+.4,2000,f'{cross:.1f} total queries',fontsize=9)
  ax.set(xlabel='Total queries across a balanced four-album workload',ylabel='Cumulative input tokens');ax.set_title('Part I: token break-even does not restore evidence',loc='left',fontsize=15);ax.legend(frameon=False)
- fig.text(.12,.02,'Assumes all four summaries are built first. Excludes common annotation, output tokens, pricing, and evaluation.\nAbout 2.3 queries per album on average; the summary still had only 5.6% designated evidence recall.',fontsize=9)
+ fig.text(.12,.02,f'Assumes all four summaries are built first. Excludes common annotation, output tokens, pricing, and evaluation.\nAbout 2.3 queries per album on average; the summary still had only {recall:.1%} designated evidence recall.',fontsize=9)
  save(fig,'amortization')
 
 if __name__=='__main__':

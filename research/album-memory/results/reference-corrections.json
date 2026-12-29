@@ -1,6 +1,6 @@
 {
   "corrected_on": "2026-12-29",
-  "rule": "A designated ID changes only when the published card fits neither the question nor the written reference answer.",
+  "rule": "A designated ID names the song whose card the written reference describes.",
   "scope": "Applied by analyze.py to evidence_recall and target_availability only. Questions, references, answers and judge scores stay as recorded in runs.json and probes-*.json.",
   "corrections": [
     {
@@ -34,6 +34,39 @@
         "reference": "Describes the second track as expressing gratitude toward death for what it teaches, and embracing life despite mortality.",
         "published_card": "T09 (Mi manera de querer) covers a simple, inclusive love without pretense. It mentions neither death nor gratitude, and it shows no move away from fear or conflict.",
         "corrected_card": "T10 (Muerte) expresses gratitude toward death for its lessons, and finds joy and renewal after confronting mortality."
+      }
+    },
+    {
+      "album": "roach",
+      "probe_kind": "return",
+      "original_target_ids": ["T04", "T11"],
+      "corrected_target_ids": ["T04", "T12"],
+      "evidence": {
+        "reference": "Describes the second track as internal chaos, moral struggle and unstable identity, and gives its position as 12.",
+        "published_card": "T11 (Thrown Away) describes internal chaos, a struggle for control over one's life, pain and a desire to escape. It mentions neither morality nor fate. Of the reference's wording, only the internal chaos is specific to it.",
+        "corrected_card": "T12 (Tightrope) describes a chaotic struggle with morality and identity, a constant struggle between good and evil, an unstable life and an uncertain fate. It is the twelfth card."
+      }
+    },
+    {
+      "album": "roach",
+      "probe_kind": "change",
+      "original_target_ids": ["T06", "T11"],
+      "corrected_target_ids": ["T06", "T12"],
+      "evidence": {
+        "reference": "Describes the second track as internal chaos, moral instability and identity struggles with an unresolved fate, and gives its position as 12.",
+        "published_card": "T11 (Thrown Away) describes internal chaos, a struggle for control over one's life, pain and a desire to escape. It mentions neither morality nor fate. Of the reference's wording, only the internal chaos is specific to it.",
+        "corrected_card": "T12 (Tightrope) describes a chaotic struggle with morality and identity, a constant struggle between good and evil, an unstable life and an uncertain fate. It is the twelfth card."
+      }
+    },
+    {
+      "album": "beatles",
+      "probe_kind": "return",
+      "original_target_ids": ["T02", "T16"],
+      "corrected_target_ids": ["T02", "T17"],
+      "evidence": {
+        "reference": "Describes the second track as repeating expressions of love and longing, with uncertainty about expressing feelings, an unpredictable loved one and hesitation at its center.",
+        "published_card": "T16 (The End) describes a longing for love and stresses its repetition; what it leaves uncertain is whether love is returned. The repetition and the longing in the reference come from this card, and they are what the question asks about.",
+        "corrected_card": "T17 (Her Majesty) describes uncertainty about expressing feelings, a woman whose unpredictable nature complicates them, and intentions that stay unfulfilled. The reference mixes both cards; what it names as the center of the track is here."
       }
     }
   ]

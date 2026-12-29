@@ -64,7 +64,7 @@ from the answer and judge stages.
 - `runs.json`: per-answer outputs, judge ratings, selected IDs, provider usage.
 - `case_means.csv`: repetitions collapsed for each album/question/policy.
 - `album_means.csv`, `policy_means.csv`: descriptive balanced means.
-- `reference-corrections.json`: three corrected target pairs and their evidence.
+- `reference-corrections.json`: six corrected target pairs and their evidence.
   In the three CSV files, `evidence_recall` and `target_availability` use the
   corrected pairs; the `_as_run` columns keep the values recorded in `runs.json`.
 - `usage_by_stage.json`: actual input/output tokens, including preprocessing.
@@ -80,18 +80,24 @@ not exhaust every defensible answer.
 
 ## Reference correction, December 29, 2026
 
-In three of the 12 questions, one designated ID pointed to a different card from
-the one its written reference describes:
+In six of the 12 questions, one designated ID pointed to a different card from
+the one its written reference describes. One rule decides every case: a designated
+ID names the song whose card the written reference describes.
 
 | Album | Question | Published pair | Corrected pair |
 | --- | --- | --- | --- |
 | Californication | counterevidence | T02, T09 | T02, T10 |
+| Infest | return | T04, T11 | T04, T12 |
+| Infest | change | T06, T11 | T06, T12 |
+| Abbey Road | return | T02, T16 | T02, T17 |
 | De todas las flores | return | T04, T10 | T04, T11 |
 | De todas las flores | change | T01, T09 | T01, T10 |
 
-Each reference was checked against the cards. A second model also read the
-shuffled cards blind and matched the three corrected IDs. An ID changes only when
-the published card fits neither the question nor the reference.
+In all six, the published ID is one below the correct one. Each reference was
+checked against the cards. A second model, from another family, read the shuffled
+cards blind with the 32 references of both studies and chose the same six cards.
+The Abbey Road reference is the least clear: it mixes T16 and T17, and the reader
+chose T17 with medium confidence.
 
 `analyze.py` applies the corrected pairs to two metrics. Equal-album means, in
 percent:
@@ -99,15 +105,23 @@ percent:
 | Metric | Full | Recent 3 | Selective 6 | Summary |
 | --- | ---: | ---: | ---: | ---: |
 | Evidence recall, as run | 54.2 | 25.0 | 65.3 | 5.6 |
-| Evidence recall, corrected | 58.3 | 29.2 | 70.8 | 5.6 |
+| Evidence recall, corrected | 54.2 | 16.7 | 63.9 | 12.5 |
 | Target availability, as run | 100.0 | 25.0 | 75.0 | 37.5 |
-| Target availability, corrected | 100.0 | 29.2 | 79.2 | 37.5 |
+| Target availability, corrected | 100.0 | 29.2 | 79.2 | 45.8 |
 
 The questions, references, answers, and judge scores are unchanged. The judge read
-the references with the original IDs, so its scores stay as recorded. Three other
-references mix two cards and keep their published IDs; `protocol-notes.md` reports
-what moving them would do. The order of the four policies is the same in every
-version.
+the references with the original IDs, so its scores stay as recorded. The order of
+the four policies is the same before and after. With the Abbey Road pair left as
+published, corrected recall would be 54.2 / 20.8 / 65.3 / 12.5, and availability
+would not change.
+
+The generator never saw the references, only the questions. In three of the six,
+the question also fits the published card, and answers followed it. Leaving out
+the summary, 27 answers to those three had both cards in view: 18 cited the
+published one and one cited the corrected one (Infest return 5 and 1, Infest
+change 9 and 0, Abbey Road return 4 and 0). There, a lower recall reflects a
+question and a reference that describe different songs, not necessarily a worse
+answer.
 
 ## Offline review without API calls
 
