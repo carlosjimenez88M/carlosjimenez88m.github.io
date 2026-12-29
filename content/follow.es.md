@@ -14,14 +14,14 @@ Recibe los nuevos ensayos sobre música, significado e IA: qué encontró un exp
 
 Como máximo, un correo por ensayo. Sin spam y sin promociones de cursos.
 
-Para ver un ejemplo, lee [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/). Si te suscribes desde esta página, recibirás los envíos en español cuando existan. Puedes darte de baja con el enlace que incluye cada correo. Buttondown gestiona las altas y los envíos.
+Para ver un ejemplo, lee [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/). Todos los ensayos se publican en español y en inglés. Si te suscribes desde esta página, los correos te llegan en español; si los prefieres en inglés, suscríbete desde la <a href="/follow/" hreflang="en">página en inglés</a>. Si ya estabas suscrito en inglés, vuelve a suscribirte aquí con el mismo correo para pasar al español. Puedes darte de baja con el enlace que incluye cada correo. Buttondown gestiona las altas y los envíos.
 
 <form
   action="https://buttondown.com/api/emails/embed-subscribe/carlosjimenez88m"
   method="post"
   class="newsletter-signup-form"
   target="popupwindow"
-  onsubmit="window.open('https://buttondown.com/carlosjimenez88m', 'popupwindow')"
+  onsubmit="window.open('https://buttondown.com/carlosjimenez88m?tag=es', 'popupwindow')"
 >
   <div class="newsletter-form__group">
     <input

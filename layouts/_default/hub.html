@@ -11,7 +11,11 @@
   <section aria-labelledby="hub-essays">
     {{- with where $essays "line" $line }}
     <h2 id="hub-essays" class="section-label">{{ i18n "n_essays" (len .) }}</h2>
-    {{- range . }}{{ partial "essay_row.html" (dict "page" .page) }}{{ end }}
+    {{- range where . "own" true }}{{ partial "essay_row.html" (dict "page" .page) }}{{ end }}
+    {{- with where . "own" false }}
+    <h3 class="section-label pending-label">{{ i18n "pending_translation" }}</h3>
+    {{- range . }}{{ partial "essay_row.html" (dict "page" .page "heading" "h4") }}{{ end }}
+    {{- end }}
     {{- end }}
   </section>
 
@@ -24,6 +28,7 @@
 
   {{- if .Content }}
   <section class="hub-about" aria-labelledby="hub-about" data-pagefind-body>
+  {{ partial "search_scope.html" . }}
     <h2 id="hub-about" class="section-label">{{ i18n "about_line" }}</h2>
     <div class="post-content">{{ partial "anchored_headings.html" .Content }}</div>
   </section>

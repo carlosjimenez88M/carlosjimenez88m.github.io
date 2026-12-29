@@ -62,7 +62,7 @@ h1, h2, h3, h4, h5, h6 { color: var(--primary); font-family: var(--serif); font-
 a { color: inherit; }
 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, #theme-toggle:focus-visible, .top-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-[hidden] { display: none !important; }
+[hidden]:not(.anchor) { display: none !important; }
 .main { max-width: calc(var(--post-width) + 2 * var(--gap)); padding: 48px var(--gap) 72px; }
 .main > * { max-width: var(--main-width); margin-inline: auto; }
 .main > .home { max-width: var(--site-width); }
@@ -104,6 +104,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .pill strong { color: var(--primary); font-weight: 600; }
 .pill kbd { font-family: inherit; }
 button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
+
+.lang-switch.is-pending { border-style: dashed; }
+.hub-page .pending-label { margin-top: 36px; }
+.error-page h2 { font-size: 1.5rem; margin: 36px 0 10px; }
+.error-page p a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Home */
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
@@ -153,7 +158,7 @@ button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
 .essay-card .essay-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--rule-soft); padding-top: 10px; font-family: var(--mono); font-size: .72rem; color: var(--secondary); }
 .secondary-tracks { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; }
 .list-row { padding: 15px 0; border-bottom: 1px solid var(--rule-soft); }
-.list-row h3 { font-size: 1.14rem; line-height: 1.32; }
+.list-row h3, .list-row h4 { font-size: 1.14rem; line-height: 1.32; }
 .list-row > p:last-child:not(.list-meta) { font-size: .87rem; line-height: 1.58; color: var(--secondary); margin-top: 5px; }
 .list-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-bottom: 4px; font-family: var(--mono); font-size: .73rem; color: var(--secondary); }
 .list-meta .line-tag { font-size: .68rem; }
@@ -184,6 +189,7 @@ button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
 .entry-header h2 { font-size: 1.3rem; }
 .entry-content, .entry-footer { color: var(--secondary); }
 .entry-footer { display: flex; flex-wrap: wrap; gap: 2px 14px; font-family: var(--mono); font-size: .73rem; }
+.entry-footer a { position: relative; z-index: 1; }
 .terms-tags a { background: var(--surface); border-radius: var(--radius); font-size: .9rem; }
 
 /* Essay: reading column plus a rail with the contents */

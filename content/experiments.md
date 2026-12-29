@@ -76,9 +76,9 @@ The firmest catalog result is formal: novelty rises in all six representations a
 
 **Question:** Does persistence above an embedding-similarity threshold describe narrative continuity?
 
-**Status:** Exploratory study with a numerical provenance issue under review. The current article withdraws the earlier headline inference and separates an inspection of an existing CSV from a reproduced experiment.
+**Status:** Exploratory study. The numerical provenance issue is resolved: the two sets of means come from two model and threshold configurations. The current article withdraws the earlier headline inference and separates an inspection of an existing CSV from a reproduced experiment.
 
-[Read the revised Attention Windows note](/post/2026-02-10-attention-windows-beatles-floyd/) · [Read the correction log](/research-notes/)
+[Read the revised note: The Threshold Sets the Number](/post/2026-02-10-attention-windows-beatles-floyd/) · [Read the correction log](/research-notes/)
 
 ## How should a prompt change reach production?
 

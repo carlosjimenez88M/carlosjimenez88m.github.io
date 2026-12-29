@@ -2,6 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2025-10-08
 title: MLflow para sistemas de IA generativa
+description: "Una visión general anterior de MLflow para aplicaciones con LLMs: tracing, evaluación y versionado, con fragmentos cortos de código."
 categories: ["LLMOps", "MLOps"]
 tags: ["mlflow", "genai", "llms", "tracing", "evaluation"]
 series:
@@ -128,7 +129,7 @@ MLflow empaqueta:
 
 Cuando cargas el modelo, obtienes exactamente lo que guardaste.
 
-**Extra:** [los webhooks del model registry](https://mlflow.org/docs/latest/ml/webhooks/) para automatizar. Cuando le asignas el alias `production` a una versión, el webhook puede disparar automáticamente tu pipeline de deployment. Sobre MLproject, que es un gestor de contratos, lee [Diseño de artefactos y pipeline en MLOps](/es/post/artifacts-designs/).
+**Extra:** [los webhooks del model registry](https://mlflow.org/docs/latest/ml/webhooks/) para automatizar. Cuando le asignas el alias `production` a una versión, el webhook puede disparar automáticamente tu pipeline de deployment. Sobre MLproject, que es un gestor de contratos, lee [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artifacts-designs/).
 
 ## Cómo empezar
 

@@ -14,7 +14,7 @@ I research music through embeddings and narrative arcs, and study how AI systems
 
 Then read [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/): a smaller final context can conceal many additional model calls, and an automated verifier can accept an unsupported interpretation.
 
-For the musical questions behind this work, read [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/). It starts with 25 years of Queens of the Stone Age, audits what vector metrics actually measure, and tests four local bi-encoders and two rerankers on 210 minimal-pair relational items. Then explore [Narrative Arcs & Embeddings](/narrative-arcs/).
+For the musical questions behind this work, read [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/). It starts with 25 years of Queens of the Stone Age, audits what vector metrics actually measure, and tests four local bi-encoders and two rerankers on 210 minimal-pair relational items. [The Evolution of Songs About Fear](/post/2026-10-11-fear-songs-embeddings/) follows 120 songs from 1980 to 2026. Then explore [Narrative Arcs & Embeddings](/narrative-arcs/).
 
 If you evaluate AI systems, the series [A Statistical Account of Luck](/post/statistical-luck-reference/) asks when a favorable result is evidence of skill, and what that means for [pass@k and agent evaluation](/post/statistical-luck-ai-evaluation/).
 

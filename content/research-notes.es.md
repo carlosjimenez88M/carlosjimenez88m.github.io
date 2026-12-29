@@ -32,7 +32,7 @@ El paquete del estudio contiene el alcance de la lectura de fuentes, las doce fi
 
 ## 27 de septiembre de 2026: ventanas de atención
 
-El [artículo revisado](/es/post/2026-02-10-attention-windows-beatles-floyd/) reemplaza la afirmación del título sobre la carga cognitiva por una pregunta sobre la similitud de embeddings. Retira las afirmaciones de imposibilidad estructural, de falla universal de los embeddings y de efectos en sistemas comerciales de recomendación, que no se probaron.
+El [artículo revisado](/es/post/2026-02-10-attention-windows-beatles-floyd/) (ahora titulado «El umbral pone el número») reemplaza la afirmación del título sobre la carga cognitiva por una pregunta sobre la similitud de embeddings. Retira las afirmaciones de imposibilidad estructural, de falla universal de los embeddings y de efectos en sistemas comerciales de recomendación, que no se probaron.
 
 El artículo anterior reconocía que un borrador previo contenía cifras inventadas y afirmaba que se habían reemplazado. Ese reconocimiento se conserva aquí y en el artículo; esta revisión no reconstruye de forma independiente la historia de ese borrador.
 

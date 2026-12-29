@@ -1,7 +1,7 @@
 {{- /* Static search. Pagefind writes its index to /pagefind/ after the Hugo build
        (see .github/workflows/pages.yml); without it the dialog says so. */ -}}
 {{- $strings := dict
-  "bundle" ("/pagefind/" | relURL) "lang" site.Language.Lang "defaultLang" hugo.Sites.Default.Language.Lang
+  "bundle" ("/pagefind/" | relURL) "lang" site.Language.Lang "otherLang" (index site.Home.Translations 0).Lang
   "loading" (i18n "search_loading") "none" (i18n "search_none") "missing" (i18n "search_missing") }}
 <dialog id="search" class="search-dialog" aria-label="{{ i18n "search" }}">
   <form method="dialog" role="search">

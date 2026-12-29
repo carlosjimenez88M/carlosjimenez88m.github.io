@@ -5,7 +5,7 @@ lastmod: 2026-12-29
 title: "When the Refrain Drops Out: What Embeddings Measure in 25 Years of Queens of the Stone Age"
 description: "Across 88 Queens of the Stone Age lyrics, six text representations track the refrain disappearing, while a symmetric drift score cannot test direction. A 210-item test of flipped roles, order, and condition then separates what four local bi-encoders and two cross-encoder rerankers actually preserve."
 categories: ["Engineering", "Music Analysis"]
-tags: ["embeddings", "RAG", "evaluation", "lyrics", "narrative", "PCA", "rerankers"]
+tags: ["embeddings", "RAG", "evaluation", "lyrics", "narrative", "PCA", "OpenAI", "rerankers"]
 draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
 socialImageAlt: "When the refrain drops out: what embeddings measure in 25 years of Queens of the Stone Age."

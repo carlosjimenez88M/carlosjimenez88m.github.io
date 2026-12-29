@@ -12,7 +12,7 @@
         method="post"
         class="newsletter-form"
         target="popupwindow"
-        onsubmit="window.open('https://buttondown.com/carlosjimenez88m', 'popupwindow')"
+        onsubmit="window.open('https://buttondown.com/carlosjimenez88m?tag={{ site.Language.Lang }}', 'popupwindow')"
       >
         <div class="newsletter-form__group">
           <input
@@ -31,8 +31,8 @@
   </div>
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="{{ i18n "footer_nav_label" }}">
-      <a href="/experiments/">{{ i18n "experiments" }}</a>
-      <a href="/research-notes/">{{ i18n "methods_corrections" }}</a>
+      <a href="{{ partial "page_url.html" "/experiments" }}">{{ i18n "experiments" }}</a>
+      <a href="{{ partial "page_url.html" "/research-notes" }}">{{ i18n "methods_corrections" }}</a>
       <a href="{{ "follow/" | relLangURL }}">{{ i18n "follow" }}</a>
       <a href="/index.xml">RSS (EN)</a>
       <a href="/es/index.xml">RSS (ES)</a>
@@ -48,7 +48,7 @@
 {{ partial "search.html" . }}
 
 {{- if (not site.Params.disableScrollToTop) }}
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+<a href="#top" aria-label="{{ i18n "back_to_top" }}" title="{{ i18n "back_to_top" }} (Alt + G)" class="top-link" id="top-link" accesskey="g">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
         <path d="M12 6H0l6-6z" />
     </svg>

@@ -102,3 +102,41 @@ with `--sync-bodies`; use
 Archive updates preserve id, slug, status, and send time and make no publication
 request. They cannot alter a message already received by a subscriber. The local
 receipt preserves the delivered-body hash separately from the revised archive.
+
+### English and Spanish emails
+
+New releases go out as two emails with complementary audiences. Subscribers
+tagged `es` get the Spanish one; everyone else, including people with no language
+tag, gets the English one. The filter is `subscriber.tags` with `contains` or
+`not_contains` and the tag's id, as described in Buttondown's
+[filter documentation](https://docs.buttondown.com/api-emails-filters). The
+script looks the id up by name and stops if the tag `es` does not exist.
+
+The three essays above were sent to the whole list before the split. Their
+`"audience": "all"` in `releases.json` keeps them from being sent again.
+
+A new release needs its own folder with a manifest such as:
+
+```json
+{"releases": [{
+  "part": 1,
+  "slug": "2027-01-15-example",
+  "subject": "English subject",
+  "blog_at": "2027-01-15T08:00:00-05:00",
+  "newsletter_at": "2027-01-15T09:00:00-05:00",
+  "es": {"subject": "Asunto en español"}
+}]}
+```
+
+Put the bodies beside it in `newsletters/part-1.md` and `newsletters/part-1.es.md`.
+`export_newsletters.py --manifest` writes both from the posts; new inline formulas
+have to be added to its tables first. Each language can set its own
+`canonical_url`, which is required when a post's public URL differs from its file
+name. Then run:
+
+```
+python3 scripts/schedule_luck_newsletters.py --manifest research/<folder>/releases.json --dry-run
+```
+
+The dry run only reads from Buttondown. Without the flag, the same command creates
+and schedules both emails. `--sync-audience` corrects the filter of an unsent one.

@@ -6,7 +6,7 @@ draft: false
 tags: ["mlops", "ci-cd", "docker", "fastapi", "github-actions", "wandb", "mlflow"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Part 2: CI/CD with GitHub Actions, W&B vs MLflow comparison, complete containerization with Docker, and production-ready API architecture with FastAPI."
+description: "Part 2: CI/CD with GitHub Actions, W&B vs MLflow comparison, containerization with Docker, and a FastAPI service, including what it still lacks before production."
 series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-2-en/
@@ -3116,7 +3116,7 @@ A 200 code, valid JSON and a believable number. That's what makes this kind of e
 
 ## Navigation
 
-**[← Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)** | **[Part 3: Production and Best Practices →](/post/anatomia-pipeline-mlops-part-3-en/)**
+**[← Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)** | **[Part 3: Testing, Serving Skew, and Production Readiness →](/post/anatomia-pipeline-mlops-part-3-en/)**
 
 In Part 3 we will cover:
 - Model selection and parameter strategies

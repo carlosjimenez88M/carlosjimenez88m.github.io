@@ -32,8 +32,8 @@
   {{- if $year }}</section>{{ end }}
   {{- with $other }}
   <section class="archive-year-block" aria-labelledby="other-language">
-    <h2 id="other-language">{{ i18n "only_other_language" }}</h2>
-    <p class="track-desc">{{ i18n "only_other_language_note" }}</p>
+    <h2 id="other-language">{{ i18n "pending_translation" }}</h2>
+    <p class="track-desc">{{ i18n "pending_translation_note" }}</p>
     {{- range . }}{{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}{{ end }}
   </section>
   {{- end }}

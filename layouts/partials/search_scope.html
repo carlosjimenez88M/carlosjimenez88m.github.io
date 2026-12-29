@@ -1,0 +1,4 @@
+{{- /* Languages whose search shows this page: its own, and the other one only while
+       the page has no translation. Pagefind reads one filter value per element. */ -}}
+<span hidden data-pagefind-filter="shown_in:{{ .Lang }}"></span>
+{{- if not .IsTranslated }}{{ range site.Home.Translations }}<span hidden data-pagefind-filter="shown_in:{{ .Lang }}"></span>{{ end }}{{ end -}}

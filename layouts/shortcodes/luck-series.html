@@ -1,4 +1,4 @@
-<aside class="reader-guide" aria-label="A Statistical Account of Luck series">
+<aside class="reader-guide" aria-label="{{ i18n "luck_series_title" }}">
   <strong>{{ i18n "luck_series_title" }}</strong>
   <ol>
     {{ $releaseData := transform.Unmarshal (os.ReadFile "research/luck/releases.json") }}

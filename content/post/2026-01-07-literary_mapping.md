@@ -2,7 +2,8 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
-title: "Literary Mapping of Christmas Novels: A Vector Narrative Arc Approach"
+title: "Christmas Novels in Embedding Space: A Map That Tells You Where to Read"
+description: "An exploration of Christmas novels with embeddings, PCA, and t-SNE: the clearest groups are particular books, not themes, and among the five authors with the most fragments, the closest match looks like a publisher's advertising."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
 series:
@@ -12,89 +13,37 @@ series:
 aliases:
   - /tidytuesday/2026-01-07-literary_mapping/
 readerGuide:
-  summary: "How might a vector representation help examine the development of a story? This exploration combines text preparation, semantic projections, and narrative maps to propose readings of Christmas novels."
-  scope: "Exploratory literary analysis. Geometric distance and projected variance need interpretation; they are not direct measurements of emotion or plot."
+  summary: "An embedding map made from 39 Christmas texts, some of them repeated. What you can recognize on it is particular books rather than themes, and the closest match among the five authors with the most fragments looks like publishers' material. It's good for deciding which passages are worth opening."
+  scope: "An exploratory analysis of a small corpus with repeated books, run in January 2026 with a model the Gemini API no longer offers. Distance and projected variance need interpretation; they don't measure emotion or plot."
 ---
 
+Kurt Vonnegut used to say that every story has a shape, and he would draw it, with good and ill fortune on one axis and time on the other. I wanted to see those shapes in a collection of Christmas novels. So I cut the books into 1,867 fragments, turned each one into a vector, and took the five authors with the most fragments to find out where any two of them came closest. First place went to what looks like advertising: a price list for bindings on one side, a list of contributors on the other.
 
+To explain what a price list is doing there I have to build the map from scratch, mishaps included. I use two tools together. A **vector narrative arc** follows a single text from beginning to end through the space of embeddings, and a **literary map** lays all the fragments out on one plane. They promise a finer category than genre, something like *bohemian rock* or *slow psychological horror*, and a way to point at works worth comparing, as with Coldplay and Joe Satriani over "Viva la Vida." What the resemblance means is up to the people who read them or listen to them.
 
+## From Vonnegut's fortune to a position in space
 
-## Post Objective
+In *Palm Sunday* (1981), Vonnegut went back to an old idea of his: every story is unique, but its emotional patterns are recognizable, and they repeat. The "man in a hole" starts out fine, gets into trouble, and climbs out again. In "boy meets girl" everything improves when they meet, sinks when they separate, and picks up again when they reunite. Kafka's stories go "from bad to worse." And "Cinderella," the archetypal story, rises, falls, and then rises even higher.
 
-- Data cleaning and preliminary analysis process
-- Following how a text moves along its length, with a PCA over embeddings
-- Finding which fragments of different authors are most similar, and what that similarity means
+I keep his horizontal axis, **narrative time**, and change the vertical one. Where he had fortune I put a **semantic position** calculated from embeddings, and that position has no idea what fortune is.
 
-
-
-## Intention
-
-Understanding a story's behavior at the level of its variance is a challenge addressed by attentional engineering. Therefore, using lesser-known methods such as the **vector narrative arc** combined with a **literary map** constitutes an interesting route to address increasingly common problems.
-
-The problems this duo solves range from defining more precise categories in user preferences (for example, *bohemian rock* or *slow psychological horror*), understanding their emotional digital footprint, to detecting plagiarism by inspiration—as in the Coldplay vs. Joe Satriani case with the song "Viva la Vida"—where graphs can point to pairs worth comparing. The verdict still belongs to someone who reads or listens to them.
-
-Generally, this technique is not widely discussed or popularized given its hybrid approach, since it entails statistical rigor in verifying the purity of the clusters with which t-SNE maps are constructed in the context of embeddings.
-
-
-
-## The Geometry of Meaning
-
-Meaning can be represented as a physical location in multidimensional space by transforming text fragments into **Embeddings**.
-
-### The Mathematics
-
-If $w$ is our text, the embedding function $f$ transforms it into a vector $v$:
+An embedding turns a piece of text into a point in a high-dimensional space. If $w$ is the text, the function $f$ maps it to a vector $v$:
 
 $$v = f(w) \in \mathbb{R}^d$$
 
-Where $d$ is the model's dimension (in the case of `text-embedding-004`, $d=768$).
-
-Embeddings have algebraic properties. If the model is good, the mathematical operation:
+where $d$ is the model's dimension, 768 for `text-embedding-004`. When the vectors are good, some relationships between words show up as **directions** in that space. The classic example comes from word2vec:
 
 $$\text{Vector}(\text{King}) - \text{Vector}(\text{Man}) + \text{Vector}(\text{Woman}) \approx \text{Vector}(\text{Queen})$$
 
-This is the classic word2vec example: it suggests that some relations (gender, hierarchy) can appear as **directions** in space. It is an approximation, not a law, and I do not test it here.
-
-These meanings have interesting properties such that when using a similarity measure:
-
-### The Formula
-
-Given two text vectors $A$ and $B$, their similarity is:
+It's an approximation, not a law, and I don't test it here. What I do use is the angle. To the model, two texts are alike when their vectors, $A$ and $B$, point the same way, which is what cosine measures:
 
 $$\text{similarity}(A, B) = \cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \sqrt{\sum_{i=1}^{n} B_i^2}}$$
 
-We obtain:
+A **1** means they point in the same direction; as far as the model is concerned, they're semantic twins. A **0** means they're orthogonal, and the model finds no resemblance. A **−1** means they point in opposite directions, which isn't the same as having opposite meanings: antonyms like *hot* and *cold* usually sit close together, because they show up in similar contexts.
 
-- If the result is **1**: They point in the same direction, semantic twins for the model
-- If it's **0**: They are orthogonal (unrelated)
-- If it's **-1**: They point in opposite directions. That is not the same as opposite meanings: antonyms like *hot* and *cold* usually end up close, because they appear in similar contexts
+## From 39 rows to 1,867 fragments
 
-Up to this point, we've mentioned some classic concepts from NLP and LLM theory. From here comes the interesting part: analyzing grammatical influence in a network. Semantic graphs work to transform a series of documentations or texts into fragments that describe edges that can evaluate semantic similarity, resulting in which texts are neighbors. An edge says that two fragments are similar; it does not say that one influenced the other:
-
-$$E_{ij} = \begin{cases} \text{similarity}(V_i, V_j) & \text{if similarity}(V_i, V_j) > \text{threshold} \\ 0 & \text{if similarity}(V_i, V_j) \leq \text{threshold} \end{cases}$$
-
-
-
-## Vonnegut's Theory
-
-Kurt Vonnegut in 1981 proposed a central idea about literary works: although each story is unique, emotional patterns are recognizable (on a Y-axis, which we'll call **semantic position**) and repetitive (on an X-axis, which we'll call **Narrative Time**). Vonnegut drew good and ill fortune on that Y-axis. Here I replace it with a position calculated from embeddings, and that is an important substitution: the calculated axis does not know what fortune is. Some of the patterns he found based on this theory are:
-
-- **"Man in a Hole"**: The protagonist starts well, falls into problems, and then gets out of them
-- **"Boy Meets Girl"**: Starts normal, improves with the romantic encounter, drops with separation, and rises again with reunion
-- **"From Bad to Worse"**: Starts bad and ends worse—as in Kafka's works
-- **"Cinderella"**: Rises, falls, and then rises even higher—the archetypal story
-
-Now, what catches our attention is how this complements the **Narrative Arc** where events are mapped by emotion.
-
-For the above to make sense, let's develop the following exercise based on a **tidytuesday** proposed by the R community.
-
-
-
-## Implementation
-
-### Loading Libraries
-
-Let's start by loading the libraries we'll use for the exercise and predefining some data visualization standards:
+The corpus comes from **TidyTuesday**, the R community's weekly data exercise. These are the libraries and a few visualization defaults:
 
 ```python
 import pandas as pd
@@ -120,11 +69,9 @@ plt.rcParams['font.size'] = 10
 genai.configure(api_key=os.environ['GEMINI_API_KEY'])
 ```
 
-One warning before continuing: I ran this in January 2026. `text-embedding-004` no longer appears among the models Google lists, so to repeat the exercise you will have to change the model, and the numbers will change with it. All the outputs in this post come from the original run.
+I ran this in January 2026, and since then the Gemini API has retired `text-embedding-004`. To repeat the exercise you'll need a different model, and the numbers will change with it. All the outputs in this post come from the original run.
 
-### Data Loading and Feature Engineering
-
-Next, we load the databases, apply feature engineering treatment, minimal data cleaning, and finally concatenation:
+The corpus comes in three tables. While joining them I also work out how old each author was at death, out of a curiosity I test further down:
 
 ```python
 BASE = ('https://raw.githubusercontent.com/rfordatascience/tidytuesday/'
@@ -150,9 +97,7 @@ full_dataset['deathdate'] = full_dataset['deathdate'].astype('Int64')
 full_dataset['author_age_at_death'] = full_dataset['deathdate'] - full_dataset['birthdate']
 ```
 
-### Text Cleaning
-
-Now for the text cleaning part, we applied a function built with regular expressions as follows:
+The cleanup is a function built from regular expressions, and it's very specific to these texts. It strips separators and anything in square brackets, such as illustration tags or transcriber's notes, to give the embeddings cleaner text:
 
 ```python
 def clean_gutenberg_keep_punctuation(text):
@@ -168,7 +113,7 @@ def clean_gutenberg_keep_punctuation(text):
     return text.strip()
 ```
 
-Note that this is very specific to the texts we're dealing with, so when concatenating, this will help prevent noise from being included in the texts, allowing us to work with purer embeddings.
+Then I gather the text into one row per book and author, clean it, and count the words:
 
 ```python
 grp_novel_text = (
@@ -189,9 +134,9 @@ These are the first rows:
 
 ![First 11 rows of the cleaned table, with id, title, author, author's age at death, text and word count: A Christmas Carol has 28,546 words and The Christmas Books of Mr. M.A. Titmarsh has 71,611](/tidytuesday/img1.png)
 
-The table has 39 rows, but not 39 different novels. *Rosemary* and *Angel Unawares* appear twice because they have two authors, and *A Christmas Carol* comes in two different editions. Keep this in mind: it will matter when we look at the map.
+The table has 39 rows, but not 39 different novels, and that's going to matter on the map. *Rosemary* and *Angel Unawares* appear twice because they have two authors, and *A Christmas Carol* comes in two different editions.
 
-The intention of calculating authors' age at death was to look for some correlation between narrative length and age (there is a study by Rablen and Oswald suggesting that Nobel Prize winners live a little longer than nominees):
+The business about age came from a study by Rablen and Oswald, which suggests that Nobel Prize winners live a little longer than nominees. I wanted to see whether, in this collection, an author's longevity showed in the length of their texts:
 
 ```python
 grp_novel_text[['author_age_at_death','word_count']].corr()
@@ -203,19 +148,11 @@ author_age_at_death             1.000000   -0.070052
 word_count                     -0.070052    1.000000
 ```
 
-With a correlation of −0.07 and so few authors, there is no sign of a relationship.
+There's nothing to see: −0.07 over 39 rows, with few authors and some repeated books. I'm leaving it in because it was part of the exercise too.
 
+What's left is turning the text into embeddings, and for that I'll use `models/text-embedding-004`. Models can only read so much at a time, so I split each novel into blocks of up to 3,000 characters, each one starting with the last 100 of the block before. That also lets me follow how a story moves from one block to the next.
 
-
-## Creating Embeddings
-
-Now we have a structured database, to which I intend to add one more step: aggregate or transform the text into embeddings. In this case, I'll work with `models/text-embedding-004`. Since models have a limit on how much text they read at once, I'll split each novel into blocks of 3,000 characters, which also lets me follow how a story moves from one block to the next.
-
-Without falling into romances, I selected this embedding model for the following reasons:
-
-**i) Dimensional Elasticity**: these models are trained so that the first dimensions of the vector concentrate the most useful information, and you can shorten it without losing everything (also known as **"Matryoshka" Embeddings**).
-
-**ii)** Since graphs will be used to search for the idea or text segment that best describes the document cluster, I wanted a model with good results in semantic similarity tasks, such as the ones the **MTEB** benchmark measures.
+I picked this model for two reasons, neither of them romantic. The first is that it's elastic. These are "Matryoshka" embeddings, trained so that the first dimensions of the vector hold the most useful information, and you can shorten it without losing everything. The second is that I was going to be comparing fragments with one another, and I wanted a model that did well on semantic similarity, one of the things the **MTEB** benchmark measures.
 
 ```python
 def get_embedding_safe(text):
@@ -264,11 +201,9 @@ Done! From 39 books we created 1867 analyzable fragments.
 
 ![Table with one row per fragment: title, author, fragment number, text and the first values of its embedding, starting with A Christmas Carol](/tidytuesday/img2.png)
 
-## Finding Optimal Clusters
+## Four groups, so I could read them
 
-Now comes an important part: after having embeddings, comes the search for their meaning. The general idea is to discover what exists in this taxonomy of texts and meanings. Remember that embeddings are concept maps where movement means something, and this is where their geometry makes sense.
-
-Let's have a hypothesis about the Christmas Novel: it spans genres from horror to the religious representation of unity. By fragmenting the text and preserving certain elastic memory within chunks, we could find moments, and each moment could obey a subgenre. Let's see whether the vectors agree:
+Embeddings are concept maps, and moving around in them is supposed to mean something. My hypothesis was that the Christmas novel spans genres, from horror to the religious representation of unity, that every book has its distinct moments, and that each moment might belong to a subgenre. If so, the fragments ought to form groups:
 
 ```python
 matrix = np.vstack(df_chunks['embedding'].values)
@@ -307,11 +242,13 @@ plt.show()
 
 ![Inertia and silhouette for k from 2 to 12, with labels in Spanish: inertia falls without a clear elbow, and silhouette goes from 0.027 at k=2 to a minimum of 0.019 at k=3 and rises to 0.057 at k=12](/img/literary-mapping/clusters-elbow-silhouette.png)
 
-The answer is less tidy than the hypothesis. Inertia falls without a clear elbow, and silhouette never goes above 0.057 on a scale that reaches 1. In other words, **there are no well-separated groups**: the fragments form a continuum. Within that, k=12 scores highest and k=3 lowest, so the data are not asking for 4 clusters either.
+The answer is messier than the hypothesis. None of the partitions I tried, from two groups to twelve, separates the fragments well on average: inertia falls without a clear elbow, and silhouette, which could go as high as 1, never gets past 0.057. The highest score belongs to k=12, right where I stopped trying, and the lowest to k=3. The data weren't asking me for four clusters.
 
-I'll use `k=4` anyway, knowing that it's my choice and not a finding: four groups are few enough to read one by one and see what each one contains. The map comes from a t-SNE, which tries to keep similar fragments close:
+I'll use `k=4` anyway, knowing it's my decision and not a finding, because four groups are few enough to read one at a time and see what each of them contains.
 
-## Literary Cartography with t-SNE
+## The clearest islands are books
+
+The map comes from t-SNE, which tries to keep similar fragments close together:
 
 ```python
 K_OPTIMO = 4  # An editorial choice, not the optimum
@@ -344,7 +281,7 @@ plt.show()
 
 ![t-SNE map of the 1,867 fragments colored by cluster, with labels in Spanish: cluster 3 forms an island with the A Christmas Carol labels, cluster 1 groups Rosemary and Angel Unawares, among others, and clusters 0 and 2 spread over many islands](/img/literary-mapping/tsne-four-clusters.png)
 
-To know what is in each group, I printed three random fragments per cluster:
+To see what was in each group, I printed the beginning of three random fragments per cluster:
 
 ```python
 for k in range(K_OPTIMO):
@@ -376,19 +313,15 @@ for k in range(K_OPTIMO):
 - hould like to have given him something: that's all. the ghost smiled thoughtfully, and waved its hand: saying as it did so, let us see another christm...
 ```
 
-It's tempting to baptize each territory, and I did it the first time: the continent of the supernatural, the valley of tears, the hill of duty, the garden of romance. But three random fragments don't support a name, and the map suggests something more mundane:
+It's tempting to name each territory, and the first time around I did: the continent of the supernatural, the valley of tears, the hill of duty, the garden of romance. But three random fragments aren't enough to justify a name, and the map suggests something more mundane.
 
-- **Cluster 3** is, above all, *A Christmas Carol*. The ghosts are there, but so is the fact that the corpus has the same novel in two editions. A text that appears twice makes its own island.
-- **Cluster 1** includes *Rosemary* and *Angel Unawares*, two books by the same couple of authors that also appear twice each.
-- **Clusters 0 and 2** gather everything else, spread over many small islands.
+Cluster 3 is, above all, *A Christmas Carol*. The ghosts are in there, but so is the fact that the corpus has the same novel in two editions, and a text that appears twice can easily form its own island. Cluster 1 has, among others, *Rosemary* and *Angel Unawares*, two books by the same writing duo that also appear twice each. And look at the first fragment printed for that group: "you mustn't try to hide your feelings from me, dear" is written twice in a row. In the TidyTuesday file, every line of those two books is duplicated, so the repetition is inside the fragments as well, and deleting the extra rows wouldn't be enough to fix it. Clusters 0 and 2 gather nearly everything else, scattered over many small islands.
 
-In other words, what this map separates best is **books and authors**, more than themes. That's reasonable: names, places and an author's style weigh a lot in 3,000 characters. To talk about themes I would have to remove the duplicates, read many more fragments per group and check whether another person gives them the same name.
+What you can recognize on this map, then, is books. That's reasonable, since names, places, and an author's style count for a lot in 3,000 characters. To talk about themes I'd have to remove the duplicates, read many more fragments per group, and check whether another person would give them the same name.
 
-But the question that follows is: how do we follow the movement of each story and, finally, which ones resemble each other?
+## Part of Scrooge's redemption is zero-padding
 
-
-
-## The Behavior of a Story
+And the shape of the stories? To draw it, I project every fragment onto a single direction, the first principal component, and follow two books along it from beginning to end:
 
 ```python
 from sklearn.decomposition import PCA
@@ -424,33 +357,23 @@ plt.grid(True, alpha=0.3)
 plt.show()
 ```
 
-![First principal component along two books, with labels in Spanish: A Christmas Carol oscillates between about -0.28 and -0.14 over 54 fragments, and Mr. Blake's Walking-Stick between about -0.15 and -0.09 over 17](/img/literary-mapping/narrative-arcs.png)
+![First principal component along two books, with the legend in Spanish: A Christmas Carol oscillates between about -0.28 and -0.14 over 54 fragments, and Mr. Blake's Walking-Stick between about -0.15 and -0.09 over 17](/img/literary-mapping/narrative-arcs.png)
 
-I called this image **Narrative Dynamism**: the red line travels a wide range along the book, and the blue one moves in a narrower band. Seen like that, *A Christmas Carol* changes semantic region more than *Mr. Blake's Walking-Stick*.
+I called this picture **narrative dynamism**. The red line, *A Christmas Carol*, covers a wide range over the course of the book; the blue one, *Mr. Blake's Walking-Stick*, stays within a narrower band. And at the end the red line climbs, which would go very nicely with Scrooge's redemption.
 
-Now, what the graph does **not** say, although its Y-axis promises it:
+The explanation is more prosaic. To smooth the curves, each point is averaged with its neighbors, five at a time, and at the edges there aren't enough neighbors. `np.convolve` with `mode='same'` treats those gaps as zeros, and the sum gets divided by five all the same. Since the sums here are negative, the zeros pull up the first two and last two points of each line. If you divide only by the fragments that are really there, the last three points of *A Christmas Carol* land near −0.28, −0.28, and −0.27; the chart, read by eye, shows −0.28, −0.22, and −0.16. Nearly all of the climb is padding.
 
-- **It's not emotion.** The first principal component is the direction in which the 1,867 fragments differ the most. Nobody told it what joy or fear is. It could be tone, era, dialogue versus description, or simply which book it is. To call it emotional state I would have to compare it with fragments annotated by people.
-- **The books don't have the same length.** One has 54 fragments and the other 17, so the red line has more opportunities to move.
-- **The ends are misleading.** `np.convolve` with `mode='same'` fills with zeros what is missing at the edges. As all the values are negative, that pulls the first two and last two points of each line up. The final rise of *A Christmas Carol*, which would fit so well with Scrooge's redemption, is at least partly that artifact.
+The vertical axis promises too much as well. It says "Emotional State," but the first principal component is the direction in which the 1,867 fragments differ the most, and nobody told it what joy or fear is. It could be tone, period, dialogue as opposed to description, or simply which book we're in. Out of 768 directions I keep one, which is convenient for drawing but leaves out most of what the model represents. The comparison is lopsided, too: one book has 54 fragments and the other 17, so the red line gets more chances to move.
 
-Therefore, this method doesn't determine what's worth reading or which book is boring. It does help to locate passages where the text changes, and to go and read them.
+I couldn't use this curve to tell you what's worth reading or which book is boring. It helps me find the passages where the text changes, so I can go and read them.
 
-> **Important note**: with `n_components=1` I keep a single direction out of 768. It's convenient for drawing, but it leaves out most of what the model represents.
+## The closest pair looks like advertising
 
+Cosine lets you weave a network, with a node for every fragment and an edge between any two that pass a threshold:
 
+$$E_{ij} = \begin{cases} \text{similarity}(V_i, V_j) & \text{if similarity}(V_i, V_j) > \text{threshold} \\ 0 & \text{if similarity}(V_i, V_j) \leq \text{threshold} \end{cases}$$
 
-## Graph-Based Inspiration
-
-The previous steps leave us with two things: a map that separates books and authors better than themes, and a line per book that marks where the text changes, without saying what changes. What's missing is to compare the books with each other.
-
-For that, I look for the pairs of fragments whose vectors are closest between two authors. The embedding doesn't count shared words, but closeness doesn't say why two fragments are alike either: it may be an idea, a style or, as we'll see, a price catalog. The steps are:
-
-1. Choosing the five authors with the most fragments
-2. Comparing all the fragments of each pair of authors
-3. Keeping the most similar pair of fragments for each pair of authors
-
-With this, we can find places where two authors get close and decide whether it's worth reading them together. It doesn't prove influence: for that you need dates, letters, readings. And there will always be a most similar pair, even among authors who never read each other.
+I use a simpler version here. I take the five authors with the most fragments and join each pair through the two passages whose vectors are closest. The embedding doesn't count shared words, so closeness can come from an idea, from a style, or, in this case, from a price catalog. And there will always be a closest pair, even between authors who never read each other.
 
 ```python
 import networkx as nx
@@ -535,148 +458,74 @@ Analyzing connections between: ['McIntosh, Maria J. (Maria Jane)', 'Thackeray, W
 
 ![Graph of the ten pairs of authors joined by their most similar fragments, with similarities between 0.75 (Thackeray and Finley) and 0.81 (McIntosh and Hale)](/img/literary-mapping/author-connections.png)
 
-## Evidence of Similarity (Real Texts)
-
 These are the ten pairs, with the first 100 characters of each fragment:
 
-### 🔗 McIntosh, Maria J. ↔ Thackeray, William Makepeace
-**Similarity: 0.7623**
+```
+ McIntosh, Maria J. (Maria Jane) <--> Thackeray, William Makepeace (Similarity: 0.7623)
+    McIntosh, Maria J. (Maria Jane): d have done had her fingers trembled less. can you sing? elevated above all apprehension by the indi...
+    Thackeray, William Makepeace: , struck me with a terror which i cannot describe, and impressed me with the fact of the vast progre...
 
-- **McIntosh**: "d have done had her fingers trembled less. can you sing? elevated above all apprehension by the indi..."
-- **Thackeray**: ", struck me with a terror which i cannot describe, and impressed me with the fact of the vast progre..."
+ McIntosh, Maria J. (Maria Jane) <--> Finley, Martha (Similarity: 0.7740)
+    McIntosh, Maria J. (Maria Jane): e interrupted, for all were busy in preparing for this important day. miss donaldson was superintend...
+    Finley, Martha: tiful. i'm sure everybody thinks so. don't they, papa? as far as my knowledge goes, he answered, smi...
 
-### 🔗 McIntosh, Maria J. ↔ Finley, Martha
-**Similarity: 0.7740**
+ McIntosh, Maria J. (Maria Jane) <--> Allen, James Lane (Similarity: 0.7815)
+    McIntosh, Maria J. (Maria Jane): could have been so rigid in his observance of a soldier's duty, yet so inexpressibly tender as a man...
+    Allen, James Lane: , it slipped from his hand and there was a loud clangor. she stepped quickly out upon the stone befo...
 
-- **McIntosh**: "e interrupted, for all were busy in preparing for this important day. miss donaldson was superintend..."
-- **Finley**: "tiful. i'm sure everybody thinks so. don't they, papa? as far as my knowledge goes, he answered, smi..."
+ McIntosh, Maria J. (Maria Jane) <--> Hale, Edward Everett (Similarity: 0.8113)
+    McIntosh, Maria J. (Maria Jane): th, $3; cloth, gilt leaves, $4; morocco extra, $6. cheaper edition, with portrait and 4 plates. im. ...
+    Hale, Edward Everett: by mrs. harriet beecher stowe, mrs. a. d. t. whitney, miss lucretia hale, rev. e. e. hale, f. b. per...
 
-### 🔗 McIntosh, Maria J. ↔ Allen, James Lane
-**Similarity: 0.7815**
+ Thackeray, William Makepeace <--> Finley, Martha (Similarity: 0.7520)
+    Thackeray, William Makepeace:  davison! who is it? cried out miss raby, starting and turning as white as a sheet. i told her it wa...
+    Finley, Martha: ry nice old fellow, returned the little girl with an arch look and smile. so i'll hang mine up. and ...
 
-- **McIntosh**: "could have been so rigid in his observance of a soldier's duty, yet so inexpressibly tender as a man..."
-- **Allen**: ", it slipped from his hand and there was a loud clangor. she stepped quickly out upon the stone befo..."
+ Thackeray, William Makepeace <--> Allen, James Lane (Similarity: 0.7663)
+    Thackeray, William Makepeace: me, and pledge a hand to all young friends, as fits the merry christmas time. on life's wide scene y...
+    Allen, James Lane: will be gratified. i know where i shall be, said the little soul whose earthly ideal was the quietin...
 
-### 🔗 McIntosh, Maria J. ↔ Hale, Edward Everett
-**Similarity: 0.8113** *(The highest!)*
+ Thackeray, William Makepeace <--> Hale, Edward Everett (Similarity: 0.7928)
+    Thackeray, William Makepeace: the christmas books of mr. m. a. titmarsh by william makepeace thackeray contents. christmas stories...
+    Hale, Edward Everett: known to be seen sitting in this place, and the punishment would have been well bestowed. but tom mu...
 
-- **McIntosh**: "th, $3; cloth, gilt leaves, $4; morocco extra, $6. cheaper edition, with portrait and 4 plates. im. ..."
-- **Hale**: "by mrs. harriet beecher stowe, mrs. a. d. t. whitney, miss lucretia hale, rev. e. e. hale, f. b. per..."
+ Finley, Martha <--> Allen, James Lane (Similarity: 0.7778)
+    Finley, Martha: ry nice old fellow, returned the little girl with an arch look and smile. so i'll hang mine up. and ...
+    Allen, James Lane: s, and she disliked santa claus because he resembled the deacon: she held them responsible for resem...
 
-### 🔗 Thackeray, William Makepeace ↔ Finley, Martha
-**Similarity: 0.7520**
+ Finley, Martha <--> Hale, Edward Everett (Similarity: 0.7945)
+    Finley, Martha: ry nice old fellow, returned the little girl with an arch look and smile. so i'll hang mine up. and ...
+    Hale, Edward Everett: ld walk back from the stable, and rather walk than not, indeed. to which we assented, having gained ...
 
-- **Thackeray**: "davison! who is it? cried out miss raby, starting and turning as white as a sheet. i told her it wa..."
-- **Finley**: "ry nice old fellow, returned the little girl with an arch look and smile. so i'll hang mine up. and ..."
+ Allen, James Lane <--> Hale, Edward Everett (Similarity: 0.7855)
+    Allen, James Lane: re most rapidly dying out in this civilization--the shadow of that romance which for ages was the ea...
+    Hale, Edward Everett: n those virgins arose and trimmed their lamps. and i will light them, said she aloud. that will save...
+```
 
-### 🔗 Thackeray, William Makepeace ↔ Allen, James Lane
-**Similarity: 0.7663**
+The highest, at 0.8113, pairs McIntosh with Hale. Read as prose, they're nothing alike: one fragment is about money and bindings ("cloth," "gilt leaves"), and the other is a list of names that begins with Harriet Beecher Stowe. To the model, no other pair among these authors is as close.
 
-- **Thackeray**: "me, and pledge a hand to all young friends, as fits the merry christmas time. on life's wide scene y..."
-- **Allen**: "will be gratified. i know where i shall be, said the little soul whose earthly ideal was the quietin..."
+Both look like publishers' material that survived the cleanup, one listing editions and prices, the other contributors. Neither has the fluid prose of a novel, and maybe that, the format, is what the model picked up on. The number isn't wrong, because it answered the question about similarity. The mistake would be mine if I called it inspiration.
 
-### 🔗 Thackeray, William Makepeace ↔ Hale, Edward Everett
-**Similarity: 0.7928**
+For anyone repeating this, there's a practical lesson: before looking for ideas that books share, take out the title pages, the tables of contents, and the catalogs. The embedding, by the way, found one without being asked.
 
-- **Thackeray**: "the christmas books of mr. m. a. titmarsh by william makepeace thackeray contents. christmas stories..."
-- **Hale**: "known to be seen sitting in this place, and the punishment would have been well bestowed. but tom mu..."
+## A solemn tone, perhaps
 
-### 🔗 Finley, Martha ↔ Allen, James Lane
-**Similarity: 0.7778**
+Another pair is more tempting. Allen and Hale come out at 0.7855. Allen's fragment talks about an old romance ("that romance which for ages was…"), and Hale's recalls the parable of the virgins and their lamps. Why are they close?
 
-- **Finley**: "ry nice old fellow, returned the little girl with an arch look and smile. so i'll hang mine up. and ..."
-- **Allen**: "s, and she disliked santa claus because he resembled the deacon: she held them responsible for resem..."
+In the part we can see, there are no important words in common, so perhaps the model is reacting to a tone: antiquity, solemnity, spirituality. It's an appealing reading, but it's mine, and we can only see the first 100 characters of each fragment here. To support it I'd have to read the fragments in full and check that solemn pairs, not just this one, end up closer than others.
 
-### 🔗 Finley, Martha ↔ Hale, Edward Everett
-**Similarity: 0.7945**
+## The map says where to read
 
-- **Finley**: "ry nice old fellow, returned the little girl with an arch look and smile. so i'll hang mine up. and ..."
-- **Hale**: "ld walk back from the stable, and rather walk than not, indeed. to which we assented, having gained ..."
+I started this exercise wanting to see the shape of stories, the way Vonnegut drew it. What I got is more modest and, I think, more useful: an index. A high cosine between Thackeray and McIntosh doesn't say that one read the other. It says "compare these two passages," and the rest is work for a historian, with dates, letters, and records of who read what.
 
-### 🔗 Allen, James Lane ↔ Hale, Edward Everett
-**Similarity: 0.7855**
+Using it that way takes three fixes: remove the duplicates, both the rows and the lines; clear out the catalogs; and compare the narrative axis with fragments in which several people have marked the emotion.
 
-- **Allen**: "re most rapidly dying out in this civilization--the shadow of that romance which for ages was the ea..."
-- **Hale**: "n those virgins arose and trimmed their lamps. and i will light them, said she aloud. that will save..."
+After that there are other things I'd like to try, and each of them would need its own validation. Recommending books by the way they travel through semantic space, whatever their genre. Pointing out where a manuscript suddenly changes region, so that someone can decide whether it's a good twist or a lost thread. Following how people's way of talking about Christmas changes from one decade to the next, with a corpus designed for that.
 
-
-## Interpreting the Findings
-
-### 1. The "Structural" Finding: When AI Reads Format, Not Story
-
-**The Case:** McIntosh vs. Hale (similarity: 0.8113, the highest)
-
-**McIntosh text:** "...th, $3; cloth, gilt leaves, $4; morocco extra, $6. cheaper edition..."  
-**Hale text:** "...by mrs. harriet beecher stowe... rev. e. e. hale, f. b. per..."
-
-#### What happened here?
-
-A human would say they're not similar. One talks about money and binding ("cloth", "gilt"); the other is a list of author names ("Stowe", "Hale").
-
-For the embedding (004), however, they are the closest pair of all.
-
-#### A possible interpretation:
-
-The model seems to have grouped by **format**. Both are non-narrative fragments: catalogs, short lists, proper names, or figures. Neither has the fluid prose of a novel.
-
-**The practical lesson:** the highest similarity among these authors is not a shared idea, it's **editorial advertising** that survived the cleaning. Before looking for inspiration between books, you have to remove title pages, indexes and catalogs. The embedding, incidentally, turned out to be a good way to find them.
-
-
-
-### 2. The "Tonal" Finding: When AI Detects Solemnity
-
-**The Case:** Allen vs. Hale (similarity: 0.7855)
-
-**Allen text:** "...shadow of that romance which for ages was the ea..."  
-**Hale text:** "...virgins arose and trimmed their lamps. and i will light them..."
-
-#### What happened here?
-
-Allen talks about "ancient romance." Hale cites a biblical parable (the virgins and the lamps).
-
-The embedding puts them close, with 0.7855. The question is why.
-
-#### A possible interpretation:
-
-There are no important words in common in what we see, so perhaps the model is reacting to a tone: antiquity, solemnity, spirituality. It's a pleasant reading, but it's mine. The number doesn't explain its reasons, and we're only looking at 100 of the 3,000 characters of each fragment. To support it I would have to read the complete fragments and check that solemn pairs come out closer than others, not only this one.
-
-
-
-## Conclusion: A Map That Tells You Where to Read
-
-I started this exercise wanting to see the shape of stories, as Vonnegut drew it. What I got is more modest and, I think, more useful: a map that says where to look, and that has to be checked by reading.
-
-### Three things I take away
-
-#### 1. The map groups books before themes
-
-The clearest islands belong to repeated books and to authors with a strong style. If you want themes, first take away what identifies the book.
-
-#### 2. The model also sees the packaging
-
-The most similar pair among the five authors was a price catalog and a list of contributors. It didn't make a mistake: it answered the question of similarity with the first thing that made those texts similar. The mistake would be mine if I called it inspiration.
-
-#### 3. Similarity opens a question, it doesn't answer it
-
-A high cosine between Thackeray and McIntosh doesn't say that one read the other. It says "compare these two passages". The rest is a historian's work.
-
-### Where I would take it
-
-These are ideas I haven't tested, and each would need its own validation:
-
-- **Recommendation by movement**: looking for books whose path through semantic space resembles that of one you liked, beyond genre.
-- **Reviewing long texts**: marking the points where a manuscript changes region abruptly, so that someone can decide whether it's a good turn or a lost thread.
-- **Following a theme over time**: seeing how the way of talking about Christmas changes between decades, with a corpus designed for that.
-
-And before any of them, three pending corrections to this one: remove the duplicates, clean the catalogs, and compare the narrative axis with emotions annotated by people.
-
-Every story has a shape, Vonnegut said. I still believe it. What I learned here is that **drawing a line is not the same as having found that shape**.
-
-
+Every story has a shape, Vonnegut said, and I still believe it. Drawing a line isn't enough to find it. If the curve ever lines up with what those people marked, I'll write "emotional state" on the axis again.
 
 ## Resources
 
 **Dataset**: [Christmas Novels, TidyTuesday, December 30, 2025](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-12-30/readme.md)  
 **Models used**: `text-embedding-004` (Google), `scikit-learn`, `networkx`  
 **Theoretical inspiration**: Kurt Vonnegut (1981), *Palm Sunday*, where he describes the shapes of stories
-

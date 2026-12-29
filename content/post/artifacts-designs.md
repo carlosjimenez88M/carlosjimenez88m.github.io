@@ -1,14 +1,14 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2024-11-21
-title: "Artifact Design and Pipeline in MLOps Part I"
-description: Introduction to Artifacts designs
+title: "Artifacts and Pipelines in MLOps with MLflow Projects"
+description: "An introduction to artifacts, the MLproject file, and how the steps of an ML pipeline connect."
 categories: ["MLOps"]
 tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
 ---
-## Artifact Design and Pipeline in MLOps Part I
+## Artifacts and Pipelines in MLOps with MLflow Projects
 
 In MLOps, most of the work focuses on the **inference stage**, specifically the development of microservices. However, the broader picture goes beyond this—it includes aspects ranging from programming practices to resource utilization that need to be evaluated. This is where the role of a **Machine Learning DevOps Engineer** becomes crucial. In this post, I want to address this profile by approaching it from the perspective of designing a model.
 

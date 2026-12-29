@@ -1,9 +1,10 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-06-16
-title: "One Register, Slowly Diffusing: A Topic-Model, Vector-Database and Graph-Theoretic Reading of the Beatles' Lyrical Evolution (1965–1969)"
+title: "Detectable, Not Separable: Four Beatles Albums in Embedding Space (1965–1969)"
+description: "Topic modeling, embeddings, and song graphs on four Beatles albums: the lyrics carry a faint trace of the album they belong to, but not enough to tell the albums apart."
 categories: ["Music Analysis", "LLMs"]
-tags: ["llms", "nlp", "music-analysis", "embeddings", "bertopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
+tags: ["llms", "nlp", "music-analysis", "embeddings", "BERTopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
 series:
   - NLP
   - LLMs
@@ -334,4 +335,4 @@ The evolution is real. It is just not where the album covers tell us to look.
 
 ---
 
-*Previous in series: [Attention Windows: What Embedding Similarity Can Tell Us About Beatles and Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/) · [When Lyrics Change Language: An Embedding Study of Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
+*Previous in series: [The Threshold Sets the Number: Embedding Similarity in the Beatles and Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/) · [When Lyrics Change Language: An Embedding Study of Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*

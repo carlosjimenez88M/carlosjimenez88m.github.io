@@ -1,14 +1,14 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2024-11-21
-title: "Diseño de artefactos y pipeline en MLOps, parte I"
-description: Introducción al diseño de artefactos
+title: "Artefactos y pipelines en MLOps con MLflow Projects"
+description: "Una introducción a los artefactos, el archivo MLproject y la forma en que se conectan los pasos de un pipeline de ML."
 categories: ["MLOps"]
 tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
 ---
-## Diseño de artefactos y pipeline en MLOps, parte I
+## Artefactos y pipelines en MLOps con MLflow Projects
 
 En MLOps, la mayor parte del trabajo se concentra en la **etapa de inferencia**, en concreto en el desarrollo de microservicios. Sin embargo, el panorama completo va más allá: incluye desde las prácticas de programación hasta el uso de recursos, y todo eso hay que evaluarlo. Ahí es donde el rol de **Machine Learning DevOps Engineer** se vuelve crucial. En este post quiero hablar de ese perfil desde la perspectiva del diseño de un modelo.
 

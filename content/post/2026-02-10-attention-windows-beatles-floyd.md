@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2026-12-29
-title: "Attention Windows: What Embedding Similarity Can Tell Us About Beatles and Pink Floyd"
+title: "The Threshold Sets the Number: Embedding Similarity in the Beatles and Pink Floyd"
 description: "An exploratory reading of lyrical similarity: the same two albums, two embedding models, a threshold that moves every number, and the limits of interpreting a metric as attention."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology"]

@@ -1,0 +1,4 @@
+{{- /* URL of a fixed page in this language, or in the default one while it has no
+       translation. Takes the page's path, such as "/experiments". */ -}}
+{{- $page := or (site.GetPage .) (hugo.Sites.Default.GetPage .) }}
+{{- return $page.RelPermalink }}

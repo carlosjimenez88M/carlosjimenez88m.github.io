@@ -2,7 +2,7 @@
 <aside class="editorial-note" aria-label="{{ i18n "editorial_update" }}">
   <p><strong>{{ i18n "editorial_update" }} · {{ .date }}</strong></p>
   <p>{{ .text | markdownify }}</p>
-  <a href="/research-notes/">{{ i18n "correction_log_link" }}</a>
+  <a href="{{ partial "page_url.html" "/research-notes" }}">{{ i18n "correction_log_link" }}</a>
 </aside>
 {{- end }}
 {{- with .Params.readerGuide }}

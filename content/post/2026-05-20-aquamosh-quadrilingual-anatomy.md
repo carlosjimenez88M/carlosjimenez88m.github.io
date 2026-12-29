@@ -5,7 +5,7 @@ lastmod: 2026-12-29
 title: "When Lyrics Change Language: An Embedding Study of Aquamosh"
 description: "An exploratory comparison of embedding thresholds and a model judge in multilingual lyrics, with explicit limits on what their disagreement establishes."
 categories: ["Music Analysis", "LLMs"]
-tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "openai", "google-clap"]
+tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "OpenAI", "google-clap"]
 series: ["NLP", "LLMs", "Embeddings", "Computational Musicology"]
 images: ["/img/social/aquamosh.png"]
 socialImageAlt: "When lyrics change language. An exploratory embedding study of Aquamosh."

@@ -5,7 +5,7 @@ lastmod: 2026-12-29
 title: "Cuando el estribillo desaparece: qué miden los embeddings en 25 años de Queens of the Stone Age"
 description: "En 88 letras de Queens of the Stone Age, seis representaciones del texto registran la caída del estribillo, mientras una métrica simétrica de deriva no puede probar dirección. Una prueba de 210 ítems con roles, orden y condición invertidos separa después qué conservan cuatro bi-encoders y dos rerankers locales."
 categories: ["Engineering", "Music Analysis"]
-tags: ["embeddings", "RAG", "evaluation", "lyrics", "narrative", "PCA", "rerankers"]
+tags: ["embeddings", "RAG", "evaluation", "lyrics", "narrative", "PCA", "OpenAI", "rerankers"]
 draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
 socialImageAlt: "Cuando el estribillo desaparece: qué miden los embeddings en 25 años de Queens of the Stone Age."

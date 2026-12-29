@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-10-16T00:00:00-06:00
-title: "When the Motif Returns, Does Its Meaning Return Too? Narrative Arcs Tested with LangGraph"
+title: "When the Motif Returns, Does Its Meaning Return Too? Close Readings, Embeddings, and a RAG Experiment"
 description: "The Beatles, Metallica, and Maluma featuring Farina: distinguish a semantic echo, a position that persists, and an idea contested by another voice, through close readings, embeddings, and an inspectable RAG experiment."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evaluation"]

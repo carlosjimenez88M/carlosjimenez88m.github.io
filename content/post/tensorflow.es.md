@@ -1,5 +1,5 @@
 ---
-title: "El declive de un framework"
+title: "Por qué TensorFlow perdió terreno frente a PyTorch"
 date: 2025-05-12
 draft: false
 description: "Reflexiones sobre TensorFlow en el contexto del motor de la IA moderna y del rol cambiante de los científicos de datos"
