@@ -198,10 +198,10 @@ Si una persona describe un problema profesional, primero entiende el caso. Una c
 
 **Cómo medir sin inventar una línea base**
 
-Hasta activar Analytics, registra semanalmente en una nota: publicaciones, impresiones que la plataforma muestre, respuestas sustantivas, nuevos contactos, consultas recibidas, propuestas y proyectos. Revisa también las altas confirmadas en Buttondown. Cuando alguien te contacte, pregunta cómo encontró tu trabajo.
+Hasta activar Analytics, registra semanalmente en una nota: publicaciones, impresiones que la plataforma muestre, respuestas sustantivas, nuevos contactos, consultas recibidas, propuestas y proyectos. Cuando alguien te contacte, pregunta cómo encontró tu trabajo.
 
 Los enlaces preparados utilizan `utm_source`, `utm_medium`, `utm_campaign` y `utm_content`. Esos parámetros identifican origen y pieza cuando haya una herramienta de analítica activa; por sí mismos no almacenan visitas. No cambian la URL canónica del artículo. [Referencia de Google Analytics](https://support.google.com/analytics/answer/10917952).
 
-Con GA4 activo, revisa visitas por fuente y pieza, entradas a Work with me, clics de contacto y descargas. El evento `newsletter_submit` sólo representa un intento válido de enviar el formulario; Buttondown confirma las altas reales. Un clic en email tampoco equivale a un correo enviado ni a una oportunidad comercial.
+Con GA4 activo, revisa visitas por fuente y pieza, entradas a Work with me, clics de contacto y descargas. Un clic en email no equivale a un correo enviado ni a una oportunidad comercial.
 
 Después de cuatro semanas, revisa qué publicaciones provocaron conversaciones relevantes y qué preguntas se repiten. Una pieza con poco alcance pero una consulta pertinente puede ser más útil para tu objetivo que otra con muchas impresiones. Este plan no garantiza alcance, suscriptores ni ventas.

@@ -16,7 +16,7 @@ Construye de nuevo en modo producción y verifica en GA4 que llega una visita y 
 
 Los eventos personalizados no leen ni envían el email escrito por el visitante; incluyen la ruta de la página y, cuando corresponde, la ruta del recurso. Respetan Do Not Track y Global Privacy Control. Son adicionales al comportamiento del proveedor GA4, que debe configurarse por separado.
 
-Comprueba altas reales en Buttondown. No envíes promociones de cursos a una lista cuya promesa sigue siendo recibir ensayos sin promociones. Las consultas profesionales utilizan la página Work with me.
+El sitio ya no tiene formulario de suscripción por correo. Si conservas la lista de Buttondown, no envíes promociones de cursos a una lista cuya promesa sigue siendo recibir ensayos sin promociones. Las consultas profesionales utilizan la página Work with me.
 
 **Search Console**
 
