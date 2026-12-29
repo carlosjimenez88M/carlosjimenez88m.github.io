@@ -90,6 +90,7 @@ python3 research/qotsa-evolution/research-renewal/subtopic_sensitivity.py
 .research-cache/fear-lyrics/.venv/bin/python research/qotsa-evolution/research-renewal/arc_development_figures.py
 .research-cache/fear-lyrics/.venv/bin/python research/qotsa-evolution/research-renewal/arc_trajectories.py --encode
 .research-cache/fear-lyrics/.venv/bin/python research/qotsa-evolution/research-renewal/arc_trajectories.py
+.research-cache/fear-lyrics/.venv/bin/python research/qotsa-evolution/research-renewal/cut_sensitivity.py
 python3 research/qotsa-evolution/research-renewal/topics_timeline.py
 .research-cache/fear-lyrics/.venv/bin/python research/qotsa-evolution/research-renewal/trajectory_figures.py
 .research-cache/fear-lyrics/.venv/bin/python research/qotsa-evolution/build_preview.py
