@@ -1,0 +1,34 @@
+{{- /* Two suggestions: the next essay of the same line (or the pinned one in a
+       series) and one from the bridge line, or from the line's companion. */ -}}
+{{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
+{{- $page := .page }}{{ $line := .line }}
+{{- $others := slice }}
+{{- range $essays }}{{ if ne .page.Path $page.Path }}{{ $others = $others | append . }}{{ end }}{{ end }}
+
+{{- $same := dict }}
+{{- $siblings := where $others "line" $line.line }}
+{{- with $line.next }}
+  {{- $next := . }}
+  {{- range $others }}{{ if eq .page.File.TranslationBaseName $next }}{{ $same = . }}{{ end }}{{ end }}
+{{- end }}
+{{- if not $same }}
+  {{- range $siblings }}{{ if and (not $same) (.page.Date.Before $page.Date) }}{{ $same = . }}{{ end }}{{ end }}
+{{- end }}
+{{- if not $same }}{{ with $siblings }}{{ $same = index . 0 }}{{ end }}{{ end }}
+
+{{- $target := $line.bridge | default (index hugo.Data.lines.lines $line.line).companion }}
+{{- $candidates := where $others "line" $target }}
+{{- $linked := where $candidates "bridge" $line.line }}
+{{- $cross := index (or $linked $candidates) 0 }}
+
+<nav class="next-reading" aria-label="{{ i18n "next_label" }}">
+  {{- range slice $same $cross }}
+  {{- with . }}
+  {{- $foreign := ne .page.Lang site.Language.Lang }}
+  <a class="next-card" data-line="{{ .line }}" href="{{ .page.RelPermalink }}"{{ if $foreign }} hreflang="{{ .page.Lang }}"{{ end }}>
+    {{ partial "lines/tag.html" (dict "line" .line) }}
+    <strong{{ if $foreign }} lang="{{ .page.Lang }}"{{ end }}>{{ .page.Title | markdownify }}{{ if $foreign }} ({{ upper .page.Lang }}){{ end }}</strong>
+  </a>
+  {{- end }}
+  {{- end }}
+</nav>

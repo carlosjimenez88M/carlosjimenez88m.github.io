@@ -1,72 +1,88 @@
 {{- define "main" }}
-
-<article class="post-single">
+{{- $isPost := eq .Type "post" }}
+{{- $line := dict }}
+{{- if $isPost }}{{ $line = partialCached "lines/get.html" . .Path .Lang }}{{ end }}
+{{- $toc := and (.Param "ShowToc") (in .TableOfContents "<li") }}
+<article class="post-shell{{ if $toc }} has-rail{{ end }}"{{ with $line.line }} data-line="{{ . }}"{{ end }} data-pagefind-body>
   <header class="post-header">
-    {{ partial "breadcrumbs.html" . }}
-    <h1 class="post-title entry-hint-parent">
-      {{ .Title }}
-      {{- if .Draft }}
-      <span class="entry-hint" title="Draft">
-        <svg xmlns="http://www.w3.org/2000/svg" height="35" viewBox="0 -960 960 960" fill="currentColor">
-          <path
-            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
-        </svg>
-      </span>
+    {{- if $isPost }}
+    <p class="post-lines" data-pagefind-ignore>
+      {{ partial "lines/tag.html" (dict "line" $line.line "link" true) }}
+      {{- with $line.bridge }}
+      {{- $bridge := . }}
+      {{- with site.GetPage (index hugo.Data.lines.lines .).hub }}
+      <a class="line-bridge" data-line="{{ $bridge }}" href="{{ .RelPermalink }}">{{ i18n "bridge_to" .Title }}</a>
       {{- end }}
-    </h1>
-    {{- if .Description }}
-    <div class="post-description">
-      {{ .Description }}
-    </div>
+      {{- end }}
+    </p>
+    {{- end }}
+    <h1 class="post-title" data-pagefind-meta="title">{{ .Title | markdownify }}{{ if .Draft }} <span class="chip">{{ i18n "draft" }}</span>{{ end }}</h1>
+    {{- with .Description }}
+    <p class="post-deck">{{ . | markdownify }}</p>
     {{- end }}
     {{- if not (.Param "hideMeta") }}
-    <div class="post-meta">
+    <div class="post-byline" data-pagefind-ignore>
       {{- partial "post_meta.html" . -}}
-      {{- partial "translation_list.html" . -}}
       {{- partial "edit_post.html" . -}}
       {{- partial "post_canonical.html" . -}}
     </div>
     {{- end }}
   </header>
-  {{- partial "reading-guide.html" . }}
-  {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
-  {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
-  {{- if (.Param "ShowToc") }}
-  {{- partial "toc.html" . }}
+
+  {{- if $toc }}
+  <aside class="post-rail" data-pagefind-ignore>
+    <details class="toc-rail" open>
+      <summary>{{ i18n "on_this_page" }}</summary>
+      {{ replaceRE `<img[^>]*>` "" .TableOfContents | safeHTML }}
+    </details>
+    <script>if (matchMedia("(max-width: 980px)").matches) document.querySelector(".toc-rail").open = false;</script>
+  </aside>
   {{- end }}
 
-  {{- if .Content }}
-  <div class="post-content">
-    {{- if not (.Param "disableAnchoredHeadings") }}
-    {{- partial "anchored_headings.html" .Content -}}
-    {{- else }}{{ .Content }}{{ end }}
-  </div>
-  {{- end }}
-
-  <footer class="post-footer">
-    {{- if eq .Type "post" }}
-    <aside class="post-next" aria-label="{{ i18n "post_next_label" }}">
-      <p><a href="/experiments/">{{ i18n "inspect_experiments" }}</a> · <a href="/research-notes/">{{ i18n "methods_corrections" }}</a></p>
-      <p>{{ i18n "post_next_work" }} <a href="{{ "work-with-me/" | relLangURL }}">{{ i18n "post_next_work_link" }}</a></p>
-    </aside>
+  <div class="post-body">
+    {{- partial "reading-guide.html" . }}
+    {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+    {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+    {{- if .Content }}
+    <div class="post-content">
+      {{- if not (.Param "disableAnchoredHeadings") }}
+      {{- partial "anchored_headings.html" .Content -}}
+      {{- else }}{{ .Content }}{{ end }}
+    </div>
     {{- end }}
-    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
-    <ul class="post-tags">
-      {{- range ($.GetTerms $tags) }}
-      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+
+    {{- if $isPost }}
+    <footer class="post-footer" data-pagefind-ignore>
+      {{- with .GetTerms "tags" }}
+      <ul class="post-tags" aria-label="{{ i18n "tags" }}">
+        {{- range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
       {{- end }}
-    </ul>
-    {{- if (.Param "ShowPostNavLinks") }}
-    {{- partial "post_nav_links.html" . }}
+      {{ partial "next-reading.html" (dict "page" . "line" $line) }}
+      {{- if eq $line.line "ai-engineering" }}
+      <p class="post-work">{{ i18n "post_next_work" }} <a href="{{ "work-with-me/" | relLangURL }}">{{ i18n "post_next_work_link" }}</a></p>
+      {{- end }}
+    </footer>
     {{- end }}
-    {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
-    {{- partial "share_icons.html" . -}}
+    {{- if (.Param "comments") }}
+    {{- partial "comments.html" . }}
     {{- end }}
-  </footer>
-
-  {{- if (.Param "comments") }}
-  {{- partial "comments.html" . }}
-  {{- end }}
+  </div>
 </article>
-
-{{- end }}{{/* end main */}}
+{{- if $toc }}
+<script>
+(() => {
+  const links = new Map([...document.querySelectorAll(".toc-rail a")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const headings = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const current = headings.filter((h) => h.getBoundingClientRect().top < 140).pop();
+    links.forEach((a, id) => a.classList.toggle("current", id === current?.id));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+})();
+</script>
+{{- end }}
+{{- end }}

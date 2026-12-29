@@ -1,11 +1,10 @@
 ---
-title: "Edge y agentes"
+title: "Edge AI y Raspberry Pi"
 layout: "hub"
-description: "Cómo se cruzan el machine learning en el borde, el hardware limitado y la IA agéntica en el diseño práctico de sistemas de IA."
-hubTitle: "Textos sobre ML en el borde, inferencia, hardware y autonomía"
-hubDescription: "Las piezas que conectan hardware limitado, arquitectura de inferencia y la parte operativa de los sistemas agénticos. Los textos sin versión en español llevan la etiqueta EN."
-hubCategories: ["Edge Computing"]
-hubTags: ["edge-ai", "edge-computing", "raspberry-pi", "jetson-nano", "iot", "inference", "hardware", "hailo"]
+line: edge-ai
+aliases: ["/edge-agentic-ai/"]
+description: "Machine learning cerca del dispositivo: inferencia, decisiones de hardware y MLOps en una Raspberry Pi."
+hubDescription: "Inferencia, decisiones de hardware y MLOps en dispositivos pequeños."
 ---
 
 ## Por qué importa

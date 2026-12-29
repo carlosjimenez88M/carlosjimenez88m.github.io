@@ -1,0 +1,15 @@
+{{- /* Static search. Pagefind writes its index to /pagefind/ after the Hugo build
+       (see .github/workflows/pages.yml); without it the dialog says so. */ -}}
+{{- $strings := dict
+  "bundle" ("/pagefind/" | relURL) "lang" site.Language.Lang "defaultLang" hugo.Sites.Default.Language.Lang
+  "loading" (i18n "search_loading") "none" (i18n "search_none") "missing" (i18n "search_missing") }}
+<dialog id="search" class="search-dialog" aria-label="{{ i18n "search" }}">
+  <form method="dialog" role="search">
+    <input type="search" id="search-input" placeholder="{{ i18n "search_placeholder" }}" aria-label="{{ i18n "search" }}" autocomplete="off" enterkeyhint="search">
+    <button type="submit" class="pill" formnovalidate>{{ i18n "close" }}</button>
+  </form>
+  <p class="search-status" role="status"></p>
+  <ol class="search-results"></ol>
+</dialog>
+{{- $js := resources.Get "js/search.js" | js.Build (dict "target" "es2020" "format" "esm" "minify" hugo.IsProduction "params" $strings) | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

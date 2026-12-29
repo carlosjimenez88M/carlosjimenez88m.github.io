@@ -1,0 +1,27 @@
+{{- /* PaperMod's figure parameters, plus, in essays, a numbered bar with a link to the file.
+       On phones, wide figures use the "-mobile" version of the file when it
+       exists; otherwise they keep a readable size and scroll sideways. */ -}}
+{{- $src := .Get "src" }}
+{{- $wide := in (split (.Get "class") " ") "wide" }}
+{{- $ext := path.Ext $src }}
+{{- $mobile := printf "%s-mobile%s" (strings.TrimSuffix $ext $src) $ext }}
+{{- $hasMobile := and $wide (hasPrefix $src "/") (fileExists (printf "static%s" $mobile)) }}
+<figure class="plate{{ with .Get "class" }} {{ . }}{{ end }}{{ if eq (.Get "align") "center" }} align-center{{ end }}">
+  {{ if eq .Page.Type "post" }}{{ partial "figure_bar.html" (dict "page" .Page "key" (printf "shortcode-%d" .Ordinal) "src" $src) }}{{ end }}
+  <div class="figure-scroll{{ if and $wide (not $hasMobile) }} scrolls{{ end }}">
+    {{- with .Get "link" }}<a href="{{ . }}"{{ with $.Get "target" }} target="{{ . }}"{{ end }}{{ with $.Get "rel" }} rel="{{ . }}"{{ end }}>{{ end }}
+    <picture>
+      {{- if $hasMobile }}<source media="(max-width: 600px)" srcset="{{ $mobile }}">{{ end }}
+      <img loading="lazy" src="{{ $src }}" alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"
+        {{- with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }}>
+    </picture>
+    {{- if .Get "link" }}</a>{{ end }}
+  </div>
+  {{- if or (.Get "title") (.Get "caption") (.Get "attr") }}
+  <figcaption>
+    {{- with .Get "title" }}<strong>{{ . }}</strong> {{ end }}
+    {{- .Get "caption" | markdownify }}
+    {{- with .Get "attr" }} {{ if $.Get "attrlink" }}<a href="{{ $.Get "attrlink" }}">{{ . | markdownify }}</a>{{ else }}{{ . | markdownify }}{{ end }}{{ end }}
+  </figcaption>
+  {{- end }}
+</figure>

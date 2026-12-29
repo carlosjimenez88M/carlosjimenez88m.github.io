@@ -1,42 +1,57 @@
 {{ define "main" }}
-<header class="page-header"><h1>{{ .Title }}</h1></header>
-{{ with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
-{{ range .RegularPages.GroupByDate "2006" }}
-<section aria-labelledby="year-{{ .Key }}">
-  <h2 class="archive-year-heading" id="year-{{ .Key }}">{{ .Key }}</h2>
-  <div class="essay-list">
-  {{ range .Pages }}
-    <article class="essay-row">
-      <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    </article>
-  {{ end }}
+{{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
+{{- $own := slice }}{{ $other := slice }}
+{{- range $essays }}
+  {{- if eq .page.Lang site.Language.Lang }}{{ $own = $own | append . }}{{ else }}{{ $other = $other | append . }}{{ end }}
+{{- end }}
+<div class="archive-page">
+  <header class="page-intro">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+  <div class="line-filter" role="group" aria-label="{{ i18n "filter_label" }}" hidden>
+    <button type="button" data-filter="" aria-pressed="true">{{ i18n "filter_all" }} <span>{{ len $essays }}</span></button>
+    {{- range $id := hugo.Data.lines.order | append "archive" }}
+    {{- with where $essays "line" $id }}
+    <button type="button" data-filter="{{ $id }}" aria-pressed="false">{{ partial "lines/tag.html" (dict "line" $id) }} <span>{{ len . }}</span></button>
+    {{- end }}
+    {{- end }}
   </div>
-</section>
-{{ end }}
-{{- /* On a non-default language, list the essays that exist only in the
-       default language, linking to the originals (never copying their text). */ -}}
-{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}
-{{- $current := site.Language.Lang }}
-{{- $only := slice }}
-{{- range where hugo.Sites.Default.RegularPages "Type" "post" }}
-  {{- $has := false }}
-  {{- range .Translations }}{{ if eq .Lang $current }}{{ $has = true }}{{ end }}{{ end }}
-  {{- if not $has }}{{ $only = $only | append . }}{{ end }}
-{{- end }}
-{{- with $only }}
-<section aria-labelledby="other-language" class="other-language">
-  <h2 class="archive-year-heading" id="other-language">{{ i18n "only_other_language" }}</h2>
-  <p class="essay-meta">{{ i18n "only_other_language_note" }}</p>
-  <div class="essay-list">
-  {{ range sort . "Date" "desc" }}
-    <article class="essay-row">
-      <time class="essay-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
-      <h3><a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Title }}</a> <span class="essay-meta">EN</span></h3>
-    </article>
-  {{ end }}
-  </div>
-</section>
-{{- end }}
-{{- end }}
+  {{- $year := "" }}
+  {{- range $i, $item := $own }}
+  {{- $y := .page.Date.Format "2006" }}
+  {{- if ne $y $year }}
+  {{- if $year }}</section>{{ end }}
+  <section class="archive-year-block" aria-labelledby="year-{{ $y }}">
+    <h2 id="year-{{ $y }}">{{ $y }}</h2>
+    {{- $year = $y }}
+  {{- end }}
+    {{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}
+  {{- end }}
+  {{- if $year }}</section>{{ end }}
+  {{- with $other }}
+  <section class="archive-year-block" aria-labelledby="other-language">
+    <h2 id="other-language">{{ i18n "only_other_language" }}</h2>
+    <p class="track-desc">{{ i18n "only_other_language_note" }}</p>
+    {{- range . }}{{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}{{ end }}
+  </section>
+  {{- end }}
+</div>
+<script>
+(() => {
+  const bar = document.querySelector(".line-filter");
+  const buttons = bar.querySelectorAll("button");
+  const apply = (line) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === line)));
+    document.querySelectorAll(".archive-year-block").forEach((block) => {
+      const rows = [...block.querySelectorAll(".list-row")];
+      rows.forEach((row) => { row.hidden = Boolean(line) && row.dataset.line !== line; });
+      block.hidden = rows.every((row) => row.hidden);
+    });
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
+  bar.hidden = false;
+})();
+</script>
 {{ end }}

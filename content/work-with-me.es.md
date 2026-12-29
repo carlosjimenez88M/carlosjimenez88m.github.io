@@ -72,7 +72,7 @@ contactText: "Cuéntame sobre tu sistema, un ejemplo del problema y lo que neces
 
 ## Música, embeddings y arcos argumentales
 
-Mi [investigación musical independiente](/es/music-analysis/) explora cómo las ideas vuelven y cambian entre canciones, álbumes y la discografía de una banda. Uso embeddings y NLP para estudiar las relaciones entre letras, y vuelvo a la escucha y a la lectura atenta para examinar qué significan esas relaciones.
+Mi [investigación musical independiente](/es/narrative-arcs/) explora cómo las ideas vuelven y cambian entre canciones, álbumes y la discografía de una banda. Uso embeddings y NLP para estudiar las relaciones entre letras, y vuelvo a la escucha y a la lectura atenta para examinar qué significan esas relaciones.
 
 Estas preguntas dan forma a mis [experimentos sobre representación, memoria y verificación](/experiments/) (en inglés). ¿Qué conserva una representación? ¿Qué detalle debe recuperar un sistema para sostener una interpretación? ¿Dónde una lectura segura va más allá de la evidencia?
 

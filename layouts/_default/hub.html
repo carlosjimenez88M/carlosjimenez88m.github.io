@@ -1,80 +1,32 @@
 {{- define "main" }}
-{{- $hubTags := .Params.hubTags | default (slice) }}
-{{- $hubCategories := .Params.hubCategories | default (slice) }}
-{{- $posts := where site.RegularPages "Type" "post" }}
-{{- /* On a translated site, use each essay's translation when it exists and
-       otherwise the default-language original (shown with a language badge). */ -}}
-{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang }}
-  {{- $lang := site.Language.Lang }}
-  {{- $posts = slice }}
-  {{- range where hugo.Sites.Default.RegularPages "Type" "post" }}
-    {{- $p := . }}
-    {{- range .Translations }}{{ if eq .Lang $lang }}{{ $p = . }}{{ end }}{{ end }}
-    {{- $posts = $posts | append $p }}
-  {{- end }}
-  {{- range where site.RegularPages "Type" "post" }}{{ if not .IsTranslated }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
-{{- end }}
-{{- $matches := slice }}
-
-{{- range $posts }}
-  {{- $postTags := .Params.tags | default (slice) }}
-  {{- $postCategories := .Params.categories | default (slice) }}
-  {{- $tagMatches := intersect $postTags $hubTags }}
-  {{- $categoryMatches := intersect $postCategories $hubCategories }}
-  {{- if or (gt (len $tagMatches) 0) (gt (len $categoryMatches) 0) }}
-    {{- $matches = $matches | append . }}
-  {{- end }}
-{{- end }}
-
-{{- $matches = sort (uniq $matches) "Date" "desc" }}
-
-<article class="post-single hub-page">
-  <header class="post-header">
-    {{ partial "breadcrumbs.html" . }}
-    <h1 class="post-title entry-hint-parent">{{ .Title }}</h1>
-    {{- if .Description }}
-    <div class="post-description">{{ .Description }}</div>
-    {{- end }}
+{{- $line := .Params.line }}
+{{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
+<article class="hub-page" data-line="{{ $line }}">
+  <header class="page-intro">
+    {{ partial "lines/tag.html" (dict "line" $line "short" true) }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
   </header>
 
-  {{- if .Content }}
-  <div class="post-content">
-    {{- if not (.Param "disableAnchoredHeadings") }}
-    {{- partial "anchored_headings.html" .Content -}}
-    {{- else }}{{ .Content }}{{ end }}
-  </div>
-  {{- end }}
-
-  <section class="hub-posts" aria-labelledby="hub-posts-title">
-    <div class="hub-posts-header">
-      <p class="eyebrow">{{ .Params.hubEyebrow | default (i18n "hub_eyebrow") }}</p>
-      <h2 id="hub-posts-title">{{ .Params.hubTitle | default (i18n "hub_title") }}</h2>
-      {{- with .Params.hubDescription }}
-      <p>{{ . }}</p>
-      {{- end }}
-    </div>
-
-    {{- if gt (len $matches) 0 }}
-    <div class="hub-post-list">
-      {{- range $matches }}
-      <article class="hub-post">
-        <p class="essay-meta">{{ .Date | time.Format ":date_medium" }}</p>
-        <h3><a href="{{ .RelPermalink }}"{{ if ne .Lang site.Language.Lang }} hreflang="{{ .Lang }}" lang="{{ .Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Lang site.Language.Lang }} <span class="essay-meta">{{ upper .Lang }}</span>{{ end }}</h3>
-        <p{{ if ne .Lang site.Language.Lang }} lang="{{ .Lang }}"{{ end }}>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 220 }}{{ end }}</p>
-        <div class="hub-post-taxonomy">
-          {{- range first 5 (.Params.categories | default (slice)) }}
-          <span>{{ . }}</span>
-          {{- end }}
-          {{- range first 5 (.Params.tags | default (slice)) }}
-          <span>{{ . }}</span>
-          {{- end }}
-        </div>
-      </article>
-      {{- end }}
-    </div>
-    {{- else }}
-    <p class="hub-empty">{{ i18n "hub_empty" }}</p>
+  <section aria-labelledby="hub-essays">
+    {{- with where $essays "line" $line }}
+    <h2 id="hub-essays" class="section-label">{{ i18n "n_essays" (len .) }}</h2>
+    {{- range . }}{{ partial "essay_row.html" (dict "page" .page) }}{{ end }}
     {{- end }}
   </section>
+
+  {{- with where $essays "bridge" $line }}
+  <section class="hub-bridges" aria-labelledby="hub-bridges">
+    <h2 id="hub-bridges" class="section-label">{{ i18n "from_other_lines" }}</h2>
+    {{- range . }}{{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}{{ end }}
+  </section>
+  {{- end }}
+
+  {{- if .Content }}
+  <section class="hub-about" aria-labelledby="hub-about" data-pagefind-body>
+    <h2 id="hub-about" class="section-label">{{ i18n "about_line" }}</h2>
+    <div class="post-content">{{ partial "anchored_headings.html" .Content }}</div>
+  </section>
+  {{- end }}
 </article>
 {{- end }}

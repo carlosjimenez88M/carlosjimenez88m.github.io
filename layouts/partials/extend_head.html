@@ -1,3 +1,6 @@
+{{- range slice "newsreader-latin-wght-normal" "inter-latin-wght-normal" }}
+<link rel="preload" href="{{ printf "/fonts/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 {{- /* KaTeX for Math Rendering */ -}}
 {{- if eq .Layout "work" }}
 {{- $consultingStyle := resources.Get "css/consulting.css" | minify | fingerprint }}

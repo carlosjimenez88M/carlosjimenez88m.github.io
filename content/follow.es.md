@@ -22,9 +22,8 @@ Para ver un ejemplo, lee [What Should an Agent Remember?](/post/2026-09-11-langg
   class="newsletter-signup-form"
   target="popupwindow"
   onsubmit="window.open('https://buttondown.com/carlosjimenez88m', 'popupwindow')"
-  style="margin: 2rem 0; padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--entry);"
 >
-  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+  <div class="newsletter-form__group">
     <input
       type="email"
       name="email"
@@ -32,17 +31,15 @@ Para ver un ejemplo, lee [What Should an Agent Remember?](/post/2026-09-11-langg
       aria-label="Correo electrónico"
       placeholder="tu@correo.com"
       required
-      style="flex: 1 1 250px; min-width: 0; width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--theme); color: var(--content);"
     />
     <input type="hidden" name="tag" value="es" />
     <input
       type="submit"
       value="Suscribirme"
-      style="padding: 0.75rem 2rem; font-size: 1rem; font-weight: 600; color: var(--theme); background: var(--primary); border: none; border-radius: 6px; cursor: pointer;"
     />
   </div>
-  <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--secondary);">
-    Con tecnología de <a href="https://buttondown.com/refer/carlosjimenez88m" target="_blank" style="color: var(--primary);">Buttondown</a>
+  <p class="newsletter-signup-form__by">
+    Con tecnología de <a href="https://buttondown.com/refer/carlosjimenez88m" target="_blank">Buttondown</a>
   </p>
 </form>
 

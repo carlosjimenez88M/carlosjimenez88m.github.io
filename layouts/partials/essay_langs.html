@@ -1,0 +1,4 @@
+{{- /* "EN", or "EN · ES" when the essay is translated. */ -}}
+{{- $langs := slice (upper .Lang) }}
+{{- range .Translations }}{{ $langs = $langs | append (upper .Lang) }}{{ end -}}
+{{- delimit (sort $langs) " · " -}}
