@@ -6,7 +6,7 @@ ShowToc: false
 description: "Diagnósticos de fiabilidad de IA, revisiones de arquitectura y asesoría técnica para equipos que construyen aplicaciones de RAG y agentes de IA."
 summary: "Ayudo a equipos de ingeniería a entender dónde fallan sus aplicaciones de RAG y sus agentes de IA, a evaluar la evidencia detrás de sus respuestas y a decidir qué cambiar. Puedes empezar con un diagnóstico de fiabilidad acotado, revisar la arquitectura y el uso de recursos, o trabajar conmigo en decisiones técnicas continuas. Cada proyecto tiene un alcance definido, entregables concretos y un precio acordado."
 heroTitle: "Claridad para tu próxima decisión de IA."
-heroLead: "Ayudo a equipos de ingeniería a evaluar aplicaciones de RAG y agentes de IA, entender sus compromisos y tomar decisiones basadas en evidencia. Trae un flujo, un problema observado o una decisión que tu equipo necesita tomar."
+heroLead: "Ayudo a equipos de ingeniería a evaluar aplicaciones de RAG y agentes de IA, entender sus ventajas y costos, y tomar decisiones basadas en evidencia. Trae un flujo, un problema observado o una decisión que tu equipo necesita tomar."
 contactUrl: "mailto:danieljimenez88m@gmail.com?subject=Ingenier%C3%ADa%20de%20IA%20%E2%80%94%20primera%20conversaci%C3%B3n&body=Sistema%2Fflujo%3A%0A%0AProblema%2Fejemplo%3A%0A%0ADecisi%C3%B3n%2Fobjetivo%3A%0A"
 contactNote: "Basta con unas líneas sobre tu sistema y la pregunta que estás resolviendo."
 background: "Experiencia en ingeniería de IA y ciencia de datos en Globant, el Banco Interamericano de Desarrollo, Mercado Libre y Yale University School of Medicine."
@@ -27,7 +27,7 @@ services:
     deliverables:
       - "Revisión de recuperación, memoria, inferencia y MLOps."
       - "Una comparación acordada contra una línea base o una alternativa."
-      - "Compromisos y recomendaciones de ingeniería priorizadas."
+      - "Ventajas y costos de cada opción, y recomendaciones de ingeniería priorizadas."
     scope: "Un flujo y una comparación. Calidad, latencia y costo examinados donde los registros lo permitan."
     cta: "Hablemos de una revisión de arquitectura"
     url: "mailto:danieljimenez88m@gmail.com?subject=Revisi%C3%B3n%20de%20arquitectura%20y%20recursos%20de%20IA&body=Sistema%2Fflujo%3A%0A%0AProblema%2Fejemplo%3A%0A%0ADecisi%C3%B3n%2Fobjetivo%3A%0A"
@@ -72,8 +72,8 @@ contactText: "Cuéntame sobre tu sistema, un ejemplo del problema y lo que neces
 
 ## Música, embeddings y arcos argumentales
 
-Mi [investigación musical independiente](/es/narrative-arcs/) explora cómo las ideas vuelven y cambian entre canciones, álbumes y la discografía de una banda. Uso embeddings y NLP para estudiar las relaciones entre letras, y vuelvo a la escucha y a la lectura atenta para examinar qué significan esas relaciones.
+Mi [investigación musical independiente](/es/narrative-arcs/) explora cómo las ideas vuelven y cambian entre canciones, álbumes y la discografía de una banda. Uso embeddings y NLP para estudiar las relaciones entre letras, y vuelvo a la escucha y a la lectura atenta para examinar qué significan esas relaciones. También estudio los arcos argumentales en la literatura: cómo una secuencia desarrolla una idea y cómo un pasaje posterior cambia nuestra interpretación de uno anterior.
 
-Estas preguntas dan forma a mis [experimentos sobre representación, memoria y verificación](/es/experiments/). ¿Qué conserva una representación? ¿Qué detalle debe recuperar un sistema para sostener una interpretación? ¿Dónde una lectura segura va más allá de la evidencia?
+Estas preguntas dan forma a mis [experimentos sobre representación, memoria y verificación](/es/experiments/). ¿Qué conserva una representación? ¿Qué detalle debe recuperar un sistema para sostener una interpretación? ¿Dónde una lectura hecha con mucha seguridad va más allá de la evidencia?
 
 El trabajo público enlazado aquí son estudios de investigación y ejemplos educativos, con sus propios métodos y limitaciones. No son resultados de clientes. Aplicar un hallazgo a tu sistema requiere su propia evaluación.

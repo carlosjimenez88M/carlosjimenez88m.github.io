@@ -47,9 +47,9 @@ La cuenta es fácil. Cuesta más elegir la fila. ¿Comparamos a esta persona con
 
 Tampoco es difícil hacerse trampa sin querer. Podríamos estimar $p$ con estos mismos veinte resultados y después preguntarnos qué tan sorprendentes fueron, y entonces el resultado habría escrito su propia expectativa. Para juzgar hacia adelante hay que ajustar el modelo con evidencia anterior, conservar la incertidumbre de ese ajuste y congelar la referencia antes de que lleguen los datos nuevos.
 
-También podríamos olvidar cuántas veces miramos. Con $p=0.50$, un grupo **elegido de antemano** tiene una probabilidad del 2,07 % de lograr quince o más. Si probamos cien grupos independientes con las mismas reglas, la probabilidad de que *al menos uno* llegue es del **87,65 %**:
+También podríamos olvidar cuántas veces miramos. Con $p=0{,}50$, un grupo **elegido de antemano** tiene una probabilidad del 2,07 % de lograr quince o más. Si probamos cien grupos independientes con las mismas reglas, la probabilidad de que *al menos uno* llegue es del **87,65 %**:
 
-$$\Pr(\text{al menos un grupo alcanza el umbral})=1-(1-0.0206947)^{100}\approx0.8765.$$
+$$\Pr(\text{al menos un grupo alcanza el umbral})=1-(1-0{,}0206947)^{100}\approx0{,}8765.$$
 
 El quince de ese grupo es tan real como el otro, solo que dejamos de seguir a un grupo y nos pusimos a buscar entre cien. [Diaconis y Mosteller](https://www.stat.berkeley.edu/~aldous/157/Papers/diaconis_mosteller.pdf) insisten en ese denominador en su estudio de las coincidencias: qué tan improbable nos parece algo depende de cuántas oportunidades hubo de notarlo y de qué habríamos aceptado como coincidencia. (La cuenta de los cien grupos es de este ensayo, no de su artículo, y cambiaría si los grupos dependieran unos de otros.)
 
@@ -149,9 +149,9 @@ La distribución uniforme de partida y la probabilidad fija son compromisos sobr
 
 ## Un entorno compartido también lo ensancha
 
-Ahora imagina que cada lote tiene su propio entorno, $P\sim\operatorname{Beta}(2.4,1.6)$, y que los veinte ensayos son independientes solo *condicionados* a él. En promedio la probabilidad de éxito sigue siendo $0.60$, pero compartir el entorno crea una correlación de $0.20$, y la varianza del conteo es
+Ahora imagina que cada lote tiene su propio entorno, $P\sim\operatorname{Beta}(2{,}4;\,1{,}6)$, y que los veinte ensayos son independientes solo *condicionados* a él. En promedio la probabilidad de éxito sigue siendo $0{,}60$, pero compartir el entorno crea una correlación de $0{,}20$, y la varianza del conteo es
 
-$$\operatorname{Var}(K)=np(1-p)\{1+(n-1)\rho\}=23.04,$$
+$$\operatorname{Var}(K)=np(1-p)\{1+(n-1)\rho\}=23{,}04,$$
 
 frente a 4,80 si los ensayos fueran independientes sin más. Las fórmulas se parecen a las del apartado anterior y cuentan otra historia. Allá había una sola probabilidad, que no conocíamos; aquí hay una por entorno, y cambian. Con mirar lo ancha que es una distribución no alcanza para saber cuál de las dos la produjo.
 
@@ -185,7 +185,7 @@ $$Y(a)=g(a,X,U),\qquad
 
 Fijar una acción es distinto de seleccionar a quienes casualmente la tomaron, y [Pearl](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf) le da a esa diferencia un lenguaje formal con los modelos causales estructurales. Antes de estimar el contraste, define qué políticas son factibles, con qué presupuesto, para qué resultado y en qué población. La asignación aleatoria aporta evidencia sobre el efecto de una política. Una comparación observacional tiene que explicar, de manera defendible, los factores de confusión y la superposición de las condiciones previas.
 
-En un agente, ese cambio puede ser su política de reintentos. Prueba varias en entornos muestreados de forma independiente, con ejecuciones pareadas cuando un entorno de pruebas controlado lo permita; inyecta una falla concreta en una herramienta y mide si la recuperación depende de la política. Así se ve qué fallas cambia una acción y qué variación del entorno persiste con cada una. Lo que se obtiene es el efecto causal de una intervención factible. Cuánto de lo que pasó fue obra de una persona es otra cuestión, y el experimento no la contesta. El protocolo de replay, con sus supuestos, está en el tercer ensayo.
+En un agente, ese cambio puede ser su política de reintentos. Prueba varias en entornos muestreados de forma independiente, con ejecuciones pareadas cuando un harness de pruebas controlado lo permita; inyecta una falla concreta en una herramienta y mide si la recuperación depende de la política. Así se ve qué fallas cambia una acción y qué variación del entorno persiste con cada una. Lo que se obtiene es el efecto causal de una intervención factible. Cuánto de lo que pasó fue obra de una persona es otra cuestión, y el experimento no la contesta. El protocolo de replay, con sus supuestos, está en el tercer ensayo.
 
 ## La referencia también se comprueba
 

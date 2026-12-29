@@ -13,7 +13,7 @@ readerGuide:
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real. Las cifras vienen de la corrida guardada y de mediciones locales que la reproducen. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), con el error en su API, y los umbrales de alerta son puntos de partida que dependen de tu aplicación."
 ---
 
-> **Serie MLOps Completo:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
+> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
 
 El RandomForest que este proyecto registró en enero de 2026 se equivoca, en promedio, en un 20,40 % del valor que tiene que predecir. GradientBoosting, que también se probó, se equivoca en un 16,98 %. Entre las dos corridas guardadas hay 3,4 puntos de MAPE (el error porcentual absoluto medio). Ahora toma ese mismo RandomForest y pásale el test set tal como lo prepara el API que lo sirve. El error sube a 107,01 %.
 
@@ -61,7 +61,7 @@ En el Step 03 el pipeline entrena un KMeans con la latitud y la longitud, y el m
 ```python
 # Durante training
 kmeans = KMeans(n_clusters=2, random_state=42)
-kmeans.fit(X_geo)  # Entrena con los 20,640 distritos del dataset
+kmeans.fit(X_geo)  # Entrena con los 20.640 distritos del dataset
 df['cluster_label'] = kmeans.predict(X_geo)
 
 # Entrenas el modelo
@@ -552,7 +552,7 @@ Step 05: Model Selection
 └── Output: Mejor algoritmo + sus mejores parámetros del grid
 
 Step 06: Hyperparameter Sweep
-├── Optimiza UN algoritmo, el que indica config.yaml
+├── Optimiza UN algoritmo (en enero, siempre RandomForest)
 ├── Bayesian optimization con 60 runs (sweep_count en config.yaml)
 ├── Objetivo: Encontrar una buena configuración para ese algoritmo
 ├── Métrica principal: wMAPE (Weighted MAPE, menos sesgado)
@@ -565,7 +565,7 @@ Step 07: Model Registration
 └── Output: Modelo versionado listo para deployment
 ```
 
-(La línea del Step 06 sobre `config.yaml` describe enero. En febrero eso cambió.)
+(Desde febrero, el Step 06 ajusta el algoritmo que ganó en el Step 05.)
 
 Los pasos van separados por lo que cuestan. Un sweep de 60 runs para cada uno de los 5 algoritmos serían 300 runs, la mayoría gastados en modelos que vas a descartar. Primero decides la estrategia (qué algoritmo) y después la táctica (qué hiperparámetros).
 
@@ -843,7 +843,7 @@ all_model_names:
 
 Ganó GradientBoosting. El archivo solo conserva las métricas del ganador, así que no puedo darte los números de los otros cuatro modelos.
 
-En enero, ese resultado se quedó en el archivo. `main.py` no se lo pasaba al Step 06, que siempre afinaba un random forest, y ese es el modelo que se registró y que sigue la serie:
+En enero, el Step 05 todavía no escribía ese archivo, y su ganador se quedó en el bucket. `main.py` no se lo pasaba al Step 06, que siempre afinaba un random forest, y ese es el modelo que se registró y que sigue la serie:
 
 | Métrica en test | GradientBoosting (Step 05) | RandomForest (Step 06, registrado) | GradientBoosting (sweep posterior) |
 |---|---:|---:|---:|
@@ -893,10 +893,10 @@ Si lo que sube son los precios, se mueve la distribución de lo que quieres pred
 
 ```python
 # Datos de training (censo de 1990)
-#   media de median_house_value = 206,856
+#   media de median_house_value = 206.856
 
 # Datos de producción hipotéticos, tras un boom inmobiliario
-#   media de median_house_value = 400,000
+#   media de median_house_value = 400.000
 
 # Un RandomForest promedia precios que ya vio:
 # no puede predecir por encima del más alto de training
@@ -982,7 +982,7 @@ Empieza a guardar los inputs del API desde el día 1. Es barato, y sin ellos no 
 # W&B logger extension (lo que agregarías a wandb_logger.py)
 class WandBLogger:
     def log_drift_alert(self, feature_name, psi_value, threshold=0.2):
-        if psi_value > threshold:
+        if psi_value >= threshold:
             wandb.alert(
                 title=f"DATA DRIFT: {feature_name}",
                 text=f"PSI={psi_value:.3f} exceeds threshold {threshold}",

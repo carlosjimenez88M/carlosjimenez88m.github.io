@@ -18,6 +18,14 @@ This publication brings interpretation and experiments together. A musical readi
 
 The [experiment index](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
+## December 29, 2026 — English and Spanish Versions Compared
+
+Every pair of pages was read side by side, except Part 2 of the MLOps series, and disputed figures were checked against the saved data. No experiment was rerun. Most changes bring one translation back in line with the other. These correct something both versions said:
+
+- **Queens of the Stone Age.** The [article](/post/2026-11-03-qotsa-from-loop-to-arc/) was revised earlier this month without an entry here. Its first version said no embedding tested detects who does what to whom, in what order, or under what condition. The drift measure behind part of that claim gives the same score to a song and its reversal, so it could not test direction. A direct test on 210 synthetic items found the ability uneven, not absent. This time, several figures were corrected against the published files: the upper bound of two sets of q-values is 0.025, not 0.023 and 0.017; `e5-large` scores 0.864 on `if`/`then`, not 0.871, which was only half of the test; and two p-value ranges and two medians were off. No result changes sides.
+- **Songs about fear.** The [article](/post/2026-10-11-fear-songs-embeddings/) didn't say that a fear named only to be denied also counts. That happens in four of the 56 songs, according to both readings. One of them, *Algo tú*, was described as if the fear were felt. The article also said that only one reading places the threat of *Hurt* inside the self. Both do; what one of them doubts is whether there is fear.
+- **MLOps pipeline.** [Part 3](/post/anatomia-pipeline-mlops-part-3-en/) said the January winner stayed in a file, and that the sweep took its algorithm from the configuration. That file didn't exist until February, and the January sweep always tuned a random forest.
+
 ## December 29, 2026 — Editorial Revision of the Posts
 
 Twenty-five articles were rewritten, in English and Spanish. No experiment was rerun, and the recorded results are the same. Checking the prose against the data files and the code turned up claims that were wrong or went further than the evidence. These corrections change how a result should be read:

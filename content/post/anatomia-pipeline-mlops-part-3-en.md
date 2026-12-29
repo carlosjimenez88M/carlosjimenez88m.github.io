@@ -124,7 +124,7 @@ A seed fixes the algorithm's random choices, not its result. With other data and
 
 In the predictions, though, the wrong cluster hardly shows:
 
-| What the model receives | MAPE |
+| What the model receives | MAPE on the test set |
 |---|---:|
 | Features prepared as in training | 20.40% |
 | Same features, but with the API's synthetic `cluster_label` | 20.44% |
@@ -554,7 +554,7 @@ Step 05: Model Selection
 └── Output: Best algorithm + its best grid parameters
 
 Step 06: Hyperparameter Sweep
-├── Optimizes ONE algorithm, the one set in config.yaml
+├── Optimizes ONE algorithm (January: always RandomForest)
 ├── Bayesian optimization with 60 runs (sweep_count in config.yaml)
 ├── Objective: Find a good configuration for that algorithm
 ├── Primary metric: wMAPE (Weighted MAPE, less biased)
@@ -567,7 +567,7 @@ Step 07: Model Registration
 └── Output: Versioned model ready for deployment
 ```
 
-(The line about `config.yaml` in Step 06 describes January. In February that changed.)
+(Since February, Step 06 has tuned the algorithm that won Step 05.)
 
 The steps are separate because of what they cost. A 60-run sweep for each of the 5 algorithms would be 300 runs, most of them spent on models you're going to discard. First you decide the strategy (which algorithm), then the tactics (which hyperparameters).
 
@@ -845,7 +845,7 @@ all_model_names:
 
 GradientBoosting won. The file only keeps the winner's metrics, so I can't give you the other four models' numbers.
 
-In January, that result stayed in the file. `main.py` didn't pass it to Step 06, which always tuned a random forest, and that's the model that was registered and that the series follows:
+In January, Step 05 didn't write that file yet, and its winner stayed in the bucket. `main.py` didn't pass it to Step 06, which always tuned a random forest, and that's the model that was registered and that the series follows:
 
 | Test metric | GradientBoosting (Step 05) | RandomForest (Step 06, registered) | GradientBoosting (later sweep) |
 |---|---:|---:|---:|
@@ -984,7 +984,7 @@ Start saving the API's inputs from day 1. It's cheap, and without them there'll 
 # W&B logger extension (what you would add to wandb_logger.py)
 class WandBLogger:
     def log_drift_alert(self, feature_name, psi_value, threshold=0.2):
-        if psi_value > threshold:
+        if psi_value >= threshold:
             wandb.alert(
                 title=f"DATA DRIFT: {feature_name}",
                 text=f"PSI={psi_value:.3f} exceeds threshold {threshold}",

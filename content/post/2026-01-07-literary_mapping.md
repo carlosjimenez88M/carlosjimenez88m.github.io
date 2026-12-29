@@ -516,7 +516,7 @@ In the part we can see, there are no important words in common, so perhaps the m
 
 ## The map says where to read
 
-I started this exercise wanting to see the shape of stories, the way Vonnegut drew it. What I got is more modest and, I think, more useful: an index. A high cosine between Thackeray and McIntosh doesn't say that one read the other. It says "compare these two passages," and the rest is work for a historian, with dates, letters, and records of who read what.
+I started this exercise wanting to see the shape of stories, the way Vonnegut drew it. What I got is more modest and, I think, more useful: an index. A high cosine between Finley and Hale doesn't say that one read the other. It says "compare these two passages," and the rest is work for a historian, with dates, letters, and records of who read what.
 
 Using it that way takes three fixes: remove the duplicates, both the rows and the lines; clear out the catalogs; and compare the narrative axis with fragments in which several people have marked the emotion.
 

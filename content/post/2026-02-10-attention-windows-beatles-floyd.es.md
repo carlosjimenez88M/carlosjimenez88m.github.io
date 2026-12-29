@@ -50,11 +50,11 @@ El barrido guardado para `text-embedding-ada-002` recorre cinco umbrales sobre l
 ![Gráfico de líneas de la longitud media de la ventana frente al umbral de similitud de ada-002, de 0,75 a 0,95. Ambos álbumes caen de unas nueve líneas en 0,75 a cerca de una en 0,80 y a menos de 0,6 desde 0,85. La línea de los Beatles se mantiene un poco por encima de la de Pink Floyd, dentro de bandas anchas que se solapan.](/img/attention-windows/fig9_threshold_sensitivity_ada002.png)
 *Ventana media por umbral con ada-002. Las bandas son una desviación estándar de los valores por línea, no intervalos de confianza. Su parte negativa no tiene sentido, porque una ventana no puede medir menos de cero.*
 
-La media de los Beatles es mayor en los cinco umbrales, y cuánto mayor depende de cuál elijas. Con 0,75, los dos álbumes están casi empatados. Con 0,95, la razón entre ellos pasa de 30, porque la media de Pink Floyd es casi cero. «2,3 veces más larga» es una frase sobre $\theta = 0.85$; con otro umbral, los mismos discos dan otra frase.
+La media de los Beatles es mayor en los cinco umbrales, y cuánto mayor depende de cuál elijas. Con 0,75, los dos álbumes están casi empatados. Con 0,95, la razón entre ellos pasa de 30, porque la media de Pink Floyd es casi cero. «2,3 veces más larga» es una frase sobre $\theta = 0{,}85$; con otro umbral, los mismos discos dan otra frase.
 
 ## Con 0,85, una canción pone un tercio de la suma y otra, más de la mitad
 
-Las 403 líneas de los Beatles vienen de 17 canciones y las 208 de Pink Floyd, de siete. Con $\theta = 0.85$, las ventanas de los Beatles suman 228 líneas, y 79 las aporta *The End*. Las de Pink Floyd suman 52, y *Eclipse* pone 31. Hasta la canción que más pesa puede cambiar con el umbral: con 0,75, en *Abbey Road*, es *Come Together*.
+Las 403 líneas de los Beatles vienen de 17 canciones y las 208 de Pink Floyd, de siete. Con $\theta = 0{,}85$, las ventanas de los Beatles suman 228 líneas, y 79 las aporta *The End*. Las de Pink Floyd suman 52, y *Eclipse* pone 31. Hasta la canción que más pesa puede cambiar con el umbral: con 0,75, en *Abbey Road*, es *Come Together*.
 
 Cientos de líneas parecen una muestra grande, pero las de una canción dependen unas de otras, y al final hay un álbum de cada banda. Con tanto peso en tan pocos lugares, de aquí no sale una regla sobre cómo escribe ninguna de las dos bandas.
 

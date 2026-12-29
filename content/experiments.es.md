@@ -26,7 +26,7 @@ Compara el contexto completo, las canciones recientes, un resumen progresivo y l
 
 El estudio sigue las trayectorias completas además del contexto final. Incluye fallas de atribución y un problema de cronología en una pregunta de referencia. Esas limitaciones importan al interpretar los promedios por política.
 
-[Lee la Parte II](/es/post/2026-09-11-memory-is-not-context/) · [Descarga los materiales](/examples/album-memory-v2-study.zip) · [Examina el paquete de revisión a ciegas](/examples/album-memory-v2/human-review.html) · [Medias guardadas por política](/examples/album-memory-v2/policy_means.csv) · [Instrucciones](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/album-memory-v2)
+[Lee la Parte II](/es/post/2026-09-11-memory-is-not-context/) · [Descarga los materiales](/examples/album-memory-v2-study.zip) · [Examina el paquete de revisión a ciegas (en inglés)](/examples/album-memory-v2/human-review.html) · [Medias guardadas por política](/examples/album-memory-v2/policy_means.csv) · [Instrucciones](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/album-memory-v2)
 
 El paquete de revisión funciona localmente en el navegador y te permite descargar tus valoraciones. No me las envía. Los experimentos de enrutamiento y presupuesto propuestos para la Parte III no se han ejecutado.
 
@@ -36,7 +36,7 @@ El paquete de revisión funciona localmente en el navegador y te permite descarg
 
 **Estado:** estudio exploratorio del catálogo de ocho discos de estudio (1998–2023), 88 letras y 513 estrofas (dos lectores automáticos, κ = 0,34 para «tiene arco»; seis representaciones del texto; embeddings de OpenAI en cuatro dimensiones; ejes direccionales prerregistrados y ajustes Benjamini–Hochberg FDR), acompañado por un benchmark relacional sintético en inglés de 210 ítems (840 comparaciones) en cuatro bi-encoders locales, dos rerankers cross-encoder locales y sondas post hoc sobre vectores congelados. Solo letras; todavía sin anotación humana. Cargos originales de proveedores: USD 3,61; todas las corridas locales USD 0,00.
 
-El resultado más firme del catálogo es formal: la novedad sube en las seis representaciones y la recurrencia baja en cinco de seis sobre tres periodos (cuatro de seis comparando solo temprano frente a tardío), siguiendo la desaparición del estribillo sin un relevo hacia arcos en 2005–2007. La deriva original es simétrica ante la inversión del orden y no puede probar dirección ni con un modelo perfecto; en ejes fijos, solo «Fortress» sobrevive a FDR. En los 210 ítems sintéticos (solapamiento léxico y posición superficial en 0,500), cuatro bi-encoders locales puntúan entre 0,538 y 0,671 (al azar en orden bajo coseno, casi sin mejora con sondas post hoc), `BAAI/bge-reranker-v2-m3` llega a 0,826 y `ms-marco-MiniLM-L-6-v2` queda en 0,556. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican letras ni respuestas crudas de proveedores.
+El resultado más firme del catálogo es formal: la novedad sube en las seis representaciones y la recurrencia baja en cinco de seis sobre tres periodos (cuatro de seis comparando solo temprano frente a tardío), siguiendo la desaparición del estribillo sin un relevo hacia arcos en 2005–2007. La deriva original es simétrica ante la inversión del orden y no puede probar dirección ni con un modelo perfecto; en ejes fijos, solo «Fortress» sobrevive a FDR. En los 210 ítems sintéticos (solapamiento léxico y posición superficial en 0,500), cuatro bi-encoders locales puntúan entre 0,538 y 0,671 (cerca del azar en orden bajo coseno, casi sin mejora con sondas post hoc), `BAAI/bge-reranker-v2-m3` llega a 0,826 y `ms-marco-MiniLM-L-6-v2` queda en 0,556. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican letras ni respuestas crudas de proveedores.
 
 [Lee el estudio](/es/post/2026-11-03-qotsa-from-loop-to-arc/) · [Arcos por álbum y controles (JSON)](/research/qotsa-evolution/arc-development.json) · [Trayectorias de las estrofas (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Series de tiempo de los temas (JSON)](/research/qotsa-evolution/topics-timeline.json) · [Ejes direccionales y FDR (JSON)](/research/qotsa-evolution/directional-axis-and-fdr.json) · [Benchmark relacional de 210 ítems (JSON)](/research/qotsa-evolution/relational-benchmark-results.json) · [Sondas post hoc de embeddings (JSON)](/research/qotsa-evolution/relational-probe-results.json)
 
@@ -46,17 +46,17 @@ El resultado más firme del catálogo es formal: la novedad sube en las seis rep
 
 **Estado:** ocho casos exploratorios de retorno en cuatro álbumes seleccionados (54 pistas, 53 con letra). Los casos se eligieron después de unas primeras lecturas para comparar mecanismos distintos; su distribución describe esa selección, no la frecuencia de cada mecanismo. Lectores separados de OpenAI y Anthropic; sin audio y sin valoraciones humanas.
 
-[Lee el estudio](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Explora los ocho retornos](/research/motif-arcs/returns.html) · [Convergencia, divergencia y controles con frases](/research/motif-arcs/convergence.html)
+[Lee el estudio](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Explora los ocho retornos (en inglés)](/research/motif-arcs/returns.html) · [Convergencia, divergencia y controles con frases (en inglés)](/research/motif-arcs/convergence.html)
 
 ## ¿Cómo cambiaron las canciones sobre el miedo?
 
 **Pregunta:** en las canciones que hablan de miedo, ¿a qué se teme, quién lo siente, cómo responde la canción y qué protege?
 
-**Estado:** muestra intencional de 120 canciones de 1980 a 2026, 12 en inglés y 12 en español por período; 56 tienen miedo explícito o implícito. Una lectura anonimizada por pares hecha por un modelo de lenguaje y un análisis de embeddings separado. Solo letras, con corte el 11 de octubre de 2026. Los porcentajes describen esta muestra, no toda la música popular.
+**Estado:** muestra intencional de 120 canciones de 1980 a 2026, 12 en inglés y 12 en español por período; 56 tienen miedo explícito o implícito. Dos lecturas anonimizadas de cada canción, hechas por un modelo de lenguaje, y un análisis con embeddings de los pasajes que esas lecturas marcaron y ponderaron. Solo letras, con corte el 11 de octubre de 2026. Los porcentajes describen esta muestra, no toda la música popular.
 
 [Lee el estudio](/es/post/2026-10-11-fear-songs-embeddings/) · [Explorador: las 56 canciones y sus arcos](/research/fear-lyrics/story/explorador.html) · [Descarga el código y los resultados públicos](/examples/fear-lyrics-study.zip)
 
-## ¿Qué puede significar la suerte en estadística?
+## ¿Qué puede entender la estadística por suerte?
 
 **Pregunta:** ¿cómo deberían influir la clase de referencia, la selección y la unidad de muestreo en lo que concluimos de un resultado favorable, incluida una evaluación de IA?
 

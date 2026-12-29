@@ -514,7 +514,7 @@ En lo que vemos no hay palabras importantes en común, así que quizá el modelo
 
 ## El mapa dice dónde leer
 
-Empecé este ejercicio con ganas de ver la forma de las historias, tal como la dibujaba Vonnegut. Lo que obtuve es más modesto y, creo, más útil: un índice. Un coseno alto entre Thackeray y McIntosh no dice que uno haya leído al otro. Dice «compara estos dos pasajes», y el resto es trabajo de historiador, con fechas, cartas y lecturas.
+Empecé este ejercicio con ganas de ver la forma de las historias, tal como la dibujaba Vonnegut. Lo que obtuve es más modesto y, creo, más útil: un índice. Un coseno alto entre Finley y Hale no dice que uno haya leído al otro. Dice «compara estos dos pasajes», y el resto es trabajo de historiador, con fechas, cartas y lecturas.
 
 Para usarlo así faltan tres correcciones: quitar los duplicados, los de las filas y los de las líneas; limpiar los catálogos; y comparar el eje narrativo con fragmentos en los que varias personas hayan anotado la emoción.
 
