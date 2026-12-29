@@ -10,8 +10,8 @@ draft: false
 images: ["/img/social/memory-is-not-context.png"]
 socialImageAlt: "A smaller final context can conceal a more expensive sequence of model calls"
 readerGuide:
-  summary: "A smaller final context can conceal a more expensive sequence of model calls. This study compares memory policies, follows the evidence behind their answers, and examines cases where the verifier accepts an unsupported interpretation. The central engineering question is what the complete decision process costs and establishes."
-  scope: "Four albums and a fallible online verifier. Acceptance is not independently established correctness; the human-review packet has no completed ratings."
+  summary: "An adaptive memory and a plain embedding search tied at 18 of 20 accepted answers, but the first used, on average, about 3.8 times the tokens of the second. The model grading them let mistakes through from both, so the tie says less than it seems to."
+  scope: "Four albums, 24 questions, and a single run per question and setting. Models produced the source cards, the questions, and the verdicts. \"Accepted\" doesn't mean correct, and there are no human ratings yet."
   resources:
     - label: "Download study materials"
       url: "/examples/album-memory-v2-study.zip"
@@ -19,17 +19,13 @@ readerGuide:
       url: "/experiments/"
 ---
 
-An agent answered a question about *Infest* with 2,326 tokens of memory in its final context. Getting to that answer required thirteen model calls and 19,831 input and output tokens. The verifier accepted it. One of its claims attributed evidence from the fourth song to the first.
+An agent answered a question about Papa Roach's *Infest* with 2,326 tokens of memory in its final context. Getting there took thirteen model calls and 19,831 input and output tokens. The model that checked the answers accepted this one, even though one of its claims credited the album's first song with evidence from the fourth. Nothing in that last prompt shows the spending, and nothing in the score shows the mistake.
 
-That execution contains the central problem of this study. A smaller context can conceal a more expensive decision process, and an accepted answer can conceal an unsupported interpretation. Neither becomes visible if the experiment ends at the final prompt or the aggregate score.
+In [Part I](/post/2026-09-11-langgraph-mlflow-album-memory/), I examined how much evidence about an album survives different memory policies. That left another question. Suppose the agent also gets a map of how the songs relate, and permission to expand its context when it comes up short. Does it improve enough to pay for the extra work? Judging by the answers accepted, it didn't. It tied with an embedding search that spent, on average, a little over a quarter as much.
 
-In [Part I](/post/2026-09-11-langgraph-mlflow-album-memory/), I examined how much evidence about an album survives different memory policies. Here the question becomes more demanding: **does representing relations between songs, and letting an agent expand its context, improve the evidence it can use enough to justify the additional work?**
+## The same score for 3.8 times the tokens
 
-The result challenges the engineering hypothesis. It also challenges the instrument used to evaluate it.
-
-## I. Results at a glance
-
-Each setting answers the same 24 questions: 20 positive questions and four questions whose premises are not established by the source cards. “Acceptance” below means the positive answer passed an online model verifier and a structural gate. It does **not** mean independently established correctness. Trajectory tokens include all generation, sufficiency and verification calls, averaged over all 24 questions.
+Every setting answered the same 24 questions: 20 positive ones, and four built on a premise the sources don't establish, where the right move is to abstain.
 
 | Policy | Positive answers accepted | Mean trajectory tokens |
 | --- | ---: | ---: |
@@ -38,190 +34,122 @@ Each setting answers the same 24 questions: 20 positive questions and four quest
 | Embedding retrieval · 1,600-token cap | 18/20 · 90% | 2,713 |
 | Adaptive relational memory · threshold 3 | 18/20 · 90% | 10,336 |
 
-**Adaptive memory matched the best observed embedding setting's acceptance while consuming approximately 3.8× its trajectory tokens.** Under those two measured quantities, the simpler retriever dominates this controller.
+The last column is the average, over all 24 questions, of the tokens used by every call behind an answer: deciding whether the evidence is enough, generating, and verifying. "Accepted" means the answer got past a model verifier and a gate, written in code, that checks its structure. An answer can get past both and still be wrong, like the one about *Infest*.
 
-There are two immediate qualifications. The 1,600-token setting was selected after inspecting the budget grid; it is an observed comparison point, not a validated optimum. More seriously, the adaptive controller uses the online verifier to decide whether to retry. Its score measures success at satisfying that checker through bounded search. It is not an independent evaluation of the resulting answer.
+Adaptive memory got to the same 18, and its trajectories averaged about **3.8 times the tokens**. And the tie flatters it. Embeddings sat the exam once. When the verifier failed the adaptive agent, it could expand its context and sit the exam again, with the same teacher grading. Its 18 measures how often it managed to win that teacher over in a limited number of tries.
 
-A previous deterministic attribution screen reduced adaptive acceptance to 85% while leaving embeddings at 90%. The deeper review in this revision finds semantic failures in embeddings too. Neither percentage should be promoted to an accuracy claim.
+Embeddings had an advantage of their own. The 1,600-token cap was picked after seeing the results for every budget, so it's the best point observed, not a validated optimum.
 
-{{< figure src="/img/album-memory-v2/pareto-frontier.svg" alt="Observed online acceptance versus complete trajectory tokens. Embeddings at 1600 and adaptive both reach 18 of 20, at substantially different resource use." caption="The empirical frontier describes this evaluator and these observations. It is not a validated frontier of interpretive correctness." >}}
+{{< figure src="/img/album-memory-v2/pareto-frontier.svg" alt="Observed online acceptance versus complete trajectory tokens. Embeddings at 1600 and adaptive both reach 18 of 20, at substantially different resource use." caption="Verifier acceptance against tokens for the whole trajectory. The frontier describes this evaluator and these observations; it doesn't measure which answers read an album well." >}}
 
-The useful conclusion is therefore narrower than a ranking of memory architectures: **context optimization is not agent optimization.** Context size is one resource inside a trajectory. The evidence standard must apply to the answer produced at the end of that trajectory, including the relations its prose asserts.
+## The bet was on remembering how songs relate
 
-## II. Why use albums to investigate agent memory?
+My interest in musical and argumentative arcs starts from something retrieval systems tend to flatten: a theme can come back without going anywhere. Two songs can be about loss without being two stages of a recovery, and gratitude late in an album can coexist with grief. A similarity search may bring back both songs, but it won't say what one does to the other. The bet was to store that too.
 
-My interest in musical and argumentative arcs begins with a distinction that retrieval systems often flatten: recurrence is not development. Two songs can discuss loss without occupying successive stages of recovery. A later expression of gratitude can coexist with grief. A different voice can introduce resistance without continuing the same protagonist's story.
+The material is four albums, *Californication*, *Infest*, *Abbey Road*, and *De todas las flores*, split into 56 units ("Tightrope" is kept separate from "Thrown Away"). Each unit has a card with three paraphrased claims, and each claim has an address: `T04:C2` is the second claim about the fourth song. There are 168 of them. A model wrote them for Part I, and they aren't validated against the lyrics here. They also leave out harmony, timbre, and transitions, which in *Abbey Road* can carry the continuity while the lyrics change characters, and the ones for Natalia Lafourcade paraphrase Spanish lyrics in English, which adds another layer of interpretation. An agent with full context has all the cards, which is a good deal less than having the album.
 
-An argumentative arc requires more than shared vocabulary. A position encounters a qualification, an alternative, or counterevidence. The analytical task is to identify that relationship and explain why its sources support it. An album gives the problem an explicit order while leaving its interpretation open to disagreement.
+The relation memory was built from those cards, twelve relations per album, before the questions existed. Each one links two claims, names the kind of link (return, contrast, transformation, or counterpoint), and explains it with a caution attached. It's a hypothesis derived from the cards, so it can't be used to confirm them.
 
-The corpus contains *Californication*, *Infest*, *Abbey Road*, and *De todas las flores*: 56 analytical units, including “Tightrope” separately from “Thrown Away.” Each unit contributes three paraphrased source claims with addresses such as `T04:C2`. The experiment operates on those **168 model-produced claims**, inherited from Part I. They are silver annotations, not human ground truth.
+{{< figure src="/img/album-memory-v2/relation-memory.svg" alt="Twelve source-addressed relation hypotheses per album connect track positions, colored by interpretive relation type." caption="The relation memory that was tested. Arc height is a layout choice and says nothing about confidence or strength of evidence. With twelve relations per album, the one a question needs may be missing." >}}
 
-This boundary matters. The inputs do not represent harmony, timbre, performance, production or transitions. In *Abbey Road*, continuity can be carried by the music while the lyrics change characters. English paraphrases of Natalia Lafourcade's Spanish lyrics introduce another layer of interpretation. Even full context means all the cards, not all the evidence a listener could use.
+It was up against simpler options: giving the agent every card, only the last three, or Part I's rolling summary; or choosing cards by their words (TF-IDF) or by semantic similarity (embeddings). The model that answers, the questions, and the cards were the same for all of them. The methods that choose, including the one that retrieves relations along with their cards, were tried at caps of 400, 800, 1,200, 1,600, and 2,400 tokens. Cards go in whole, and a relation's explanation counts against the same cap as the evidence. The instructions and the question are extra.
 
-The study consequently tests an agent's handling of a bounded analytical representation. It does not discover an album's definitive narrative, validate the annotations against the lyrics, or establish four general musical topologies from four chosen examples.
+The adaptive version starts at 400 tokens. A model scores from zero to four whether the evidence looks sufficient. In the main run, a three is enough for the agent to answer; below that, the controller moves up to the next cap, and at the last one, the complete relational memory, the agent answers whatever the score. The verifier checks the answer unless the agent abstained. If the answer isn't accepted, the controller also moves up, as long as there's a cap left. It has a limit on rounds and none on cumulative tokens.
 
-The engineering distinction has a useful precedent in [LongMemEval](https://arxiv.org/abs/2410.10813), which separates indexing, retrieval and reading in conversational memory. I borrow that decomposition, not its benchmark validity or results. Here we also need to distinguish reading a source from defending a relation between sources.
+There are six questions per album, one of each kind: adjacent songs, distant songs, a transformation, a contradiction, three songs in order, and an unsupported premise. `gpt-4.1-mini` wrote them, along with their reference answers. In a separate call, the same model searched all the cards for anything that could answer the unsupported ones. Answers are asked to stay within 90 words and four claims, each citing exact addresses. The main grid has 456 trajectories, and two more thresholds add 48, for a total of 504. They're still **24 questions**, though, and each combination ran only once, so there's no telling how much a rerun would change.
 
-## III. What was actually compared
+(The split between indexing, retrieving, and reading comes from [LongMemEval](https://arxiv.org/abs/2410.10813); I borrow neither its benchmark nor its results. This study needed one more split, between reading a source and defending a relation between two of them.)
 
-The memory policies share the answer model, question and source-card archive. What changes is selection and, for the adaptive policy, the path taken before stopping.
+## The last prompt was hiding thirteen calls
 
-| Policy | Selection and exposed representation |
-| --- | --- |
-| Full | All compact source cards |
-| Recent | Last three source cards |
-| Summary | Part I's rolling summary, retaining its provenance limitations |
-| TF-IDF | Whole cards ranked by lexical relevance |
-| Embedding | Whole cards ranked by semantic similarity |
-| Relational | Ranked relation hypotheses plus their supporting cards |
-| Adaptive relational | Relational retrieval with expansion after insufficient evidence or failed verification |
+This is the *Infest* run from the opening:
 
-The three ranked retrieval methods use memory caps of 400, 800, 1,200, 1,600 and 2,400 tokens. Cards are packed whole; the instruction and question are additional input. Relation prose consumes the same budget as source evidence. Recent and summary are single controls, not repeated under artificial budget labels.
+{{< figure src="/img/album-memory-v2/mlflow-infest-trace.png" alt="Actual MLflow trace for the Infest distant adaptive case. Thirteen chat-model spans appear on the execution timeline; the header records 19,831 tokens. The first sufficiency response identifies missing second-half evidence." caption="The original Infest execution in MLflow 3.16.0, filtered to its thirteen chat-model calls. The first one, selected here, explains why retrieval has to expand; the header counts the complete trace. Success means the execution finished, not that its interpretation was correct." >}}
 
-The relation memory contains twelve generated edges per album. Each edge has two source addresses, a type—return, contrast, transformation or counterpoint—and an interpretive explanation with a caution. Edges are constructed before the new questions and carry no numerical confidence. An edge is a hypothesis derived from the cards, not independent corroboration of them.
+The first call did its job. It noticed there was no evidence from the second half of the album and declined to generate. At the caps that followed, the controller generated, verified, and expanded again. Those final 2,326 tokens are the memory from the last pass. They leave out the earlier contexts, the repeated instructions, the sufficiency decisions, the failed attempts, and the verdicts.
 
-{{< figure src="/img/album-memory-v2/relation-memory.svg" alt="Twelve source-addressed relation hypotheses per album connect track positions, colored by interpretive relation type." caption="The tested relation memory. Arc height is layout, not confidence or evidential strength. Sparse generated edges can omit the relationship a question needs." >}}
+Adapting can also be cheap. A question of the same type about *Californication* was settled at the first cap, with 330 tokens of memory and a 2,305-token trajectory. But the policy averages 10,336, a long way from that short path.
 
-Retrieval uses `text-embedding-3-small` through separate card and relation namespaces in LangGraph's `InMemoryStore`. Relation ranking also includes a fixed preference for types relevant to the public task. Neither retriever receives the designated answer IDs.
+{{< figure src="/img/album-memory-v2/trajectory-economics.svg" alt="Mean trajectory tokens split into sufficiency, answer generation and verification for four selected policies." caption="Mean tokens by stage. Deciding and verifying are part of the system too: counting only the last generation would favor policies that push the work into other calls." >}}
 
-The adaptive controller starts at 400 tokens and can visit 800, 1,200, 1,600, 2,400 and complete relational memory. A sufficiency model assigns an ordinal score from zero to four. At the primary threshold of three, the controller generates when evidence appears sufficient, then verifies the answer. Failure can trigger another expansion. The process terminates at the final level; it has a round limit but no hard cumulative-token limit.
+That's why optimizing the context isn't the same as optimizing the agent. To see the difference you have to record the route: which evidence reached each call, what justified another round, which prompt version produced the verdict. Here that's done by `mlflow.langchain.autolog()` and `mlflow.openai.autolog()` under a root span, `context_allocation`, with one run per case and versioned prompts; [MLflow's LangGraph integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) lets you add spans of your own. A complete trace shows how a verdict was reached, but it can't make the verdict right.
 
-There are six questions per album: local adjacency, distant comparison, transformation, contradiction, an ordered three-song relation, and an unsupported premise requiring abstention. The answer contract requests at most 90 words and four atomic claims, each citing exact source addresses. Questions and expected answers are model-generated. A separate model challenged the proposed negative cases against the complete cards, which improves screening without making them human-validated negatives.
+## It spent the most where it gained nothing
 
-The primary grid contains 456 trajectories. Two additional adaptive thresholds add 48, for 504 total. These are **24 questions evaluated repeatedly under different settings**, not 504 independent research examples. Each question-setting has one generated outcome; this grid does not estimate variation from repeated hosted-model execution.
+{{< figure src="/img/album-memory-v2/task-acceptance-tokens.svg" alt="Two heatmaps compare four policies across six task types: accepted responses out of four and mean whole-trajectory tokens." caption="Four questions per cell, one per album. The positive-task columns show verifier acceptance; the abstention column shows correct refusals. One changed answer moves a cell by 25 percentage points." >}}
 
-## IV. The evaluator became part of the result
+Broken down by type of question, the tie looks different. Adaptive memory had one more answer accepted than embeddings on adjacent songs and one more on distant songs, and it lost two on contradictions. Those were also the most expensive: **15,803 tokens** on average against **2,773**, to end up at 2/4 against 4/4. On three-song questions it averaged 11,540 against 2,850, and both policies reached 4/4. On unsupported premises it averaged 11,813 and abstained correctly in 3/4, the same as embeddings.
 
-The original article acknowledged one false positive. That was necessary, but insufficient. It left the impression that correcting one source-ID mismatch might recover a trustworthy ranking.
+So it gained no advantage on any of its three most expensive kinds of question. Refusing isn't free, either: in each of its three correct abstentions, the agent had gone up through every cap before it declined to answer.
 
-For this revision, a Codex AI assistant reviewed all **72 final responses** from full context, embedding retrieval at 1,600 tokens, and adaptive retrieval at threshold three. The review read answer prose, structured claims and the complete source-card claims, checking support, attribution, the requested relation, temporal scope, interpretive restraint and abstention. Its [case-by-case notes](/examples/album-memory-v2/editorial-audit.json) are published.
+Relational retrieval without the adaptive loop, at 2,400 tokens, shows another contrast: 4/4 on distant and three-song questions, 1/4 on transformation and contradiction. Maybe relations help with some questions and get in the way of others. With four questions per cell that's a lead to follow up, and embeddings also got 4/4 on three-song questions without needing a graph.
 
-The separate [blind-review packet](/examples/album-memory-v2/human-review.html) contains **24 Full + 24 Embedding1600 + 24 Adaptive responses**, shuffled with policy labels and automated scores withheld. Including the economical baseline matters: reviewing only full context and adaptive memory would leave the comparison that motivates this article unexamined. The form separates evidence support, attribution, the requested relation and narrative defensibility, plus whether the answer should have abstained. No human ratings have been collected.
+## Per accepted answer, 13,782 tokens against 3,617
 
-The completed AI audit is a **post-hoc, non-blind editorial review**, with prior access to policy results. It is not human review, an independent adjudication, or a new gold standard. I report concrete disagreements rather than turning its judgments into a replacement accuracy percentage. The findings are inspectable precisely because the source addresses and original verdicts remain available.
+Divide all the tokens, including those spent on failures and negative questions, by the number of accepted positive answers, and adaptive memory comes to about 13,782 apiece. Embeddings at 1,600 come to about 3,617. The verifier supplies the denominator, so the measure inherits its errors.
 
-### A correct address can support the wrong interpretation
+I use input plus output tokens because the provider's receipts make them auditable. In dollars the ratio might not be 3.8, since the generator and the verifier are different models, and input, cached input, and output can be priced differently. The calculation would be, per model and at prices from a specific date, **uncached input × input price + cached input × cached price + output × output price**, after subtracting cached input from total input so it isn't counted twice.
 
-The expensive *Infest* response assigns societal manipulation to T01 while citing `T04:C2`. The verifier accepts that inconsistent mapping. An explicit-ID check catches it, reducing the primary adaptive result from 18 to 17 accepted positives.
+A trajectory includes every call a policy requires, even when rerunning the experiment reused a saved receipt, so it isn't always the same as what was billed. Preparation (embeddings, relations, and cards) is counted separately. Between concurrency and reused receipts, there's no clean way to compare latency.
 
-But consider the embedding answer to Natalia Lafourcade's three-song question. Its prose describes T08 as nostalgia and loss. Its cited `T08:C1` says that distance does not diminish closeness. Those are different propositions. The verifier explicitly treats the latter as supporting the former. The source address is valid, so the earlier ID-alignment screen misses the error.
+It isn't enough for a memory to earn back what it cost, either. Building Part I's four summaries took 27,875 input tokens. At their average saving per answer, they pay for themselves after about 9.1 queries spread evenly across the four albums, or 2.3 per album on average, counting input only. Paid off or not, they don't keep the provenance this task requires.
 
-This changes how I interpret the embedding result. It remains the economical baseline under the recorded evaluator; it has not demonstrated 90% correctness. The failure is in the semantic binding between prose and evidence, where a syntactically valid citation provides little protection.
+## The judge approved things the sources didn't say
 
-### Contrasting emotions do not refute a linear arc
+How much is that 18 out of 20 worth? After the experiment, an AI assistant, Codex, read the prose and the claims of the **72 final responses** from three policies (full context, embeddings at 1,600 tokens, and adaptive at threshold three), compared them with the complete cards, and left [case-by-case notes](/examples/album-memory-v2/editorial-audit.json). It isn't a human review, and it isn't blind either: Codex already knew how each policy had scored. So what follows are cases anyone can check against the source, with no new accuracy percentage.
 
-For Natalia's contradiction question, full context and embeddings describe early solitude in T01 followed by gratitude in T10. Adaptive contrasts sorrow in T02 with celebration in T12. Either pair can be compatible with a straightforward recovery narrative. To challenge that narrative, the answer must explain a return, persistence, reversal or coexistence that the proposed linear reading cannot adequately account for.
+### A valid address for a sentence that says something else
 
-The embedding answer's claim of counterevidence is therefore under-argued even though its two source addresses are sensible. The problem is not solved by finding more relevant text. The model must establish the requested relation rather than repeat the question's label.
+The expensive *Infest* answer attributes societal manipulation to T01 and cites `T04:C2`. The verifier accepted it. A filter in code that compares the song number with the citation does catch it, and brings adaptive memory down from 18 accepted answers to 17, or 85%. Embeddings stay at 90%.
 
-The verifier adds another failure: it rejects the full-context Natalia response with a supposed lack of distinct, sufficiently separated tracks, despite the T01/T10 pair. The full and embedding responses have the same main answer and claim list, with different limitation text, yet receive different verdicts. This is a concrete consistency problem, not a controlled estimate of stochastic judge variance.
+That filter seems to name a winner, but look at the embedding answer to the three-song question about Natalia Lafourcade. It describes T08 as nostalgia and loss, and the source it cites, `T08:C1`, says that distance doesn't diminish closeness. The number matches, the address exists, and the filter sees nothing odd. The verifier did read both statements, and took one as support for the other. Under this verifier, embeddings are still the economical choice. They haven't shown that 90% of their answers are correct.
 
-### The benchmark can supply the wrong chronology
+### Two different emotions aren't a contradiction
 
-The *Abbey Road* transformation reference compares the burden in T15 with renewal in T07, calling T07 the later song. It is earlier. All three policies reproduce language suggesting movement from burden to hope.
+Another question asked for evidence against the idea that *De todas las flores* moves in a straight line. Full context and embeddings answered with the solitude of T01 and the gratitude of T10; adaptive memory, with the sorrow of T02 and the celebration of T12. Either pair can fit a straightforward story of recovery. To challenge that story you'd have to show a return, a persistence, a reversal, or two emotions living side by side. The songs were sensible choices, and retrieving more text wouldn't have supplied the missing argument.
 
-The question permits a contrast between non-adjacent songs, so the pair need not be rejected. The error is converting that contrast into a forward album progression. The source cards support opposing stances; the sequence does not support the implied order.
+The verifier also contradicted itself. The full-context and embedding answers have the same main text and the same claims, and differ only in the note on limitations. It accepted one and rejected the other for not citing two distinct, separated songs, when it cited the first and the tenth. That's a single case, and it doesn't measure how much the judge varies.
 
-This is an upstream measurement problem. Correcting only generated answers would leave a flawed reference and an invitingly directional task framing intact. Future evaluation needs to distinguish **contrast**, **ordered change**, and **continuity of a voice** instead of letting “transformation” stand for all three.
+### The reference had the album in the wrong order
 
-### Individually supported claims do not establish a three-song argument
+For the transformation question on *Abbey Road*, the reference answer compares the burden in T15 with the renewal in T07 and calls T07 the later song. It comes earlier. The answers from all three policies also read as a movement from burden to hope, and the verifier accepted all three.
 
-The full and embedding *Californication* multi-hop answers describe an opening, a middle and an ending, but cite four tracks. T02 supplies identity; T07 supplies societal pressure. Their prose compresses those into one middle role.
+The contrast between the two songs is legitimate, and the question allowed it. What the album doesn't support is the order. Correcting the answers alone would leave the reference as it is, along with a question that says "transformation" and so invites you to assume a direction. The next evaluation should name **contrast**, **ordered change**, and **continuity of a voice** separately.
 
-The deterministic gate checks for at least three cited positions and sufficient endpoint distance. It cannot establish which single song occupies the middle role, or whether the prose follows the cited ordering. The model verifier nevertheless accepts the answers. The citations can each be locally true while their composition fails to identify the requested structure.
+### Three roles spread over four songs
 
-A stronger contract would name each selected role explicitly and validate its sources against that role. Merely requesting more atomic claims will not prevent their recombination into an unsupported sentence.
+On the three-song question about *Californication*, full context and embeddings describe a beginning, a middle, and an end, but cite four songs. The middle combines identity from T02 with societal pressure from T07. Each citation can be true on its own. The gate asks for at least three positions and some distance between the ends, and it has no way of knowing which song is the middle one, or whether the prose follows the order of the citations. A better contract would make the answer name the song for each role and check the sources against that role.
 
-These cases support a methodological conclusion before an architectural one: the evaluator conflates source entailment, relation adequacy and narrative plausibility. Research on [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) documents the usefulness and limitations of model evaluation; agreement reported on other tasks cannot validate this album-specific verifier. Here the failures are visible in its own explanations.
+The unsupported-premise question on the same album asked whether its narrator resolves every feeling of rupture and longing by the final track. No card says so, and the three policies in the audit concluded that those feelings stay unresolved. The verifier accepted that too. It's a mistake much older than language models: taking the lack of proof for one thing as proof of the opposite.
 
-## V. Which questions make the controller expensive?
+In these cases the judge ran three questions together: whether the source says it, whether that's the relation the question asked for, and whether the story sounds right. The agreement with people that [LLM-as-a-judge](https://arxiv.org/abs/2306.05685) reports on other tasks doesn't validate this judge. So what's left of the tie? The tokens were spent whether or not the judge was right. The 18 against 18 depends on it.
 
-The aggregate hides two relevant distinctions: a policy can retrieve useful distant evidence while failing transformation questions, and it can spend heavily on a task without improving its acceptance.
+## In conversation it did win, against a different rival
 
-{{< figure src="/img/album-memory-v2/task-acceptance-tokens.svg" alt="Two heatmaps compare four policies across six task types: accepted responses out of four and mean whole-trajectory tokens." caption="Four questions per cell. Positive-task columns use online acceptance; the abstention column uses correct negative refusals. One changed answer moves a cell by 25 percentage points." >}}
+There was a separate test in which adaptive memory came out ahead. It consisted of eight four-turn conversations, one per album with full context and one with adaptive memory. In both, later turns received up to 250 tokens of earlier claims, treated as fallible.
 
-At the displayed 2,400-token setting, relational retrieval receives 4/4 acceptance on distant and multi-hop questions, but only 1/4 on transformation and contradiction. That is a reason to investigate specialization, not evidence that a relation graph generally improves compositional reasoning. Embeddings also receive 4/4 on multi-hop, and the narrative audit identifies weaknesses within supposedly successful outputs.
+{{< figure src="/img/album-memory-v2/conversation-tradeoff.svg" alt="Full context has 11 of 16 accepted conversation turns and about 3286 tokens per turn; adaptive has 15 of 16 and about 8970 tokens per turn." caption="Adaptive memory gains four accepted turns and consumes about 2.73 times the tokens per turn. The turns in a conversation are linked and aren't independent samples." >}}
 
-Adaptive contradiction questions consume a mean **15,803 trajectory tokens**, against **2,773** for embeddings. Their accepted counts are 2/4 and 4/4 respectively. Adaptive multi-hop questions consume 11,540 tokens versus 2,850, with equal 4/4 acceptance. The extra process does not earn a measured advantage in those cells.
+It had 15 of 16 turns accepted, against 11 for full context. Over those 16 turns it used 90,940 more tokens, or **22,735 for each additional accepted turn**. That describes this workload; it isn't the price of remembering better.
 
-Unsupported-premise questions are also expensive for adaptive retrieval: 11,813 tokens on average, with 3/4 correct abstentions. More search can be reasonable before declaring that evidence is absent, but this workload shows why refusal policy belongs in resource accounting. The *Californication* negative also exposes a conceptual error: lack of explicit proof that every tension resolves is not proof that every tension remains unresolved.
+The rival, though, was full context. There was no conversation with embeddings, which is the comparison that mattered, and none without history. Adaptive memory changes what it retrieves, how it decides that's enough, and how many times it retries, all at once, and it's graded by the same verifier as before. From that you can't tell what helped, or whether it remembered anything over the long term. [LangGraph's documentation](https://docs.langchain.com/oss/python/langgraph/add-memory) distinguishes keeping a thread's state from sharing memory across sessions, and here everything lived inside the process. Besides, storing every card doesn't decide which ones go into the prompt.
 
-The heatmap does not establish general task difficulty. Each cell contains one question per album, the settings shown were inspected after the run, and the judge has documented errors. Its role is diagnostic: it tells us which executions deserve explanation and which apparent strengths require independent review.
+## What the next memory has to beat
 
-## VI. MLflow makes the trajectory inspectable; it does not validate it
+The starting point is modest: cards chosen by embeddings, with a cap of 1,600 tokens. A more elaborate memory should beat it on the same questions by retrieving and attributing the evidence more reliably, and the count should cover the whole trajectory. This controller needs two things before it can try: a limit on cumulative tokens, and a verifier that decides when to stop without also being the one that hands out the grade.
 
-The implementation uses `mlflow.langchain.autolog()` and `mlflow.openai.autolog()`, a root `context_allocation` span, per-case runs, versioned prompt URIs and exported provider receipts. [MLflow's LangGraph integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) supports graph tracing and additional child spans. Here the frozen result also records selected addresses, budget rounds, verifier outputs, models and prompt fingerprints.
+The relation graph is still valuable to a researcher, because it puts a proposed return, a piece of counterevidence, or a disagreement between two readings where you can inspect it. Whether it helps an agent is a separate question. For the musical work, the most consequential failure was turning a comparison into a story, as in *Abbey Road*, where two songs became a passage from burden to hope that the album's order doesn't support. A better memory would leave room for the possibility that the arc isn't there.
 
-Those records let us examine the *Infest* execution that opened this article:
+Measuring this way costs more than reading a score. You have to run the baseline next to every new idea, keep the receipts for every call, and find readers. The [blind-review packet](/examples/album-memory-v2/human-review.html) already has the 72 responses, 24 per policy, shuffled and stripped of labels and scores, and no person has rated them yet. Whoever does will have to review the questions as well, because generating more answers doesn't fix a wrong reference.
 
-{{< figure src="/img/album-memory-v2/mlflow-infest-trace.png" alt="Actual MLflow trace for the Infest distant adaptive case. Thirteen chat-model spans appear on the execution timeline; the header records 19,831 tokens. The first sufficiency response identifies missing second-half evidence." caption="The original Infest execution in MLflow 3.16.0, filtered to its thirteen chat-model spans. The selected first call explains why retrieval must expand; the header counts the complete trace. Success means the execution completed, not that its interpretation was correct." >}}
+I would stop this experiment here. Adding another policy would call for a new comparison, and it would be too easy to bend the question around whichever result came next. That's for a planned Part III, *Context Optimization Is Not Agent Optimization*, on adaptive memory as a routing problem: what an agent should retrieve, depending on the task, under a strict token budget.
 
-The screenshot makes the stopping problem concrete: the first call identifies a real absence of evidence, but that reasonable decision opens a path whose eventual cost and correctness must still be assessed. The UI’s rounded dollar estimate is not the dated pricing analysis discussed below.
+## Data, code, and revision record
 
-The first sufficiency call declines to generate. At subsequent caps the controller generates, verifies and expands. The final exposed memory is 2,326 tokens, but that number omits the previous contexts, repeated instructions, sufficiency decisions, generated attempts and verdicts. The complete logical trajectory is 19,831 tokens.
+The [experiment package](/examples/album-memory-v2-study.zip) contains the cards, relations, questions, all 504 trajectories, the 32 conversation turns, the usage reported by the provider, the analysis scripts, the figures, and the review materials, and it keeps offline analysis separate from paid API runs. The [complete results table](/examples/album-memory-v2/policy_means.csv) keeps the original acceptance and the ID filter; the [task table](/examples/album-memory-v2/revision_task_table.csv) supports the heatmap.
 
-A contrasting distant *Californication* execution finishes at the first 400-token cap, exposing 330 memory tokens and consuming 2,305 trajectory tokens. Adaptation can stop cheaply. The problem is the distribution of paths it actually takes, together with the reliability of its stopping rule.
+The environment is pinned to MLflow 3.16.0 and LangGraph 1.2.11. Answers come from `gpt-4o-mini`; preparation, sufficiency, and verification use `gpt-4.1-mini`. Retrieval uses `text-embedding-3-small` on LangGraph's `InMemoryStore`, with separate namespaces for cards and relations. The relation ranking has a fixed preference for the types that suit each task, and no retriever receives the IDs in the reference answer. In MLflow, the [assessment API](https://mlflow.org/docs/latest/genai/assessments/feedback/) distinguishes whether a judgment comes from a model, from code, or from a person. The Codex audit comes from a model, not `HUMAN`, and it was kept in a separate file, leaving the original traces and scores untouched.
 
-{{< figure src="/img/album-memory-v2/trajectory-economics.svg" alt="Mean trajectory tokens split into sufficiency, answer generation and verification for four selected policies." caption="Control and verification are part of the evaluated system. Counting only the final generation would favor policies that move work into other calls." >}}
+The complete table includes two controls that the one at the start leaves out. With the three most recent cards, 4/20 positive answers were accepted; with the original summary, none, because it doesn't keep addressable claims. That zero doesn't show that a summary that did keep them would fail. When the threshold is chosen by leaving one album out, adaptive memory reaches 18/20 at about 10,905 tokens per query, and 85% after the ID filter. That test only chooses thresholds; the corpus was already known and the embedding budget already picked.
 
-For AI engineering, the trace should answer distinct questions: which evidence reached each call, what justified another round, which prompt version produced the verdict, and how much work preceded termination? The score alone answers none of them. Conversely, a complete trace cannot make an unsupported verdict correct.
-
-The review suggests an equally important distinction in assessment storage. The controller's stopping verdict, a deterministic attribution check, a post-hoc AI audit and a human judgment should retain separate identities. [MLflow's assessment API](https://mlflow.org/docs/latest/genai/assessments/feedback/) records feedback with its source and rationale, distinguishing model judges, code and humans. An AI review belongs under a model source, not `HUMAN`.
-
-In this release, the new audit is a separate public artifact keyed to the original case IDs; it has **not** been inserted into the historical traces as human feedback. Original scores remain unchanged. That preserves what the controller actually saw rather than rewriting its execution with knowledge acquired afterward.
-
-## VII. A smaller prompt is only one part of the budget
-
-I use input plus output tokens as the primary resource measure because receipts make that quantity auditable. It is not a currency conversion: the generator and verifier use different models, and input, cached input and output can carry different prices.
-
-A dated dollar calculation would sum, per model, **uncached input × input price + cached input × cached price + output × output price**. Cached input must first be subtracted from total input to avoid counting it twice. The 3.8× token ratio must not be relabeled a 3.8× dollar ratio without that calculation.
-
-The experiment also distinguishes logical trajectory use from unique provider expenditure. Completed calls can be reused during resumption or across deterministic prefixes. A policy's logical trajectory still includes the calls its execution requires, even if the research replay reused a receipt. Preparation—embeddings, relation construction and card annotation—is accounted for separately. Concurrency and reused receipts also prevent a clean production-latency comparison.
-
-The workload's tokens per accepted positive answer divide all trajectory tokens, including failures and negative questions, by the number of accepted positive answers. At embedding 1,600 this is about 3,617; adaptive is about 13,782. The denominator remains evaluator acceptance, so this measure inherits its errors.
-
-Part I's summary amortization illustrates another trap. Building four summaries used 27,875 input tokens; dividing by the mean answer-input saving gives approximately 9.1 total queries across a balanced four-album workload, or 2.3 per album on average. That is an input-only reuse calculation. A summary can repay its construction cost while still losing the provenance this task requires.
-
-## VIII. Conversation state suggests a tradeoff, not a memory victory
-
-The additional conversation diagnostic contains eight actual four-turn executions: one conversation per album under full and adaptive policies. Each conversation reuses its compiled graph and thread ID. Later turns receive up to 250 tokens of previous claim records under both policies, with earlier outputs treated as fallible.
-
-{{< figure src="/img/album-memory-v2/conversation-tradeoff.svg" alt="Full context has 11 of 16 accepted conversation turns and about 3286 tokens per turn; adaptive has 15 of 16 and about 8970 tokens per turn." caption="Adaptive gains four online-accepted turns across this workload and consumes about 2.73× the trajectory tokens per turn. These linked turns are not independent samples." >}}
-
-Across the 16 turns per policy, adaptive uses 90,940 additional trajectory tokens for four additional online acceptances: **22,735 extra tokens per additional accepted turn**. This is a descriptive workload difference, not a causal price for memory improvement.
-
-There is no embedding conversation control and no matched no-history ablation. Both policies receive history, and adaptive changes retrieval, sufficiency assessment and retries together. Consequently, the observed difference cannot isolate the value of conversational memory or demonstrate long-term retention. The same evaluator dependencies apply.
-
-[LangGraph's memory documentation](https://docs.langchain.com/oss/python/langgraph/add-memory) distinguishes thread persistence from memory shared across sessions. The experiment uses in-process storage and checkpoints; it does not demonstrate durable production memory. Persisting an archive is also separate from choosing which parts become model input.
-
-## IX. What this study leaves unresolved
-
-The useful limit of this experiment is now clearer. It exposes the cost of deciding what to retrieve and the weakness of treating a stopping verdict as an independent measure of quality. It does not yet tell us which routing policy should replace this controller. Adding another policy here would require a new comparison, and would make it too easy to revise the question around whichever result arrived next.
-
-The independent review also remains unfinished. A three-policy packet is a better basis for that work, but preparing it is not equivalent to collecting judgments. Before a stronger correctness claim, reviewers need to examine the evidence and the questions themselves, including ambiguous narrative requirements and the flawed chronological reference. More generations cannot resolve those defects on their own.
-
-I would stop this experiment at that boundary. Its contribution is the distinction between the evidence an agent exposes, the interpretation it produces, and the total process required to produce it. The next study should begin with those distinctions as design constraints.
-
-## X. What I would carry forward
-
-Embedding retrieval at 1,600 tokens is the baseline the next memory design must earn its way past in this workload. Its advantage is economical execution under the observed checker. The audit prevents me from treating that advantage as a validated claim about interpretive correctness.
-
-The relation graph remains valuable as an inspectable research representation: it can preserve a proposed return, make counterevidence visible, or expose where two readings disagree. That value does not imply that injecting its prose improves an agent. A useful representation for a researcher and an effective context policy for a generator are different empirical questions.
-
-For the musical work, the most consequential failure is the conversion of a comparison into a story: two emotions become a transformation, three citations become a coherent arc, or a later reference becomes an earlier song. Better memory should preserve the distinctions that make an interpretation contestable, including the possibility that the proposed arc is not supported.
-
-For AI software engineering, that requirement reaches beyond prompting. The source schema, role bindings, stopping policy, evaluator and resource ledger all participate in the system's behavior. MLflow helps preserve the evidence needed to examine those decisions; LangGraph makes their control flow explicit. Neither substitutes for a defensible research question.
-
-The next implementation should be judged on whether it recovers and attributes the required evidence more reliably at an acceptable total cost. More elaborate memory earns its complexity through that comparison.
-
-The series can now move from **Part I — What Should an Agent Remember?**, on memory and narrative, through **Part II — Memory Is Not Context**, on exposure, evidence use and agent economics, to a planned **Part III — Context Optimization Is Not Agent Optimization**. Its working question is *Adaptive Memory Is a Routing Problem: Choosing What an Agent Should Retrieve Under a Token Budget*. Task-aware routing, relation-index retrieval and hard trajectory budgets belong to that next experiment; they are not results of this one.
-
-## Reproduction and revision record
-
-The [experiment package](/examples/album-memory-v2-study.zip) contains the frozen source cards, relations, questions, all 504 primary/threshold trajectories, 32 conversation turns, provider-usage exports, analysis scripts, figures and review materials. The [complete results table](/examples/album-memory-v2/policy_means.csv) retains the original acceptance and post-hoc ID screen. The [task table](/examples/album-memory-v2/revision_task_table.csv) supports the new heatmap.
-
-The environment remains pinned to MLflow 3.16.0 and LangGraph 1.2.11. Generation uses `gpt-4o-mini`; preparation, sufficiency and verification use `gpt-4.1-mini`. Exact resolved model IDs, prompt URIs and provider receipts are retained. The package distinguishes offline analysis from new paid API executions.
-
-The omitted controls remain informative within their contracts: recent three accepts 4/20 positives; the original summary accepts none because it lacks addressable source claims under the stricter provenance requirement. That zero does not demonstrate that provenance-preserving summarization would fail. Leave-one-album-out threshold selection reaches 18/20 online acceptance at about 10,905 tokens per query and 85% after the earlier ID screen. It selects thresholds only; prior corpus inspection and selection of the embedding budget remain limitations.
-
-**Revision, September 11, 2026:** the argument has been reorganized around trajectory cost and evaluator validity. This version adds a qualitative AI audit of 72 responses, task-level and conversation figures, and a real screenshot of the original *Infest* trace in MLflow. The receipt reconstruction remains in the downloadable artifacts. The blank blind-review packet includes 24 responses from each of Full, Embedding1600 and Adaptive. The results overview is at the beginning, and follow-up experimental protocols have been reserved for Part III. It does not change historical model outputs, invent human judgments, or present the proposed ablations as executed. Full lyrics, credentials, private trace databases and the blind-review policy key remain excluded.
+**Revision, September 11, 2026:** the argument was reorganized around trajectory cost and evaluator validity. That version added the AI audit of 72 responses, the task-level and conversation figures, and a screenshot of the original *Infest* trace in MLflow. It didn't change any model outputs or include human judgments, and the proposed ablations haven't been run. Full lyrics, credentials, private trace databases, and the blind-review policy key remain excluded.

@@ -7,46 +7,46 @@ categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false
 readerGuide:
-  summary: "A short checklist derived from two published studies. Each test names the failure it catches, the evidence behind it, and how to run it on your own system."
-  scope: "The evidence comes from small, selected lyric corpora: 88 Queens of the Stone Age lyrics and eight recurrence cases across four albums. The tests transfer to other systems; the failure rates do not."
+  summary: "Four tests for a retriever, each one prompted by a failure in two studies of song lyrics: passages that never arrived, citations of text the model wasn't given, vectors that put \"might accept\" closer to \"accepts\" than a faithful paraphrase, and a model that accepted a reading its lines don't support."
+  scope: "The evidence comes from small, hand-picked corpora (88 Queens of the Stone Age lyrics and eight recurrence cases across four albums) and from 210 synthetic items in English, run on local models only. The tests transfer to other systems; the failure rates don't."
 ---
 
-Asked about two passages it had not been given, a model answered anyway. In my [motif study](/post/2026-10-16-when-a-motif-returns-embeddings-rag/), the question named both required passage IDs. In eight of sixteen dense-retrieval responses, the answer cited an ID whose text never reached the model. Every citation pointed to a real passage in the corpus, so a check that only confirmed the IDs existed would have passed all of them.
+In my [motif study](/post/2026-10-16-when-a-motif-returns-embeddings-rag/), the model was told the IDs of the two passages it had to relate. The retriever that had to find them wasn't. In eight of sixteen dense-retrieval responses, the model cited an ID whose text it had never been given. Every one of those citations pointed to a real passage in the corpus, so a check that only confirmed the IDs existed would have passed them all.
 
-That is the pattern behind the four tests below. Each comes from a failure I observed while studying how songs develop an argument. In both studies, the retriever returned real passages from the right corpus while the specific evidence a claim needed was missing. The corpora are small and chosen by hand, so the numbers describe those runs. The tests are what carries over.
+Two things went wrong there at once. A passage the answer needed didn't arrive, and the citation made it look as if it had. The four tests come from misses like this one, in two studies of how songs develop an argument. The retriever kept returning real passages from the right corpus while the evidence a specific claim needed was missing. The corpora are small and I chose them by hand, so the numbers describe those runs. The tests are the part you can take with you.
 
-## 1. Measure coverage of the evidence a claim needs
+## 1. Count the passages the answer needs
 
-Relevance scores tell you whether retrieved passages are about the question. They do not tell you whether the passages a correct answer depends on arrived.
+For the [Queens of the Stone Age study](/post/2026-11-03-qotsa-from-loop-to-arc/) I wrote six queries, with 18 lines marked beforehand as the evidence they needed, and retrieved four stanzas for each. Over the full catalog of 513 stanzas, each of the two OpenAI embedding models brought back 2 of the 18 lines and completed 0 of 6 queries: none got all of its lines. With the search restricted to the right songs, they completed 2 of 6. That looks like progress until you learn that picking stanzas at random from those same songs would complete 1.89 on average. And one of the two had exactly four candidates, so it couldn't fail.
 
-**What I saw.** In the [Queens of the Stone Age study](/post/2026-11-03-qotsa-from-loop-to-arc/), I wrote six queries with designated anchor passages and retrieved four passages per query. Over the full catalog of 513 passages, both OpenAI embedding models completed 0 of 6 tasks and found 2 of 18 required passages. Restricted to the right songs, they completed 2 of 6, against 1.89 expected from random selection, and one of those two had exactly four candidates, so it was complete by construction.
+Relevance tells you whether what came back is about the question. To find out whether it's enough to answer it, list the passages a correct answer has to use, measure what share of them reaches the model, and put that next to the share a random selection of the same size would get. A retriever that barely beats chance on that list can still look fine on average relevance.
 
-**How to run it.** For each test question, list the passages a correct answer must use. Report the share of those passages that reach the model, and compare that share with a random baseline of the same size. A retriever that barely beats random on required evidence can still look fine on average relevance.
+## 2. Check each citation against what the model was given
 
-## 2. Check citations against what the model actually received
+The prompts behind that opening case included an explicit instruction to abstain. Ten responses were written without at least one of the required passages, and seven of those answered anyway.
 
-**What I saw.** The case in the opening: half of the dense-condition answers cited the ID of a passage that was never supplied. Of the ten responses missing at least one required passage, seven still gave a substantive answer despite an explicit instruction to abstain.
+So check the answer once it's written. Log the exact set of passages that went into each prompt, and fail any answer that cites something outside it, even if the citation exists in your corpus.
 
-**How to run it.** Log the exact set of passages in each prompt. Fail any answer that cites something outside that set, even if the citation exists in your corpus. An instruction to abstain is not a guarantee, so the check has to run after generation.
+## 3. Add pairs that change who does what, or whether it happened
 
-## 3. Add pairs that change who does what, and whether it happened
+Saying that someone might accept an apology isn't saying that they accept it. Yet in the motif study, turning an assertion into a possibility ("accepts" into "might accept") scored *higher* similarity than a faithful paraphrase in seven of eight templates, with each encoder. In the calibration for the QOTSA study, OpenAI's models failed both cases where the participants trade places (there were only two): who acts on whom had changed, and the vector didn't move enough.
 
-Embeddings are good at topic and poor at roles and modality. Your evaluation set should contain the distinctions your users care about.
+Two swaps are very few. A later benchmark has 210 synthetic items, in English, that flip roles, order, or condition. The two candidates in each item have exactly the same words, and only the relation tells them apart. For "Smoke entered the corridor only after the warning bell rang," one candidate is "The alarm sounded before the smoke reached the hallway" and the other is "The smoke reached the hallway before the alarm sounded." Guessing scores 0.5. Four local embedding models scored between 0.538 and 0.671 overall, and all four were near chance on the items about order. Across all the items, three of them lost 16 to 29 points when the query told things in the opposite order from the right answer, as this one does. The fourth, E5 small, lost only one, but it was close to guessing either way.
 
-**What I saw.** In calibration triplets for the QOTSA study, OpenAI's embedding models failed both participant-swap cases (there were only two): swapping who acts on whom did not move the vector enough. A subsequent 210-item (840-comparison) synthetic English test of flipped roles, order, and condition with exact word identity and order-balanced paraphrases gave four local bi-encoders 0.538 to 0.671 overall (near chance on order; when paraphrases flipped surface order, three of them lost 16 to 29 points and the fourth, E5 small, lost one), `BAAI/bge-reranker-v2-m3` 0.826, and `cross-encoder/ms-marco-MiniLM-L-6-v2` 0.556. In the motif study, replacing an assertion with a possibility ("might accept" instead of "accepted") scored *higher* similarity than a faithful paraphrase in seven of eight templates for each encoder. The OpenAI triplets ran at 1,024 dimensions only, so they do not tell whether a larger vector would do better. I did compare sizes in the QOTSA study, but on stanza-trajectory measures: how much each stanza repeats earlier ones, whether distant stanzas sit farther apart than adjacent ones (a symmetric score), and whether that identifies the songs with an arc. There, 256 dimensions behaved like 3,072.
+Rerankers read the query and the candidate together, and one of the two tested helped a lot: `BAAI/bge-reranker-v2-m3` reached 0.826. The other, `cross-encoder/ms-marco-MiniLM-L-6-v2`, stayed at 0.556. OpenAI's models weren't included. A separate model that audited the items fully confirmed only 70 of the 210, and on those the two rerankers were even farther apart.
 
-**How to run it.** For a sample of passages, write a faithful paraphrase and a minimally changed version that swaps the participants, negates the claim, or turns a fact into a possibility. A usable retriever ranks the paraphrase above the altered version. If it does not, extract actor, action, addressee, and condition as fields before indexing, instead of hoping a larger vector keeps them.
+Take a sample of your passages and write two versions of each: a faithful paraphrase, and a near copy that swaps the participants, negates the claim, or turns a fact into a possibility. Change the order in some of the paraphrases, so that word order doesn't give the answer away. The retriever should rank the paraphrase higher. If it doesn't, extract actor, action, addressee, and condition as fields before you index. If you'd rather add a reranker, put it through the same pairs first.
 
-## 4. Separate "the evidence arrived" from "the claim holds"
+Would a larger vector be enough? The pairs scored with OpenAI's models can't say, because they ran at 1,024 dimensions only, and the benchmark didn't vary the size either. I did compare sizes in the QOTSA study, and 256 dimensions behaved like 3,072, but on other measures: how much each stanza repeats earlier ones, whether distant stanzas sit farther apart than adjacent ones, and whether that identifies the songs with an arc. Your own pairs can answer the question before you pay for more dimensions.
 
-Retrieval success is necessary, not sufficient. A model can receive the right lines and still overreach.
+## 4. Grade the evidence and the claim separately
 
-**What I saw.** One reader in the QOTSA study was given the right lines of "Feel Good Hit of the Summer," a song that is essentially a list. It still described successive actions and a change of behavior that the lyric does not contain. Its citations were valid. In the motif study, no cosine threshold separated the returns both readers called stable from those they called transformed: the similarity ranges overlapped.
+"Feel Good Hit of the Summer" is essentially a list. One of the study's models was given the right lines and a description to check against them, in which someone changes their behavior through successive actions. It marked the description as supported and cited lines it did have. Those actions aren't in the lyric. The first two tests would have let it through, because the evidence arrived and the citations were valid.
 
-**How to run it.** Score two things separately for each answer: whether the required evidence was present, and whether each claim is supported by that evidence. Do not let a similarity threshold stand in for the second judgment.
+A similarity threshold can't stand in for that judgment, either. In the motif study, two models agreed on which returns were stable and which were recontextualized, meaning that what surrounded the motif had changed its sense. The cosine ranges of the two groups overlapped, and no threshold separated them. So record two things for every answer: whether the evidence it needed was there, and whether that evidence supports each claim.
 
-## What this does not tell you
+## Start with the second one, which is the cheapest
 
-These tests come from lyrics, not from your documents, so the failure rates above say nothing about how often they occur in your system. They tell you where to look.
+Checking citations only takes a log of what went into each prompt, and code does the rest. The other three need someone who knows the documents, to decide which passages are indispensable, write the pairs, and judge whether a claim holds up. The failure rates in these studies can't tell you how often this happens in your system. They do tell you where to look.
 
-If your system cites passages you cannot trace, this is the kind of check I run in an [AI reliability diagnostic](/work-with-me/).
+If your system cites passages you can't trace, this is the kind of check I run in an [AI reliability diagnostic](/work-with-me/).

@@ -10,24 +10,25 @@ series:
   - genai
 ---
 
-
 > **Actualización de septiembre de 2026:** conservo este artículo como una visión general anterior de las ideas, con fragmentos cortos de código. Para un ejemplo completo y el ciclo de vida de los prompts, lee [MLflow para AI Engineering: los prompts son artefactos de release](/es/post/2026-09-08-mlflow-prompt-engineering/).
 
-Empiezo este post recordando una idea del libro de Chip Huyen **Designing Machine Learning Systems (2022)**: el modelo es solo una parte de un sistema, y ese sistema tiene que seguir aprendiendo cuando ya está en producción. Hoy importa todavía más, cuando los LLMs y, en menor medida, los modelos de visión y lenguaje están ganando en el mundo de Data Science. Pero ¿cómo medimos ese aprendizaje? La perplejidad te dice qué tan bien predice texto un modelo, no si su respuesta es útil, así que volvamos a un punto clave: los LLMs deben funcionar como un sistema, por lo tanto el debugging es importante, y ahí entra la herramienta necesaria para todo Data Scientist, AI Engineer, ML Engineer y MLOps Engineer: MLflow.
+Una evaluación en MLflow dio 1,0 en corrección y 1,0 en relevancia, la nota perfecta. El juez era un simulador que responde «yes» a todo.
 
-## ¿Qué problemas puede resolver MLflow en la IA generativa?
+Chip Huyen plantea en **Designing Machine Learning Systems (2022)** que el modelo es solo una parte de un sistema, y que ese sistema tiene que seguir aprendiendo cuando ya está en producción. Hoy importa todavía más, con los LLMs y, en menor medida, los modelos de visión y lenguaje ganando terreno en Data Science. Pero ¿cómo medimos ese aprendizaje? La perplejidad te dice qué tan bien predice texto un modelo, no si su respuesta le sirve a alguien. Y un 1,0 depende de quién lo haya puesto.
 
-Trabajar con GenAI es cualitativamente distinto del ML tradicional:
+Un LLM también tiene que funcionar como parte de un sistema, y un sistema hay que poder depurarlo. Para eso sirve MLflow: registra lo que pasó en cada paso, evalúa las respuestas y guarda la versión que las produjo.
 
-- **No puedes depurar con facilidad.** Una sola consulta puede disparar 15 operaciones distintas (LLM → recuperación → ranking → LLM otra vez). Cuando algo falla, ¿dónde fue?
-- **Las métricas tradicionales no aplican.** No hay un único **«valor correcto»**; recuérdalo siempre. La respuesta puede ser buena de muchas maneras.
-- **Un «modelo» ya no es un archivo.** Es código + prompts + herramientas + configuración. Todo debe moverse junto.
+## Si una consulta dispara 15 operaciones, ¿cuál falló?
 
-## Tres capacidades nuevas
+Una sola consulta puede pasar por el LLM, la recuperación, el ranking y otra vez el LLM, y disparar 15 operaciones distintas. Cuando la respuesta sale mal, el texto final no dice en cuál se torció. El **tracing** captura cada paso en una estructura jerárquica, y a una aplicación con LangChain se le agrega con una línea:
 
-### 1. Tracing: ver qué está pasando
+```python
+import mlflow
 
-La idea es simple: capturar cada paso de tu aplicación de GenAI como una estructura jerárquica.
+mlflow.langchain.autolog()
+```
+
+Para tu propio código hay un decorador, `@mlflow.trace`:
 
 ```python
 import mlflow
@@ -44,29 +45,24 @@ def my_retrieval_function(query):
     return [doc for doc in documents if query.lower() in doc.lower()]
 ```
 
-Esto te da:
+Ejecuta la aplicación y abre las trazas en la interfaz de MLflow. Ahí están los pasos en orden, con lo que recibió y devolvió cada uno y cuánto tardó. En las llamadas al LLM aparecen también los tokens, y con ellos el costo. Los cuellos de botella son lo primero que conviene buscar. Si usas una librería sin soporte, tendrás que instrumentar esa parte a mano.
 
-- Una vista de todos los pasos en orden
-- La latencia de cada operación
-- Los tokens consumidos (costos) → importante para controlar y evaluar cada ejecución a nivel de operación
-- Las entradas y salidas en cada punto
+Úsalo siempre. Agrega algo de overhead, pero poco, y el día que una respuesta salga mal podrás ver qué recibió el modelo.
 
-**Cuándo usarlo:** siempre. El overhead es mínimo y la visibilidad es invaluable.
+Con mucho volumen en producción quizá tengas que guardar solo una muestra de las trazas, y entonces hay que cuidar a quién representa. Si un tipo de consulta aparece más en la muestra que en el tráfico, sus fallos van a pesar de más en la tasa general. La posestratificación corrige esa mezcla: calculas la tasa de fallos de cada grupo y la ponderas por la parte del tráfico real que le toca. Lo que falte dentro de un grupo no lo arregla. Si de un tipo de consulta solo guardaste los errores, su tasa va a seguir mal.
 
-### 2. Evaluación sistemática con LLMs
+## Sin un único «valor correcto», juzga otro modelo
 
-No puedes usar accuracy para evaluar «¿esta respuesta es útil?». MLflow usa LLMs como evaluadores.
+La pregunta «¿esta respuesta es útil?» no se contesta con accuracy. No hay un único valor correcto, recuérdalo siempre: la respuesta puede ser buena de muchas maneras. MLflow usa LLMs como evaluadores, y hay cuatro formas de decirles qué mirar, de la más simple a la más compleja:
 
-Hay cuatro enfoques, ordenados por complejidad:
+1. **Scorers predefinidos**, métricas estándar ya configuradas:
 
-1. **Scorers predefinidos** → Métricas estándar ya configuradas
-    
     ```python
     from mlflow.genai.scorers import Correctness, RelevanceToQuery
     ```
-    
-2. **Guidelines** → Reglas en lenguaje natural
-    
+
+2. **Guidelines**, reglas en lenguaje natural:
+
     ```python
     from mlflow.genai.scorers import Guidelines
 
@@ -75,9 +71,9 @@ Hay cuatro enfoques, ordenados por complejidad:
         guidelines="The response must be concise and not mention prices",
     )
     ```
-    
-3. **make_judge()** → Tu propio evaluador a medida
-    
+
+3. **make_judge()**, tu propio evaluador a medida:
+
     ```python
     from mlflow.genai.judges import make_judge
 
@@ -87,9 +83,9 @@ Hay cuatro enfoques, ordenados por complejidad:
         feedback_value_type=bool,
     )
     ```
-    
-4. **Agent-as-a-Judge** → Evalúa el proceso completo, no solo la salida. La variable `{{ trace }}` le da al juez la traza entera
-    
+
+4. **Agent-as-a-Judge**, que puede mirar los pasos intermedios con `{{ trace }}`. Este pregunta si el agente usó la herramienta correcta:
+
     ```python
     right_tool = make_judge(
         name="right_tool",
@@ -98,52 +94,11 @@ Hay cuatro enfoques, ordenados por complejidad:
     )
     ```
 
-Los cuatro llaman a un LLM. Por defecto es un modelo de OpenAI, así que necesitan una `OPENAI_API_KEY`; el argumento `model` te permite elegir otro proveedor.
+Las cuatro llaman a un LLM. Fuera de Databricks es un modelo de OpenAI, salvo que configures otro, y hace falta una `OPENAI_API_KEY`; con el argumento `model` eliges el proveedor.
 
-También puedes capturar feedback humano y adjuntarlo a las trazas. Esto sirve para:
+## Un juez que dice «yes» a todo también da 1,0
 
-- Validar tus evaluadores automáticos
-- Construir datasets de evaluación a partir de casos reales
-- Iterar sobre los problemas que de verdad encuentran los usuarios
-
-### 3. Versionar aplicaciones completas
-
-El problema: tu «modelo» ahora es código Python que define un agente. Serializar el objeto no funciona bien.
-
-La solución: versionar el código directamente.
-
-```python
-mlflow.langchain.log_model(
-    lc_model="agent.py",  # Path to file
-    name="agent",
-)
-```
-
-Dentro de `agent.py`, una llamada a `mlflow.models.set_model(agent)` le indica a MLflow qué objeto es el modelo.
-
-MLflow empaqueta:
-
-- El código fuente
-- Las dependencias (conda.yaml, requirements.txt)
-- Todo lo necesario para reproducir el comportamiento
-
-Cuando cargas el modelo, obtienes exactamente lo que guardaste.
-
-**Extra:** [los webhooks del model registry](https://mlflow.org/docs/latest/ml/webhooks/) para automatizar. Cuando le asignas el alias `production` a una versión, el webhook puede disparar automáticamente tu pipeline de deployment. Sobre MLproject, que es un gestor de contratos, lee [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artifacts-designs/).
-
-## Cómo empezar
-
-**Paso 1:** agrega tracing a tu aplicación actual
-
-```python
-import mlflow
-
-mlflow.langchain.autolog()
-```
-
-**Paso 2:** ejecuta tu aplicación y mira las trazas en la interfaz de MLflow. Identifica los cuellos de botella.
-
-**Paso 3:** configura una evaluación básica con scorers predefinidos
+Esta evaluación pasa un caso de prueba por los dos scorers predefinidos. Las claves de `inputs` tienen que coincidir con los argumentos de tu función:
 
 ```python
 import mlflow
@@ -168,38 +123,40 @@ result = mlflow.genai.evaluate(
 print(result.metrics)
 ```
 
-Con un juez real, esto necesita una `OPENAI_API_KEY` y cada scorer cuesta una llamada. Para mostrar lo que imprime sin pagar por un modelo, el bloque se ejecutó sin cambios con MLflow 3.19.0 frente a un **juez simulado** que siempre responde «yes». Esta es la última línea de la salida:
+Con un juez real, cada scorer cuesta una llamada por caso. Para mostrar lo que imprime sin pagar por un modelo, el bloque se ejecutó sin cambios con MLflow 3.19.0 frente a un **juez simulado** que siempre responde «yes». Esta es la última línea de la salida:
 
 ```text
 {'correctness/mean': np.float64(1.0), 'relevance_to_query/mean': np.float64(1.0)}
 ```
 
-Cada valor es la fracción de casos que pasaron. Aquí el 1,0 viene del «yes» programado, así que muestra el formato y no dice nada sobre la calidad de la respuesta.
+Cada valor es la fracción de casos que pasaron. Como el «yes» estaba programado, el 1,0 muestra el formato y no dice nada sobre la calidad de la respuesta.
 
-Las claves de `inputs` tienen que coincidir con los argumentos de tu función.
+Un juez de verdad también puede tener sesgos o equivocarse, y su error se imprime con el mismo aspecto. Para saber cuánto creerle hay que comparar sus veredictos con los de una persona, al menos sobre una muestra. MLflow permite adjuntar ese feedback humano a las trazas. De paso, esas trazas revisadas sirven para armar un dataset de evaluación con casos reales, los problemas que de verdad encuentran los usuarios.
 
-**Paso 4:** cuando tengas un agente que funcione, versiónalo con «Models from Code»
+Cada evaluación con un LLM consume tokens, y en un dataset grande eso se acumula.
 
-**Paso 5:** itera. Agrega jueces a medida conforme entiendas qué métricas importan de verdad en tu caso de uso.
+## Un «modelo» ya no es un archivo
 
-## Limitaciones y trade-offs
+Es código, prompts, herramientas y configuración, y todo tiene que ir junto. Cuando el modelo es código Python que define un agente, serializar el objeto no funciona bien. MLflow versiona el código directamente, con lo que llama «Models from Code»:
 
-Algunas cosas que debes saber:
+```python
+mlflow.langchain.log_model(
+    lc_model="agent.py",  # Path to file
+    name="agent",
+)
+```
 
-- **LLM-as-a-Judge no es perfecto.** Los evaluadores pueden tener sesgos o equivocarse. Valida siempre con feedback humano sobre una muestra.
-- **El tracing agrega overhead.** Es pequeño, pero existe. En producción con mucho volumen, considera el muestreo y, sobre todo, los problemas de representación posestratificada.
-- **Evaluar tiene un costo.** Cada evaluación con un LLM consume tokens. En datasets grandes, se acumula.
-- **La integración no es magia.** Si usas librerías sin soporte, necesitas tracing manual.
+Dentro de `agent.py`, una llamada a `mlflow.models.set_model(agent)` le indica qué objeto es el modelo. MLflow guarda el código fuente y anota las dependencias en `conda.yaml` y `requirements.txt`. Tus propios módulos auxiliares hay que agregarlos con `code_paths`. Lo que el agente usa de fuera, como un modelo alojado, no va en el paquete y puede haber cambiado cuando lo cargues.
 
-## Por qué importa esto
+A partir de ahí se puede automatizar. Con [los webhooks del model registry](https://mlflow.org/docs/latest/ml/webhooks/), asignarle el alias `production` a una versión puede disparar tu pipeline de deployment. Y de `MLproject`, que es un gestor de contratos, hablo en [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artifacts-designs/).
 
-He visto equipos construir sus propias soluciones ad hoc para estos problemas. Suelen terminar con:
+## Un sistema que use todo el equipo
 
-- Scripts de logging a medida que nadie más entiende
-- Evaluación manual que no escala
-- Un versionado que consiste en «copiar la carpeta con un timestamp»
+He visto equipos construir sus propias soluciones ad hoc para estos problemas. Suelen terminar con scripts de logging que nadie más entiende, una evaluación manual que no escala y un versionado que consiste en «copiar la carpeta con un timestamp».
 
-MLflow no es perfecto, pero ofrece primitivas sensatas para estos problemas comunes. Es mejor tener un sistema imperfecto que todos usan que diez sistemas perfectos que nadie comparte.
+Para salir de ahí no hace falta montarlo todo a la vez. Agrega el tracing a la aplicación que ya tienes y mira las trazas. Después configura una evaluación con los scorers predefinidos, y versiona el agente cuando funcione. Los jueces a medida vienen al final, conforme entiendas qué métricas importan de verdad en tu caso. Lo que vas a pagar son tokens, algo de overhead y el tiempo de alguien que lea respuestas para comprobar al juez.
+
+MLflow no es perfecto, pero reúne en un mismo sitio las trazas, las evaluaciones y las versiones. Es mejor tener un sistema imperfecto que todos usan que diez sistemas perfectos que nadie comparte.
 
 ## Recursos
 

@@ -9,8 +9,8 @@ draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "Un relato fluido sobre un álbum puede perder la evidencia que conecta su comienzo con su final"
 readerGuide:
-  summary: "Un relato fluido sobre un álbum puede perder la evidencia que conecta su comienzo con su final. Este piloto compara el contexto completo, las canciones recientes, un resumen progresivo y una memoria selectiva para examinar qué sobrevive con cada política. Sigue primero el argumento y luego inspecciona las salidas registradas y el código."
-  scope: "Cuatro álbumes seleccionados, paráfrasis de las letras producidas por un modelo y juicios automáticos. El estudio no mide el sonido ni la atención humana, y las fichas no son una verdad de referencia validada por personas."
+  summary: "Con solo las tres últimas canciones de un álbum, un agente gastó en promedio un 74,4 % menos de tokens de entrada por respuesta, y un juez automático le puso casi la misma cobertura que con el álbum entero. Ninguna de sus respuestas citó una canción de la primera mitad, aunque cada pregunta se construyó sobre un par con una canción de cada mitad. De ahí sale una propuesta: publicar cada política de memoria con un contrato que diga qué evidencia tiene que sobrevivir."
+  scope: "Cuatro álbumes, doce preguntas, fichas de las letras hechas por un modelo y un juez automático. No mide el sonido ni la atención de quien escucha, y ninguna persona validó las fichas. El diseño que se propone al final no está medido aquí."
   resources:
     - label: "Descargar los materiales del estudio"
       url: "/examples/album-memory-study.zip"
@@ -18,60 +18,15 @@ readerGuide:
       url: "/es/experiments/"
 ---
 
-Un álbum termina. Un agente ha leído todas las letras. Le preguntamos si el final transforma algo que se estableció cerca del comienzo.
+Pídele a un agente que relacione dos canciones distantes de un álbum y déjale ver solo las notas de las tres últimas. Contesta siempre, con soltura. Un modelo juez le pone en promedio 3,22 puntos de 4 por cubrir la pregunta. Con el álbum entero delante había sacado 3,28.
 
-El agente puede producir un párrafo convincente casi sin memoria. Ese es justamente el problema. La fluidez nos da muy poca evidencia de que haya recordado las canciones correctas, conservado sus diferencias o resistido la tentación de convertir una colección de voces en una sola historia cómoda.
+Con tres canciones, además, la entrada media por respuesta baja un 74,4 %. Parecería un buen negocio, hasta que se miran las fuentes: ninguna de sus 36 respuestas cita una canción de la primera mitad. No tenía ninguna, y en ningún caso se abstuvo.
 
-En mi [post anterior sobre MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/) sostuve que un prompt pertenece al proceso de release porque cambiar una instrucción cambia el comportamiento de la aplicación. Aquí quiero llevar ese argumento a mi investigación sobre narrativas musicales. **La selección de memoria también cambia el comportamiento. Necesita un contrato de evaluación.**
+En mi [post anterior sobre MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/) sostuve que un prompt pertenece al proceso de release, porque cambiar una instrucción cambia el comportamiento de la aplicación. Elegir qué recuerda un agente también lo cambia. En mi investigación sobre narrativas musicales, la pregunta pasa a ser cuánto contexto se puede quitar antes de perder la evidencia que conecta dos canciones distantes, y cómo nos enteraríamos.
 
-La pregunta práctica es lo bastante estrecha como para ponerla a prueba: cuando una interpretación depende de dos canciones distantes, ¿cuánto contexto podemos quitar antes de perder la evidencia que hace falta para conectarlas?
+## Con tres canciones, casi la misma cobertura que con el álbum entero
 
-## I. El álbum es una secuencia, no una sola voz
-
-Una imagen recurrente no establece una trama. Dos canciones pueden compartir una preocupación y discrepar sobre qué hacer con ella. Una expresión posterior de aceptación puede convivir con un conflicto sin resolver en otra parte. Canciones distintas pueden hablar a través de narradores distintos.
-
-Uso *arco* aquí como una relación propuesta entre posiciones de un álbum: recurrencia, contraste, un cambio de postura o una tensión que queda sin resolver. Un arco argumental es más específico: una posición encuentra resistencia, un matiz o una alternativa. Son hipótesis interpretativas que hay que respaldar con evidencia, no propiedades que se vuelven ciertas porque un modelo produzca un resumen sin fisuras.
-
-El corpus reúne a propósito cuatro secuencias de letras diferentes:
-
-| Artista | Álbum | Unidades de análisis |
-| --- | --- | ---: |
-| Red Hot Chili Peppers | *Californication* | 15 |
-| Papa Roach | *Infest* | 12 |
-| The Beatles | *Abbey Road* | 17 |
-| Natalia Lafourcade | *De todas las flores* | 12 |
-
-En *Infest*, las doce unidades son las once canciones listadas originalmente más la canción oculta *Tightrope*, indexada por separado. Los otros álbumes siguen el orden de canciones especificado. Es una comparación de cuatro álbumes seleccionados, no una afirmación sobre la obra completa de estos artistas.
-
-También hay un límite importante alrededor de la palabra *musical*. Las entradas son letras. Este estudio no observa melodía, armonía, timbre, tempo, producción ni interpretación. Eso importa sobre todo cuando una secuencia logra continuidad con una transición musical y no con un tema repetido en la letra. Un modelo que solo lee letras puede pasar por alto justo lo que hace que dos canciones se sientan conectadas.
-
-La [descripción de *De todas las flores*](https://www.natalialafourcade.com.mx/en/de-todas-las-flores) de Natalia Lafourcade aporta un contexto artístico útil. Mantengo ese contexto fuera del experimento con modelos: si le diera la explicación de una artista a una tarea de interpretación, sería difícil distinguir la evidencia recuperada de las letras de un marco entregado de antemano.
-
-## II. Tres significados de atención
-
-La atención humana, la atención de un transformer y el contexto que selecciona una aplicación operan en niveles distintos. Este experimento mide el tercero.
-
-No puedo recuperar la concentración de quien escucha a partir de la respuesta de una API. Aquí tampoco puedo inspeccionar los pesos de atención de un modelo alojado. Lo que sí puedo observar es qué registros de canciones llegan al generador, cuántos tokens reporta el proveedor y si la respuesta resultante conserva la evidencia que una pregunta exige.
-
-El estudio [*Lost in the Middle*](https://arxiv.org/abs/2307.03172) encontró que la ubicación de la información relevante afectaba el rendimiento en sus experimentos de recuperación y de respuesta a preguntas. Eso motiva poner a prueba el acceso a la memoria; no demuestra que esta tarea con álbumes, estos modelos o todo contexto largo vayan a reproducir ese patrón. Nuestro baseline de contexto completo es necesario precisamente porque puede funcionar bien.
-
-[*LongMemEval*](https://arxiv.org/abs/2410.10813) separa el diseño de la memoria en indexación, recuperación y lectura, y evalúa capacidades que incluyen el razonamiento temporal y la abstención. Tomo prestada la distinción de ingeniería, no las puntuaciones de su benchmark. Interpretar un álbum es otra tarea, y nuestro pequeño conjunto de preguntas no reemplaza ese benchmark.
-
-Un significado operativo útil de la concentración es, por lo tanto, la *asignación*: qué parte del registro disponible pone una aplicación frente a su modelo. Una asignación más pequeña solo es deseable cuando preserva las relaciones que la tarea necesita.
-
-## III. Construir evidencia antes de comprimirla
-
-El recolector obtiene las letras a través de Genius, comprueba el artista y el título devueltos, y registra las URL de origen, las posiciones y los hashes del contenido. Las letras completas permanecen en una caché local privada. Los artefactos públicos del experimento contienen paráfrasis analíticas y referencias, no letras reproducidas.
-
-Cada canción se convierte en una ficha de evidencia anónima. El anotador recibe las líneas de la letra numeradas, sin metadatos de álbum ni de artista. Registra una postura, el movimiento dentro de la canción, la tensión sin resolver, ocho valoraciones temáticas, tres afirmaciones parafraseadas con referencias a líneas y una advertencia sobre la interpretación.
-
-Esas fichas crean una representación común para las cuatro políticas de memoria. También introducen una limitación común: una ficha puede omitir o malinterpretar algo antes de que empiece la comparación de memorias. El archivo completo contiene todas las fichas, no todas las lecturas posibles de las letras. Trato las fichas como **anotaciones *silver***: evidencia producida por un modelo para un experimento acotado, no una verdad de referencia validada por personas.
-
-Las letras en español reciben paráfrasis analíticas en inglés para que la tarea posterior use un solo idioma. Eso agrega pérdida por traducción. Ocultar los metadatos tampoco elimina el reconocimiento: un modelo puede reconocer una letra conocida sin que le digan el título.
-
-El generador de preguntas lee las fichas completas antes de que se ejecute cualquier respuesta. Propone tres preguntas por álbum: un retorno distante, un cambio de postura y una contraevidencia frente a una narrativa única y sin fisuras. Cada pregunta requiere un par designado de canciones que abarque las dos mitades del álbum, separadas por al menos cuatro posiciones. Un validador determinista rechaza los pares que no cumplen esas condiciones. Las preguntas describen relaciones semánticas sin revelarle al modelo que responde los ID de las canciones objetivo.
-
-## IV. Cuatro políticas de memoria, un contrato de respuesta
+El piloto usa cuatro álbumes y tres preguntas por álbum: por un retorno distante, por un cambio de postura y por algo que contradiga la idea de una sola historia sin fisuras. Cada pregunta tiene un par designado de canciones, una de cada mitad, separadas por al menos cuatro posiciones. Ocho de las preguntas piden expresamente una canción de cada mitad; las otras cuatro, dos canciones a cuatro posiciones o más. Las tres últimas de un álbum no sirven para ninguno de los dos casos. El agente no lee letras. Lee una ficha de análisis por canción, y entre una política y otra solo cambia lo que le llega de esas fichas:
 
 | Política | Contexto que recibe el generador | Riesgo principal |
 | --- | --- | --- |
@@ -80,72 +35,34 @@ El generador de preguntas lee las fichas completas antes de que se ejecute cualq
 | Resumen progresivo | Un resumen actualizado de forma secuencial, con tope de 300 tokens | La compresión puede borrar una distinción o su procedencia |
 | Selectiva 6 | La ficha inicial, las dos últimas y las relevantes para la consulta, hasta seis en total | Las anclas fijas consumen capacidad; la recuperación léxica puede pasar por alto paráfrasis |
 
-La recuperación selectiva usa TF-IDF sobre el texto de las fichas, con unigramas y bigramas. No necesita otra llamada a un modelo ni un servicio de embeddings. Después de la selección, las fichas conservan su orden cronológico original. Seis fichas es un ajuste experimental fijo, no un tamaño de memoria universal ya optimizado. Como unas fichas son más largas que otras, un límite de seis tampoco es un presupuesto estricto de tokens.
+El prompt, el modelo, la pregunta y el esquema de salida son los mismos para las cuatro. La respuesta debe citar los ID de canciones que estén en su memoria y abstenerse si con ella no puede sostener los dos lados de la pregunta. Con tres repeticiones por pregunta salen 144 respuestas, 36 por política. Las repeticiones miden cuánto varía la salida; los ejemplos siguen siendo doce preguntas.
 
-Todas las políticas reciben el mismo prompt de generación, el mismo modelo, la misma pregunta y el mismo esquema de salida. La respuesta debe citar ID presentes en su memoria y abstenerse si la memoria no puede respaldar los dos lados de la pregunta. Tres repeticiones estocásticas por pregunta dan 144 respuestas entre las cuatro políticas. Esas repeticiones miden la variación de la salida ante las mismas preguntas; no crean 144 ejemplos musicales independientes.
+Un segundo modelo puntúa cada respuesta de 0 a 4 en cobertura (si contesta los dos lados) y en respaldo (si lo que dice se apoya en las fichas). El recall de evidencia designada no depende de él: cuenta qué parte del par previsto aparece entre las citas. Las medias juntan primero las repeticiones de cada pregunta, luego las preguntas de cada álbum, y al final los cuatro álbumes pesan lo mismo.
 
-La [documentación de memoria de LangGraph](https://docs.langchain.com/oss/python/langgraph/add-memory) distingue el estado del hilo y la persistencia de la memoria compartida entre sesiones. En esta implementación, el grafo ingiere el archivo, selecciona un contexto, responde y valida las referencias. Cada caso queda aislado con su propio ID de hilo. `InMemorySaver` demuestra checkpoints dentro del proceso en ejecución; no es un almacenamiento durable entre reinicios.
+| Memoria | Tokens de entrada / respuesta | Reducción frente al completo | Recall de evidencia designada | Cobertura según el juez / 4 | Respaldo según el juez / 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Archivo completo | 3.456,6 | — | 54,2 % | 3,28 | 2,81 |
+| 3 recientes | 886,3 | 74,4 % | 25,0 % | 3,22 | 2,19 |
+| Selectiva 6 | 1.589,7 | 54,0 % | 65,3 % | 3,39 | 2,72 |
+| Resumen progresivo | 395,3 | 88,6 % | 5,6 % | 2,86 | 2,03 |
 
-La distinción que importa para los tokens es más sencilla: **el estado almacenado no es automáticamente una entrada del modelo**. La aplicación incluye de forma explícita la memoria seleccionada en la solicitud. Un checkpoint puede preservar un álbum entero mientras la siguiente llamada al modelo ve seis fichas. Agregar un checkpointer, sin más, no crearía ese ahorro.
+{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Cuatro políticas de memoria comparadas por tokens de entrada en la generación frente a la cobertura juzgada por un modelo y el recall de evidencia designada. La selectiva de seis usa unos 1.590 tokens de entrada y tiene un recall de evidencia del 65 %; el archivo completo usa unos 3.457 y tiene un recall del 54 %." caption="Resultados observados en el piloto. Puntuaciones parecidas del juez esconden diferencias sustanciales en la recuperación de evidencia. Los puntos pequeños muestran medias por álbum, no intervalos de confianza." >}}
 
-{{< figure src="/img/album-memory/memory-architecture.svg" alt="Las letras privadas se convierten en fichas de evidencia anónimas. LangGraph almacena las fichas, selecciona la memoria, genera una interpretación y la valida. MLflow registra prompts, trazas, tokens y evaluaciones." caption="El experimento de memoria implementado. El almacenamiento y el contexto de generación son decisiones separadas." >}}
+Entre el archivo completo y las tres recientes, la cobertura casi no se mueve. El respaldo sí baja, de 2,81 a 2,19, y es la única de las dos notas que avisa algo. El recall cae a menos de la mitad, de 54,2 % a 25,0 %. Con el resumen progresivo queda en 5,6 %, mientras el juez todavía registra un 2,86 en cobertura.
 
-## V. Hacer observable la política de memoria
+La selectiva de seis es la candidata prometedora: usa más o menos la mitad de los tokens de entrada del archivo completo y cita más evidencia designada, un 65,3 %. Elige las fichas con TF-IDF, sobre palabras sueltas y pares de palabras, sin otra llamada a un modelo ni un servicio de embeddings, y después las devuelve a su orden en el álbum. No gana en todo. Su respaldo es un poco menor que el del archivo completo, y el recall va del 88,9 % en *Infest* al 50 % en *Californication* y *De todas las flores*. La ficha inicial y las dos últimas ocupan la mitad de los puestos sea cual sea la pregunta, y una búsqueda por palabras puede pasar por alto una paráfrasis. Seis es un número que se fijó para el experimento; nadie lo optimizó, y como unas fichas son más largas que otras, tampoco equivale a un presupuesto de tokens.
 
-[La integración de MLflow con LangGraph](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) aporta las trazas del grafo con `mlflow.langchain.autolog()`. El experimento también instrumenta las llamadas al proveedor y registra los prompts de anotación, resumen, pregunta, respuesta y juez. Los runs por caso registran la política, los modelos, la identidad del prompt, los ID seleccionados, la salida, el uso de tokens y las puntuaciones de evaluación.
+## Ninguna de esas respuestas citó las dos mitades
 
-Dos clases de evidencia deben permanecer separadas. Las comprobaciones deterministas nos dicen si los ID citados estaban disponibles y si el par de evidencia designado sobrevivió a la selección. Un juez con su propio prompt lee las fichas completas y la referencia *silver* para valorar el respaldo y la cobertura. No ve la etiqueta de la política, pero sigue siendo falible y comparte proveedor de modelos con el generador. También puede inferir que el contexto era limitado a partir de la abstención de una respuesta.
+Después de ver uno de los casos agregué un **diagnóstico post hoc**, separado de las métricas planificadas: contar en cuántas respuestas las citas abarcan las dos mitades del álbum. Son el 77,8 % con el archivo completo y el 75,0 % con la selectiva de seis. Con las tres recientes y con el resumen, el 0 %.
 
-La supervivencia de un identificador es una señal especialmente débil en un resumen. Un resumen puede conservar «T02» y perder la afirmación concreta que se necesitaba de esa canción. Por eso la disponibilidad del objetivo no puede sustituir a la cobertura de la respuesta. A la inversa, otro par de canciones puede respaldar una interpretación defendible aunque no coincida con el par designado. El recall de ID exactos es un diagnóstico, no el significado completo de la calidad.
+En las tres recientes era inevitable, porque las tres últimas canciones están en la segunda mitad. Pero el agente pudo abstenerse, y el juez premió a menudo una comparación armada con canciones del final.
 
-La contabilidad de tokens separa la creación de fichas, las actualizaciones del resumen, la generación de preguntas, las respuestas y los jueces. Comparar solo los tokens de respuesta ocultaría el trabajo necesario para construir la memoria comprimida. Que esa inversión inicial se recupere depende de cuántas preguntas posteriores la reutilicen.
+La cuenta tiene sus límites. Que las citas crucen el álbum no prueba que lo afirmado sea correcto. Tampoco es un error seguro que falte el par designado. Algunas preguntas admiten otros pares defendibles, y al menos tres de las doce respuestas de referencia describen una canción y dan el ID de otra: una pone la gratitud hacia la muerte en T09, y esa ficha es la T10. Quizá por eso, en parte, el archivo completo se queda en un 54,2 % con todas las fichas delante. Pero para saber si faltó una mitad entera del álbum no hace falta interpretar nada.
 
-## VI. Lo que sugieren las fichas, y dónde aplanan la música
+## Las canciones que faltaban nunca llegaron al modelo
 
-Las anotaciones ofrecen hipótesis que vale la pena examinar canción por canción. No justifican una trama definitiva para ninguno de estos álbumes.
-
-En *Californication*, la ficha inicial describe un movimiento hacia afuera y una conexión, mientras *This Velvet Glove* describe un deseo más íntimo de comprensión. *Road Trippin'* regresa a la compañía y al viaje. Una lectura posible es un cambio en la escala de la conexión: experiencia amplia, vulnerabilidad interpersonal, excursión compartida. Pero *Californication* introduce la crítica social y *Porcelain* introduce el declive. Conservar esas diferencias importa más que forzar todas las canciones a una progresión del aislamiento a la recuperación. Un agente que recordara solo el final conservaría el viaje y perdería las vulnerabilidades en contraste que hacen que valga la pena hablar de un retorno.
-
-*Infest* pide otra estructura de memoria. Las fichas distinguen la desesperación personal en *Last Resort*, la ruptura familiar en *Broken Home*, el rechazo del materialismo en *Between Angels and Insects* y la pérdida de control en *Thrown Away*. Esas posiciones pueden interactuar sin pertenecer a la misma voz ni resolverse en un solo argumento. *Tightrope*, tratada como una unidad final propia, no recibe una anotación de resolución simple. Una memoria que comprima este álbum en una sola etiqueta emocional borraría la diferencia entre la angustia hacia adentro y la crítica social hacia afuera. El agente necesita preservar los *objetos del conflicto*, no solo su intensidad.
-
-En *Abbey Road*, la yuxtaposición es una advertencia esencial. *Maxwell's Silver Hammer* y *Polythene Pam* reciben anotaciones narrativas muy distintas. *Here Comes the Sun* y *Sun King* comparten un registro optimista, pero eso solo no puede explicar la construcción musical del álbum. Cerca del final, la ficha de *Carry That Weight* registra una carga, la de *The End* registra amor y conexión, y la de *Her Majesty* registra una admiración insegura. Incluso una declaración que parece definitiva tiene algo después. Una política de memoria debería preservar esa coda como evidencia en contra de tratar el final nominal del álbum como su único final.
-
-En *De todas las flores*, las fichas trazan la soledad y un intento de agencia en *Vine solita*, la añoranza en *Pasan los días*, la sanación en *María la curandera*, la gratitud hacia la mortalidad en *Muerte* y la despedida en *Que te vaya bonito Nicolás*. Una hipótesis defendible es que la naturaleza cambia de papel interpretativo a lo largo de la secuencia: medio para la liberación emocional, recurso para la sanación e imagen que acompaña la despedida. Llamar a esto una recuperación sin tropiezos perdería algo. Las canciones posteriores todavía contienen pérdida, y la anotación de gratitud hacia la muerte no debe confundirse con ausencia de tensión.
-
-Estas observaciones sugieren un diseño de memoria basado en **relaciones con procedencia**: qué regresa, qué cambia, qué contradice una lectura propuesta y qué canciones respaldan cada relación. También exponen los límites de nuestra primera representación. La escala de tensión produce con frecuencia la misma valoración para situaciones muy diferentes. Una etiqueta ordinal no puede decirnos si una canción confronta, está de duelo, es ambivalente o acepta la mortalidad. Las afirmaciones en texto informan más que una sola trayectoria dibujada con esos números.
-
-{{< figure src="/img/album-memory/theme-profiles.svg" alt="Cuatro mapas de calor muestran ocho temas anotados por un modelo, en el orden de las canciones, para Californication, Infest, Abbey Road y De todas las flores. Las valoraciones van de ausente a central." caption="Perfiles temáticos anotados por un modelo. Son lecturas ordinales de las letras, no medidas acústicas ni trayectorias emocionales validadas." >}}
-
-### ¿El orden en sí lleva una señal?
-
-Comparé canciones adyacentes con la similitud coseno entre sus ocho valoraciones temáticas, y luego recalculé la adyacencia media en 10.000 órdenes barajados por álbum, con una semilla aleatoria fija. Es un diagnóstico exploratorio de la representación. El barajado conserva las canciones y cambia sus vecinas.
-
-| Álbum | Adyacencia observada | Adyacencia media barajada | 95 % central de los órdenes barajados |
-| --- | ---: | ---: | ---: |
-| *Californication* | 0,830 | 0,795 | 0,756–0,835 |
-| *Infest* | 0,851 | 0,832 | 0,795–0,870 |
-| *Abbey Road* | 0,623 | 0,633 | 0,560–0,710 |
-| *De todas las flores* | 0,781 | 0,756 | 0,701–0,815 |
-
-Los cuatro valores observados caen dentro de sus respectivos rangos centrales barajados. *Californication* queda cerca del extremo superior, mientras *Abbey Road* cae un poco por debajo de su media barajada. No traduciría ninguno de los dos resultados en un veredicto sobre calidad narrativa. Estos perfiles temáticos gruesos separan poco el orden real de otros órdenes posibles. Cuatro comparaciones exploratorias tampoco permiten elegir la más favorable y presentarla como un hallazgo confirmado.
-
-{{< figure src="/img/album-memory/order-continuity.svg" alt="La similitud temática observada entre canciones adyacentes cae dentro del 95 % central de los valores de referencia con orden barajado en cada uno de los cuatro álbumes." caption="Un diagnóstico descriptivo del orden. Una secuencia temática suave es solo un tipo posible de estructura, y esta representación excluye las transiciones musicales." >}}
-
-La implicación más útil es que **un arco no puede reducirse a que las canciones vecinas se parezcan**. Un contraste puede sostener un argumento. Un retorno distante puede importar más que una transición local. Una transición musical puede ser del todo invisible para estas variables de las letras. Por eso la tarea de memoria pide evidencia a lo largo de un álbum en lugar de premiar la curva temática más suave.
-
-## VII. Una cita válida todavía puede apuntar a la afirmación equivocada
-
-Una respuesta observada sobre *Abbey Road* vuelve concreto el problema. Con la política de las tres recientes, el generador solo vio T15, T16 y T17. Cuando se le pidió comparar una postura anterior con una posterior, respondió con T15 y T16. Los dos identificadores estaban disponibles, así que la comprobación determinista de validez pasó.
-
-Pero la respuesta le atribuyó a T16 la admiración por una mujer. En las fichas reales, esa descripción pertenece a T17, *Her Majesty*. T16 es *The End*. La respuesta tampoco aportó una canción de la primera mitad. Aun así, el juez le asignó una cobertura de 3 sobre 4 y un respaldo de 2 sobre 4, sin marcar que afirmaba de más.
-
-Esta no es una respuesta acertada, rescatada por una interpretación creativa. Es un error de atribución de fuentes combinado con el incumplimiento de la restricción temporal de la pregunta. Demuestra una limitación de la rúbrica del juez tal como se implementó: puede premiar un contraste plausible sin comprobar de forma adecuada de dónde salió ese contraste.
-
-La lección es práctica. Valida la *relación entre afirmación y fuente*, no solo la pertenencia a una lista permitida. Una futura compuerta de release debería exigir evidencia que abarque las posiciones solicitadas y verificar cada afirmación citada contra su ficha. El piloto actual conserva las salidas originales del juez para que esta debilidad siga visible, en lugar de reemplazar en silencio las puntuaciones incómodas.
-
-## VIII. La frontera del código que controla el uso de tokens
-
-El generador recibe un campo `memory` serializado, no el estado completo del grafo. El siguiente fragmento captura esa frontera en el experimento ejecutable:
+Es fácil decir que el agente olvidó el comienzo. En realidad no lo recibió, y se ve en el código. El generador recibe un campo `memory` ya serializado, no el estado completo del grafo:
 
 ```python
 def answer(state):
@@ -170,7 +87,122 @@ def answer(state):
     }
 ```
 
-`call` es el envoltorio del experimento para el proveedor, con caché. Con el formato ajustado para leerlo mejor, es así de corto:
+El grafo, mientras tanto, sí tiene el álbum entero. Conecta `ingest → select → answer → validate`, y la ingesta se repite hasta que todas las fichas están guardadas. La política actúa en `select`.
+
+{{< figure src="/img/album-memory/memory-architecture.svg" alt="Las letras privadas se convierten en fichas de evidencia anónimas. LangGraph almacena las fichas, selecciona la memoria, genera una interpretación y la valida. MLflow registra prompts, trazas, tokens y evaluaciones." caption="El experimento de memoria implementado. El almacenamiento y el contexto de generación son decisiones separadas." >}}
+
+Cada combinación de álbum, política, pregunta y repetición corre en su propio hilo, para que ningún caso herede la memoria de otro:
+
+```python
+graph = build_graph(cards, final_summary)
+result = graph.invoke(
+    {
+        "album": album_id,
+        "policy": "selective6",
+        "probe": probe,
+        "repetition": 0,
+        "archive": [],
+        "cursor": 0,
+    },
+    {
+        "configurable": {"thread_id": case_id},
+        "recursion_limit": 100,
+    },
+)
+```
+
+Son fragmentos del experimento, no una aplicación autónoma. `build_graph`, los prompts y los archivos de entrada están en el código descargable. Cada caso reconstruye su archivo para que el aislamiento quede a la vista, y eso cuesta cómputo local y espacio de checkpoints, pero ninguna llamada más a un modelo. En producción lo normal sería ingerir el álbum una vez y reutilizarlo.
+
+Aquí es donde un checkpointer puede engañar. La [documentación de memoria de LangGraph](https://docs.langchain.com/oss/python/langgraph/add-memory) distingue el estado de un hilo de la memoria que se comparte entre sesiones, y a esa distinción le hace falta otra: **el estado almacenado no es automáticamente una entrada del modelo**. Un checkpoint puede conservar el álbum completo mientras la siguiente llamada ve seis fichas. Agregarlo no ahorra tokens ni garantiza que la evidencia llegue. (El `InMemorySaver` de este piloto, además, vive en el proceso y no sobrevive a un reinicio.)
+
+Tampoco ayuda llamarlo atención. La palabra se usa para la concentración de quien escucha, para los pesos dentro de un transformer y para lo que una aplicación decide ponerle delante al modelo. Las dos primeras no se ven desde la respuesta de una API. La tercera sí: qué fichas llegaron, cuántos tokens reporta el proveedor y qué evidencia quedó en la respuesta.
+
+Con eso alcanza para ubicar cada pérdida. [*LongMemEval*](https://arxiv.org/abs/2410.10813), un benchmark de memoria conversacional, separa indexar, recuperar y leer; tomo prestada la distinción, no sus puntuaciones. El resumen pierde evidencia cuando se escribe, antes de que exista la pregunta. Las tres recientes la pierden al seleccionar. Con el archivo completo llegaron todas las fichas, así que si falta una cita la culpa no es de la memoria. Leer un contexto largo tiene sus propios problemas: [*Lost in the Middle*](https://arxiv.org/abs/2307.03172) encontró, en sus tareas, que el rendimiento dependía de dónde estaba la información. Este piloto no comprobó si aquí pasa lo mismo.
+
+## Una cita válida puede apuntar a la canción equivocada
+
+El caso que motivó ese diagnóstico es de *Abbey Road*. Con la política de las tres recientes, el generador vio T15, T16 y T17. La pregunta pedía una canción de cada mitad en la que la postura pasara del dolor a algo más esperanzado. Respondió con T15 y T16, y como los dos ID estaban en su memoria, la comprobación automática los dio por válidos.
+
+Pero la respuesta dice que en T16 el narrador admira a una mujer. Esa descripción está en la ficha de T17, *Her Majesty*; T16 es *The End*. O sea que falta la primera mitad y, encima, una de las dos canciones está mal atribuida. El juez le puso 3 de 4 en cobertura y 2 de 4 en respaldo, y no marcó que afirmara de más.
+
+Hay dos clases de evidencia ahí, y ninguna alcanza sola. La comprobación determinista sabe si un ID estaba disponible y si el par designado sobrevivió a la selección, pero no lee lo que se afirma. El juez sí lee, con todas las fichas y la respuesta de referencia a la vista, y puede premiar un contraste plausible sin comprobar de dónde salió. No ve la etiqueta de la política, aunque una abstención puede darle una pista, y comparte proveedor con el generador. Ninguno de los dos revisó la **relación entre cada afirmación y su fuente**.
+
+Se pudo reconstruir porque cada caso quedó registrado. La [integración de MLflow con LangGraph](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) guarda las trazas del grafo con `mlflow.langchain.autolog()`, y cada run anota la política, los modelos, la versión del prompt, los ID seleccionados, la salida, los tokens y las notas del juez. Las notas quedaron como salieron, para que la debilidad se siga viendo.
+
+## El resumen de cada álbum perdió algo distinto
+
+El resumen progresivo es la política más barata de leer: 395,3 tokens por respuesta. Al abrir las cuatro memorias finales, cada una falla a su manera:
+
+| Álbum | Qué sobrevivió en el resumen final | Por qué importa |
+| --- | --- | --- |
+| *Californication* | Referencias explícitas solo a T14 y T15 | Un párrafo narrativo que evolucionaba desplazó la evidencia anterior. |
+| *Infest* | T12 y etiquetas de afirmación C1/C2/C3 sin indicar su canción | Etiquetas con sentido local se volvieron ambiguas sin la procedencia de su canción. |
+| *Abbey Road* | Una descripción centrada en T17 seguida de una lista con todos los ID de canciones | La presencia de identificadores sugería, en falso, que toda la evidencia estaba disponible. |
+| *De todas las flores* | Material de T01 a T06 | El truncado por prefijo preservó el material anterior, mientras las actualizaciones posteriores no sobrevivieron. |
+
+El prompt pide como mucho 180 palabras, y después de cada actualización el código corta el texto a unos 300 tokens, contados con un tokenizador local, y conserva el principio. Si el modelo alarga lo que ya tenía en lugar de reescribirlo, el corte puede llevarse lo nuevo una y otra vez. El resumen final de *De todas las flores* llega al tope de 300 tokens y termina en T06, a mitad del álbum. Es un defecto de este diseño, y otro resumen podría no tenerlo.
+
+El de *Abbey Road* es más traicionero. Conserva los 17 identificadores, y el indicador de disponibilidad reporta que el par designado está completo. Ninguna de sus nueve respuestas citó alguna de las dos canciones designadas para su pregunta. Un resumen puede guardar «T02» y haber perdido lo que decía T02, como el índice de un libro al que le arrancaron las páginas.
+
+Siete de las 36 respuestas con resumen no pasaron la comprobación de ID, todas en *Infest*. No estaban inventando canciones. Junto a T12 citaron C1, C2, C3 o «Caution», que son las etiquetas de las afirmaciones y de la advertencia dentro de una ficha. El resumen las había copiado sin decir de qué canción venían, y el modelo las tomó por fuentes.
+
+El resumen fue también la única política que se abstuvo, nueve veces, aunque sin mucha consistencia. En seis de esas nueve, el juez le puso de todos modos 4 de 4 en cobertura a una respuesta que decía no poder identificar las canciones, así que el 2,86 del resumen está inflado. Son razones para no publicarlo como única memoria con la que interpretar un álbum.
+
+## La evidencia ya venía recortada desde las fichas
+
+Todo lo anterior compara cuánto sobrevive de las fichas, y las fichas ya habían perdido algo antes de empezar. El corpus son 56 unidades:
+
+| Artista | Álbum | Unidades de análisis |
+| --- | --- | ---: |
+| Red Hot Chili Peppers | *Californication* | 15 |
+| Papa Roach | *Infest* | 12 |
+| The Beatles | *Abbey Road* | 17 |
+| Natalia Lafourcade | *De todas las flores* | 12 |
+
+Las doce de *Infest* son las once canciones de la lista original más la oculta, *Tightrope*, que se indexó aparte. Son cuatro álbumes escogidos para que contrastaran, y no representan la obra completa de nadie.
+
+El recolector busca cada letra en Genius, comprueba que el artista y el título coincidan, y guarda la URL, la posición y un hash. Las letras completas se quedan en una caché privada. Un modelo recibe las líneas numeradas, sin saber de qué álbum ni de quién son, y llena la ficha: la postura, cómo se mueve la canción, qué queda sin resolver, ocho valoraciones temáticas, tres afirmaciones parafraseadas con sus líneas y una advertencia sobre la lectura. Son **anotaciones *silver***, evidencia producida por un modelo, que ninguna persona validó. El «archivo completo» contiene todas las fichas; no contiene todas las lecturas posibles de las letras.
+
+Hay otras pérdidas. Las letras en español se parafrasean en inglés, para que la tarea use un solo idioma. Quitar los metadatos no impide que el modelo reconozca una canción famosa. Y falta la música: ni melodía, ni armonía, ni timbre, ni producción. Dos canciones pueden estar unidas por una transición que la letra no menciona. Natalia Lafourcade [describe *De todas las flores*](https://www.natalialafourcade.com.mx/en/de-todas-las-flores) con sus propias palabras, y dejé ese texto fuera a propósito, porque después habría sido difícil saber si una lectura venía de las letras o de ella.
+
+Las preguntas las escribió otro modelo con las fichas completas, antes de que se ejecutara ninguna respuesta, y un validador rechazó los pares que no cumplían las condiciones. Se le había pedido no dar posiciones y aun así dejó pistas gruesas, como «primera mitad». No revelan ningún ID, y todas las políticas recibieron las mismas preguntas, pero es una desviación del protocolo y quedó registrada.
+
+## Qué tendría que conservar la memoria de cada álbum
+
+Llamo *arco* a una relación entre posiciones de un álbum: algo que vuelve, un contraste, un cambio de postura, una tensión que queda abierta. Un arco argumental pide algo más: una postura que encuentra resistencia. En los dos casos es una hipótesis que hay que sostener con canciones concretas, y dos de ellas pueden hablar con voces distintas o compartir una preocupación sin estar de acuerdo. Leídas así, las fichas sugieren que cada álbum necesita recordar otra cosa.
+
+En *Californication*, la primera ficha habla de salir al mundo y conectar, *This Velvet Glove* de un deseo más íntimo de ser comprendido, y *Road Trippin'* vuelve a la compañía y al viaje. Se puede leer como un cambio de escala. Pero en medio están la crítica social de la canción que da título al álbum y el declive de *Porcelain*. Un agente que solo recordara el final se quedaría con el viaje y perdería la vulnerabilidad que hace interesante el regreso.
+
+A todo *Infest* le queda la palabra «angustia», y con ella no se sabe contra qué va cada canción: desesperación personal en *Last Resort*, ruptura familiar en *Broken Home*, rechazo del materialismo en *Between Angels and Insects*, pérdida de control en *Thrown Away*. *Tightrope* tampoco lo cierra con una resolución simple.
+
+En *Abbey Road* lo que importa es la yuxtaposición. *Maxwell's Silver Hammer* y *Polythene Pam* reciben anotaciones muy distintas, y *Here Comes the Sun* y *Sun King* comparten un registro optimista que no alcanza para explicar cómo está construido el álbum. Hacia el final, *Carry That Weight* registra una carga, *The End* amor y conexión, y después todavía viene *Her Majesty*, con una admiración insegura. Esa coda tiene que quedar, o la historia se cierra una canción antes.
+
+En *De todas las flores*, las fichas pasan por la soledad de *Vine solita*, la añoranza de *Pasan los días*, la sanación de *María la curandera*, la gratitud hacia la muerte en *Muerte* y la despedida de *Que te vaya bonito Nicolás*. Se podría llamar recuperación, si las últimas canciones no cargaran todavía una pérdida. La naturaleza parece cambiar de papel en el camino: desahogo, después remedio, después compañía en el adiós.
+
+{{< figure src="/img/album-memory/theme-profiles.svg" alt="Cuatro mapas de calor muestran ocho temas anotados por un modelo, en el orden de las canciones, para Californication, Infest, Abbey Road y De todas las flores. Las valoraciones van de ausente a central." caption="Perfiles temáticos anotados por un modelo. Son lecturas ordinales de las letras, no medidas acústicas ni trayectorias emocionales validadas." >}}
+
+Los números de las fichas no distinguen esto. La escala de tensión les da a menudo el mismo valor a situaciones muy diferentes, y un 3 no dice si la canción confronta, está de duelo o acepta la muerte. Las afirmaciones en texto informan más. De ahí sale lo que valdría la pena guardar: **relaciones con procedencia**, es decir, qué vuelve, qué cambia, qué contradice la lectura propuesta y en qué canciones se apoya cada cosa.
+
+## Que las canciones vecinas se parezcan no hace un arco
+
+Había una manera más sencilla de buscar un arco: medir si cada canción se parece a la siguiente. Se comparó cada par de vecinas con la similitud coseno de sus ocho valoraciones temáticas, y luego se repitió la cuenta con 10.000 órdenes barajados por álbum, con una semilla fija.
+
+| Álbum | Adyacencia observada | Adyacencia media barajada | 95 % central de los órdenes barajados |
+| --- | ---: | ---: | ---: |
+| *Californication* | 0,830 | 0,795 | 0,756–0,835 |
+| *Infest* | 0,851 | 0,832 | 0,795–0,870 |
+| *Abbey Road* | 0,623 | 0,633 | 0,560–0,710 |
+| *De todas las flores* | 0,781 | 0,756 | 0,701–0,815 |
+
+{{< figure src="/img/album-memory/order-continuity.svg" alt="La similitud temática observada entre canciones adyacentes cae dentro del 95 % central de los valores de referencia con orden barajado en cada uno de los cuatro álbumes." caption="Un diagnóstico descriptivo del orden. Una secuencia temática suave es solo un tipo posible de estructura, y esta representación excluye las transiciones musicales." >}}
+
+Los cuatro álbumes caen dentro del rango central de sus propios barajados. *Californication* queda cerca del borde de arriba y *Abbey Road*, un poco por debajo de su media, pero con cuatro comparaciones exploratorias no se puede escoger la más vistosa y llamarla hallazgo. Estos perfiles apenas separan el orden real de otros posibles, y eso no dice nada sobre la calidad narrativa de los discos.
+
+Un contraste puede sostener un argumento, y un regreso puede importar más que el paso de una canción a la siguiente. Por eso las preguntas del piloto piden evidencia lejana en vez de premiar la curva más suave.
+
+## El 88,6 % no incluye lo que cuesta armar el resumen
+
+Los tokens de este post salen de los recibos del proveedor. `call` guarda cada llamada completada con su modelo, su ID, su uso y su latencia:
 
 ```python
 def call(kind, key, system, user, model=GEN, max_tokens=1200, temperature=0):
@@ -204,71 +236,7 @@ def call(kind, key, system, user, model=GEN, max_tokens=1200, temperature=0):
     return result
 ```
 
-Su clave distingue las repeticiones reales sin agregar al prompt la etiqueta de la repetición. Las respuestas completadas conservan el identificador del modelo que da el proveedor, el ID de la solicitud, el uso y la latencia. Reanudar el experimento reutiliza esos recibos en lugar de tratar una ejecución repetida como evidencia nueva.
-
-El grafo conecta `ingest → select → answer → validate`; la ingesta se repite en un bucle hasta que todas las fichas están almacenadas. El experimento invoca un hilo separado para cada álbum, política, pregunta y repetición:
-
-```python
-graph = build_graph(cards, final_summary)
-result = graph.invoke(
-    {
-        "album": album_id,
-        "policy": "selective6",
-        "probe": probe,
-        "repetition": 0,
-        "archive": [],
-        "cursor": 0,
-    },
-    {
-        "configurable": {"thread_id": case_id},
-        "recursion_limit": 100,
-    },
-)
-```
-
-Son fragmentos del experimento, no una aplicación autónoma: `read`, `write` y `dumps` son pequeñas utilidades para JSON, y `GEN` es `gpt-4o-mini`. `build_graph`, las constantes de los prompts y los archivos de entrada están en el código descargable. Cada comparación reconstruye su archivo para que el aislamiento del estado sea explícito. Un lector desplegado normalmente ingeriría un álbum una sola vez y reutilizaría su archivo persistente; aquí la ingesta repetida cuesta cómputo local y almacenamiento de checkpoints, pero ninguna llamada adicional a un modelo.
-
-El piloto se ejecutó con MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0 y Python 3.13. La generación, la anotación y las actualizaciones del resumen usan `gpt-4o-mini`; la construcción de preguntas y el juicio usan `gpt-4.1-mini`. El lockfile de dependencias registra el resto del entorno. Esos alias de modelos pueden cambiar del lado del servidor, así que los identificadores de modelo resueltos en cada llamada y las salidas en caché también forman parte de la evidencia.
-
-## IX. ¿Qué pasó cuando redujimos el contexto?
-
-Los 144 casos de respuesta se completaron, con sus 144 llamadas al juez correspondientes. MLflow registró 144 trazas del grafo y 144 trazas separadas de llamadas al juez. Las medias siguientes agrupan primero las repeticiones dentro de cada pregunta, luego las preguntas dentro de cada álbum, y después dan el mismo peso a los cuatro álbumes.
-
-| Memoria | Tokens de entrada / respuesta | Reducción frente al completo | Recall de evidencia designada | Cobertura según el juez / 4 | Respaldo según el juez / 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Archivo completo | 3.456,6 | — | 54,2 % | 3,28 | 2,81 |
-| 3 recientes | 886,3 | 74,4 % | 25,0 % | 3,22 | 2,19 |
-| Selectiva 6 | 1.589,7 | 54,0 % | 65,3 % | 3,39 | 2,72 |
-| Resumen progresivo | 395,3 | 88,6 % | 5,6 % | 2,86 | 2,03 |
-
-Los tokens de entrada vienen de los recibos de uso del proveedor e incluyen la instrucción y la pregunta. El tope de 300 tokens del resumen usa una estimación de un tokenizador local; no es una promesa de que la solicitud completa al proveedor contenga 300 tokens. La longitud de la salida cambió mucho menos: las medias por política fueron de unos 119 a 126 tokens de salida por respuesta.
-
-{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Cuatro políticas de memoria comparadas por tokens de entrada en la generación frente a la cobertura juzgada por un modelo y el recall de evidencia designada. La selectiva de seis usa unos 1.590 tokens de entrada y tiene un recall de evidencia del 65 %; el archivo completo usa unos 3.457 y tiene un recall del 54 %." caption="Resultados observados en el piloto. Puntuaciones parecidas del juez esconden diferencias sustanciales en la recuperación de evidencia. Los puntos pequeños muestran medias por álbum, no intervalos de confianza." >}}
-
-La selectiva de seis es aquí una candidata prometedora: usa más o menos la mitad de los tokens de entrada del archivo completo y recupera más evidencia designada en las citas generadas. Eso no es evidencia de una interpretación mejor en todos los aspectos. Su puntuación de respaldo es un poco menor que la del archivo completo, y su rendimiento varía según el álbum. En *Infest*, el recall designado llega al 88,9 %; en *Californication* y *De todas las flores* es del 50 %. Las anclas elegidas al comienzo y al final también consumen la mitad de los espacios, sea cual sea la pregunta.
-
-El resultado de las tres recientes es más preocupante. Su puntuación de cobertura se mantiene cerca de la del baseline completo, pero ninguna de sus respuestas cita una canción de cada mitad del álbum. Con el contexto entregado es inevitable: las tres últimas canciones pertenecen todas a la segunda mitad. El generador nunca se abstiene con esta política. El juez premia a menudo una comparación armada con el final disponible, aunque esa comparación incumpla el requisito de cruzar el álbum.
-
-Agregué un **diagnóstico post hoc**, separado de forma explícita de las métricas principales planificadas, para contar las respuestas cuyas citas abarcan las dos mitades. Llega al 77,8 % con contexto completo, al 75,0 % con la selectiva de seis y al 0 % tanto con las tres recientes como con el resumen. Esta comprobación tampoco puede probar que las afirmaciones citadas sean correctas. Sí puede exponer un fallo temporal que el juez pasó por alto. El recall exacto del objetivo tampoco es una medida exhaustiva: algunas preguntas admiten otros pares de evidencia defendibles.
-
-### El resumen no se limitó a olvidar la canción más antigua
-
-Al inspeccionar las memorias finales aparecen varios mecanismos de fallo distintos:
-
-| Álbum | Qué sobrevivió en el resumen final | Por qué importa |
-| --- | --- | --- |
-| *Californication* | Referencias explícitas solo a T14 y T15 | Un párrafo narrativo que evolucionaba desplazó la evidencia anterior. |
-| *Infest* | T12 y etiquetas de afirmación C1/C2/C3 sin indicar su canción | Etiquetas con sentido local se volvieron ambiguas sin la procedencia de su canción. |
-| *Abbey Road* | Una descripción centrada en T17 seguida de una lista con todos los ID de canciones | La presencia de identificadores sugería, en falso, que toda la evidencia estaba disponible. |
-| *De todas las flores* | Material de T01 a T06 | El truncado por prefijo preservó el material anterior, mientras las actualizaciones posteriores no sobrevivieron. |
-
-La política de resumen pide no más de 180 palabras y aplica, después de cada actualización, un tope determinista por prefijo de 300 tokens estimados localmente. Esa decisión de implementación importa. Si el modelo amplía el material inicial en lugar de reescribirlo dentro del presupuesto, el tope puede descartar una y otra vez la información nueva. El resultado de Natalia es un fallo de este diseño particular de actualizar y truncar, no una ley general según la cual resumir olvida las canciones recientes.
-
-El resumen de The Beatles ilustra otra trampa. Conserva todos los identificadores, así que el indicador de disponibilidad de ID reporta una cobertura completa del par designado. Sin embargo, sus respuestas generadas no recuperan ninguno de esos ID designados. Un índice sin las afirmaciones correspondientes no es memoria suficiente.
-
-Las respuestas con resumen también citan identificadores no disponibles en siete de 36 casos. Solo la política de resumen llega a abstenerse (nueve veces), pero esa cautela es inconsistente. Estas observaciones son un argumento en contra de publicar este resumen progresivo como única memoria interpretativa.
-
-### Contar el trabajo que cuesta construir la memoria
+(`read`, `write` y `dumps` son utilidades para JSON, y `GEN` es `gpt-4o-mini`. El formato está ajustado para leerlo mejor.) La clave distingue las repeticiones sin meter su etiqueta en el prompt. Si el experimento se interrumpe, al reanudarlo se reutilizan los recibos, de modo que una ejecución repetida no pasa por evidencia nueva.
 
 | Etapa | Llamadas completadas | Tokens de entrada | Tokens de salida |
 | --- | ---: | ---: | ---: |
@@ -278,28 +246,32 @@ Las respuestas con resumen también citan identificadores no disponibles en siet
 | Respuestas de todas las políticas | 144 | 227.805 | 17.758 |
 | Juicio sin ver la política | 144 | 482.350 | 10.633 |
 
-Las ocho llamadas para preguntas incluyen conjuntos regenerados después de pares de evidencia inválidos. Una solicitud anterior fue rechazada por el formato del modo JSON y no devolvió recibo de uso; no se incluye como generación completada. Las preguntas conservan pistas de posición gruesas, como primera o segunda mitad, a pesar de la instrucción inicial de omitir posiciones. No revelan ningún ID objetivo exacto. Esa desviación del protocolo está registrada, y todas las políticas reciben las mismas preguntas congeladas.
+La entrada por respuesta incluye la instrucción y la pregunta, y por eso el resumen, con su tope de 300, llega a 395,3 en promedio. La salida cambió mucho menos, entre 119 y 126 tokens en promedio según la política. Las ocho llamadas para preguntas incluyen los conjuntos que hubo que regenerar; una solicitud anterior fue rechazada por el formato JSON, no devolvió recibo y no está contada.
 
-La reducción del 88,6 % del resumen describe la **entrada de la respuesta**, no el costo total. Para una respuesta a cada una de las doce preguntas, el contexto completo consumiría 41.479 tokens de entrada. Las respuestas con resumen consumirían 4.744, pero sus actualizaciones progresivas ya consumieron 27.875: 32.619 en conjunto. Es una reducción del 21,4 % en tokens de entrada antes de sumar el trabajo común de anotación. Los tokens de salida, los precios del proveedor, los descuentos por caché y los costos del juez van aparte; esto no es una estimación de ahorro en dólares. Una mayor reutilización puede amortizar la preparación, pero no puede recuperar evidencia ya descartada.
+El ahorro del 88,6 % se refiere a la entrada de la respuesta. Para contestar una vez las doce preguntas, el archivo completo usaría 41.479 tokens de entrada. El resumen usaría 4.744, más los 27.875 que costó irlo actualizando: 32.619, un 21,4 % menos, sin contar las anotaciones que comparten todas las políticas. No es un cálculo en dólares, porque faltan la salida, los precios, los descuentos por caché y el juez. Con más preguntas la preparación se reparte mejor. La evidencia que se perdió al escribir el resumen no vuelve por más que se reutilice.
 
-La etapa del juez consumió más tokens de entrada que todas las políticas de respuesta juntas. Es aceptable en una comparación de investigación pequeña, pero un sistema desplegado no debería volver a ejecutar automáticamente toda esta carga de evaluación por cada pregunta de un usuario. Mantén un conjunto de regresión curado e inspecciona los fallos de producción de forma selectiva.
+Cuánto cuesta el recorrido completo de un agente es el tema de [la segunda parte](/es/post/2026-09-11-memory-is-not-context/).
 
-## X. Una propuesta: recordar relaciones, recuperar evidencia, comprobar la afirmación
+## Qué debería prometer una política de memoria antes de publicarse
 
-El piloto respalda una dirección concreta para el próximo agente. Mantén el archivo completo de fuentes fuera del contexto de generación. Junto a cada ficha de canción, conserva un registro compacto de relaciones: un retorno propuesto, un cambio de postura o una contraevidencia; los ID de las canciones y afirmaciones que lo respaldan; y una incertidumbre explícita. Ese registro es una hipótesis interpretativa, no un reemplazo de sus fichas de origen.
+El post anterior pedía que un prompt llegara a producción con una versión y con evaluaciones detrás. La propuesta es pedirle lo mismo a la memoria, con un contrato escrito antes de ver los resultados. Para esta tarea tendría tres cláusulas:
 
-En *Californication*, una relación podría conectar el movimiento amplio y la compañía con un deseo de conexión posterior y más íntimo. En *Infest*, debería distinguir el rechazo social de la pérdida personal de control. En *Abbey Road*, debería preservar los personajes en contraste y la coda. En *De todas las flores*, debería conservar la diferencia entre sanación y despedida. Esas distinciones son las que un resumen emocional genérico tiende a aplanar.
+1. Lo que la pregunta exige tiene que estar en la memoria, con su contenido y no solo con su ID. Si no está, el agente busca otra ficha o se abstiene.
+2. Las citas cubren la distancia que pide la pregunta: una canción de cada mitad, o dos separadas por al menos cuatro posiciones.
+3. Cada afirmación coincide con la ficha que cita.
 
-En el momento de la pregunta, el agente propuesto recuperaría registros de relaciones, expandiría sus fichas de origen dentro de un presupuesto de tokens y comprobaría si están representadas las posiciones que la pregunta exige. Si la evidencia no alcanza, recuperaría otra ficha o se abstendría. Después de generar, verificaría cada afirmación contra la ficha que cita. MLflow registraría como parte del run la evidencia seleccionada, la decisión de expandir, el presupuesto de tokens y el resultado de la validación.
+Una buena nota del juez no compensa un incumplimiento. Las tres recientes no pasarían de la primera cláusula, tuvieran 3,22 o 4. La segunda, hasta el archivo completo la cumple solo en el 77,8 % de sus respuestas, así que el contrato debe decir también con qué frecuencia se exige cada cosa. La tercera no se midió en este piloto. El caso de *Abbey Road* solo apareció al leer la respuesta.
 
-Esa extensión **no** se ha medido en este piloto. La selectiva de seis es el punto de partida implementado. La próxima comparación debería probar la recuperación de relaciones contra ese baseline con preguntas nuevas, idealmente escritas y juzgadas por lectores independientes, con el presupuesto de tokens fijado de antemano. Las preguntas que sirvieron para diagnosticar este sistema no deberían ser también la única prueba de que su revisión funciona.
+El próximo agente dejaría el archivo completo fuera del contexto y tendría, junto a las fichas, un registro breve de relaciones: un regreso, un cambio de postura o una contraevidencia, con los ID de las canciones y las afirmaciones que lo sostienen y con su incertidumbre. En *Infest* separaría el rechazo social de la pérdida personal de control; en *De todas las flores*, la sanación de la despedida. Al llegar una pregunta, recuperaría relaciones, abriría sus fichas dentro de un presupuesto de tokens, comprobaría que están las posiciones que hacen falta y, después de escribir, verificaría cada afirmación. MLflow guardaría esas decisiones como parte del run.
 
-El resultado que llevaría a AI Software Engineering es específico: una política de memoria puede abaratar mucho una respuesta, dejar su calidad aparente casi intacta y, aun así, quitar justo la evidencia que la pregunta requiere. Deberíamos publicar las políticas de memoria con la misma disciplina que los prompts: contratos explícitos, fuentes inspeccionables, casos reproducibles y una evaluación capaz de rechazar una respuesta fluida.
+Ese diseño **no** está medido aquí; la segunda parte prueba una versión, con relaciones y con un contexto que se amplía. Para adoptarlo tendría que ganarle a la selectiva de seis con preguntas nuevas, ojalá escritas y juzgadas por lectores independientes, y con el presupuesto fijado de antemano. Las preguntas que sirvieron para encontrar estos fallos no pueden ser la única prueba de que se arreglaron.
 
-## Reproducir e inspeccionar
+El contrato cuesta trabajo humano. Alguien tiene que decir qué evidencia necesita cada pregunta antes de ver las respuestas, y aquí eso fue posible porque las preguntas se construyeron con su par designado; en una aplicación real rara vez viene hecho. También cuesta tokens: el juez consumió 482.350 de entrada, más que las 144 respuestas juntas. En una comparación pequeña es aceptable, pero un sistema en producción no debería repetir toda la evaluación por cada pregunta de un usuario. Mantén un conjunto pequeño de casos de regresión y revisa los fallos de producción de forma selectiva.
 
-El [paquete del experimento](/examples/album-memory-study.zip) incluye el código fuente, el lockfile de dependencias, las notas de diseño y ejecución, el manifiesto público de procedencia, 56 fichas de evidencia, las memorias finales, las preguntas, los 144 registros de respuesta, archivos CSV agregados, los generadores de figuras y un informe de verificación estructural. Se excluyen las letras completas, las credenciales, la base de datos local de MLflow y los artefactos locales de trazas.
+## Para reproducirlo y revisarlo
 
-Las [medias por política](/examples/album-memory/policy_means.csv) y las [medias por álbum](/examples/album-memory/album_means.csv) se pueden inspeccionar directamente. El README del paquete explica cómo obtener las entradas con tus propias credenciales y volver a ejecutar cada etapa. La agregación offline se puede repetir con las fichas públicas y los recibos incluidos; la regeneración en vivo puede dar resultados diferentes, porque los modelos del proveedor y las páginas de origen pueden cambiar.
+El [paquete del experimento](/examples/album-memory-study.zip) trae el código, el lockfile, las notas de diseño y ejecución, el manifiesto de procedencia, las 56 fichas, las memorias finales, las preguntas, los 144 registros de respuesta, los CSV agregados, los generadores de figuras y un informe de verificación. No incluye las letras completas, las credenciales, la base de datos de MLflow ni las trazas locales. Las [medias por política](/examples/album-memory/policy_means.csv) y las [medias por álbum](/examples/album-memory/album_means.csv) se pueden abrir directamente.
 
-La verificación comprobó 56 hashes de origen, las 144 combinaciones planificadas de álbum/política/pregunta/repetición, los recibos del proveedor, los runs completados de MLflow, las trazas del grafo, los límites de las líneas de evidencia y el aislamiento de los hilos. Hugo también construye el artículo y sus figuras. Estas comprobaciones establecen que el experimento se ejecutó como quedó registrado. No convierten sus interpretaciones musicales ni las puntuaciones del modelo juez en una verdad de referencia.
+El piloto corrió con MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0 y Python 3.13. `gpt-4o-mini` anotó, resumió y respondió; `gpt-4.1-mini` escribió las preguntas y juzgó. El README explica cómo obtener las letras con tus credenciales y repetir cada etapa. La agregación se puede rehacer sin conexión. Una ejecución nueva puede dar otros resultados, porque los modelos detrás de esos alias y las páginas de origen cambian; por eso se guardaron el modelo resuelto en cada llamada y las salidas.
+
+La verificación revisó los 56 hashes, las 144 combinaciones planificadas, los recibos, los runs y las trazas de MLflow (144 del grafo y 144 del juez), los límites de las líneas citadas en las fichas y el aislamiento de los hilos. Eso establece que el experimento ocurrió como está registrado. Si las interpretaciones son buenas lo tiene que decir alguien que conozca los discos.
