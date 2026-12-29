@@ -6,9 +6,9 @@ hideMeta: true
 ShowToc: false
 ---
 
-<img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez with his daughter" width="150" height="150" loading="lazy">
+<img class="about-avatar" src="/img/perfil.jpg" alt="Carlos Daniel Jiménez" width="180" height="180">
 
-I'm Carlos Daniel Jiménez, from Colombia. I'm a dad first and an AI engineer second, and that's my daughter in the photo.
+I'm Carlos Daniel Jiménez, from Colombia. I'm a dad of two daughters first, and an AI engineer second.
 
 I work for the Government of El Salvador as a forward deployed engineer (FDE) and AI software engineer. Alongside that, I'm preparing an artisanal café in Täby, Sweden, for manual-brew coffee, music on vinyl, and literature.
 
