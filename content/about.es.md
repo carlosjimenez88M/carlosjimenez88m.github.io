@@ -6,40 +6,41 @@ hideMeta: true
 ShowToc: false
 ---
 
-<img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez" width="150" height="150" loading="lazy">
+<img class="about-avatar" src="/img/perfil_con_emi.jpg" alt="Carlos Daniel Jiménez con su hija" width="150" height="150" loading="lazy">
 
-Soy Carlos Daniel Jiménez, ingeniero de software de IA colombiano. Trabajo para una oficina del Gobierno de El Salvador y, en Täby, Suecia, preparo una cafetería artesanal de café de método, música en vinilo y literatura.
+Soy Carlos Daniel Jiménez, de Colombia. Soy papá antes que ingeniero de IA, y la de la foto es mi hija.
 
-## Ahora
+Trabajo para el Gobierno de El Salvador como forward deployed engineer (FDE) e ingeniero de software de IA. En paralelo preparo en Täby, Suecia, una cafetería artesanal de café de método, música en vinilo y literatura.
 
-*Diciembre de 2026*
+## Lo que hago hoy
 
-- **El Salvador.** Soy forward deployed engineer (FDE) e ingeniero de software de IA. Un FDE construye al lado de quienes van a usar el sistema, y el trabajo no termina hasta que les sirve en su día a día.
-- **Täby, Suecia.** La cafetería todavía es un proyecto: café preparado a mano, un método a la vez, con discos sonando y libros al alcance.
-- **Aquí.** Publico experimentos sobre [recuperación, memoria de agentes y evaluación](/es/ai-engineering/), y sobre [cómo las canciones, los álbumes y las novelas desarrollan una idea](/es/narrative-arcs/).
+Un FDE trabaja dentro de los equipos que son dueños del problema. Aprendo cómo deciden, convierto sus objetivos en arquitectura y evaluación, y me quedo hasta que la herramienta forma parte de su rutina.
 
-## Algunas cosas que he medido
+En El Salvador diseñé así la arquitectura de un asistente que guía a los ciudadanos en trámites, pagos e impuestos. Para las escuelas construí un motor que genera un grafo de conocimiento por cada materia. De esos grafos salen currículos, guías de enseñanza y rutas adaptadas a cada estudiante.
 
-- **Una API puede responder 200 y equivocarse.** En un proyecto propio, el mismo modelo pasó de un error medio del 20,40% al 107,01% porque la API preparaba los datos de otra forma que el entrenamiento. Nada falló. [Cuento cómo pasó y cómo detectarlo](/es/post/anatomia-pipeline-mlops-parte-3/).
-- **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron entre 16 y 29 puntos de exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta. De ahí salieron las [cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
-- **Un empate puede esconder la cuenta.** Una memoria adaptativa y una búsqueda simple por embeddings empataron en 18 de 20 respuestas aceptadas, pero la primera gastó unas 3,8 veces más tokens, y el modelo que las calificaba dejó pasar errores de ambas. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/).
+## El camino
+
+- **Globant** (2023–2026). Lideré la unidad de diseño e ingeniería de software con IA. Un equipo de cinco personas a mi cargo construyó una plataforma de agentes que redujo una migración de bases de datos de seis meses a una semana.
+- **Escuela de Medicina de Yale** (2022–2023). Construí un sistema que transcribía las consultas médicas en un dispositivo local, para que el audio no saliera del consultorio.
+- **Banco Interamericano de Desarrollo** (2020–2023). Como consultor, construí un sistema de evaluación de riesgo para su cartera de desarrollo social.
+- **Mercado Libre** (2020–2021). Lideré los sistemas de precios, pronóstico de demanda y detección de fraude.
+- **Antes.** Chiper, la Secretaría de Educación de Bogotá, donde desarrollé modelos para medir la calidad de la educación, y Naciones Unidas, donde empecé en 2013.
+
+Estudié Economía y Filosofía, y curso una maestría en inteligencia artificial. He sido docente en la Universidad Nacional de Colombia y en Henry.
+
+## Lo que investigo aquí
+
+En este blog mido qué captan de verdad los modelos de lenguaje, con canciones, álbumes y novelas como material de prueba. Y pongo a prueba los sistemas que los rodean: recuperación, memoria, evaluación y despliegue. Tres resultados:
+
+- **Una API puede responder sin errores y equivocarse.** En un proyecto propio de predicción de precios de vivienda, el error medio del mismo modelo pasó del 20,40% al 107,01% porque la API preparaba los datos de otra forma que el entrenamiento. [Cómo pasó y cómo detectarlo](/es/post/anatomia-pipeline-mlops-parte-3/).
+- **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron entre 16 y 29 puntos de exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta. [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
 - **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/).
 
 Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/).
 
-## Antes de esto
-
-- **Globant**, AI Software Engineering Lead: trabajo de punta a punta en finanzas, streaming, salud, recursos humanos y retail.
-- **Yale University School of Medicine**, AI Engineer: productos de voz a texto en dispositivos edge y modelos de series de tiempo que detectan respuestas a estímulos.
-- **Banco Interamericano de Desarrollo**, Principal Data Scientist: LLMs, NLP y evaluación de riesgo.
-- **Mercado Libre**, Data Science Lead: autocompletado de catálogo y detección de actividad anómala.
-- **Naciones Unidas**, Data Scientist: modelos de geolocalización y temas ambientales.
-
-Estudié economía, filosofía, historia y estadística, y se nota en las preguntas que hago: qué cuenta como evidencia, qué tan seguros podemos estar y cómo cambia una idea con el tiempo.
-
 ## Café, vinilos e historias
 
-La cafetería y la investigación salen de la misma costumbre. Con el café, me gusta entender el grano, la extracción y lo que cada método saca en la taza. Con una banda, me gusta seguir la discografía entera y oír cómo un álbum le contesta al anterior. Con una novela, busco la página tardía que cambia una del principio.
+La cafetería de Täby todavía es un proyecto: café preparado a mano, un método a la vez, con discos sonando y libros al alcance. Sale de la misma costumbre que la investigación: prestar atención a cómo algo se desarrolla. Con el café, me gusta entender el grano, la extracción y lo que cada método saca en la taza. Con una banda, me gusta seguir la discografía entera y oír cómo un álbum le contesta al anterior. Con una novela, busco la página tardía que cambia una del principio.
 
 Mi idea de una noche perfecta es una conversación con Sabina y Asimov sobre lo irreal que se siente el presente, con libros de Hemingway sobre una mesa cercana.
 
@@ -53,4 +54,4 @@ Si tu equipo tiene una aplicación de RAG o un agente y no sabe en qué respuest
 
 Para presentarme en una charla o firmar un artículo:
 
-> Carlos Daniel Jiménez es ingeniero de software de IA, de Colombia. Trabaja como forward deployed engineer para una oficina del Gobierno de El Salvador y escribe The Probability Engine, un blog sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, el Banco Interamericano de Desarrollo, Mercado Libre y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.
+> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe The Probability Engine, un blog sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.
