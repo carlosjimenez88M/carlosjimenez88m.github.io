@@ -39,4 +39,4 @@ If your team needs to investigate retrieval, memory, or unsupported answers, rea
 - [Edge AI & Raspberry Pi](/edge-ai/) — inference and constraints on smaller devices.
 - [All writing](/post/) — the complete chronological archive.
 
-To hear about new essays, use the [RSS feed](/index.xml) or see [other ways to follow](/follow/).
+[Receive new essays by email](/follow/) or follow the [RSS feed](/index.xml).

@@ -13,10 +13,11 @@ Construye de nuevo en modo producción y verifica en GA4 que llega una visita y 
 | `consultation_contact` | Clic en un enlace de email desde Work with me | Que se envió un correo o existe una venta |
 | `email_contact` | Clic en email desde otra página | Que se recibió un mensaje |
 | `study_download` | Clic en un ZIP del mismo sitio | Que finalizó la descarga o se usó el material |
+| `newsletter_submit` | Envío válido del formulario de Buttondown | Que se confirmó la suscripción |
 
-Los eventos personalizados no leen ni envían el email escrito por el visitante; incluyen la ruta de la página y, cuando corresponde, la ruta del recurso. Respetan Do Not Track y Global Privacy Control. Son adicionales al comportamiento del proveedor GA4, que debe configurarse por separado.
+Los eventos personalizados no leen ni envían el email escrito por el visitante; incluyen la ruta de la página y, cuando corresponde, la ruta del recurso o ubicación del formulario. Respetan Do Not Track y Global Privacy Control. Son adicionales al comportamiento del proveedor GA4, que debe configurarse por separado.
 
-El sitio ya no tiene formulario de suscripción por correo. Si conservas la lista de Buttondown, no envíes promociones de cursos a una lista cuya promesa sigue siendo recibir ensayos sin promociones. Las consultas profesionales utilizan la página Work with me.
+Comprueba altas reales en Buttondown. No envíes promociones de cursos a una lista cuya promesa sigue siendo recibir ensayos sin promociones. Las consultas profesionales utilizan la página Work with me.
 
 **Search Console**
 

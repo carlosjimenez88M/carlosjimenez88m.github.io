@@ -1,5 +1,5 @@
 /* Loaded only in production when a real GA measurement ID is configured.
-   These events record intent, never confirmation of a sale. */
+   These events record intent, never confirmation of signup or a sale. */
 (() => {
   "use strict";
   const track = (name, details) => {
@@ -17,5 +17,12 @@
     } else if (url.origin === window.location.origin && url.pathname.endsWith(".zip")) {
       track("study_download", { resource_path: url.pathname });
     }
+  });
+  document.addEventListener("submit", (event) => {
+    if (!(event.target instanceof HTMLFormElement)) return;
+    const form = event.target;
+    if (new URL(form.action, window.location.href).hostname !== "buttondown.com") return;
+    if (!form.checkValidity()) return;
+    track("newsletter_submit", { placement: form.classList.contains("newsletter-form") ? "footer" : "follow_page" });
   });
 })();

@@ -265,6 +265,22 @@ button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
 .post-work a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .about-avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin: 0 0 1.6rem; }
 
+/* Email signup (Buttondown): a band above the footer links and a card on /follow/ */
+.newsletter-band { border-bottom: 1px solid var(--border); }
+.newsletter-band__inner { max-width: calc(var(--post-width) + 2 * var(--gap)); margin: 0 auto; padding: 28px var(--gap); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.newsletter-band__line { margin: 0; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--primary); }
+.newsletter-band__note { margin: 4px 0 0; font-size: .82rem; line-height: 1.6; color: var(--secondary); }
+.newsletter-band__note a { text-decoration: underline; text-underline-offset: 3px; }
+.newsletter-form { margin: 0; flex: 0 1 420px; }
+.newsletter-form__group { display: flex; flex-wrap: wrap; gap: 8px; }
+.newsletter-form__group input { font: inherit; font-size: .9rem; line-height: 1.4; min-height: 42px; border-radius: 4px; }
+.newsletter-form__group input[type="email"] { flex: 1 1 200px; min-width: 0; padding: 8px 12px; border: 1px solid var(--border); background: var(--theme); color: var(--content); }
+.newsletter-form__group input[type="email"]:focus-visible { outline: 2px solid var(--arc); outline-offset: 1px; }
+.newsletter-form__group input[type="submit"] { padding: 8px 20px; border: 1px solid var(--primary); background: var(--primary); color: var(--theme); font-weight: 600; cursor: pointer; }
+.newsletter-form__group input[type="submit"]:hover { opacity: .88; }
+.newsletter-signup-form { margin: 24px 0 32px; padding: 20px; background: var(--entry); border: 1px solid var(--border); border-radius: 6px; font-family: var(--sans); }
+.post-content .newsletter-signup-form__by { margin: 12px 0 0; font-size: .8rem; color: var(--secondary); }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
 .footer-inner { max-width: calc(var(--site-width) + 2 * var(--gap)); margin: auto; padding: 32px var(--gap); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 28px; font-size: .82rem; color: var(--secondary); }

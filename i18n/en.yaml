@@ -1,4 +1,10 @@
 # Site strings for custom layouts. PaperMod's own strings live in its theme.
+newsletter_line: "Experiments in music, meaning, and AI."
+newsletter_note: "One email per new essay, maximum. No course pitches."
+newsletter_expect: "What to expect"
+newsletter_placeholder: "your@email.com"
+newsletter_email_label: "Email address"
+subscribe: "Subscribe"
 footer_nav_label: "More about this publication"
 experiments: "Experiments & data"
 methods_corrections: "Methods & corrections"

@@ -37,4 +37,4 @@ Si necesitas investigar la recuperación, la memoria o las respuestas sin respal
 - [Edge AI y Raspberry Pi](/es/edge-ai/): inferencia y restricciones en dispositivos pequeños.
 - [Todos los escritos](/es/post/): el archivo completo.
 
-Para enterarte de los nuevos ensayos, usa el [feed RSS en español](/es/index.xml) o mira [otras formas de seguir el blog](/es/follow/).
+[Recibe los nuevos ensayos por correo](/es/follow/) o sigue el [feed RSS en español](/es/index.xml).
