@@ -254,11 +254,23 @@ La última columna da la correlación entre la distancia coseno de los centros d
 
 `research-renewal/cut_sensitivity.py` repite las pruebas de época y los ejes de las seis canciones con otros trece cortes: las estrofas que marcan las líneas en blanco, bloques de tres a diez líneas y bloques de seis que empiezan de una a cinco líneas más abajo. Cubre E5 large, E5 small, MiniLM y TF–IDF (BGE-M3 solo en los ejes); los dos modelos de OpenAI pedirían llamadas nuevas. El resultado, sin letras, está en [cut-sensitivity.json](cut-sensitivity.json).
 
-- La proporción de líneas repetidas no depende de ningún corte: la mediana baja del 35 % al 21 % (p = 0,0002).
+- La proporción de líneas repetidas no depende de ningún corte: la mediana baja del 35 % en los tres primeros discos al 21 % en los tres últimos (p = 0,0002).
 - La subida de la novedad y la caída de la recurrencia resisten la corrección en las ocho pruebas con bloques de tres y de cuatro líneas, y en siete con el corte publicado. Con cinco o siete líneas quedan dos; con ocho o diez, ninguna. Si el corte de seis líneas empieza más abajo quedan entre una y cuatro, así que el publicado es el más favorable de los seis.
 - Con las estrofas de la transcripción, en las 73 letras que las marcan, la dirección es la misma y la corrección queda en el umbral (q desde 0,0502).
 - La deriva alta de todas las épocas es un efecto del corte fijo. Con las estrofas de la transcripción, su mediana baja a un percentil de 0,35 a 0,52.
-- «Fortress», que en la transcripción no trae líneas en blanco, avanza en los cuatro modelos con los otros doce cortes, y resiste la corrección en BGE-M3 con bloques de tres y de seis líneas.
+- «Fortress», que en la transcripción no trae líneas en blanco, avanza en los cuatro modelos con los otros once cortes. Este archivo sortea 2.000 ordenaciones; con todas las posibles, resiste la corrección en BGE-M3 con tres de los doce cortes: el publicado, el de tres líneas y el de seis que empieza una línea más abajo.
+
+### Cuánto aguanta cada resultado
+
+`research-renewal/robustness_checks.py` reúne las comprobaciones que siguieron a la revisión del 29 de diciembre de 2026. Todas son posteriores a los resultados. La salida, sin letras, está en [robustness-checks.json](robustness-checks.json).
+
+- **Líneas repetidas.** La mediana baja del 35 % en el primer disco al 17 % en el último. Los tres primeros están por encima de los cinco siguientes.
+- **Las 116 pruebas principales corregidas juntas.** La novedad y la recurrencia resisten en cuatro de seis representaciones cada una, y la deriva en ninguna. El recuento es el mismo sin las seis pruebas repetidas y con 2.000.000 de permutaciones en lugar de 20.000.
+- **El disco como unidad.** Tres discos contra tres dan 20 repartos, así que p no puede bajar de 0,05, y ninguna medida baja de 0,10. Repartiendo los periodos entre los ocho discos (560 maneras), las líneas repetidas dan p = 0,005, la novedad baja de 0,05 en dos representaciones y la recurrencia en tres, sin corregir. Con la tendencia por orden de publicación son p = 0,008, una y dos.
+- **La novedad sin las líneas repetidas.** Queda entre el 24 % y el 60 % de la subida si la repetición entra en la regresión, y entre el 1 % y el 30 % si se borran las líneas ya cantadas y se vuelven a calcular los vectores en las cuatro representaciones locales.
+- **«Fortress».** q = 0,0496 con todas las ordenaciones. Sin una estrofa, supera 0,05 en ocho casos de nueve.
+- **Prueba de frases.** Resultados en los 70 pares que confirmó el auditor, en los 140 restantes y en los 210; por qué cayó cada par, y el puntaje de E5 large con cuatro instrucciones.
+- **Referencia del coseno.** Dos estrofas distintas de una canción quedan en 0,504 y 0,514 en los modelos de OpenAI y en 0,924 en E5 large.
 
 ## Temas y subtemas en el tiempo
 
