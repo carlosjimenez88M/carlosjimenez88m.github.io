@@ -247,7 +247,7 @@ def build_directional_svg(d, lang="en", mobile=False):
         "CP01": ("Un-Reborn Again (2017)", "arc" if lang == "en" else "arco"),
         "CP02": ("I Sat by the Ocean (2013)", "arc" if lang == "en" else "arco"),
         "CP04": ("Feel Good Hit… (2000)", "control"),
-        "CP05": ("Turnin’ on the Screw (2007)", "control"),
+        "CP05": ("Sick, Sick, Sick (2007)", "control"),
         "CP06": ("Villains of Circumstance (2017)", "control"),
     }
     song_order = ["CP03", "CP01", "CP02", "CP04", "CP05", "CP06"]
@@ -346,8 +346,10 @@ def build_directional_svg(d, lang="en", mobile=False):
     for i, cid in enumerate(song_order):
         y = 92 + i * 38 + (16 if i >= 3 else 0)
         sname, _ = song_labels[cid]
+        if len(sname) > 26:
+            sname = sname.rsplit(" (", 1)[0]
         sdata = s_by_id[cid]
-        lines.append(f'<text x="16" y="{y+4:.1f}" font-size="10.2" font-weight="{"700" if i < 3 else "400"}" fill="#24343a">{esc(sname[:22])}</text>')
+        lines.append(f'<text x="16" y="{y+4:.1f}" font-size="10.2" font-weight="{"700" if i < 3 else "400"}" fill="#24343a">{esc(sname)}</text>')
         lines.append(f'<line x1="{rx0}" y1="{y:.1f}" x2="{rx1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>')
         for j, (ekey, _, ecol) in enumerate(enc_list):
             er = sdata["encoders"][ekey]
