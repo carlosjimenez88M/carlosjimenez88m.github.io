@@ -17,7 +17,7 @@ Two things went wrong there at once. A passage the answer needed didn't arrive, 
 
 ## 1. Count the passages the answer needs
 
-For the [Queens of the Stone Age study](/post/2026-11-03-qotsa-from-loop-to-arc/) I wrote six queries, with 18 lines marked beforehand as the evidence they needed, and retrieved four stanzas for each. Over the full catalog of 513 stanzas, each of the two OpenAI embedding models brought back 2 of the 18 lines and completed 0 of 6 queries: none got all of its lines. With the search restricted to the right songs, they completed 2 of 6. That looks like progress until you learn that picking stanzas at random from those same songs would complete 1.89 on average. And one of the two had exactly four candidates, so it couldn't fail.
+For the [Queens of the Stone Age study](/post/2026-11-03-qotsa-from-loop-to-arc/) I wrote six queries, with 18 lines marked beforehand as the evidence they needed, and retrieved four blocks of lyrics for each. Over the full catalog of 513 six-line blocks, which ignore stanza breaks, each of the two OpenAI embedding models brought back 2 of the 18 lines and completed 0 of 6 queries: none got all of its lines. With the search restricted to the right songs, they completed 2 of 6. That looks like progress until you learn that picking blocks at random from those same songs would complete 1.89 on average. And one of the two had exactly four candidates, so it couldn't fail.
 
 Relevance tells you whether what came back is about the question. To find out whether it's enough to answer it, list the passages a correct answer has to use, measure what share of them reaches the model, and put that next to the share a random selection of the same size would get. A retriever that barely beats chance on that list can still look fine on average relevance.
 
@@ -37,7 +37,7 @@ Rerankers read the query and the candidate together, and one of the two tested h
 
 Take a sample of your passages and write two versions of each: a faithful paraphrase, and a near copy that swaps the participants, negates the claim, or turns a fact into a possibility. Change the order in some of the paraphrases, so that word order doesn't give the answer away. The retriever should rank the paraphrase higher. If it doesn't, extract actor, action, addressee, and condition as fields before you index. If you'd rather add a reranker, put it through the same pairs first.
 
-Would a larger vector be enough? The pairs scored with OpenAI's models can't say, because they ran at 1,024 dimensions only, and the benchmark didn't vary the size either. I did compare sizes in the QOTSA study, and 256 dimensions behaved like 3,072, but on other measures: how much each stanza repeats earlier ones, whether distant stanzas sit farther apart than adjacent ones, and whether that identifies the songs with an arc. Your own pairs can answer the question before you pay for more dimensions.
+Would a larger vector be enough? The pairs scored with OpenAI's models can't say, because they ran at 1,024 dimensions only, and the benchmark didn't vary the size either. I did compare sizes in the QOTSA study, and 256 dimensions behaved like 3,072, but on other measures: how much each block repeats earlier ones, whether distant blocks sit farther apart than adjacent ones, and whether that identifies the songs with an arc. Your own pairs can answer the question before you pay for more dimensions.
 
 ## 4. Grade the evidence and the claim separately
 
