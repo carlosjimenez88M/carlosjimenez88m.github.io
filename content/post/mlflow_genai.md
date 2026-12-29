@@ -12,8 +12,6 @@ series:
 
 > **September 2026 update:** This article is retained as an earlier overview of the ideas, with short snippets. For a complete example and the prompt lifecycle, read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/).
 
-# MLflow for Generative AI Systems
-
 I'll start this post by recalling an idea from Chip Huyen's book **Designing Machine Learning Systems (2022)**: the model is only one part of a system, and that system has to keep learning once it is in production. It matters even more today, when LLMs and to a lesser extent vision language models are winning in the Data Science world. But how do we measure this learning? Perplexity tells you how well a model predicts text, not whether its answer is useful, so let's return to a key point: LLMs must work as a system, therefore debugging is important, and that's where the necessary tool for every Data Scientist, AI Engineer, ML Engineer, and MLOps Engineer comes in: MLflow.
 
 ## What problems can MLflow solve at the Generative AI level?
