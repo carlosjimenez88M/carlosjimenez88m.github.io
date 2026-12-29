@@ -4,7 +4,7 @@ title: "Anatomy of an MLOps Pipeline - Part 3: Production and Best Practices"
 date: 2026-01-13
 draft: false
 tags: ["mlops", "testing", "production", "data-drift", "monitoring"]
-categories: ["LLMOps", "MLOps", "Engineering"]
+categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
 description: "Part 3: Model selection, testing, training/serving skew measured and fixed, data drift, model monitoring, and a production readiness checklist."
 series: ["Anatomy of an MLOps Pipeline"]
@@ -364,7 +364,7 @@ wmape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100
 
 Total sum of errors divided by total sum of actual values. Cheap houses stop dominating the result, because each error weighs what it's worth in dollars.
 
-**Used in Step 06 (Sweep)** as the metric to optimize, because it's more stable than MAPE when prices vary a lot.
+**Used in Step 06 (Sweep)** as the metric to optimize, because it's more stable than MAPE when prices vary a lot. The registered RandomForest comes from an earlier sweep, `f73ao31m`, which still minimized plain MAPE.
 
 **4. Median APE**
 

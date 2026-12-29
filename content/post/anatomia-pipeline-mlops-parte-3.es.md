@@ -362,7 +362,7 @@ wmape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100
 
 Suma total de errores dividida por suma total de valores reales. Las casas baratas dejan de dominar el resultado, porque cada error pesa lo que vale en dólares.
 
-**Es la métrica que optimiza el Step 06 (Sweep)**, porque es más estable que MAPE cuando los precios varían mucho.
+**Es la métrica que optimiza el Step 06 (Sweep)**, porque es más estable que MAPE cuando los precios varían mucho. El RandomForest registrado viene de un sweep anterior, `f73ao31m`, que todavía minimizaba el MAPE a secas.
 
 **4. Median APE**
 

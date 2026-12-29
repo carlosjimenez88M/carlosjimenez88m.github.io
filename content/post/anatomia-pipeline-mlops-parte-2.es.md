@@ -881,7 +881,7 @@ Cada decisión tiene métricas cuantificables:
 - El repo no registra por qué se mantuvo RandomForest. Es un hueco: la comparación está, el motivo no
 
 **4. Hyperparameter Tuning:**
-- Sweep bayesiano `f73ao31m`, minimizando wMAPE
+- Sweep bayesiano `f73ao31m`, minimizando MAPE (la configuración del repo pasó a wMAPE después)
 - Mejor run, `5q1840qa`: `n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9, max_features=log2`
 
 **Beneficio:** Seis meses después, cuando el stakeholder pregunta "¿por qué usamos este modelo?", puedes mostrar qué se comparó y por cuánto. Y el tercer punto es la lección: las métricas no responden solas esa pregunta. **Escribe también el motivo**, en la descripción de la versión del modelo.
@@ -1014,6 +1014,8 @@ def train():
 # config.yaml pide 60 runs
 wandb.agent(sweep_id, function=train, count=60)
 ```
+
+**Esta es la configuración actual del repo.** `f73ao31m`, el sweep del modelo de esta serie, corrió antes del cambio de métrica: minimizó `mape`.
 
 **Una advertencia sobre este diseño:** el sweep elige al ganador con el conjunto de test, y reportamos las métricas en ese mismo conjunto. Son un poco optimistas. Lo correcto es elegir con cross-validation o con un split de validación, y tocar el test una sola vez.
 

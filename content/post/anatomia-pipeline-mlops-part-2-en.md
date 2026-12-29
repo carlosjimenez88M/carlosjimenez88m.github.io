@@ -4,7 +4,7 @@ title: "Anatomy of an MLOps Pipeline - Part 2: Deployment and Infrastructure"
 date: 2026-01-13
 draft: false
 tags: ["mlops", "ci-cd", "docker", "fastapi", "github-actions", "wandb", "mlflow"]
-categories: ["LLMOps", "MLOps", "Engineering"]
+categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
 description: "Part 2: CI/CD with GitHub Actions, W&B vs MLflow comparison, complete containerization with Docker, and production-ready API architecture with FastAPI."
 series: ["Anatomy of an MLOps Pipeline"]
@@ -882,7 +882,7 @@ Every decision has quantifiable metrics:
 - The repo doesn't record why RandomForest was kept. That's a gap: the comparison is there, the reason isn't
 
 **4. Hyperparameter Tuning:**
-- Bayesian sweep `f73ao31m`, minimizing wMAPE
+- Bayesian sweep `f73ao31m`, minimizing MAPE (the repo's configuration switched to wMAPE later)
 - Best run, `5q1840qa`: `n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9, max_features=log2`
 
 **Benefit:** Six months later, when the stakeholder asks "why do we use this model?", you can show what was compared and by how much. And the third point is the lesson: the metrics don't answer that question by themselves. **Write the reason down too**, in the model version's description.
@@ -1015,6 +1015,8 @@ def train():
 # config.yaml asks for 60 runs
 wandb.agent(sweep_id, function=train, count=60)
 ```
+
+**This is the repo's current configuration.** `f73ao31m`, the sweep behind this series' model, ran before the metric changed: it minimized `mape`.
 
 **One warning about this design:** the sweep picks its winner with the test set, and we report the metrics on that same test set. They're a bit optimistic. The clean way is to choose with cross-validation or a validation split, and touch the test set once.
 

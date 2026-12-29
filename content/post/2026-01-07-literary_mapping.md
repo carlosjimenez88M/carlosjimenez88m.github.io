@@ -442,9 +442,9 @@ Therefore, this method doesn't determine what's worth reading or which book is b
 
 ## Graph-Based Inspiration
 
-Given the previous steps, we have: sub-themes within stories, context thanks to embeddings, narrative evolution thanks to PCA and seeing peaks and valleys. Now we need to understand the bridges of similarity.
+The previous steps leave us with two things: a map that separates books and authors better than themes, and a line per book that marks where the text changes, without saying what changes. What's missing is to compare the books with each other.
 
-With this, I seek to understand which embedding vectors connect at which point given the stories or text fragments, but not viewing it from how many words they have in common, but rather which ideas are similar. Therefore, what we'll work on next is:
+For that, I look for the pairs of fragments whose vectors are closest between two authors. The embedding doesn't count shared words, but closeness doesn't say why two fragments are alike either: it may be an idea, a style or, as we'll see, a price catalog. The steps are:
 
 1. Choosing the five authors with the most fragments
 2. Comparing all the fragments of each pair of authors
