@@ -41,16 +41,16 @@ Un segundo modelo puntúa cada respuesta de 0 a 4 en cobertura (si contesta los 
 
 | Memoria | Tokens de entrada / respuesta | Reducción frente al completo | Recall de evidencia designada | Cobertura según el juez / 4 | Respaldo según el juez / 4 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Archivo completo | 3.456,6 | — | 54,2 % | 3,28 | 2,81 |
-| 3 recientes | 886,3 | 74,4 % | 25,0 % | 3,22 | 2,19 |
-| Selectiva 6 | 1.589,7 | 54,0 % | 65,3 % | 3,39 | 2,72 |
+| Archivo completo | 3.456,6 | — | 58,3 % | 3,28 | 2,81 |
+| 3 recientes | 886,3 | 74,4 % | 29,2 % | 3,22 | 2,19 |
+| Selectiva 6 | 1.589,7 | 54,0 % | 70,8 % | 3,39 | 2,72 |
 | Resumen progresivo | 395,3 | 88,6 % | 5,6 % | 2,86 | 2,03 |
 
-{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Cuatro políticas de memoria comparadas por tokens de entrada en la generación frente a la cobertura juzgada por un modelo y el recall de evidencia designada. La selectiva de seis usa unos 1.590 tokens de entrada y tiene un recall de evidencia del 65 %; el archivo completo usa unos 3.457 y tiene un recall del 54 %." caption="Resultados observados en el piloto. Puntuaciones parecidas del juez esconden diferencias sustanciales en la recuperación de evidencia. Los puntos pequeños muestran medias por álbum, no intervalos de confianza." >}}
+{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Cuatro políticas de memoria comparadas por tokens de entrada en la generación frente a la cobertura juzgada por un modelo y el recall de evidencia designada. La selectiva de seis usa unos 1.590 tokens de entrada y tiene un recall de evidencia del 71 %; el archivo completo usa unos 3.457 y tiene un recall del 58 %." caption="Resultados observados en el piloto. Puntuaciones parecidas del juez esconden diferencias sustanciales en la recuperación de evidencia. Los puntos pequeños muestran medias por álbum, no intervalos de confianza." >}}
 
-Entre el archivo completo y las tres recientes, la cobertura casi no se mueve. El respaldo sí baja, de 2,81 a 2,19, y es la única de las dos notas que avisa algo. El recall cae a menos de la mitad, de 54,2 % a 25,0 %. Con el resumen progresivo queda en 5,6 %, mientras el juez todavía registra un 2,86 en cobertura.
+Entre el archivo completo y las tres recientes, la cobertura casi no se mueve. El respaldo sí baja, de 2,81 a 2,19, y es la única de las dos notas que avisa algo. El recall cae a la mitad, de 58,3 % a 29,2 %. Con el resumen progresivo queda en 5,6 %, mientras el juez todavía registra un 2,86 en cobertura.
 
-La selectiva de seis es la candidata prometedora: usa más o menos la mitad de los tokens de entrada del archivo completo y cita más evidencia designada, un 65,3 %. Elige las fichas con TF-IDF, sobre palabras sueltas y pares de palabras, sin otra llamada a un modelo ni un servicio de embeddings, y después las devuelve a su orden en el álbum. No gana en todo. Su respaldo es un poco menor que el del archivo completo, y el recall va del 88,9 % en *Infest* al 50 % en *Californication* y *De todas las flores*. La ficha inicial y las dos últimas ocupan la mitad de los puestos sea cual sea la pregunta, y una búsqueda por palabras puede pasar por alto una paráfrasis. Seis es un número que se fijó para el experimento; nadie lo optimizó, y como unas fichas son más largas que otras, tampoco equivale a un presupuesto de tokens.
+La selectiva de seis es la candidata prometedora: usa más o menos la mitad de los tokens de entrada del archivo completo y cita más evidencia designada, un 70,8 %. Elige las fichas con TF-IDF, sobre palabras sueltas y pares de palabras, sin otra llamada a un modelo ni un servicio de embeddings, y después las devuelve a su orden en el álbum. No gana en todo. Su respaldo es un poco menor que el del archivo completo, y el recall va del 88,9 % en *Infest* al 50 % en *Californication*. La ficha inicial y las dos últimas ocupan la mitad de los puestos sea cual sea la pregunta, y una búsqueda por palabras puede pasar por alto una paráfrasis. Seis es un número que se fijó para el experimento; nadie lo optimizó, y como unas fichas son más largas que otras, tampoco equivale a un presupuesto de tokens.
 
 ## Ninguna de esas respuestas citó las dos mitades
 
@@ -58,7 +58,13 @@ Después de ver uno de los casos agregué un **diagnóstico post hoc**, separado
 
 En las tres recientes era inevitable, porque las tres últimas canciones están en la segunda mitad. Pero el agente pudo abstenerse, y el juez premió a menudo una comparación armada con canciones del final.
 
-La cuenta tiene sus límites. Que las citas crucen el álbum no prueba que lo afirmado sea correcto. Tampoco es un error seguro que falte el par designado. Algunas preguntas admiten otros pares defendibles, y al menos tres de las doce respuestas de referencia describen una canción y dan el ID de otra: una pone la gratitud hacia la muerte en T09, y esa ficha es la T10. Quizá por eso, en parte, el archivo completo se queda en un 54,2 % con todas las fichas delante. Pero para saber si faltó una mitad entera del álbum no hace falta interpretar nada.
+La cuenta tiene sus límites. Que las citas crucen el álbum no prueba que lo afirmado sea correcto. Tampoco es un error seguro que falte el par designado, porque algunas preguntas admiten otros pares defendibles. Pero para saber si faltó una mitad entera del álbum no hace falta interpretar nada.
+
+### Tres de los pares designados estaban mal
+
+En tres de las doce preguntas, la respuesta de referencia describía una canción y daba el ID de otra. Una pone la gratitud hacia la muerte en T09, y esa ficha es la T10. A la respuesta que citaba la canción correcta no se le contaba. Esos tres ID se corrigieron el 29 de diciembre, y el recall de esta página se recalculó con las respuestas guardadas. Las cifras que se publicaron al principio eran 54,2 % con el archivo completo, 25,0 % con las tres recientes, 65,3 % con la selectiva de seis y 5,6 % con el resumen. El juez ya había leído esas referencias con los ID equivocados, y sus notas siguen siendo las registradas.
+
+Otras tres referencias, dos de *Infest* y una de *Abbey Road*, mezclan dos canciones. Sus preguntas todavía encajan con el ID que dan, así que se quedaron como estaban. Si las dos de *Infest* pasaran a la canción que describen sus palabras, las cuatro cifras serían 54,2 %, 20,8 %, 65,3 % y 12,5 %. El orden de las políticas es el mismo en las tres versiones, pero con solo doce preguntas, dos decisiones sobre de qué canción habla una frase pueden mover una cifra ocho puntos.
 
 ## Las canciones que faltaban nunca llegaron al modelo
 
@@ -270,7 +276,7 @@ El contrato cuesta trabajo humano. Alguien tiene que decir qué evidencia necesi
 
 ## Para reproducirlo y revisarlo
 
-El [paquete del experimento](/examples/album-memory-study.zip) trae el código, el lockfile, las notas de diseño y ejecución, el manifiesto de procedencia, las 56 fichas, las memorias finales, las preguntas, los 144 registros de respuesta, los CSV agregados, los generadores de figuras y un informe de verificación. No incluye las letras completas, las credenciales, la base de datos de MLflow ni las trazas locales. Las [medias por política](/examples/album-memory/policy_means.csv) y las [medias por álbum](/examples/album-memory/album_means.csv) se pueden abrir directamente.
+El [paquete del experimento](/examples/album-memory-study.zip) trae el código, el lockfile, las notas de diseño y ejecución, el manifiesto de procedencia, las 56 fichas, las memorias finales, las preguntas, los tres ID corregidos y el motivo de cada uno, los 144 registros de respuesta, los CSV agregados, los generadores de figuras y un informe de verificación. No incluye las letras completas, las credenciales, la base de datos de MLflow ni las trazas locales. Las [medias por política](/examples/album-memory/policy_means.csv) y las [medias por álbum](/examples/album-memory/album_means.csv) se pueden abrir directamente.
 
 El piloto corrió con MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0 y Python 3.13. `gpt-4o-mini` anotó, resumió y respondió; `gpt-4.1-mini` escribió las preguntas y juzgó. El README explica cómo obtener las letras con tus credenciales y repetir cada etapa. La agregación se puede rehacer sin conexión. Una ejecución nueva puede dar otros resultados, porque los modelos detrás de esos alias y las páginas de origen cambian; por eso se guardaron el modelo resuelto en cada llamada y las salidas.
 
