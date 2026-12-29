@@ -8,6 +8,11 @@ after checking its public article and every PNG used by the email. API and publi
 HTTP sessions are separate. Receipts checkpoint mutation intent and readback;
 an ambiguous send is never retried automatically. Credentials are loaded only
 by main(), and are never included in public requests or printed output.
+Every release has an English and a Spanish edition, sent as two emails with
+complementary audiences: subscribers tagged "es" get the Spanish one and everyone
+else, with or without another tag, gets the English one. A release marked
+"audience": "all" was sent to the whole list before the split and is never sent
+again. --dry-run reports the plan using GET requests only.
 Buttondown can acknowledge immediate publication while temporarily reporting
 scheduled with a due timestamp; this is recorded as pending delivery, not sent.
 """
@@ -25,7 +30,9 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 API = 'https://api.buttondown.com/v1'
+API_VERSION = '2026-11-10'
 BASE = 'https://carlosdanieljimenez.com'
+SPANISH_TAG = 'es'
 FINISHED = {'sent', 'about_to_send', 'in_flight', 'throttled', 'resending', 'partially_sent'}
 
 
@@ -73,6 +80,104 @@ def list_candidates(session):
         page += 1
 
 
+def spanish_tag_id(session):
+    """Audience filters take a tag's id, so the name has to be resolved first."""
+    tags, page = [], 1
+    while True:
+        listing = api_request(session, 'GET', '/tags', params={'page': page})
+        results = listing.get('results', [])
+        tags.extend(results)
+        if not results or (listing.get('count') is not None and len(tags) >= listing['count']):
+            break
+        page += 1
+    found = [tag['id'] for tag in tags if tag['name'] == SPANISH_TAG]
+    if len(found) != 1:
+        raise SystemExit(f'Expected exactly one Buttondown tag named "{SPANISH_TAG}", found {len(found)}; nothing was changed.')
+    return found[0]
+
+
+def audience_for(language, tag_id):
+    if language is None:
+        return None
+    operator = 'contains' if language == 'es' else 'not_contains'
+    return {'filters': [{'field': 'subscriber.tags', 'operator': operator, 'value': tag_id}],
+            'groups': [], 'predicate': 'and'}
+
+
+def has_audience(email, expected):
+    actual = email.get('filters') or {}
+    if expected is None:
+        return not actual.get('filters') and not actual.get('groups')
+    leaves = [{k: leaf.get(k) for k in ('field', 'operator', 'value')} for leaf in actual.get('filters') or []]
+    return leaves == expected['filters'] and not actual.get('groups') and actual.get('predicate') == 'and'
+
+
+def load_editions(manifest):
+    """Expand each release into its emails, refusing any that would skip a language."""
+    editions = []
+    for release in sorted(json.loads(manifest.read_text())['releases'], key=lambda r: r['part']):
+        part = release['part']
+        aware_time(release['blog_at'])
+        aware_time(release['newsletter_at'])
+        english = {k: v for k, v in release.items() if k != 'es'}
+        english.setdefault('canonical_url', f"{BASE}/post/{release['slug']}/")
+        english.update(language='en', body_file=f'part-{part}.md')
+        if 'audience' in release:
+            if release['audience'] != 'all' or 'es' in release:
+                raise SystemExit(f'Part {part}: "audience" only accepts "all", and only without a Spanish edition.')
+            editions.append(english | {'language': None})
+            continue
+        if not release.get('es', {}).get('subject'):
+            raise SystemExit(f'Part {part} has no Spanish edition; subscribers tagged "es" would get no email.')
+        spanish = english | {'slug': release['slug'] + '-es',
+                             'canonical_url': f"{BASE}/es/post/{release['slug']}/"} | release['es']
+        spanish.update(language='es', body_file=f'part-{part}.es.md')
+        editions += [english, spanish]
+    for edition in editions:
+        body = manifest.parent / 'newsletters' / edition['body_file']
+        if not body.is_file() or not body.read_text().strip():
+            raise SystemExit(f"Missing newsletter body {edition['body_file']}; nothing was changed.")
+        edition['body'] = body.read_text()
+    slugs = [edition['slug'] for edition in editions]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit('Two editions share a slug; nothing was changed.')
+    return editions
+
+
+def find_by_slug(candidates, slug):
+    matches = [e for e in candidates if e.get('slug') == slug and e.get('status') != 'deleted']
+    if len(matches) > 1:
+        raise SystemExit('Duplicate slug exists; stopped for review.')
+    return matches
+
+
+def plan(manifest, api_session, now):
+    """Describe what a real run would find, without any mutation or receipt."""
+    editions = load_editions(manifest)
+    tag_id = spanish_tag_id(api_session) if any(e['language'] for e in editions) else None
+    candidates = list_candidates(api_session)
+    report = []
+    for edition in editions:
+        matches = find_by_slug(candidates, edition['slug'])
+        audience = {None: 'everyone (sent before the split)', 'en': 'everyone without the tag "es"',
+                    'es': 'only the tag "es"'}[edition['language']]
+        item = {'part': edition['part'], 'language': edition['language'] or 'en', 'slug': edition['slug'],
+                'subject': edition['subject'], 'newsletter_at': edition['newsletter_at'], 'audience': audience}
+        if matches:
+            item['existing_status'] = matches[0]['status']
+            item['audience_matches'] = has_audience(matches[0], audience_for(edition['language'], tag_id))
+            item['action'] = 'none: already queued or sent' if matches[0]['status'] in FINISHED else 'verify or synchronize the existing email'
+        elif edition['language'] is None:
+            item['action'] = 'blocked: marked as already sent, but no such email exists'
+        elif aware_time(edition['newsletter_at']) <= now:
+            item['action'] = 'blocked: the send time has passed'
+        else:
+            item['action'] = 'create and schedule'
+        print(json.dumps(item, ensure_ascii=False))
+        report.append(item)
+    return report
+
+
 class ArticleParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -102,7 +207,7 @@ class ArticleParser(HTMLParser):
 def check_public_article(session, release, body):
     if session.headers.get('Authorization'):
         raise SystemExit('Public verification requires a session without Authorization.')
-    url = release.get('canonical_url', f"{BASE}/post/{release['slug']}/")
+    url = release['canonical_url']
     try:
         response = session.get(url, timeout=45)
         if response.status_code != 200:
@@ -127,16 +232,16 @@ def check_public_article(session, release, body):
 
 
 def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
-                sync_dates=False, publish_part=None, current_time=None, sync_archives=False):
+                sync_dates=False, publish_part=None, current_time=None, sync_archives=False,
+                sync_audience=False, manifest=None):
     if now.tzinfo is None or now.utcoffset() is None:
         raise SystemExit('Current time must contain an explicit timezone.')
-    releases = json.loads((root / 'research/luck/releases.json').read_text())['releases']
-    for release in releases:
-        aware_time(release['blog_at'])
-        aware_time(release['newsletter_at'])
-    if publish_part is not None and publish_part not in {r['part'] for r in releases}:
+    manifest = manifest or root / 'research/luck/releases.json'
+    editions = load_editions(manifest)
+    if publish_part is not None and publish_part not in {e['part'] for e in editions}:
         raise SystemExit('Requested part is missing from the release manifest.')
-    receipt = root / '.research-cache/luck-buttondown-receipts.json'
+    tag_id = spanish_tag_id(api_session) if any(e['language'] for e in editions) else None
+    receipt = root / f'.research-cache/{manifest.parent.name}-buttondown-receipts.json'
     saved = json.loads(receipt.read_text()) if receipt.exists() else {}
     receipt.parent.mkdir(exist_ok=True)
     clock = current_time or (lambda: datetime.now(timezone.utc))
@@ -175,17 +280,25 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
         return (email['status'] == 'scheduled' and email.get('publish_date') is not None
                 and aware_time(email['publish_date']) <= clock()
                 and email['body'] == body and email['subject'] == release['subject']
-                and email['slug'] == release['slug'] and email['canonical_url'] == canonical)
+                and email['slug'] == release['slug'] and email['canonical_url'] == canonical
+                and has_audience(email, audience_for(release['language'], tag_id)))
 
     candidates = list_candidates(api_session)
-    for release in sorted(releases, key=lambda r: r['part']):
+    if publish_part is not None:
+        # Both languages must be ready before either goes out.
+        for edition in (e for e in editions if e['part'] == publish_part):
+            matches = find_by_slug(candidates, edition['slug'])
+            if not matches:
+                raise SystemExit('Immediate publication requires an existing email in every language; nothing was sent.')
+            if matches[0]['status'] not in FINISHED:
+                check_public_article(public_session, edition, edition['body'])
+    for release in editions:
         slug = release['slug']
-        body = (root / f"research/luck/newsletters/part-{release['part']}.md").read_text()
+        body = release['body']
         when = aware_time(release['newsletter_at'])
-        canonical = release.get('canonical_url', f'{BASE}/post/{slug}/')
-        matches = [e for e in candidates if e.get('slug') == slug and e.get('status') != 'deleted']
-        if len(matches) > 1:
-            raise SystemExit('Duplicate slug exists; stopped for review.')
+        canonical = release['canonical_url']
+        audience = audience_for(release['language'], tag_id)
+        matches = find_by_slug(candidates, slug)
         prior = saved.get(slug, {})
         if prior.get('id'):
             email = api_request(api_session, 'GET', '/emails/' + prior['id'])
@@ -196,8 +309,8 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
             saved[slug] = {'id': email['id']}
             checkpoint()
         else:
-            if publish_part == release['part']:
-                raise SystemExit('Immediate publication requires an existing email; no duplicate was created.')
+            if audience is None:
+                raise SystemExit('A release marked as sent to everyone was not found; it is never created again.')
             if prior.get('pending_request'):
                 raise SystemExit('Earlier creation outcome is unknown and no matching email was found; no POST retry attempted.')
             if when <= now:
@@ -208,8 +321,9 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
                 email = api_request(api_session, 'POST', '/emails', json={
                     'subject': release['subject'], 'slug': slug, 'body': body,
                     'status': 'scheduled', 'publish_date': when.astimezone(timezone.utc).isoformat(),
-                    'canonical_url': canonical, 'archival_mode': 'enabled',
-                    'metadata': {'series': 'statistical-luck-2026', 'part': release['part']}})
+                    'canonical_url': canonical, 'archival_mode': 'enabled', 'filters': audience,
+                    'metadata': {'series': 'statistical-luck-2026' if manifest.parent.name == 'luck' else manifest.parent.name,
+                                 'part': release['part'], 'language': release['language']}})
             except UnknownOutcome:
                 recovered = [e for e in list_candidates(api_session)
                              if e.get('slug') == slug and e.get('status') != 'deleted']
@@ -226,6 +340,8 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
         if email['slug'] != slug:
             raise SystemExit('Retrieved email does not match the expected stable slug.')
         if email['status'] in FINISHED:
+            if not has_audience(email, audience):
+                raise SystemExit('A queued or sent email has a different audience; review it in Buttondown before sending anything else.')
             if email['status'] == 'sent' and sync_archives:
                 if email.get('archival_mode') != 'enabled':
                     raise SystemExit('Sent email is not publicly archived; stopped without mutation.')
@@ -253,13 +369,22 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
             continue
         if email['status'] not in {'scheduled', 'draft'}:
             raise SystemExit(f"Email is {email['status']}; stopped without sending or creating a replacement.")
-        if email.get('archival_mode') != 'enabled' or any(email.get('filters', {}).get(k) for k in ('filters', 'groups')):
-            raise SystemExit('Email archive or audience differs from the authorized unrestricted newsletter.')
+        if audience is None:
+            raise SystemExit('A release marked as sent to everyone is still unsent; give it a Spanish edition instead.')
+        if email.get('archival_mode') != 'enabled':
+            raise SystemExit('Email is not publicly archived; stopped without mutation.')
         if prior.get('pending_request') == 'publish':
             if verified_due_schedule(email, release, body, canonical):
                 record(slug, email, delivery_pending=True)
                 continue
             raise SystemExit('An earlier publish outcome remains unknown or has a future/different readback; no POST retry attempted.')
+        if not has_audience(email, audience):
+            if not sync_audience:
+                raise SystemExit('Email audience differs from its language; use --sync-audience to correct the same id.')
+            api_request(api_session, 'PATCH', '/emails/' + email['id'], json={'filters': audience})
+            email = api_request(api_session, 'GET', '/emails/' + email['id'])
+            if not has_audience(email, audience):
+                raise SystemExit('Audience readback differs from the requested language filter.')
         if publish_part == release['part']:
             public_check = check_public_article(public_session, release, body)
             saved[slug] = {'id': email['id'], 'pending_request': 'publish',
@@ -268,7 +393,7 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
             try:
                 api_request(api_session, 'POST', '/emails/' + email['id'] + '/publish', json={
                     'subject': release['subject'], 'body': body, 'slug': slug,
-                    'canonical_url': canonical, 'archival_mode': 'enabled'})
+                    'canonical_url': canonical, 'archival_mode': 'enabled', 'filters': audience})
             except UnknownOutcome:
                 recovered = api_request(api_session, 'GET', '/emails/' + email['id'])
                 if recovered['status'] not in FINISHED and not verified_due_schedule(recovered, release, body, canonical):
@@ -286,7 +411,7 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
             if email['status'] not in FINISHED and not delivery_pending:
                 raise SystemExit('Publish readback is not queued or due-scheduled; no POST retry attempted.')
             if (email['body'] != body or email['subject'] != release['subject']
-                    or email['slug'] != slug or email['canonical_url'] != canonical):
+                    or email['slug'] != slug or email['canonical_url'] != canonical or not has_audience(email, audience)):
                 raise SystemExit('Published content differs from the reviewed essay; no repeat send attempted.')
             record(slug, email, delivery_pending=delivery_pending)
             continue
@@ -314,7 +439,7 @@ def synchronize(root, api_session, public_session, now, *, sync_bodies=False,
             email = api_request(api_session, 'GET', '/emails/' + email['id'])
         if (email['status'] != 'scheduled' or aware_time(email['publish_date']) != when
                 or email['subject'] != release['subject'] or email['body'] != body
-                or email['slug'] != slug or email['canonical_url'] != canonical):
+                or email['slug'] != slug or email['canonical_url'] != canonical or not has_audience(email, audience)):
             raise SystemExit('Scheduled email readback differs from the reviewed release.')
         record(slug, email)
     return saved
@@ -325,16 +450,24 @@ def main():
     parser.add_argument('--sync-bodies', action='store_true', help='Update edited bodies and subjects on the existing ids.')
     parser.add_argument('--sync-dates', action='store_true', help='Move existing scheduled ids to their future manifest dates.')
     parser.add_argument('--sync-archives', action='store_true', help='Update already-sent public archive content without changing its send status or date.')
-    parser.add_argument('--publish-part', type=int, choices=(1, 2, 3), help='Send this existing part now, after public page and PNG verification.')
+    parser.add_argument('--sync-audience', action='store_true', help='Correct the language filter of existing unsent ids.')
+    parser.add_argument('--publish-part', type=int, help='Send both languages of this existing part now, after public page and PNG verification.')
+    parser.add_argument('--manifest', type=Path, default=ROOT / 'research/luck/releases.json',
+                        help='Release manifest; bodies are read from the newsletters/ folder beside it.')
+    parser.add_argument('--dry-run', action='store_true', help='Print the plan using GET requests only.')
     args = parser.parse_args()
+    manifest = args.manifest.resolve()
     key = dotenv_values(ROOT / '.env').get('BUTTONDOWN_API_KEY')
     if not key:
         raise SystemExit('BUTTONDOWN_API_KEY missing in .env')
     with requests.Session() as api_session, requests.Session() as public_session:
-        api_session.headers['Authorization'] = 'Token ' + key
+        api_session.headers.update({'Authorization': 'Token ' + key, 'X-API-Version': API_VERSION})
+        if args.dry_run:
+            plan(manifest, api_session, datetime.now(timezone.utc))
+            return
         synchronize(ROOT, api_session, public_session, datetime.now(timezone.utc),
                     sync_bodies=args.sync_bodies, sync_dates=args.sync_dates, publish_part=args.publish_part,
-                    sync_archives=args.sync_archives)
+                    sync_archives=args.sync_archives, sync_audience=args.sync_audience, manifest=manifest)
 
 
 if __name__ == '__main__':

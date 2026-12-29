@@ -1,6 +1,6 @@
 {
   "fixture": "temporary files and simulated HTTP sessions; no .env reads or real API calls",
-  "tests_run": 17,
+  "tests_run": 29,
   "status": "passed",
   "checks": [
     "same-id body/subject/date/canonical updates",
@@ -15,6 +15,11 @@
     "due-scheduled acknowledgment recorded as pending delivery",
     "legacy pending receipt recovery and continued future synchronization",
     "future publish readback rejected without retry",
+    "English and Spanish audiences are complementary: one email per subscriber",
+    "missing language, body or tag stops before any mutation",
+    "both articles verified before either language is sent",
+    "series sent before the split is never resent",
+    "dry run issues GET requests only",
     "receipt identity validation",
     "timezone-aware timestamps required"
   ]

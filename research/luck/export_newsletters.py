@@ -1,4 +1,8 @@
-"""Export complete essays for Buttondown; no API calls or secret access."""
+"""Export complete essays for Buttondown; no API calls or secret access.
+
+Writes part-N.md, plus part-N.es.md for each release with a Spanish edition.
+"""
+import argparse
 import html
 import json
 import re
@@ -33,16 +37,40 @@ INLINE={
     r'(1+499\times1/2)/500=0.501':'(1 + 499 × 1/2)/500 = 0.501',
 }
 
-def main():
-    releases=json.loads((ROOT/'research/luck/releases.json').read_text())['releases']
-    out=ROOT/'research/luck/newsletters';out.mkdir(exist_ok=True)
-    for release in releases:
-        source=(ROOT/'content/post'/f"{release['slug']}.md").read_text()
+# The Spanish essays use a decimal comma, so lists of numbers take a semicolon.
+INLINE_ES=INLINE|{
+    r'p\mid\text{datos previos}\sim\operatorname{Beta}(13,9)':'p | datos previos ∼ Beta(13; 9)',
+    r'K\sim\operatorname{Binomial}(20,p)':'K ∼ Binomial(20; p)',
+    r'p\sim\operatorname{Beta}(1,1)':'p ∼ Beta(1; 1)',r'P\sim\operatorname{Beta}(1,1)':'P ∼ Beta(1; 1)',
+    r'P\sim\operatorname{Beta}(2.4,1.6)':'P ∼ Beta(2,4; 1,6)','[0,1]':'[0; 1]',
+    '0.60':'0,60','0.20':'0,20','p=0.50':'p = 0,50',r'\Delta=0.02':'Δ = 0,02',
+    r'(1+499\times2/3)/500=0.6673':'(1 + 499 × 2/3)/500 = 0,6673',
+    r'(1+499\times1/2)/500=0.501':'(1 + 499 × 1/2)/500 = 0,501',
+    r'U_i\sim N(0,0.06^2)':'Uᵢ ∼ Normal(0; 0,06²)',r'V_{it}\sim N(0,0.04^2)':'Vᵢₜ ∼ Normal(0; 0,04²)',
+    r'E_{itr}\sim N(0,0.04^2)':'Eᵢₜᵣ ∼ Normal(0; 0,04²)','t_{39}':'t con 39 grados de libertad',
+}
+LANGUAGES={
+    'en':dict(suffix='',path='/post/',inline=INLINE,update='Editorial update',series='A Statistical Account of Luck',
+              scheduled='scheduled for',read='Read this essay on the blog'),
+    'es':dict(suffix='.es',path='/es/post/',inline=INLINE_ES,update='Actualización editorial',series='Una explicación estadística de la suerte',
+              scheduled='prevista para el',read='Lee este ensayo en el blog'),
+}
+
+def edition(release,language):
+    if language=='en':return {'canonical_url':f"{BASE}/post/{release['slug']}/"}|release
+    return {'canonical_url':f"{BASE}/es/post/{release['slug']}/"}|release['es']
+
+def export(manifest,out):
+    releases=json.loads(manifest.read_text())['releases']
+    out.mkdir(exist_ok=True)
+    for release,language in [(r,l) for r in releases for l in LANGUAGES if l=='en' or 'es' in r]:
+        text=LANGUAGES[language]
+        source=(ROOT/'content/post'/f"{release['slug']}{text['suffix']}.md").read_text()
         frontmatter=source.split('---',2)[1]
         body=source.split('---',2)[2].strip()
         revision=re.search(r'editorialNote:\n  date: "([^"]+)"\n  text: ("[^\n]+")', frontmatter)
         if revision:
-            body='*Editorial update · '+revision[1]+'*\n\n'+json.loads(revision[2])+'\n\n'+body
+            body='*'+text['update']+' · '+revision[1]+'*\n\n'+json.loads(revision[2])+'\n\n'+body
         # Buttondown supports display math, but not inline math. Preserve the
         # former in its native block and adapt the latter to readable notation.
         blocks=[]
@@ -50,27 +78,35 @@ def main():
             blocks.append("<div class='buttondown-block-math'>[ "+html.escape(m[1])+" ]</div>")
             return f'LUCKMATHBLOCK{len(blocks)-1}END'
         body=re.sub(r'\$\$(.*?)\$\$',block,body,flags=re.S)
-        body=re.sub(r'\$([^$\n]+)\$',lambda m:INLINE[m[1]],body)
+        body=re.sub(r'\$([^$\n]+)\$',lambda m:text['inline'][m[1]],body)
         for index,value in enumerate(blocks):body=body.replace(f'LUCKMATHBLOCK{index}END',value)
         def figure(m):
             attrs=dict(re.findall(r'(\w+)="([^"]*)"',m[1]))
             src=BASE+attrs['src'].replace('.svg','.png')
             return f"![{attrs['alt']}]({src})\n\n*{attrs['caption']}*"
         body=re.sub(r'\{\{< figure (.*?) >\}\}',figure,body)
-        series=['**A Statistical Account of Luck**']
+        series=['**'+text['series']+'**']
         for r in releases:
-            title=r['subject'].split(' — Part')[0]
+            if language=='es' and 'es' not in r:continue
+            localized=edition(r,language)
+            title=localized['subject'].split(' — Part')[0]
             if r['part']<=release['part']:
-                series.append(f"{r['part']}. [{title}]({r.get('canonical_url', BASE + '/post/' + r['slug'] + '/')})")
+                series.append(f"{r['part']}. [{title}]({localized['canonical_url']})")
             else:
                 date=r['blog_at'].split('T')[0]
-                series.append(f"{r['part']}. {title} — scheduled for {date}")
+                series.append(f"{r['part']}. {title} — {text['scheduled']} {date}")
         body=body.replace('{{< luck-series >}}','\n\n'.join(series))
         body=re.sub(r'\]\((/[^)]+)\)',lambda m:']('+BASE+m[1]+')',body)
         body=("<!-- buttondown-editor-mode: plaintext -->\n\n"
-              +f"[Read this essay on the blog]({release.get('canonical_url', BASE + '/post/' + release['slug'] + '/')})\n\n"+body+'\n')
+              +f"[{text['read']}]({edition(release,language)['canonical_url']})\n\n"+body+'\n')
         assert '{{<' not in body and '$' not in body
-        (out/f"part-{release['part']}.md").write_text(body)
-        print(f"Exported complete newsletter part {release['part']}: {len(body.split())} words")
+        (out/f"part-{release['part']}{text['suffix']}.md").write_text(body)
+        print(f"Exported complete newsletter part {release['part']} ({language}): {len(body.split())} words")
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest',type=Path,default=ROOT/'research/luck/releases.json')
+    manifest=parser.parse_args().manifest.resolve()
+    export(manifest,manifest.parent/'newsletters')
 
 if __name__=='__main__':main()
