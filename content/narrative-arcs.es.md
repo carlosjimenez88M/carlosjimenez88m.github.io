@@ -19,6 +19,8 @@ La música es un tema de investigación por derecho propio. También da ejemplos
 
 ## Estudios recientes
 
+[Primero cuentan, después piden](/es/post/2026-12-29-mana-first-tell-then-ask/) sigue los verbos de 94 canciones de Maná desde el primer verso hasta el último. El pasado abre la letra y la petición la cierra. Una biografía de Wikipedia también deja el pasado, pero no pide nada. La distancia entre embeddings no ve ese giro, porque da el mismo número con la canción al revés.
+
 [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/) lee 120 canciones de 1980 a 2026 en inglés y en español. En esta muestra, la amenaza se muda de la calle a la mente.
 
 [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/) sigue 25 años de Queens of the Stone Age. El hallazgo firme es formal: las letras tardías traen más material nuevo en las seis representaciones y regresan menos en cinco, sobre todo porque el estribillo retrocede. Una deriva simétrica no puede probar dirección. Una prueba sintética en inglés de 210 ítems separa después qué conservan cuatro bi-encoders y dos rerankers locales cuando se invierten roles, orden o condición.

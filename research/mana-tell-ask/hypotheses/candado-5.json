@@ -1,0 +1,21 @@
+{
+ "fijado": "2026-12-29T12:55:42-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "visto": [
+  "giro de Maná por tema del primer codificador: amor +0,53 (n=58), social +0,76 (n=21)",
+  "giro del conjunto de las 16 bandas de rock: +0,27 (n=110)",
+  "giro del conjunto de los 16 artistas de pop y balada: +0,39 (n=121)"
+ ],
+ "no_visto": "el giro de las bandas de rock separado por tema: el segundo codificador no ha terminado y su archivo no existe",
+ "hipotesis": {
+  "H12": "En las letras sociales, el giro (de contar en pasado a pedir, mandar o prometer) es mayor en Maná que en las 16 bandas de rock. Tema por el segundo codificador en los dos grupos (tema_letra == S). Diferencia de medias de z, permutacion de canciones entre grupos, una cola, alfa 0,05. Vista sin repeticion, ventanas de 4 lineas.",
+  "H12b": "Lo mismo con el pasado (menor en Maná). Secundaria.",
+  "H12c": "Dentro de las bandas, el giro es mayor en las letras de amor que en las sociales; en Maná no. Interaccion con permutacion de temas dentro de cada grupo. Secundaria."
+ },
+ "lectura": "Si H12 se cumple: Maná canta lo social con la forma de la balada y las bandas de rock no. Si falla: que las canciones sociales de Maná giren como las de amor queda como descripcion de Maná, sin que se pueda decir que lo distingue.",
+ "sha256": {
+  "contraste.py": "26459cc9c09f93c35de384d454f4662ef15419a2de6c798b335d27eb8589e185",
+  "tiempos.py": "ffcf082222d902594c578923be4b004c89bc1cdb10cc6ef2c43b15c3ee3fa031",
+  "coder2.py": "77a411c74ac2d81f34dbe4e0b1dda58bcbcd87dbf8880724309f350a2627de58"
+ }
+}

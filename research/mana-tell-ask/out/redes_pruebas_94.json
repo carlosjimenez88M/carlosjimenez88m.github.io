@@ -1,0 +1,325 @@
+{
+ "n": 94,
+ "mrqap": {
+  "densa": {
+   "tema": {
+    "beta": 0.178,
+    "p": 0.0002
+   },
+   "persona": {
+    "beta": 0.13,
+    "p": 0.0002
+   },
+   "disco": {
+    "beta": 0.043,
+    "p": 0.0054
+   },
+   "largo": {
+    "beta": 0.047,
+    "p": 0.0034
+   },
+   "R2": 0.066
+  },
+  "bge": {
+   "tema": {
+    "beta": 0.155,
+    "p": 0.0002
+   },
+   "persona": {
+    "beta": 0.114,
+    "p": 0.0002
+   },
+   "disco": {
+    "beta": 0.04,
+    "p": 0.0118
+   },
+   "largo": {
+    "beta": 0.044,
+    "p": 0.0026
+   },
+   "R2": 0.051
+  },
+  "e5": {
+   "tema": {
+    "beta": 0.167,
+    "p": 0.0002
+   },
+   "persona": {
+    "beta": 0.113,
+    "p": 0.0002
+   },
+   "disco": {
+    "beta": 0.042,
+    "p": 0.0076
+   },
+   "largo": {
+    "beta": 0.043,
+    "p": 0.005
+   },
+   "R2": 0.055
+  },
+  "qwen": {
+   "tema": {
+    "beta": 0.168,
+    "p": 0.0002
+   },
+   "persona": {
+    "beta": 0.132,
+    "p": 0.0002
+   },
+   "disco": {
+    "beta": 0.036,
+    "p": 0.0202
+   },
+   "largo": {
+    "beta": 0.041,
+    "p": 0.0072
+   },
+   "R2": 0.061
+  },
+  "minilm": {
+   "tema": {
+    "beta": 0.052,
+    "p": 0.0212
+   },
+   "persona": {
+    "beta": 0.082,
+    "p": 0.003
+   },
+   "disco": {
+    "beta": 0.045,
+    "p": 0.0068
+   },
+   "largo": {
+    "beta": 0.453,
+    "p": 0.0002
+   },
+   "R2": 0.218
+  },
+  "tfidf": {
+   "tema": {
+    "beta": 0.093,
+    "p": 0.0002
+   },
+   "persona": {
+    "beta": 0.037,
+    "p": 0.0138
+   },
+   "disco": {
+    "beta": 0.055,
+    "p": 0.0006
+   },
+   "largo": {
+    "beta": 0.117,
+    "p": 0.0002
+   },
+   "R2": 0.028
+  }
+ },
+ "nmf": [
+  {
+   "k": 4,
+   "estabilidad": 0.87,
+   "por_tema": [
+    0.86,
+    0.87,
+    0.91,
+    0.81
+   ],
+   "palabras": [
+    [
+     "amor",
+     "luz",
+     "vida",
+     "volver",
+     "dolor",
+     "llorar",
+     "labio"
+    ],
+    [
+     "pensar",
+     "matar",
+     "querer",
+     "quedar",
+     "pobre",
+     "sentir",
+     "dejar"
+    ],
+    [
+     "saber",
+     "amor",
+     "vivir",
+     "frío",
+     "querer",
+     "cama",
+     "sentir"
+    ],
+    [
+     "mirar",
+     "buscar",
+     "querer",
+     "luna",
+     "llegar",
+     "bailar",
+     "amor"
+    ]
+   ]
+  },
+  {
+   "k": 6,
+   "estabilidad": 0.81,
+   "por_tema": [
+    0.88,
+    0.83,
+    0.86,
+    0.81,
+    0.83,
+    0.66
+   ],
+   "palabras": [
+    [
+     "amor",
+     "luz",
+     "ángel",
+     "llorar",
+     "volar",
+     "dolor",
+     "vida"
+    ],
+    [
+     "pensar",
+     "matar",
+     "quedar",
+     "querer",
+     "cruzar",
+     "azul",
+     "sentir"
+    ],
+    [
+     "saber",
+     "amor",
+     "creer",
+     "mundo",
+     "necesitar",
+     "corazón",
+     "vivir"
+    ],
+    [
+     "mirar",
+     "buscar",
+     "luna",
+     "llegar",
+     "querer",
+     "venir",
+     "bailar"
+    ],
+    [
+     "labio",
+     "adicto",
+     "adicción",
+     "volver",
+     "amor",
+     "veneno",
+     "control"
+    ],
+    [
+     "amor",
+     "doler",
+     "cama",
+     "vivir",
+     "frío",
+     "dormir",
+     "extrañar"
+    ]
+   ]
+  },
+  {
+   "k": 8,
+   "estabilidad": 0.77,
+   "por_tema": [
+    0.85,
+    0.71,
+    0.88,
+    0.84,
+    0.83,
+    0.75,
+    0.65,
+    0.63
+   ],
+   "palabras": [
+    [
+     "amor",
+     "luz",
+     "ángel",
+     "llorar",
+     "dolor",
+     "volar",
+     "vida"
+    ],
+    [
+     "pensar",
+     "matar",
+     "sentir",
+     "parar",
+     "querer",
+     "quedar",
+     "ahogar"
+    ],
+    [
+     "saber",
+     "amor",
+     "mundo",
+     "vivir",
+     "necesitar",
+     "corazón",
+     "creer"
+    ],
+    [
+     "mirar",
+     "luna",
+     "buscar",
+     "bailar",
+     "besar",
+     "playa",
+     "amor"
+    ],
+    [
+     "adicto",
+     "labio",
+     "adicción",
+     "volver",
+     "amor",
+     "veneno",
+     "envenenar"
+    ],
+    [
+     "doler",
+     "cama",
+     "vivir",
+     "frío",
+     "dormir",
+     "amor",
+     "soledad"
+    ],
+    [
+     "cruzar",
+     "historia",
+     "frontera",
+     "regresar",
+     "pobre",
+     "regreso",
+     "contar"
+    ],
+    [
+     "venir",
+     "dejar",
+     "piel",
+     "ojo",
+     "sueño",
+     "querer",
+     "alma"
+    ]
+   ]
+  }
+ ]
+}

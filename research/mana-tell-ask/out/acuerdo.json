@@ -1,0 +1,39 @@
+{
+ "bge~e5": 0.85,
+ "bge~qwen": 0.83,
+ "bge~minilm": 0.62,
+ "bge~tfidf": 0.63,
+ "e5~qwen": 0.84,
+ "e5~minilm": 0.7,
+ "e5~tfidf": 0.6,
+ "qwen~minilm": 0.71,
+ "qwen~tfidf": 0.68,
+ "minilm~tfidf": 0.57,
+ "cortes": {
+  "win4~estrofa": [
+   0.68,
+   94
+  ],
+  "win4~pausa": [
+   0.62,
+   84
+  ],
+  "win4~linea": [
+   0.64,
+   94
+  ]
+ },
+ "tempranas_con_4_bloques": [
+  "Nunca Más (1981)",
+  "Kitty Poo (1981)",
+  "Ascensor (1981)",
+  "Despiértate (1981)",
+  "U-La-La-La (1981)",
+  "Lo Siento (1981)",
+  "El Espejo (1983)",
+  "Robot (1987)",
+  "Bailando (1987)",
+  "Mueve tus caderas (1987)",
+  "En la playa (1987)"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "primer codificador | cambio dentro de Maná, corte libre": {
+  "p_min": 0.0028,
+  "p_corregido": 0.0067,
+  "n": 22
+ },
+ "primer codificador | contra rock, corte libre": {
+  "p_min": 0.0056,
+  "p_corregido": 0.0085
+ },
+ "segundo codificador | cambio dentro de Maná, corte libre": {
+  "p_min": 0.0389,
+  "p_corregido": 0.1172,
+  "n": 21
+ },
+ "segundo codificador | contra rock, corte libre": {
+  "p_min": 0.0171,
+  "p_corregido": 0.034
+ },
+ "rock por banda": {
+  "ate": [
+   1,
+   2
+  ],
+  "cad": [
+   3,
+   3
+  ],
+  "cai": [
+   0,
+   1
+  ],
+  "ena": [
+   0,
+   1
+  ],
+  "fob": [
+   1,
+   2
+  ],
+  "her": [
+   0,
+   1
+  ],
+  "jag": [
+   0,
+   1
+  ],
+  "jar": [
+   0,
+   1
+  ],
+  "ley": [
+   1,
+   1
+  ],
+  "mal": [
+   0,
+   5
+  ],
+  "mol": [
+   4,
+   5
+  ],
+  "pri": [
+   2,
+   4
+  ],
+  "sod": [
+   1,
+   2
+  ],
+  "tri": [
+   0,
+   2
+  ]
+ },
+ "rock hasta 1995": {
+  "con": 8,
+  "n": 19,
+  "p_contra_12": 0.0096,
+  "p_contra_9": 0.0243
+ },
+ "rock hasta 1999": {
+  "con": 9,
+  "n": 26,
+  "p_contra_12": 0.0192,
+  "p_contra_9": 0.0443
+ },
+ "rock hasta 2005": {
+  "con": 11,
+  "n": 29,
+  "p_contra_12": 0.011,
+  "p_contra_9": 0.0288
+ },
+ "años conocidos": [
+  31,
+  31,
+  1993.0
+ ],
+ "banda como unidad (beta-binomial)": {
+  "alfa": 1.15,
+  "beta": 1.81,
+  "prob_cero_de_9": 0.132,
+  "prob_cero_de_12": 0.0997
+ }
+}

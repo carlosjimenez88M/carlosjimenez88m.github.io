@@ -1,0 +1,10 @@
+{
+ "fijado": "2026-12-29T13:01:49-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "sha256": {
+  "eje_giro.py": "0378c6c1ce69f00827002d47448aa615a575390a837e673f7afa526065dd883d"
+ },
+ "visto": "el arco verbal medido con el analizador en Maná, rock, pop y poemas",
+ "no_visto": "ninguna proyeccion de este eje",
+ "prediccion": "la pendiente del eje es > 0 en las 94 canciones de Maná en los modelos que superen el AUC; si no, los embeddings no ven el giro ni cuando se les pregunta por él"
+}

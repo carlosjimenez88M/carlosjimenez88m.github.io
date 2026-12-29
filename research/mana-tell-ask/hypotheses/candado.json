@@ -1,0 +1,22 @@
+{
+ "fijado": "2026-12-29T12:16:11-06:00",
+ "zona": "America/El_Salvador (UTC-6)",
+ "letras_nuevas_en_disco": 0,
+ "sha256": {
+  "HIPOTESIS.md": "629e0e9042b11aac5bb32dfb240e23f65345e38ded111d6c88a8c686931cdd89",
+  "arcs.py": "e61685690d8ee3f48fe4a21d20ca7b4f9cc3f293f30d363349ffc4553bfc4946",
+  "coder2.py": "77a411c74ac2d81f34dbe4e0b1dda58bcbcd87dbf8880724309f350a2627de58",
+  "confirm.py": "74ac313e083f1e453006e2a577457a09558ad0770fe025c993346f1176b4d161",
+  "corpus.py": "885147cc650559c257425794780dfa2efabaf59d2aa2860ee22507682e54a4ca",
+  "embed.py": "ee154ce01486b963dbd640c0524b0d3c8d68ea828dbda2c7b7c994664c90b416",
+  "features.py": "a8021fe5881196975a8079eb460955d64b03a076b9a46fb4e025535750f3ac70",
+  "lexicon.py": "476376474fdaa830ff8915bf730a6259811334c94863a0ff42f0f7219815057e",
+  "persona.py": "94879c53206f95101302c4d368716e513d416325585d7d9fb81b36af9e772f14",
+  "ud.py": "1e3a9f4fd24e83e3eb5f9af7723baec4df954374f6ba056b66560a20857f1905"
+ },
+ "codigos_confirmacion": {
+  "fijados": "2026-12-29T12:19:19-06:00",
+  "sha256": "4f626fceaf18cc03d9b7d2dd80e333b1ec759ccdd391a1df17d2aaf1f948c0ec",
+  "nota": "antes de abrir persona, deriva o segundo codificador"
+ }
+}

@@ -29,6 +29,8 @@ These studies work with model-produced paraphrases of lyrics. They do not observ
 
 ## Recent studies
 
+[First They Tell, Then They Ask](/post/2026-12-29-mana-first-tell-then-ask/) follows the verbs of 94 Maná songs from the first line to the last. The past opens the lyric and the request closes it. A Wikipedia biography leaves the past too, but asks for nothing. The distance between embeddings can't see that turn, because it gives the same number with the song backwards.
+
 [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/) follows 25 years of Queens of the Stone Age. The solid finding is formal: later lyrics bring more new material in all six representations and return less in five of them, mostly because the refrain recedes. A symmetric drift score cannot test direction. A 210-item synthetic English test then separates what four local bi-encoders and two rerankers preserve when roles, order, or condition flip.
 
 [When the Motif Returns, Does Its Meaning Return Too?](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) reads eight returns across the Beatles, Metallica, and Maluma featuring Farina. It distinguishes an echo, a position that persists, and an idea answered by another voice.

@@ -1,0 +1,322 @@
+{
+ "eje|altura": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    8,
+    -0.885
+   ],
+   [
+    "Selva Negra",
+    10,
+    -0.841
+   ],
+   [
+    "Hundido en un Rincón",
+    15,
+    -0.012
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.875
+   ],
+   [
+    "Déjame Entrar",
+    7,
+    -0.879
+   ]
+  ],
+  "media": -0.348,
+  "p": 0.03,
+  "p_holm": 0.15
+ },
+ "eje|agudo": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    8,
+    -0.876
+   ],
+   [
+    "Selva Negra",
+    10,
+    -0.7
+   ],
+   [
+    "Hundido en un Rincón",
+    15,
+    0.222
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.592
+   ],
+   [
+    "Déjame Entrar",
+    7,
+    -0.896
+   ]
+  ],
+  "media": -0.332,
+  "p": 0.0326,
+  "p_holm": 0.15
+ },
+ "eje|voz": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    9,
+    -0.438
+   ],
+   [
+    "Selva Negra",
+    11,
+    -0.303
+   ],
+   [
+    "Hundido en un Rincón",
+    15,
+    0.423
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.094
+   ],
+   [
+    "Déjame Entrar",
+    10,
+    -0.075
+   ]
+  ],
+  "media": -0.06,
+  "p": 0.6844,
+  "p_holm": 0.6844
+ },
+ "eje|energia": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    9,
+    -0.545
+   ],
+   [
+    "Selva Negra",
+    11,
+    -0.65
+   ],
+   [
+    "Hundido en un Rincón",
+    15,
+    0.378
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    -0.034
+   ],
+   [
+    "Déjame Entrar",
+    10,
+    -0.619
+   ]
+  ],
+  "media": -0.294,
+  "p": 0.0459,
+  "p_holm": 0.15
+ },
+ "eje|brillo": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    9,
+    -0.62
+   ],
+   [
+    "Selva Negra",
+    11,
+    -0.01
+   ],
+   [
+    "Hundido en un Rincón",
+    15,
+    -0.301
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    -0.322
+   ],
+   [
+    "Déjame Entrar",
+    10,
+    -0.079
+   ]
+  ],
+  "media": -0.266,
+  "p": 0.0746,
+  "p_holm": 0.15
+ },
+ "gram|altura": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    8,
+    -0.877
+   ],
+   [
+    "Selva Negra",
+    10,
+    -0.319
+   ],
+   [
+    "Hundido en un Rincón",
+    7,
+    0.189
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.905
+   ],
+   [
+    "Déjame Entrar",
+    6,
+    -0.805
+   ]
+  ],
+  "media": -0.181,
+  "p": 0.3014,
+  "p_holm": 0.8001
+ },
+ "gram|agudo": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    8,
+    -0.667
+   ],
+   [
+    "Selva Negra",
+    10,
+    -0.204
+   ],
+   [
+    "Hundido en un Rincón",
+    7,
+    0.233
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.484
+   ],
+   [
+    "Déjame Entrar",
+    6,
+    -0.851
+   ]
+  ],
+  "media": -0.201,
+  "p": 0.2667,
+  "p_holm": 0.8001
+ },
+ "gram|voz": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    9,
+    -0.568
+   ],
+   [
+    "Selva Negra",
+    11,
+    0.23
+   ],
+   [
+    "Hundido en un Rincón",
+    7,
+    0.978
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.455
+   ],
+   [
+    "Déjame Entrar",
+    9,
+    0.478
+   ]
+  ],
+  "media": 0.315,
+  "p": 0.052,
+  "p_holm": 0.208
+ },
+ "gram|energia": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    9,
+    -0.491
+   ],
+   [
+    "Selva Negra",
+    11,
+    0.115
+   ],
+   [
+    "Hundido en un Rincón",
+    7,
+    0.956
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    0.499
+   ],
+   [
+    "Déjame Entrar",
+    9,
+    -0.405
+   ]
+  ],
+  "media": 0.135,
+  "p": 0.4088,
+  "p_holm": 0.8001
+ },
+ "gram|brillo": {
+  "por_cancion": [
+   [
+    "Como un Perro Enloquecido",
+    9,
+    -0.342
+   ],
+   [
+    "Selva Negra",
+    11,
+    0.455
+   ],
+   [
+    "Hundido en un Rincón",
+    7,
+    -0.747
+   ],
+   [
+    "El Reloj Cucú",
+    8,
+    -0.783
+   ],
+   [
+    "Déjame Entrar",
+    9,
+    -0.52
+   ]
+  ],
+  "media": -0.387,
+  "p": 0.0175,
+  "p_holm": 0.0875
+ }
+}
