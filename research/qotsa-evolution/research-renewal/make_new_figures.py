@@ -262,8 +262,8 @@ def build_directional_svg(d, lang="en", mobile=False):
             f'<text x="30" y="114" font-size="13" font-weight="700" fill="#24343a">{esc(h_left)}</text>',
             f'<text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">{esc(h_right)}</text>',
         ]
-        # Left panel: synthetic bars/dots on [-1, +1]
-        lx0, lx1 = 175, 415
+        # Left panel: synthetic bars/dots on [-1, +1] with dedicated right value column
+        lx0, lx1 = 172, 366
         lx_zero = lx0 + 0.5 * (lx1 - lx0)
         lines.append(f'<line x1="{lx_zero:.1f}" y1="128" x2="{lx_zero:.1f}" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>')
         for tick in (-1.0, 0.0, 1.0):
@@ -288,9 +288,7 @@ def build_directional_svg(d, lang="en", mobile=False):
             lines.append(f'<line x1="{lx0}" y1="{y:.1f}" x2="{lx1}" y2="{y:.1f}" stroke="#e7ecea" stroke-width="1"/>')
             lines.append(f'<line x1="{lx_zero:.1f}" y1="{y:.1f}" x2="{xv:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="2.5" stroke-opacity="0.5"/>')
             lines.append(f'<circle cx="{xv:.1f}" cy="{y:.1f}" r="4.5" fill="{col}"/>')
-            dx = -8 if val > 0.7 else (8 if val < -0.7 else 8)
-            anch = "end" if dx < 0 else "start"
-            lines.append(f'<text x="{xv+dx:.1f}" y="{y+3.5:.1f}" font-size="9" font-weight="600" fill="{col}" text-anchor="{anch}">{("+" if val > 0 else "")}{fmt(val, lang, 3)}</text>')
+            lines.append(f'<text x="426" y="{y+3.5:.1f}" font-size="9.5" font-weight="600" fill="{col}" text-anchor="end">{("+" if val > 0 else "")}{fmt(val, lang, 3)}</text>')
 
         # Right panel: 6 QOTSA songs on [-1, +1]
         rx0, rx1 = 680, 1050

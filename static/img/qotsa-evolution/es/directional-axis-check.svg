@@ -8,50 +8,50 @@
 <text x="30" y="79" font-size="13.5" fill="#52666e">Derecha: ρ de Spearman del orden de estrofas sobre el eje prerregistrado de cada canción en cuatro encoders locales (relleno si p &lt; 0,05).</text>
 <text x="30" y="114" font-size="13" font-weight="700" fill="#24343a">Prueba sintética (al derecho vs al revés)</text>
 <text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">Seis canciones de lectura cercana (ejes prerregistrados)</text>
-<line x1="295.0" y1="128" x2="295.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>
-<text x="175.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">-1,0</text>
-<text x="295.0" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">0,0</text>
-<text x="415.0" y="346" font-size="9.5" fill="#52666e" text-anchor="end">1,0</text>
+<line x1="269.0" y1="128" x2="269.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>
+<text x="172.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">-1,0</text>
+<text x="269.0" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">0,0</text>
+<text x="366.0" y="346" font-size="9.5" fill="#52666e" text-anchor="end">1,0</text>
 <text x="30" y="146.0" font-size="10.8" fill="#24343a">Limpia: Deriva (der.)</text>
-<line x1="175" y1="142.0" x2="415" y2="142.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="142.0" x2="411.8" y2="142.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="411.8" cy="142.0" r="4.5" fill="#c25e22"/>
-<text x="403.8" y="145.5" font-size="9" font-weight="600" fill="#c25e22" text-anchor="end">+0,973</text>
+<line x1="172" y1="142.0" x2="366" y2="142.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="142.0" x2="363.4" y2="142.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="363.4" cy="142.0" r="4.5" fill="#c25e22"/>
+<text x="426" y="145.5" font-size="9.5" font-weight="600" fill="#c25e22" text-anchor="end">+0,973</text>
 <text x="30" y="169.0" font-size="10.8" fill="#24343a">Limpia: Deriva (rev.)</text>
-<line x1="175" y1="165.0" x2="415" y2="165.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="165.0" x2="411.8" y2="165.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="411.8" cy="165.0" r="4.5" fill="#c25e22"/>
-<text x="403.8" y="168.5" font-size="9" font-weight="600" fill="#c25e22" text-anchor="end">+0,973</text>
+<line x1="172" y1="165.0" x2="366" y2="165.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="165.0" x2="363.4" y2="165.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="363.4" cy="165.0" r="4.5" fill="#c25e22"/>
+<text x="426" y="168.5" font-size="9.5" font-weight="600" fill="#c25e22" text-anchor="end">+0,973</text>
 <text x="30" y="192.0" font-size="10.8" fill="#24343a">Limpia: Eje ρ (der.)</text>
-<line x1="175" y1="188.0" x2="415" y2="188.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="188.0" x2="415.0" y2="188.0" stroke="#008f83" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="415.0" cy="188.0" r="4.5" fill="#008f83"/>
-<text x="407.0" y="191.5" font-size="9" font-weight="600" fill="#008f83" text-anchor="end">+1,000</text>
+<line x1="172" y1="188.0" x2="366" y2="188.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="188.0" x2="366.0" y2="188.0" stroke="#008f83" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="366.0" cy="188.0" r="4.5" fill="#008f83"/>
+<text x="426" y="191.5" font-size="9.5" font-weight="600" fill="#008f83" text-anchor="end">+1,000</text>
 <text x="30" y="215.0" font-size="10.8" fill="#24343a">Limpia: Eje ρ (rev.)</text>
-<line x1="175" y1="211.0" x2="415" y2="211.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="211.0" x2="175.0" y2="211.0" stroke="#5b5bd0" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="175.0" cy="211.0" r="4.5" fill="#5b5bd0"/>
-<text x="183.0" y="214.5" font-size="9" font-weight="600" fill="#5b5bd0" text-anchor="start">-1,000</text>
+<line x1="172" y1="211.0" x2="366" y2="211.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="211.0" x2="172.0" y2="211.0" stroke="#5b5bd0" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="172.0" cy="211.0" r="4.5" fill="#5b5bd0"/>
+<text x="426" y="214.5" font-size="9.5" font-weight="600" fill="#5b5bd0" text-anchor="end">-1,000</text>
 <text x="30" y="248.0" font-size="10.8" fill="#24343a">100 ruido: Deriva (der.)</text>
-<line x1="175" y1="244.0" x2="415" y2="244.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="244.0" x2="402.8" y2="244.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="402.8" cy="244.0" r="4.5" fill="#c25e22"/>
-<text x="394.8" y="247.5" font-size="9" font-weight="600" fill="#c25e22" text-anchor="end">+0,898</text>
+<line x1="172" y1="244.0" x2="366" y2="244.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="244.0" x2="356.2" y2="244.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="356.2" cy="244.0" r="4.5" fill="#c25e22"/>
+<text x="426" y="247.5" font-size="9.5" font-weight="600" fill="#c25e22" text-anchor="end">+0,898</text>
 <text x="30" y="271.0" font-size="10.8" fill="#24343a">100 ruido: Deriva (rev.)</text>
-<line x1="175" y1="267.0" x2="415" y2="267.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="267.0" x2="402.8" y2="267.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="402.8" cy="267.0" r="4.5" fill="#c25e22"/>
-<text x="394.8" y="270.5" font-size="9" font-weight="600" fill="#c25e22" text-anchor="end">+0,898</text>
+<line x1="172" y1="267.0" x2="366" y2="267.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="267.0" x2="356.2" y2="267.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="356.2" cy="267.0" r="4.5" fill="#c25e22"/>
+<text x="426" y="270.5" font-size="9.5" font-weight="600" fill="#c25e22" text-anchor="end">+0,898</text>
 <text x="30" y="294.0" font-size="10.8" fill="#24343a">100 ruido: Eje ρ (der.)</text>
-<line x1="175" y1="290.0" x2="415" y2="290.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="290.0" x2="415.0" y2="290.0" stroke="#008f83" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="415.0" cy="290.0" r="4.5" fill="#008f83"/>
-<text x="407.0" y="293.5" font-size="9" font-weight="600" fill="#008f83" text-anchor="end">+1,000</text>
+<line x1="172" y1="290.0" x2="366" y2="290.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="290.0" x2="366.0" y2="290.0" stroke="#008f83" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="366.0" cy="290.0" r="4.5" fill="#008f83"/>
+<text x="426" y="293.5" font-size="9.5" font-weight="600" fill="#008f83" text-anchor="end">+1,000</text>
 <text x="30" y="317.0" font-size="10.8" fill="#24343a">100 ruido: Eje ρ (rev.)</text>
-<line x1="175" y1="313.0" x2="415" y2="313.0" stroke="#e7ecea" stroke-width="1"/>
-<line x1="295.0" y1="313.0" x2="175.0" y2="313.0" stroke="#5b5bd0" stroke-width="2.5" stroke-opacity="0.5"/>
-<circle cx="175.0" cy="313.0" r="4.5" fill="#5b5bd0"/>
-<text x="183.0" y="316.5" font-size="9" font-weight="600" fill="#5b5bd0" text-anchor="start">-1,000</text>
+<line x1="172" y1="313.0" x2="366" y2="313.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="313.0" x2="172.0" y2="313.0" stroke="#5b5bd0" stroke-width="2.5" stroke-opacity="0.5"/>
+<circle cx="172.0" cy="313.0" r="4.5" fill="#5b5bd0"/>
+<text x="426" y="316.5" font-size="9.5" font-weight="600" fill="#5b5bd0" text-anchor="end">-1,000</text>
 <line x1="865.0" y1="128" x2="865.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>
 <text x="680.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">-1,0</text>
 <text x="772.5" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">-0,5</text>
