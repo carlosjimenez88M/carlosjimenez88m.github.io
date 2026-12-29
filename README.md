@@ -34,9 +34,8 @@ theme, deployed to GitHub Pages.
 │   └── edge-ai.md
 ├── data/lines.yaml         # The three lines and the line of each earlier essay
 ├── layouts/                # Theme overrides
-│   ├── index.html          # Home page, shared by both languages
 │   ├── post/list.html      # Complete archive, with a filter by line
-│   ├── _default/           # single, hub, work, and the image hook
+│   ├── _default/           # front (home page of both languages), single, hub, work, and the image hook
 │   ├── shortcodes/figure.html # Numbered figures
 │   └── partials/           # header, footer, search, lines/, home/, figures/
 ├── assets/css/extended/    # custom.css (design) and fonts.css
