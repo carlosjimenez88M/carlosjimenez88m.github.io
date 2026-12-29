@@ -54,6 +54,7 @@
 <circle cx="284" cy="382" r="4" fill="#5b5bd0"/>
 <text x="292" y="386" font-size="10" fill="#52666e">BGE-M3</text>
 <text x="16" y="420" font-size="10.2" fill="#52666e">Prueba sintética: deriva 0,973 en ambos sentidos; eje +1,00 / −1,00.</text>
-<text x="16" y="438" font-size="10.2" fill="#52666e">Punto relleno: p &lt; 0,05. Solo «Fortress» resiste BH-FDR.</text>
+<text x="16" y="438" font-size="10.2" fill="#52666e">Relleno: p &lt; 0,05, unilateral en giros y bilateral en controles.</text>
+<text x="16" y="456" font-size="10.2" fill="#52666e">Solo «Fortress» resiste BH-FDR.</text>
 </g>
 </svg>

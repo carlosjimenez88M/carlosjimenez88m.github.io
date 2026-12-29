@@ -54,6 +54,7 @@
 <circle cx="284" cy="382" r="4" fill="#5b5bd0"/>
 <text x="292" y="386" font-size="10" fill="#52666e">BGE-M3</text>
 <text x="16" y="420" font-size="10.2" fill="#52666e">Synthetic check: drift 0.973 fwd &amp; rev; axis +1.00 / −1.00.</text>
-<text x="16" y="438" font-size="10.2" fill="#52666e">Filled dot: one-sided p &lt; 0.05. Only “Fortress” survives BH-FDR.</text>
+<text x="16" y="438" font-size="10.2" fill="#52666e">Filled: p &lt; 0.05, one-sided for turns, two-sided for controls.</text>
+<text x="16" y="456" font-size="10.2" fill="#52666e">Only “Fortress” survives BH-FDR.</text>
 </g>
 </svg>

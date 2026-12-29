@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 512" role="img" aria-labelledby="title description">
-<title id="title">Lyrics grow longer and stop repeating</title>
-<desc id="description">Two panels by album: words per lyric and share of repeated lines. Median words rise from 132 in 1998 to 243 in 2017 and 218 in 2023; repetition falls from 0.36 to 0.17, with a rebound to 0.29 on Villains.</desc>
+<title id="title">Lyrics grow longer and repeat less</title>
+<desc id="description">Two panels by album: words per lyric and share of repeated lines. Median words rise from 132 in 1998 to 243 in 2017 and 218 in 2023; repetition falls from 0.35 to 0.17, with a rebound to 0.29 on Villains.</desc>
 <g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="1080" height="512" fill="#fbfaf6"/>
-<text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">Lyrics grow longer and stop repeating</text>
+<text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">Lyrics grow longer and repeat less</text>
 <text x="30.0" y="64.5" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">Each dot is a lyric; the bar marks the album median. Villains breaks the trend: it repeats lines again while its lyrics are the longest.</text>
 <text x="30.0" y="87.8" font-size="15" font-weight="700" fill="#24343a" text-anchor="start">Words per lyric</text>
 <line x1="74.0" y1="405.8" x2="539.0" y2="405.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>

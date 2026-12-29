@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="1080" height="440" fill="#fbfaf6"/>
 <text x="30" y="38" font-size="24" font-weight="700" fill="#24343a">Una medida que cambia de signo: prueba sintética y seis canciones de QOTSA</text>
 <text x="30" y="61" font-size="13.5" fill="#52666e">Izquierda: canciones sintéticas de un polo a otro al derecho y al revés — la deriva es idéntica; la proyección sobre un eje fijo invierte el signo.</text>
-<text x="30" y="79" font-size="13.5" fill="#52666e">Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, escrito después de leerla, en cuatro encoders locales (relleno si p &lt; 0,05).</text>
+<text x="30" y="79" font-size="13.5" fill="#52666e">Derecha: ρ del orden de estrofas sobre el eje de cada canción, escrito después de leerla (relleno: p &lt; 0,05, unilateral en giros y bilateral en controles).</text>
 <text x="30" y="114" font-size="13" font-weight="700" fill="#24343a">Prueba sintética (al derecho vs al revés)</text>
 <text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">Seis canciones leídas de cerca, cada una con su eje</text>
 <line x1="269.0" y1="128" x2="269.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>

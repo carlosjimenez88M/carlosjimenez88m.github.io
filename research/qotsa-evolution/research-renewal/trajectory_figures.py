@@ -65,14 +65,14 @@ def topics_timeline(mobile):
     svg = Svg(W)
     y = header(svg, pad, L('Los temas permanecen; los subtemas se mueven', 'Topics stay; subtopics move'),
                L('Cada fila es una serie temporal: porcentaje de letras de cada disco que tratan el tema. La franja va de '
-                 '«lo marcan ambos lectores» a «lo marca al menos uno»; la línea es el promedio de los dos. Los subtemas '
-                 'cuelgan del tema con el que más coinciden.',
+                 '«lo marcan ambos lectores» a «lo marca al menos uno»; la línea es el promedio de los dos. Cada subtema '
+                 'cuelga del tema que más sube, en proporción, cuando ese subtema aparece.',
                  'Each row is a time series: the share of each album’s lyrics that deal with the topic. The band runs from '
-                 '“both readers mark it” to “at least one marks it”; the line is the mean of the two. Subtopics hang '
-                 'from the topic they co-occur with most.'), mobile)
+                 '“both readers mark it” to “at least one marks it”; the line is the mean of the two. Each subtopic hangs '
+                 'from the topic that rises most, in proportion, when that subtopic appears.'), mobile)
     # legend
     lx = pad
-    for fill, line, label in ((TOPIC_FILL, TOPIC_LINE, L('tema (rúbrica fijada antes de leer)', 'topic (rubric fixed before reading)')),
+    for fill, line, label in ((TOPIC_FILL, TOPIC_LINE, L('tema (primera rúbrica)', 'topic (first rubric)')),
                               (SUB_FILL, SUB_LINE, L('subtema (rúbrica exploratoria)', 'subtopic (exploratory rubric)'))):
         svg.rect(lx, y - 10, 22, 12, fill, rx=2)
         svg.line(lx, y - 4, lx + 22, y - 4, line, 2)
@@ -208,12 +208,12 @@ def novelty_profile(mobile):
     note = L('Medianas por periodo y cuarto. Prueba: mediana de novedad media por canción, tardía frente a temprana, '
              'permutando el periodo dentro de tercios de número de estrofas. La correlación de la novedad con la fracción '
              'de líneas repetidas va de −0,59 a −0,75 según la representación: lo que se mide es, en buena parte, '
-             f'el abandono del estribillo. Recurrencia menor en los discos tardíos en {k} de 6 '
+             f'cuántas líneas se repiten. Recurrencia menor en los discos tardíos en {k} de 6 '
              'representaciones (p < 0,05).',
              'Medians by period and quarter. Test: median of mean novelty per song, late versus early, permuting the '
              'period within thirds of stanza count. The correlation between novelty and the share of repeated lines runs '
-             'from −0.59 to −0.75 depending on the representation: what is measured is, to a large extent, the '
-             f'abandonment of the refrain. Lower recurrence on the later albums in {k} of 6 representations (p < 0.05).')
+             'from −0.59 to −0.75 depending on the representation: what is measured is, to a large extent, how '
+             f'many lines repeat. Lower recurrence on the later albums in {k} of 6 representations (p < 0.05).')
     bottom = footer(svg, pad, y, note, mobile)
     svg.save('novelty-profile' + ('-mobile' if mobile else ''), bottom,
              L('El bucle se cierra al final de la canción', 'The loop closes at the end of the song'),

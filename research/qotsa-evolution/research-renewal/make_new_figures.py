@@ -201,7 +201,8 @@ def build_relational_svg(rel, checks, lang="en", mobile=False):
 
 def build_directional_svg(d, checks, lang="en", mobile=False):
     axes = checks["song_axes"]
-    exact = {title: {e: r["p_one_sided"] for e, r in encoders.items()} for title, encoders in axes["songs"].items()}
+    # One-sided for the three expected turns, two-sided for the controls: only the two-sided p makes a four-stanza song unable to reach 0.05.
+    exact = {title: {e: r["p_two_sided" if title in axes["controls"] else "p_one_sided"] for e, r in encoders.items()} for title, encoders in axes["songs"].items()}
     best = axes["songs"]["Fortress"]["bge_m3"]
     could = [c["could_reach_0_05"] for c in axes["controls"].values()]
     n_controls, n_mute = 4 * len(could), 4 * could.count(False)
@@ -213,7 +214,7 @@ def build_directional_svg(d, checks, lang="en", mobile=False):
     if lang == "en":
         title = "A measure that flips sign: synthetic check and six QOTSA songs"
         sub1 = "Left: synthetic pole-to-pole songs played forward vs reversed — drift is identical, while projection onto a fixed axis flips sign."
-        sub2 = "Right: Spearman ρ of stanza order on each song’s own axis, written after reading it, in four local encoders (filled if one-sided p < 0.05)."
+        sub2 = "Right: Spearman ρ of stanza order on each song’s own axis, written after reading it (filled: p < 0.05, one-sided for turns, two-sided for controls)."
         h_left = "Synthetic check (forward vs reversed)"
         h_right = "Six closely read songs, each on its own axis"
         foot1 = "Across all 87 QOTSA songs with ≥ 3 stanzas, reversing stanza order changes drift by 0.000 in all four encoders."
@@ -221,7 +222,7 @@ def build_directional_svg(d, checks, lang="en", mobile=False):
     else:
         title = "Una medida que cambia de signo: prueba sintética y seis canciones de QOTSA"
         sub1 = "Izquierda: canciones sintéticas de un polo a otro al derecho y al revés — la deriva es idéntica; la proyección sobre un eje fijo invierte el signo."
-        sub2 = "Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, escrito después de leerla, en cuatro encoders locales (relleno si p < 0,05)."
+        sub2 = "Derecha: ρ del orden de estrofas sobre el eje de cada canción, escrito después de leerla (relleno: p < 0,05, unilateral en giros y bilateral en controles)."
         h_left = "Prueba sintética (al derecho vs al revés)"
         h_right = "Seis canciones leídas de cerca, cada una con su eje"
         foot1 = "En las 87 canciones de QOTSA con ≥ 3 estrofas, invertir el orden cambia la deriva en 0,000 en los cuatro encoders."
@@ -352,9 +353,11 @@ def build_directional_svg(d, checks, lang="en", mobile=False):
         lines.append(f'<text x="{lx+12}" y="386" font-size="10" fill="#52666e">{esc(elab)}</text>')
         lx += 88
     m_f1 = f"Synthetic check: drift {fmt(syn['drift_rho_forward'], lang, 3)} fwd & rev; axis +{fmt(syn['axis_rho_forward'], lang, 2)} / {fmt(syn['axis_rho_reversed'], lang, 2)}." if lang == "en" else f"Prueba sintética: deriva {fmt(syn['drift_rho_forward'], lang, 3)} en ambos sentidos; eje +{fmt(syn['axis_rho_forward'], lang, 2)} / {fmt(syn['axis_rho_reversed'], lang, 2)}."
-    m_f2 = "Filled dot: one-sided p < 0.05. Only “Fortress” survives BH-FDR." if lang == "en" else "Punto relleno: p < 0,05. Solo «Fortress» resiste BH-FDR."
+    m_f2 = "Filled: p < 0.05, one-sided for turns, two-sided for controls." if lang == "en" else "Relleno: p < 0,05, unilateral en giros y bilateral en controles."
+    m_f3 = "Only “Fortress” survives BH-FDR." if lang == "en" else "Solo «Fortress» resiste BH-FDR."
     lines.append(f'<text x="16" y="420" font-size="10.2" fill="#52666e">{esc(m_f1)}</text>')
     lines.append(f'<text x="16" y="438" font-size="10.2" fill="#52666e">{esc(m_f2)}</text>')
+    lines.append(f'<text x="16" y="456" font-size="10.2" fill="#52666e">{esc(m_f3)}</text>')
     return svg_wrap(W, H, m_title, m_sub, "\n".join(lines))
 
 

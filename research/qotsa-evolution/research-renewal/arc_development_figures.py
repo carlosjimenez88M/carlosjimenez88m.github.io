@@ -156,7 +156,7 @@ def form_by_album(mobile):
     W = 380 if mobile else 1080
     pad = 16 if mobile else 30
     svg = Svg(W)
-    y = header(svg, pad, L('La letra se alarga y deja de repetirse', 'Lyrics grow longer and stop repeating'),
+    y = header(svg, pad, L('La letra se alarga y se repite menos', 'Lyrics grow longer and repeat less'),
                L('Cada punto es una letra; la barra marca la mediana del disco. Villains interrumpe la tendencia: '
                  'vuelve a repetir líneas con letras más largas.',
                  'Each dot is a lyric; the bar marks the album median. Villains breaks the trend: '
@@ -205,11 +205,11 @@ def form_by_album(mobile):
     bottom = footer(svg, pad, bottom, L('Fuente: transcripciones LRCLIB, 88 letras; la repetición cuenta líneas cantadas que repiten otra línea de la misma letra.',
                                         'Source: LRCLIB transcriptions, 88 lyrics. Repetition counts sung lines that repeat another line of the same lyric.'), mobile)
     svg.save('form-by-album' + ('-mobile' if mobile else ''), bottom,
-             L('La letra se alarga y deja de repetirse', 'Lyrics grow longer and stop repeating'),
+             L('La letra se alarga y se repite menos', 'Lyrics grow longer and repeat less'),
              L('Dos paneles por disco: palabras por letra y fracción de líneas repetidas. La mediana de palabras sube de 132 '
-               'en 1998 a 243 en 2017 y 218 en 2023; la repetición baja de 0,36 a 0,17, con un repunte a 0,29 en Villains.',
+               'en 1998 a 243 en 2017 y 218 en 2023; la repetición baja de 0,35 a 0,17, con un repunte a 0,29 en Villains.',
                'Two panels by album: words per lyric and share of repeated lines. Median words rise from 132 in 1998 to 243 '
-               'in 2017 and 218 in 2023; repetition falls from 0.36 to 0.17, with a rebound to 0.29 on Villains.'))
+               'in 2017 and 218 in 2023; repetition falls from 0.35 to 0.17, with a rebound to 0.29 on Villains.'))
 
 
 # ---------------------------------------------------------------- figure 2

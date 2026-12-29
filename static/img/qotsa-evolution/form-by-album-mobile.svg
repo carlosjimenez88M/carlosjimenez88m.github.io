@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 807" role="img" aria-labelledby="title description">
-<title id="title">Lyrics grow longer and stop repeating</title>
-<desc id="description">Two panels by album: words per lyric and share of repeated lines. Median words rise from 132 in 1998 to 243 in 2017 and 218 in 2023; repetition falls from 0.36 to 0.17, with a rebound to 0.29 on Villains.</desc>
+<title id="title">Lyrics grow longer and repeat less</title>
+<desc id="description">Two panels by album: words per lyric and share of repeated lines. Median words rise from 132 in 1998 to 243 in 2017 and 218 in 2023; repetition falls from 0.35 to 0.17, with a rebound to 0.29 on Villains.</desc>
 <g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="380" height="807" fill="#fbfaf6"/>
-<text x="16.0" y="35.0" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">Lyrics grow longer and stop</text>
-<text x="16.0" y="61.2" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">repeating</text>
+<text x="16.0" y="35.0" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">Lyrics grow longer and</text>
+<text x="16.0" y="61.2" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">repeat less</text>
 <text x="16.0" y="83.0" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">Each dot is a lyric; the bar marks the album median.</text>
 <text x="16.0" y="100.2" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">Villains breaks the trend: it repeats lines again while</text>
 <text x="16.0" y="117.5" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">its lyrics are the longest.</text>
