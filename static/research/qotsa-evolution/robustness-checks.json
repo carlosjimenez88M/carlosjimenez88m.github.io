@@ -1,0 +1,2089 @@
+{
+ "schema": "qotsa-robustness-checks-v1",
+ "status": "post_hoc_after_the_review_of_2026_12_29",
+ "repeated_lines": {
+  "per_album_median": {
+   "1998": 0.3549,
+   "2000": 0.3605,
+   "2002": 0.3441,
+   "2005": 0.2638,
+   "2007": 0.2157,
+   "2013": 0.1762,
+   "2017": 0.2941,
+   "2023": 0.1713
+  },
+  "per_period_median": {
+   "temprana": 0.3549,
+   "media": 0.2368,
+   "tardía": 0.2121
+  },
+  "note": "35% to 17% compares the first album with the last; 35% to 21% compares the first three with the last three."
+ },
+ "all_tests_corrected": {
+  "note": "The 116 main tests repeat six: OpenAI's two models at 1,024 dimensions appear in two families. Without those six the counts are the same.",
+  "survive_over_116": {
+   "novelty": 4,
+   "recurrence": 4,
+   "drift_percentile": 0
+  },
+  "survive_over_110_distinct": {
+   "novelty": 4,
+   "recurrence": 4,
+   "drift_percentile": 0
+  },
+  "novelty": {
+   "small": {
+    "q_over_18": 0.0122,
+    "q_over_116": 0.0251,
+    "q_over_110_distinct": 0.027
+   },
+   "large": {
+    "q_over_18": 0.0247,
+    "q_over_116": 0.0522,
+    "q_over_110_distinct": 0.0566
+   },
+   "e5_large": {
+    "q_over_18": 0.0,
+    "q_over_116": 0.0,
+    "q_over_110_distinct": 0.0
+   },
+   "e5_small": {
+    "q_over_18": 0.0087,
+    "q_over_116": 0.0198,
+    "q_over_110_distinct": 0.0208
+   },
+   "minilm": {
+    "q_over_18": 0.0047,
+    "q_over_116": 0.0124,
+    "q_over_110_distinct": 0.0138
+   },
+   "tfidf": {
+    "q_over_18": 0.0247,
+    "q_over_116": 0.0522,
+    "q_over_110_distinct": 0.0554
+   }
+  },
+  "recurrence": {
+   "small": {
+    "q_over_18": 0.0047,
+    "q_over_116": 0.0124,
+    "q_over_110_distinct": 0.0138
+   },
+   "large": {
+    "q_over_18": 0.0018,
+    "q_over_116": 0.005,
+    "q_over_110_distinct": 0.0055
+   },
+   "e5_large": {
+    "q_over_18": 0.0247,
+    "q_over_116": 0.0531,
+    "q_over_110_distinct": 0.0573
+   },
+   "e5_small": {
+    "q_over_18": 0.1304,
+    "q_over_116": 0.2308,
+    "q_over_110_distinct": 0.2388
+   },
+   "minilm": {
+    "q_over_18": 0.009,
+    "q_over_116": 0.0199,
+    "q_over_110_distinct": 0.0208
+   },
+   "tfidf": {
+    "q_over_18": 0.0,
+    "q_over_116": 0.0,
+    "q_over_110_distinct": 0.0
+   }
+  },
+  "drift_percentile": {
+   "small": {
+    "q_over_18": 0.5683,
+    "q_over_116": 0.7853,
+    "q_over_110_distinct": 0.8051
+   },
+   "large": {
+    "q_over_18": 0.4377,
+    "q_over_116": 0.6816,
+    "q_over_110_distinct": 0.6985
+   },
+   "e5_large": {
+    "q_over_18": 0.1022,
+    "q_over_116": 0.1717,
+    "q_over_110_distinct": 0.1784
+   },
+   "e5_small": {
+    "q_over_18": 0.1842,
+    "q_over_116": 0.3197,
+    "q_over_110_distinct": 0.3284
+   },
+   "minilm": {
+    "q_over_18": 0.7794,
+    "q_over_116": 0.8864,
+    "q_over_110_distinct": 0.8924
+   },
+   "tfidf": {
+    "q_over_18": 0.4094,
+    "q_over_116": 0.6292,
+    "q_over_110_distinct": 0.6371
+   }
+  },
+  "with_finer_p_values": {
+   "what": "Several published p-values, drawn with 20,000 shuffles, sit next to the threshold. Here novelty and recurrence use 2,000,000 and the song axes use every reordering, over the same 116 tests.",
+   "survive_over_116": {
+    "novelty": 4,
+    "recurrence": 4
+   },
+   "q_over_116": {
+    "novelty": {
+     "small": 0.0241,
+     "large": 0.054,
+     "e5_large": 0.0012,
+     "e5_small": 0.0164,
+     "minilm": 0.0114,
+     "tfidf": 0.0513
+    },
+    "recurrence": {
+     "small": 0.012,
+     "large": 0.0045,
+     "e5_large": 0.0513,
+     "e5_small": 0.2308,
+     "minilm": 0.0196,
+     "tfidf": 0.0008
+    }
+   }
+  }
+ },
+ "album_as_the_unit": {
+  "note": "Three albums against three allow 20 splits, so that test cannot go below 0.05. The other two use all eight albums.",
+  "repeated_lines": {
+   "tests": {
+    "album_medians": {
+     "1998": 0.3549,
+     "2000": 0.3605,
+     "2002": 0.3441,
+     "2005": 0.2638,
+     "2007": 0.2157,
+     "2013": 0.1762,
+     "2017": 0.2941,
+     "2023": 0.1713
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.8333,
+     "p": 0.0077
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0054
+    }
+   },
+   "icc_within_period": -0.0568
+  },
+  "novelty": {
+   "small": {
+    "album_medians": {
+     "1998": 0.7984,
+     "2000": 0.7752,
+     "2002": 0.7802,
+     "2005": 0.8561,
+     "2007": 0.82,
+     "2013": 0.8823,
+     "2017": 0.7938,
+     "2023": 0.8617
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": 0.5714,
+     "p": 0.0756
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0857
+    },
+    "icc_within_period": 0.0273
+   },
+   "large": {
+    "album_medians": {
+     "1998": 0.8105,
+     "2000": 0.7697,
+     "2002": 0.7856,
+     "2005": 0.8453,
+     "2007": 0.8202,
+     "2013": 0.8806,
+     "2017": 0.7916,
+     "2023": 0.8666
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": 0.5714,
+     "p": 0.0756
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.1321
+    },
+    "icc_within_period": 0.0356
+   },
+   "e5_large": {
+    "album_medians": {
+     "1998": 0.7919,
+     "2000": 0.764,
+     "2002": 0.7871,
+     "2005": 0.8218,
+     "2007": 0.8037,
+     "2013": 0.8508,
+     "2017": 0.7652,
+     "2023": 0.8571
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.2
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": 0.5238,
+     "p": 0.0983
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0464
+    },
+    "icc_within_period": 0.0446
+   },
+   "e5_small": {
+    "album_medians": {
+     "1998": 0.8245,
+     "2000": 0.7739,
+     "2002": 0.782,
+     "2005": 0.8906,
+     "2007": 0.8447,
+     "2013": 0.876,
+     "2017": 0.7822,
+     "2023": 0.8714
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": 0.4286,
+     "p": 0.1496
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0393
+    },
+    "icc_within_period": 0.0338
+   },
+   "minilm": {
+    "album_medians": {
+     "1998": 0.7901,
+     "2000": 0.7877,
+     "2002": 0.7547,
+     "2005": 0.8427,
+     "2007": 0.7994,
+     "2013": 0.8752,
+     "2017": 0.7659,
+     "2023": 0.8485
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.2
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": 0.4286,
+     "p": 0.1496
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.1071
+    },
+    "icc_within_period": 0.0723
+   },
+   "tfidf": {
+    "album_medians": {
+     "1998": 0.8237,
+     "2000": 0.7952,
+     "2002": 0.8382,
+     "2005": 0.866,
+     "2007": 0.8764,
+     "2013": 0.9166,
+     "2017": 0.8314,
+     "2023": 0.8878
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": 0.6905,
+     "p": 0.0347
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.1196
+    },
+    "icc_within_period": -0.0218
+   }
+  },
+  "recurrence": {
+   "small": {
+    "album_medians": {
+     "1998": 0.125,
+     "2000": 0.3333,
+     "2002": 0.2,
+     "2005": 0.0,
+     "2007": 0.0,
+     "2013": 0.0,
+     "2017": 0.1429,
+     "2023": 0.0
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.52,
+     "p": 0.0911
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0179
+    },
+    "icc_within_period": -0.0305
+   },
+   "large": {
+    "album_medians": {
+     "1998": 0.0,
+     "2000": 0.3333,
+     "2002": 0.2,
+     "2005": 0.0,
+     "2007": 0.0,
+     "2013": 0.0,
+     "2017": 0.1667,
+     "2023": 0.0
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.2
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.3,
+     "p": 0.244
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0161
+    },
+    "icc_within_period": 0.1015
+   },
+   "e5_large": {
+    "album_medians": {
+     "1998": 0.0,
+     "2000": 0.3333,
+     "2002": 0.2679,
+     "2005": 0.0,
+     "2007": 0.2,
+     "2013": 0.0,
+     "2017": 0.2222,
+     "2023": 0.0
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.2
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.2664,
+     "p": 0.2589
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0786
+    },
+    "icc_within_period": 0.0701
+   },
+   "e5_small": {
+    "album_medians": {
+     "1998": 0.1,
+     "2000": 0.3333,
+     "2002": 0.225,
+     "2005": 0.0,
+     "2007": 0.125,
+     "2013": 0.0,
+     "2017": 0.1667,
+     "2023": 0.1429
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.2
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.1198,
+     "p": 0.3896
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.3643
+    },
+    "icc_within_period": 0.0163
+   },
+   "minilm": {
+    "album_medians": {
+     "1998": 0.2916,
+     "2000": 0.3333,
+     "2002": 0.2857,
+     "2005": 0.0,
+     "2007": 0.2,
+     "2013": 0.0,
+     "2017": 0.2,
+     "2023": 0.1215
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.6747,
+     "p": 0.0386
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0786
+    },
+    "icc_within_period": -0.0166
+   },
+   "tfidf": {
+    "album_medians": {
+     "1998": 0.25,
+     "2000": 0.3333,
+     "2002": 0.225,
+     "2005": 0.1834,
+     "2007": 0.125,
+     "2013": 0.0,
+     "2017": 0.2,
+     "2023": 0.05
+    },
+    "three_early_against_three_late": {
+     "splits": 20,
+     "lowest_possible_p": 0.05,
+     "p": 0.1
+    },
+    "trend_over_eight_albums": {
+     "orders": 40320,
+     "spearman": -0.7857,
+     "p": 0.014
+    },
+    "period_labels_over_eight_albums": {
+     "assignments": 560,
+     "p": 0.0036
+    },
+    "icc_within_period": -0.0238
+   }
+  }
+ },
+ "without_repeated_lines": {
+  "rise": "Late minus early novelty in a linear model with stanza count held fixed, songs of 1998-2002 and 2013-2023. HC3 two-sided p.",
+  "repetition_held_fixed": {
+   "small": {
+    "log_stanza_count": {
+     "rise": 0.0824,
+     "p": 0.0,
+     "rise_with_repetition_held_fixed": 0.0412,
+     "p_with_repetition": 0.0266,
+     "share_left": 0.5
+    },
+    "thirds_of_stanza_count": {
+     "rise": 0.0554,
+     "p": 0.001,
+     "rise_with_repetition_held_fixed": 0.0218,
+     "p_with_repetition": 0.2212,
+     "share_left": 0.39,
+     "permutation_p_one_sided_all_songs": 0.0813
+    }
+   },
+   "large": {
+    "log_stanza_count": {
+     "rise": 0.0806,
+     "p": 0.0,
+     "rise_with_repetition_held_fixed": 0.0399,
+     "p_with_repetition": 0.0405,
+     "share_left": 0.5
+    },
+    "thirds_of_stanza_count": {
+     "rise": 0.0539,
+     "p": 0.0027,
+     "rise_with_repetition_held_fixed": 0.02,
+     "p_with_repetition": 0.2891,
+     "share_left": 0.37,
+     "permutation_p_one_sided_all_songs": 0.1021
+    }
+   },
+   "e5_large": {
+    "log_stanza_count": {
+     "rise": 0.0796,
+     "p": 0.0,
+     "rise_with_repetition_held_fixed": 0.0474,
+     "p_with_repetition": 0.0104,
+     "share_left": 0.6
+    },
+    "thirds_of_stanza_count": {
+     "rise": 0.0537,
+     "p": 0.0009,
+     "rise_with_repetition_held_fixed": 0.0285,
+     "p_with_repetition": 0.1288,
+     "share_left": 0.53,
+     "permutation_p_one_sided_all_songs": 0.0435
+    }
+   },
+   "e5_small": {
+    "log_stanza_count": {
+     "rise": 0.0821,
+     "p": 0.0,
+     "rise_with_repetition_held_fixed": 0.0342,
+     "p_with_repetition": 0.0672,
+     "share_left": 0.42
+    },
+    "thirds_of_stanza_count": {
+     "rise": 0.0553,
+     "p": 0.0021,
+     "rise_with_repetition_held_fixed": 0.0162,
+     "p_with_repetition": 0.3806,
+     "share_left": 0.29,
+     "permutation_p_one_sided_all_songs": 0.1105
+    }
+   },
+   "minilm": {
+    "log_stanza_count": {
+     "rise": 0.0838,
+     "p": 0.0,
+     "rise_with_repetition_held_fixed": 0.0463,
+     "p_with_repetition": 0.0235,
+     "share_left": 0.55
+    },
+    "thirds_of_stanza_count": {
+     "rise": 0.0555,
+     "p": 0.0019,
+     "rise_with_repetition_held_fixed": 0.0262,
+     "p_with_repetition": 0.1609,
+     "share_left": 0.47,
+     "permutation_p_one_sided_all_songs": 0.0954
+    }
+   },
+   "tfidf": {
+    "log_stanza_count": {
+     "rise": 0.0954,
+     "p": 0.0,
+     "rise_with_repetition_held_fixed": 0.0306,
+     "p_with_repetition": 0.053,
+     "share_left": 0.32
+    },
+    "thirds_of_stanza_count": {
+     "rise": 0.0722,
+     "p": 0.0004,
+     "rise_with_repetition_held_fixed": 0.0171,
+     "p_with_repetition": 0.2777,
+     "share_left": 0.24,
+     "permutation_p_one_sided_all_songs": 0.0701
+    }
+   }
+  },
+  "repeated_lines_removed": {
+   "definition": "Every line identical to an earlier one is dropped, the lyric is cut again every six lines and embedded again; log stanza count held fixed. OpenAI's two models were not re-run.",
+   "e5_large": {
+    "rise": 0.0796,
+    "p": 0.0,
+    "songs": 63,
+    "rise_after_removing_repeated_lines": 0.024,
+    "p_after": 0.1092,
+    "songs_after": 62,
+    "share_left": 0.3
+   },
+   "e5_small": {
+    "rise": 0.0821,
+    "p": 0.0,
+    "songs": 63,
+    "rise_after_removing_repeated_lines": 0.0234,
+    "p_after": 0.0776,
+    "songs_after": 62,
+    "share_left": 0.28
+   },
+   "minilm": {
+    "rise": 0.0838,
+    "p": 0.0,
+    "songs": 63,
+    "rise_after_removing_repeated_lines": 0.0011,
+    "p_after": 0.9442,
+    "songs_after": 62,
+    "share_left": 0.01
+   },
+   "tfidf": {
+    "rise": 0.0954,
+    "p": 0.0,
+    "songs": 63,
+    "rise_after_removing_repeated_lines": 0.0041,
+    "p_after": 0.7192,
+    "songs_after": 62,
+    "share_left": 0.04
+   }
+  }
+ },
+ "song_axes": {
+  "axes_written_after_reading": "The reading of 'Fortress' was published on 3 November 2026 (commit 914b40d4). The axes entered the repository on 29 December, together with their results (commit 31232ff5), so the history cannot show which came first.",
+  "p_values": "One-sided for the expected turns, two-sided for the controls. The published file drew 2,000 random orders.",
+  "songs": {
+   "Fortress": {
+    "e5_large": {
+     "stanzas": 9,
+     "rho": 0.6167,
+     "p_one_sided": 0.04286,
+     "p_two_sided": 0.08573,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.1029
+    },
+    "e5_small": {
+     "stanzas": 9,
+     "rho": 0.6667,
+     "p_one_sided": 0.02944,
+     "p_two_sided": 0.05889,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.1029
+    },
+    "minilm": {
+     "stanzas": 9,
+     "rho": 0.4667,
+     "p_one_sided": 0.10626,
+     "p_two_sided": 0.21252,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.2125
+    },
+    "bge_m3": {
+     "stanzas": 9,
+     "rho": 0.8333,
+     "p_one_sided": 0.00413,
+     "p_two_sided": 0.00827,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.0496
+    }
+   },
+   "I Sat by the Ocean": {
+    "e5_large": {
+     "stanzas": 5,
+     "rho": 0.3,
+     "p_one_sided": 0.34167,
+     "p_two_sided": 0.68333,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.4556
+    },
+    "e5_small": {
+     "stanzas": 5,
+     "rho": -0.4,
+     "p_one_sided": 0.775,
+     "p_two_sided": 0.51667,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.775
+    },
+    "minilm": {
+     "stanzas": 5,
+     "rho": -0.1,
+     "p_one_sided": 0.60833,
+     "p_two_sided": 0.95,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.6636
+    },
+    "bge_m3": {
+     "stanzas": 5,
+     "rho": 0.1,
+     "p_one_sided": 0.475,
+     "p_two_sided": 0.95,
+     "every_order": true,
+     "q_over_12_turn_tests": 0.57
+    }
+   },
+   "Un-Reborn Again": {
+    "e5_large": {
+     "stanzas": 12,
+     "rho": 0.3147,
+     "p_one_sided": 0.15991,
+     "p_two_sided": 0.31967,
+     "every_order": false,
+     "q_over_12_turn_tests": 0.2741
+    },
+    "e5_small": {
+     "stanzas": 12,
+     "rho": 0.5455,
+     "p_one_sided": 0.03562,
+     "p_two_sided": 0.07095,
+     "every_order": false,
+     "q_over_12_turn_tests": 0.1029
+    },
+    "minilm": {
+     "stanzas": 12,
+     "rho": 0.5594,
+     "p_one_sided": 0.03163,
+     "p_two_sided": 0.06303,
+     "every_order": false,
+     "q_over_12_turn_tests": 0.1029
+    },
+    "bge_m3": {
+     "stanzas": 12,
+     "rho": 0.2797,
+     "p_one_sided": 0.18962,
+     "p_two_sided": 0.3791,
+     "every_order": false,
+     "q_over_12_turn_tests": 0.2844
+    }
+   },
+   "Feel Good Hit of the Summer": {
+    "e5_large": {
+     "stanzas": 4,
+     "rho": 0.4,
+     "p_one_sided": 0.375,
+     "p_two_sided": 0.75,
+     "every_order": true
+    },
+    "e5_small": {
+     "stanzas": 4,
+     "rho": -0.4,
+     "p_one_sided": 0.79167,
+     "p_two_sided": 0.75,
+     "every_order": true
+    },
+    "minilm": {
+     "stanzas": 4,
+     "rho": 0.4,
+     "p_one_sided": 0.375,
+     "p_two_sided": 0.75,
+     "every_order": true
+    },
+    "bge_m3": {
+     "stanzas": 4,
+     "rho": -0.4,
+     "p_one_sided": 0.79167,
+     "p_two_sided": 0.75,
+     "every_order": true
+    }
+   },
+   "Sick, Sick, Sick": {
+    "e5_large": {
+     "stanzas": 9,
+     "rho": -0.6,
+     "p_one_sided": 0.95714,
+     "p_two_sided": 0.0968,
+     "every_order": true
+    },
+    "e5_small": {
+     "stanzas": 9,
+     "rho": -0.25,
+     "p_one_sided": 0.75333,
+     "p_two_sided": 0.52063,
+     "every_order": true
+    },
+    "minilm": {
+     "stanzas": 9,
+     "rho": -0.1,
+     "p_one_sided": 0.61219,
+     "p_two_sided": 0.80998,
+     "every_order": true
+    },
+    "bge_m3": {
+     "stanzas": 9,
+     "rho": -0.0167,
+     "p_one_sided": 0.5258,
+     "p_two_sided": 0.98157,
+     "every_order": true
+    }
+   },
+   "Villains of Circumstance": {
+    "e5_large": {
+     "stanzas": 6,
+     "rho": 0.2571,
+     "p_one_sided": 0.32917,
+     "p_two_sided": 0.65833,
+     "every_order": true
+    },
+    "e5_small": {
+     "stanzas": 6,
+     "rho": 0.3143,
+     "p_one_sided": 0.28194,
+     "p_two_sided": 0.56389,
+     "every_order": true
+    },
+    "minilm": {
+     "stanzas": 6,
+     "rho": -0.0286,
+     "p_one_sided": 0.54028,
+     "p_two_sided": 1.0,
+     "every_order": true
+    },
+    "bge_m3": {
+     "stanzas": 6,
+     "rho": 0.3714,
+     "p_one_sided": 0.24861,
+     "p_two_sided": 0.49722,
+     "every_order": true
+    }
+   }
+  },
+  "fortress_bge_m3_without_one_stanza": [
+   {
+    "stanza": 1,
+    "rho": 0.7619,
+    "p": 0.01838,
+    "q_if_only_this_test_changes": 0.1029,
+    "q_if_dropped_in_the_four_models": 0.1425
+   },
+   {
+    "stanza": 2,
+    "rho": 0.8095,
+    "p": 0.01089,
+    "q_if_only_this_test_changes": 0.1029,
+    "q_if_dropped_in_the_four_models": 0.1307
+   },
+   {
+    "stanza": 3,
+    "rho": 0.8571,
+    "p": 0.00536,
+    "q_if_only_this_test_changes": 0.0643,
+    "q_if_dropped_in_the_four_models": 0.0643
+   },
+   {
+    "stanza": 4,
+    "rho": 0.8571,
+    "p": 0.00536,
+    "q_if_only_this_test_changes": 0.0643,
+    "q_if_dropped_in_the_four_models": 0.0322
+   },
+   {
+    "stanza": 5,
+    "rho": 0.8095,
+    "p": 0.01089,
+    "q_if_only_this_test_changes": 0.1029,
+    "q_if_dropped_in_the_four_models": 0.1069
+   },
+   {
+    "stanza": 6,
+    "rho": 0.8095,
+    "p": 0.01089,
+    "q_if_only_this_test_changes": 0.1029,
+    "q_if_dropped_in_the_four_models": 0.0962
+   },
+   {
+    "stanza": 7,
+    "rho": 0.8571,
+    "p": 0.00536,
+    "q_if_only_this_test_changes": 0.0643,
+    "q_if_dropped_in_the_four_models": 0.0643
+   },
+   {
+    "stanza": 8,
+    "rho": 0.8571,
+    "p": 0.00536,
+    "q_if_only_this_test_changes": 0.0643,
+    "q_if_dropped_in_the_four_models": 0.0643
+   },
+   {
+    "stanza": 9,
+    "rho": 0.8095,
+    "p": 0.01089,
+    "q_if_only_this_test_changes": 0.1029,
+    "q_if_dropped_in_the_four_models": 0.1069
+   }
+  ],
+  "fortress_by_cut": {
+   "note": "The transcription has no blank lines in this lyric, so the two cuts by stanza do not apply. Each cut is corrected over its own twelve turn tests.",
+   "survives_correction": {
+    "e5_large": [],
+    "e5_small": [],
+    "minilm": [],
+    "bge_m3": [
+     "six_lines",
+     "3_lines",
+     "six_lines_start_1"
+    ]
+   },
+   "other_turns_that_survive": [],
+   "cuts": {
+    "six_lines": {
+     "e5_large": {
+      "stanzas": 9,
+      "rho": 0.6167,
+      "p_one_sided": 0.04286,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1029
+     },
+     "e5_small": {
+      "stanzas": 9,
+      "rho": 0.6667,
+      "p_one_sided": 0.02944,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1029
+     },
+     "minilm": {
+      "stanzas": 9,
+      "rho": 0.4667,
+      "p_one_sided": 0.10626,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2125
+     },
+     "bge_m3": {
+      "stanzas": 9,
+      "rho": 0.8333,
+      "p_one_sided": 0.00413,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.0496
+     }
+    },
+    "3_lines": {
+     "e5_large": {
+      "stanzas": 18,
+      "rho": 0.4881,
+      "p_one_sided": 0.02094,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.0779
+     },
+     "e5_small": {
+      "stanzas": 18,
+      "rho": 0.3333,
+      "p_one_sided": 0.08805,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.1896
+     },
+     "minilm": {
+      "stanzas": 18,
+      "rho": 0.3168,
+      "p_one_sided": 0.09992,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.1896
+     },
+     "bge_m3": {
+      "stanzas": 18,
+      "rho": 0.6636,
+      "p_one_sided": 0.0017,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.0204
+     }
+    },
+    "4_lines": {
+     "e5_large": {
+      "stanzas": 14,
+      "rho": 0.3425,
+      "p_one_sided": 0.1144,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.2288
+     },
+     "e5_small": {
+      "stanzas": 14,
+      "rho": 0.0729,
+      "p_one_sided": 0.40192,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.4823
+     },
+     "minilm": {
+      "stanzas": 14,
+      "rho": 0.4265,
+      "p_one_sided": 0.06443,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.1933
+     },
+     "bge_m3": {
+      "stanzas": 14,
+      "rho": 0.5591,
+      "p_one_sided": 0.01995,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.1164
+     }
+    },
+    "5_lines": {
+     "e5_large": {
+      "stanzas": 11,
+      "rho": 0.6,
+      "p_one_sided": 0.02792,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.1319
+     },
+     "e5_small": {
+      "stanzas": 11,
+      "rho": 0.5818,
+      "p_one_sided": 0.03297,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.1319
+     },
+     "minilm": {
+      "stanzas": 11,
+      "rho": 0.4455,
+      "p_one_sided": 0.08673,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.2082
+     },
+     "bge_m3": {
+      "stanzas": 11,
+      "rho": 0.7455,
+      "p_one_sided": 0.00554,
+      "every_order": false,
+      "q_over_12_turn_tests": 0.0665
+     }
+    },
+    "7_lines": {
+     "e5_large": {
+      "stanzas": 8,
+      "rho": 0.5,
+      "p_one_sided": 0.10809,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.3243
+     },
+     "e5_small": {
+      "stanzas": 8,
+      "rho": 0.7143,
+      "p_one_sided": 0.02879,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1727
+     },
+     "minilm": {
+      "stanzas": 8,
+      "rho": 0.5476,
+      "p_one_sided": 0.08549,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.3243
+     },
+     "bge_m3": {
+      "stanzas": 8,
+      "rho": 0.7619,
+      "p_one_sided": 0.01838,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1727
+     }
+    },
+    "8_lines": {
+     "e5_large": {
+      "stanzas": 7,
+      "rho": 0.5045,
+      "p_one_sided": 0.12738,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.3057
+     },
+     "e5_small": {
+      "stanzas": 7,
+      "rho": 0.7207,
+      "p_one_sided": 0.03849,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2309
+     },
+     "minilm": {
+      "stanzas": 7,
+      "rho": 0.3243,
+      "p_one_sided": 0.24087,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.4463
+     },
+     "bge_m3": {
+      "stanzas": 7,
+      "rho": 0.7928,
+      "p_one_sided": 0.01984,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2309
+     }
+    },
+    "10_lines": {
+     "e5_large": {
+      "stanzas": 6,
+      "rho": 0.8286,
+      "p_one_sided": 0.02917,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.175
+     },
+     "e5_small": {
+      "stanzas": 6,
+      "rho": 0.7143,
+      "p_one_sided": 0.06806,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2722
+     },
+     "minilm": {
+      "stanzas": 6,
+      "rho": 0.1429,
+      "p_one_sided": 0.40139,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.5352
+     },
+     "bge_m3": {
+      "stanzas": 6,
+      "rho": 0.8857,
+      "p_one_sided": 0.01667,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.175
+     }
+    },
+    "six_lines_start_1": {
+     "e5_large": {
+      "stanzas": 10,
+      "rho": 0.6242,
+      "p_one_sided": 0.03016,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1206
+     },
+     "e5_small": {
+      "stanzas": 10,
+      "rho": 0.5636,
+      "p_one_sided": 0.04814,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1444
+     },
+     "minilm": {
+      "stanzas": 10,
+      "rho": 0.6364,
+      "p_one_sided": 0.02722,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1206
+     },
+     "bge_m3": {
+      "stanzas": 10,
+      "rho": 0.8061,
+      "p_one_sided": 0.00361,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.0433
+     }
+    },
+    "six_lines_start_2": {
+     "e5_large": {
+      "stanzas": 10,
+      "rho": 0.6121,
+      "p_one_sided": 0.03337,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2002
+     },
+     "e5_small": {
+      "stanzas": 10,
+      "rho": 0.4061,
+      "p_one_sided": 0.12374,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.286
+     },
+     "minilm": {
+      "stanzas": 10,
+      "rho": 0.503,
+      "p_one_sided": 0.07201,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2185
+     },
+     "bge_m3": {
+      "stanzas": 10,
+      "rho": 0.7333,
+      "p_one_sided": 0.01012,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1214
+     }
+    },
+    "six_lines_start_3": {
+     "e5_large": {
+      "stanzas": 10,
+      "rho": 0.4909,
+      "p_one_sided": 0.07741,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2276
+     },
+     "e5_small": {
+      "stanzas": 10,
+      "rho": 0.4545,
+      "p_one_sided": 0.09562,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2276
+     },
+     "minilm": {
+      "stanzas": 10,
+      "rho": 0.4909,
+      "p_one_sided": 0.07741,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2276
+     },
+     "bge_m3": {
+      "stanzas": 10,
+      "rho": 0.7455,
+      "p_one_sided": 0.0087,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1044
+     }
+    },
+    "six_lines_start_4": {
+     "e5_large": {
+      "stanzas": 10,
+      "rho": 0.503,
+      "p_one_sided": 0.07201,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.216
+     },
+     "e5_small": {
+      "stanzas": 10,
+      "rho": 0.0667,
+      "p_one_sided": 0.43257,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.57
+     },
+     "minilm": {
+      "stanzas": 10,
+      "rho": 0.3576,
+      "p_one_sided": 0.15645,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2836
+     },
+     "bge_m3": {
+      "stanzas": 10,
+      "rho": 0.6242,
+      "p_one_sided": 0.03016,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.216
+     }
+    },
+    "six_lines_start_5": {
+     "e5_large": {
+      "stanzas": 10,
+      "rho": 0.6606,
+      "p_one_sided": 0.0219,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.1314
+     },
+     "e5_small": {
+      "stanzas": 10,
+      "rho": 0.2848,
+      "p_one_sided": 0.21354,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.3225
+     },
+     "minilm": {
+      "stanzas": 10,
+      "rho": 0.5152,
+      "p_one_sided": 0.0667,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.2668
+     },
+     "bge_m3": {
+      "stanzas": 10,
+      "rho": 0.7697,
+      "p_one_sided": 0.00628,
+      "every_order": true,
+      "q_over_12_turn_tests": 0.0754
+     }
+    }
+   }
+  },
+  "controls": {
+   "Feel Good Hit of the Summer": {
+    "stanzas": 4,
+    "lowest_possible_two_sided_p": 0.083333,
+    "could_reach_0_05": false
+   },
+   "Sick, Sick, Sick": {
+    "stanzas": 9,
+    "lowest_possible_two_sided_p": 6e-06,
+    "could_reach_0_05": true
+   },
+   "Villains of Circumstance": {
+    "stanzas": 6,
+    "lowest_possible_two_sided_p": 0.002778,
+    "could_reach_0_05": true
+   }
+  }
+ },
+ "catalogue_axes": {
+  "expected": "Lyrics with an arc further along the axis than the rest.",
+  "axes": {
+   "static_to_negotiation": {
+    "e5_large": {
+     "median_percentile_with_arc": 0.5666,
+     "median_percentile_without": 0.7,
+     "p_two_sided": 0.2206,
+     "q_over_24_tests": 0.6617
+    },
+    "e5_small": {
+     "median_percentile_with_arc": 0.7291,
+     "median_percentile_without": 0.8063,
+     "p_two_sided": 0.4186,
+     "q_over_24_tests": 0.7726
+    },
+    "minilm": {
+     "median_percentile_with_arc": 0.3695,
+     "median_percentile_without": 0.6555,
+     "p_two_sided": 0.0335,
+     "q_over_24_tests": 0.2758
+    },
+    "bge_m3": {
+     "median_percentile_with_arc": 0.4924,
+     "median_percentile_without": 0.6667,
+     "p_two_sided": 0.3065,
+     "q_over_24_tests": 0.7355
+    }
+   },
+   "appearance_to_trust": {
+    "e5_large": {
+     "median_percentile_with_arc": 0.6935,
+     "median_percentile_without": 0.7,
+     "p_two_sided": 0.6522,
+     "q_over_24_tests": 0.9208
+    },
+    "e5_small": {
+     "median_percentile_with_arc": 0.746,
+     "median_percentile_without": 0.7083,
+     "p_two_sided": 0.8806,
+     "q_over_24_tests": 0.9309
+    },
+    "minilm": {
+     "median_percentile_with_arc": 0.493,
+     "median_percentile_without": 0.5833,
+     "p_two_sided": 0.8038,
+     "q_over_24_tests": 0.9272
+    },
+    "bge_m3": {
+     "median_percentile_with_arc": 0.6122,
+     "median_percentile_without": 0.7,
+     "p_two_sided": 0.9309,
+     "q_over_24_tests": 0.9309
+    }
+   },
+   "endurance_to_release": {
+    "e5_large": {
+     "median_percentile_with_arc": 0.2674,
+     "median_percentile_without": 0.4895,
+     "p_two_sided": 0.0345,
+     "q_over_24_tests": 0.2758
+    },
+    "e5_small": {
+     "median_percentile_with_arc": 0.3334,
+     "median_percentile_without": 0.5,
+     "p_two_sided": 0.1534,
+     "q_over_24_tests": 0.6136
+    },
+    "minilm": {
+     "median_percentile_with_arc": 0.2091,
+     "median_percentile_without": 0.5,
+     "p_two_sided": 0.0015,
+     "q_over_24_tests": 0.0356
+    },
+    "bge_m3": {
+     "median_percentile_with_arc": 0.2109,
+     "median_percentile_without": 0.4167,
+     "p_two_sided": 0.1243,
+     "q_over_24_tests": 0.5967
+    }
+   }
+  }
+ },
+ "sentence_test": {
+  "auditor": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "protocol": "protocol.json makes the pairs with all four comparisons confirmed the primary set, and all 840 comparisons the sensitivity check.",
+  "confirmed_by_type": {
+   "agent_patient": 27,
+   "asymmetric_social": 12,
+   "causal_chain": 0,
+   "dative_transfer": 12,
+   "if_then_converse": 4,
+   "only_if_converse": 1,
+   "temporal_before_after": 14
+  },
+  "why_the_rest_failed": {
+   "roles": {
+    "pairs": 70,
+    "pairs_confirmed": 51,
+    "pairs_rejected": 19,
+    "comparisons_rejected": 48,
+    "wrong_sentence_taken_as_equivalent": {
+     "comparisons": 9,
+     "pairs": 6
+    },
+    "own_paraphrase_not_accepted": {
+     "comparisons": 39,
+     "pairs": 13
+    }
+   },
+   "order": {
+    "pairs": 70,
+    "pairs_confirmed": 14,
+    "pairs_rejected": 56,
+    "comparisons_rejected": 142,
+    "wrong_sentence_taken_as_equivalent": {
+     "comparisons": 40,
+     "pairs": 24
+    },
+    "own_paraphrase_not_accepted": {
+     "comparisons": 107,
+     "pairs": 40
+    }
+   },
+   "condition": {
+    "pairs": 70,
+    "pairs_confirmed": 5,
+    "pairs_rejected": 65,
+    "comparisons_rejected": 197,
+    "wrong_sentence_taken_as_equivalent": {
+     "comparisons": 129,
+     "pairs": 47
+    },
+    "own_paraphrase_not_accepted": {
+     "comparisons": 72,
+     "pairs": 24
+    }
+   }
+  },
+  "what_the_audit_selects_for": "The auditor reads both sentences together, as a reranker does, so the pairs it confirms may be the easier ones for a reranker. The same comparison on the pairs it rejected does not have that problem.",
+  "bge_reranker_minus_bge_m3": {
+   "confirmed_70": {
+    "bge_m3": {
+     "overall": {
+      "pairs": 70,
+      "accuracy": 0.6107,
+      "ci95": [
+       0.5643,
+       0.6571
+      ]
+     },
+     "roles": {
+      "pairs": 51,
+      "accuracy": 0.6422,
+      "ci95": [
+       0.5931,
+       0.6912
+      ]
+     },
+     "order": {
+      "pairs": 14,
+      "accuracy": 0.4286,
+      "ci95": [
+       0.375,
+       0.4821
+      ]
+     },
+     "condition": {
+      "pairs": 5,
+      "accuracy": 0.8,
+      "ci95": [
+       0.6,
+       1.0
+      ]
+     }
+    },
+    "bge_reranker_v2_m3": {
+     "overall": {
+      "pairs": 70,
+      "accuracy": 0.9321,
+      "ci95": [
+       0.9,
+       0.9607
+      ]
+     },
+     "roles": {
+      "pairs": 51,
+      "accuracy": 0.9265,
+      "ci95": [
+       0.8873,
+       0.9608
+      ]
+     },
+     "order": {
+      "pairs": 14,
+      "accuracy": 0.9286,
+      "ci95": [
+       0.875,
+       0.9821
+      ]
+     },
+     "condition": {
+      "pairs": 5,
+      "accuracy": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "paired": {
+     "diff": 0.3214,
+     "ci95": [
+      0.2714,
+      0.3714
+     ],
+     "p_2s_perm": 0.0001,
+     "n_items": 70
+    }
+   },
+   "rejected_140": {
+    "bge_m3": {
+     "overall": {
+      "pairs": 140,
+      "accuracy": 0.6089,
+      "ci95": [
+       0.5732,
+       0.6446
+      ]
+     },
+     "roles": {
+      "pairs": 19,
+      "accuracy": 0.5526,
+      "ci95": [
+       0.5,
+       0.6184
+      ]
+     },
+     "order": {
+      "pairs": 56,
+      "accuracy": 0.5357,
+      "ci95": [
+       0.4955,
+       0.5759
+      ]
+     },
+     "condition": {
+      "pairs": 65,
+      "accuracy": 0.6885,
+      "ci95": [
+       0.6269,
+       0.75
+      ]
+     }
+    },
+    "bge_reranker_v2_m3": {
+     "overall": {
+      "pairs": 140,
+      "accuracy": 0.7732,
+      "ci95": [
+       0.7411,
+       0.8054
+      ]
+     },
+     "roles": {
+      "pairs": 19,
+      "accuracy": 0.8553,
+      "ci95": [
+       0.7632,
+       0.9342
+      ]
+     },
+     "order": {
+      "pairs": 56,
+      "accuracy": 0.7188,
+      "ci95": [
+       0.6786,
+       0.7634
+      ]
+     },
+     "condition": {
+      "pairs": 65,
+      "accuracy": 0.7962,
+      "ci95": [
+       0.7423,
+       0.85
+      ]
+     }
+    },
+    "paired": {
+     "diff": 0.1643,
+     "ci95": [
+      0.125,
+      0.2036
+     ],
+     "p_2s_perm": 0.0001,
+     "n_items": 140
+    }
+   },
+   "all_210": {
+    "bge_m3": {
+     "overall": {
+      "pairs": 210,
+      "accuracy": 0.6095,
+      "ci95": [
+       0.5821,
+       0.6393
+      ]
+     },
+     "roles": {
+      "pairs": 70,
+      "accuracy": 0.6179,
+      "ci95": [
+       0.5786,
+       0.6607
+      ]
+     },
+     "order": {
+      "pairs": 70,
+      "accuracy": 0.5143,
+      "ci95": [
+       0.4786,
+       0.55
+      ]
+     },
+     "condition": {
+      "pairs": 70,
+      "accuracy": 0.6964,
+      "ci95": [
+       0.6393,
+       0.7571
+      ]
+     }
+    },
+    "bge_reranker_v2_m3": {
+     "overall": {
+      "pairs": 210,
+      "accuracy": 0.8262,
+      "ci95": [
+       0.7988,
+       0.8524
+      ]
+     },
+     "roles": {
+      "pairs": 70,
+      "accuracy": 0.9071,
+      "ci95": [
+       0.8679,
+       0.9429
+      ]
+     },
+     "order": {
+      "pairs": 70,
+      "accuracy": 0.7607,
+      "ci95": [
+       0.7214,
+       0.8
+      ]
+     },
+     "condition": {
+      "pairs": 70,
+      "accuracy": 0.8107,
+      "ci95": [
+       0.7607,
+       0.8571
+      ]
+     }
+    },
+    "paired": {
+     "diff": 0.2167,
+     "ci95": [
+      0.1833,
+      0.25
+     ],
+     "p_2s_perm": 0.0001,
+     "n_items": 210
+    }
+   }
+  }
+ },
+ "e5_large_instruction": {
+  "written_for_this_test": {
+   "instruction": "Instruct: Given a query, retrieve the passage that expresses the exact same relation.\nQuery: ",
+   "confirmed_70": {
+    "overall": {
+     "pairs": 70,
+     "accuracy": 0.7321,
+     "ci95": [
+      0.6786,
+      0.7857
+     ]
+    },
+    "roles": {
+     "pairs": 51,
+     "accuracy": 0.8039,
+     "ci95": [
+      0.7598,
+      0.848
+     ]
+    },
+    "order": {
+     "pairs": 14,
+     "accuracy": 0.4107,
+     "ci95": [
+      0.3214,
+      0.4821
+     ]
+    },
+    "condition": {
+     "pairs": 5,
+     "accuracy": 0.9,
+     "ci95": [
+      0.8,
+      1.0
+     ]
+    }
+   },
+   "all_210": {
+    "overall": {
+     "pairs": 210,
+     "accuracy": 0.6714,
+     "ci95": [
+      0.6417,
+      0.7012
+     ]
+    },
+    "roles": {
+     "pairs": 70,
+     "accuracy": 0.7679,
+     "ci95": [
+      0.725,
+      0.8107
+     ]
+    },
+    "order": {
+     "pairs": 70,
+     "accuracy": 0.525,
+     "ci95": [
+      0.4893,
+      0.5607
+     ]
+    },
+    "condition": {
+     "pairs": 70,
+     "accuracy": 0.7214,
+     "ci95": [
+      0.6679,
+      0.775
+     ]
+    }
+   }
+  },
+  "authors_web_search": {
+   "instruction": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+   "confirmed_70": {
+    "overall": {
+     "pairs": 70,
+     "accuracy": 0.7036,
+     "ci95": [
+      0.6536,
+      0.7536
+     ]
+    },
+    "roles": {
+     "pairs": 51,
+     "accuracy": 0.7451,
+     "ci95": [
+      0.6961,
+      0.7941
+     ]
+    },
+    "order": {
+     "pairs": 14,
+     "accuracy": 0.4643,
+     "ci95": [
+      0.3929,
+      0.5357
+     ]
+    },
+    "condition": {
+     "pairs": 5,
+     "accuracy": 0.95,
+     "ci95": [
+      0.85,
+      1.0
+     ]
+    }
+   },
+   "all_210": {
+    "overall": {
+     "pairs": 210,
+     "accuracy": 0.6607,
+     "ci95": [
+      0.6333,
+      0.6893
+     ]
+    },
+    "roles": {
+     "pairs": 70,
+     "accuracy": 0.7,
+     "ci95": [
+      0.6571,
+      0.7429
+     ]
+    },
+    "order": {
+     "pairs": 70,
+     "accuracy": 0.5357,
+     "ci95": [
+      0.5036,
+      0.5679
+     ]
+    },
+    "condition": {
+     "pairs": 70,
+     "accuracy": 0.7464,
+     "ci95": [
+      0.6929,
+      0.8036
+     ]
+    }
+   },
+   "written_for_this_test_minus_this_one": {
+    "confirmed_70": {
+     "diff": 0.0286,
+     "ci95": [
+      -0.0107,
+      0.0714
+     ],
+     "p_2s_perm": 0.222878,
+     "n_items": 70
+    },
+    "all_210": {
+     "diff": 0.0107,
+     "ci95": [
+      -0.0119,
+      0.0333
+     ],
+     "p_2s_perm": 0.405159,
+     "n_items": 210
+    }
+   }
+  },
+  "authors_similar_text": {
+   "instruction": "Instruct: Retrieve semantically similar text.\nQuery: ",
+   "confirmed_70": {
+    "overall": {
+     "pairs": 70,
+     "accuracy": 0.7321,
+     "ci95": [
+      0.675,
+      0.7893
+     ]
+    },
+    "roles": {
+     "pairs": 51,
+     "accuracy": 0.8088,
+     "ci95": [
+      0.7549,
+      0.8578
+     ]
+    },
+    "order": {
+     "pairs": 14,
+     "accuracy": 0.4107,
+     "ci95": [
+      0.3214,
+      0.4821
+     ]
+    },
+    "condition": {
+     "pairs": 5,
+     "accuracy": 0.85,
+     "ci95": [
+      0.65,
+      1.0
+     ]
+    }
+   },
+   "all_210": {
+    "overall": {
+     "pairs": 210,
+     "accuracy": 0.6702,
+     "ci95": [
+      0.6381,
+      0.7012
+     ]
+    },
+    "roles": {
+     "pairs": 70,
+     "accuracy": 0.7857,
+     "ci95": [
+      0.7357,
+      0.8321
+     ]
+    },
+    "order": {
+     "pairs": 70,
+     "accuracy": 0.5214,
+     "ci95": [
+      0.4893,
+      0.5536
+     ]
+    },
+    "condition": {
+     "pairs": 70,
+     "accuracy": 0.7036,
+     "ci95": [
+      0.6429,
+      0.7643
+     ]
+    }
+   },
+   "written_for_this_test_minus_this_one": {
+    "confirmed_70": {
+     "diff": 0.0,
+     "ci95": [
+      -0.0357,
+      0.0357
+     ],
+     "p_2s_perm": 1.0,
+     "n_items": 70
+    },
+    "all_210": {
+     "diff": 0.0012,
+     "ci95": [
+      -0.0202,
+      0.0238
+     ],
+     "p_2s_perm": 1.0,
+     "n_items": 210
+    }
+   }
+  },
+  "none": {
+   "instruction": "",
+   "confirmed_70": {
+    "overall": {
+     "pairs": 70,
+     "accuracy": 0.7357,
+     "ci95": [
+      0.6821,
+      0.7857
+     ]
+    },
+    "roles": {
+     "pairs": 51,
+     "accuracy": 0.7843,
+     "ci95": [
+      0.7304,
+      0.8382
+     ]
+    },
+    "order": {
+     "pairs": 14,
+     "accuracy": 0.4821,
+     "ci95": [
+      0.4107,
+      0.5536
+     ]
+    },
+    "condition": {
+     "pairs": 5,
+     "accuracy": 0.95,
+     "ci95": [
+      0.85,
+      1.0
+     ]
+    }
+   },
+   "all_210": {
+    "overall": {
+     "pairs": 210,
+     "accuracy": 0.6881,
+     "ci95": [
+      0.6583,
+      0.7167
+     ]
+    },
+    "roles": {
+     "pairs": 70,
+     "accuracy": 0.7571,
+     "ci95": [
+      0.7107,
+      0.8
+     ]
+    },
+    "order": {
+     "pairs": 70,
+     "accuracy": 0.5571,
+     "ci95": [
+      0.525,
+      0.5929
+     ]
+    },
+    "condition": {
+     "pairs": 70,
+     "accuracy": 0.75,
+     "ci95": [
+      0.6964,
+      0.8071
+     ]
+    }
+   },
+   "written_for_this_test_minus_this_one": {
+    "confirmed_70": {
+     "diff": -0.0036,
+     "ci95": [
+      -0.0429,
+      0.0357
+     ],
+     "p_2s_perm": 1.0,
+     "n_items": 70
+    },
+    "all_210": {
+     "diff": -0.0167,
+     "ci95": [
+      -0.0405,
+      0.0071
+     ],
+     "p_2s_perm": 0.193981,
+     "n_items": 210
+    }
+   }
+  }
+ },
+ "cosine_reference": {
+  "definition": "Reversed: lowest and highest cosine of three six-line passages with their own lines in reverse order. Reference: mean cosine between different stanzas of a song, median over the songs. Both with the same model settings.",
+  "e5_large_instruction_in_both": "Instruct: Represent the meaning, participant roles and event status of this text for semantic comparison.\nQuery: ",
+  "models": {
+   "small": {
+    "same_passage_with_its_lines_reversed": [
+     0.9576,
+     0.9662
+    ],
+    "two_different_stanzas_of_a_song": 0.5042
+   },
+   "large": {
+    "same_passage_with_its_lines_reversed": [
+     0.926,
+     0.9672
+    ],
+    "two_different_stanzas_of_a_song": 0.514
+   },
+   "e5_large": {
+    "same_passage_with_its_lines_reversed": [
+     0.9958,
+     0.9968
+    ],
+    "two_different_stanzas_of_a_song": 0.9236
+   }
+  }
+ },
+ "triplets": {
+  "right_out_of_12": {
+   "TF–IDF word 1–2": 3,
+   "text-embedding-3-small · 1024": 9,
+   "text-embedding-3-large · 1024": 7
+  },
+  "right_in_small_and_wrong_in_large": {
+   "modality_valve_cause": {
+    "margin_small": 0.0007,
+    "margin_large": -0.0154
+   },
+   "promise_reimbursement_pending": {
+    "margin_small": 0.0017,
+    "margin_large": -0.0148
+   }
+  },
+  "right_in_large_and_wrong_in_small": []
+ }
+}
