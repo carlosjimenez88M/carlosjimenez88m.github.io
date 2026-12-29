@@ -18,6 +18,14 @@ Esta publicación reúne interpretación y experimentos. Una lectura musical es 
 
 El [índice de experimentos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
+## 29 de diciembre de 2026: cotejo de las versiones en español y en inglés
+
+Se leyó cada par de páginas lado a lado, salvo la Parte 2 de la serie de MLOps, y las cifras dudosas se cotejaron con los datos guardados. No se repitió ningún experimento. Casi todos los cambios ponen de acuerdo una traducción con la otra. Estos corrigen algo que decían las dos versiones:
+
+- **Queens of the Stone Age.** El [artículo](/es/post/2026-11-03-qotsa-from-loop-to-arc/) se había revisado este mes sin dejar una entrada aquí. Su primera versión decía que ningún embedding probado detecta quién le hace qué a quién, en qué orden o bajo qué condición. La medida de deriva que sostenía parte de esa afirmación da el mismo puntaje a una canción y a su inversa, así que no podía probar dirección. Una prueba directa con 210 ítems sintéticos encontró una capacidad desigual, no ausente. Esta vez se corrigieron varias cifras con los archivos publicados: la cota de dos grupos de valores q es 0,025, y no 0,023 y 0,017; `e5-large` obtiene 0,864 en `if`/`then`, y no 0,871, que era solo la mitad de la prueba; y dos rangos de valores p y dos medianas estaban mal. Ningún resultado cambia de lado.
+- **Canciones sobre el miedo.** El [artículo](/es/post/2026-10-11-fear-songs-embeddings/) no decía que también cuenta un miedo que se nombra solo para negarlo. Pasa en cuatro de las 56 canciones, según las dos lecturas. Una de ellas, *Algo tú*, se describía como si el miedo se sintiera. También decía que una sola lectura ubica dentro de uno mismo la amenaza de *Hurt*. La ubican ahí las dos; lo que una de ellas duda es que haya miedo.
+- **Pipeline de MLOps.** La [Parte 3](/es/post/anatomia-pipeline-mlops-parte-3/) decía que el ganador de enero se quedó en un archivo y que el sweep tomaba el algoritmo de la configuración. Ese archivo no existió hasta febrero, y el sweep de enero siempre ajustaba un random forest.
+
 ## 29 de diciembre de 2026: revisión editorial de los posts
 
 Se reescribieron veinticinco artículos, en español y en inglés. No se repitió ningún experimento, y los resultados guardados son los mismos. Al cotejar los textos con los archivos de datos y con el código aparecieron afirmaciones equivocadas o que iban más lejos que la evidencia. Estas correcciones cambian la lectura de un resultado:

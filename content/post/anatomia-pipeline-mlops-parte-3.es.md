@@ -976,19 +976,24 @@ drifted columns: {'count': 1.0, 'share': 0.1}
 
 Es una columna de diez, la del cambio simulado. El HTML muestra el test usado, el score y las distribuciones de cada columna.
 
-Empieza a guardar los inputs del API desde el día 1. Es barato, y sin ellos no habrá nada que comparar. Las alertas pueden esperar a que cada intervalo tenga datos suficientes y a que la gente deje de probar el API con distritos inventados. Como regla general, actívalas cuando tengas varias semanas de tráfico real, cuando el MAPE en producción supere el del test set o cuando el modelo lleve meses sin reentrenar. Los fragmentos que siguen usan MLflow, que reemplazó a W&B en el proyecto después de la versión que describe este post. Escriben en el run donde el API registra sus predicciones (`api_run_id`), y `step` numera cada medición:
+Empieza a guardar los inputs del API desde el día 1. Es barato, y sin ellos no habrá nada que comparar. Las alertas pueden esperar a que cada intervalo tenga datos suficientes y a que la gente deje de probar el API con distritos inventados. Como regla general, actívalas cuando tengas varias semanas de tráfico real, cuando el MAPE en producción supere el del test set o cuando el modelo lleve meses sin reentrenar:
 
 ```python
-# Lo que agregarías a prediction_logger.py
-class PredictionLogger:
-    def log_drift(self, feature_name, psi_value, step, threshold=0.2):
-        if not self.enabled:
-            return
-        self._log({f"drift_{feature_name}": psi_value}, step)
-
-        # MLflow guarda la cifra, pero no avisa a nadie
+# W&B logger extension (lo que agregarías a wandb_logger.py)
+class WandBLogger:
+    def log_drift_alert(self, feature_name, psi_value, threshold=0.2):
         if psi_value >= threshold:
-            send_alert(f"DATA DRIFT: {feature_name}, PSI={psi_value:.3f}")
+            wandb.alert(
+                title=f"DATA DRIFT: {feature_name}",
+                text=f"PSI={psi_value:.3f} exceeds threshold {threshold}",
+                level=wandb.AlertLevel.WARN
+            )
+
+            # Log to metrics
+            wandb.log({
+                f"drift/{feature_name}": psi_value,
+                "drift/timestamp": datetime.now()
+            })
 ```
 
 Con un chequeo semanal sobre datos reales, un cambio que pase el umbral aparece esa misma semana. Sin él, te enteras por la queja de un cliente o cuando te pones a calcular el MAPE de las predicciones viejas.
@@ -1002,11 +1007,11 @@ El precio real suele llegar después que la predicción. Cuando llega, ya se pue
 errors = np.abs(y_true - y_pred) / y_true
 within_10pct = (errors < 0.10).mean()
 
-mlflow.log_metrics({
+wandb.log({
     "business/predictions_within_10pct": within_10pct,
     "business/predictions_within_20pct": (errors < 0.20).mean(),
     "business/mean_absolute_error_dollars": np.mean(np.abs(y_true - y_pred))
-}, step=step, run_id=api_run_id)
+})
 
 # Alert si la calidad cae
 if within_10pct < 0.30:  # este modelo logra 36.2% en el test set
@@ -1049,11 +1054,11 @@ Algunos fallos se pueden detectar antes de que lleguen los precios reales. Si la
 prediction_std = np.std(predictions)
 prediction_range = np.max(predictions) - np.min(predictions)
 
-mlflow.log_metrics({
+wandb.log({
     "prediction/std": prediction_std,
     "prediction/range": prediction_range,
     "prediction/median": np.median(predictions)
-}, step=step, run_id=api_run_id)
+})
 
 # Red flag: Si std es muy bajo
 if prediction_std < 10000:  # $10k
@@ -1066,11 +1071,11 @@ if prediction_std < 10000:  # $10k
 for feature in NUMERIC_FEATURES:
     feature_values = [pred[feature] for pred in prediction_batch]
 
-    mlflow.log_metrics({
+    wandb.log({
         f"input/{feature}/mean": np.mean(feature_values),
         f"input/{feature}/p95": np.percentile(feature_values, 95),
         f"input/{feature}/p05": np.percentile(feature_values, 5)
-    }, step=step, run_id=api_run_id)
+    })
 
     # Alert si hay outliers extremos
     if np.max(feature_values) > TRAINING_MAX[feature] * 2:
@@ -1083,19 +1088,19 @@ for feature in NUMERIC_FEATURES:
 
 response_times = [...]  # últimos 100 requests
 
-mlflow.log_metrics({
+wandb.log({
     "latency/p50": np.percentile(response_times, 50),
     "latency/p95": np.percentile(response_times, 95),
     "latency/p99": np.percentile(response_times, 99),
     "latency/max": np.max(response_times)
-}, step=step, run_id=api_run_id)
+})
 
 # Alert si p99 excede threshold
 if np.percentile(response_times, 99) > 200:  # 200ms
     alert("API latency p99 exceeds 200ms")
 ```
 
-Todo eso cabe en un dashboard de Grafana, con las métricas de MLflow como una de sus fuentes. Este es un diseño ilustrativo, no una captura: los espacios en blanco se llenan con datos de producción, y las referencias son las reales del test set.
+Todo eso cabe en un dashboard de W&B o Grafana. Este es un diseño ilustrativo, no una captura: los espacios en blanco se llenan con datos de producción, y las referencias son las reales del test set.
 
 ```
 ┌──────────────────────────────────────────────┐
