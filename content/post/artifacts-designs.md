@@ -8,33 +8,28 @@ tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
 ---
-## Artifacts and Pipelines in MLOps with MLflow Projects
 
-In MLOps, most of the work focuses on the **inference stage**, specifically the development of microservices. However, the broader picture goes beyond this—it includes aspects ranging from programming practices to resource utilization that need to be evaluated. This is where the role of a **Machine Learning DevOps Engineer** becomes crucial. In this post, I want to address this profile by approaching it from the perspective of designing a model.
+The script in this post trains a classifier on the Iris dataset and gets all 45 test flowers right. To repeat that exact run you need three numbers: how much of the data was held back for testing, which seed split it, and how many iterations the model was allowed. You also need to know which libraries it ran on. Where does all of that get written down?
 
-Typically, in Data Science, a pipeline is presented as follows:
+In MLOps, most of the work focuses on the inference stage, specifically the development of microservices. But a **Machine Learning DevOps Engineer** also looks after how the code is written and how resources get used. Here I want to look at that job from the design of a model, where each step promises something to the next one.
 
- 
+## An artifact is a contract between two steps
+
+In Data Science, a pipeline is usually drawn like this:
 
 ![ML pipeline from fetching and cleaning data through data checks, train/test split, training, testing, and model registry](/img/legacy/artifacts-pipeline.png)
 
-To make this process reproducible, we need to discuss **artifacts**, which are essentially "contracts" defined by code. For example, if we have an ETL process, the artifact might be a new database. Artifacts help us maintain an organized, modular, and sequential process within pipelines. Moreover, artifacts simplify experiments and model retraining by allowing us to define training rules for scenarios such as new data versions or significant data drift.
-
-Although this formalizes the programming practices that data scientists implement, it is, in fact, a good practice—similar to including unit tests for every function or class in our code.
+The rounded boxes do something, and the rectangles are what's left when they finish. Those leftovers are the **artifacts**, which are essentially contracts defined by code. In an ETL process, for example, the artifact might be a new database: the step that produces it commits to delivering it, and the step after that works from it. The second diagram gets closer, with components in yellow and artifacts in green:
 
 ![Components and the artifacts they produce: raw dataset, dataset v1, and clean dataset](/img/legacy/artifacts.png)
 
-The above diagram illustrates the flow of creating an artifact through contracts. Now, where do these contracts come from? This is where **MLflow**—specifically, `MLproject`—comes into play. An `MLproject` serves as a manifesto of promises made by code or components, based on predefined conditions. The advantage of using such a manifesto is that it ensures each artifact is **independent and reproducible**. Its basic structure includes:
+Between removing special characters and removing duplicates there's a dataset v1, with a name of its own. If you change how the characters get cleaned tomorrow, the second component still expects the same thing. Agreements like that keep the pipeline modular. They also make it easier to experiment and retrain, because you can decide ahead of time which training rules apply when a new version of the data arrives, or when there's significant data drift.
 
-- **name**: The name of the manifesto.
-- **conda_env**: The Conda environment that allows the installation of required packages or libraries for the component's contract.
-- **entry_points**: Defines the steps required to execute the pipeline.
+It's extra work, much like writing unit tests for every function or class in your code.
 
-So far, we’ve defined two components for developing an artifact: the `conda.yaml` and the `MLproject`. Now, let’s talk about the code itself, which brings us to **argparse** functions.
+## `parse_args()` seals the contract
 
----
-
-Previously, we worked with immutable code, often derived from notebooks or experimental scripts. However, as data versioning became more frequent, it became necessary to introduce flexibility in parameter management. This is where **argparse** gained importance. Let’s see an example using the Iris dataset:
+We used to work with immutable code, often pulled out of a notebook or an experimental script. Once the data started to have versions, the same script had to run on each of them, with different parameters and without being rewritten, and that's what **argparse** is for. This script, which you can save as `train_iris.py`, declares its parameters at the bottom:
 
 ```python
 #====================#
@@ -82,20 +77,11 @@ if __name__ == "__main__":
 
 ```
 
----
+Each `add_argument` is a clause. It gives the parameter's name, the type it accepts, and the value that applies if nobody says otherwise. The line `args = parser.parse_args()` seals the contract: that's when the values from the command line are read, and if one of them breaks the terms, say a word where a number should be, the script stops before any training happens. Once the contract is sealed, `main` works under the agreed conditions.
 
-### **Taxonomy of the Code**
-1. A `main` function is defined.
-2. This function accepts parameters that can be modified via the command line or, as we'll see below, from the `MLproject`.
-3. An **argument parser** (`parser`) is initialized to define the parameters and their conditions.
-4. The `args = parser.parse_args()` command seals these contracts.
-5. The function executes with the established conditions.
+## The manifesto tells MLflow what the script promises
 
----
-
-### **Manifesto for This Example**
-
-Save the code as `train_iris.py` and, in the same folder, create the `MLproject`:
+So far the contract lives inside the script. You can read its terms with `python train_iris.py --help`, but **MLflow** doesn't know them. The `MLproject` hands them over: it's a manifesto of promises made by code, in a file MLflow can read, and it goes in the same folder:
 
 ```yaml
 name: iris-classifier
@@ -122,9 +108,11 @@ entry_points:
       --max_iter {max_iter}
 ```
 
-The entry point is called `main` because that is the one `mlflow run .` looks for when you don't name another. And `>-` already joins the lines of the command into one, so they need no backslashes, only the same indentation.
+`name` is the name of the project, `conda_env` points to the environment the component needs, and `entry_points` defines what can be run and with which parameters. The entry point is called `main` because that's the one `mlflow run .` looks for when you don't name another. `command` is where the parameters are handed to the script, and `>-` already joins those lines into one, so they need no backslashes, only the same indentation.
 
-The third file is the `conda.yaml`:
+The clauses are the ones in the script, with the same defaults. Since they're written in two places, changing one means changing the other.
+
+The third file, `conda.yaml`, says which environment the promises hold in:
 
 ```yaml
 name: iris-classifier
@@ -138,19 +126,23 @@ dependencies:
       - mlflow
 ```
 
-This manifesto defines how the parameters are passed into the parsed code and their default values. To execute this component, you would run:
+There's an open clause here. The file asks for Python 3.12 but doesn't say which versions of `scikit-learn` and `mlflow`, so an environment created a year from now may come with different ones. That's fine for getting started. If you need to repeat a run exactly, save the full list of versions that got installed.
+
+## An accuracy of 1.00 only says the component ran
+
+With the three files in the folder, one command runs the component:
 
 ```bash
 mlflow run . -P test_size=0.3 -P max_iter=300
 ```
 
-MLflow creates the Conda environment the first time. If you already have the packages installed, add `--env-manager local` to use your current environment. The command it runs underneath is the same one you could type by hand:
+MLflow creates the Conda environment the first time. If you already have the packages installed, add `--env-manager local` to use your current environment. Underneath, it runs the same command you could type by hand:
 
 ```bash
 python train_iris.py --test_size 0.3 --random_seed 42 --max_iter 300
 ```
 
-And this is what the script prints:
+You didn't type the 42. That's the seed the manifesto promised. And this is what the script prints:
 
 ```
 Model Accuracy: 1.00
@@ -167,16 +159,13 @@ Classification Report:
 weighted avg       1.00      1.00      1.00        45
 ```
 
-With the default `test_size` of 0.2 the accuracy is also 1.00. Iris is a small and easy dataset (here the test set has 45 flowers), so read that figure as a sign that the component works, not as proof of a perfect model.
+With the default `test_size` of 0.2, the accuracy is also 1.00. Iris is a small, easy dataset and 45 flowers aren't many, so don't read a perfect model into that figure. The contract sets how the component is called and the conditions it runs under, and those were met. Whether the model is any good on other data is a separate question.
 
----
+## The next contract delivers a dataset
 
-### **Orchestration**
+The idea of a pipeline is that you don't run these commands by hand, one per step, and that a single `mlflow run .` is enough. For that, the process has to be orchestrated, and every step has to show up with its own contract.
 
-The idea of a pipeline is not to execute these commands manually. Instead, a single command (e.g., `mlflow run .`) should suffice. To achieve this, the process must be orchestrated. Let’s consider an example pipeline with a GitOps component (kept simple for now). Imagine downloading a dataset. We’ll have a folder containing three files: `MLproject`, `conda.yaml`, and `main.py`.
-
-#### **Main Script**
-The `main.py` file downloads and registers the dataset as an artifact.
+Imagine one that downloads a dataset. Its folder has three files again: `MLproject`, `conda.yaml`, and `main.py`, which downloads the data and registers it as an artifact:
 
 ```python
 #!/usr/bin/env python
@@ -245,7 +234,8 @@ if __name__ == "__main__":
     load_housing_data(parser.parse_args())
 ```
 
-#### **Manifesto**
+This is its manifesto:
+
 ```yaml
 name: download_data
 conda_env: conda.yaml
@@ -276,9 +266,7 @@ entry_points:
 
 The `conda.yaml` is like the previous one, with `pandas` instead of `scikit-learn` and `wandb` next to `mlflow` in the `pip` list.
 
----
-
-The parameters without a default value have to be passed when running it:
+This contract asks for more than the Iris one did. Only `artifact_type` has a default, so whoever runs it has to supply the URL, the name, and the description:
 
 ```bash
 mlflow run . \
@@ -287,11 +275,13 @@ mlflow run . \
   -P artifact_description="California housing, raw"
 ```
 
-With that, the dataset is downloaded and registered as the first artifact of the project. W&B needs an account to upload it; if you only want to test the component, put `WANDB_MODE=offline` before the command and the run stays on your computer. Among the messages from MLflow and W&B, the script prints:
+W&B needs an account to upload the artifact. If you only want to test the component, put `WANDB_MODE=offline` before the command and the run stays on your computer. Among the messages from MLflow and W&B, the script prints:
 
 ```
 INFO: Dataset loaded: 20640 rows, 10 columns
 INFO: Artifact logged: housing_raw
 ```
 
-To see how this grows into a complete pipeline, with several steps chained together, continue with [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/).
+That `housing_raw` is the first artifact of the project. Once it's uploaded to W&B, another step can ask for it by name.
+
+To try this on something of your own, take a step that already works, move its parameters into `argparse`, and write its manifesto. It costs two more files per component, plus the care of keeping them in agreement with the code. To see several steps chained into a complete pipeline, continue with [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/).

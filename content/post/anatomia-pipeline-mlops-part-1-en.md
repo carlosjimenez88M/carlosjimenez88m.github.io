@@ -11,90 +11,60 @@ series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-1-en/
 readerGuide:
-  summary: "Follow a model from data preparation through orchestration, tuning, and registration. This first part explains the project structure and the records needed to make a pipeline understandable and repeatable."
-  scope: "A technical walkthrough. Adapt the examples and validate dependencies, data contracts, and infrastructure for your own environment."
+  summary: "A seven-step pipeline remembers the order a notebook forgets, and each step writes down what it decided. Gradient boosting won the comparison, with a MAPE of 16.98%, and in January a random forest was registered, at 20.40%, without the sweep ever reading the winner. In February the orchestrator started reading it, and the next sweep reached 16.55%."
+  scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in the other two parts."
 ---
 
-> **Complete MLOps Series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: Deployment →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
+> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: Deployment →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
 
-## Why This Post Is Not Another Scikit-Learn Tutorial
+This pipeline compared five algorithms for predicting the median house value in a district, and gradient boosting won, with a mean absolute percentage error (MAPE) of 16.98%. The model that ended up in the registry, in January, is a random forest, and its error is 20.40%.
 
-Most MLOps posts teach you how to train a Random Forest in a notebook and tell you "now put it in production." This post assumes you already know how to train models. What you probably don't know is how to build a system where:
+We know this because both steps wrote down what they did. The winner of the comparison is sitting in a bucket with its date on it. The random forest is in a model registry, along with its hyperparameters and the ID of the search that chose them. What failed was the handoff: the winner was written down, and the next step didn't read it. In February it started to, and the next sweep got down to 16.55%.
 
-- A GitHub commit triggers the checks, and the complete 7-step pipeline launches from the same workflow
-- Every preprocessing decision is backed by quantifiable metrics
-- Models are versioned with rich metadata, not with filenames like `model_final_v3_REAL.pkl`
-- Deployment doesn't require SSH to a server to copy a pickle
-- Rollback from a defective version is a change in the registry, not 3 hours of panic debugging
+Most MLOps posts teach you to train a random forest in a notebook and then tell you "now put it in production." I'm assuming you already know how to train models. What I want to show you is the shape that work takes when someone else has to be able to repeat it, using the code of a real seven-step pipeline that goes from downloading the data to registering the model.
 
-This post dissects a real pipeline that implements all of that. It's not theory, it's code you can read and run. Based on Chapter 2 of "Hands-On Machine Learning" by Aurélien Géron, but with the infrastructure the book doesn't cover.
+It's based on chapter 2 of Aurélien Géron's *Hands-On Machine Learning*, a classic we should all read. The book concentrates on the model: imputing data, building features, comparing algorithms, evaluating them. I'm after the system around it. This part uses Google Cloud Storage (GCS) to hold the data, Weights & Biases (W&B) to follow the experiments, and MLflow to register the model; FastAPI, Docker, and GitHub Actions come in the next two. All the code is in [the repository](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end). I describe it as it was in February 2026 (commit `22f75b5`); several of the code blocks are from January, and I say so where the difference matters.
 
-**Complete repository:** [github](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
+## What's in each part
 
----
+In this one:
 
-## Table of Contents
+- [Being organized matters more than being smart](#philosophy)
+- [Every step lives in its own folder](#structure)
+- [The order is written down in `main.py`](#orchestration)
+- [Step 02: how to fill in missing data](#step-02)
+- [Step 03: how many clusters the model needs](#step-03)
+- [Step 06: which model won, and which one was registered](#step-06)
+- [Step 07: what a model registry can answer](#step-07)
 
-1. [The Philosophy: Why Being Organized Is More Important Than Being Smart](#philosophy)
-2. [Project Structure: Architecture That Scales](#structure)
-3. [Orchestration with Hydra + MLflow](#orchestration)
-4. [Step 02: Automated Imputation - Data-Backed Decisions](#step-02)
-5. [Step 03: Feature Engineering - KMeans As Feature, Not Just Clustering](#step-03)
-6. [Step 06: Hyperparameter Sweep - Bayesian Optimization with W&B](#step-06)
-7. [Step 07: Model Registry - Versioning in MLflow](#step-07)
+In [Part 2: Deployment](/post/anatomia-pipeline-mlops-part-2-en/):
 
-**In [Part 2: Deployment](/post/anatomia-pipeline-mlops-part-2-en/)**
+- [CI/CD with GitHub Actions](/post/anatomia-pipeline-mlops-part-2-en/#github-actions)
+- [What you gain by turning a notebook into a pipeline](/post/anatomia-pipeline-mlops-part-2-en/#mlops-value-proposition)
+- [What W&B does and what MLflow does](/post/anatomia-pipeline-mlops-part-2-en/#wandb-vs-mlflow)
+- [Docker and MLflow](/post/anatomia-pipeline-mlops-part-2-en/#docker-mlflow)
+- [The FastAPI architecture](/post/anatomia-pipeline-mlops-part-2-en/#api-architecture)
 
-8. [CI/CD with GitHub Actions](/post/anatomia-pipeline-mlops-part-2-en/#github-actions)
-9. [The Value of MLOps: Why This Matters](/post/anatomia-pipeline-mlops-part-2-en/#mlops-value-proposition)
-    - [W&B vs MLflow: Why Both, Not One or the Other](/post/anatomia-pipeline-mlops-part-2-en/#wandb-vs-mlflow)
-10. [Docker and MLflow: Complete Ecosystem Containerization](/post/anatomia-pipeline-mlops-part-2-en/#docker-mlflow)
-    - [API Architecture with FastAPI](/post/anatomia-pipeline-mlops-part-2-en/#api-architecture)
+In [Part 3: Production](/post/anatomia-pipeline-mlops-part-3-en/):
 
-**In [Part 3: Production](/post/anatomia-pipeline-mlops-part-3-en/)**
-
-11. [Model and Parameter Selection Strategies](/post/anatomia-pipeline-mlops-part-3-en/#model-strategies)
-12. [Testing: Fixtures, Mocking and Coverage](/post/anatomia-pipeline-mlops-part-3-en/#testing)
-13. [Production Patterns](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns)
-14. [Conclusions: MLOps As Engineering Discipline](/post/anatomia-pipeline-mlops-part-3-en/#conclusions)
-
----
+- [How the model and its parameters get chosen](/post/anatomia-pipeline-mlops-part-3-en/#model-strategies)
+- [The tests: fixtures, mocks, and coverage](/post/anatomia-pipeline-mlops-part-3-en/#testing)
+- [Production patterns](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns)
+- [Conclusions for the series](/post/anatomia-pipeline-mlops-part-3-en/#conclusions)
 
 <a name="philosophy"></a>
-## 1. The Philosophy: Why Being Organized Is More Important Than Being Smart
+## Being organized matters more than being smart
 
-### The Real Problem of MLOps
+Two things matter in an MLOps engineer's work. The first, and the one I feel is most important, is being organized. It sounds redundant, but everything has to go in its place. A notebook with 50 cells run in any old order works for as long as the person who wrote it has it fresh in their head. But when that model needs to be retrained at three in the morning, because data drift set off an alert, who remembers the right order of the cells?
 
-Being an MLOps engineer has two important things in its work:
+The second is that whatever isn't tested is still a mock or a prototype. Behind both of them, and beyond design patterns, is an idea I'll try to plant in this post: a pipeline is a product someone else is going to use, and building one is software design.
 
-**First, and what I feel is most important: being organized.** It sounds redundant, but everything must go in its place. A notebook with 50 cells executed in random order is not a pipeline—it's a time bomb. When that model needs to be retrained at 3 AM because data drift triggered an alert, who remembers the correct order of cells?
-
-**Second: what is not tested, remains a mock or a prototype.** Far from thinking about using only design patterns, the focus and what I will try to plant as a central idea of this post is **the usability of products and seeing this as software design.**
-
-### The Right Mindset
-
-This project treats Machine Learning as what it really is: **software with probabilistic components**. It's not magic, it's engineering. And as engineering, it needs:
-
-- **Versioning:** Of data, code, models and configuration
-- **Testing:** Unit, integration and end-to-end
-- **Observability:** Logs, metrics and traces
-- **Reproducibility:** Running today and in 6 months should give the same result
-- **Deployment:** Automated, not manual
-
-### Reference: Hands-On Machine Learning by Géron
-
-This post is based on **Chapter 2 of Géron's book**, a classic we should all read. But the book focuses on the model—how to train a good predictor. This post focuses on the **system around the model**—how to get that predictor into production reliably.
-
-**What Géron teaches:** Data imputation, feature engineering, model selection, evaluation.
-
-**What this post adds:** GCS for storage, W&B for experimentation, MLflow for model registry, FastAPI for serving, Docker for deployment, GitHub Actions for CI/CD.
-
----
+It does happen to be software with probabilistic components. For it to give the same result today and six months from now, keeping the code isn't enough. You also need to know what data it ran on, with what configuration, and which model came out.
 
 <a name="structure"></a>
-## 2. Project Structure: Architecture That Scales
+## Every step lives in its own folder
 
-### The Project Tree
+This is the project tree. If you're only going to open a few files, start with the ones marked (critical), which are the ones that explain the architecture:
 
 ```
 cap2-end_to_end/
@@ -183,21 +153,11 @@ cap2-end_to_end/
 └── TESTING_IMPROVEMENTS.md
 ```
 
-**Files marked with (critical) are the most critical** to understand the architecture.
+### What gets rerun when something changes
 
-### Fundamental Architectural Decisions
+Splitting `src/data` from `src/model` answers a practical question: if I change something, what do I have to run again? Steps 01 to 04 produce artifacts that get reused, such as the imputed data, the features, and the train/test split. Steps 05 to 07 read them. Change the hyperparameters and you rerun 06 and 07. Change the features and you rerun 03 through 07. Either way, the data doesn't get downloaded again. In exchange you have more files and more verbosity, but on a project with several data scientists that isolation pays for itself.
 
-#### 1. Separation `src/data` vs `src/model`
-
-**Why:** Data steps (01-04) produce **reusable** artifacts—preprocessing, features, splits. Model steps (05-07) **consume** them but can be retrained without rerunning everything upstream.
-
-**Benefit:** If you change hyperparameters, you only rerun 06-07. If you change feature engineering, you rerun 03-07. You don't re-download data every time.
-
-**Cost:** More verbosity, more files. But in real pipelines with multiple data scientists, isolation is worth gold.
-
-#### 2. MLproject + conda.yaml per Step
-
-Each subdirectory is an independent MLflow project:
+Each folder is also an MLflow project with its own manifest:
 
 ```yaml
 # src/data/02_preprocessing_and_imputation/MLproject (simplified)
@@ -213,44 +173,20 @@ entry_points:
     command: "python main.py --gcs_input_path={gcs_input_path} --gcs_output_path={gcs_output_path}"
 ```
 
-**Advantages:**
-- Isolated dependencies when you need them: `mlflow run` can build each step's own environment, so two steps could use different versions of scikit-learn
-- Independent execution: `mlflow run src/data/02_preprocessing_and_imputation`
-- Granular tracking: each step is a separate run
+That's what lets you run a step by itself, with `mlflow run src/data/02_preprocessing_and_imputation` and a `-P name=value` for each parameter, and have each run recorded separately. MLflow can also build an environment for each step, so two of them could use different versions of scikit-learn. You pay for it in files, the same way you do with microservices and their Dockerfiles. This project's orchestrator, though, calls every step with `env_manager="local"`, which reuses the active environment. It starts faster, but it turns that isolation off. If you need it, remove the argument.
 
-**Disadvantage:** File overhead. But it's the same overhead as having microservices—each with its own Dockerfile.
+### What stays out of `src/`
 
-**The nuance:** the orchestrator you'll see below calls each step with `env_manager="local"`. That reuses the active environment for all of them: it starts faster, but it turns off the isolation. If you need it, remove that argument.
+The API is a sibling project, with its own `requirements.txt`, Dockerfile, and tests, because it's deployed on its own. It doesn't need Hydra or the training steps. It does need FastAPI, pydantic, and everything required to load and feed the model: scikit-learn, pandas, and the MLflow client. Its image carries only what it uses for serving, and it's released on its own schedule.
 
-#### 3. `api/` As Separate Project
+The tests sit at the root because they look at the system and not at one isolated module. `test_integration_simple.py`, for instance, checks that the entry point responds, that the configuration is valid, and that the files each piece expects are there. It doesn't train the full pipeline.
 
-The API is not in `src/api/`. It's a sibling project with its own `requirements.txt`, Dockerfile and tests.
-
-**Reason:** The API is deployed **independently** from the pipeline. It doesn't need Hydra or the training steps. It does need FastAPI, pydantic and everything required to load and feed the model: scikit-learn, pandas and the MLflow client.
-
-**Result:** An image with only what serving needs, and its own release cycle.
-
-#### 4. Tests at Root
-
-Tests look at the **system**, not only at isolated modules. `test_integration_simple.py` checks that the entry point responds, that configuration is valid and that the files each piece expects exist. It doesn't train the full pipeline, but it doesn't fit conceptually in `src/` either.
-
-#### 5. Absence of `notebooks/`
-
-**Deliberate decision.** Notebooks are excellent for exploration, terrible for production. This project prioritizes **reproducibility** over rapid iteration.
-
-If you need to explore, use them locally but **don't commit them**. Notebooks in git are:
-- Hard to review (incomprehensible diffs)
-- Impossible to test
-- Prone to out-of-order execution
-
----
+There's no `notebooks/` folder either, and that's on purpose. Notebooks are excellent for exploring and terrible for production: their diffs are unreadable, there's no way to test them, and it's easy to run them out of order. Use them on your own machine, but don't commit them.
 
 <a name="orchestration"></a>
-## 3. Orchestration with Hydra + MLflow
+## The order is written down in `main.py`
 
-### Why Not Simple Bash Scripts
-
-Running sequential Python commands works for simple pipelines:
+For a simple pipeline, a few commands in a row will do:
 
 ```bash
 python src/data/01_download_data/main.py
@@ -259,16 +195,7 @@ python src/data/03_feature_engineering/main.py
 # ...
 ```
 
-**This approach fails when you need to:**
-- Run only specific steps (debugging)
-- Change parameters without editing code
-- Version configuration alongside code
-- Structured logs of what ran with what params
-- Track dependencies between steps
-
-**Hydra + MLflow solves all these problems.**
-
-### The Orchestrator: main.py
+This already beats the notebook, because the order is written somewhere. It falls short the day you want to run a single step to debug it, change a parameter without editing code, or find out which parameters each thing ran with. Here Hydra handles the configuration, MLflow runs each step, and `main.py` ties them together:
 
 ```python
 """
@@ -366,7 +293,7 @@ if __name__ == "__main__":
     go()
 ```
 
-### config.yaml: Single Source of Truth
+`main.py` doesn't know how to download data or train models. It knows whom to call, in what order, and with which parameters, and all the parameters come from the same file:
 
 ```yaml
 main:
@@ -417,11 +344,9 @@ registration:
   model_stage: "Staging"  # Or "Production"
 ```
 
-### What This Code Does Well
+Follow the paths from top to bottom. Step 02 leaves `housing_processed.parquet` and 03 opens it; 03 leaves `housing_features.parquet` and 04 splits it. Every step reads what the one before it wrote. One line breaks that rule, `best_model_type`, and its comment describes January. Since February, `main.py` has passed Step 05's winner to Step 06, and that handwritten value is only the fallback.
 
-**1. Fail Fast with Environment Validation**
-
-Before spending CPU, verify all secrets exist. The error message says **which one is missing** and what the `.env` file must contain. This is what it prints without the W&B key:
+Before spending any CPU, `main.py` checks that the environment variables it needs exist. If one is missing, it says which, and what the `.env` file has to contain. Without the W&B key, it prints this:
 
 ```
 ======================================================================
@@ -435,47 +360,33 @@ Create .env file with:
   WANDB_API_KEY=your-key
 ```
 
-This saves **frustration**—especially for new contributors.
+That saves some frustration for anyone who has just joined the project. The long separators help in a similar way, because in a pipeline that prints a lot they let you spot the failed step at a glance.
 
-**2. Selective Execution Without Commenting Code**
+### Nobody checks the steps you skip
 
-You change `config.yaml`:
+To run only part of it, you change `config.yaml`, without touching the code or commenting out imports:
 
 ```yaml
 execute_steps: ["03_feature_engineering", "05_model_selection"]
 ```
 
-And only those steps run. You don't edit Python, you don't comment imports.
-
-**3. Separation Between Orchestration and Logic**
-
-`main.py` doesn't know how to download data or train models. It only knows how to **invoke** scripts that do. Each step can be developed/tested independently.
-
-**4. Structured Logging with Visual Hierarchy**
-
-The separators (`"="*70`) aren't cosmetic—in a long pipeline, visual sections allow you to **quickly scan** to find which step failed.
-
----
+It's convenient, and this very example has a trap in it. Step 05 reads the train and test files that 04 writes, and 04 isn't on the list. The new features from 03 would sit there waiting while 05 trained on whatever split was left over from an earlier run. `main.py` runs what you ask for and doesn't check whether a step is missing in between, so for now that's something you have to remember.
 
 <a name="step-02"></a>
-## 4. Step 02: Automated Imputation - Data-Backed Decisions
+## Step 02: the median has nine times the error of the iterative imputer
 
-### The Real Problem
+In California Housing each row is a district, and about 1% of them are missing `total_bedrooms`, the number of bedrooms. You could drop those rows and lose the data. You could fill them with the median, which is what everyone does, without having looked at how the values are distributed. KNN assumes that similar districts have similar numbers of bedrooms, and an `IterativeImputer` assumes the value can be predicted from the other columns. Which one is better? The wrong answer is "KNN always works." The right one comes with numbers: the median had an RMSE of 450.5 bedrooms, the mean 436.7, KNN 65.5, and the iterative imputer 48.8.
 
-California Housing has ~1% of `total_bedrooms` missing. Obvious options:
+You can't measure that on the incomplete rows, because nobody knows what value they had. The trick is to take the complete ones, split them into two groups, and hide the value in one of them:
 
-1. **Drop rows** → lose data
-2. **Fill with median** → assume distribution without verification
-3. **Fill with KNN** → assume similarity in feature space
-4. **Fill with IterativeImputer** → assume modelable relationships
+```python
+train_set, val_set = train_test_split(housing_known, test_size=0.2)
+val_set_missing = val_set.copy()
+val_set_missing[self.target_column] = np.nan
+y_val_true = val_set[self.target_column].copy()
+```
 
-**Question:** Which is better?
-
-**Incorrect answer:** "KNN always works"
-
-**Correct answer:** "I tested four imputers on 4,087 blocks whose value I knew. The median had an RMSE of 450.5 bedrooms, the mean 436.7, KNN 65.5 and Iterative 48.8. I use Iterative because it minimizes reconstruction error. Here's the plot."
-
-### imputation_analyzer.py: The Core
+Then each imputer tries to reconstruct what was hidden, and you compare it with the truth. It's the same hold-out validation you'd use for a model, applied to preprocessing. This class does it with all four methods and keeps the one that's off by the least:
 
 ```python
 """
@@ -746,7 +657,7 @@ class ImputationAnalyzer:
         return fig
 ```
 
-This is the output of `compare_all_methods()` on California Housing (20,640 blocks, 207 without `total_bedrooms`):
+The dataset has 20,640 districts, and 207 of them lack the value. The test hid it in 4,087 of the complete ones, and this is what `compare_all_methods()` prints:
 
 ```
 ======================================================================
@@ -759,54 +670,22 @@ IMPUTATION METHODS COMPARISON
 ======================================================================
 ```
 
-And this is the plot `create_comparison_plot()` draws:
-
 ![Bar chart of reconstruction RMSE for total_bedrooms: median 450.53, mean 436.71, KNN 65.48 and iterative imputer with random forest 48.80, the lowest](/img/mlops-anatomy/imputation-comparison.png)
 
-### Critical Technical Decisions
+The iterative imputer's error is 89% lower than the median's and 25% lower than KNN's. The measure is RMSE rather than MAE because it punishes large errors harder, and putting 100 bedrooms where there were 3 distorts the dataset more than a lot of small errors do.
 
-#### 1. The Metric: Reconstruction RMSE
+That answer holds for the question that was asked, which was how to reconstruct a column. How much it improves the price prediction wasn't measured, and it's 207 rows out of 20,640. There's one more detail to watch. The analyzer uses every numeric column, and one of them is `median_house_value`, the price the final model has to predict. In production you won't have that price to impute with. If your API can receive missing values, leave it out of the comparison.
 
-**Why RMSE and not MAE?**
+### The step picks an imputer and doesn't save it
 
-MAE treats all errors equally. RMSE penalizes large errors more strongly.
-
-If a method imputes 100 bedrooms when the truth is 3, that's **problematic**. RMSE punishes it more than MAE. In imputation, large errors distort the dataset more than many small errors.
-
-#### 2. The Masked Validation Set
-
-```python
-train_set, val_set = train_test_split(housing_known, test_size=0.2)
-val_set_missing = val_set.copy()
-val_set_missing[self.target_column] = np.nan
-y_val_true = val_set[self.target_column].copy()
-```
-
-This **trick is critical**. You can't evaluate imputation strategies on real missing values—you don't know the truth. So:
-
-1. Take rows where the target is NOT missing
-2. Split into train/val
-3. Artificially mask the target in val
-4. Compare how well each imputer reconstructs the values you knew
-
-It's **hold-out validation for preprocessing**, not just for models.
-
-**A detail to watch:** the analyzer takes *all* the numeric columns, and one of them is `median_house_value`, the target of the final model. It only touches the 207 imputed rows, but in production you won't have the price to impute with. If your API can receive missing values, leave the target out of this comparison.
-
-#### 3. Why KNN Needs Scaling
+KNN measures distances, so a column that runs from 0 to 10,000 completely dominates one that runs from 0 to 1. Before using it you have to put them on the same scale:
 
 ```python
 scaler = StandardScaler()
 train_scaled = scaler.fit_transform(train_set)
 ```
 
-KNN calculates euclidean distances between observations. If one feature is in range [0, 1] and another in [0, 10000], **the second dominates completely**.
-
-StandardScaler normalizes everything to mean 0, std 1. Now all features contribute equally.
-
-**IterativeImputer with RandomForest does NOT need scaling**—trees are scale-invariant.
-
-#### 4. The Imputer As Tuple
+The iterative imputer uses a random forest, and trees don't care about scale. But if KNN had won, you'd have to save it together with its scaler, because new data gets scaled with the training means, imputed, and then returned to its original scale. If you save only the imputer, new data reaches it on a different scale and it picks the wrong neighbors. That's why the analyzer puts them in a tuple:
 
 ```python
 if isinstance(self.best_imputer, tuple):
@@ -814,15 +693,7 @@ if isinstance(self.best_imputer, tuple):
     # ... apply both
 ```
 
-If KNN won, you need to save **both the scaler and the imputer**. In production, when new data arrives:
-
-1. Scale with the same scaler fitted in training
-2. Apply KNN imputer
-3. Inverse transform to return to original scale
-
-Saving only the imputer without the scaler **would break everything**.
-
-### Usage in the Pipeline
+And this is how it should be used inside the pipeline:
 
 ```python
 # In Step 02 main.py
@@ -849,28 +720,14 @@ joblib.dump(analyzer.best_imputer, "artifacts/imputer.pkl")
 mlflow.log_artifact("artifacts/imputer.pkl")
 ```
 
-**What's missing in the repo:** the last three lines are the step that should follow, not something Step 02 does today. It uploads the imputed data, but it doesn't save the fitted imputer.
-
-### What This Achieves
-
-**Without this:** "I used median because that's what everyone does."
-
-**With this:** "I compared 4 strategies. IterativeImputer with RandomForest had 89% lower RMSE than median (48.8 vs 450.5 bedrooms) and 25% lower than KNN. Here's the plot."
-
-Now you have **quantifiable evidence** of why you chose what you chose. Six months later, when someone asks, **the data is there**.
-
----
+The last three lines are the part that's missing. Step 02 in the repository uploads the imputed data, but it doesn't save the fitted imputer. If someone asks six months from now why that method was chosen, the comparison is in W&B. If they ask for the object that filled in the data, they'll have to fit it again.
 
 <a name="step-03"></a>
-## 5. Step 03: Feature Engineering - KMeans As Feature, Not Just Clustering
+## Step 03: the model hardly cares how many clusters you choose
 
-### The Real Problem
+California has strong geographic patterns: a house in San Francisco doesn't behave like one in the Central Valley. Raw latitude and longitude aren't enough for a linear model to learn that "this area is expensive." The idea in this step is to group the districts by their coordinates with KMeans and hand the model the group as one more feature, `cluster_label`.
 
-California has strong geographic patterns. Houses in San Francisco behave differently than houses in the central valley. But latitude/longitude as raw features don't capture this well—a linear model can't learn "this area is expensive".
-
-**Solution:** Geographic clustering. But not to segment data, rather to **create a categorical feature**: `cluster_label`.
-
-### ClusterSimilarity: Custom Transformer
+For the clustering to fit into a scikit-learn `Pipeline`, it needs a transformer of its own:
 
 ```python
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -909,7 +766,7 @@ class ClusterSimilarity(BaseEstimator, TransformerMixin):
         return ["cluster_label"]
 ```
 
-### The Complete Preprocessing Pipeline
+With that, the full preprocessing comes together. It imputes and scales the numeric columns, encodes the categorical one, and clusters the coordinates:
 
 ```python
 from sklearn.pipeline import Pipeline
@@ -953,7 +810,17 @@ def create_preprocessing_pipeline(n_clusters=10):
     return preprocessing
 ```
 
-### Automatic Optimization of n_clusters
+One argument in there decides what happens to a category the encoder never saw:
+
+```python
+OneHotEncoder(handle_unknown="ignore")
+```
+
+Suppose training only ever saw `["<1H OCEAN", "INLAND", "NEAR BAY"]`, and one day `"ISLAND"` arrives. Without that argument, the encoder raises a `ValueError`. With it, the encoder writes a vector of zeros. You lose that piece of information, but the row goes through.
+
+### The silhouette picks two
+
+So how many groups? In January, the step tried 2 through 20 and kept the number that separated them best, according to the silhouette score (since February it has used another index, Calinski-Harabasz):
 
 ```python
 from sklearn.metrics import silhouette_score, davies_bouldin_score
@@ -1000,7 +867,7 @@ def optimize_n_clusters(
     return optimal_n, metrics
 ```
 
-### Visualization: Elbow Method + Silhouette
+That function only picks K. Another one draws the curves:
 
 ```python
 def create_optimization_plots(metrics: Dict) -> Dict[str, plt.Figure]:
@@ -1037,7 +904,7 @@ def create_optimization_plots(metrics: Dict) -> Dict[str, plt.Figure]:
     return {"elbow_method": fig1, "silhouette_scores": fig2}
 ```
 
-### Usage in the Pipeline
+The script puts them together. Its last two lines save the fitted pipeline, which the repository doesn't do:
 
 ```python
 # In Step 03 main.py
@@ -1102,29 +969,13 @@ Optimal K: 2
 
 ![Silhouette score for K from 2 to 20: highest at K=2 with 0.756, down to 0.483 at K=8, and between 0.46 and 0.52 from there on](/img/mlops-anatomy/silhouette-by-k.png)
 
-After this, Step 04 separates 80% for training (16,512 rows) and 20% for test (4,128), and draws both distributions to detect a bad split. This screenshot comes from a short validation run with few rows, which is why the bars are so sparse:
+The silhouette runs from −1 to 1. Near 1 the groups are well separated, at 0 they overlap, and below that some points are closer to another group than to their own. K=2 scored 0.7562, and K=3, in second place, 0.6472. The Davies-Bouldin index, which the code calculates but doesn't use for the decision, also prefers K=2 (0.3267). That's a better answer than "I used K=10 because I read that 10 clusters is good."
 
-![Train and test histograms overlaid for six variables, including median_house_value, median_income and total_rooms, from a run with few rows](/mlops/img/imputation.png)
+It's also good for lowering expectations, because those two groups are northern California (centered at 37.96, −121.72) and southern California (33.94, −118.01), and latitude was already telling us that.
 
-### Critical Technical Decisions
+### The model gives a different answer
 
-#### 1. Why Silhouette Score
-
-**Silhouette score** (range -1 to 1) measures how well separated the clusters are:
-
-- **1.0:** Perfectly separated clusters
-- **0.0:** Overlapping clusters
-- **Negative:** Points that are closer to another cluster than to their own
-
-It's **interpretable** and generally correlates well with visual quality of clusters.
-
-**Davies-Bouldin index:** We also calculate it but don't use it for the decision. Here it agrees: its best value is also K=2 (0.3267).
-
-#### 2. The Obvious Criticism
-
-This code optimizes `n_clusters` based on **clustering metrics**, not on **final model performance**.
-
-A more rigorous approach asks the model directly, with cross-validation on the training data only:
+The silhouette measures how far apart the groups are, and it knows nothing about prices. To find out whether the number of groups matters, you have to ask the model. Set the test rows aside first, then cross-validate on the rest (`X_train` and `y_train`), filling in what's missing with the median:
 
 ```python
 from sklearn.ensemble import RandomForestRegressor
@@ -1142,7 +993,7 @@ for k in range(2, 21):
     print(f"K={k:2d}  MAPE={scores.mean()*100:.2f}%")
 ```
 
-It's 95 model fits instead of 19 clusterings. Run on this dataset, with 100-tree forests, it gives:
+That's 95 models instead of 19 clusterings. The measure is MAPE again, and with 100-tree forests the test gave:
 
 ```
 K= 2  MAPE=17.93%
@@ -1166,89 +1017,50 @@ K=19  MAPE=17.79%
 K=20  MAPE=17.88%
 ```
 
-The curve is practically flat: between 17.75% and 17.93%, a difference smaller than the variation between folds (around 0.4 points). In other words, **for this model it hardly matters which K you choose**. The silhouette didn't choose badly, but it was answering a question the model wasn't asking.
+The curve is almost flat. From 17.75% to 17.93% is a smaller gap than the one between folds, which is around 0.4 points. The silhouette didn't choose badly. It was answering a question the model wasn't asking. Every one of these models has the cluster label, so the test can't say whether they'd do better without it. (These figures aren't comparable with the ones in Step 06, where the hyperparameters, the imputation, and the way of evaluating are all different.)
 
-These figures aren't comparable with the MAPE of the registered model that you'll see in Step 06: here there are other hyperparameters, median imputation and cross-validation.
+The pipeline went with the quick search, and for this model it makes almost no difference. With a more complex dataset, run the full cross-validation before you decide.
 
-**Trade-off:** This pipeline prioritizes speed over rigor. For more complex datasets, run the full cross-validation before deciding.
+### Preprocessing gets fitted too, and here it isn't saved
 
-#### 3. handle_unknown="ignore" in OneHotEncoder
-
-```python
-OneHotEncoder(handle_unknown="ignore")
-```
-
-**Critical for production.** If in training you have categories `["<1H OCEAN", "INLAND", "NEAR BAY"]` but in production `"ISLAND"` arrives (which you didn't see), the encoder:
-
-- **Without `handle_unknown`:** Explodes with ValueError
-- **With `handle_unknown="ignore"`:** Generates zero vector for that observation
-
-You lose information for that observation, but the **API doesn't return HTTP 500**.
-
-#### 4. Why Save the Pipeline, Not Just the Model
+The medians, the scaler's means, and the KMeans centers all came from the data, just like the trees in the model. Anyone who receives only the model won't know which features it expects, in what order, or with what transformations, so this has to be saved as well:
 
 ```python
 joblib.dump(preprocessing_pipeline, "artifacts/preprocessing_pipeline.pkl")
 ```
 
-In production, you need to:
+In the February repository, that step is missing. Step 03 uploads the transformed data but not the fitted pipeline, and Step 07 registers only the model. The API rebuilds the preprocessing on its own, and it doesn't match. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) measures what that costs and shows how to fix it.
 
-1. Load the pipeline
-2. Transform new data
-3. Predict with the model
+There's an ordering problem too, this time between steps. `preprocessing_pipeline.fit(X, y)` sees all the rows, and the train/test split comes later, in Step 04. The price never enters the scaler or KMeans, but the test rows do influence their means and centers. The strict way is to split first, fit on train, and only transform test.
 
-If you only save the model, you don't know:
-- What features it expects
-- In what order
-- What transformations to apply
+That split leaves 80% of the rows for training (16,512) and 20% for test (4,128), and the step draws both distributions so that a bad split can be caught. The screenshot comes from a short validation run with few rows, which is why the bars look so sparse:
 
-The pipeline **encapsulates all that**.
-
-**In the repo, this step is still missing.** Step 03 uploads the transformed data, but it doesn't save the fitted pipeline, and Step 07 registers only the model. The API rebuilds the preprocessing on its own, and it doesn't match. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) measures what that costs and shows how to fix it.
-
-#### 5. What This Code Leaves Pending: Fit Before the Split
-
-`preprocessing_pipeline.fit(X, y)` sees all the rows, and the train/test split comes later, in Step 04. The target doesn't enter the scaler or KMeans, but the test rows do influence their means and centers. The strict order is the opposite: split first, fit on train and only transform test.
-
-### What This Achieves
-
-**Without this:** "I used KMeans with K=10 because I read that 10 clusters is good."
-
-**With this:** "I tested K from 2 to 20. K=2 maximized silhouette score (0.7562), and K=3 came next with 0.6472. Here's the plot."
-
-**Quantifiable evidence.** And it also serves to lower expectations: with K=2, KMeans splits California into north (center at 37.96, -121.72) and south (33.94, -118.01), something latitude already said. You'll see the consequence in Step 06: `cluster_label` is one of the features that contributes least to the final model.
-
----
+![Train and test histograms overlaid for six variables, including median_house_value, median_income and total_rooms, from a run with few rows](/mlops/img/imputation.png)
 
 <a name="step-06"></a>
-## 6. Step 06: Hyperparameter Sweep - Bayesian Optimization with W&B
+## Step 06: gradient boosting won and a random forest got registered
 
-### The Problem of Model Selection vs Hyperparameter Tuning
+It's easy to train a random forest in a notebook and adjust a few hyperparameters until the R² looks "good." Three months later someone asks "why random forest and not XGBoost?", and nothing in the notebook says.
 
-Most ML projects make this mistake: they train a Random Forest in a notebook, adjust some hyperparameters until R² looks "good" and declare victory. Three months later, when someone asks "why Random Forest and not XGBoost?", the answer is awkward silence.
-
-**This pipeline separates two phases:**
-
-1. **Model Selection (Step 05):** Compares five algorithms with GridSearch and 5-fold cross-validation
-2. **Hyperparameter Sweep (Step 06):** Tunes one algorithm in depth with Bayesian search (60 runs configured)
-
-**Reason:** You don't have time or compute to do exhaustive sweep of 5 algorithms. First you decide **strategy** (which algorithm), then **tactics** (which hyperparameters).
-
-W&B also records what each phase costs. This is the machine during a Step 05 run, which lasted about 25 minutes:
+This pipeline breaks that decision in two. Step 05 compares five algorithms with GridSearch and 5-fold cross-validation. Step 06 tunes a single one in depth, with a Bayesian search (a *sweep*) configured for 60 runs. Doing that for all five would take time and compute that nobody has. W&B also keeps track of what each phase used. In this Step 05 run of about 25 minutes, the GPU sat nearly idle:
 
 ![W&B system panel for a model selection run of about 25 minutes, with GPU nearly idle, system power between about 50 and 230 W, and growing network traffic](/mlops/img/hardware1.png)
 
-### Which Model Won, and Which One I Report
+### The January sweep didn't read the winner
 
-In the saved run, Step 05 chose **Gradient Boosting**: MAPE of 16.98%, RMSE of $46,096.55 and R² of 0.8378. It's the file that ended up in the bucket:
+In the saved run, Step 05 chose gradient boosting, with a MAPE of 16.98%, an RMSE of $46,096.55, and an R² of 0.8378. On January 13, the winner saved in the bucket was already a gradient boosting model:
 
 ![Google Cloud Storage bucket, folder models/05-selection, with a single file: gradientboosting_best.pkl, 313.8 KB, 13 January 2026](/mlops/img/gcp2.png)
 
-But the handoff between phases isn't automatic. Step 06 reads `best_model_type` from `config.yaml`, and there it says `RandomForest`. That's why the sweep you'll see tuned a Random Forest, and that's the model that reached the registry: **MAPE of 20.40%**. The repository doesn't record why it stayed fixed at Random Forest.
+The January sweep tuned something else. Its code called the random forest directly, without looking at what had won, and a random forest is what reached the registry, with a MAPE of 20.40%. The repository doesn't record why.
 
-This series reports that Random Forest because it's the registered model, not because it's the best: Gradient Boosting scored better in the saved runs, and a later sweep took it to 16.55%. If you build something similar, make Step 06 read the winner that Step 05 writes.
+In February, Step 05 started writing the winner to `best_model_summary.yaml`, and `main.py` reads it from there and passes it to Step 06. The next sweep, now with gradient boosting, reached 16.55%.
 
-### sweep_config.yaml: The Search Space
+The series follows the random forest because it's the one that got registered in January, not because it's the best.
+
+### Sixty attempts out of more than four million
+
+This is the space the sweep searches:
 
 ```yaml
 # =================================================================
@@ -1294,7 +1106,22 @@ name: housing-rf-sweep-improved
 description: "Optimize Random Forest with wmape + feature tracking"
 ```
 
-### main.py from Step 06: The Real Sweep
+That's 451 × 26 × 19 × 10 × 2 = 4,455,880 combinations. A grid search with just 5 values for each of the four numeric hyperparameters, and 2 for `max_features`, would already need 5 × 5 × 5 × 5 × 2 = 1,250. A random search tries as many as you ask for, but it learns nothing from the earlier ones. The Bayesian one builds a probabilistic model of the error and uses it to decide what to try next, so if deep trees keep giving a lower error, it explores more in that direction. With 60 attempts for a space that size, it matters that each one learns from the ones before:
+
+```yaml
+method: bayes  # Not random, not grid
+```
+
+The error it minimizes is wMAPE:
+
+```yaml
+metric:
+  name: wmape  # Weighted MAPE
+```
+
+Plain MAPE punishes errors on cheap houses more. If a house is worth $50,000 and you predict $60,000, the error is 20%. If it's worth $500,000 and you predict $510,000, it's 2%, even though you were off by $10,000 both times. wMAPE weights by the actual value and leans less toward low prices. (Prices in this dataset run from about $15,000 to $500,000, so there are no zero-value houses, which is where MAPE stops working.) The saved sweep, `f73ao31m`, predates that change: it minimized `mape`, and its wMAPE wasn't recorded. That's why the figure in this series is MAPE.
+
+This is the whole step, in its January version. Two things to look for: `_data_cache`, which keeps the data in a global variable, and the call to `train_random_forest`, which doesn't ask anyone which model won:
 
 ```python
 """
@@ -1498,49 +1325,7 @@ if __name__ == "__main__":
     main()
 ```
 
-This is how W&B draws the sweep. Each line is a run, and the color is its RMSE:
-
-![W&B parallel coordinates of the Random Forest sweep: max_depth, min_samples_leaf, max_features, MAE between about 33,000 and 43,000, and RMSE between about 50,000 and 74,000](/mlops/img/optimization.png)
-
-### Critical Technical Decisions
-
-#### 1. Bayesian Optimization, Not Random Search
-
-```yaml
-method: bayes  # Not random, not grid
-```
-
-**Random search:** Tests random combinations. Doesn't learn from previous runs.
-
-**Grid search:** Tests all combinations. Exhaustive but **expensive**: with just 5 values for each of the four numeric hyperparameters and 2 for `max_features`, that's 5 × 5 × 5 × 5 × 2 = 1,250 combos.
-
-**Bayesian optimization:** Builds a probabilistic model of the function you're optimizing (the error as a function of hyperparameters) and uses that model to decide what to test next.
-
-If it detects that deep trees consistently give a lower error, **it explores more in that region** of the space.
-
-The full space of this `sweep_config.yaml` has 451 × 26 × 19 × 10 × 2 = **4,455,880 combinations**. 60 runs are a tiny sample of it, and that's why it matters that each one learns from the previous ones.
-
-#### 2. wMAPE, Not MAPE
-
-```yaml
-metric:
-  name: wmape  # Weighted MAPE
-```
-
-**Standard MAPE:** Penalizes errors on cheap houses more than on expensive houses.
-
-If a house is worth $50,000 and you predict $60,000, error = 20%.
-If a house is worth $500,000 and you predict $510,000, error = 2%.
-
-Both errors are **$10,000**, but MAPE sees them radically different.
-
-**wMAPE (Weighted MAPE):** Weights by actual value. Less biased toward low values.
-
-**Why it works here:** California Housing doesn't have $0 houses. Range is between $15k and $500k—reasonably bounded.
-
-**One caveat about the saved run:** `f73ao31m`, the one I report below, is from before this change. It minimized plain `mape`, and its wMAPE wasn't saved. That's why the number in this series is MAPE.
-
-#### 3. Global Variables For Data Cache
+Global variables are usually dirty code, and here they're the right decision:
 
 ```python
 _data_cache = {
@@ -1550,15 +1335,15 @@ _data_cache = {
 }
 ```
 
-Global variables are generally dirty code. **Here they're the right decision.**
+`wandb.agent()` calls `train()` with no arguments, once per run. Without that cache, every run would download the data from GCS again: wasted seconds with some 20,000 rows, minutes or hours with a larger dataset. The clean alternative is to wrap the function in a closure or `functools.partial`. The cache, for its part, only lives as long as the sweep's process.
 
-Each sweep run needs the same data. Without cache, you'd load from GCS **once per run**. With California Housing (20k rows), that's wasted seconds. With larger datasets, it's **minutes or hours**.
+This is how W&B draws the result. Each line is a run, and the color is its RMSE:
 
-**"Clean" alternative:** Pass data as argument to each function. But `wandb.agent()` calls your function without arguments, so you'd have to wrap it with a closure or `functools.partial`.
+![W&B parallel coordinates of the Random Forest sweep: max_depth, min_samples_leaf, max_features, MAE between about 33,000 and 43,000, and RMSE between about 50,000 and 74,000](/mlops/img/optimization.png)
 
-Global variables here have **limited scope**—they only exist during the sweep process.
+### Hyperband had nothing to stop
 
-#### 4. Early Stopping with Hyperband
+The configuration also asks for bad runs to be stopped early:
 
 ```yaml
 early_terminate:
@@ -1567,31 +1352,11 @@ early_terminate:
   eta: 3
 ```
 
-**Hyperband** compares runs halfway and stops the ones that lag behind. But it needs to see them halfway: `min_iter` and `eta` count the **logs within a run**, not the number of runs.
+Hyperband compares runs partway through and cuts the ones that are falling behind. For that it has to see them partway through, because `min_iter` and `eta` count the logs within a run, and `train()` calls `wandb.log()` with the metric only once, at the end. By the time Hyperband sees the first value, the run is over. For it to save anything you'd have to train in stages, for example with a random forest that adds trees using `warm_start=True`, and log the metric after each one. As written, every run trains to the end.
 
-And `train()` calls `wandb.log()` with the metric only once, at the end. So **in this sweep Hyperband has nothing to stop**: when it sees the first value, the run is already over.
+### Almost two thirds of the predictions miss by more than 10%
 
-**How to make it work:** train in stages (for example, a Random Forest with `warm_start=True` that adds trees) and log the metric after each one. Until then, this block documents an intention, it doesn't save compute.
-
-#### 5. Logged Feature Importances
-
-```python
-feature_importances = log_feature_importances(model, feature_names)
-wandb.log({
-    **{f"feature_importance_{k}": v
-       for k, v in list(feature_importances.items())[:10]}
-})
-```
-
-![Feature importances of the registered Random Forest: median_income 0.4083, ocean_proximity_INLAND 0.1498, longitude 0.1284, latitude 0.1088, and near the end cluster_label 0.0048 and ocean_proximity_ISLAND 0.0000](/mlops/img/feature_selection.png)
-
-Random Forest calculates feature importances **for free**, and logging them shows which features dominate the model.
-
-In the registered model, `median_income` has an importance of 0.4083, followed by `ocean_proximity_INLAND` (0.1498), `longitude` (0.1284) and `latitude` (0.1088). And `cluster_label`, the feature we worked so hard on in Step 03, stays at **0.0048**: second to last of 14. The trees already had the raw coordinates to split the map on their own.
-
-### The Critical Output: best_params.yaml
-
-This is the file the sweep saved, not an example:
+This is the file the sweep saved:
 
 ```yaml
 sweep_id: f73ao31m
@@ -1612,53 +1377,39 @@ metrics:
 sweep_url: https://wandb.ai/danieljimenez88m-carlosdanieljimenez-com/housing-mlops-gcp/sweeps/f73ao31m
 ```
 
-**What these metrics say:**
+On average, the prediction is off by 20.4% of the real price, and some errors are much larger. Only 36.2% land within 10%. The RMSE is $53,277.02, and the R² of 0.78 means the model explains 78% of the variance in prices. The best run used fairly large leaves (`min_samples_leaf=9`), which limit overfitting. `max_features=log2`, on the other hand, decides nothing: with 14 features, `log2` and `sqrt` both evaluate 3 per split.
 
-- **MAPE of 20.4%**: on average, the prediction misses by 20.4% of the real price. It's an average, not a range: some errors are much larger
-- **36.2% of predictions are within ±10%** of the real price, so almost two thirds miss by more than that
-- **RMSE of $53,277.02** and **R² of 0.78**: the model explains 78% of the variance in house prices
-- The best run used relatively large leaves (`min_samples_leaf=9`), which limits overfitting. `max_features=log2`, on the other hand, decides nothing here: with 14 features, `log2` and `sqrt` both evaluate 3 per split
+All of these metrics are somewhat optimistic. The sweep chose the configuration by looking at the test set, and the figures come from that same test set. The same goes for February's 16.55%. For a clean estimate, take a validation set out of train for the sweep, and use test only once, at the end.
 
-**And a warning:** the sweep chose this configuration by looking at the test set, and these metrics come from that same set. They're somewhat optimistic. To get a clean estimate, take a validation set out of train for the sweep and use test only once, at the end.
+The random forest also works out, at no extra cost, how much each feature weighed, and the step logs ten of them:
 
-Optimal hyperparameters are saved in **YAML**, not pickle. Reason:
+```python
+feature_importances = log_feature_importances(model, feature_names)
+wandb.log({
+    **{f"feature_importance_{k}": v
+       for k, v in list(feature_importances.items())[:10]}
+})
+```
 
-**YAML is readable and git-friendly.** If in the next retraining you change from `n_estimators=128` to `n_estimators=150`, a `git diff` shows it clearly.
+The chart shows all fourteen for the registered model:
 
-With pickle, it's an **opaque binary blob**.
+![Feature importances of the registered Random Forest: median_income 0.4083, ocean_proximity_INLAND 0.1498, longitude 0.1284, latitude 0.1088, and near the end cluster_label 0.0048 and ocean_proximity_ISLAND 0.0000](/mlops/img/feature_selection.png)
 
-### What This Achieves
+`median_income` has an importance of 0.4083. After it come `ocean_proximity_INLAND` (0.1498), `longitude` (0.1284), and `latitude` (0.1088). And `cluster_label`, the feature we worked so hard on in Step 03, sits at 0.0048, second to last out of 14. The trees already had the coordinates and could carve up the map on their own.
 
-**Without this:** "I used `n_estimators=100` because it's scikit-learn's default."
-
-**With this:** "I ran a Bayesian sweep. Best run: `n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9, max_features=log2`. MAPE: 20.4%, with 36.2% of predictions within 10%. Here's the sweep in W&B: [f73ao31m](https://wandb.ai/danieljimenez88m-carlosdanieljimenez-com/housing-mlops-gcp/sweeps/f73ao31m)."
-
-**Quantifiable evidence** of why you chose each hyperparameter.
-
----
+With all this in hand, when someone asks why `n_estimators=128` and not scikit-learn's default of 100, you can send them the link to [sweep f73ao31m](https://wandb.ai/danieljimenez88m-carlosdanieljimenez-com/housing-mlops-gcp/sweeps/f73ao31m) in W&B.
 
 <a name="step-07"></a>
-## 7. Step 07: Model Registry - Versioning in MLflow
+## Step 07: the registry answers what a pickle can't
 
-### Why Just Saving the Pickle Isn't Enough
-
-The temptation is:
+The temptation, once you get here, is this:
 
 ```python
 import joblib
 joblib.dump(model, "best_model.pkl")
 ```
 
-This works until you need to answer:
-
-- What hyperparameters did it use?
-- What data was it trained on?
-- What metrics did it achieve?
-- How do I rollback to the previous version?
-
-**MLflow Model Registry** solves this.
-
-### register_model_to_mlflow(): The Core
+It works until someone asks what data that model was trained on, what metrics it reached, or how to get back to the previous version. Then you open the folder and find `model_v3_final_FINAL_2.pkl`. The MLflow Model Registry keeps the model together with those answers:
 
 ```python
 """
@@ -1799,31 +1550,29 @@ def register_model_to_mlflow(
     return model_uri, model_version.version, run_id
 ```
 
-### Critical Technical Decisions
+### A name that moves from one version to another
 
-#### 1. Artifact vs Registered Model
-
-**Artifact:** Pickle saved in a specific run. To use it, you need the `run_id`.
+A loose artifact lives inside a run, and to use it you need the `run_id`:
 
 ```python
 mlflow.sklearn.log_model(model, "model")  # Only artifact
 # Usage: mlflow.sklearn.load_model(f"runs:/{run_id}/model")
 ```
 
-**Registered Model:** Versioned with a name, aliases and metadata.
+A registered model has a name, numbered versions, and aliases that point to one of them:
 
 ```python
 client.create_model_version(name="housing_price_model", source=model_uri)
 # Usage: mlflow.pyfunc.load_model("models:/housing_price_model@production")
 ```
 
-In production, your API loads `models:/housing_price_model@production`, **not `runs:/<run_id>/model`**.
+In production, the API loads `models:/housing_price_model@production` and not `runs:/<run_id>/model`. When you register a new version you move the alias to it, and the API picks it up the next time it loads the model, on a restart or a redeploy. The code doesn't change, but someone has to restart it. A rollback is the same thing in reverse: the alias goes back from v3 to v2, and the API is restarted.
 
-When you register a new version, you move the `production` alias to it and the API takes it **the next time it loads the model**: at a restart or a redeploy. The code doesn't change, but someone has to restart it.
+MLflow deprecated stages in version 2.9 in favor of aliases. This step used stages until February 2026, which is why the settings still say `Staging` and `Production` and the code turns them into the aliases `staging` and `production`.
 
-**Aliases, not stages:** MLflow deprecated stages in version 2.9 in favor of **aliases**. The idea is the same, a name that points to a version. This step used stages until February 2026. That's why the settings still say `Staging` and `Production`, and the code turns them into the aliases `staging` and `production`.
+### A description for whoever asks in six months
 
-#### 2. Rich Metadata in Markdown
+Each version's description is written in markdown:
 
 ```python
 description = f"""
@@ -1841,17 +1590,7 @@ description = f"""
 """
 ```
 
-This saves **markdown in the model description**. When you open MLflow UI and navigate to `housing_price_model v3`, you see:
-
-- What hyperparameters it used
-- What metrics it achieved
-- Where the data came from
-
-**Why it's gold:** Six months later, when someone asks "what is model v3 and how was it trained?", you open MLflow and **the answer is there**.
-
-You don't need to search in logs or ask who trained it.
-
-#### 3. Tags For Search
+Anyone who opens `housing_price_model v3` in the MLflow UI will see its hyperparameters, its metrics, and where the data came from, without digging through logs or asking whoever trained it. Tags are for filtering:
 
 ```python
 tags = {
@@ -1864,9 +1603,11 @@ for key, value in tags.items():
     client.set_model_version_tag(model_name, model_version.version, key, value)
 ```
 
-In MLflow you can **filter models by tags**: `tag.algorithm = 'RandomForest'` works if you tagged consistently. But tags are text, so "all models with MAPE < 20%" isn't a tag query. For that, search the runs by metric: `mlflow.search_runs(filter_string="metrics.mape < 20")`.
+`tag.algorithm = 'RandomForest'` works if you always tagged the same way. But tags are text, so you can't ask them for the models with a MAPE under 20%. For that you search the runs by metric, with `mlflow.search_runs(filter_string="metrics.mape < 20")`.
 
-#### 4. Model Config File: Single Source of Truth
+### YAML files let git show what changed
+
+The same summary goes into a file that's logged to MLflow and also kept in the repository, at `configs/model_config.yaml`:
 
 ```python
 model_config = {
@@ -1892,7 +1633,7 @@ with open(config_path, 'w') as f:
 mlflow.log_artifact(str(config_path), artifact_path="config")
 ```
 
-These are the main fields of the file saved for the registered model:
+These are the main fields of January's, which stayed in Step 07's folder. The one at the project root already describes February's gradient boosting:
 
 ```yaml
 model:
@@ -1907,13 +1648,9 @@ model:
   sweep_id: f73ao31m
 ```
 
-This YAML is logged to MLflow **AND** saved in the repo (in `configs/model_config.yaml`).
+From it, anyone reading the repository, or a service without access to MLflow, can tell which model was registered and which features it expects. The February API doesn't take advantage of that: it has the 14 columns typed by hand in its preprocessor, when it could read them from there.
 
-**Why YAML and not just MLflow:** anyone who reads the repo, or a service without access to MLflow, needs to know which model is registered and the **feature names** it expects. The current API doesn't take advantage of it yet: it has the 14 columns written by hand in its preprocessor. Reading them from here would remove that duplication and make the YAML a true **single source of truth**.
-
-#### 5. Versioning in Git
-
-When you commit these YAML files, the diff tells the story. This is an excerpt of the real one for `best_params.yaml`, between the January sweep and the later one with Gradient Boosting:
+You'll be glad it's YAML and not a pickle when you compare versions. This is an excerpt from the real diff of `best_params.yaml` between the January sweep and the later one:
 
 ```diff
 -sweep_id: f73ao31m
@@ -1931,9 +1668,9 @@ When you commit these YAML files, the diff tells the story. This is an excerpt o
 +  mape: 16.54733293504644
 ```
 
-It's **auditable**. You know exactly what changed between versions.
+With a pickle, all git could tell you is that a binary file changed. Here you can read that the algorithm changed, and how far the error came down.
 
-### The Complete Flow: Sweep → Registration → Production
+The full route, from selection to registration, is three steps. They're abbreviated here: required arguments are missing, and Step 07 takes the file as `--best_params_path`:
 
 ```bash
 # 1. Model Selection (Step 05)
@@ -1949,7 +1686,9 @@ python src/model/07_registration/main.py --params_file=best_params.yaml
 # Output: Model registered in MLflow Registry
 ```
 
-I omit the GCS paths, which are required arguments. Registering leaves the version with the `staging` alias. Promoting it is a separate step: the repo has `scripts/promote_model.py`, which can require minimum metrics first (Part 2 shows it with limits). You can also move the alias from the UI or with the client:
+To actually run them, ask `main.py`, which fills in the arguments and passes the winner to Step 06: `python main.py main.execute_steps='["05_model_selection","06_sweep","07_registration"]'`.
+
+The version is registered with the `staging` alias. Promoting it is a separate step. The repository has `scripts/promote_model.py`, which can require minimum metrics first (Part 2 shows it with limits), and you can also move the alias from the UI or with the client:
 
 ```python
 from mlflow.tracking import MlflowClient
@@ -1961,27 +1700,12 @@ MlflowClient().set_registered_model_alias(
 )
 ```
 
-### What This Approach Solves
+## Let each step read what the last one decided
 
-**Without Model Registry:**
-- Pickles in folders: `model_v3_final_FINAL_2.pkl`
-- You don't know what hyperparameters each uses
-- Rollback = find the correct pickle in GCS
+At three in the morning, nobody has to remember the order of the cells anymore, because it's in `main.py`. What got lost along the way is what one step decided or learned and another one needed later. In January, Step 05 chose gradient boosting and the sweep tuned a random forest. In February, `main.py` started reading the winner, and the next sweep reached 16.55%. The other handoff was still open in that version: Steps 02 and 03 fit an imputer and a preprocessing pipeline and don't save them, so the API rebuilds the preprocessing on its own, with the 14 columns copied by hand.
 
-**With Model Registry:**
-- Models with numbered versions: v1, v2, v3
-- Embedded metadata: params, metrics, data sources
-- Rollback = move the `production` alias from v3 to v2 + restart the API
+I'd do with every handoff what the repository has already done with the first one. The step that decides something writes it to a file, the next one reads it from there, and anything fitted on the data travels with the model. If one day you want to overrule a step, and tune a random forest even though something else won, you should be able to, but with the reason written next to it.
 
+That comes at a price. The steps are less independent: if Step 06 can't read the file from 05, it goes back to the random forest in `config.yaml`, and only a line in the console says so. And an old winner reads just like a new one: if you change the features and don't repeat the comparison, the sweep will follow a decision that has already expired. In exchange, when someone finds a random forest where another algorithm had won, they'll be able to read why.
 
----
-
-## Navigation
-
-**[← Home](/post/)** | **[Part 2: Deployment and Infrastructure →](/post/anatomia-pipeline-mlops-part-2-en/)**
-
-In Part 2 we will cover:
-- CI/CD with GitHub Actions
-- W&B vs MLflow: Complementary strategies
-- Complete containerization with Docker
-- FastAPI architecture in production
+[Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/) gets these steps running in GitHub Actions, divides the work between W&B and MLflow, and puts the API in Docker. For the rest of the posts, go back to the [home page](/post/).

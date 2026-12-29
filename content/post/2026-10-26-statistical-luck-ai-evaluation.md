@@ -14,30 +14,85 @@ math: true
 images: ["/img/luck/evaluation-units.png"]
 socialImageAlt: "Forty independent user averages support a wider interval than incorrectly treating 480 repeated differences as independent"
 readerGuide:
-  summary: "From pass@k to counterfactual replay: specify the policy, sample independent environments, preserve attempts, and audit the judge. A repeated-user demonstration shows why the sampling unit changes precision."
-  scope: "A proposed methodological synthesis, not a validated luck metric. Continuous synthetic score differences illustrate sampling uncertainty; no hosted-model benchmark was run."
+  summary: "An evaluation can pile up 480 answers and know only what forty users can tell it. This essay simulates what happens when you count them wrong, goes through other ways of mistaking a lucky run for an improvement, and ends with seven decisions worth writing down before anything runs."
+  scope: "A methodological proposal, not a validated luck metric. The score differences are synthetic and continuous, and no hosted-model benchmark was run."
   resources:
     - label: "Download code, results, and research notes"
       url: "/examples/luck-study.zip"
 ---
 
-An agent finds a supported answer on its third attempt. Its trace shows a useful result, a successful tool call, and a judge's approval. What did the team improve: the memory policy, the opportunity to try again, or the conditions in which this run happened?
+An agent finds a supported answer on its third attempt. The trace looks good: the result is useful, the tool call worked, and the judge approves. The team wants to know what got better. It could have been the memory policy, or the fact that the agent now gets to try again, or the conditions it happened to run under that time.
 
-This question becomes practical when a deployment decision rests on the answer. A retry budget is something we can intervene on. A temporary tool outage is something we can record and test. A permissive judge can make a poor policy appear reliable. Calling the remaining uncertainty *luck* helps only if it leads us to an experiment capable of separating these mechanisms.
+The question turns practical the day a deployment depends on the answer. The retry budget is the team's to set, and a temporary tool outage can be recorded and then reproduced in a test. A lenient judge, meanwhile, can make a bad policy look reliable. The word *luck* helps only if it leads us to an experiment that can tell these things apart.
 
-Even the amount of evidence needs examination. An evaluation can contain 480 generated answers and still supply only forty independent user histories.
-
-The distinction sounds administrative until it changes the conclusion. In the synthetic experiment below, treating all repeated measurements as independent produces an interval narrow enough to miss the known effect. Respecting the user as a sampling unit produces a wider interval that includes it. Across thousands of repetitions, the narrow interval fails much more often than its label promises.
-
-Thinking carefully about luck changes what we preserve and what we vary: the complete attempt history, the policy we can change, the environments we sample, and the evaluator through which success becomes a score.
-
-The first essay examined reference classes, fragility, and feasible interventions. The second distinguished selected scores from reproducible population variation and examined how advantage persists. Here I assemble a framework from those findings. It is a methodological proposal, with explicit failure conditions, rather than a validated instrument for measuring luck.
+This essay tries to put that experiment together. From the first one it takes the reference, fragility, and feasible interventions; from the second, winners and the advantages that persist. It starts with something that sounds administrative, which is counting how much evidence we have.
 
 {{< luck-series >}}
 
-## Separate the questions before measuring
+## 480 answers, forty users
 
-Surprise, reproducibility, robustness, policy effects, exposure, and deployment risk call for different evidence.
+Suppose we compare two policies using a continuous, paired score difference. There are $n=40$ independently sampled users, $k=3$ tasks per user, and $r=4$ generations per task. That makes 480 differences, $D_{itr}$, generated like this:
+
+$$D_{itr}=\Delta+U_i+V_{it}+E_{itr},$$
+
+where $\Delta=0.02$ is the true advantage, $U_i\sim N(0,0.06^2)$ belongs to each user, $V_{it}\sim N(0,0.04^2)$ to each task, and $E_{itr}\sim N(0,0.04^2)$ to each generation. The components are independent, but a user's is repeated across all their tasks, and a task's across all its generations.
+
+These are **continuous, synthetic score units**, not accuracy percentages or probabilities anyone observed. Because we made them up, we know the true mean and can check whether an interval finds it. The model is also simple enough to work out the uncertainty exactly:
+
+$$\operatorname{Var}(\bar D)=\frac{\sigma_U^2}{n}+\frac{\sigma_V^2}{nk}+\frac{\sigma_E^2}{nkr}.$$
+
+You get there by averaging each component separately. A user's component appears twelve times, but its coefficient in the grand mean is $1/n$. A task's appears four times, with $1/(nk)$. Only the generation component is spread over all the answers, with $1/(nkr)$. With the variances we stipulated, the standard deviation of the grand mean across new panels is **0.01033**.
+
+The formula helps you decide what to spend on. Asking for more generations shrinks only the last term, adding tasks shrinks the middle one and the last, and adding independent users shrinks all three. An evaluation can produce a lot more text and still know almost the same amount about how a new user will do.
+
+In one fixed panel, with seed 20261005, the observed mean difference is **0.03481**, and there are two ways to compute its interval. In the first, you average each user's twelve differences and build a Student $t$ interval from the forty averages; in this Gaussian model they're independent and share the same normal distribution, so the $t_{39}$ calculation is justified. In the second, you treat the 480 rows as if they were independent, with the ordinary standard error and a normal multiplier of 1.96.
+
+| Calculation | Estimated standard error | 95% interval |
+| --- | ---: | --- |
+| Forty independent user averages | 0.01302 | [0.00847, 0.06116] |
+| Incorrectly assume 480 independent differences | 0.00439 | [0.02621, 0.04342] |
+
+{{< figure src="/img/luck/evaluation-units.svg" alt="The user-level interval includes the known synthetic mean difference 0.02; the incorrectly independent row-level interval excludes it." caption="One synthetic panel. Both intervals have the same estimated mean; how precise it looks depends on which observations are taken as independent." >}}
+
+Both intervals are centered on the same mean, but the second is so narrow that it leaves out the true effect, 0.02. What fails is the independence assumption; the $t$ and normal multipliers are nearly the same. And that panel wasn't just bad luck. Over 4,000 new panels, the per-user intervals contained the true mean **94.65%** of the time, very close to what the label promises, and the naive ones **50.28%**. (The Monte Carlo standard errors are about 0.36 and 0.79 percentage points. These are frequencies from this simulation, not coverage estimates for a real product.)
+
+Correcting for dependence doesn't always change the conclusion. In this panel both intervals sit above zero, so the direction is the same, and what changes is how much precision we think we have. If we had declared that only a gain of 0.025 justifies deploying, the naive lower bound would clear it and the other one wouldn't. (That threshold is an example of a decision rule; it doesn't come from the data.)
+
+Counting by user can fail too. Shared sessions, overlapping organizations, or a shock that hits the evaluator across the board can break the independence between users. If some users have more tasks than others, giving every user the same weight and giving every answer the same weight estimate different quantities. With nonnormal outcomes and few clusters, the convenient exact justification is gone. And an unrepresentative sample, or a rubric that rewards unsupported answers, is still wrong once the interval is right.
+
+## What a third attempt buys
+
+Back to the agent that got it right on the third try. Code generation has a metric for that, pass@k, which counts a success when at least one of `k` candidates passes the specified tests. [Chen and colleagues](https://arxiv.org/html/2107.03374v1) study it in Section 3 and Appendix A of *Evaluating Large Language Models Trained on Code*. With `n ≥ k` candidates generated for a problem and `c` of them passing, their estimator is
+
+$$\widehat{\mathrm{pass@}k}=1-\frac{\binom{n-c}{k}}{\binom{n}{k}}.$$
+
+The ratio is the share of subsets of `k` candidates in which all of them fail, and it's zero when fewer than `k` failed. One minus that ratio is, for the candidates we recorded, the exact probability that at least one passes if we draw `k` of them at random without replacement. If the generations are also independent and identically distributed, it's an unbiased estimate of success in `k` new attempts as well. You can see why without a long calculation: every subset holds independent trials with the same probability of failing, so the indicator that all of them fail has expectation `(1 − p)^k`, and so does the average over subsets.
+
+There's a tempting shortcut, which is to put `c/n` into the familiar formula for independent trials:
+
+$$\widetilde{\mathrm{pass@}k}=1-(1-c/n)^k.$$
+
+The difference is small, and it matters. With a budget of three attempts, `k = 3`, and ten candidates of which two pass, the subset estimator gives **0.5333** and the shortcut **0.4880**. For new pools with a true per-attempt probability of 0.20, their expected values are 0.4880 and **0.45056**, by exact finite sums; as soon as `k > 1`, the shortcut comes up short on average. The [calculation notes](/examples/luck-study.zip) give the proof and distinguish that bias from the error of any one estimate.
+
+Starting from the benchmark's average doesn't work either. Two equally weighted problems, one impossible and one certain, average 0.50 under any budget, and the two-attempt formula applied to that average gives 0.75. When difficulty is uneven, compute pass@k for each problem and average afterwards, with the declared weights.
+
+An agent that reads the failed test before repairing its answer is already in a different process, and a shared outage or a shared cache also ties one attempt to the next. The formula still describes the recorded pool. To know how an agent like that would do, you have to evaluate complete adaptive trajectories, with their policy specified. (The estimator also requires `k ≤ n`.)
+
+The metric takes one last thing for granted, that someone can recognize the right candidate. If the product has to pick an answer without hidden tests, report how often the chosen one is right as well as how often a good one was available, and include every call, the latency, and the cost. A third attempt can be worth what it costs, and in that case the credit goes to the procedure with that budget, not to the answer that came out well.
+
+## A test set can stop being new
+
+A benchmark can be missing from today's tuning script and still have influenced the system: through exposure in training, through copied answer explanations, while the evaluator was being developed, or after many rounds of refining prompts. Saying that it was "held out" is a claim about that whole process, and you have to be able to back it up.
+
+[Oren and colleagues](https://arxiv.org/html/2310.17623v2) propose a contamination test that compares the likelihood of the canonical sequence with that of shuffled ones, with guarantees under an exchangeability assumption. They point out themselves that nobody knows whether real benchmarks meet that assumption, and that contamination can go beyond verbatim exposure, so a negative result doesn't certify clean generalization. In practice, I would keep the dataset's provenance and notes on exposure, separate prompt and judge development from confirmation, and use freshly collected target tasks whenever possible.
+
+A test set also gets used up without anyone training on it. We look at the failures and redefine the timeout, drop awkward tasks, replace the judge, or change what counts as support. [Gelman and Loken](https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf) call this the *garden of forking paths*, and they explain why choices that depend on the data create a multiplicity problem even if only one analysis is run in the end. An engineering team has to log those choices as development and then confirm the procedure with evidence that didn't guide them.
+
+Existing data can still be used. A posterior predictive check or an exploratory error analysis needs it to ask where a model fails. The trouble comes from presenting that same evidence as untouched confirmation of the revision it helped produce.
+
+## Each question needs its own evidence
+
+A single "luck score" would jumble all of this together. A model can beat expectations one day without its policy having any advantage on average. A policy can raise the average and hurt a subgroup, and a low average error can coexist with an unacceptable rate of severe failures. Each question has a statistical object of its own:
 
 | Question | Statistical object | Evidence needed |
 | --- | --- | --- |
@@ -48,104 +103,15 @@ Surprise, reproducibility, robustness, policy effects, exposure, and deployment 
 | Who receives favorable exposure or starting conditions? | A distribution of access and outcomes across defined groups | Coverage of the opportunity process; causal evidence for mechanism claims |
 | Is the policy acceptable under future variation? | Expected loss, tail risk, and specified failure probabilities | Relevant repeated evaluation, uncertainty, and an explicit decision rule |
 
-A single “luck score” would blur these questions. A model may outperform expectation on one occasion while its policy has no average advantage. A policy may improve the average while harming a subgroup. A low average error may coexist with an unacceptable severe-failure rate.
+The fourth one, the causal question, deserves a pause. In the language of potential outcomes, $Y_i(1)$ and $Y_i(0)$ are what unit $i$ would experience under each of the two policies, and for any given event we usually see only one. Randomized assignment can identify the average contrast, under suitable assumptions, but no sample is large enough to reveal the outcome each unit is missing. [*Causal Inference: What If*, by Hernán and Robins](https://miguelhernan.org/whatifbook), explains in Chapters 1–3 what its standard adjustment approach requires of observational data: exchangeability, positivity, and consistency, for well-specified interventions. (Other identification strategies use other assumptions.) If an AI experiment changes the model, the retriever, the budget, and the rubric all at once, it's testing the package, and without additional design you won't know which piece helped.
 
-For the causal question, potential outcomes make the comparison explicit. $Y_i(1)$ and $Y_i(0)$ represent what unit $i$ would experience under two defined policies. We usually observe one policy outcome for a given event, not both counterfactuals. Randomized allocation can identify an average contrast under suitable assumptions; it does not identify the missing individual counterpart simply by making the sample large.
+A paired benchmark doesn't settle one person's counterfactual either. We can run the same recorded prompt through both systems, but neither may reproduce what the user would have done in a live conversation. Pairing supports a bounded comparison, and taking it to deployment needs more assumptions.
 
-[Hernán and Robins' *Causal Inference: What If*](https://miguelhernan.org/whatifbook), especially Chapters 1–3, provides the relevant distinctions. Their standard adjustment approach to observational identification requires exchangeability, positivity, and consistency for adequately specified interventions; other identification strategies use different assumptions. In an AI experiment, changing the model, retriever, budget, and rubric together defines a package intervention. It cannot isolate which component helped without additional design.
+## An experiment with four policies
 
-Nor does a paired benchmark automatically solve the counterfactual problem for a person's future interaction. We can run both systems on a recorded prompt, but neither may reproduce the user's behavior under a live conversation. Pairing supports a bounded comparison; transport to deployment requires more assumptions.
+Take a case. A support agent can use retrieved memory, and it can retry an operation that failed in a tool. A small factorial design crosses memory, off or on, with a budget of one or three calls. That gives four policies specified in advance, which is very different from describing, after the fact, whichever run went well. The model, the task instructions, and the outcome rules stay fixed, so that the contrasts isolate these two changes and their interaction.
 
-## A framework in seven commitments
-
-The framework is intentionally a set of commitments rather than an attribution formula. Each step produces something another person can examine.
-
-**1. Define the outcome and population.** Record the unit, horizon, and direction of preference. An agent's final answer, complete trajectory, cost, and severe failures are separate outcomes. State the users and tasks the claim concerns.
-
-**2. Justify and freeze the reference.** Record the baseline, budget, information, predictive assumptions, and estimated uncertainty before confirmation. Compare defensible references and task weights. Advance declaration controls hindsight; relevance requires evidence.
-
-**3. Specify feasible interventions and perturbations.** State what changes: memory, retries, abstention, or tool behavior. Distinguish policy changes the team can make from environmental variations used to stress the result. Preserve the mechanisms the comparison assumes remain fixed.
-
-**4. Design the repetitions.** Identify independent environments, reused tasks, and generation repeats. Estimate reproducible and occasion components where the design supports them. A seed sweep measures execution variation conditional on its cases. [Bouthillier and colleagues](https://arxiv.org/html/2103.03098v1) demonstrate why multiple benchmark variance sources deserve separate examination.
-
-**5. Preserve development and selection.** Save configurations, failures, exclusions, stopping rules, and evaluator revisions. Confirm the selected procedure on evidence untouched by that search, or use a design that accounts for inspection. [Cawley and Talbot](https://www.jmlr.org/papers/v11/cawley10a.html) explain how selection overfits a noisy criterion.
-
-**6. Check the instrument and forecasts.** Freeze and audit the evaluator. Assess prediction and calibration on relevant held-out outcomes, including important subgroups. Judge disagreement and sampling uncertainty are different evidence about the measurement.
-
-**7. State the decision rule.** Define the improvement that would matter, unacceptable failures, and the cost of more evidence. Report whether the decision survives changes in reference, dependence, and target conditions.
-
-The following sections turn those records into an evaluation design.
-
-## What pass@k says about a fortunate attempt
-
-The distinction between a good output and a reliable procedure appears clearly in code generation. [Chen and colleagues' *Evaluating Large Language Models Trained on Code*](https://arxiv.org/html/2107.03374v1), Section 3 and Appendix A, studies pass@k: success means that at least one of `k` candidates passes the specified tests. With `n ≥ k` generated candidates for one problem and `c` passing candidates, its estimator is
-
-$$\widehat{\mathrm{pass@}k}=1-\frac{\binom{n-c}{k}}{\binom{n}{k}}.$$
-
-The ratio counts the all-failing subsets among the distinct `k`-candidate subsets of the recorded pool. It is zero when fewer than `k` candidates failed. For that fixed pool, the expression is an exact probability under uniform sampling without replacement. Under independent, identically distributed generations for the problem, it is also an unbiased estimate of success in `k` fresh attempts.
-
-The reason can be seen without a long calculation. Average the indicator that all candidates fail over every `k`-subset. Each subset contains independent trials with the same failure probability, so each indicator has expectation `(1 − p)^k`. The subset average therefore has that expectation too; subtracting it from one gives the desired success probability.
-
-Replacing the unknown probability by `c/n` in the familiar independent-trial formula answers a subtly different question:
-
-$$\widetilde{\mathrm{pass@}k}=1-(1-c/n)^k.$$
-
-Take a budget of three attempts, `k = 3`. Ten candidates with two passing outputs give **0.5333** from the subset estimator and **0.4880** from the plug-in. For new pools with true per-attempt probability 0.20, their expected values are 0.4880 and **0.45056**, respectively, by exact finite sums. The nonlinear plug-in is biased downward for `k > 1`. The [calculation notes](/examples/luck-study.zip) give the proof and distinguish this sampling bias from the error of an individual estimate.
-
-Compute the estimator separately for each problem, then average according to the declared task weights. Do not transform the benchmark's average pass@1 into pass@k: two equally weighted problems, one impossible and one certain, average 0.50 at every positive budget. Applying the two-attempt formula to their average probability instead gives 0.75. Difficulty heterogeneity changes the target.
-
-An adaptive agent that reads a failing test before repairing its answer changes the process across attempts. A shared outage or cache may couple them too. The subset formula still describes the recorded pool, but independent fresh attempts are a different target. Evaluate complete adaptive trajectories under their specified policy. The estimator also requires `k ≤ n`.
-
-Finally, “one correct candidate existed” presumes an evaluator able to recognize it. If the product must choose an answer without hidden tests, report the selected answer's success rate as well as candidate availability. Include all calls, latency, and cost. A policy that supplies more opportunities for a favorable attempt may be useful, but its benefit belongs to the budgeted procedure.
-
-## A held-out label is a claim about the process
-
-A benchmark file can be absent from today's tuning script and still have influenced the system. Training exposure, copied answer explanations, evaluator development, and repeated prompt refinement are different routes by which a nominal test stops representing unfamiliar evidence.
-
-[Oren and colleagues' contamination test](https://arxiv.org/html/2310.17623v2) uses canonical-versus-shuffled sequence likelihoods with guarantees under an exchangeability assumption. Its stated limits include uncertainty about real benchmarks' exchangeability and contamination beyond verbatim exposure. A negative result from such a test is therefore not a certificate of clean generalization. In practice I would retain dataset provenance and exposure notes, separate prompt and judge development from confirmation, and use newly collected target tasks where possible.
-
-There is a second route that does not require anyone to train on the answers. After observing failures, we may redefine the timeout, remove awkward tasks, replace the judge, or change what counts as support. [Gelman and Loken's *garden of forking paths*](https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf) explains why data-dependent choices can create a multiplicity problem even when only one final analysis is performed. The engineering consequence is to record those choices as development, then confirm the resulting procedure with evidence that did not guide them.
-
-This does not make every use of existing data illegitimate. A posterior predictive check or exploratory error analysis can use it to ask where a model fails. The misleading step is presenting that same adaptive evidence as an untouched confirmation of the revision it helped produce.
-
-## A worked example: repeated users and false precision
-
-Suppose we compare two policies using a paired continuous score difference. There are $n=40$ independently sampled users, $k=3$ tasks per user, and $r=4$ repeated generations per task. That gives 480 differences, $D_{itr}$, generated as
-
-$$D_{itr}=\Delta+U_i+V_{it}+E_{itr},$$
-
-where $\Delta=0.02$, $U_i\sim N(0,0.06^2)$, $V_{it}\sim N(0,0.04^2)$, and $E_{itr}\sim N(0,0.04^2)$. All components are independent except that a user's component is shared across their tasks and a task's component across its generations.
-
-These are **synthetic continuous score units**, not observed accuracy differences or probabilities. The model deliberately gives us the true population mean so that we can check interval coverage. It is simple enough to derive the uncertainty exactly:
-
-$$\operatorname{Var}(\bar D)=\frac{\sigma_U^2}{n}+\frac{\sigma_V^2}{nk}+\frac{\sigma_E^2}{nkr}.$$
-
-The derivation follows by averaging each independent component. A user component appears twelve times but has coefficient $1/n$ in the grand mean. A task component appears four times with coefficient $1/(nk)$. Only the generation component receives the full $1/(nkr)$ averaging. Substituting the stipulated variances gives a standard deviation of **0.01033** for the grand mean across new panels.
-
-Increasing generations reduces only the final term. More tasks reduce the middle and final terms. More independent users reduce all three. This arithmetic gives a concrete reason why an evaluation can generate more text without adding much information about new-user performance.
-
-For one fixed panel, seed 20261005, the observed mean difference is **0.03481**. Average the twelve differences within each user and construct a Student $t$ interval from the forty independent user averages. Under this Gaussian model, those averages are independent and identically normally distributed, so the $t_{39}$ calculation has its usual justification.
-
-| Calculation | Estimated standard error | 95% interval |
-| --- | ---: | --- |
-| Forty independent user averages | 0.01302 | [0.00847, 0.06116] |
-| Incorrectly assume 480 independent differences | 0.00439 | [0.02621, 0.04342] |
-
-The second row uses the ordinary row-level standard error and a normal multiplier of 1.96. Its problem is the independence assumption, not a minor difference between $t$ and normal multipliers.
-
-{{< figure src="/img/luck/evaluation-units.svg" alt="The user-level interval includes the known synthetic mean difference 0.02; the incorrectly independent row-level interval excludes it." caption="One synthetic panel. The same estimated mean acquires very different apparent precision depending on which observations are treated as independent." >}}
-
-Across 4,000 newly generated panels, the user-level intervals contained the true mean **94.65%** of the time. The naive intervals did so **50.28%** of the time. The approximate Monte Carlo standard errors of those coverage estimates are 0.36 and 0.79 percentage points. These are simulation frequencies under our stipulated process, not coverage estimates for an actual product.
-
-There is a subtler interpretive issue. Both intervals are above zero in this particular panel, so correcting the dependence does not reverse its directional conclusion. It changes the precision and whether the interval covers the true effect. If a meaningful deployment gain had been declared to be 0.025 score units, the naive lower bound would clear it while the user-level lower bound would not. That threshold is an illustrative decision rule, not one inferred from the data.
-
-The user-level method also has limits. Shared sessions across users, overlapping organizations, or a common evaluator shock may invalidate user independence. With unequal task counts, equal weighting of user means and equal weighting of all responses target different quantities. With nonnormal outcomes and few clusters, the convenient exact justification disappears. And no interval corrects an unrepresentative sample or a rubric that rewards unsupported answers.
-
-## A protocol for policies, environments, and replay
-
-Now give the team a concrete intervention. Suppose a support agent can use retrieved memory and can retry a failed tool operation. Test a small factorial design: memory off/on crossed with a retry budget of one/three calls. That gives four specified policies, not four post hoc descriptions of whichever run succeeded. Keep the model, task instructions, and outcome rules fixed so that contrasts isolate these changes and their interaction.
-
-For each independently sampled evaluation environment, run all four policies from the same initial snapshot, restoring state between runs and randomizing policy order. An environment includes the user case, knowledge-base version, account state, and the stipulated process for tool faults. Within this block, pair executions using planned random inputs where the environment permits it. Across blocks, sample new environments. Repeating one favorable snapshot many times measures execution variability conditional on that snapshot; it does not estimate performance across new cases.
+Evaluation environments are sampled independently, and each one runs all four policies from the same initial snapshot, in random order and with the state restored in between. An environment includes the user's case, the version of the knowledge base, the state of the account, and the stipulated process for tool failures. Within that block, pair the runs using planned random inputs where the environment allows it; across blocks, sample new environments. If you repeat a favorable snapshot many times, you'll know how much execution varies on that snapshot, and you still won't know how the policy does on new cases.
 
 | Design layer | Freeze or vary deliberately | Evidence retained |
 | --- | --- | --- |
@@ -154,52 +120,60 @@ For each independently sampled evaluation environment, run all four policies fro
 | Random inputs within a block | Separate tapes for tool faults, simulated responses, and generation when controllable | Event keys, random-input values, actual model outputs and tool results |
 | Evaluator | Frozen rubric and judge configuration; blinded labels and balanced answer order | Each judgment, unresolved disagreement, reference evidence and human audit |
 
-Estimate memory's paired contrast at each retry budget, retry's contrast at each memory setting, and their interaction. Average over the target distribution of environments, with uncertainty clustered at the level sampled independently. Judge repetitions and extra generations remain measurements within that design. The shared-environment variation from Part I and correlated score differences from Part II tell us why those repetitions should not be counted as new worlds.
+From there you estimate the memory contrast at each retry budget, the retry contrast with and without memory, and the interaction between the two. They're averaged over the target distribution of environments, with uncertainty clustered at the level that was sampled independently. Repeated judgments and extra generations are measurements inside that design and don't count as new worlds, for the reasons we saw with the shared environment in the first essay and with the 480 answers in this one.
 
-### Test fragility with a declared perturbation suite
+### Perturbations decided in advance
 
-Before confirmation, specify plausible variations: equivalent task phrasings, bounded retrieval degradation, defined delays, or a documented tool-failure pattern. Apply the same variants to every policy and report which contrasts survive. A fixed suite supports sensitivity and worst-case summaries over that suite. Estimating a failure probability requires a sampling law and weights that connect the variations to target conditions. Testing a few convenient perturbations supplies neither a universal robustness guarantee nor a frequency for imagined nearby worlds.
+Before confirmation, specify some plausible variations: equivalent wordings of a task, a bounded degradation in retrieval, defined delays, or a documented pattern of tool failures. Apply them equally to every policy and report which contrasts survive. A fixed set lets you talk about sensitivity, and about the worst case, within that set. Estimating a probability of failure also takes a sampling law, and weights that connect the variations to the target conditions; a handful of convenient perturbations won't get you that far.
 
-### What a seed can preserve
+### What a seed doesn't keep
 
-A single seed is not the complete state of an agent's world. If one policy makes an extra call, it may consume an extra random number; the next draw can then govern a different event in the other branch. Use separate random streams for separate mechanisms and, where meaningful, index environment randomness by a stable event identity rather than by the next position in a global generator. Document the coupling: it must preserve each policy's marginal environment process, and it can increase or reduce the contrast's variance. When histories diverge so far that events cannot be matched, acknowledge that pairing limitation rather than forcing two unrelated calls to share a draw.
+If one policy makes an extra call, it may use up an extra random number, and the next draw will govern a different event in the other branch. The seed is the same, and the worlds no longer are. Use separate random streams for separate mechanisms and, where it makes sense, tie the environment's randomness to a stable identity for each event instead of the next position in a global generator. Document that coupling, which has to preserve the marginal environment process of each policy and can raise or lower the variance of the contrast. Sometimes the histories drift so far apart that events can't be matched. When that happens, acknowledge the limit rather than force two unrelated calls to share a draw.
 
-Hosted generation introduces another boundary. [Thinking Machines Lab's inference experiments](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) show how changing batch size can alter numerical results without changing the individual request. A caller's sampling seed cannot control every serving condition. Record the returned outputs, model identifiers, request parameters, timestamps, and any available service revision. Report observed reproduction fidelity; do not infer exact reproducibility merely from temperature zero or matching seeds.
+A hosted model adds another limit. [Thinking Machines Lab's inference experiments](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) show how changing the batch size can alter the numerical results without any change in the request, so the caller's seed doesn't control every serving condition. Record the outputs you got back, the model identifiers, the request parameters, the timestamps, and the service revision if there is one, and report the reproduction fidelity you observed. Don't assume it's exact just because the temperature is zero or the seeds match.
 
-### Replay the evidence; intervene on a valid environment
+### Re-running in a valid environment
 
-For a recorded timeout, preserve the request, arguments, tool version, response or exception, elapsed time, and state before and after the call. Replaying those recorded inputs is useful for verifying the harness. It does not, by itself, reveal what another policy would have done.
+For a recorded timeout, keep the request, the arguments, the tool version, the response or exception, the elapsed time, and the state before and after the call. Replaying those inputs is useful for verifying the test harness, but it doesn't yet reveal what another policy would have done.
 
-An intervention may replace that timeout by a successful response, change the retry rule, or remove an untrusted memory item. Restore a valid initial state, apply the stated intervention, and re-execute downstream decisions over multiple continuations. Reuse a recorded tool response only when its request and relevant state match. If the new policy asks a different question or changes the account, use a stateful sandbox or explicitly specified simulator capable of producing a valid response. Feeding it the old branch's next response can manufacture a counterfactual that the environment could never produce.
+To find that out you have to intervene. You restore a valid initial state, change the retry rule, or the rule for what to do with untrusted memory, and re-run the later decisions over several continuations, under the same failure conditions. (You can also remove a memory item, or replace the timeout with a successful response, but that answers a different question: what would have happened with a different memory, or without the failure.) A recorded tool response gets reused only when the request and the relevant state match. If the new policy asks a different question or modifies the account, use a stateful sandbox, or an explicitly specified simulator, that can produce a valid response. Feeding it the next response from the old branch can manufacture a counterfactual the environment would never have produced.
 
-A recent preprint, [Shah's *Causal Agent Replay*](https://arxiv.org/html/2606.08275v1), explores such continuation distributions with synthetic causal validation and mocked tools, providing further reading rather than empirical validation of this protocol.
+(A recent preprint, [Shah's *Causal Agent Replay*](https://arxiv.org/html/2606.08275v1), explores those distributions of continuations with synthetic causal validation and mocked tools. I leave it as further reading; it doesn't empirically validate this protocol.)
 
-Rerunning downstream steps also changes downstream randomness unless a defensible coupling holds it fixed. State whether the contrast targets a policy's total effect over fresh continuations or a more conditional intervention. A simulator can identify contrasts under its mechanisms. It cannot reconstruct the unobserved trajectory of a real user who received a different response. Validate important simulator behavior against held-out interactions, then confirm consequential policy gains in prospective live allocation when appropriate.
+Re-running the later steps also redraws their randomness, unless a defensible coupling holds it fixed. Say whether the contrast is after a policy's total effect over fresh continuations or a more conditional intervention. A simulator can identify contrasts under its own mechanisms, but it can't reconstruct the trajectory of a real user who got a different response. Validate its important behaviors against held-out interactions and, where appropriate, confirm the gains that matter with prospective live assignment.
 
-### Keep the judge from becoming another selected winner
+### The judge is frozen along with everything else
 
-Freeze the judge's model, prompt, rubric, reference material, and aggregation rule before confirmation. Hide policy labels. Balance the order of paired outputs, retain replicate judgments, and decide in advance how ties and disagreements will be handled. [Zheng and colleagues' judge study](https://arxiv.org/html/2306.05685v4) documents position and verbosity biases in its settings; repeating a judge can estimate its variability without eliminating its systematic errors.
+If a rubric gets chosen because it favors one policy on results we've already seen, the judge becomes one more selected winner. Freeze its model, its prompt, the rubric, the reference material, and the aggregation rule before confirmation. Hide the policy labels, balance the order of paired outputs, keep the replicate judgments, and decide ahead of time what you'll do with ties and disagreements. [Zheng and colleagues](https://arxiv.org/html/2306.05685v4) document position and verbosity biases in their settings. Repeating a judge lets you estimate how much it varies; its systematic errors repeat along with it.
 
-Prefer executable checks for tool-state changes and verifiable source support where those match the outcome. Audit a blinded sample against independent human review. Keep performance uncertainty, evaluator disagreement, and severe-failure counts visible separately. That leaves the team with something it can act on: a policy contrast, a failure mechanism tested by intervention, and a record of how much of the result survives changes in environment.
+Prefer executable checks for changes in tool state, and support that can be verified in the sources, when those match the outcome. Audit a blinded sample against independent human review. And keep performance uncertainty, evaluator disagreement, and counts of severe failures in view separately, because they get fixed in different ways.
 
-## Forecasting uncertainty honestly
+## Letting the system say how unsure it is
 
-If a system reports a probability $q$ for a binary event $Y$, the Brier loss is $(q-Y)^2$. With a true event probability $p$,
+The system can also state its own uncertainty, and that gets evaluated too. If it reports a probability $q$ for a binary event $Y$, the Brier loss is $(q-Y)^2$, and with a true probability $p$,
 
 $$\mathbb E[(q-Y)^2]=p(1-p)+(q-p)^2.$$
 
-The first term is irreducible outcome variation under this Bernoulli model. The second penalizes departure from the true probability. Expected loss is uniquely minimized at $q=p$.
+The first term is the variation in the outcome, which is irreducible in this Bernoulli model. The second penalizes straying from the true probability, so the expected loss has a single minimum at $q=p$. On average, you do best by reporting the probability you believe. That's what makes a scoring rule proper, and [Gneiting and Raftery](https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf) give the general theory for predictive distributions. A rare event happening once doesn't make the earlier forecast wrong, and getting one outcome right doesn't make an overconfident forecast reliable.
 
-That small derivation captures the purpose of a proper scoring rule. [Gneiting and Raftery](https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf) give the broader theory: evaluate predictive distributions with rules that reward honest probabilities in expectation. A rare event occurring once does not make the earlier forecast wrong. Conversely, getting one outcome right does not make an overconfident forecast reliable.
+In practice we don't know $p$. It takes repeated, held-out predictions, with their uncertainty, and calibration checks that dependence and shifting populations make harder. And how confident a language model sounds isn't automatically a calibrated probability. We need a defined event, and evidence connecting one with the other.
 
-In practice $p$ is unknown. Repeated held-out predictions, uncertainty, and calibration checks are needed; dependence and changing populations complicate them. A language model's verbal confidence is also not automatically a calibrated event probability. We need a defined event and evidence connecting the reported probability to that event.
+## Seven decisions to write down first
 
-## What the investigation delivers
+Out of all this come seven things the team can put in writing:
 
-The output is a policy contrast under declared conditions, an estimate of which variation reproduces, and evidence about the failures a feasible intervention changes. A population reliability coefficient is a legitimate variance estimand. Calling its persistent component skill, or dividing one person's achievement into earned and accidental shares, requires a different argument.
+1. **What is measured, and in whom.** The unit, the horizon, which outcome is preferred, and which users and tasks the claim is about. An agent's final answer, its complete trajectory, the cost, and the severe failures are separate outcomes.
+2. **What it's compared with.** The baseline, the budget, the information, the predictive assumptions, and the estimated uncertainty. Freezing them before confirmation keeps the result from choosing its own reference. Whether they're the ones that matter is a separate question, so other defensible references and task weights have to be tried too.
+3. **What gets changed.** Memory, retries, abstention, or tool behavior, kept apart from the environmental variations that are there to stress the result. And which mechanisms the comparison assumes are fixed.
+4. **What gets repeated.** The independent environments, the reused tasks, and the repeated generations, so that what reproduces and what belongs to the occasion can be estimated when the design allows it. A seed sweep only measures how execution varies on its own cases; [Bouthillier and colleagues](https://arxiv.org/html/2103.03098v1) demonstrate why a benchmark's sources of variance deserve to be examined separately.
+5. **What gets saved.** The configurations, the failures, the exclusions, the stopping rules, and the evaluator's revisions. The selected procedure gets confirmed on evidence that search never touched, or with a design that accounts for the inspection: [Cawley and Talbot](https://www.jmlr.org/papers/v11/cawley10a.html) explain how selection overfits a noisy criterion.
+6. **Who judges, and who checks the judge.** The frozen evaluator, the sample used to audit it, and the cases kept out of development where prediction and calibration get checked, including the subgroups that matter. Disagreement among judges isn't sampling uncertainty, and the two are reported separately.
+7. **What will be decided.** The improvement that would matter, the failures that are unacceptable, the cost of gathering more evidence, and whether the decision survives changes in the reference, the dependence, and the target conditions.
 
-The practical conclusion is to let the question determine the design. Use justified references for surprise, repeated occasions for reproducibility, specified perturbations for fragility, and interventions for policy effects. The language of luck is useful when it keeps contingent conditions visible and prompts these investigations.
+## What the team could answer
 
-For an agent team, a fortunate run establishes a possibility worth examining. The deployment decision depends on how often the complete procedure helps the intended users, what it costs, and how it behaves in the environments where it fails.
+With that design, the team behind the agent that got it right on the third try could say how much memory contributes and how much the retries do, which part of the variation reproduces, and which failures are avoided by a change that's in their hands. They couldn't say how much of that success was deserved. Reliability tells you what share of the variation persists; calling that share skill, or dividing a person's achievement into an earned part and an accidental one, takes a different argument.
 
-The [study package](/examples/luck-study.zip) contains all calculations, synthetic data summaries, figures, source notes, and critical-review decisions.
+A lucky run shows a possibility worth examining. Deploying takes knowing how often the complete procedure helps the intended users, what it costs, and how it behaves in the environments where it fails. And if the evidence falls short, look at where the uncertainty comes from before asking the model for more generations. In this example most of it comes from the users, and adding users, even if it costs more, is the only thing that shrinks all three terms of the formula.
+
+The [study package](/examples/luck-study.zip) contains all the calculations, the summaries of the synthetic data, the figures, the notes on sources, and the decisions from the critical review.

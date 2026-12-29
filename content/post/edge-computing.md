@@ -9,54 +9,40 @@ series:
   - edge computing
 ---
 
+Push a Raspberry Pi 5's CPU hard and the board draws about 10 W. NVIDIA specifies 5 to 10 W for the Jetson Nano. With numbers that close, you might expect to be able to swap one for the other, but each has its strength in a different place: the Pi in a fast CPU, the Nano in a GPU with 128 CUDA cores and an older CPU beside it.
+
 ![A Jetson-class carrier board, an M.2 Wi-Fi card with antenna cable, and tools on a desk mat](/img/legacy/edge-computing.jpeg)
 
-### Introduction 
+Data scientists usually have three ways to put a product into production: the cloud, edge computing, and the more recent variant, edge machine learning. These two boards belong to the last two, and to choose between them you first need to know where your model is going to do its math.
 
-Data scientists often face three possibilities when deploying our products into production: through the cloud, edge computing, or the more recent variant, Edge Machine Learning. To introduce these concepts and provide context for this post, I will start by discussing the foundation—AI Computing.
+## The edge starts once the model has learned
 
-### AI Computing and the Rigor of Mathematics
+In a [lecture in February 1947](https://www.vordenker.de/downloads/turing-vorlesung.pdf), Alan Turing said: "What we want is a machine that can learn from experience." That learning is usually over by the time the board comes in. First an ETL process has to produce an artifact, the data the model is going to learn from. Then the model is trained. Inference comes last, when somebody uses the model to make a decision, and that's the part the edge takes out of the cloud.
 
-A promise of computing is to make machines learn, and this is the job of the data scientist. When applying a model to data, Alan Turing's insight from 1947 remains highly relevant. In a [lecture that February](https://www.vordenker.de/downloads/turing-vorlesung.pdf) he said: "What we want is a machine that can learn from experience" (train set), a concept now popularized as data-driven methods.
+The cloud is the most popular choice because it saves you from buying GPUs or building a data center. It gets harder when you can't count on an internet connection, when power is scarce, or when the conditions in which you capture the information matter. **Edge computing** processes data near the device that captures it, which ties it to computer vision, NLP, audio classification, and IoT. When I say **edge machine learning**, I mean doing that with a GPU, which gets through more operations per second. The Raspberry Pi sits closer to the first, the Jetson Nano to the second.
 
-This machine learning involves reconstructing a problem and conditions from a result to establish a mathematical formula that leads to inferences, allowing replication of the same (test set) and new results. This is where AI comes into play, defined as the mathematical process enabling operations that Machine Learning models perform, which can then be implemented through accelerated software.
+## The Raspberry Pi 5 runs the model on its CPU
 
-But before diving into the accelerated software, which is the main topic here, it's essential to understand three key principles of AI computing to develop an efficient system:
+That CPU is a quad-core ARM Cortex-A76 at 2.4 GHz, a clear step up from earlier Pis. The board has a GPU too, the VideoCore VII, but it's designed for graphics and has no CUDA, so models normally run on the CPU or on an external accelerator.
 
-- **ETL**: This is a classic data engineering process. Rather than explaining what it is, I want to emphasize that it needs to produce an artifact—one that provides the model with a set of knowledge.
-- **Modeling**: This is where things get interesting in terms of training. It’s about understanding the model's requirements, both for training and when used in a system (whether in real-time or on a scheduled basis).
-- **Inference**: Once the rules and requirements are established, we move into the process where a system is built so the model can be used and consumed for decision-making in line with its intended purpose.
+It's perfect for software development and IoT. It has recently become popular for computer vision as well, within its limited power: with an inference accelerator like the Coral TPU, YOLO-based solutions can perform well, while more complex deep learning is too much for it.
 
-To put this in simpler terms, most of our models—especially those derived from Deep Learning—must run on GPUs. These graphic cards handle a significantly higher number of mathematical operations per second compared to CPUs, leading to the term "accelerated software," which refers to the ability to create machines capable of handling a high volume of operations per second.
+## The Jetson Nano runs it on 128 CUDA cores
 
-Now, this raises several considerations for the inference process, such as internet availability, power supply, and information capture conditions. AI computing has thus given rise to several solutions:
+The Nano's GPU is a Maxwell with 128 CUDA cores, made for parallel computing, and the board is designed for deep learning and DeepStream. Its CPU is a quad-core ARM Cortex-A57 at 1.43 GHz, older and slower than the one in the Pi 5. You'll notice if the CPU is what holds your work up.
 
-- **Cloud Solutions**: These are the most popular, as they eliminate the need for GPU-equipped machines or data center infrastructure to generate the necessary operations or solutions for machine learning products.
-- **Edge Computing**: Processing occurs near the devices that capture the information (this ties into challenges like NLP, Computer Vision, or Audio Classification, and can be seen as part of IoT).
-- **Edge Machine Learning**: Similar to edge computing, but with graphic processing capabilities to speed up the number of operations per unit of time.
+Memory is the other limit: 4 GB. For small deep learning models, computer vision above all, this board is a reliable companion. For LLMs it falls short, and there I would look at a Jetson Orin-class board, such as the Orin Nano Super with 8 GB.
 
-In the last two points, we can talk about two types of devices: the Raspberry Pi and the Jetson Nano.
+## Watts and cache don't tell them apart
 
-### Raspberry Pi (single-board computer)
+Raspberry Pi measured [about 3 W idle and 10 W under heavy CPU load](https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/) on the Pi 5, with its fan fitted. The Nano's [5 to 10 W](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-nano/product-development/) is the manufacturer's specification for the module. You can't compare a measurement and a specification down to the last watt, but it's enough to see that the two boards are in a similar range.
 
-- Recently popularized in Edge Machine Learning, particularly for Computer Vision (though it has limited power) and software development.
-- The Raspberry Pi 5 version features a quad-core ARM Cortex-A76 CPU at 2.4 GHz, a clear step up in performance over earlier models for tasks related to ML solutions.
-- It has a **Level 2 (L2) Cache of 512 KB per core** and shared **Level 3 (L3) Cache**: This improves data access speed and reduces processing times, making it highly practical for creating MLOps solutions.
-- It includes an integrated VideoCore VII GPU, designed for graphics. It has no CUDA, so models normally run on the CPU or on an external accelerator.
-- This device is perfect for software development and IoT solutions, though not for more complex Deep Learning tasks.
+Cache, the small, fast memory a CPU keeps close at hand, comes out much the same. The Nano has 2 MB of level 2 (L2). The Pi 5 has 2 MB as well, split into 512 KB per core, plus a shared level 3 (L3). And both boards depend on Linux, which is essential for MLOps.
 
-The Raspberry Pi is ideal for software development contexts, and with inference accelerators like Coral TPU, Yolo-based solutions can perform well. How many frames per second you get depends on the model, its size and the image resolution, so measure it with your own case.
+## Start from your workload, then measure it
 
-### Jetson Nano (Edge Machine Learning)
+If you're going to develop software, build something for IoT, or run a model the CPU can handle, start with the Raspberry Pi 5. If you have a small deep learning model that takes advantage of CUDA and fits in 4 GB, start with the Jetson Nano.
 
-- Its advantage is the GPU: 128 Maxwell cores with CUDA, designed for parallel computing. This is the main architectural difference compared to the Raspberry Pi 5.
-- Its CPU is a quad-core ARM Cortex-A57 at 1.43 GHz, older and slower than the one in the Raspberry Pi 5, and it has 4 GB of memory.
-- It includes a **2 MB L2 Cache**: This allows for faster data access and reduces wait times during intensive task processing, which is useful in machine learning inference processes as it improves the speed of model decision-making.
-- In terms of power, the two are in a similar range: NVIDIA specifies [5 to 10 W](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-nano/product-development/) for the Jetson Nano, and Raspberry Pi measured [about 3 W idle and 10 W under heavy CPU load](https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/) on the Pi 5.
-- One of its most notable features is that it's designed for Deep Learning and DeepStream core solutions.
+Then measure. How many frames per second you get depends on the model, its size, and the image resolution, and no spec sheet will list your combination. The test will cost you one board and the work of setting it up with your own model and your own images. Run it before you buy the rest.
 
-This board is a reliable companion for small Deep Learning models and particularly for Computer Vision. For LLMs, its 4 GB of memory fall short; there I would look at a Jetson Orin-class board, such as the Orin Nano Super with 8 GB.
-
-In conclusion, all these AI computing devices depend on Linux (which is essential for MLOps), and each has its own particularities. The Raspberry Pi is suited for software development, while the Jetson Nano is critical for AI programming and MLOps for intensive deployments. These two worlds are gradually converging in terms of usability and portability, while the cloud continues to innovate.
-
-I hope you enjoyed this post—until next time!
+Until next time!

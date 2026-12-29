@@ -7,27 +7,36 @@ categories: ["MLOps"]
 tags: ["mlops", "machine-learning", "deployment", "mlflow"]
 ---
 
-Un recorrido por el cruce entre machine learning y DevOps: del versionado de modelos a los deployments automatizados.
+Un mismo modelo, probado con los mismos 4.128 distritos, se equivoca en promedio un 20,40 % si recibe los datos preparados como en el entrenamiento, y un 107,01 % si se los prepara el API a su manera. En el camino no salta ningún error. El trabajo de MLOps está en ese tramo, y casi todos los posts de esta página se ocupan de alguna parte de él.
 
-## Posts destacados
+Son de entre 2024 y 2026, tienen distinta profundidad y no hace falta leerlos todos. Empieza por la sección que más se parezca a tu situación. Si vienes de un notebook y no sabes cuál es la tuya, lee las dos primeras en orden.
 
-### 📦 [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artifacts-designs/)
-Introducción a los artefactos, los manifiestos de MLproject y la orquestación de pipelines para flujos de trabajo de ML reproducibles.
+## Quieres repetir una ejecución y que dé lo mismo
 
-### 🧱 [Anatomía de un Pipeline MLOps - Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)
-La primera de tres partes sobre un pipeline completo. Continúa con la [Parte 2: Deployment e Infraestructura](/es/post/anatomia-pipeline-mlops-parte-2/) y la [Parte 3: Testing, Training/Serving Skew y Preparación para Producción](/es/post/anatomia-pipeline-mlops-parte-3/).
+Empieza por [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artifacts-designs/). Es el ejemplo más pequeño del blog: un script que entrena un clasificador con el dataset Iris, sus parámetros declarados con `argparse` y un archivo `MLproject` que dice cómo ejecutarlo. La idea que conviene llevarse es que un artefacto es un contrato entre dos pasos. Basta con que sepas leer Python.
 
-### 📝 [MLflow para AI Engineering: los prompts son artefactos de release](/es/post/2026-09-08-mlflow-prompt-engineering/)
-El post más reciente sobre MLflow: prompts versionados y publicados como cualquier otro artefacto.
+## Ya tienes los pasos y necesitas que sean un sistema
 
-### 🤖 [MLflow para sistemas de IA generativa](/es/post/mlflow_genai/)
-Una visión general anterior (legacy) de MLflow para tracing, evaluación y versionado de aplicaciones con LLMs. Para trabajo actual, empieza por el post anterior.
+La serie *Anatomía de un Pipeline MLOps* lleva un modelo de precios de viviendas desde la descarga de los datos hasta las predicciones servidas por un API. Da por hecho que sabes entrenar modelos, es larga y describe el repositorio como estaba en febrero de 2026. La primera vez, léela en orden:
 
-### 🍓 [La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales](/es/post/mlops-servers-raspberry/)
-Cómo usar la Raspberry Pi como servidor de desarrollo para pruebas de MLOps y deployments en el edge.
+1. [Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/). Siete pasos, cada uno en su carpeta, y lo que dejan por escrito: cómo se rellenaron los datos que faltaban, qué modelo ganó y cuál se registró.
+2. [Parte 2: Deployment e Infraestructura](/es/post/anatomia-pipeline-mlops-parte-2/). GitHub Actions, Docker, FastAPI y cómo se reparten el trabajo Weights & Biases y MLflow.
+3. [Parte 3: Testing, Training/Serving Skew y Preparación para Producción](/es/post/anatomia-pipeline-mlops-parte-3/). De dónde sale el 107,01 %, cómo vuelve a 20,40 % y qué prueba lo habría detectado.
 
-### 🔧 [MLOps en una Raspberry Pi 5: MLflow, Docker y VS Code desde un iPad](/es/post/mlops_raspberrypi5/)
-Guía completa para configurar MLflow, Docker y VS Code en una Raspberry Pi para desarrollo de MLOps.
+Si ya tienes un modelo detrás de un API, ve directo a la Parte 3 y compara cómo preparas los datos al entrenar y cómo los preparas al servir.
 
-### 📚 [Por qué TensorFlow perdió terreno frente a PyTorch](/es/post/tensorflow/)
-Reflexiones sobre TensorFlow frente a PyTorch en el panorama actual de la IA y sus implicaciones para los flujos de trabajo de MLOps.
+## Tu modelo es un LLM y lo que cambia es el prompt
+
+Lee primero [MLflow para AI Engineering: los prompts son artefactos de release](/es/post/2026-09-08-mlflow-prompt-engineering/). Trata de cómo versionar un prompt, evaluarlo y decidir qué evidencia necesita antes de publicarse. Usa MLflow 3.16.0 y documentación sintética, así que enseña un flujo de trabajo y no reporta mejoras medidas en producción.
+
+Los dos posts más recientes que usan MLflow lo aplican a un experimento con agentes, y van juntos. [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/) compara cuatro formas de darle memoria a un agente en 144 respuestas sobre álbumes de música. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/) es la segunda parte y sigue el costo completo de una respuesta: 2.326 tokens de memoria en el contexto final, de un total de 19.831 en trece llamadas.
+
+[MLflow para sistemas de IA generativa](/es/post/mlflow_genai/), de octubre de 2025, es la visión general anterior, con fragmentos cortos sobre tracing, evaluación y versionado. Sirve para conocer rápido el vocabulario. Para trabajo actual, usa los de septiembre de 2026.
+
+## Quieres una máquina propia para practicar
+
+Una Raspberry Pi 5 alcanza para tener MLflow y Docker en casa. [MLOps en una Raspberry Pi 5](/es/post/mlops_raspberrypi5/) es la instalación, paso a paso, hasta abrir VS Code desde un iPad. Después, [La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales](/es/post/mlops-servers-raspberry/) explica qué cabe en 16 GB y cómo medir a qué velocidad escribe ahí un modelo de lenguaje. Estos dos se pueden leer en cualquier momento; el resto de la página no depende de ellos.
+
+## Vas a elegir un framework para un equipo
+
+[Por qué TensorFlow perdió terreno frente a PyTorch](/es/post/tensorflow/) se lee por separado. Repasa lo que le pasó a TensorFlow entre 2020 y 2025 y termina con dos preguntas para hacerse antes de elegir: cuánto tarda tu equipo en pasar de una idea a un experimento corriendo y qué stack comparte ya.

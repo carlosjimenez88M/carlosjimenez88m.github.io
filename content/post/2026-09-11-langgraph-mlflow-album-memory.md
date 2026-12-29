@@ -9,8 +9,8 @@ draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "A fluent account of an album can lose the evidence connecting its beginning and ending"
 readerGuide:
-  summary: "A fluent account of an album can lose the evidence connecting its beginning and ending. This pilot compares full context, recent tracks, a rolling summary, and selective memory to examine what survives each policy. Follow the argument first, then inspect the recorded outputs and code."
-  scope: "Four selected albums, model-produced lyric paraphrases, and automated judgments. The study does not measure sound or human attention, and the cards are not human-validated ground truth."
+  summary: "Given only the last three songs of an album, an agent used 74.4% fewer input tokens per answer on average, and an automated judge gave it almost the same coverage score it earned with the whole album. None of its answers cited a song from the first half, though every question was built around a pair with one song from each half. The post proposes releasing each memory policy with a contract that says which evidence must survive."
+  scope: "Four albums, twelve questions, lyric cards written by a model, and an automated judge. It doesn't measure sound or a listener's attention, and no person validated the cards. The design proposed at the end isn't measured here."
   resources:
     - label: "Download study materials"
       url: "/examples/album-memory-study.zip"
@@ -18,60 +18,15 @@ readerGuide:
       url: "/experiments/"
 ---
 
-An album ends. An agent has read every lyric. We ask it whether the ending transforms something established near the beginning.
+Ask an agent to connect two distant songs on an album, and let it see notes on the last three songs only. It answers every time, fluently. A judge model gives it an average of 3.22 out of 4 for covering the question. With the whole album in front of it, the average was 3.28.
 
-The agent can produce a convincing paragraph with almost no memory. That is precisely the problem. Fluency gives us very little evidence that it remembered the right songs, preserved their differences, or resisted turning a collection of voices into one convenient story.
+Three songs also cut the average input per answer by 74.4%. That looks like a bargain until you check the sources. Not one of its 36 answers cites a song from the first half. It didn't have any, and it never once abstained.
 
-In my [previous post on MLflow](/post/2026-09-08-mlflow-prompt-engineering/), I argued that a prompt belongs in the release process because changing an instruction changes application behavior. Here I want to bring that argument into my research on musical narratives. **Memory selection changes behavior too. It needs an evaluation contract.**
+In my [previous post on MLflow](/post/2026-09-08-mlflow-prompt-engineering/), I argued that a prompt belongs in the release process because changing an instruction changes application behavior. Choosing what an agent remembers changes it too. In my research on musical narratives, the question becomes how much context we can remove before we lose the evidence that connects two distant songs, and how we'd find out.
 
-The practical question is narrow enough to test: when an interpretation depends on two distant songs, how much context can we remove before we lose the evidence needed to connect them?
+## With three songs, almost the same coverage as the whole album
 
-## I. The album is a sequence, not a single speaker
-
-A recurring image does not establish a plot. Two songs can share a concern and disagree about what to do with it. A later expression of acceptance may coexist with unresolved conflict elsewhere. Different songs may speak through different narrators.
-
-I use *arc* here as a proposed relationship between positions in an album: recurrence, contrast, a shift in stance, or a tension that remains unresolved. An argumentative arc is more specific: a position encounters resistance, qualification, or an alternative. These are interpretive hypotheses to support with evidence, not properties that become true because a model produces a smooth summary.
-
-The corpus intentionally places four different lyric sequences together:
-
-| Artist | Album | Analytical units |
-| --- | --- | ---: |
-| Red Hot Chili Peppers | *Californication* | 15 |
-| Papa Roach | *Infest* | 12 |
-| The Beatles | *Abbey Road* | 17 |
-| Natalia Lafourcade | *De todas las flores* | 12 |
-
-For *Infest*, the twelve units are the original eleven listed tracks plus the hidden song “Tightrope,” indexed separately. The other albums follow their specified track order. This is a comparison of four selected albums, not a claim about these artists' complete bodies of work.
-
-There is also an important boundary around the word *musical*. The inputs are lyrics. This study observes no melody, harmony, timbre, tempo, production, or performance. That matters especially when a sequence achieves continuity through a musical transition rather than a repeated lyrical theme. A lyric-only model can miss the very thing that makes two songs feel connected.
-
-Natalia Lafourcade's [description of *De todas las flores*](https://www.natalialafourcade.com.mx/en/de-todas-las-flores) provides useful artistic context. I keep that context outside the model experiment: feeding an artist's explanation into an interpretation task would make it difficult to distinguish evidence recovered from lyrics from a framing supplied in advance.
-
-## II. Three meanings of attention
-
-Human attention, transformer attention, and the context selected by an application operate at different levels. This experiment measures the third.
-
-I cannot recover a listener's concentration from an API response. I also cannot inspect a hosted model's attention weights here. What I can observe is which song records reach the generator, how many tokens the provider reports, and whether the resulting answer retains the evidence required by a question.
-
-The [*Lost in the Middle* study](https://arxiv.org/abs/2307.03172) found that the location of relevant information affected performance in its retrieval and question-answering experiments. That motivates testing memory access; it does not establish that this album task, these models, or every long context will reproduce that pattern. Our full-context baseline is necessary precisely because it may work well.
-
-[*LongMemEval*](https://arxiv.org/abs/2410.10813) separates memory design into indexing, retrieval, and reading, and tests capabilities including temporal reasoning and abstention. I borrow the engineering distinction, not its benchmark scores. An album interpretation is a different task, and our small set of questions is not a replacement for that benchmark.
-
-A useful operational meaning of concentration is therefore *allocation*: how much of the available record does an application put in front of its model? A smaller allocation is only desirable when it preserves the relationships the task needs.
-
-## III. Build evidence before compressing it
-
-The collector retrieves lyrics through Genius, checks the returned artist and title, and records source URLs, positions, and content hashes. Full lyrics remain in a private local cache. The public experiment artifacts contain analytical paraphrases and references rather than reproduced lyrics.
-
-Each track becomes an anonymous evidence card. The annotator receives numbered lyric lines without album or artist metadata. It records a stance, movement within the song, unresolved tension, eight thematic ratings, three paraphrased claims with line references, and a caution about interpretation.
-
-Those cards create a common representation for all four memory policies. They also introduce a common limitation: a card can omit or misunderstand something before the memory comparison begins. The full archive contains all cards, not all possible readings of the lyrics. I treat the cards as **silver annotations**—model-produced evidence for a bounded experiment, rather than human-validated ground truth.
-
-The Spanish lyrics receive English analytical paraphrases so that the subsequent task uses one language. This adds translation loss. Withholding metadata also does not eliminate recognition: a model may recognize a familiar lyric without being told its title.
-
-The question generator reads the full cards before any answer runs. It proposes three questions per album: a distant return, a change in stance, and counterevidence to a single smooth narrative. Each question requires a designated pair of tracks spanning the two album halves, separated by at least four positions. A deterministic validator rejects pairs that fail those conditions. The questions describe semantic relationships without revealing the target track IDs to the answering model.
-
-## IV. Four memory policies, one answer contract
+The pilot uses four albums and asks three questions about each: one about a distant return, one about a change in stance, and one looking for evidence against a single smooth story. Every question has a designated pair of songs, one from each half, at least four positions apart. Eight of the questions ask outright for a song from each half. The other four ask for two songs at least four positions apart. The last three songs on an album can't satisfy either request. The agent doesn't read lyrics. It reads one analytical card per song, and the policies differ only in how much of those cards gets through:
 
 | Policy | Context supplied to the generator | Main risk |
 | --- | --- | --- |
@@ -80,72 +35,34 @@ The question generator reads the full cards before any answer runs. It proposes 
 | Rolling summary | A sequentially updated summary capped at 300 tokens | Compression can erase a distinction or its provenance |
 | Selective 6 | Opening card, last two cards, and query-relevant cards up to six total | Fixed anchors consume capacity; lexical retrieval can miss paraphrases |
 
-Selective retrieval uses TF-IDF over card text with unigrams and bigrams. It needs no additional model call or embedding service. After selection, cards retain their original chronological order. Six cards is a fixed experimental setting, not an optimized universal memory size. Longer cards also mean that a six-card limit is not a strict token budget.
+All four policies share the same prompt, model, question, and output schema. An answer has to cite song IDs that are present in its memory, and abstain if that memory can't support both sides of the question. Three repetitions per question give 144 answers, 36 per policy. The repetitions measure how much the output varies; there are still only twelve questions.
 
-Every policy receives the same generation prompt, model, question, and output schema. The answer must cite IDs present in its memory and abstain if the memory cannot support both sides of the question. Three stochastic repetitions per question give 144 answers across the four policies. Those repetitions measure output variation on the same questions; they do not create 144 independent musical examples.
+A second model scores each answer from 0 to 4 on coverage (does it address both sides?) and support (is what it says grounded in the cards?). Designated evidence recall doesn't depend on that model. It counts how much of the intended pair shows up in the citations. The means collapse repetitions within each question, then questions within each album, and then weight the four albums equally.
 
-The [LangGraph memory documentation](https://docs.langchain.com/oss/python/langgraph/add-memory) distinguishes thread state and persistence from memory shared across sessions. In this implementation, the graph ingests the archive, selects a context, answers, and validates references. Separate thread IDs isolate each case. `InMemorySaver` demonstrates checkpoints within the running process; it is not durable storage across restarts.
+| Memory | Input tokens / answer | Reduction vs. full | Designated evidence recall | Judge coverage / 4 | Judge support / 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full archive | 3,456.6 | — | 54.2% | 3.28 | 2.81 |
+| Recent 3 | 886.3 | 74.4% | 25.0% | 3.22 | 2.19 |
+| Selective 6 | 1,589.7 | 54.0% | 65.3% | 3.39 | 2.72 |
+| Rolling summary | 395.3 | 88.6% | 5.6% | 2.86 | 2.03 |
 
-The distinction that matters for tokens is simpler: **stored state is not automatically model input**. The application explicitly renders the selected memory into the request. A checkpoint can preserve an entire album while the next model call sees six cards. Merely adding a checkpointer would not create that saving.
+{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Four memory policies compared by generation input tokens against model-judged coverage and designated evidence recall. Selective six uses about 1590 input tokens and has 65 percent evidence recall; the full archive uses about 3457 and has 54 percent recall." caption="Observed pilot results. Similar judge scores conceal substantial differences in evidence retrieval. Small dots show album means, not confidence intervals." >}}
 
-{{< figure src="/img/album-memory/memory-architecture.svg" alt="Private lyrics become anonymous evidence cards. LangGraph stores cards, selects memory, generates an interpretation, and validates it. MLflow records prompts, traces, tokens, and evaluations." caption="The implemented memory experiment. Storage and generation context are separate decisions." >}}
+Between the full archive and the recent three, coverage barely moves. Support does fall, from 2.81 to 2.19, and it's the only one of the two scores that gives any warning. Recall drops by more than half, from 54.2% to 25.0%. For the rolling summary it's down to 5.6%, while the judge still records 2.86 for coverage.
 
-## V. Make the memory policy observable
+Selective six is the promising candidate. It uses roughly half the full archive's input tokens and cites more of the designated evidence, 65.3%. It picks cards with TF-IDF over single words and word pairs, with no extra model call or embedding service, then puts them back in album order. It doesn't win everywhere. Its support is slightly below the full archive's, and its recall runs from 88.9% on *Infest* to 50% on *Californication* and *De todas las flores*. The opening card and the last two take half the slots whatever the question is, and a search over words can miss a paraphrase. Six was a setting fixed for the experiment and never optimized. Since some cards are longer than others, it isn't a token budget either.
 
-[MLflow's LangGraph integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) supplies graph tracing through `mlflow.langchain.autolog()`. The experiment also instruments provider calls and registers the annotation, summary, question, answer, and judge prompts. Per-case runs record the policy, models, prompt identity, selected IDs, output, token usage, and evaluation scores.
+## None of those answers cited both halves
 
-Two classes of evidence must remain separate. Deterministic checks tell us whether cited IDs were available and whether the designated evidence pair survived selection. A separately prompted judge reads the full cards and silver reference to rate support and coverage. It is blind to the policy label but still fallible, and it shares a model provider with the generator. It can also infer limited context from an answer's abstention.
+After looking at one of the cases, I added a **post-hoc diagnostic**, separate from the planned metrics, that counts the answers whose citations span both halves of the album. It's 77.8% for the full archive and 75.0% for selective six. For the recent three and the summary, it's 0%.
 
-Identifier survival is especially weak for a summary. A summary may retain “T02” while losing the particular claim needed from that track. That is why target availability cannot substitute for answer coverage. Conversely, an alternative pair of songs may support a defensible interpretation even if it does not match the designated pair. Exact-ID recall is a diagnostic, not the complete meaning of quality.
+For the recent three that was unavoidable, since the last three songs are all in the second half. But the agent could have abstained, and the judge often rewarded a comparison built from songs near the end.
 
-Token accounting separates card creation, summary updates, question generation, answers, and judges. Comparing only answer tokens would hide the work needed to construct compressed memory. Whether that initial investment pays off depends on how many subsequent questions reuse it.
+The count has limits. Citations that cross the album don't prove that the claims are right. Missing the designated pair isn't always a mistake, either. Some questions have other defensible pairs, and at least three of the twelve reference answers describe one song and give the ID of another. One puts the gratitude toward death on T09, and that card is T10. That may be part of why the full archive only reaches 54.2% with every card in front of it. But noticing that half the album is missing takes no interpretation at all.
 
-## VI. What the cards suggest—and where they flatten the music
+## The missing songs never reached the model
 
-The annotations offer hypotheses worth examining at song level. They do not justify a definitive plot for any of these albums.
-
-In *Californication*, the opening card describes outward movement and connection, while “This Velvet Glove” describes a more intimate desire for understanding. “Road Trippin'” returns to companionship and travel. A possible reading is a change in the scale of connection: broad experience, interpersonal vulnerability, shared excursion. But “Californication” introduces social critique, and “Porcelain” introduces decline. Keeping these differences matters more than forcing every song into a progression from isolation to recovery. For an agent, remembering only the ending would retain travel while losing the contrasting vulnerabilities that make a return worth discussing.
-
-*Infest* asks for a different memory structure. The cards distinguish personal despair in “Last Resort,” family rupture in “Broken Home,” rejection of materialism in “Between Angels and Insects,” and loss of control in “Thrown Away.” These positions can interact without belonging to the same speaker or resolving into one argument. “Tightrope,” treated as its own final unit, does not receive an annotation of simple resolution. A memory that compresses this album into a single emotional label would erase the difference between inward distress and outward social criticism. The agent needs to preserve *objects of conflict*, not merely their intensity.
-
-For *Abbey Road*, juxtaposition is an essential caution. “Maxwell's Silver Hammer” and “Polythene Pam” receive sharply different narrative annotations. “Here Comes the Sun” and “Sun King” share an optimistic register, but that alone cannot explain the album's musical construction. Near the ending, the card for “Carry That Weight” records burden, “The End” records love and connection, and “Her Majesty” records uncertain admiration. Even an apparently final statement has something after it. A memory policy should preserve that coda as evidence against treating the album's nominal ending as its only ending.
-
-In *De todas las flores*, the cards trace solitude and attempted agency in “Vine solita,” longing in “Pasan los días,” healing in “María la curandera,” gratitude toward mortality in “Muerte,” and farewell in “Que te vaya bonito Nicolás.” A defensible hypothesis is that nature changes its interpretive role across the sequence: a medium for emotional release, a resource for healing, and imagery accompanying farewell. Calling this a smooth recovery would lose something. The later songs still hold loss, and the annotation of gratitude toward death should not be mistaken for the absence of tension.
-
-These observations suggest a memory design based on **relations with provenance**: what returns, what changes, what contradicts a proposed reading, and which tracks support each relation. They also expose the limits of our first representation. The tension scale frequently produces the same rating for quite different situations. An ordinal label cannot tell us whether a song is confrontational, grieving, ambivalent, or accepting mortality. The textual claims are more informative than a single trajectory drawn through those numbers.
-
-{{< figure src="/img/album-memory/theme-profiles.svg" alt="Four heatmaps display eight model-annotated themes in track order for Californication, Infest, Abbey Road, and De todas las flores. Ratings range from absent to central." caption="Model-annotated thematic profiles. These are ordinal readings of lyrics, not acoustic measurements or validated emotional trajectories." >}}
-
-### Does the order itself carry a signal?
-
-I compared adjacent songs using cosine similarity between their eight theme ratings, then recalculated mean adjacency for 10,000 shuffled orders per album with a fixed random seed. This is an exploratory diagnostic of the representation. The shuffle preserves the songs and changes their neighbors.
-
-| Album | Observed adjacency | Mean shuffled adjacency | Central 95% of shuffled orders |
-| --- | ---: | ---: | ---: |
-| *Californication* | 0.830 | 0.795 | 0.756–0.835 |
-| *Infest* | 0.851 | 0.832 | 0.795–0.870 |
-| *Abbey Road* | 0.623 | 0.633 | 0.560–0.710 |
-| *De todas las flores* | 0.781 | 0.756 | 0.701–0.815 |
-
-All four observed values fall inside their respective central shuffled ranges. *Californication* sits near the upper end, while *Abbey Road* falls slightly below its shuffled mean. I would not translate either result into a verdict on narrative quality. These coarse theme profiles provide limited separation between the actual ordering and alternative orderings. Four exploratory comparisons also do not support selecting the most favorable one as a confirmed discovery.
-
-{{< figure src="/img/album-memory/order-continuity.svg" alt="Observed adjacent theme similarity falls within the central 95 percent of shuffled-order reference values for each of the four albums." caption="A descriptive ordering diagnostic. A smooth theme sequence is only one possible kind of structure, and this representation excludes musical transitions." >}}
-
-The more useful implication is that **an arc cannot be reduced to neighboring songs being similar**. A contrast can carry an argument. A distant return can matter more than a local transition. A musical transition can be invisible to these lyric features altogether. This is why the memory task asks for evidence across an album rather than rewarding the smoothest thematic curve.
-
-## VII. A valid citation can still point to the wrong claim
-
-One observed *Abbey Road* response makes the problem concrete. Under the recent-three policy, the generator saw only T15, T16, and T17. Asked to compare an earlier and later stance, it answered with T15 and T16. Both identifiers were available, so the deterministic validity check passed.
-
-But the response attributed admiration for a woman to T16. In the actual cards, that description belongs to T17, “Her Majesty.” T16 is “The End.” The response also failed to supply a first-half song. The judge still assigned coverage 3 out of 4 and support 2 out of 4, with no overclaim flag.
-
-This is not a successful answer rescued by a creative interpretation. It is a source-attribution error combined with failure to meet the question's temporal constraint. It demonstrates a limitation of the judge rubric as implemented: it can reward a plausible contrast without adequately checking where that contrast came from.
-
-The lesson is practical. Validate the *claim-to-source relationship*, not only membership in an allowed list. A future release gate should require evidence spanning the requested positions and verify each cited claim against its card. The current pilot preserves the original judge outputs so that this weakness remains visible rather than silently replacing inconvenient scores.
-
-## VIII. The code boundary that controls token use
-
-The generator receives a serialized `memory` field, not the complete graph state. The following excerpt captures that boundary in the executable experiment:
+It's tempting to say the agent forgot the beginning. It never got the beginning, and you can see that in the code. The generator receives a serialized `memory` field, not the complete graph state:
 
 ```python
 def answer(state):
@@ -170,7 +87,122 @@ def answer(state):
     }
 ```
 
-`call` is the experiment's cached provider wrapper. Reformatted for reading, it is this short:
+The graph, meanwhile, does hold the whole album. It connects `ingest → select → answer → validate`, and ingestion loops until every card is stored. The policy acts in `select`.
+
+{{< figure src="/img/album-memory/memory-architecture.svg" alt="Private lyrics become anonymous evidence cards. LangGraph stores cards, selects memory, generates an interpretation, and validates it. MLflow records prompts, traces, tokens, and evaluations." caption="The implemented memory experiment. Storage and generation context are separate decisions." >}}
+
+Each combination of album, policy, question, and repetition runs in its own thread, so no case inherits another's memory:
+
+```python
+graph = build_graph(cards, final_summary)
+result = graph.invoke(
+    {
+        "album": album_id,
+        "policy": "selective6",
+        "probe": probe,
+        "repetition": 0,
+        "archive": [],
+        "cursor": 0,
+    },
+    {
+        "configurable": {"thread_id": case_id},
+        "recursion_limit": 100,
+    },
+)
+```
+
+These are excerpts from the experiment, not a standalone application. `build_graph`, the prompts, and the input files are in the downloadable code. Every case rebuilds its archive to make the isolation explicit, which costs local computation and checkpoint storage but no additional model calls. In production you'd normally ingest the album once and reuse it.
+
+This is where a checkpointer can mislead you. The [LangGraph memory documentation](https://docs.langchain.com/oss/python/langgraph/add-memory) distinguishes a thread's state from memory shared across sessions, and that distinction needs a second one next to it: **stored state is not automatically model input**. A checkpoint can keep an entire album while the next call sees six cards. Adding one doesn't save tokens, and it doesn't guarantee that the evidence arrives. (The `InMemorySaver` in this pilot also lives inside the process and won't survive a restart.)
+
+Calling this attention doesn't help either. People use that word for a listener's concentration, for the weights inside a transformer, and for whatever an application puts in front of its model. You can't see the first two from an API response. You can see the third: which cards arrived, how many tokens the provider reports, and what evidence made it into the answer.
+
+That's enough to locate each loss. [*LongMemEval*](https://arxiv.org/abs/2410.10813), a benchmark for conversational memory, separates indexing, retrieval, and reading; I borrow the distinction, not its scores. The summary loses evidence as it's written, before there's a question. The recent three lose it at selection. With the full archive every card got through, so a missing citation can't be blamed on the memory. Reading a long context has problems of its own: [*Lost in the Middle*](https://arxiv.org/abs/2307.03172) found that performance on its tasks depended on where the information sat. This pilot didn't test whether the same thing happens here.
+
+## A valid citation can point to the wrong song
+
+The case that prompted that diagnostic comes from *Abbey Road*. Under the recent-three policy, the generator saw T15, T16, and T17. The question asked for one song from each half where the stance moves from pain toward something more hopeful. It answered with T15 and T16, and since both IDs were in its memory, the automatic check called them valid.
+
+But the answer says that in T16 the narrator admires a woman. That description is on the card for T17, "Her Majesty." T16 is "The End." So the first half is missing, and on top of that one of the two songs is misattributed. The judge gave it 3 out of 4 for coverage and 2 out of 4 for support, and didn't flag any overclaiming.
+
+There are two kinds of evidence at work, and neither is enough alone. The deterministic check knows whether an ID was available and whether the designated pair survived selection, but it doesn't read the claims. The judge does read them, with every card and a reference answer in view, and it can still reward a plausible contrast without checking where it came from. It doesn't see the policy label, though an abstention can give it a hint, and it shares a provider with the generator. Neither one checked the **link between each claim and its source**.
+
+The case could be reconstructed because every run was recorded. [MLflow's LangGraph integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) captures the graph's traces through `mlflow.langchain.autolog()`, and each run logs the policy, the models, the prompt version, the selected IDs, the output, the tokens, and the judge's scores. The scores were left as they came out, so the weakness stays visible.
+
+## Each album's summary lost something different
+
+The rolling summary is the cheapest policy to read, at 395.3 tokens per answer. Open the four final memories and each one fails in its own way:
+
+| Album | What survived in the final summary | Why it matters |
+| --- | --- | --- |
+| *Californication* | Explicit references only to T14 and T15 | An evolving narrative paragraph displaced earlier evidence. |
+| *Infest* | T12 plus unqualified C1/C2/C3 claim labels | Locally meaningful labels became ambiguous without their track provenance. |
+| *Abbey Road* | A description focused on T17 followed by a list of every track ID | Identifier presence falsely suggested complete evidence availability. |
+| *De todas las flores* | Material from T01 through T06 | Prefix truncation preserved earlier material while later updates failed to survive. |
+
+The prompt asks for no more than 180 words, and after each update the code cuts the text to about 300 tokens, counted with a local tokenizer, keeping the beginning. If the model expands what it already had when it should be rewriting it, the cut can throw away the new material again and again. The final summary of *De todas las flores* reaches the 300-token cap and stops at T06, halfway through the album. It's a flaw in this design, and a different summary might not have it.
+
+The *Abbey Road* summary is more treacherous. It keeps all 17 identifiers, so the availability check reports the designated pair as complete. None of its nine answers cited either of the two songs designated for its question. A summary can hold on to "T02" after losing what T02 said, like the index of a book whose pages have been torn out.
+
+Seven of the 36 summary answers failed the ID check, all of them on *Infest*. They weren't inventing songs. Next to T12 they cited C1, C2, C3, or "Caution," labels that belong to the claims and the warning on a card. The summary had copied them without saying which song they came from, and the model took them for sources.
+
+The summary was also the only policy that ever abstained, nine times, though not very consistently. In six of those nine, the judge still gave 4 out of 4 for coverage to an answer saying it couldn't identify the songs, so the summary's 2.86 is inflated. All of this argues against releasing this summary as the only memory for interpreting an album.
+
+## The cards had already lost some of the evidence
+
+Everything so far compares how much of the cards survives, and the cards had already lost something before the comparison began. The corpus is 56 units:
+
+| Artist | Album | Analytical units |
+| --- | --- | ---: |
+| Red Hot Chili Peppers | *Californication* | 15 |
+| Papa Roach | *Infest* | 12 |
+| The Beatles | *Abbey Road* | 17 |
+| Natalia Lafourcade | *De todas las flores* | 12 |
+
+The twelve for *Infest* are the original eleven listed tracks plus the hidden song "Tightrope," indexed separately. These are four albums picked for contrast, and they don't stand for anyone's complete work.
+
+The collector looks up each lyric on Genius, checks that artist and title match, and records the URL, the position, and a hash. Full lyrics stay in a private cache. A model gets the numbered lines without being told the album or the artist, and fills in the card: the stance, how the song moves, what's left unresolved, eight thematic ratings, three paraphrased claims with their line numbers, and a caution about the reading. These are **silver annotations**, evidence produced by a model that no person has validated. The "full archive" holds every card. It doesn't hold every possible reading of the lyrics.
+
+There are other losses. Spanish lyrics are paraphrased in English so the task uses one language. Hiding the metadata doesn't stop a model from recognizing a famous song. And the music is missing: no melody, harmony, timbre, or production. Two songs can be joined by a transition the lyrics never mention. Natalia Lafourcade [describes *De todas las flores*](https://www.natalialafourcade.com.mx/en/de-todas-las-flores) in her own words, and I kept that text out on purpose, because afterward it would have been hard to tell whether a reading came from the lyrics or from her.
+
+Another model wrote the questions from the complete cards before any answer ran, and a validator rejected pairs that broke the rules. It had been told to leave out positions and still left coarse hints like "first half." They don't reveal any IDs, and every policy got the same questions, but it's a deviation from the protocol and it's on record.
+
+## What the memory of each album would have to keep
+
+I use *arc* for a relationship between positions in an album: something that returns, a contrast, a change in stance, a tension left open. An argumentative arc asks for something more, a position that meets resistance. Either one is a hypothesis that needs particular songs to support it, and two of those songs may speak in different voices, or share a concern and disagree about it. Read that way, the cards suggest that each album needs something different remembered.
+
+In *Californication*, the first card is about moving outward and connecting, "This Velvet Glove" is about a more intimate wish to be understood, and "Road Trippin'" goes back to companionship and travel. You could read that as a change of scale. But in between come the social criticism of the title track and the decline in "Porcelain." An agent that remembered only the ending would keep the trip and lose the vulnerability that makes the return interesting.
+
+"Anguish" would fit all of *Infest* and hide what each song is up against: personal despair in "Last Resort," family rupture in "Broken Home," rejection of materialism in "Between Angels and Insects," loss of control in "Thrown Away." "Tightrope" doesn't close it with a simple resolution, either.
+
+With *Abbey Road*, what matters is juxtaposition. "Maxwell's Silver Hammer" and "Polythene Pam" get very different annotations, and "Here Comes the Sun" and "Sun King" share an optimistic register that can't explain how the album is built. Near the end, "Carry That Weight" records a burden, "The End" love and connection, and then "Her Majesty" still turns up with its uncertain admiration. That coda has to stay, or the story closes one song early.
+
+In *De todas las flores*, the cards move through solitude in "Vine solita," longing in "Pasan los días," healing in "María la curandera," gratitude toward death in "Muerte," and farewell in "Que te vaya bonito Nicolás." You could call that a recovery, except that the last songs still carry a loss. Nature seems to change roles along the way, from release to remedy to company at the goodbye.
+
+{{< figure src="/img/album-memory/theme-profiles.svg" alt="Four heatmaps display eight model-annotated themes in track order for Californication, Infest, Abbey Road, and De todas las flores. Ratings range from absent to central." caption="Model-annotated thematic profiles. These are ordinal readings of lyrics, not acoustic measurements or validated emotional trajectories." >}}
+
+The numbers on the cards don't pick this up. The tension scale often gives the same value to very different situations, and a 3 can't say whether a song is confronting someone, grieving, or accepting death. The written claims tell you more. That points to what would be worth storing: **relations with provenance**, meaning what returns, what changes, what contradicts the proposed reading, and which songs support each one.
+
+## Similar neighbors don't make an arc
+
+There was a simpler way to look for an arc, which is to measure whether each song resembles the next. Neighboring songs were compared by cosine similarity over their eight theme ratings, and the calculation was repeated on 10,000 shuffled orders per album with a fixed seed.
+
+| Album | Observed adjacency | Mean shuffled adjacency | Central 95% of shuffled orders |
+| --- | ---: | ---: | ---: |
+| *Californication* | 0.830 | 0.795 | 0.756–0.835 |
+| *Infest* | 0.851 | 0.832 | 0.795–0.870 |
+| *Abbey Road* | 0.623 | 0.633 | 0.560–0.710 |
+| *De todas las flores* | 0.781 | 0.756 | 0.701–0.815 |
+
+{{< figure src="/img/album-memory/order-continuity.svg" alt="Observed adjacent theme similarity falls within the central 95 percent of shuffled-order reference values for each of the four albums." caption="A descriptive ordering diagnostic. A smooth theme sequence is only one possible kind of structure, and this representation excludes musical transitions." >}}
+
+All four albums land inside the central range of their own shuffles. *Californication* sits near the top edge and *Abbey Road* a little below its mean, but four exploratory comparisons don't entitle anyone to pick the most striking one and call it a finding. These profiles barely separate the real order from other possible ones, and that says nothing about how good the albums are as narratives.
+
+A contrast can carry an argument, and a return can matter more than the step from one song to the next. That's why the pilot's questions ask for distant evidence and give no credit for a smooth curve.
+
+## The 88.6% leaves out the cost of building the summary
+
+The token counts in this post come from provider receipts. `call` saves every completed call with its model, ID, usage, and latency:
 
 ```python
 def call(kind, key, system, user, model=GEN, max_tokens=1200, temperature=0):
@@ -204,71 +236,7 @@ def call(kind, key, system, user, model=GEN, max_tokens=1200, temperature=0):
     return result
 ```
 
-Its key distinguishes real repetitions without adding the repetition label to the prompt. Completed responses retain the provider's model identifier, request ID, usage, and latency. Resuming the experiment reuses those receipts instead of treating repeated execution as new evidence.
-
-The graph connects `ingest → select → answer → validate`; ingestion loops until all cards are stored. The experiment invokes a separate thread for each album, policy, question, and repetition:
-
-```python
-graph = build_graph(cards, final_summary)
-result = graph.invoke(
-    {
-        "album": album_id,
-        "policy": "selective6",
-        "probe": probe,
-        "repetition": 0,
-        "archive": [],
-        "cursor": 0,
-    },
-    {
-        "configurable": {"thread_id": case_id},
-        "recursion_limit": 100,
-    },
-)
-```
-
-These are excerpts from the experiment rather than a standalone application: `read`, `write`, and `dumps` are small JSON helpers, and `GEN` is `gpt-4o-mini`. `build_graph`, the prompt constants, and the input files are in the downloadable code. Each comparison rebuilds its archive to make state isolation explicit. A deployed reader would normally ingest an album once and reuse its persistent archive; repeated ingestion here incurs local computation and checkpoint storage, but no additional model calls.
-
-The pilot ran with MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0, and Python 3.13. Generation, annotation, and summary updates use `gpt-4o-mini`; question construction and judging use `gpt-4.1-mini`. The dependency lockfile records the remaining environment. These model aliases can change server-side, so the per-call resolved model identifiers and cached outputs are also part of the evidence.
-
-## IX. What happened when we reduced context?
-
-All 144 answer cases completed, with 144 corresponding judge calls. MLflow recorded 144 graph traces and 144 separate judge-call traces. The following means first collapse repetitions within each question, then questions within each album, then weight the four albums equally.
-
-| Memory | Input tokens / answer | Reduction vs. full | Designated evidence recall | Judge coverage / 4 | Judge support / 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Full archive | 3,456.6 | — | 54.2% | 3.28 | 2.81 |
-| Recent 3 | 886.3 | 74.4% | 25.0% | 3.22 | 2.19 |
-| Selective 6 | 1,589.7 | 54.0% | 65.3% | 3.39 | 2.72 |
-| Rolling summary | 395.3 | 88.6% | 5.6% | 2.86 | 2.03 |
-
-Input tokens come from the provider's usage receipts, including the instruction and question. The 300-token summary cap uses a local tokenizer estimate; it is not a promise that the complete provider request contains 300 tokens. Output length changed much less: the policy means ranged from about 119 to 126 output tokens per answer.
-
-{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Four memory policies compared by generation input tokens against model-judged coverage and designated evidence recall. Selective six uses about 1590 input tokens and has 65 percent evidence recall; the full archive uses about 3457 and has 54 percent recall." caption="Observed pilot results. Similar judge scores conceal substantial differences in evidence retrieval. Small dots show album means, not confidence intervals." >}}
-
-Selective six is a promising candidate here: it uses roughly half the full archive's input tokens and retrieves more of the designated evidence in the generated citations. That is not evidence of uniformly better interpretation. Its support score is slightly lower than the full archive's, and its performance varies by album. In *Infest*, designated recall reaches 88.9%; in *Californication* and *De todas las flores*, it is 50%. The chosen opening and closing anchors also consume half the slots regardless of the question.
-
-The recent-three result is more concerning. Its coverage score remains close to the full baseline, but none of its answers cites a track from each album half. This is unavoidable from the supplied context: the last three songs all belong to the second half. The generator never abstains under this policy. The judge often rewards a comparison assembled from the available ending, even though that comparison fails the cross-album requirement.
-
-I added a **post-hoc diagnostic**, explicitly separate from the planned primary metrics, to count answers whose citations span both halves. It reaches 77.8% for full context, 75.0% for selective six, and 0% for both recent three and summary. This check still cannot prove that the cited claims are correct. It can expose a temporal failure that the judge missed. Exact target recall is also not an exhaustive measure: some questions admit defensible alternative evidence pairs.
-
-### The summary did not simply forget the oldest song
-
-Inspecting the final memories reveals several different failure mechanisms:
-
-| Album | What survived in the final summary | Why it matters |
-| --- | --- | --- |
-| *Californication* | Explicit references only to T14 and T15 | An evolving narrative paragraph displaced earlier evidence. |
-| *Infest* | T12 plus unqualified C1/C2/C3 claim labels | Locally meaningful labels became ambiguous without their track provenance. |
-| *Abbey Road* | A description focused on T17 followed by a list of every track ID | Identifier presence falsely suggested complete evidence availability. |
-| *De todas las flores* | Material from T01 through T06 | Prefix truncation preserved earlier material while later updates failed to survive. |
-
-The summary policy requests no more than 180 words and applies a deterministic prefix cap of 300 locally estimated tokens after each update. That implementation choice matters. If the model expands the opening material instead of rewriting within the budget, the cap can repeatedly discard new information. The Natalia result is a failure of this particular update-and-truncate design, not a general law that summarization forgets recent songs.
-
-The Beatles summary illustrates a different trap. It retains every identifier, so the ID-availability proxy reports complete coverage of the designated pair. Yet its generated answers recover none of those designated IDs. An index without the corresponding claims is not sufficient memory.
-
-Summary answers also cite unavailable identifiers in seven of 36 cases. Only the summary policy abstains at all—nine times—but that caution is inconsistent. These observations argue against releasing this rolling summary as the sole interpretive memory.
-
-### Count the work required to build the memory
+(`read`, `write`, and `dumps` are small JSON helpers, and `GEN` is `gpt-4o-mini`. It's reformatted for reading.) The key tells repetitions apart without putting their label in the prompt. If the experiment is interrupted, resuming it reuses the receipts, so running something twice never passes for new evidence.
 
 | Stage | Completed calls | Input tokens | Output tokens |
 | --- | ---: | ---: | ---: |
@@ -278,28 +246,32 @@ Summary answers also cite unavailable identifiers in seven of 36 cases. Only the
 | All policy answers | 144 | 227,805 | 17,758 |
 | Blind-policy judging | 144 | 482,350 | 10,633 |
 
-The eight question calls include regenerated sets after invalid evidence pairs. One earlier request was rejected for JSON-mode formatting and returned no usage receipt; it is not included as a completed generation. The questions retain coarse positional hints such as first or second half, despite the initial instruction to omit positions. They reveal no exact target IDs. That protocol deviation is recorded, and every policy receives the same frozen questions.
+Input per answer includes the instruction and the question, which is why the summary, capped at 300, averages 395.3. Output changed much less, averaging between 119 and 126 tokens depending on the policy. The eight question calls include sets that had to be regenerated. One earlier request was rejected over JSON formatting, returned no receipt, and isn't counted.
 
-The 88.6% reduction for summary describes **answer input**, not total cost. For one answer to each of the twelve questions, full context would consume 41,479 input tokens. Summary answers would consume 4,744, but their rolling updates already consumed 27,875: 32,619 combined. That is a 21.4% input-token reduction before adding common annotation work. Output tokens, provider pricing, caching discounts, and judge costs are separate; this is not a dollar saving estimate. More reuse can amortize preparation, but it cannot recover evidence already discarded.
+The 88.6% saving is about the answer's input. To answer the twelve questions once, the full archive would use 41,479 input tokens. The summary would use 4,744, plus the 27,875 it took to keep updating it: 32,619, or 21.4% less, before the annotation work that all policies share. That isn't a dollar figure, since it leaves out output, prices, caching discounts, and the judge. More questions would spread the preparation further. They wouldn't bring back the evidence lost when the summary was written.
 
-The judge stage consumed more input tokens than all answer policies combined. That is acceptable for a small research comparison, but a deployed system should not automatically rerun this entire evaluation workload for every user question. Keep a curated regression set and inspect production failures selectively.
+What an agent's whole trajectory costs is the subject of [Part II](/post/2026-09-11-memory-is-not-context/).
 
-## X. A proposal: remember relations, retrieve evidence, check the claim
+## What a memory policy should promise before release
 
-The pilot supports a concrete direction for the next agent. Keep the complete source archive outside the generation context. Alongside each song card, maintain a compact relation record: a proposed return, a change in stance, or counterevidence; the supporting track and claim IDs; and an explicit uncertainty. Such a record is an interpretive hypothesis, not a replacement for its source cards.
+The previous post asked that a prompt reach production with a version and evaluations behind it. The proposal here is to ask the same of memory, with a contract written before anyone sees the results. For this task it would have three clauses:
 
-For *Californication*, a relation might connect broad movement and companionship to a later, more intimate desire for connection. For *Infest*, it should distinguish social rejection from personal loss of control. For *Abbey Road*, it should preserve contrasting characters and the coda. For *De todas las flores*, it should retain the difference between healing and farewell. Those distinctions are what a generic emotional summary tends to flatten.
+1. Whatever the question requires has to be in memory, with its content and not only its ID. If it isn't, the agent fetches another card or abstains.
+2. The citations cover the distance the question asks for: a song from each half, or two songs at least four positions apart.
+3. Every claim matches the card it cites.
 
-At question time, the proposed agent would retrieve relation records, expand their source cards within a token budget, and check whether the question's required positions are represented. If the evidence is insufficient, it would retrieve another card or abstain. After generation, it would verify each claim against its cited card. MLflow would record the selected evidence, expansion decision, token budget, and validation outcome as part of the run.
+A good score from the judge doesn't make up for a breach. The recent three wouldn't get past the first clause, whether they scored 3.22 or 4. Even the full archive meets the second in only 77.8% of its answers, so the contract also has to say how often each clause must hold. The third wasn't measured in this pilot. The *Abbey Road* case only turned up by reading the answer.
 
-That extension has **not** been measured in this pilot. Selective six is the implemented starting point. The next comparison should test relation retrieval against that baseline on new questions, ideally written and judged by independent readers, with the token budget fixed in advance. The questions used to diagnose this system should not also become the only proof that its revision works.
+The next agent would leave the full archive outside the context and keep, next to the cards, a short record of relations: a return, a change in stance, or a piece of counterevidence, with the IDs of the songs and claims that support it and a note on how uncertain it is. For *Infest* it would keep social rejection apart from personal loss of control; for *De todas las flores*, healing apart from farewell. When a question arrived, it would retrieve relations, open their cards within a token budget, check that the required positions are there, and, after writing, verify each claim. MLflow would record those decisions as part of the run.
 
-The result I would carry into AI Software Engineering is specific: a memory policy can make an answer much cheaper while leaving its apparent quality nearly unchanged—and still remove the very evidence the question requires. We should release memory policies with the same discipline as prompts: explicit contracts, inspectable sources, reproducible cases, and evaluation that can reject a fluent answer.
+That design has **not** been measured here; Part II tests one version of it, with relations and a context that can expand. To earn its place it would have to beat selective six on new questions, ideally written and judged by independent readers, with the budget fixed in advance. The questions that exposed these failures can't be the only proof that they've been fixed.
+
+The contract takes human work. Someone has to say what evidence each question needs before seeing the answers. That was possible here because the questions were built around a designated pair, and in a real application you'd seldom be handed one. It takes tokens as well: the judge consumed 482,350 of input, more than all 144 answers together. That's fine for a small comparison, but a deployed system shouldn't rerun the whole evaluation for every user's question. Keep a small set of regression cases, and look into production failures selectively.
 
 ## Reproduce and inspect
 
-The [experiment package](/examples/album-memory-study.zip) includes the source code, dependency lockfile, design and execution notes, public provenance manifest, 56 evidence cards, final memories, questions, all 144 answer records, aggregate CSV files, figure generators, and a structural verification report. Full lyrics, credentials, the local MLflow database, and local trace artifacts are excluded.
+The [experiment package](/examples/album-memory-study.zip) has the code, the lockfile, design and execution notes, the provenance manifest, the 56 cards, the final memories, the questions, all 144 answer records, aggregate CSVs, figure generators, and a verification report. It leaves out full lyrics, credentials, the MLflow database, and local traces. You can open the [policy means](/examples/album-memory/policy_means.csv) and [album means](/examples/album-memory/album_means.csv) directly.
 
-The [policy means](/examples/album-memory/policy_means.csv) and [album means](/examples/album-memory/album_means.csv) can be inspected directly. The package's README explains how to fetch the inputs with your own credentials and rerun each stage. Offline aggregation can be repeated from the included public cards and receipts; live regeneration can differ because the provider models and source pages may change.
+The pilot ran on MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0, and Python 3.13. `gpt-4o-mini` annotated, summarized, and answered; `gpt-4.1-mini` wrote the questions and judged. The README explains how to fetch the lyrics with your own credentials and rerun each stage. You can redo the aggregation offline. A new run may give different results, because the models behind those aliases and the source pages change, which is why the resolved model and the output of every call were saved.
 
-Verification checked 56 source hashes, all 144 planned album/policy/question/repetition combinations, provider receipts, completed MLflow runs, graph traces, evidence-line bounds, and thread isolation. Hugo also builds the article and its figures. These checks establish that the experiment ran as recorded. They do not turn its musical interpretations or model-judge scores into ground truth.
+Verification covered the 56 hashes, the 144 planned combinations, the receipts, the MLflow runs and traces (144 for the graph and 144 for the judge), the bounds of the line numbers cited on the cards, and thread isolation. That establishes that the experiment happened as recorded. Whether the interpretations are any good is for someone who knows the albums to say.

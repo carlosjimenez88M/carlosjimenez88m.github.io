@@ -7,82 +7,65 @@ categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 ---
 
+About two months ago, the Raspberry Pi 5 with the most memory hit the market: 16 GB of RAM, for $120. That's enough memory to load a quantized Llama 2 13B. On an 8 GB Pi, the model file alone, at 7.9 GB, would take nearly all of it. Fitting doesn't make it fast, though: the larger the model, the slower it writes on the Pi's CPU.
 
-Less than two months ago, the most powerful version of the Raspberry Pi 5 hit the market, featuring 16GB of RAM. While its price ($120 USD) is a valid discussion point, as someone who uses these devices as servers for deployment testing and efficiency evaluation at the code level, I want to explore its utility from a **computer science perspective** in the context of **MLOps and LLMs testing**.
+The price is a fair thing to argue about. I use these devices as servers, for deployment testing and for evaluating efficiency at the code level, and I want to explore what that memory changes for MLOps and for testing LLMs.
 
-## Raspberry Pi Utility
+## A server is a brain you reach over SSH
 
-Let's start with some common applications to build on ideas:
+The Raspberry Pi is a single-board microcomputer. Give it SSH access and, whatever peripherals you attach, it can act as a computational brain, which is essentially the definition of a server. You keep working on your usual computer, macOS or Windows, and have a real Linux environment one session away.
 
-- **Web Server:** Particularly useful for **FastAPI** users who need a lightweight, deployable environment.
-- **Deployment Testing and Task Automation:** Python users can use `cron` to schedule background execution tasks.
-- **Development Server:** Access the Pi via SSH and run deployments in a **Linux environment** to monitor application status via logs.
-- **AI Hat:** With an accelerator such as the **Coral Edge TPU**, it can run models faster, but only for **inference**: the most the Coral does in training is [retrain the last layer of a model](https://coral.ai/docs/edgetpu/faq/). Models are trained on another machine and deployed here.
-  - The **Pi 5 features a 4-core ARM Cortex-A76 CPU at 2.4 GHz**, but it is **not optimized for ML-intensive computations**.
-  - For heavier work, the alternative is another machine next to the Pi, not an add-on for it. **NVIDIA's DIGITS**, now sold as [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), is a complete computer with its own GPU.
-  - **RAM remains a bottleneck** for certain deployments.
+There's plenty for it to do around the house. If you use Python, `cron` will run your background tasks on a schedule. As a NAS (network-attached storage) it shares files over NFS, and where internet access is limited or missing it can be the multimedia server. It's particularly useful for home automation experiments.
 
-## Raspberry Pi as a Server
+If you build your APIs with FastAPI, the Pi gives you a lightweight place to deploy them, and you can watch the application's logs from the same SSH session. With Docker for the containers and Kubernetes to orchestrate them, it becomes a good place to debug images and processes on a small scale, and to do some serious unit testing. Grafana can monitor the deployments.
 
-Since the Raspberry Pi is a **single-board microcomputer**, it serves as a **domestic server** that can be leveraged in **Edge Computing**. Regardless of the peripherals used to enhance its functionality, SSH access allows it to act as a **computational brain**—essentially, the definition of a server.
+## The model arrives already trained
 
-It’s the best of both worlds: you keep working on your usual computer (macOS or Windows) and have a real Linux environment one SSH session away.
+I work in Machine Learning DevOps Engineering (MLOps), which takes the practices of DevOps and extends them to the entire lifecycle of a model, so that deployment is automated, stable, and able to grow. On the Pi, that cycle picks up after training. Its CPU, a 4-core ARM Cortex-A76 at 2.4 GHz, isn't optimized for ML-intensive computation.
 
-By using the **Pi as the computational brain**, developers can **experiment, control applications, data, and processes** running on it.
+An accelerator such as the Coral Edge TPU can run some models faster, but it only helps with inference: the most it does in training is [retrain the last layer](https://coral.ai/docs/edgetpu/faq/). For heavier work, the alternative is another machine next to the Pi. NVIDIA's DIGITS, now sold as [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), is a complete computer with its own GPU.
 
-Additionally, setting up the **Pi as a NAS (Network-Attached Storage)** server allows for **file sharing via NFS**, centralizing data security, or even functioning as a **multimedia server** in areas with limited or no internet access. This is particularly useful for **home automation experiments**.
+Since the model comes from somewhere else, you always need to know which version is running. Automating the deployment makes it easier to version models and keep releases in order. `mlflow run .` runs an MLflow project, which can include that step, and with Docker you can test and distribute the API and the model together. For computer vision, NLP, and time series, TensorFlow Lite does the job efficiently. LLMs are where memory starts to matter.
 
-From an **application server perspective**, which is the focus of this post, **API-based servers** are of primary interest. By using the Pi for **DevOps**, it serves as a **low-scale technology testing tool**. When combined with **Docker for containerization** and **Kubernetes for orchestration**, it provides an **efficient debugging environment** for image and process testing—especially for serious **unit testing**. Additionally, **Grafana can be used** to monitor deployments.
+## With 16 GB, a 13B model fits
 
-## Raspberry Pi in MLOps
+With 8 GB, the Pi can run models of 8B, eight billion parameters, if they're **quantized**, meaning stored with fewer bits per parameter, about 4 in this case. Llama 3.1 8B, in the Q4_K_M format, is a 4.9 GB file. With 16 GB you can fit models like Llama 2 13B, also quantized: 7.9 GB in Q4_K_M, 9.2 GB in Q5_K_M.
 
-My current area of work is **Machine Learning DevOps Engineering (MLOps)**. While **DevOps** focuses on software engineering practices, **MLOps** extends this to managing the entire **ML model lifecycle**. The role of **Machine Learning DevOps Engineers** is to ensure **automation, scalability, and stability** in model deployment.
+The model isn't the only thing in memory. The context and the operating system are there too, so a 13B can take up around 10 GB, and what's left is for your other services.
 
-Using the Raspberry Pi for **trained model deployment** highlights the **importance of version tracking and lifecycle management**. The **focus here is inference**, especially for **LLMs that require significant RAM**.
+The 16 GB take care of space, but the speed drops as the model grows. How far it drops, and whether you can live with it, is something you find out by measuring on your own Pi.
 
-- **With 8GB RAM**, the Pi can run **8B parameter models** if they are quantized to about 4 bits (Llama 3.1 8B in Q4_K_M is a 4.9 GB file).
-- **With 16GB RAM**, models like **Llama 2 13B** fit, also quantized (7.9 GB in Q4_K_M, 9.2 GB in Q5_K_M).
+## Set it up so heat doesn't slow it down
 
-The model isn't the only thing in memory: leave room for the context and the operating system. And fitting in RAM doesn't make it fast; the larger the model, the slower it writes on the Pi's CPU.
+Install the 64-bit Raspberry Pi OS, preferably the Lite version, without a desktop, to leave more RAM for the model. If you're coming from an earlier Pi, forget about splitting memory with the GPU: [on the Pi 5 those settings have no effect](https://www.raspberrypi.com/documentation/computers/config_txt.html).
 
-Additionally, **TensorFlow Lite** can be used for **Computer Vision, NLP, and time series models** efficiently.
+The Pi 5 draws more power and heats up under load, with continuous inference for instance. If it gets too hot it slows itself down (*thermal throttling*), and your answers slow down with it. Give it a heatsink and fan, or a case with active ventilation, and feed it from a 5V/5A supply, such as the official 27W USB-C one. With a 3A supply, the Pi limits the current it gives to USB devices, and your SSD may be one of them.
 
-From an **MLOps perspective**, automated deployments (e.g., `mlflow run .`) facilitate **model versioning and efficient release policies**. Using **Docker**, APIs and models can be **deployed, distributed, and tested**, ensuring **optimized artifacts** that prevent server overload. **Temperature control** is crucial for service reliability—especially for **high-intensity requests**.
-
-
-## Raspberry Pi 5 (16GB) in LLMOps
-
-To set up an **LLMOps environment**, follow these steps:
-
-### 1. Install the 64-bit Raspberry Pi OS.
-### 2. Optimize performance:
-
-- **Cooling & Power:** The **Raspberry Pi 5** consumes more power and heats up under load (e.g., continuous inference). Use a **5V/5A power supply** (the official 27W USB-C one; with a 3A supply the Pi limits the current it gives to USB devices, such as an SSD) and **adequate cooling** (heatsink + fan or active ventilation case) to avoid *thermal throttling*.
-- **CPU Governor to "performance":**
+Set the CPU governor to "performance":
 
   ```bash
   echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
   ```
 
-  The change lasts until the next reboot.
+The change lasts until the next reboot.
 
-- **Optimize RAM Usage:** Install **Raspberry Pi OS Lite**, without a desktop, to leave more RAM for the **LLM models**. The GPU memory split of earlier models doesn't apply: [on the Pi 5 those settings have no effect](https://www.raspberrypi.com/documentation/computers/config_txt.html).
-- **Fast Storage:** Use an **SSD via USB 3.0** instead of a microSD card for **faster read/write speeds**. The Pi 5 supports **M.2 NVMe storage via PCIe adapters** for **even better disk performance**.
-- **Avoid Swap:** With **16GB RAM**, a quantized **7B parameter model** should fit entirely in memory. If larger models (e.g., **13B, ~10GB RAM**) leave you short next to your other services, enable **zram swap** (`sudo apt install zram-tools`).
+For storage, an SSD over USB 3.0 reads and writes faster than a microSD card, and an M.2 NVMe drive on a PCIe adapter does better still. Avoid swap while you can: a quantized 7B model should fit entirely in the 16 GB. If a 13B leaves you short next to your other services, enable zram swap (`sudo apt install zram-tools`).
 
-## Dependencies for LLMs
+## Install what the test needs first
 
-### 1. System Update:
+To measure speed, all you need is an updated system and the build tools. Python, Docker, and Kubernetes are for whatever you set up afterward.
+
+### The system and the tools
+
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-### 2. Install essential tools:
 ```bash
 sudo apt install -y build-essential git wget cmake python3-pip python3-venv
 ```
 
-### 3. Install Python dependencies:
+### The Python dependencies
 
 Raspberry Pi OS doesn't let `pip` install into the system Python, so create a virtual environment first:
 
@@ -92,27 +75,33 @@ source ~/llmops/bin/activate
 pip install mlflow wandb llama-cpp-python fastapi uvicorn
 ```
 
-### 4. Install Docker (optional for deployment):
+### Docker and Kubernetes, if you're going to use them
+
+Docker, for deployment:
+
 ```bash
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
 sudo usermod -aG docker $USER
 ```
 
-### 5. Install Kubernetes (k3s) for orchestration (optional):
+Kubernetes (k3s), for orchestration. Raspberry Pi OS starts without the memory cgroups k3s needs, so add `cgroup_memory=1 cgroup_enable=memory` to the end of the line in `/boot/firmware/cmdline.txt` and reboot before you install it:
+
 ```bash
 curl -sfL https://get.k3s.io | sudo sh -
 ```
 
-## Running Llama 2 on Raspberry Pi
+## Measure how many tokens per second your Pi writes
 
-### 1. Download a **quantized** Llama 2 model (GGUF format):
+Start with Llama 2 7B, which is smaller than the 13B and downloads already quantized, in GGUF format:
+
 ```bash
 mkdir -p ~/models && cd ~/models
 wget -O llama2-7b-chat.Q4_K_S.gguf https://huggingface.co/TheBloke/Llama-2-7b-Chat-GGUF/resolve/main/llama-2-7b-chat.Q4_K_S.gguf
 ```
 
-### 2. Compile **llama.cpp** (optimized for CPU inference):
+Compile llama.cpp, which is optimized for CPU inference:
+
 ```bash
 cd ~
 git clone https://github.com/ggml-org/llama.cpp.git
@@ -121,12 +110,17 @@ cmake -B build
 cmake --build build --config Release -j 4
 ```
 
-### 3. Run an inference test:
+And run the test:
+
 ```bash
 ./build/bin/llama-cli -m ~/models/llama2-7b-chat.Q4_K_S.gguf -p "Hello, can you introduce yourself?" -n 50 --single-turn
 ```
 
-You will see the model load, its reply (cut at 50 tokens by `-n 50`) and, at the end, the speed in tokens per second for reading the prompt and for writing the reply. The second figure tells you whether the model is usable on your Pi. I have no saved output to show you here, so I give no figures of my own.
+You'll see the model load, its reply (cut at 50 tokens by `-n 50`), and, at the end, two speeds in tokens per second: one for reading the prompt and one for writing the reply. The second tells you whether the model is usable on your Pi. There's no saved output to show you here, so this post doesn't give a figure.
+
+Fifty tokens isn't many. If you're going to handle one request after another, raise that number and see whether the speed holds once the board heats up.
+
+Run that test before you plan a service on top of it. It costs you a download and a build, and it helps you decide what to do with the memory. If the 7B already feels slow, the 13B will be slower, even though it fits. In that case the 16 GB are good for something else: keeping a small model running alongside the rest of your services.
 
 ## References
 
@@ -134,5 +128,3 @@ You will see the model load, its reply (cut at 50 tokens by `-n 50`) and, at the
 - [MLflow Documentation](https://mlflow.org/docs/latest/index.html)
 - [Hugging Face Models](https://huggingface.co/TheBloke/Llama-2-7b-Chat-GGUF)
 - [llama.cpp GitHub](https://github.com/ggml-org/llama.cpp)
-
-

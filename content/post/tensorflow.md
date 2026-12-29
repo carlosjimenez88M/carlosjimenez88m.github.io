@@ -7,83 +7,52 @@ categories: ["MLOps", "Edge Computing"]
 tags: ["tensorflow", "pytorch", "mlflow", "edge-ai", "deep-learning"]
 ---
 
-### Reflections on TensorFlow in the context of the modern AI engine and the evolving role of Data Scientists
+I own all three editions of *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow*, by Aurélien Géron, and I go back to them often, both as an MLOps engineer, when I'm optimizing models, and as an educator. Two questions from that book have stayed with me. How do you know when a model has reached its performance ceiling? And how do you update it when the data distribution shifts? It's also where I met TensorFlow, which I went on to use in my first edge machine learning projects, an area I'm still passionate about.
 
-Throughout my journey in the world of data, I’ve witnessed many changes — some tools fading out of popularity while others take the spotlight. R, for example, has become more niche, used mostly by statisticians and academics. Flask, once a common choice for lightweight APIs, gradually gave way to FastAPI thanks to its modularity and support for asynchronous features, redefining how APIs are designed and deployed.
-
-While these shifts are worth noting, today’s post focuses on TensorFlow, not just as a framework, but as a case study of how the need for rapid experimentation and testing environments is reshaping the AI landscape. Ultimately, it’s a reflection on innovation and the importance of tools that are close to deployment, yet don’t require massive compute power to start building.
-
-### The Book That Started It All
-One book that significantly influenced my career as a data scientist is Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow by Aurélien Géron. In fact, I own all three editions, and I frequently revisit them both for my work as an MLOps engineer—when optimizing models—and in my role as an educator.
-
-Thanks to this book, I was able to internalize critical concepts such as:
-
-* How do you know when a model has reached its performance ceiling?
-
-* How do you update a model when the data distribution shifts?
-
-This foundational knowledge led me into the world of Deep Learning, which continues to dominate the market today, especially with the rise of LLMs.
-
-### TensorFlow: A Defining Path
-That book also introduced me to TensorFlow, a robust and well-documented framework backed by Google. It proved invaluable in my early Edge Machine Learning projects—an area I remain passionate about.
-
-But not everything was smooth. TensorFlow 1.x had several major drawbacks: static graphs made debugging difficult, the syntax lacked the clarity of idiomatic Python, and the learning curve was steep. While TensorFlow 2.x addressed many of these issues, it didn’t offer seamless migration for TF1 projects, creating additional friction within the community.
-
-Its technical complexity and tightly coupled architecture ultimately hindered broader adoption, especially in a Python-dominated developer ecosystem.
-
-### The Rise of PyTorch
-In Google searches, TensorFlow was ahead in 2020, the two were almost level through 2021 and 2022, and PyTorch pulled clearly ahead during 2023 (the chart is at the end of the post). Several factors contributed to this shift:
-
-1. NLP and LLMs: Most models on Hugging Face were built with PyTorch.
-
-2. Academic Research: among papers that use one of the two frameworks, PyTorch went from about 7% to almost 80% in a few years, according to [AssemblyAI](https://www.assemblyai.com/blog/pytorch-vs-tensorflow-in-2023).
-
-3. Startups and Innovation: PyTorch’s dynamic graph execution, fully Pythonic design, and ease of debugging made it the go-to choice for rapid prototyping, where the time between an idea and its first experiment matters most.
-
-### 2022: The Tipping Point
-By 2022, PyTorch had clearly become the dominant framework for published models. In the [same AssemblyAI analysis](https://www.assemblyai.com/blog/pytorch-vs-tensorflow-in-2023), of the models on Hugging Face:
-
-* Almost 92% were available only for PyTorch.
-
-* About 8% were available only for TensorFlow.
-
-OpenAI had already [announced in January 2020](https://openai.com/index/openai-pytorch/) that it was standardizing on PyTorch. Even in fields like Computer Vision, PyTorch established itself as the framework of choice.
-
-### Google’s Shift Toward JAX
-
-In parallel, Google began focusing its efforts on JAX/Flax, a framework geared more toward research. While JAX has not yet achieved mainstream adoption or stood out in model competitions, its emergence marked a strategic pivot—Google began moving away from TensorFlow as its default deep learning platform.
-
-A telling sign: the official TensorFlow YouTube channel significantly reduced its publishing frequency, and newer Google research releases were already being built with JAX.
-
-### Keras’ New Role: Beyond TensorFlow
-One final point worth noting is the evolution of Keras. With version 3, it’s no longer exclusive to TensorFlow. It is now multi-backend, supporting PyTorch, JAX, and of course, TensorFlow. This change allows tools like Keras Tuner to be used across different frameworks, promoting more flexible, framework-agnostic development workflows.
-
-### Why TensorFlow Lost Ground (My Perspective)
-Taken together, these shifts led to TensorFlow’s gradual decline in both research and production. Despite Google’s powerful TPU infrastructure—which works well with TensorFlow—the broader market and research community moved in a different direction.
-
-To me, the breaking point wasn’t just the lack of backward compatibility or internal complexity—it was the lack of Pythonic elegance. In a field dominated by Python developers, this became a critical flaw.
-
-The battle may have been lost—not because TensorFlow lacked potential, but because the needs of the ecosystem evolved faster than the framework itself.
-
-
-### A fun fact (interesting tidbit)
-There's something that caught my attention, and I'm going to present two graphs. The first one shows searches according to Google Trends from May 2020 to May 2025, where the blue line is TensorFlow and the red one is PyTorch. I had talked about the decline of the framework, and you can see how interest in it falls from 2023 on, but what particularly catches my attention is that PyTorch also goes down at the end, after its peak in 2024. I don't know if it has something to do with Rust, or if researchers and developers have fewer publications, considering we're in an era where model releases or versions are an everyday occurrence.
+Here's what happened to that framework in Google searches from May 2020 to May 2025. The blue line is TensorFlow and the red one is PyTorch:
 
 ![Google Trends chart of searches from May 2020 to May 2025: TensorFlow (blue) starts ahead, both run almost level through 2021 and 2022, and PyTorch (red) pulls ahead in 2023, peaks in 2024 and drops at the end while TensorFlow keeps falling](/img/comparative.png)
 
-In the second graph, also obtained from Google Trends, something else caught my attention even more: TensorFlow (in blue) still leads the searches in most of Latin America, in the African countries with data, in India and in part of Eastern Europe, such as Ukraine. The five places with the most interest in it are Ecuador, Colombia, Iraq, Indonesia and Peru. These are searches, not usage in industry, but there's something to infer from that, and it would be worth analyzing who is still searching for it and why.
+TensorFlow was ahead in 2020, the two were almost level through 2021 and 2022, and PyTorch pulled clearly ahead during 2023. How does a well-documented framework with Google behind it lose that much ground?
+
+## Too much friction between an idea and an experiment
+
+TensorFlow 1.x used static graphs, which made debugging difficult, and its syntax lacked the clarity of idiomatic Python, so the learning curve was steep. TensorFlow 2.x fixed many of those problems, but TF1 projects didn't migrate smoothly, and that created more friction in the community. PyTorch had dynamic graphs, read like Python, and was easy to debug. When you're prototyping, what matters most is the time between an idea and its first experiment, and that's where it had the edge.
+
+The lack of backward compatibility and the internal complexity both hurt, but to me the breaking point was the lack of Pythonic elegance. In a field dominated by Python developers, that became a critical flaw.
+
+## By 2022, the published models were in PyTorch
+
+Of the Hugging Face models available in just one of the two frameworks, almost 92% were in PyTorch and about 8% in TensorFlow, according to [an analysis by AssemblyAI](https://www.assemblyai.com/blog/pytorch-vs-tensorflow-in-2023). In the eight research venues it looked at, PyTorch went from about 7% to almost 80% of the papers that use one of the two, in a few years. If you wanted to start from a published model, especially in NLP and later with LLMs, you'd most likely find it in PyTorch, and the hours you spent porting it to another framework came out of your time to experiment.
+
+[The same analysis](https://www.assemblyai.com/blog/pytorch-vs-tensorflow-in-2023) gave TensorFlow the win on deployment, thanks to TensorFlow Serving and TensorFlow Lite. Having the better tools for getting to production wasn't enough to keep the researchers.
+
+## OpenAI chose speed and shared code
+
+Those percentages tell us where people went, but not why. In at least one case, the explanation is in writing. In [January 2020](https://openai.com/index/openai-pytorch/), OpenAI announced that it was standardizing on PyTorch. Until then it had picked a framework for each project based on its strengths, and settling on one would make it easier for the team to create and share implementations of its models. The main reason was to make large-scale research on GPUs more productive: in its work on generative modeling, the time between one iteration and the next had gone from weeks to days.
+
+Neither reason has to do with which framework they liked better. They also left a door open, since they'd use a different one when there was a specific technical reason to.
+
+## Google was moving to JAX, too
+
+In parallel, Google began focusing its efforts on JAX and Flax, which are geared more toward research. JAX hasn't reached mainstream adoption yet, but with it Google began moving away from TensorFlow as its default deep learning platform. Two details gave it away: the official TensorFlow YouTube channel was publishing far less often, and newer Google research releases were already being built with JAX.
+
+Keras changed as well. Since version 3 it runs on TensorFlow, PyTorch, or JAX, and tools like Keras Tuner work with any of them. If Keras is the part you like, switching engines no longer means giving it up.
+
+## PyTorch drops too, and Latin America still searches for TensorFlow
+
+Something in the first chart caught my attention: PyTorch also goes down at the end, after its peak in 2024. I don't know if it has something to do with Rust, or if researchers and developers have fewer publications, considering we're in an era where model releases or versions are an everyday occurrence. I'd have to look into it.
+
+The map by country caught my attention even more:
 
 ![Google Trends map by country: TensorFlow (blue) leads in most of Latin America, India, Indonesia, Spain, Turkey, Ukraine and several African countries; PyTorch (red) leads in the United States, Canada, Russia, China and Australia. The list of regions with the most interest in TensorFlow shows Ecuador, Colombia, Iraq, Indonesia and Peru](/img/tf2.png)
 
+TensorFlow, in blue, still leads the searches in most of Latin America, in the African countries with data, in India, and in part of Eastern Europe, such as Ukraine. The five places with the most interest in it are Ecuador, Colombia, Iraq, Indonesia, and Peru. These are searches, not usage in industry, but there's something to infer from that, and it would be worth analyzing who's still searching for it and why. These are the data points, and they should be shared.
 
-### Final Thoughts
-* Deep Learning reached a stage where graph flexibility and computational efficiency became decisive factors in framework adoption.
+## On a team, taste comes later
 
-* As in all things, technological Darwinism prevailed—driven by LLMs, agentic systems, and RAG-based architectures, experimentation speed and model development agility became more valuable than raw power.
+As in all things, there was some technological Darwinism here. TensorFlow didn't lack potential; the needs of the ecosystem changed faster than the framework did, and with LLMs, agentic systems, and RAG, being able to experiment quickly is worth even more. Its future might lie in niche areas like home automation and edge AI.
 
-* Startups and the industry as a whole paved the path toward innovation, and while TensorFlow fought many worthy battles, its future might lie in niche areas like domotics and Edge AI.
+So before choosing a framework for a team, I'd ask two things: how long it takes that team to get from an idea to a running experiment, and what stack it already shares. I may personally enjoy working with TensorFlow, but in production environments, that choice could come at a cost if it's not aligned with the team's common stack. Following this rule has a cost of its own: sometimes you have to give up the tool you like best.
 
-* The key takeaway is this: in machine learning, development speed and team-wide standardization outweigh personal preferences. I may personally enjoy working with TensorFlow, but in production environments, that choice could come at a cost if it’s not aligned with the team's common stack.
-
-That’s all for this entry—
-I hope you enjoyed these reflections!
+That's all for this entry. I hope you enjoyed these reflections!

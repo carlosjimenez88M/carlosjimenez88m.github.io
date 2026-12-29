@@ -9,27 +9,36 @@ aliases:
   - /mlops/
 ---
 
-Exploring the intersection of machine learning and DevOps - from model versioning to automated deployments.
+The same model, tested on the same 4,128 districts, is off by 20.40% on average when the data is prepared the way it was in training, and by 107.01% when the API prepares it its own way. Both runs finish without an error. MLOps lives in the stretch between those two numbers, and most of the posts on this page deal with some part of it.
 
-## Featured Posts
+They were written between 2024 and 2026, at different depths, and you don't have to read them all. Start with the section closest to what you're doing. If you're coming from a notebook and don't know which one that is, read the first two in order.
 
-### 📦 [Artifacts and Pipelines in MLOps with MLflow Projects](/post/artifacts-designs/)
-Introduction to artifacts, MLproject manifests, and pipeline orchestration for reproducible ML workflows.
+## You want to repeat a run and get the same result
 
-### 🧱 [Anatomy of an MLOps Pipeline, Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)
-The first of three parts on a complete pipeline. It continues with [Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/) and [Part 3: Testing, Serving Skew, and Production Readiness](/post/anatomia-pipeline-mlops-part-3-en/).
+Start with [Artifacts and Pipelines in MLOps with MLflow Projects](/post/artifacts-designs/). It's the smallest example on the blog: one script that trains a classifier on the Iris dataset, its parameters declared with `argparse`, and an `MLproject` file that says how to run it. The idea to take with you is that an artifact is a contract between two steps. All you need is to be able to read Python.
 
-### 📝 [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/)
-The most recent MLflow post: prompts versioned and released like any other artifact.
+## You have the steps and need them to become a system
 
-### 🤖 [MLflow for Generative AI Systems](/post/mlflow_genai/)
-An earlier overview (legacy) of MLflow for tracing, evaluation, and versioning of LLM applications. For current work, start with the previous post.
+The *Anatomy of an MLOps Pipeline* series takes a housing price model from downloading the data to serving predictions. It assumes you already know how to train models, it's long, and it describes the repository as it was in February 2026. Read it in order the first time:
 
-### 🍓 [Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs](/post/mlops-servers-raspberry/)
-Using Raspberry Pi as a development server for MLOps testing and edge deployments.
+1. [Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/). Seven steps, each in its own folder, and what they leave in writing: how missing data was filled in, which model won, and which one was registered.
+2. [Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/). GitHub Actions, Docker, FastAPI, and how the work is divided between Weights & Biases and MLflow.
+3. [Part 3: Testing, Serving Skew, and Production Readiness](/post/anatomia-pipeline-mlops-part-3-en/). Where the 107.01% comes from, how it gets back down to 20.40%, and which test would have caught it.
 
-### 🔧 [MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad](/post/mlops_raspberrypi5/)
-Complete setup guide for running MLflow, Docker, and VS Code on a Raspberry Pi for MLOps development.
+If you already have a model behind an API, go straight to Part 3 and compare how you prepare the data in training with how you prepare it when you serve.
 
-### 📚 [Why TensorFlow Lost Ground to PyTorch](/post/tensorflow/)
-Reflections on TensorFlow vs PyTorch in the modern AI landscape and implications for MLOps workflows.
+## Your model is an LLM and what changes is the prompt
+
+Read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) first. It covers versioning a prompt, evaluating it, and deciding what evidence it needs before it's released. It uses MLflow 3.16.0 and synthetic documentation, so it teaches a workflow and doesn't report improvements measured in production.
+
+The two most recent posts that use MLflow apply it to an experiment with agents, and they go together. [What Should an Agent Remember?](/post/2026-09-11-langgraph-mlflow-album-memory/) compares four ways of giving an agent memory across 144 answers about music albums. [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) is the second part, and it follows the full cost of an answer: 2,326 tokens of memory in the final context, out of 19,831 across thirteen calls.
+
+[MLflow for Generative AI Systems](/post/mlflow_genai/), from October 2025, is the earlier overview, with short snippets on tracing, evaluation, and versioning. It's useful for a quick look at the vocabulary. For current work, use the September 2026 posts.
+
+## You want a machine of your own to practice on
+
+A Raspberry Pi 5 is enough to run MLflow and Docker at home. [MLOps on a Raspberry Pi 5](/post/mlops_raspberrypi5/) is the installation, step by step, up to opening VS Code from an iPad. Then [Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs](/post/mlops-servers-raspberry/) explains what fits in 16 GB, and how to measure the speed a language model writes at there. You can read these two whenever you like; the rest of the page doesn't depend on them.
+
+## You're choosing a framework for a team
+
+[Why TensorFlow Lost Ground to PyTorch](/post/tensorflow/) stands on its own. It goes over what happened to TensorFlow between 2020 and 2025, and ends with two questions to ask before you choose: how long your team takes to get from an idea to a running experiment, and what stack it already shares.

@@ -11,247 +11,50 @@ series:
   - Statistical Learning
   - Machine Learning
 readerGuide:
-  summary: "What can a model learn from finite data, and what remains uncertain? This walkthrough develops prediction, estimation, bias and variance, and classification through mathematical explanations and Python examples."
-  scope: "A teaching essay on statistical learning, with examples and simulations. Its introductory scenarios are not deployment recommendations."
+  summary: "With a fixed model, collecting more data only shrinks one part of the error. No curve beat a straight line at predicting how diabetes progresses from BMI; Advertising needed a more flexible model, and Iris needed the petals measured too. The walkthrough follows Chapter 2 of ISLP, with formulas and code."
+  scope: "A teaching essay built on small, well-known datasets, plus an invented causal simulation. Some results change with the random seed, and the KNN errors are slightly optimistic because they come from the same folds used to choose K."
 ---
 
-## Abstract
+To predict how diabetes progresses from body mass index (BMI), the first experiment tries fifteen models, from a straight line up to a degree-15 polynomial. The straight line wins. And only 0.6% of its test error is variance, the part that goes down when you collect more data. The other 99.4% would barely move with many more patients.
 
-Imagine you are a hospital administrator deciding whether to deploy a machine learning model that predicts which ICU patients will deteriorate in the next six hours. The model was built by a talented team, trained on two years of electronic health records, and achieves 89% accuracy on a held-out test set. The question you actually need to answer is not in the model card: *what does the model not know — and what can it not know, regardless of how much more data you feed it?*
+What is that 99.4% made of? Would another model fix it, or other variables, or nothing at all? The question comes from Chapter 2 of *An Introduction to Statistical Learning with Applications in Python* (ISLP), by Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, and Jonathan Taylor. Here we put it to three datasets, and each one gives a different answer.
 
-Statistical learning is the discipline concerned with recovering unknown functions from data. That sentence sounds modest. It is not. Every scientific instrument, every predictive model, every medical test rests on the assumption that observable patterns carry information about latent structure — that $Y$ encodes something about $X$ beyond noise. The formal machinery for making this precise, and the fundamental limits of what can be learned, constitute the foundation of the field.
+## More data shrinks only part of the error
 
-This post covers the core ideas from Chapter 2 of *An Introduction to Statistical Learning with Python* (ISLP, Hastie, Tibshirani, James & Taylor) — but with an eye toward what the textbook leaves underspecified. We derive the bias-variance decomposition from first principles, simulate it empirically, connect it to Bayesian and frequentist perspectives, and situate it inside the broader epistemological problem of induction.
-
-**The central claim:** The bias-variance tradeoff is not an engineering inconvenience. It is a mathematical expression of the fundamental impossibility of learning from finite samples without prior assumptions. No model selection trick, no regularization scheme, no ensemble method dissolves it — they only rearrange the terms. Understanding *why* will change how you read every model evaluation paper you encounter.
-
----
-
-## TL;DR
-
-- Statistical learning estimates $f$ in $Y = f(X) + \varepsilon$; prediction minimizes $E[(Y - \hat{f}(X))^2]$; inference asks *how* $X$ affects $Y$
-- **Reducible error** $= [f(X) - \hat{f}(X)]^2$ vanishes with perfect $f$; **irreducible error** $= \text{Var}(\varepsilon)$ never does
-- Bias-variance decomposition: $\text{MSE}(\hat{f}(x_0)) = \text{Var}(\hat{f}(x_0)) + [\text{Bias}(\hat{f}(x_0))]^2 + \text{Var}(\varepsilon)$
-- On the diabetes data (BMI only), more flexibility does not pay: the lowest bootstrap test MSE is at degree 1, and by degree 12 the variance explodes at the edges of the data
-- The **Bayes classifier** achieves the minimum possible test error — but requires knowing $Pr(Y=j \mid X=x_0)$, which we never know
-- KNN approximates the Bayes classifier: $\hat{f}(x_0) = \frac{1}{K}\sum_{x_i \in \mathcal{N}_0} y_i$; small $K$ → high variance, large $K$ → high bias
-- **Datasets:** Advertising (TV + Radio + Newspaper → Sales), sklearn diabetes, sklearn Iris
-- Stratified splits can reduce evaluation variance, but the gain is not guaranteed: on Advertising, σ(MSE) dropped 11.8% with one seed and rose 17.0% with another
-- Point-wise variance is heteroskedastic: highest at data-sparse extremes, lowest at the training center
-- When Var is a tiny share of the error at the optimal model, more data will not help much — what remains is bias, noise, or both, and test error alone cannot tell you which
-- The vanishing Newspaper coefficient is a confounding problem: $E[Y|T=1] - E[Y|T=0] \neq$ causal effect when $T \not\perp (Y(0), Y(1))$; association ≠ causation, and the gap has a formal name — selection bias
-- **Double ML** (Frisch-Waugh-Lovell + LASSO) estimates causal effects in high dimensions by residualizing both $Y$ and $T$ on controls $X$ before regressing; prediction machinery serves causal identification
-- **Doubly Robust** ATE estimation is valid when *at least one* of the outcome model or propensity model is correctly specified — ML flexibility now serves as insurance against model misspecification
-
----
-
-## What is Statistical Learning?
-
-### The Formal Setup
-
-We observe $n$ data points $\{(x_1, y_1), \ldots, (x_n, y_n)\}$ where each $x_i \in \mathbb{R}^p$ is a vector of $p$ predictors and $y_i \in \mathbb{R}$ (or a discrete label set) is the response. We assume:
+We observe a response $Y$ and some predictors $X$, and we assume they're connected by a function we don't know:
 
 $$Y = f(X) + \varepsilon$$
 
-where:
-- $f : \mathbb{R}^p \to \mathbb{R}$ is a **fixed but unknown** function capturing the systematic relationship
-- $\varepsilon$ is a **random error term**, independent of $X$, with $E[\varepsilon] = 0$ and $\text{Var}(\varepsilon) = \sigma^2$
-
-Statistical learning is the problem of estimating $f$ from the observed data. This deceptively simple framing contains every regression, classification, and density estimation problem in the field.
-
-### Two Fundamentally Different Goals
-
-The goal determines the method. Always.
-
-**Prediction** treats $f$ as a black box: we want $\hat{Y} = \hat{f}(X)$ to be accurate, and we do not care whether $\hat{f}$ is interpretable. A neural network predicting ICU mortality in the next 24 hours from 200 physiological signals is a prediction problem. The doctor needs the number, not the mechanism.
-
-**Inference** treats $f$ as a window into causal structure: we want to understand *which* predictors affect $Y$, *how much*, and *in which direction*. Does increasing TV advertising budget by \$1,000 increase sales? By how much, holding Radio constant? Here interpretability is not a nice-to-have — it is the entire point.
-
-The tension between these goals is real and unavoidable. A model can be maximally accurate and maximally opaque simultaneously (neural networks). Or interpretable and modestly accurate (linear regression). The art is knowing which regime your problem lives in.
-
-### Reducible vs. Irreducible Error
-
-Given any estimator $\hat{f}$, the expected prediction error at point $x$ decomposes as:
+The function $f$ is fixed, and the error $\varepsilon$ is random and independent of $X$, with mean zero and variance $\sigma^2$. Statistical learning is the job of estimating $f$ from the data at hand. If we hold the estimate $\hat{f}$ and the point $X$ fixed, the expected error has two parts:
 
 $$E[(Y - \hat{f}(X))^2] = \underbrace{[f(X) - \hat{f}(X)]^2}_{\text{Reducible}} + \underbrace{\text{Var}(\varepsilon)}_{\text{Irreducible}}$$
 
-The **reducible error** measures how far our estimate is from the true $f$. With a better model or more data, this can approach zero — in principle. The **irreducible error** $\sigma^2$ is the variance of the noise process. No estimator can do better than this, regardless of how complex it is or how much data you have. It is the floor of prediction uncertainty.
+The first can shrink, in principle, with a better model or more data. The second is a floor: even someone who knew $f$ couldn't predict any better. But $\varepsilon$ holds more than chance: everything that affects $Y$ and that we didn't measure is in there too, so the floor belongs to *these* variables, and it can drop the day we measure others.
 
-This decomposition has a sharp philosophical implication: **even a perfect model cannot perfectly predict**. If the data-generating process contains genuine randomness (measurement noise, unmeasured confounders, quantum-level stochasticity), prediction error persists. The question is how much of the *reducible* error we can eliminate with the data we have.
-
-Think of weather forecasting. The best numerical weather models in the world — fed every atmospheric measurement available — still cannot tell you with certainty whether it will rain in your city next Tuesday. Not because the models are imperfect (though they are), but because the atmosphere is a chaotic system: small perturbations in initial conditions compound into large prediction errors at the timescale of days. That inherent atmospheric chaos is irreducible error. It is not model failure. It is the floor of what any forecast can achieve, and it does not move no matter how many satellite observations you add.
-
----
-
-## Estimating f: Parametric vs. Non-Parametric
-
-### Parametric Approaches
-
-A **parametric model** assumes $f$ has a specific functional form governed by a finite parameter vector $\theta \in \mathbb{R}^k$. The canonical example is the linear model:
-
-$$f(X) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_p X_p$$
-
-Estimation reduces to finding $\hat{\beta}$ from data — a $k$-dimensional problem regardless of how many data points we have. This is the parametric advantage: **dimensionality reduction**. We replace the infinite-dimensional problem of estimating an unknown function with the finite-dimensional problem of estimating $k$ numbers.
-
-The risk: if the true $f$ is not well-approximated by the assumed form, the model suffers from **specification error** (a form of bias). You are committing to a shape before seeing the full picture.
-
-### Non-Parametric Approaches
-
-**Non-parametric models** make no explicit assumption about the form of $f$. They let the data speak. The tradeoff: without assumptions, you need *more* data to reliably estimate $f$, and you are perpetually at risk of **overfitting** — fitting the noise of the training set rather than the signal.
-
-### Python: OLS on the Advertising Dataset
-
-The Advertising dataset contains 200 markets with TV, Radio, and Newspaper advertising budgets (in thousands of dollars) and Sales (in thousands of units). We fit a linear model with `statsmodels`:
-
-```python
-import pandas as pd
-import numpy as np
-import statsmodels.api as sm
-import matplotlib.pyplot as plt
-
-# Load Advertising dataset
-# Source: https://www.statlearning.com/resources-python
-url = "https://www.statlearning.com/s/Advertising.csv"
-ads = pd.read_csv(url, index_col=0)
-
-# Design matrix: TV + Radio + Newspaper
-X = ads[["TV", "radio", "newspaper"]]
-y = ads["sales"]
-
-X_const = sm.add_constant(X)
-model = sm.OLS(y, X_const).fit()
-
-print(model.summary())
-```
-
-**Output:**
-
-```
-                            OLS Regression Results                            
-==============================================================================
-Dep. Variable:                  sales   R-squared:                       0.897
-Model:                            OLS   Adj. R-squared:                  0.896
-Method:                 Least Squares   F-statistic:                     570.3
-Date:                Tue, 29 Dec 2026   Prob (F-statistic):           1.58e-96
-Time:                        11:28:52   Log-Likelihood:                -386.18
-No. Observations:                 200   AIC:                             780.4
-Df Residuals:                     196   BIC:                             793.6
-Df Model:                           3                                         
-Covariance Type:            nonrobust                                         
-==============================================================================
-                 coef    std err          t      P>|t|      [0.025      0.975]
-------------------------------------------------------------------------------
-const          2.9389      0.312      9.422      0.000       2.324       3.554
-TV             0.0458      0.001     32.809      0.000       0.043       0.049
-radio          0.1885      0.009     21.893      0.000       0.172       0.206
-newspaper     -0.0010      0.006     -0.177      0.860      -0.013       0.011
-==============================================================================
-Omnibus:                       60.414   Durbin-Watson:                   2.084
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):              151.241
-Skew:                          -1.327   Prob(JB):                     1.44e-33
-Kurtosis:                       6.332   Cond. No.                         454.
-==============================================================================
-
-Notes:
-[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
-```
-
-Look at what just happened. We included all three advertising channels and asked OLS: *what is the conditional effect of each, holding the others fixed?* The answer is unsettling in precisely the right way.
-
-**Newspaper is statistically insignificant** ($p = 0.860$). Its 95% confidence interval spans $[-0.013, 0.011]$ — the data are completely uninformative about the sign of Newspaper's effect. This is already surprising if you had previously looked at the marginal correlation between Newspaper spending and Sales (which is positive). But the deeper revelation is in the sign itself.
-
-The Newspaper coefficient is **practically zero** (−0.001) despite a positive marginal correlation with Sales (0.228). On its own, Newspaper has a slope of 0.055; with Radio in the model, that slope vanishes. The minus sign should not be read as harm, because the interval includes zero. Why does it vanish? Because Radio and Newspaper budgets are correlated (0.354): markets that spend heavily on one tend to spend heavily on the other. On its own, Newspaper was collecting credit that belonged to Radio.
-
-This is the story of an omitted variable, but it points toward something deeper. The model is telling us that *partial effects are not marginal effects* — what Newspaper "does" to Sales, holding Radio fixed, is completely different from what Newspaper "does" to Sales when Radio is free to vary with it. This distinction is not a quirk of this dataset; it is an unavoidable feature of any observational regression with correlated predictors.
-
-From a business decision standpoint: a manager looking only at the marginal correlation would increase Newspaper budget alongside Radio, expecting a lift. The OLS model says: *conditional on what TV and Radio already explain, there is no evidence that Newspaper adds anything*. The practical recommendation is to reallocate Newspaper budget to TV or Radio, where the conditional effects are large and precisely estimated. But note carefully: this is still an associational recommendation, not a causal one. The section below will make that distinction formal.
-
-$R^2 = 0.897$ means the model explains 89.7% of Sales variance. In contrast, the remaining 10.3% reflects two fundamentally different things: *reducible error* from omitted features (competitor budgets, pricing, seasonality) and *irreducible error* from genuine randomness in market outcomes. Without replicated observations at the same $(TV, Radio, Newspaper)$ combination across different markets or time periods, we cannot separate these two sources. This is a fundamental limitation of cross-sectional observational data — a point the $R^2$ statistic alone cannot reveal.
-
-### From Coefficient to Cause: The Identification Problem
-
-The disappearance of the Newspaper effect is not just a statistical curiosity. It is the entry point to one of the most consequential conceptual distinctions in applied data science: the difference between an association and a causal effect.
-
-The OLS coefficient tells us: *conditional on TV and Radio*, a one-thousand-dollar increase in Newspaper budget is associated with a change of $-0.001$ thousand units in Sales, that is, about one unit fewer, and indistinguishable from zero. But "associated with" is not the same as "causes." To claim a causal effect, we need to answer a counterfactual question: *what would Sales have been for that exact market if Newspaper budget were \$1,000 lower, with all other factors held exactly equal?*
-
-That question has a formal framework: **Rubin's potential outcomes model**. For each market $i$, define:
-
-- $Y_i(1)$ = Sales if the market is "treated" (high Newspaper spend)
-- $Y_i(0)$ = Sales if the market is "untreated" (low Newspaper spend)
-
-The **observed outcome** combines them through treatment assignment $T_i \in \{0,1\}$:
-
-$$Y_i = T_i \cdot Y_i(1) + (1 - T_i) \cdot Y_i(0)$$
-
-This is the **fundamental problem of causal inference**: we observe only one of $Y_i(0)$ or $Y_i(1)$ for each unit, never both. The causal effect for unit $i$ is $Y_i(1) - Y_i(0)$ — a quantity we can never directly compute.
-
-What we can define are population-level estimands:
-
-$$\text{ATE} = E[Y(1) - Y(0)] \quad \text{(Average Treatment Effect)}$$
-$$\text{ATT} = E[Y(1) - Y(0) \mid T = 1] \quad \text{(Average Treatment Effect on the Treated)}$$
-
-The naive comparison $E[Y \mid T=1] - E[Y \mid T=0]$ — what you'd compute by just comparing high-Newspaper and low-Newspaper markets — equals the ATT only when treatment is independent of potential outcomes: $T \perp (Y(0), Y(1))$. In the Advertising data, that condition almost certainly fails. Markets that spend heavily on Newspaper are systematically different — likely larger, more urban, with different baseline sales trajectories — from markets that spend little. This is **selection bias**.
-
-Building on the potential outcomes framework, we can decompose the naive comparison into a causal effect plus a bias term:
-
-$$\underbrace{E[Y \mid T=1] - E[Y \mid T=0]}_{\text{Naive association}} = \underbrace{ATT}_{\text{Causal effect}} + \underbrace{E[Y(0) \mid T=1] - E[Y(0) \mid T=0]}_{\text{Selection bias}}$$
-
-The selection bias term measures the *baseline difference* between treated and untreated units — how different high-Newspaper markets would have been from low-Newspaper markets even if neither had run any Newspaper ads. If larger markets both advertise more in newspapers and sell more regardless of advertising, this term is positive, and the naive comparison overestimates the true causal effect of Newspaper.
-
-The standard fix is the **Conditional Independence Assumption (CIA)**: given observed covariates $X$, treatment assignment is independent of potential outcomes:
-
-$$Y(0), Y(1) \perp T \mid X$$
-
-Under CIA, the conditional average treatment effect is identified:
-
-$$E[Y \mid X, T=1] - E[Y \mid X, T=0] = \text{ATE}(X)$$
-
-In the OLS context: $\alpha$ in $Y = \alpha T + X\beta + \varepsilon$ identifies the causal effect of $T$ under CIA — i.e., only if the included covariates $X$ block all backdoor paths from $T$ to $Y$. Whether TV and Radio suffice as controls depends on domain knowledge we cannot derive from the data alone.
-
-*The OLS coefficient is a real number we can compute precisely. Whether it represents a causal effect depends on assumptions external to the model — and that is not a flaw in OLS. It is a structural limit of what observational data can tell us, regardless of the estimator we use.*
-
----
-
-## The Bias-Variance Tradeoff
-
-This section is the heart of the post. Read it slowly.
-
-### The Full Decomposition
-
-For a fixed test point $x_0$, the expected test MSE over repeated training sets of size $n$ is:
+On top of that, a different training sample would have produced a different $\hat{f}$. To account for that we average over many samples of the same size, and at a test point $x_0$, with $y_0 = f(x_0) + \varepsilon_0$, the error splits in three:
 
 $$E\left[(y_0 - \hat{f}(x_0))^2\right] = \underbrace{\text{Var}\left(\hat{f}(x_0)\right)}_{\text{Variance}} + \underbrace{\left[\text{Bias}\left(\hat{f}(x_0)\right)\right]^2}_{\text{Bias}^2} + \underbrace{\text{Var}(\varepsilon)}_{\text{Irreducible}}$$
 
-Where:
-- **Variance** $= E\left[\hat{f}(x_0)^2\right] - \left(E\left[\hat{f}(x_0)\right]\right)^2$ — how much $\hat{f}$ fluctuates across different training sets
-- **Bias** $= E\left[\hat{f}(x_0)\right] - f(x_0)$ — systematic gap between average prediction and truth
-- $y_0 = f(x_0) + \varepsilon_0$ with $E[\varepsilon_0] = 0$
+**Bias**, $E[\hat{f}(x_0)] - f(x_0)$, is how far off the average prediction is, and **variance** is how much the prediction moves from one sample to the next.
 
-**Derivation sketch.** Let $\hat{f} = \hat{f}(x_0)$, $f = f(x_0)$, $\bar{f} = E[\hat{f}]$. Then:
+The derivation is short. Write $\hat{f}$ for $\hat{f}(x_0)$ and $f$ for $f(x_0)$, and let $\bar{f}$ be the average $E[\hat{f}]$. The noise at the new point has nothing to do with the estimate, so the cross term vanishes:
 
 $$E\left[(y_0 - \hat{f})^2\right] = E\left[(f + \varepsilon - \hat{f})^2\right]$$
 $$= E\left[(f - \hat{f})^2\right] + 2E\left[\varepsilon(f - \hat{f})\right] + E[\varepsilon^2]$$
 $$= E\left[(f - \hat{f})^2\right] + \sigma^2 \quad \text{(since } \varepsilon \perp \hat{f}\text{)}$$
 
-Then:
+Then add and subtract $\bar{f}$, and the cross term vanishes again:
+
 $$E\left[(f - \hat{f})^2\right] = E\left[(f - \bar{f} + \bar{f} - \hat{f})^2\right] = (f - \bar{f})^2 + E\left[(\hat{f} - \bar{f})^2\right]$$
 $$= \text{Bias}^2 + \text{Var}(\hat{f})$$
 
-*In plain terms: every model's error decomposes into three contributors — how wrong it is on average (bias), how much its predictions fluctuate across different training sets (variance), and how noisy the world itself is (irreducible error). You can engineer the first two. You cannot touch the third.*
+A rigid model tends to have high bias and low variance: it misses in the same direction every time. A flexible one can be right on average and still change so much from sample to sample that you shouldn't trust the one you happened to get. The best model is the one that minimizes the sum. With finite, noisy data, nobody can promise zero for both without already knowing $f$.
 
-This is not just an algebraic identity. It says: **no estimator can simultaneously have zero bias and zero variance when trained on finite data**. Reducing bias typically requires increasing model flexibility, which increases variance. This is the fundamental tradeoff.
+As long as the model stays the same, what more data mostly buys you is lower variance. The trouble is that when we evaluate a model, the sum is all we see.
 
-### Intuition
+## With BMI alone, the straight line wins
 
-- **High bias, low variance**: A rigid model (e.g., $f(x) = \beta_0 + \beta_1 x$ when the truth is nonlinear). It consistently misses the target in the same direction. Stable but wrong.
-- **Low bias, high variance**: A flexible model (e.g., degree-15 polynomial). It can hit the target on average, but individual predictions scatter wildly depending on which training data it saw. Accurate in expectation but unreliable in practice.
-- **Irreducible error**: Always there. Cannot be reduced.
-
-The optimal model minimizes the *sum* of bias² + variance, not either term in isolation.
-
-### Python: Simulating the Tradeoff
-
-We simulate the decomposition directly using polynomial regression across degrees 1 through 15 on the diabetes dataset:
+The first experiment uses scikit-learn's diabetes dataset with a single variable, BMI. It sets aside 30% of the data for testing and trains each polynomial 100 times, each time on a different bootstrap resample of the rest. That shows how much the predictions change when the data do:
 
 ```python
 import numpy as np
@@ -328,29 +131,23 @@ print(f"Min test MSE: {min(mse_list):.2f}")
 print(f"At degree {opt_deg}: Bias²={bias2_list[opt_deg-1]:.2f}, Var={var_list[opt_deg-1]:.2f}")
 ```
 
-**Output:**
-
 ```
 Optimal polynomial degree: 1
 Min test MSE: 3904.16
 At degree 1: Bias²=3881.74, Var=22.42
 ```
 
-![Bias-Variance Tradeoff: Bias² and Variance across polynomial degrees on the diabetes dataset](/tidytuesday/2026-03-12-statistical-learning/bias_variance_tradeoff.png)
+![Test error by polynomial degree on the diabetes dataset, on a log scale: the minimum is at degree 1, and from degree 7 on, variance outweighs the Bias² term](/tidytuesday/2026-03-12-statistical-learning/bias_variance_tradeoff.png)
 
-**Only 0.6% of this model's test MSE is variance.** At the optimal degree, which is 1: Var = 22 out of 3904. The model is not oscillating between different training sets, and that has a direct practical implication: adding more training data would barely improve performance.
+The lowest test MSE, 3,904.16, belongs to the straight line. Only 22.42 of that is variance: a straight line only has two numbers to learn and comes out almost the same on any resample, so training it on more data would barely improve the result.
 
-And the other 99.4%? The code labels it Bias², but look at what it compares: the mean prediction against `y_test`, which contains noise. We never observe $f(x_0)$ in real data, so that term is **bias² plus irreducible error**, inseparable here. Calling it all "bias" would be a mistake.
+And the other 3,881.74? The code calls it Bias², but look at what it compares: the mean prediction against `y_test`, which contains noise. With real data we never observe $f(x_0)$, so that number holds squared bias and irreducible error together, and this experiment can't pull them apart.
 
-With this variable there is no U-shape to admire: the total error is lowest at the simplest model and grows from there, because each extra degree adds variance without removing enough bias. The U is the classical pattern, not a law that every dataset must obey.
+What it does show is that bending the curve further doesn't help. The extra degrees bring in variance without removing enough bias to make up for it. The famous U-shaped error curve is the classical pattern, not a law every dataset must obey, and it doesn't show up here. The reasonable next step is to look for information outside BMI: the dataset has nine other variables, left out so that all this could be drawn in one dimension.
 
-The floor is set by what BMI alone can say about disease progression. Raising the degree does not lower it, so the reasonable next step is not a more flexible curve over the same variable but more information: the dataset has nine other features we left out for the sake of a one-dimensional plot.
+## The same curve is reliable in the middle and not at the edge
 
-The general diagnostic is this: **when variance is a tiny share of the error at the optimal complexity, you do not have a data size problem**. Learning curves show the same thing from another angle — training and test MSE converge quickly and plateau. Whether that floor is bias (a better model could lower it) or noise (nothing can) is a question this experiment cannot answer. *More data closes the variance gap; it cannot lower the floor.*
-
-### Visualizing What "Variance" Actually Means
-
-The bias-variance decomposition quantifies variance as a single number — the average squared deviation of $\hat{f}(x_0)$ from its mean across training sets. But the number abstracts away what variance *looks like*. The spaghetti plot makes it concrete.
+An average over all the patients hides where the curve is moving. The next block draws the resamples on top of one another, for degrees 1, 5, and 12, and computes the variance at each value of BMI. This time it resamples all 442 observations:
 
 ```python
 import numpy as np
@@ -444,85 +241,114 @@ plt.savefig('pointwise_variance.png', dpi=150, bbox_inches='tight')
 plt.show()
 ```
 
-**Output:**
-
 ```
 Degree  1: center=7.9, -2σ=24.4, +2σ=42.7, max=108
 Degree  5: center=25.1, -2σ=204.7, +2σ=91.3, max=1.01e+04
 Degree 12: center=39.5, -2σ=178.0, +2σ=144.8, max=1.46e+09
 ```
 
-![Spaghetti Plot: each curve is one bootstrap training set, degrees 1, 5, 12](/tidytuesday/2026-03-12-statistical-learning/spaghetti_variance.png)
+![Curves from 30 bootstrap resamples at degrees 1, 5, and 12: the straight lines nearly coincide, and the degree-12 curves scatter at the right edge](/tidytuesday/2026-03-12-statistical-learning/spaghetti_variance.png)
 
-![Point-wise Variance: highest at sparse extremes, lowest at training center](/tidytuesday/2026-03-12-statistical-learning/pointwise_variance.png)
+![Variance of the prediction at each value of BMI, on a log scale, over a histogram of the data: all three curves rise toward the edges, and the degree-12 one shoots up on the right, where few patients remain](/tidytuesday/2026-03-12-statistical-learning/pointwise_variance.png)
 
-The spaghetti plot makes the abstract concept concrete: variance is literally the visual spread between curves when you retrain the model on different data. At degree 1, nearly parallel lines confirm the model's stability — it draws almost the same curve regardless of which resample of the 442 observations it saw. At degree 5, moderate scatter appears. At degree 12, the curves diverge dramatically, sometimes exploding far outside the data range at the extremes.
+At degree 1 the lines nearly cover one another. At degree 12 the curves run together through the middle and fly apart at the right edge. At ±2σ from the mean, that polynomial's variance is about 4 times what it is at the center. At the highest BMI it's millions of times larger, because there the curve is hanging from a handful of points. Even the straight line, the stable one, goes from 7.9 at the center to 108 at that edge.
 
-The point-wise variance plot reveals something the aggregate bias-variance curve conceals: **variance is heteroskedastic across input space**. At $x_0$ inside the dense training region, even a degree-12 polynomial has modest variance — there is enough local data to constrain it. At the extremes, where data is sparse, variance grows for every degree, and for the flexible models it explodes. This is why predictions near the boundary of training data are systematically less reliable, and why extrapolation is always higher-risk than interpolation.
+The average MSE gives no warning of any of this. If the model is going to be used on people at the edge of the training data, that's where you have to look at the error.
 
-> At degree 12, the point-wise variance at ±2σ from the mean is roughly 4× the variance at the center. At the maximum observed BMI it is millions of times higher: there the curve hangs from a handful of points. The model is reliable in the middle and unreliable at the edges — a pattern invisible in the aggregate MSE decomposition.
+## In Advertising, most of the floor was bias
 
-### What the Textbook Does Not Say
+The second dataset, Advertising, has 200 markets with their TV, radio, and newspaper advertising budgets, in thousands of dollars, and their sales, in thousands of units. A linear model commits to a shape before it sees the data:
 
-The bias-variance tradeoff is usually presented as a practical guide for model selection. It is more fundamental than that.
+$$f(X) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_p X_p$$
 
-The decomposition has a close relative in the **no free lunch theorem**: averaged over all possible data-generating distributions, no learning algorithm outperforms any other. Flexibility helps on structured problems; rigidity helps when the structure is simple. Since we never know the true structure, we are always making a bet.
+That commitment has a huge advantage, because instead of a whole function you only have to estimate a few numbers, the parameters. The risk is that the true $f$ doesn't have that shape. Non-parametric models avoid that risk and take on another: since they assume less, they need more data, and they more easily end up learning the noise in the sample, which is **overfitting**.
 
-More precisely, the tradeoff connects to **regularization theory**: every regularizer (ridge penalty, lasso, weight decay, dropout) is a prior assumption about $f$. Choosing a regularization strength is choosing where on the bias-variance frontier to sit. Bayesian machine learning makes this explicit; frequentist methods make it implicit. But the choice is always there.
+Training error won't reveal it. In a least squares regression it never goes up when you add terms, and a degree-200 polynomial can pass exactly through 200 points and be catastrophically wrong about the next one. You have to set it beside the test error and watch what both do as the sample grows:
 
----
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import learning_curve
 
-## The Bayes Classifier
+url = "https://www.statlearning.com/s/Advertising.csv"
+ads = pd.read_csv(url, index_col=0)
 
-### Definition
+X = ads[["TV", "radio", "newspaper"]].values
+y = ads["sales"].values
 
-In classification, the optimal decision rule at point $x_0$ is:
+fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+for ax, deg, title in zip(
+    axes,
+    [1, 3],
+    ['Linear (degree=1)', 'Polynomial (degree=3)']
+):
+    pipe = Pipeline([
+        ("poly", PolynomialFeatures(degree=deg, include_bias=False)),
+        ("lr", LinearRegression())
+    ])
+
+    train_sizes, train_scores, test_scores = learning_curve(
+        pipe, X, y,
+        train_sizes=np.linspace(0.1, 1.0, 15),
+        cv=5,
+        scoring='neg_mean_squared_error',
+        n_jobs=-1
+    )
+
+    train_mse = -train_scores.mean(axis=1)
+    test_mse = -test_scores.mean(axis=1)
+    test_std = test_scores.std(axis=1)
+
+    ax.plot(train_sizes, train_mse, 'b-o', label='Train MSE', linewidth=2)
+    ax.plot(train_sizes, test_mse, 'r-s', label='CV Test MSE', linewidth=2)
+    ax.fill_between(train_sizes,
+                    test_mse - test_std,
+                    test_mse + test_std,
+                    alpha=0.15, color='red')
+    ax.set_title(title, fontsize=13)
+    ax.set_xlabel('Training Set Size', fontsize=11)
+    ax.set_ylabel('MSE', fontsize=11)
+    ax.legend()
+    ax.grid(True, alpha=0.3)
+
+plt.suptitle('Learning Curves: Advertising Dataset', fontsize=14, y=1.02)
+plt.tight_layout()
+plt.savefig('learning_curves.png', dpi=150, bbox_inches='tight')
+plt.show()
+```
+
+![Learning curves on Advertising: the linear model levels off near an MSE of 3, and the degree-3 polynomial starts above 200 and drops below 1](/tidytuesday/2026-03-12-statistical-learning/learning_curves.png)
+
+With 160 markets, the linear model has an MSE of 2.75 in training and 3.07 in testing, and test MSE has barely moved since 36. Paying for more data would be a poor investment. The degree-3 polynomial takes another path: with 16 markets its test MSE is 208, and with 160 it's down to 0.74, against 0.58 in training. The distance between the two curves comes mostly from variance, which is why more data closes it. The height at which they flatten out is bias plus noise.
+
+On the same folds, test error falls from 3.07 to 0.74. The noise is the same for both models, and a cubic varies more from sample to sample than a linear model, not less, so the improvement has to come from less bias. With only a few markets the polynomial needed data, while no number of markets was going to give the linear model the shape it lacked.
+
+## In Iris, the petals were missing
+
+Classification has a floor too. If we knew the probability of each class at $x_0$, the best possible rule would be to pick the most likely one:
 
 $$\hat{Y}(x_0) = \arg\max_j\; Pr(Y = j \mid X = x_0)$$
 
-This rule — the **Bayes classifier** — assigns each observation to the most probable class given its predictors. It is provably optimal: no classifier can achieve a lower test error rate *in expectation* over the data-generating distribution. Its error rate is called the **Bayes error rate**:
+That's the **Bayes classifier**, and on average nothing makes fewer mistakes. Its error rate is
 
 $$\text{Bayes error rate} = 1 - E_{X}\left[\max_j Pr(Y = j \mid X)\right]$$
 
-This is the irreducible error of classification — the fraction of the population where the two classes genuinely overlap in $X$-space, so that even knowing $X$ perfectly does not determine $Y$.
+That's what remains when the classes overlap in the variables we measured. With real data you can't compute it, because you'd have to know those probabilities, so every classifier approaches it in its own way. Logistic regression assumes the boundary is linear in the log-odds; QDA assumes it's quadratic.
 
-### Why It Is Unachievable
-
-The Bayes classifier requires knowing $Pr(Y = j \mid X = x_0)$ exactly for every $x_0$. This is the posterior distribution of the class given the features. In practice, we never know this — we estimate it from data.
-
-Every classification algorithm is an attempt to approximate the Bayes decision boundary. Logistic regression assumes the boundary is linear in log-odds. QDA assumes it is quadratic. Neural networks approximate it arbitrarily well as depth and width increase — but at the cost of variance, interpretability, and computational expense.
-
-The Bayes error rate serves as a calibration point: if your test error significantly exceeds the Bayes rate, there is room to improve. If it matches the Bayes rate, you are extracting all recoverable signal from $X$.
-
----
-
-## K-Nearest Neighbors
-
-### Formal Definition
-
-For a test point $x_0$, KNN regression with neighborhood size $K$ produces:
+**K-nearest neighbors** (KNN) doesn't even fit parameters. It finds the $K$ training points closest to $x_0$, the neighborhood $\mathcal{N}_0$. To predict a number it averages their responses, and to predict a class it lets them vote:
 
 $$\hat{f}(x_0) = \frac{1}{K} \sum_{x_i \in \mathcal{N}_0} y_i$$
 
-where $\mathcal{N}_0 = \{x_{(1)}, x_{(2)}, \ldots, x_{(K)}\}$ are the $K$ training points closest to $x_0$ in feature space (typically Euclidean distance).
-
-For classification, the prediction is the majority vote over the $K$ neighbors:
-
 $$\hat{Y}(x_0) = \arg\max_j \frac{1}{K}\sum_{x_i \in \mathcal{N}_0} \mathbf{1}(y_i = j)$$
 
-### KNN as Bayes Classifier Approximation
+Its "training" consists of storing the data and doing nothing else. It doesn't assume that $f$ is linear or that $Y$ follows a distribution; it only counts on neighbors being alike. And yet, as $n$ and $K$ grow without limit and $K/n \to 0$, its error approaches the Bayes rate, that of an oracle who knows every one of those probabilities.
 
-As $K \to 1$, the KNN estimator becomes maximally flexible: every training point is its own prediction, training error is zero, but variance is maximal. As $K \to n$ (all training points), the estimator converges to the global mean — maximum bias, minimum variance. The optimal $K$ sits between these extremes.
-
-Crucially, as $n \to \infty$ with $K/n \to 0$ and $K \to \infty$, the KNN classifier converges to the Bayes classifier. If you have never paused to find this strange, stop here for a moment.
-
-KNN has no parameters to estimate. Its "training" step consists entirely of storing the data and doing nothing else. It makes no assumption about the distribution of $Y$. It assumes nothing about the shape of $f$ — no linearity, no smoothness, no separability. There is, in the most literal sense, no model here. Just a lazy lookup algorithm.
-
-And yet — given enough data — it converges to the theoretical optimum. To the exact performance ceiling achievable only by an oracle who knows the true posterior $Pr(Y=j \mid X=x_0)$ for every point in the space. A parameterless, distributionless, modelless algorithm asymptotically matches the performance of a perfect probabilistic oracle.
-
-That is the remarkable result. The catch, as always, lives in "asymptotically": the amount of data required to achieve dense local neighborhoods grows exponentially with dimension $p$ — the **curse of dimensionality**.
-
-### Python: KNN on Iris, Visualizing Flexibility
+With finite data you have to choose $K$. At 1, each prediction hangs on a single flower and variance is at its maximum; at $n$, every flower votes every time and bias is at its maximum. The code tries values from 1 to 50 on Iris and, so that the result can be drawn, uses only sepal length and sepal width:
 
 ```python
 import numpy as np
@@ -603,8 +429,6 @@ print(f"K=1 training error: {train_errors[0]:.4f}")
 print(f"K=50 training error: {train_errors[49]:.4f}")
 ```
 
-**Output:**
-
 ```
 Optimal K: 29
 Min CV error: 0.1867
@@ -612,15 +436,13 @@ K=1 training error: 0.0800
 K=50 training error: 0.2067
 ```
 
-![KNN: training vs CV error and decision boundary on Iris (2 features)](/tidytuesday/2026-03-12-statistical-learning/knn_iris.png)
+![Left, KNN error on Iris by K: cross-validation error falls unevenly until K=29. Right, the decision boundary at K=10: one species stands apart and the other two are mixed together](/tidytuesday/2026-03-12-statistical-learning/knn_iris.png)
 
-In theory, the $K=1$ classifier is a perfect memorizer with zero training error. Here it reaches 8%, and the reason is instructive: ten pairs of sepal measurements appear in flowers of different species, so not even memorizing separates them. Its decision boundaries are jagged, highly sensitive to individual points. Increasing $K$ smooths the boundary, trading that interpolation accuracy for better generalization: CV error goes from 28% at $K=1$ to 18.7% at the optimum. This is the bias-variance dial made concrete and visible.
+The best $K$ was 29. Each fold trains on 120 flowers, so the classifier consults about a quarter of them for every prediction. Cross-validation error goes from 28% at $K=1$ to 18.7%. (Don't take the 29 literally: the curve is noisy, and several nearby values are practically tied.)
 
-Look at what the optimal K reveals. Each fold trains with 120 flowers, so K=29 means the classifier consults about a quarter of them for each prediction. Counterintuitively, this is large for a well-studied dataset like Iris. In a problem with well-separated classes, K=1 should excel — if the classes are clearly distinct in feature space, the nearest neighbor is almost always the right class. The fact that K=29 outperforms K=1 suggests that the Iris classes **genuinely overlap** in the 2D (sepal length, sepal width) space used here. The optimal K is telling you something about the data geometry, not just tuning a dial. Do not take the exact 29 literally, though: the curve is noisy, and several nearby values are practically tied.
+If it pays to ask that many flowers, the species probably overlap in these two measurements, and there's a more direct sign of it. At $K=1$, training error should be zero, because each flower is its own nearest neighbor. Instead it's 8%: ten pairs of sepal measurements appear in flowers of different species, and not even memorizing them tells those flowers apart.
 
-CV error of 18.7% points the same way — it is poor by Iris standards. The 2-feature version used here discards petal length and petal width, which carry far more class-discriminative signal than sepal dimensions. This is a practical reminder about dimensionality reduction: dropping features always has a cost in classification if the discarded features carry class-relevant signal. The "simpler model for visualization" costs 16 percentage points of accuracy, as the next block shows.
-
-To make the contrast concrete, this repeats the experiment with all 4 features:
+Do we need another algorithm, or other measurements? The dataset also has petal length and petal width. This repeats the experiment with all four variables:
 
 ```python
 from sklearn.model_selection import StratifiedKFold
@@ -643,8 +465,6 @@ print(f"2-feature KNN — Min CV error: {min(cv_errors):.4f}")
 print(f"Accuracy gain from adding petal features: {min(cv_errors) - min(cv_errors_full):.4f}")
 ```
 
-**Output:**
-
 ```
 4-feature KNN — Optimal K: 5
 4-feature KNN — Min CV error: 0.0267
@@ -652,140 +472,27 @@ print(f"Accuracy gain from adding petal features: {min(cv_errors) - min(cv_error
 Accuracy gain from adding petal features: 0.1600
 ```
 
-Error drops from 18.7% to 2.7%. Same algorithm and same flowers: almost all of the difference is the information we discarded by restricting ourselves to sepal measurements.
+Error drops from 18.7% to 2.7%. The algorithm is the same and so are the flowers; almost all of the difference is information that had been left out. (Both experiments use stratified folds, because with a classifier `cv=5` already does that. What the explicit `StratifiedKFold` adds is shuffling with a fixed seed. And both errors are slightly optimistic, because $K$ was chosen on the same folds where its error is reported.)
 
-A detail about the folds: with a classifier, `cv=5` already uses stratified folds in scikit-learn, so both experiments preserve the class proportions. What the explicit `StratifiedKFold` adds is shuffling with a fixed seed. And in both cases the reported error is slightly optimistic, because we choose K and report its error on the same folds.
-
-### The Curse of Dimensionality
-
-KNN's convergence to the Bayes classifier relies on dense local neighborhoods. In $p$ dimensions, the volume of a ball of radius $r$ scales as $r^p$. To capture a fixed fraction $q$ of the training data within a ball around $x_0$, the required radius $r$ satisfies:
+That's no reason to add just any variable. Suppose the data are spread out uniformly over a cube with sides of length 1, in $p$ dimensions. For a smaller cube around $x_0$ to capture a fraction $q$ of them, its side $r$ has to be about
 
 $$r \sim q^{1/p}$$
 
-For $p = 10$ and $q = 0.01$, this gives $r \approx 0.63$ — you need to reach more than half the range of each variable to find 1% of the data. The "neighborhood" is no longer local. KNN predictions degrade to the global mean, and the approximation of the Bayes classifier breaks down.
+With $p = 10$ and $q = 0.01$, that gives $r \approx 0.63$: to gather 1% of the data you have to reach across more than half the range of each variable. At that distance they're hardly neighbors. This is the **curse of dimensionality**, and because of it the amount of data KNN needs grows exponentially with $p$. The two petal measurements made up for that cost because they help tell the species apart.
 
-This is why $p$-dimensional statistical learning cannot simply scale from 1-dimensional intuitions. It is a different problem.
+## A single split can't tell 2.10 from 2.05
 
----
+All of these comparisons rest on an MSE or an error rate, and that number has variance too: it changes depending on which data landed in the test set. To see by how much, the next experiment splits Advertising 200 times, with 40 test markets, and records the linear model's MSE each time. It does this at random and also with stratification, keeping the proportion of sales quartiles the same on both sides.
 
-## Prediction vs. Inference: A Practical Tension
-
-The distinction matters in ways that model selection frameworks obscure.
-
-In **medicine and policy**, inference is mandatory. If a model recommends denying a loan, a regulator can compel an explanation. If a model allocates ventilators during an ICU surge, physicians need to know which clinical factors drive the decision — both to trust the model and to catch the failure modes that held-out validation cannot. Interpretability here is a *legal and ethical requirement*, not a preference.
-
-In **recommendation and forecasting**, prediction dominates. Netflix does not need to know *why* you will like a film — only that you will. The mechanism is interesting for research but irrelevant to the user experience. Maximizing accuracy is the objective, and any interpretability loss is acceptable if prediction improves.
-
-The spectrum from interpretable to opaque runs roughly:
-
-| Model | Interpretability | Flexibility |
-|-------|-----------------|-------------|
-| Linear regression | High | Low |
-| Polynomial regression | Medium | Medium |
-| Generalized Additive Models (GAM) | Medium | Medium |
-| Decision Trees | Medium | Medium |
-| Random Forest | Low | High |
-| Gradient Boosting | Low | High |
-| Neural Networks | Very Low | Very High |
-
-No model is universally better. The right choice depends on the problem's *loss function* in the broadest sense — including regulatory, ethical, and scientific costs.
-
----
-
-## Model Assessment: Training vs. Test Error
-
-### Why Training Error Misleads
-
-A model's training MSE always decreases as complexity increases. A degree-200 polynomial fit to 200 training points achieves zero training MSE by interpolation — it is a lookup table, not a model. But its predictions on new points are catastrophically bad.
-
-**Training error is not an estimate of generalization error.** It measures how well a model has memorized the training set. The gap between training and test error — **generalization gap** — is the fundamental quantity of interest in model evaluation.
-
-### Python: Learning Curves on Advertising
-
-```python
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import PolynomialFeatures
-from sklearn.pipeline import Pipeline
-from sklearn.model_selection import learning_curve
-
-url = "https://www.statlearning.com/s/Advertising.csv"
-ads = pd.read_csv(url, index_col=0)
-
-X = ads[["TV", "radio", "newspaper"]].values
-y = ads["sales"].values
-
-fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-
-for ax, deg, title in zip(
-    axes,
-    [1, 3],
-    ['Linear (degree=1)', 'Polynomial (degree=3)']
-):
-    pipe = Pipeline([
-        ("poly", PolynomialFeatures(degree=deg, include_bias=False)),
-        ("lr", LinearRegression())
-    ])
-
-    train_sizes, train_scores, test_scores = learning_curve(
-        pipe, X, y,
-        train_sizes=np.linspace(0.1, 1.0, 15),
-        cv=5,
-        scoring='neg_mean_squared_error',
-        n_jobs=-1
-    )
-
-    train_mse = -train_scores.mean(axis=1)
-    test_mse = -test_scores.mean(axis=1)
-    test_std = test_scores.std(axis=1)
-
-    ax.plot(train_sizes, train_mse, 'b-o', label='Train MSE', linewidth=2)
-    ax.plot(train_sizes, test_mse, 'r-s', label='CV Test MSE', linewidth=2)
-    ax.fill_between(train_sizes,
-                    test_mse - test_std,
-                    test_mse + test_std,
-                    alpha=0.15, color='red')
-    ax.set_title(title, fontsize=13)
-    ax.set_xlabel('Training Set Size', fontsize=11)
-    ax.set_ylabel('MSE', fontsize=11)
-    ax.legend()
-    ax.grid(True, alpha=0.3)
-
-plt.suptitle('Learning Curves: Advertising Dataset', fontsize=14, y=1.02)
-plt.tight_layout()
-plt.savefig('learning_curves.png', dpi=150, bbox_inches='tight')
-plt.show()
-```
-
-![Learning Curves: linear vs polynomial on the Advertising dataset](/tidytuesday/2026-03-12-statistical-learning/learning_curves.png)
-
-The linear model's learning curve converges fast but to a higher plateau: with 160 training markets, training MSE is 2.75 and test MSE 3.07, and test MSE has barely moved since 36. The polynomial model starts at a test MSE of 208 with 16 markets (small $n$, high variance) and ends at 0.74, with 0.58 in training. The gap reflects the variance contribution; the plateau level reflects bias plus noise. Here the linear plateau is clearly bias, because a more flexible model goes well below it.
-
-**A key observation:** adding more data usually helps with high-variance models (it closes the generalization gap). It helps little with high-bias models, whose plateau is determined by the model family, not the sample size. This has direct practical implications: if your high-bias model has already reached its plateau, more data is poor investment — you need a better model family.
-
----
-
-## Stratified Sampling and Model Evaluation
-
-Every train/test split is a sampling decision. Simple random splitting makes no guarantee about stratum representation — if Sales values cluster in a narrow range, or if class labels are imbalanced, a random split can produce test sets that are systematically easier or harder than the population. The consequence is not just an inaccurate single-run estimate; it is high *variance of the evaluation metric itself* — the number you use to compare models can fluctuate substantially depending on the random state you chose when calling `train_test_split`.
-
-### The Statistics
-
-For a population partitioned into $H$ strata with stratum weights $W_h = N_h / N$, the **stratified mean estimator** is:
+Stratifying is a classic survey technique. If the population is divided into $H$ strata with weights $W_h = N_h / N$, you estimate the mean with
 
 $$\bar{y}_{st} = \sum_{h=1}^H W_h \bar{y}_h$$
 
-Its variance:
+and its variance is
 
 $$\text{Var}(\bar{y}_{st}) = \sum_{h=1}^H \frac{W_h^2 \, S_h^2}{n_h}$$
 
-Compared to the simple random sample (SRS) variance $\text{Var}(\bar{y}_{SRS}) = S^2/n$. The stratified estimator wins whenever within-stratum variance $S_h^2 < S^2$ — i.e., whenever strata are internally homogeneous relative to the full population. This is almost always the case when strata are chosen sensibly (e.g., Sales quantiles, class labels, demographic groups). Units within the same stratum are more similar to each other than to units in other strata, so each stratum contributes less noise per observation.
-
-**Post-stratification:** When stratification is applied *after* the split — e.g., reweighting predictions or evaluation metrics by known stratum proportions — this is **post-stratification**. It reduces variance of the test MSE estimate without requiring a balanced experimental design at data collection time. This is useful when the training data was collected without stratification (common in practice) but stratum membership can be recovered retroactively.
-
-### Python: Stratified vs. Random Splits on Advertising
+With a simple random sample it would be $S^2/n$. If each stratum contributes data in proportion to its size, stratifying wins when, on average, the strata are more homogeneous inside than the population as a whole. (When the strata only become known after the split, you can reweight the metric by their proportions, which is called post-stratification.)
 
 ```python
 import pandas as pd
@@ -843,15 +550,13 @@ print(f"Stratified split: mean MSE={np.mean(mse_stratified):.3f}, σ={np.std(mse
 print(f"Reduction in σ: {(1 - np.std(mse_stratified)/np.std(mse_random))*100:.1f}%")
 ```
 
-**Output:**
-
 ```
 Random split:     mean MSE=3.013, σ=1.065
 Stratified split: mean MSE=2.957, σ=0.940
 Reduction in σ: 11.8%
 ```
 
-A modest improvement, and it depends on the seed. This is the same experiment, changing only that:
+With seed 0, the standard deviation of the MSE goes from 1.065 down to 0.940. With others, the same code gives this:
 
 | Seed | σ random | σ stratified | Change in σ |
 |---:|---:|---:|---:|
@@ -861,27 +566,76 @@ A modest improvement, and it depends on the seed. This is the same experiment, c
 | 3 | 0.957 | 0.832 | −13.1% |
 | 4 | 0.875 | 1.024 | +17.0% |
 
-> Stratifying by Sales quartile reduced σ in four of five seeds and increased it in the other. Here stratification tends to help, but the effect is small compared with how much σ itself varies from one seed to the next.
+![Histogram of test MSE over 200 splits of Advertising: the random and the stratified ones overlap almost completely](/tidytuesday/2026-03-12-statistical-learning/stratified_split_mse.png)
 
-It makes sense: we stratify by Sales, but what the test MSE averages are the *squared errors*, and knowing a market's sales quartile says only a little about how much the model misses there. Stratification helps as much as the strata explain the thing you are measuring.
+Stratifying reduced σ with four of the five seeds and increased it with the other. The strata were built from sales, but the MSE averages squared errors, and knowing which sales quartile a market is in says only a little about how far off the model is there. Proportional stratification introduces practically no bias, so there's little to lose, even when there's little to gain.
 
-![Evaluation Variance: random vs stratified split across 200 repetitions](/tidytuesday/2026-03-12-statistical-learning/stratified_split_mse.png)
+What matters is that σ is around 1 either way. If model A scores 2.10 and model B scores 2.05 on a single split, that 0.05 says nothing. What helps is testing both on the *same* splits, many times, and looking at the paired differences. The drop from 3.07 to 0.74 in the learning curves came from the same five folds, and it's far larger.
 
-This matters for model comparison. If model A achieves MSE = 2.10 and model B achieves MSE = 2.05 on a single random split, that difference of 0.05 says nothing when σ is around 1. Stratifying does not rescue it: σ is still 0.94. What does help is comparing both models on the *same* splits, many times, and looking at the distribution of the paired differences. The sampling protocol determines what conclusions the evaluation supports.
+## Predicting well doesn't tell you what happens if you intervene
 
-### Why This Connects to the Bias-Variance Tradeoff
+So far the question has been how wrong a model is. But a manager looking at Advertising wants to know something else: does advertising in newspapers do any good?
 
-The variance of the test MSE estimator is itself a bias-variance problem. We want a low-variance estimate of the true generalization error. Simple random splitting is an unbiased but high-variance estimator of this quantity. Stratification is a variance-reduction technique applied not to the model, but to the *evaluation*. The same logic that motivates polynomial regularization (accepting a little bias to reduce variance in $\hat{f}$) motivates stratification in evaluation design — except that proportional stratification introduces practically no bias, so there is little to lose by using it, even when the gain is small.
+That takes a model you can read. Roughly speaking, linear regression is the most readable and the least flexible. Next come polynomial regression, generalized additive models (GAMs), and decision trees; random forests and gradient boosting gain flexibility and get harder to read, and neural networks sit at the far end.
 
----
+Here's the linear regression of sales on the three channels:
 
-## Connections Beyond the Textbook
+```python
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+import matplotlib.pyplot as plt
 
-### Prediction Is Not Explanation: Where ML Meets Causal Inference
+# Load Advertising dataset
+# Source: https://www.statlearning.com/resources-python
+url = "https://www.statlearning.com/s/Advertising.csv"
+ads = pd.read_csv(url, index_col=0)
 
-Every model in this post — OLS, polynomial regression, KNN — is an association machine. It learns patterns from data and projects them forward. What it cannot do, structurally, is answer a question of the form: *"What would happen if we intervened?"* This is not a limitation we can engineer away. It is a categorical distinction.
+# Design matrix: TV + Radio + Newspaper
+X = ads[["TV", "radio", "newspaper"]]
+y = ads["sales"]
 
-Judea Pearl formalizes this through the **causal hierarchy** — three levels of questions that data alone cannot collapse:
+X_const = sm.add_constant(X)
+model = sm.OLS(y, X_const).fit()
+
+print(model.summary())
+```
+
+```
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                  sales   R-squared:                       0.897
+Model:                            OLS   Adj. R-squared:                  0.896
+Method:                 Least Squares   F-statistic:                     570.3
+Date:                Tue, 29 Dec 2026   Prob (F-statistic):           1.58e-96
+Time:                        11:28:52   Log-Likelihood:                -386.18
+No. Observations:                 200   AIC:                             780.4
+Df Residuals:                     196   BIC:                             793.6
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.9389      0.312      9.422      0.000       2.324       3.554
+TV             0.0458      0.001     32.809      0.000       0.043       0.049
+radio          0.1885      0.009     21.893      0.000       0.172       0.206
+newspaper     -0.0010      0.006     -0.177      0.860      -0.013       0.011
+==============================================================================
+Omnibus:                       60.414   Durbin-Watson:                   2.084
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              151.241
+Skew:                          -1.327   Prob(JB):                     1.44e-33
+Kurtosis:                       6.332   Cond. No.                         454.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+```
+
+On its own, newspaper spending correlates with sales (0.228) and has a slope of 0.055, or about 55 more units sold for every extra thousand dollars. With the other channels in the model, its coefficient is −0.001, about one unit fewer, and the 95% confidence interval runs from −0.013 to 0.011, so the data can't even settle the sign. What's going on is that radio and newspaper budgets are correlated (0.354), and newspapers were collecting credit that belonged to radio.
+
+This model explains 89.7% of the variance in sales, and it's easy to write off the other 10.3% as market noise. The learning curves already showed that not all of it was, because the polynomial, with the same variables, misses by much less. A high $R^2$ doesn't say what's in the part that's left, or whether the coefficients are effects.
+
+It would be reasonable for the manager to move that money to TV or radio, but it would still be a bet, because the coefficient only describes an association. Judea Pearl sorts these questions into three levels:
 
 | Level | Query | Example |
 |-------|-------|---------|
@@ -889,34 +643,44 @@ Judea Pearl formalizes this through the **causal hierarchy** — three levels of
 | *Doing* (interventional) | $P(Y \mid do(X=x))$ | Would giving aspirin *cause* fewer headaches? |
 | *Imagining* (counterfactual) | $P(Y_x \mid X=x')$ | Would *this patient* have recovered if we had given aspirin? |
 
-Statistical learning operates entirely at level 1. Causal inference operates at levels 2 and 3. A model trained on observational data cannot, by itself, climb this ladder.
+A model trained on observational data answers the first one, and that can be enough to predict very well. Think of police patrols: since more of them are sent to high-crime areas, a model will learn that police presence predicts crime. As a predictor it works. The mistake would be using it to decide that the patrols should be withdrawn.
 
-**Why ML cannot climb the ladder alone.** A predictive model will faithfully use any feature correlated with $Y$ — including mediators, colliders, and proxies for confounders. Its predictions can be excellent while its causal interpretation is completely wrong. Consider police patrol allocation: departments deploy more officers to high-crime areas. A predictive model trained on this data will learn that police presence *predicts* crime. In the wrong direction. The model has correctly identified an association; the association arises from selection, not causation.
+The manager's question belongs to the other two levels: how much would those same markets have sold with a different budget? Rubin gave us a way to write it. $Y_i(1)$ is what market $i$ would sell with high newspaper spending, $Y_i(0)$ is what it would sell with low spending, and depending on the treatment $T_i$ it received, we see one of them:
 
-**Double ML as the bridge.** The Frisch-Waugh-Lovell (FWL) theorem — a classical econometrics result — provides a rigorous connection between prediction machinery and causal estimation. It states that the coefficient $\alpha$ on treatment $T$ in the model:
+$$Y_i = T_i \cdot Y_i(1) + (1 - T_i) \cdot Y_i(0)$$
+
+We never see both, so the effect on any particular market can't be computed. What we can define are averages, over the whole population or only over the treated:
+
+$$\text{ATE} = E[Y(1) - Y(0)] \quad \text{(Average Treatment Effect)}$$
+$$\text{ATT} = E[Y(1) - Y(0) \mid T = 1] \quad \text{(Average Treatment Effect on the Treated)}$$
+
+Simply comparing the markets that spend a lot with the ones that spend little mixes that effect with something else:
+
+$$\underbrace{E[Y \mid T=1] - E[Y \mid T=0]}_{\text{Naive association}} = \underbrace{ATT}_{\text{Causal effect}} + \underbrace{E[Y(0) \mid T=1] - E[Y(0) \mid T=0]}_{\text{Selection bias}}$$
+
+The second term is **selection bias**, how different the two groups' sales would have been even if both had spent little on newspapers. If the bigger markets advertise more and also sell more for other reasons, it's positive and the comparison exaggerates the effect. For it to disappear, it's enough that treatment is independent of the potential outcomes, $T \perp (Y(0), Y(1))$, and then the comparison equals the ATT. In Advertising, that independence almost certainly fails.
+
+With observational data, the usual recourse is another assumption, **conditional independence** (CIA). Among units with the same covariates $X$, treatment no longer depends on the potential outcomes.
+
+$$Y(0), Y(1) \perp T \mid X$$
+
+If it holds, and there are treated and untreated units at every $X$, comparing within each group does measure an effect:
+
+$$E[Y \mid X, T=1] - E[Y \mid X, T=0] = \text{ATE}(X)$$
+
+In a regression, that assumption lets you read the coefficient $\alpha$ as a causal effect, provided the linear form is right as well:
 
 $$Y = \alpha T + X\beta + \varepsilon$$
 
-can be recovered by:
-1. Residualizing the outcome: $\tilde{Y} = Y - E[Y \mid X]$
-2. Residualizing the treatment: $\tilde{T} = T - E[T \mid X]$
-3. Regressing $\tilde{Y}$ on $\tilde{T}$: $\hat{\alpha} = \text{Cov}(\tilde{Y}, \tilde{T}) / \text{Var}(\tilde{T})$
+The assumption holds up if $X$ blocks every backdoor path from $T$ to $Y$ and includes nothing that is a consequence of the treatment. A variable can predict $Y$ very well and still be a bad control: if it's a step between the treatment and the outcome (a mediator), adjusting for it hides part of the effect, and if both of them influence it (a collider), adjusting for it creates an association that wasn't there. No `statsmodels` output will tell you whether TV and radio meet those conditions. Someone who knows the business has to make the case.
 
-The FWL theorem says: *the causal coefficient on treatment equals the coefficient from regressing the residual of Y on the residual of T, after projecting out the controls X from both*. Intuitively, you are asking: after removing everything the controls explain about both the outcome and the treatment, what is left in their relationship?
+Once someone does, machine learning becomes useful again. The Frisch-Waugh-Lovell theorem says you get the same $\alpha$ if you first use least squares to take out of $Y$ and $T$ whatever $X$ explains, and then regress what's left of $Y$ on what's left of $T$. It's algebra, and it won't make a coefficient causal if it wasn't already. The **Double Lasso** of Belloni, Chernozhukov, and Hansen (2014), in its partialling-out version, does those two first steps with LASSO, and it works even with more controls than observations, as long as the ones that matter are among the candidates and there are relatively few of them.
 
-**Double Lasso** (Belloni, Chernozhukov, and Hansen, 2014), in its partialling-out version, replaces the linear projection with LASSO, enabling causal estimation in high-dimensional settings where $p > n$ makes standard OLS infeasible:
-
-1. Fit LASSO of $Y$ on $X$; compute residuals $\tilde{Y}$
-2. Fit LASSO of $T$ on $X$; compute residuals $\tilde{T}$
-3. Regress $\tilde{Y}$ on $\tilde{T}$ to obtain $\hat{\alpha}$
-
-The key property: by using LASSO for the nuisance models (the projections onto $X$), Double Lasso achieves valid inference on $\alpha$ even when the control selection is imperfect — as long as the relevant controls are among the candidates. This is where ML flexibility serves causal identification directly.
-
-**Doubly Robust estimation.** A complementary approach combines an outcome model and a propensity score model. Define $\mu_t(X) = E[Y \mid X, T=t]$ and $p(X) = P(T=1 \mid X)$. The Doubly Robust ATE estimator is:
+**Doubly robust** estimation combines a model of the outcome, $\mu_t(X) = E[Y \mid X, T=t]$, with one of the probability of receiving the treatment, $p(X) = P(T=1 \mid X)$:
 
 $$\widehat{\text{ATE}}_{DR} = \frac{1}{n}\sum_i \left[ \frac{T_i(Y_i - \hat{\mu}_1(X_i))}{\hat{p}(X_i)} + \hat{\mu}_1(X_i) \right] - \frac{1}{n}\sum_i \left[ \frac{(1-T_i)(Y_i - \hat{\mu}_0(X_i))}{1-\hat{p}(X_i)} + \hat{\mu}_0(X_i) \right]$$
 
-Its key property: if *at least one* of the two nuisance models ($\hat{\mu}_t$ or $\hat{p}$) is correctly specified, the estimator is consistent for ATE. Wrong outcome model, okay — as long as the propensity is right. Wrong propensity, okay — as long as the outcome model is right. This "doubly robust" insurance is why DR estimators are the default in modern causal inference pipelines.
+Under the same CIA, it's enough for one of the two models to be correctly specified for the estimator to be consistent. This simulation puts it to work with a true effect of 2 and one variable that influences both the treatment and the outcome:
 
 ```python
 import numpy as np
@@ -951,67 +715,41 @@ print(f"Naive estimate:   {naive_ate:.3f}  ← biased by selection")
 print(f"Doubly Robust:    {dr_ate:.3f}  ← near-unbiased")
 ```
 
-**Output:**
-
 ```
 True ATE:         2.00
 Naive estimate:   3.604  ← biased by selection
 Doubly Robust:    1.979  ← near-unbiased
 ```
 
-Comparing means almost doubles the real effect, because units with high $X$ receive the treatment more often and also have a higher outcome. Adjusting for $X$ recovers a value close to 2. It is a single simulation in which we know the confounder and measure it: with real data, that is precisely what you cannot take for granted.
+Comparing means gives 3.604, almost double the true effect, because units with high $X$ receive the treatment more often and also have a higher outcome. The doubly robust estimate is 1.979, and it gets there with one of its two models slightly wrong. The outcome does follow a straight line in $X$, as the regressions assume, but the true probability of treatment follows a normal curve and the code fits a logistic one. It's a single run, so it illustrates the property without proving it. And we know the confounder and measure it, which with real data is precisely what you can't take for granted.
 
-The takeaway is not that ML is wrong. It is that ML answers a different question. Prediction asks: *given what I observe, what should I expect?* Causal inference asks: *given what I do, what will happen?* These are not the same question. Building a model to answer the first and reading it as if it answers the second is one of the most consequential errors in applied data science — especially when decisions affect people.
+## Every model is a bet the data won't make for you
 
-### Bias-Variance as Epistemological Constraint
+Linear regression bets on a shape. KNN bets on the neighbors, ridge on small coefficients, and LASSO on many of them being zero. In every case you're saying in advance what you think $f$ looks like; Bayesian statistics writes that down as a prior, and frequentist methods leave it implicit.
 
-The [post on Beatles and Floyd lyrics](/post/2026-02-10-attention-windows-beatles-floyd/) runs into a relative of this problem: how much similarity there is between lines depends on the embedding model and the threshold you choose before looking. The data do not make that choice for you.
+In ridge, which minimizes $\|Y - X\beta\|^2 + \lambda\|\beta\|^2$, the bet comes with a dial: at $\lambda = 0$ you're back to OLS, and as $\lambda \to \infty$ the coefficients shrink to zero, almost all the variance goes away, and what's left is bias and noise. To pick $\lambda$ you use cross-validation: you try several values and keep the one with the lowest error on data left out of the fit. In a neural network, training time works as another dial. Training error usually keeps falling, so you watch the error on a validation set and stop when it no longer improves, which accepts a little more bias in exchange for less variance. Validation helps you choose, but only among the bets you brought to the table.
 
-The bias-variance tradeoff formalizes a similar idea. Any learning system making inferences from finite data must make prior assumptions about $f$ (bias) to prevent fitting noise (variance). These assumptions are always *external to the data* — they cannot be derived from the data alone. You bring them to the problem; the data cannot provide them.
+This is Hume's problem of induction. No finite set of black ravens lets you deduce that all ravens are black; you have to assume the world is regular, and the ravens don't supply that assumption. It's a *necessary prejudice*, because without one there's no learning from finite data. What the decomposition adds is the consequences: if the assumption is wrong you get bias, and if you refuse to make one you get variance. The *no free lunch* theorem says it about algorithms: averaged over all possible worlds, no algorithm outperforms any other. When one of them wins, it's because its bet suited the problem it was given.
 
-This is the statistical expression of **Hume's problem of induction**: past observations logically underdetermine future predictions. We cannot derive "all ravens are black" from any finite set of black raven observations. We can only make this inference under a prior assumption of regularity. The bias-variance decomposition quantifies exactly what happens when that prior assumption is wrong (bias) or when we refuse to make one (variance).
+The same thing happens outside regression. The [post on Beatles and Floyd lyrics](/post/2026-02-10-attention-windows-beatles-floyd/) runs into something similar: how much similarity there is between lines depends on the embedding model and on the threshold you choose before looking.
 
-Regularization, in this light, is not a computational trick. It is the explicit insertion of prior beliefs into the learning process — the only mathematically coherent response to the underdetermination problem.
-
-This reframes bias not as an enemy to minimize, but as a *necessary prejudice* — a prior without which learning is impossible. A model with zero bias would need infinitely many observations to make any prediction at all, because it would refuse to assume anything about what it hasn't seen. Every learning algorithm that generalizes must commit to some structure in advance: smoothness, linearity, sparsity, locality. The bias is the commitment. The art of machine learning is choosing commitments that are wrong in the least damaging ways — wrong enough to be learnable from finite data, right enough to generalize beyond it.
-
-### Connection to PAC Learning Theory
-
-Probably Approximately Correct (PAC) learning theory (Valiant, 1984) asks: for a given hypothesis class $\mathcal{H}$, how many samples $n$ are needed to guarantee that with probability at least $1 - \delta$, the learned hypothesis has error at most $\varepsilon$ above the best hypothesis in $\mathcal{H}$?
-
-The answer depends on the **VC dimension** of $\mathcal{H}$ — a measure of the class's capacity to fit arbitrary labelings. High VC dimension means flexible models that can fit anything (low bias, high variance). Low VC dimension means rigid models that cannot (high bias, low variance).
-
-In the simplest case, when some hypothesis in $\mathcal{H}$ makes no errors (the *realizable* case), a sample of this order is enough:
+And what does it cost to bet on something more flexible? PAC theory (Valiant, 1984) puts the price in data. The flexibility of a hypothesis class $\mathcal{H}$ is measured by its **VC dimension**, which sums up its capacity to fit arbitrary labels. If some hypothesis in the class makes no errors, then for the learned one to be off by at most $\varepsilon$ with probability at least $1 - \delta$, a sample of this order is enough (here $\varepsilon$ is the error you'll tolerate, not the noise from before):
 
 $$n = O\!\left(\frac{1}{\varepsilon}\left(\text{VC}(\mathcal{H}) \ln\frac{1}{\varepsilon} + \ln\frac{1}{\delta}\right)\right)$$
 
-Without that assumption, which is the usual situation, the dependence on $\varepsilon$ worsens from $1/\varepsilon$ to $1/\varepsilon^2$.
+The requirement grows roughly in proportion to the VC dimension. When no hypothesis is perfect, which is the usual situation, $\varepsilon$ is how far you can end up above the best hypothesis in the class, and the dependence worsens from $1/\varepsilon$ to $1/\varepsilon^2$. These are worst-case bounds, and neural networks with far more parameters than examples generalize a good deal better than they suggest. Belkin and his coauthors (2019) describe how error can start falling again past the point where the model memorizes the sample, the *double descent*. Why it happens is still being studied.
 
-This is not just theory — it is the bias-variance tradeoff expressed as a sample complexity statement. More complex hypothesis classes require more data to generalize, and the requirement grows roughly linearly with the VC dimension. The same fundamental tradeoff, different mathematical language.
+## Before you ask for more data, find out which error you have
 
-Modern deep learning strains this picture: overparameterized neural networks (millions of parameters, thousands of training examples) generalize far better than these worst-case bounds suggest. This is the current research frontier — **benign overfitting**, implicit regularization by SGD, and the double descent phenomenon. But the bias-variance framework remains the conceptual foundation from which these departures must be understood.
+Imagine you're a hospital administrator and someone offers you a model that predicts which ICU patients will deteriorate in the next six hours. It's right 89% of the time on data it wasn't trained on. Would you pay for a bigger sample?
 
-### From Theory to Practice: The Bias-Variance Tradeoff in MLOps
+Ask for the learning curves first. If test error is well above training error and still falling, like the polynomial's with only a few markets, new data may help. If the two have already met, try a more flexible model on the same splits; if the error drops, as it did in Advertising, part of it was bias. If it doesn't, as with BMI, look for a missing variable, like the petals. It may be that nothing works and you're at the floor, but the test error won't confirm it for you.
 
-The impossibility of zero bias and zero variance on finite data is not merely a theoretical concern — it directly dictates how practitioners tune models in production.
+While you're at it, ask for the error on the patients at the edges. And if what you want to know is what would happen if you changed a treatment, none of these tests will do: you need an experiment, or assumptions that someone at the hospital is willing to defend.
 
-**Hyperparameter tuning** is, at its core, a search for the optimal point on the bias-variance frontier. The regularization strength $\lambda$ in ridge regression ($\min_\beta \|Y - X\beta\|^2 + \lambda\|\beta\|^2$) is a bias-variance dial: $\lambda = 0$ recovers OLS (low bias, high variance on small samples); $\lambda \to \infty$ shrinks all coefficients to zero (maximum bias, zero variance). Cross-validation selects the $\lambda$ with the best held-out MSE — but it is selecting where to sit on the frontier, not eliminating the tradeoff.
+All of this has a cost. You have to train the same thing many times, fit a model you may throw away, and sometimes go out and measure something nobody had measured, which can be more expensive than collecting more rows of the same.
 
-In contrast, **early stopping** in neural network training exploits the same mechanism differently: training loss decreases monotonically, but test loss follows a U-shape. Stopping early is equivalent to choosing a model with higher bias (underfitted relative to training data) but lower variance (more stable predictions). Weight decay, dropout, and batch normalization all achieve their regularization effects by moving the bias-variance frontier inward — by encoding structural assumptions about what good solutions look like, before seeing any data.
-
-Building on the earlier point: regularization is a prior. Ridge assumes $\beta$ is small. LASSO assumes $\beta$ is sparse. The prior sets the bias; the data adjusts it. Choosing a regularizer is the same epistemic act as choosing a hypothesis class — and it cannot be avoided.
-
----
-
-## Conclusion
-
-We have covered the formal setup of statistical learning, derived the bias-variance decomposition from first principles, simulated it empirically on real data, connected it to the Bayes classifier and KNN, and positioned it inside the deeper epistemological problem it represents.
-
-The key insight to carry forward: **every modeling decision is a bet about the shape of $f$**. Parametric models bet on a specific functional form. Regularization bets on smoothness or sparsity. Cross-validation selects the bet with the best empirical payoff on held-out data. But no procedure escapes the fundamental tradeoff — it can only choose where on the bias-variance frontier to sit.
-
-If you want to continue from here, ISLP itself is the natural path: linear regression in depth (Chapter 3), classification (Chapter 4), resampling (Chapter 5) and regularization (Chapter 6). The question to take with you is the same in all of them: what are you assuming, and what does the error look like when the assumption is wrong?
-
----
+If you want to continue from here, ISLP itself is the natural path: linear regression in depth (Chapter 3), classification (Chapter 4), resampling (Chapter 5), and regularization (Chapter 6). The question is the same in all of them: what are you assuming, and what does the error look like when the assumption is wrong?
 
 ## References
 
