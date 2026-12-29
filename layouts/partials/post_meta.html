@@ -15,6 +15,6 @@
 <span><a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ index (dict "en" "Read in English" "es" "Leer en español") .Lang }}</a></span>
 {{- end }}
 {{- else }}
-<span>{{ i18n "only_this_language" }}</span>
+<span>{{ i18n "translation_pending" }}</span>
 {{- end }}
 {{- end -}}

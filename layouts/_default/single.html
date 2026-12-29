@@ -2,8 +2,9 @@
 {{- $isPost := eq .Type "post" }}
 {{- $line := dict }}
 {{- if $isPost }}{{ $line = partialCached "lines/get.html" . .Path .Lang }}{{ end }}
-{{- $toc := and (.Param "ShowToc") (in .TableOfContents "<li") }}
+{{- $toc := and (.Param "ShowToc") (in .TableOfContents "<a ") }}
 <article class="post-shell{{ if $toc }} has-rail{{ end }}"{{ with $line.line }} data-line="{{ . }}"{{ end }} data-pagefind-body>
+  {{ partial "search_scope.html" . }}
   <header class="post-header">
     {{- if $isPost }}
     <p class="post-lines" data-pagefind-ignore>

@@ -1,4 +1,4 @@
-{{- /* Context: the featured essay as an item of lines/essays.html, plus "home". */ -}}
+{{- /* Context: the featured essay as an item of lines/essays.html, plus an optional "image" (image, alt). */ -}}
 {{- $p := .item.page }}
 <section class="featured" aria-labelledby="featured-title">
   <p class="section-label">{{ i18n "featured" }}</p>
@@ -17,8 +17,8 @@
         <span class="chip">{{ partial "essay_langs.html" $p }}</span>
       </p>
     </div>
-    {{- with .home.Params.featuredImage }}
-    <a class="featured-image" href="{{ $p.RelPermalink }}" tabindex="-1"><img src="{{ . }}" alt="{{ $.home.Params.featuredImageAlt }}" loading="lazy"></a>
+    {{- with .image.image }}
+    <a class="featured-image" href="{{ $p.RelPermalink }}" tabindex="-1"><img src="{{ . }}" alt="{{ $.image.alt }}" loading="lazy"></a>
     {{- else }}
     {{ partial "figures/qotsa-repetition.html" . }}
     {{- end }}

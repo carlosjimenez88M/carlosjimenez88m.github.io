@@ -1,6 +1,9 @@
 {{- /* Returns the research line of an essay: dict "line" "bridge" "next". */ -}}
 {{- $entry := dict }}
-{{- with .File }}{{ $entry = index hugo.Data.lines.essays .TranslationBaseName | default dict }}{{ end }}
+{{- /* A translation saved under another file name takes its original's entry. */ -}}
+{{- range slice . | append .Translations }}
+  {{- with .File }}{{ if not $entry }}{{ $entry = index hugo.Data.lines.essays .TranslationBaseName | default dict }}{{ end }}{{ end }}
+{{- end }}
 {{- $line := .Params.primary_line | default $entry.line }}
 {{- if not $line }}
   {{- $categories := .Params.categories | default slice }}

@@ -1,20 +1,21 @@
-{{- /* Every essay, newest first, as this language's readers should see it: the
-       translation when there is one, otherwise the original. Each item is a
-       dict "page" "line" "bridge" "next". */ -}}
+{{- /* Every essay, as this language's readers should see it: first those in this
+       language, then the ones still waiting for a translation, each newest first.
+       Each item is a dict "page" "line" "bridge" "next" "own". */ -}}
 {{- $lang := site.Language.Lang }}
-{{- $pages := where site.RegularPages "Type" "post" }}
+{{- $own := where site.RegularPages "Type" "post" }}
+{{- $other := slice }}
 {{- range hugo.Sites }}
   {{- if ne .Language.Lang $lang }}
     {{- range where .RegularPages "Type" "post" }}
-      {{- $here := false }}
-      {{- range .Translations }}{{ if eq .Lang $lang }}{{ $here = true }}{{ end }}{{ end }}
-      {{- if and (not $here) (ne $lang hugo.Sites.Default.Language.Lang) }}{{ $pages = $pages | append . }}{{ end }}
+      {{- if not (where .Translations "Lang" $lang) }}{{ $other = $other | append . }}{{ end }}
     {{- end }}
   {{- end }}
 {{- end }}
 {{- $items := slice }}
-{{- range sort $pages "Date" "desc" }}
-  {{- $l := partialCached "lines/get.html" . .Path .Lang }}
-  {{- $items = $items | append (dict "page" . "line" $l.line "bridge" $l.bridge "next" $l.next) }}
+{{- range slice $own $other }}
+  {{- range sort . "Date" "desc" }}
+    {{- $l := partialCached "lines/get.html" . .Path .Lang }}
+    {{- $items = $items | append (dict "page" . "line" $l.line "bridge" $l.bridge "next" $l.next "own" (eq .Lang $lang)) }}
+  {{- end }}
 {{- end }}
 {{- return $items }}

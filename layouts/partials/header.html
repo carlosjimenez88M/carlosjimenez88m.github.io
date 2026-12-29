@@ -18,16 +18,21 @@
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <span class="search-word">{{ i18n "search" }}</span><kbd>⌘K</kbd>
       </button>
-      {{- /* The switch leads to this page's translation. Without one it says so and
-             leads to the other language's home page. */ -}}
-      {{- range site.Home.Translations }}
-      {{- $home := . }}{{ $target := false }}
-      {{- range $page.Translations }}{{ if eq .Lang $home.Lang }}{{ $target = . }}{{ end }}{{ end }}
-      {{- with $target }}
-      <a class="pill" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" title="{{ .Language.Label }}" aria-label="{{ .Language.Label }}"><strong>{{ upper site.Language.Lang }}</strong> / {{ upper .Lang }}</a>
-      {{- else }}
-      <a class="pill" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" title="{{ i18n "no_translation" }}" aria-label="{{ i18n "no_translation" }}">{{ i18n "language_only" | safeHTML }}</a>
+      {{- /* The switch leads to this page in the other language. While that
+             translation is missing it leads to the essay's line there, which
+             lists the essay too, or to the archive or the home page. */ -}}
+      {{- range $home := site.Home.Translations }}
+      {{- $target := index (where $page.Translations "Lang" $home.Lang) 0 }}
+      {{- $label := $home.Language.Label }}
+      {{- $pending := not $target }}
+      {{- if $pending }}
+        {{- $path := "/" }}
+        {{- if and $page.IsPage (eq $page.Type "post") }}{{ $path = (index hugo.Data.lines.lines $active).hub }}
+        {{- else if in (slice "term" "taxonomy") $page.Kind }}{{ $path = "/post" }}{{ end }}
+        {{- $target = $home.Site.GetPage $path }}
+        {{- $label = printf "%s. %s" $label (i18n "switch_pending" ($target.Title | default (i18n "home_page"))) }}
       {{- end }}
+      <a class="pill lang-switch{{ if $pending }} is-pending{{ end }}" href="{{ $target.RelPermalink }}" hreflang="{{ $home.Lang }}" title="{{ $label }}" aria-label="{{ $label }}"><strong>{{ upper site.Language.Lang }}</strong> / {{ upper $home.Lang }}</a>
       {{- end }}
       {{- if not site.Params.disableThemeToggle }}
       <button id="theme-toggle" type="button" class="pill" accesskey="t" aria-label="{{ i18n "toggle_theme" }}" title="{{ i18n "toggle_theme" }}">

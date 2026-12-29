@@ -9,7 +9,9 @@
 {{- $siblings := where $others "line" $line.line }}
 {{- with $line.next }}
   {{- $next := . }}
-  {{- range $others }}{{ if eq .page.File.TranslationBaseName $next }}{{ $same = . }}{{ end }}{{ end }}
+  {{- range $item := $others }}
+    {{- range slice .page | append .page.Translations }}{{ if eq .File.TranslationBaseName $next }}{{ $same = $item }}{{ end }}{{ end }}
+  {{- end }}
 {{- end }}
 {{- if not $same }}
   {{- range $siblings }}{{ if and (not $same) (.page.Date.Before $page.Date) }}{{ $same = . }}{{ end }}{{ end }}
