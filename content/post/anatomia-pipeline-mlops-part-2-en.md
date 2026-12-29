@@ -176,7 +176,7 @@ With the change, the API started in 3 seconds. Versions already registered keep 
 
 ### The same versions everywhere
 
-At one point the API's image installed MLflow 3.19.0 while training used 3.8.1. Each image had its own `requirements.txt`, and the API's didn't pin the version. Now the three images, the tests, and the laptop install from the same `uv.lock`, and each image takes only the dependency group it needs:
+At one point the API's image installed MLflow 3.19.0 while training used 3.8.1. Each image resolved its own dependencies, and the API's `requirements.txt` didn't pin MLflow's version. Now the three images, the tests, and the laptop install from the same `uv.lock`, and each image takes only the dependency group it needs:
 
 ```dockerfile
 COPY --from=ghcr.io/astral-sh/uv:0.12.17 /uv /bin/uv
@@ -205,7 +205,7 @@ The restart isn't optional. I moved `staging` from version 1 to version 2 with t
 
 ### The API leaves its own trail
 
-Every time it starts, the API opens a run in a separate experiment, `housing-api-predictions`, and tags it with the version it loaded. For each request it records how many prices it gave, the mean, the minimum and the maximum, the districts' mean income, and how long it took. It doesn't store each district's data.
+With an MLflow address in `MLFLOW_TRACKING_URI`, the API opens a run every time it starts, in a separate experiment, `housing-api-predictions`, and tags it with the version it loaded. For each request it records how many prices it gave, the mean, the minimum and the maximum, the districts' mean income, and how long it took. It doesn't store each district's data. If the variable is empty, which is how the repository ships it, it records nothing.
 
 This lets you see that prices went up, and whether the income of the districts being queried went up too. It doesn't say whether the prices are right. For that you need the real value, which almost always arrives later, or never.
 

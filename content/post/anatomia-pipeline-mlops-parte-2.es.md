@@ -174,7 +174,7 @@ Con el cambio, el API arrancó en 3 segundos. Las versiones ya registradas conse
 
 ### Las mismas versiones en todas partes
 
-La imagen del API llegó a instalar MLflow 3.19.0 mientras el entrenamiento usaba 3.8.1. Cada imagen tenía su propio `requirements.txt`, y el del API no fijaba la versión. Ahora las tres imágenes, los tests y el portátil instalan desde el mismo `uv.lock`, y cada imagen toma solo el grupo de dependencias que necesita:
+La imagen del API llegó a instalar MLflow 3.19.0 mientras el entrenamiento usaba 3.8.1. Cada imagen resolvía sus propias dependencias, y el `requirements.txt` del API no fijaba la versión de MLflow. Ahora las tres imágenes, los tests y el portátil instalan desde el mismo `uv.lock`, y cada imagen toma solo el grupo de dependencias que necesita:
 
 ```dockerfile
 COPY --from=ghcr.io/astral-sh/uv:0.12.17 /uv /bin/uv
@@ -203,7 +203,7 @@ El reinicio no es opcional. Moví `staging` de la versión 1 a la 2 con el API e
 
 ### El API también deja su rastro
 
-Cada vez que arranca, el API abre un run en un experimento aparte, `housing-api-predictions`, y le pone como etiqueta la versión que cargó. Por cada petición anota cuántos precios dio, la media, el mínimo y el máximo, el ingreso medio de los distritos y cuánto tardó. No guarda los datos de cada distrito.
+Con una dirección de MLflow en `MLFLOW_TRACKING_URI`, el API abre un run cada vez que arranca, en un experimento aparte, `housing-api-predictions`, y le pone como etiqueta la versión que cargó. Por cada petición anota cuántos precios dio, la media, el mínimo y el máximo, el ingreso medio de los distritos y cuánto tardó. No guarda los datos de cada distrito. Si la variable está vacía, que es como viene en el repositorio, no anota nada.
 
 Sirve para ver que los precios subieron, y si también subió el ingreso de los distritos consultados. No dice si los precios son correctos. Para eso hace falta el valor real, que casi siempre llega más tarde, o nunca.
 
