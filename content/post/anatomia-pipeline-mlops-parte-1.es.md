@@ -7,25 +7,27 @@ tags: ["mlops", "machine-learning", "python", "gcp", "mlflow", "wandb"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
 description: "Parte 1: Filosofía, arquitectura del proyecto y orquestación con Hydra + MLflow. Steps de preprocessing, feature engineering, hyperparameter tuning y model registry."
+series: ["Anatomía de un Pipeline MLOps"]
+readerGuide:
+  summary: "Sigue un modelo desde la preparación de los datos hasta la orquestación, el ajuste y el registro. Esta primera parte explica la estructura del proyecto y los registros que hacen falta para que un pipeline se entienda y se pueda repetir."
+  scope: "Un recorrido técnico. Adapta los ejemplos y valida dependencias, contratos de datos e infraestructura en tu propio entorno."
 ---
 
 > **Serie MLOps Completo:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: Deployment →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)
 
 # Anatomía de un Pipeline MLOps - Parte 1: Pipeline y Orquestación
 
-# Anatomía de un Pipeline MLOps: De los Datos Crudos al Deployment en Producción
-
 ## Por Qué Este Post No Es Otro Tutorial de Scikit-Learn
 
 La mayoría de los posts sobre MLOps te enseñan a entrenar un Random Forest en un notebook y te dicen "ahora ponlo en producción". Este post asume que ya sabes entrenar modelos. Lo que probablemente no sabes es cómo construir un sistema donde:
 
-- Un commit a GitHub dispara un pipeline completo de 7 steps
+- Un commit a GitHub dispara las verificaciones, y el pipeline completo de 7 steps se lanza desde el mismo workflow
 - Cada decisión de preprocesamiento está respaldada por métricas cuantificables
 - Los modelos se versionan con metadata rica, no con nombres de archivo tipo `model_final_v3_REAL.pkl`
 - El deployment no requiere SSH a un servidor para copiar un pickle
-- Rollback de una versión defectuosa toma 30 segundos, no 3 horas de panic debugging
+- El rollback de una versión defectuosa es un cambio en el registry, no 3 horas de panic debugging
 
-Este post disecciona un pipeline real que implementa todo eso. No es teoría, es código que corre en producción. Basado en el capítulo 2 de "Hands-On Machine Learning" de Aurélien Géron, pero con la infraestructura que el libro no cubre.
+Este post disecciona un pipeline real que implementa todo eso. No es teoría, es código que puedes leer y ejecutar. Basado en el capítulo 2 de "Hands-On Machine Learning" de Aurélien Géron, pero con la infraestructura que el libro no cubre.
 
 **Repositorio completo:** [github](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
 
@@ -40,29 +42,21 @@ Este post disecciona un pipeline real que implementa todo eso. No es teoría, es
 5. [Step 03: Feature Engineering - KMeans Como Feature, No Solo Clustering](#step-03)
 6. [Step 06: Hyperparameter Sweep - Optimización Bayesiana con W&B](#step-06)
 7. [Step 07: Model Registry - Versionamiento en MLflow](#step-07)
-8. [CI/CD con GitHub Actions: Automatización del Pipeline Completo](#github-actions)
-9. [El Valor de MLOps: Por Qué Esto Importa](#mlops-value-proposition)
-    - W&B vs MLflow: Por Qué Ambos, No Uno u Otro (#wandb-vs-mlflow)
-10. [Docker y MLflow: Containerización del Ecosistema Completo](#docker-mlflow)
-    - Pipeline Container con MLflow Tracking
-    - API Container para Inference
-    - Streamlit Container para Frontend
-    - Docker Compose: Orquestación de los Tres Containers
-    - Arquitectura del API: FastAPI en Producción (#api-architecture)
-11. [Estrategias de Selección de Modelos y Parámetros](#model-strategies)
-    - Model Selection: Comparación de 5 Algoritmos
-    - Parameter Grids y GridSearch
-    - Métricas de Evaluación: MAPE, SMAPE, wMAPE
-12. [Testing: Fixtures, Mocking y Coverage Real](#testing)
-13. [Patrones de Producción Que Nadie Te Cuenta](#production-patterns)
-    - El Transform Pattern: El Truco del KMeans Sintético
-    - Training/Serving Skew: El Asesino Silencioso
-    - Data Drift: El Enemigo Que Este Proyecto (Aún) No Monitorea
-    - Model Monitoring: Más Allá de Accuracy
-    - The Cascade Pattern: Fallback Resilience
-    - Feature Store Anti-Pattern: Cuándo NO Necesitas Uno
-    - Production Readiness: Un Checklist Honesto
-14. [Conclusiones: MLOps Como Disciplina de Ingeniería](#conclusiones)
+
+**En la [Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/)**
+
+8. [CI/CD con GitHub Actions](/es/post/anatomia-pipeline-mlops-parte-2/#github-actions)
+9. [El Valor de MLOps: Por Qué Esto Importa](/es/post/anatomia-pipeline-mlops-parte-2/#mlops-value-proposition)
+    - [W&B vs MLflow: Por Qué Ambos, No Uno u Otro](/es/post/anatomia-pipeline-mlops-parte-2/#wandb-vs-mlflow)
+10. [Docker y MLflow: Containerización del Ecosistema Completo](/es/post/anatomia-pipeline-mlops-parte-2/#docker-mlflow)
+    - [Arquitectura del API con FastAPI](/es/post/anatomia-pipeline-mlops-parte-2/#api-architecture)
+
+**En la [Parte 3: Producción](/es/post/anatomia-pipeline-mlops-parte-3/)**
+
+11. [Estrategias de Selección de Modelos y Parámetros](/es/post/anatomia-pipeline-mlops-parte-3/#model-strategies)
+12. [Testing: Fixtures, Mocking y Coverage](/es/post/anatomia-pipeline-mlops-parte-3/#testing)
+13. [Patrones de Producción](/es/post/anatomia-pipeline-mlops-parte-3/#production-patterns)
+14. [Conclusiones: MLOps Como Disciplina de Ingeniería](/es/post/anatomia-pipeline-mlops-parte-3/#conclusiones)
 
 ---
 
@@ -100,7 +94,7 @@ Este post se basa en el **Capítulo 2 del libro de Géron**, un clásico que tod
 <a name="estructura"></a>
 ## 2. Estructura del Proyecto: Arquitectura Que Escala
 
-### El Árbol Completo (200+ Archivos)
+### El Árbol del Proyecto
 
 ```
 cap2-end_to_end/
@@ -180,18 +174,13 @@ cap2-end_to_end/
 │   ├── conftest.py                        # Fixtures compartidas
 │   ├── fixtures/
 │   │   └── test_data_generator.py         # Datos sintéticos
-│   ├── test_pipeline.py                   # Test de orquestación
-│   ├── test_downloader.py
-│   ├── test_preprocessor.py
-│   ├── test_imputation_analyzer.py        # (crítico) Tests de imputación
-│   ├── test_feature_engineering.py
-│   ├── test_segregation.py
-│   └── test_integration_simple.py         # End-to-end
+│   ├── test_all_modules_realistic.py      # (crítico) Steps de datos con casos realistas
+│   ├── test_downloader_realistic.py       # Archivos corruptos, timeouts
+│   ├── test_integration_simple.py         # Entry point, config y archivos esperados
+│   └── legacy/                            # Primera versión de la suite
 │
-└── docs/
-    ├── API_ARCHITECTURE_POST.md
-    ├── QUICKSTART_GUIDE.md
-    └── TESTING_IMPROVEMENTS.md
+├── QUICKSTART_GUIDE.md
+└── TESTING_IMPROVEMENTS.md
 ```
 
 **Los archivos marcados con (crítico) son los más críticos** para entender la arquitectura.
@@ -211,7 +200,7 @@ cap2-end_to_end/
 Cada subdirectorio es un proyecto MLflow independiente:
 
 ```yaml
-# src/data/02_preprocessing/MLproject
+# src/data/02_preprocessing_and_imputation/MLproject (simplificado)
 name: preprocessing_and_imputation
 
 conda_env: conda.yaml
@@ -225,23 +214,25 @@ entry_points:
 ```
 
 **Ventajas:**
-- Dependencias aisladas (step 03 usa scikit-learn 1.3, step 06 podría usar 1.4)
-- Ejecución independiente: `mlflow run src/data/02_preprocessing`
+- Dependencias aisladas cuando las necesitas: `mlflow run` puede construir el entorno propio de cada step, así que dos steps podrían usar versiones distintas de scikit-learn
+- Ejecución independiente: `mlflow run src/data/02_preprocessing_and_imputation`
 - Tracking granular: cada step es un run separado
 
 **Desventaja:** Overhead de archivos. Pero es el mismo overhead que tener microservicios—cada uno con su Dockerfile.
+
+**El matiz:** el orquestador que verás más abajo llama a cada step con `env_manager="local"`. Eso reutiliza el entorno activo para todos: arranca más rápido, pero apaga el aislamiento. Si lo necesitas, quita ese argumento.
 
 #### 3. `api/` Como Proyecto Separado
 
 El API no está en `src/api/`. Es un proyecto hermano con su propio `requirements.txt`, Dockerfile y tests.
 
-**Razón:** El API se deploya **independientemente** del pipeline. No necesita pandas completo, scikit-learn full o W&B client. Solo FastAPI, pydantic y el pickle del modelo.
+**Razón:** El API se deploya **independientemente** del pipeline. No necesita Hydra ni los steps de entrenamiento. Sí necesita FastAPI, pydantic y todo lo que hace falta para cargar y alimentar el modelo: scikit-learn, pandas y el cliente de MLflow.
 
-**Resultado:** Imagen Docker de 200MB vs 1.5GB si incluyeras todo el pipeline.
+**Resultado:** Una imagen con solo lo que necesita el serving, y su propio ciclo de releases.
 
 #### 4. Tests en la Raíz
 
-Los tests prueban el **sistema completo**, no módulos aislados. `test_integration_simple.py` corre el pipeline end-to-end. No encaja conceptualmente en `src/`.
+Los tests miran el **sistema**, no solo módulos aislados. `test_integration_simple.py` comprueba que el entry point responde, que la configuración es válida y que existen los archivos que cada pieza espera. No entrena el pipeline completo, pero tampoco encaja conceptualmente en `src/`.
 
 #### 5. Ausencia de `notebooks/`
 
@@ -263,7 +254,7 @@ Ejecutar comandos Python secuenciales funciona para pipelines simples:
 
 ```bash
 python src/data/01_download_data/main.py
-python src/data/02_preprocessing/main.py
+python src/data/02_preprocessing_and_imputation/main.py
 python src/data/03_feature_engineering/main.py
 # ...
 ```
@@ -417,9 +408,9 @@ model_selection:
   gcs_test_path: "data/04-split/test/test.parquet"
 
 sweep:
-  sweep_count: 50  # 50 runs de Bayesian optimization
-  metric_name: "mape"
-  metric_goal: "minimize"
+  best_model_type: "RandomForest"  # Fijado aquí, no se lee del Step 05
+  sweep_count: 60  # Runs de Bayesian optimization
+  # La métrica a optimizar vive en sweep_config.yaml
 
 registration:
   registered_model_name: "housing_price_model"
@@ -430,14 +421,17 @@ registration:
 
 **1. Fail Fast con Validación de Environment**
 
-Antes de gastar CPU, verifica que todas las secrets existen. El mensaje de error incluye **instrucciones** de cómo conseguir cada valor.
+Antes de gastar CPU, verifica que todas las secrets existen. El mensaje de error dice **cuál falta** y qué debe contener el archivo `.env`. Esto es lo que imprime sin la key de W&B:
 
 ```
+======================================================================
 ERROR: MISSING REQUIRED ENVIRONMENT VARIABLES
-===============================================
+======================================================================
   ERROR: WANDB_API_KEY: Weights & Biases API Key
 
 Create .env file with:
+  GCP_PROJECT_ID=your-project-id
+  GCS_BUCKET_NAME=your-bucket
   WANDB_API_KEY=your-key
 ```
 
@@ -459,7 +453,7 @@ Y solo esos steps corren. No editas Python, no comentas imports.
 
 **4. Logging Estructurado con Visual Hierarchy**
 
-Los separadores (`"="*70`) y emojis no son cosmética—en un pipeline que corre 2 horas, las secciones visuales permiten **escanear rápido** para encontrar qué step falló.
+Los separadores (`"="*70`) no son cosmética—en un pipeline largo, las secciones visuales permiten **escanear rápido** para encontrar qué step falló.
 
 ---
 
@@ -479,7 +473,7 @@ California Housing tiene ~1% de `total_bedrooms` faltantes. Opciones obvias:
 
 **Respuesta incorrecta:** "KNN siempre funciona"
 
-**Respuesta correcta:** "Probé las 4, median tuvo RMSE de 0.8, KNN de 0.6, Iterative de 0.5. Uso Iterative porque minimiza error de reconstrucción. Aquí está el plot en W&B."
+**Respuesta correcta:** "Probé cuatro imputers en 4,087 bloques cuyo valor conocía. Median tuvo un RMSE de 450.5 bedrooms, mean 436.7, KNN 65.5 e Iterative 48.8. Uso Iterative porque minimiza el error de reconstrucción. Aquí está el plot."
 
 ### imputation_analyzer.py: El Core
 
@@ -494,6 +488,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
+from sklearn.experimental import enable_iterative_imputer  # noqa: F401 (scikit-learn < 1.10)
 from sklearn.impute import SimpleImputer, KNNImputer, IterativeImputer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import StandardScaler
@@ -751,6 +746,23 @@ class ImputationAnalyzer:
         return fig
 ```
 
+Esta es la salida de `compare_all_methods()` con California Housing (20,640 bloques, 207 sin `total_bedrooms`):
+
+```
+======================================================================
+IMPUTATION METHODS COMPARISON
+======================================================================
+  Iterative Imputer (RF)         RMSE:  48.7973 [BEST]
+  KNN Imputer (k=5)              RMSE:  65.4843 
+  Simple Imputer (mean)          RMSE: 436.7079 
+  Simple Imputer (median)        RMSE: 450.5325 
+======================================================================
+```
+
+Y este es el plot que dibuja `create_comparison_plot()`:
+
+![Gráfico de barras del RMSE de reconstrucción de total_bedrooms: median 450.53, mean 436.71, KNN 65.48 e iterative imputer con random forest 48.80, el más bajo](/img/mlops-anatomy/imputation-comparison.png)
+
 ### Decisiones Técnicas Críticas
 
 #### 1. La Métrica: RMSE de Reconstrucción
@@ -777,7 +789,9 @@ Este **trick es crítico**. No puedes evaluar imputation strategies en los missi
 3. Artificialmente maskeas el target en val
 4. Comparas qué tan bien cada imputer reconstruye los valores que conocías
 
-Es **validación cruzada para preprocesamiento**, no solo para modelos.
+Es **validación hold-out para preprocesamiento**, no solo para modelos.
+
+**Un detalle para vigilar:** el analyzer toma *todas* las columnas numéricas, y una de ellas es `median_house_value`, el target del modelo final. Solo toca las 207 filas imputadas, pero en producción no tendrás el precio para imputar. Si tu API puede recibir valores faltantes, saca el target de esta comparación.
 
 #### 3. Por Qué KNN Necesita Scaling
 
@@ -839,7 +853,7 @@ mlflow.log_artifact("artifacts/imputer.pkl")
 
 **Sin esto:** "Usé median porque es lo que hace todo el mundo."
 
-**Con esto:** "Comparé 4 estrategias. IterativeImputer con RandomForest tuvo 15% menor RMSE que median. Aquí está el plot en W&B dashboard run `abc123`. El imputer está serializado en MLflow."
+**Con esto:** "Comparé 4 estrategias. IterativeImputer con RandomForest tuvo un RMSE 89% menor que median (48.8 vs 450.5 bedrooms) y 25% menor que KNN. Aquí está el plot. El imputer está serializado en MLflow."
 
 Ahora tienes **evidencia cuantificable** de por qué elegiste lo que elegiste. Seis meses después, cuando alguien pregunta, **los datos están ahí**.
 
@@ -930,7 +944,7 @@ def create_preprocessing_pipeline(n_clusters=10):
     preprocessing = ColumnTransformer([
         ("num", num_pipeline, num_attribs),
         ("cat", cat_pipeline, cat_attribs),
-        ("geo", ClusterSimilarity(n_clusters=n_clusters),
+        ("geo", ClusterSimilarity(n_clusters=n_clusters, random_state=42),
          ["latitude", "longitude"]),
     ])
 
@@ -951,7 +965,7 @@ def optimize_n_clusters(
     Busca el mejor K para KMeans usando silhouette score.
 
     Métricas:
-    - Silhouette score (0 a 1): Separación de clusters. Maximizar.
+    - Silhouette score (-1 a 1): Separación de clusters. Maximizar.
     - Davies-Bouldin index: Dispersión interna vs separación. Minimizar.
     """
     geo_features = df[["latitude", "longitude"]].values
@@ -1033,7 +1047,7 @@ import joblib
 df = download_from_gcs(bucket, "data/02-processed/housing_processed.parquet")
 
 # Optimizar K
-optimal_k, metrics = optimize_n_clusters(df, min_clusters=5, max_clusters=15)
+optimal_k, metrics = optimize_n_clusters(df, min_clusters=2, max_clusters=20)
 
 print(f"Optimal K: {optimal_k}")
 print(f"   Silhouette: {metrics['best_silhouette']:.4f}")
@@ -1077,42 +1091,84 @@ joblib.dump(preprocessing_pipeline, "artifacts/preprocessing_pipeline.pkl")
 mlflow.log_artifact("artifacts/preprocessing_pipeline.pkl")
 ```
 
+Con los datos imputados en el Step 02, la búsqueda imprime:
+
+```
+Optimal K: 2
+   Silhouette: 0.7562
+```
+
+![Silhouette score para K de 2 a 20: máximo en K=2 con 0.756, baja a 0.483 en K=8 y se mantiene entre 0.46 y 0.52 desde ahí](/img/mlops-anatomy/silhouette-by-k.png)
+
+Después, el Step 04 separa 80% para entrenar (16,512 filas) y 20% para test (4,128), y dibuja ambas distribuciones para detectar un split malo. Esta captura es de un run corto de validación con pocas filas, por eso las barras están tan dispersas:
+
+![Histogramas de train y test superpuestos para seis variables, entre ellas median_house_value, median_income y total_rooms, de un run con pocas filas](/mlops/img/imputation.png)
+
 ### Decisiones Técnicas Críticas
 
 #### 1. Por Qué Silhouette Score
 
-**Silhouette score** (rango 0 a 1) mide qué tan bien separados están los clusters:
+**Silhouette score** (rango -1 a 1) mide qué tan bien separados están los clusters:
 
 - **1.0:** Clusters perfectamente separados
-- **0.5:** Overlap moderado
-- **0.0:** Clusters aleatorios
+- **0.0:** Clusters que se solapan
+- **Negativo:** Puntos más cerca de otro cluster que del suyo
 
 Es **interpretable** y generalmente correlaciona bien con calidad visual de clusters.
 
-**Davies-Bouldin index:** También lo calculamos pero no lo usamos para decisión—es más sensible a outliers.
+**Davies-Bouldin index:** También lo calculamos pero no lo usamos para la decisión. Aquí coincide: su mejor valor también es K=2 (0.3267).
 
 #### 2. La Crítica Obvia
 
 Este código optimiza `n_clusters` basándose en **métricas de clustering**, no en **performance del modelo final**.
 
-Un approach más riguroso sería:
+Un approach más riguroso le pregunta directamente al modelo, con cross-validation solo sobre los datos de entrenamiento:
 
 ```python
-for k in range(5, 15):
-    pipeline = create_preprocessing_pipeline(n_clusters=k)
-    X_train_transformed = pipeline.fit_transform(X_train, y_train)
-    X_test_transformed = pipeline.transform(X_test)
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import cross_val_score
 
-    model = RandomForestRegressor()
-    model.fit(X_train_transformed, y_train)
-
-    mape = calculate_mape(model, X_test_transformed, y_test)
-    # Seleccionar K con mejor MAPE
+for k in range(2, 21):
+    model = Pipeline([
+        ("prep", create_preprocessing_pipeline(n_clusters=k)),
+        ("rf", RandomForestRegressor(random_state=42, n_jobs=-1)),
+    ])
+    scores = -cross_val_score(
+        model, X_train, y_train, cv=5,
+        scoring="neg_mean_absolute_percentage_error",
+    )
+    print(f"K={k:2d}  MAPE={scores.mean()*100:.2f}%")
 ```
 
-Esto tomaría **10x más tiempo** pero sería más riguroso.
+Son 95 modelos entrenados en vez de 19 clusterings. Lo corrí con este dataset, con bosques de 100 árboles:
 
-**Trade-off:** Este pipeline prioriza velocidad sobre rigor absoluto. Para California Housing, silhouette score es suficientemente bueno. Para datasets más complejos, considera el approach de cross-validation completo.
+```
+K= 2  MAPE=17.93%
+K= 3  MAPE=17.91%
+K= 4  MAPE=17.90%
+K= 5  MAPE=17.83%
+K= 6  MAPE=17.79%
+K= 7  MAPE=17.87%
+K= 8  MAPE=17.84%
+K= 9  MAPE=17.79%
+K=10  MAPE=17.91%
+K=11  MAPE=17.82%
+K=12  MAPE=17.79%
+K=13  MAPE=17.84%
+K=14  MAPE=17.79%
+K=15  MAPE=17.75%
+K=16  MAPE=17.79%
+K=17  MAPE=17.80%
+K=18  MAPE=17.78%
+K=19  MAPE=17.79%
+K=20  MAPE=17.88%
+```
+
+La curva es prácticamente plana: entre 17.75% y 17.93%, una diferencia menor que la variación entre folds (alrededor de 0.4 puntos). Es decir, **para este modelo casi no importa qué K elijas**. La silhouette no eligió mal, pero respondía una pregunta que el modelo no estaba haciendo.
+
+Estas cifras no son comparables con el MAPE del modelo registrado que verás en el Step 06: aquí hay otros hiperparámetros, imputación con median y cross-validation.
+
+**Trade-off:** Este pipeline prioriza velocidad sobre rigor. Para datasets más complejos, corre la cross-validation completa antes de decidir.
 
 #### 3. handle_unknown="ignore" en OneHotEncoder
 
@@ -1146,13 +1202,17 @@ Si solo guardas el modelo, no sabes:
 
 El pipeline **encapsula todo eso**.
 
+#### 5. Lo Que Este Código Deja Pendiente: Fit Antes del Split
+
+`preprocessing_pipeline.fit(X, y)` ve todas las filas, y el split train/test llega después, en el Step 04. El target no entra al scaler ni a KMeans, pero las filas de test sí influyen en sus medias y centros. El orden estricto es el contrario: primero separar, hacer fit con train y solo transformar test.
+
 ### Lo Que Esto Logra
 
 **Sin esto:** "Usé KMeans con K=10 porque leí que 10 clusters es bueno."
 
-**Con esto:** "Probé K de 5 a 15. K=8 maximizó silhouette score (0.64). Aquí están los plots de elbow method y silhouette. El pipeline con K=8 está serializado en MLflow."
+**Con esto:** "Probé K de 2 a 20. K=2 maximizó el silhouette score (0.7562) y K=3 quedó después con 0.6472. Aquí está el plot. El pipeline con K=2 está serializado en MLflow."
 
-**Evidencia cuantificable + artifact reproducible.**
+**Evidencia cuantificable + artifact reproducible.** Y la evidencia también sirve para bajar expectativas: con K=2, KMeans parte California en norte (centro en 37.96, -121.72) y sur (33.94, -118.01), algo que la latitud ya decía. Verás la consecuencia en el Step 06: `cluster_label` es una de las features que menos aporta al modelo final.
 
 ---
 
@@ -1165,10 +1225,24 @@ La mayoría de los proyectos de ML cometen este error: entrenan un Random Forest
 
 **Este pipeline separa dos fases:**
 
-1. **Model Selection (Step 05):** Compara algoritmos con GridSearch rápido (5-10 combos por modelo)
-2. **Hyperparameter Sweep (Step 06):** Optimiza el ganador con Bayesian search exhaustivo (50+ runs)
+1. **Model Selection (Step 05):** Compara cinco algoritmos con GridSearch y cross-validation de 5 folds
+2. **Hyperparameter Sweep (Step 06):** Ajusta un algoritmo a fondo con Bayesian search (60 runs configurados)
 
 **Razón:** No tienes tiempo ni cómputo para hacer sweep exhaustivo de 5 algoritmos. Primero decides **estrategia** (qué algoritmo), luego **tácticas** (qué hiperparámetros).
+
+W&B también registra lo que cuesta cada fase. Así estuvo la máquina durante un run del Step 05, que duró unos 25 minutos:
+
+![Panel de sistema de W&B para un run de selección de modelos de unos 25 minutos, con la GPU casi inactiva, potencia del sistema entre unos 50 y 230 W y tráfico de red creciente](/mlops/img/hardware1.png)
+
+### Qué Modelo Ganó y Cuál Reporto
+
+En el run guardado, el Step 05 eligió **Gradient Boosting**: MAPE de 16.98%, RMSE de $46,096.55 y R² de 0.8378. Es el archivo que quedó en el bucket:
+
+![Bucket de Google Cloud Storage, carpeta models/05-selection, con un solo archivo: gradientboosting_best.pkl, 313.8 KB, 13 de enero de 2026](/mlops/img/gcp2.png)
+
+Pero el paso de una fase a la otra no es automático. El Step 06 lee `best_model_type` de `config.yaml`, y ahí dice `RandomForest`. Por eso el sweep que vas a ver ajustó un Random Forest, y ese es el modelo que llegó al registry: **MAPE de 20.40%**. El repositorio no registra por qué quedó fijo en Random Forest.
+
+Esta serie reporta ese Random Forest porque es el modelo registrado, no porque sea el mejor: Gradient Boosting tuvo mejores métricas en los runs guardados, y un sweep posterior lo llevó a 16.55%. Si construyes algo parecido, haz que el Step 06 lea el ganador que escribe el Step 05.
 
 ### sweep_config.yaml: El Espacio de Búsqueda
 
@@ -1205,11 +1279,11 @@ parameters:
   max_features:
     values: ['sqrt', 'log2']
 
-# Early stopping: elimina runs pobres temprano
+# Early stopping: necesita varios logs por run (ver más abajo)
 early_terminate:
   type: hyperband
-  min_iter: 10   # Mínimo 10 runs antes de terminar
-  eta: 3         # Elimina 1/3 de runs pobres
+  min_iter: 10   # Primera revisión en el log número 10 de un run
+  eta: 3         # En cada revisión continúa cerca de 1/3 de los runs
   s: 2
 
 name: housing-rf-sweep-improved
@@ -1388,26 +1462,30 @@ def main():
     best_run = sweep.best_run()
 
     best_params = {
+        "sweep_id": sweep_id,
+        "best_run_id": best_run.id,
+        "best_run_name": best_run.name,
         "hyperparameters": {
             "n_estimators": int(best_run.config.get('n_estimators')),
             "max_depth": int(best_run.config.get('max_depth')) if best_run.config.get('max_depth') else None,
             "min_samples_split": int(best_run.config.get('min_samples_split')),
             "min_samples_leaf": int(best_run.config.get('min_samples_leaf')),
             "max_features": best_run.config.get('max_features'),
+            "random_state": 42,
         },
         "metrics": {
             "mape": float(best_run.summary.get('mape')),
-            "wmape": float(best_run.summary.get('wmape')),
+            "rmse": float(best_run.summary.get('rmse')),
             "r2": float(best_run.summary.get('r2')),
+            "within_10pct": float(best_run.summary.get('within_10pct')),
         },
-        "sweep_id": sweep_id,
-        "best_run_id": best_run.id
+        "sweep_url": sweep.url,
     }
 
     # Guardar a YAML
     best_params_path = Path(__file__).parent / "best_params.yaml"
     with open(best_params_path, 'w') as f:
-        yaml.dump(best_params, f)
+        yaml.dump(best_params, f, sort_keys=False)
 
     logger.info(f"\nBest params saved to: {best_params_path}")
     logger.info(f"   MAPE: {best_params['metrics']['mape']:.2f}%")
@@ -1415,6 +1493,10 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+Así dibuja W&B el sweep. Cada línea es un run, y el color es su RMSE:
+
+![Coordenadas paralelas de W&B del sweep de Random Forest: max_depth, min_samples_leaf, max_features, MAE entre unos 33,000 y 43,000 y RMSE entre unos 50,000 y 74,000](/mlops/img/optimization.png)
 
 ### Decisiones Técnicas Críticas
 
@@ -1426,13 +1508,13 @@ method: bayes  # No random, no grid
 
 **Random search:** Prueba combinaciones aleatorias. No aprende de runs anteriores.
 
-**Grid search:** Prueba todas las combinaciones. Exhaustivo pero **carísimo** (5 × 4 × 3 × 3 × 2 = 360 combos).
+**Grid search:** Prueba todas las combinaciones. Exhaustivo pero **carísimo**: con apenas 5 valores para cada uno de los cuatro hiperparámetros numéricos y 2 para `max_features`, son 5 × 5 × 5 × 5 × 2 = 1,250 combos.
 
-**Bayesian optimization:** Construye un modelo probabilístico de la función que optimizas (MAPE en función de hiperparámetros) y usa ese modelo para decidir qué probar siguiente.
+**Bayesian optimization:** Construye un modelo probabilístico de la función que optimizas (el error en función de los hiperparámetros) y usa ese modelo para decidir qué probar siguiente.
 
-Si detecta que `max_depth=None` consistentemente da mejor MAPE, **explora más en esa región** del espacio.
+Si detecta que los árboles profundos consistentemente dan menor error, **explora más en esa región** del espacio.
 
-**50 runs es <15% del espacio total**, pero capturan el 80% del beneficio posible.
+El espacio completo de este `sweep_config.yaml` tiene 451 × 26 × 19 × 10 × 2 = **4,455,880 combinaciones**. 60 runs son una muestra mínima, y por eso importa que cada uno aprenda de los anteriores.
 
 #### 2. wMAPE, No MAPE
 
@@ -1443,7 +1525,7 @@ metric:
 
 **MAPE estándar:** Penaliza errores en casas baratas más que en casas caras.
 
-Si una casa vale $10,000 y predices $12,000, error = 20%.
+Si una casa vale $50,000 y predices $60,000, error = 20%.
 Si una casa vale $500,000 y predices $510,000, error = 2%.
 
 Ambos errores son **$10,000**, pero MAPE los ve radicalmente diferentes.
@@ -1451,6 +1533,8 @@ Ambos errores son **$10,000**, pero MAPE los ve radicalmente diferentes.
 **wMAPE (Weighted MAPE):** Pondera por el valor real. Menos sesgado hacia valores bajos.
 
 **Por qué funciona aquí:** California Housing no tiene casas de $0. Rango está entre $15k y $500k—razonablemente acotado.
+
+**Una aclaración sobre el run guardado:** `f73ao31m`, el que reporto más abajo, es anterior a este cambio. Minimizó `mape` a secas, y su wMAPE no se guardó. Por eso el número de esta serie es el MAPE.
 
 #### 3. Variables Globales Para Data Cache
 
@@ -1464,9 +1548,9 @@ _data_cache = {
 
 Las variables globales son generalmente código sucio. **Aquí son la decisión correcta.**
 
-Cada run del sweep necesita los mismos datos. Sin cache, cargarías desde GCS **50 veces**. Con California Housing (20k filas), eso son segundos desperdiciados. Con datasets más grandes, son **minutos u horas**.
+Cada run del sweep necesita los mismos datos. Sin cache, cargarías desde GCS **una vez por run**. Con California Housing (20k filas), eso son segundos desperdiciados. Con datasets más grandes, son **minutos u horas**.
 
-**Alternativa "limpia":** Pasar datos como argumento a cada función. Pero W&B Sweeps tiene interfaz fija—la función que pasas a `wandb.agent()` no puede recibir argumentos adicionales.
+**Alternativa "limpia":** Pasar datos como argumento a cada función. Pero `wandb.agent()` llama a tu función sin argumentos, así que tendrías que envolverla con un closure o `functools.partial`.
 
 Las variables globales aquí tienen **scope limitado**—solo existen durante el proceso del sweep.
 
@@ -1479,11 +1563,11 @@ early_terminate:
   eta: 3
 ```
 
-**Hyperband** elimina runs pobres temprano. Si después de 10 runs un set de hiperparámetros muestra MAPE de 25% mientras otros están en 8%, Hyperband lo **detiene**.
+**Hyperband** compara los runs a mitad de camino y detiene los que se quedan atrás. Pero necesita verlos a mitad de camino: `min_iter` y `eta` cuentan los **logs dentro de un run**, no la cantidad de runs.
 
-**eta=3:** Elimina el peor tercio de runs en cada iteración.
+Y `train()` llama a `wandb.log()` con la métrica una sola vez, al final. Así que **en este sweep Hyperband no tiene nada que detener**: cuando ve el primer valor, el run ya terminó.
 
-**Beneficio:** Ahorras cómputo en hiperparámetros obviamente malos.
+**Cómo hacerlo funcionar:** entrenar por etapas (por ejemplo, un Random Forest con `warm_start=True` que agrega árboles) y loggear la métrica después de cada una. Mientras tanto, este bloque documenta una intención, no ahorra cómputo.
 
 #### 5. Feature Importances Loggeadas
 
@@ -1495,32 +1579,47 @@ wandb.log({
 })
 ```
 
-Random Forest calcula feature importances **gratis**. Sería valioso loggearlo para entender qué features dominan el modelo.
+![Importancia de las features del Random Forest registrado: median_income 0.4083, ocean_proximity_INLAND 0.1498, longitude 0.1284, latitude 0.1088 y, casi al final, cluster_label 0.0048 y ocean_proximity_ISLAND 0.0000](/mlops/img/feature_selection.png)
 
-En W&B dashboard, puedes comparar runs y ver "en el mejor run, `median_income` tuvo importance de 0.45".
+Random Forest calcula feature importances **gratis**, y loggearlas muestra qué features dominan el modelo.
+
+En el modelo registrado, `median_income` tiene una importancia de 0.4083, seguida de `ocean_proximity_INLAND` (0.1498), `longitude` (0.1284) y `latitude` (0.1088). Y `cluster_label`, la feature que tanto trabajamos en el Step 03, se queda en **0.0048**: penúltima de 14. Los árboles ya tenían las coordenadas crudas para partir el mapa por su cuenta.
 
 ### El Output Crítico: best_params.yaml
 
+Este es el archivo que guardó el sweep, no un ejemplo:
+
 ```yaml
+sweep_id: f73ao31m
+best_run_id: 5q1840qa
+best_run_name: dry-sweep-5
 hyperparameters:
-  n_estimators: 200
-  max_depth: 20
-  min_samples_split: 2
-  min_samples_leaf: 1
-  max_features: sqrt
-
+  n_estimators: 128
+  max_depth: 23
+  min_samples_split: 9
+  min_samples_leaf: 9
+  max_features: log2
+  random_state: 42
 metrics:
-  mape: 7.82
-  wmape: 7.65
-  r2: 0.87
-
-sweep_id: abc123xyz
-best_run_id: run_456
+  mape: 20.4002
+  rmse: 53277.02271
+  r2: 0.78339
+  within_10pct: 36.2
+sweep_url: https://wandb.ai/danieljimenez88m-carlosdanieljimenez-com/housing-mlops-gcp/sweeps/f73ao31m
 ```
 
-Los hiperparámetros óptimos se guardan en **YAML**, not pickle. Razón:
+**Qué dicen estas métricas:**
 
-**YAML es legible y git-friendly.** Si en el próximo retraining cambias de `n_estimators=200` a `n_estimators=300`, un `git diff` lo muestra claramente.
+- **MAPE de 20.4%**: en promedio, la predicción falla por el 20.4% del precio real. Es un promedio, no un rango: hay errores mucho mayores
+- **36.2% de las predicciones caen dentro de ±10%** del precio real, así que casi dos tercios fallan por más que eso
+- **RMSE de $53,277.02** y **R² de 0.78**: el modelo explica el 78% de la varianza de los precios
+- El mejor run usó hojas relativamente grandes (`min_samples_leaf=9`), que limitan el overfitting. `max_features=log2`, en cambio, no decide nada aquí: con 14 features, `log2` y `sqrt` evalúan 3 por split
+
+**Y una advertencia:** el sweep eligió esta configuración mirando el test set, y estas métricas salen de ese mismo set. Son algo optimistas. Para una estimación limpia, saca un validation set de train para el sweep y usa test una sola vez, al final.
+
+Los hiperparámetros óptimos se guardan en **YAML**, no en pickle. Razón:
+
+**YAML es legible y git-friendly.** Si en el próximo retraining cambias de `n_estimators=128` a `n_estimators=150`, un `git diff` lo muestra claramente.
 
 Con pickle, es un **blob binario opaco**.
 
@@ -1528,7 +1627,7 @@ Con pickle, es un **blob binario opaco**.
 
 **Sin esto:** "Usé `n_estimators=100` porque es el default de scikit-learn."
 
-**Con esto:** "Corrí sweep bayesiano de 50 runs. Optimal config: `n_estimators=200, max_depth=20`. MAPE mejoró de 8.5% a 7.8%. Aquí está el sweep en W&B: `wandb.ai/project/sweeps/abc123`."
+**Con esto:** "Corrí un sweep bayesiano. Mejor run: `n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9, max_features=log2`. MAPE: 20.4%, con 36.2% de las predicciones dentro de 10%. Aquí está el sweep en W&B: [f73ao31m](https://wandb.ai/danieljimenez88m-carlosdanieljimenez-com/housing-mlops-gcp/sweeps/f73ao31m)."
 
 **Evidencia cuantificable** de por qué elegiste cada hiperparámetro.
 
@@ -1650,7 +1749,6 @@ def register_model_to_mlflow(
 
 ## Performance Metrics
 - MAPE: {metrics['mape']:.2f}%
-- Median APE: {metrics['median_ape']:.2f}%
 - Within 10%: {metrics['within_10pct']:.1f}%
 - RMSE: {metrics['rmse']:.2f}
 - R²: {metrics['r2']:.4f}
@@ -1704,7 +1802,7 @@ def register_model_to_mlflow(
 
 ```python
 mlflow.sklearn.log_model(model, "model")  # Solo artifact
-# Uso: mlflow.sklearn.load_model(f"runs://{run_id}/model")
+# Uso: mlflow.sklearn.load_model(f"runs:/{run_id}/model")
 ```
 
 **Registered Model:** Versionado con nombre semántico, stages y metadata.
@@ -1714,9 +1812,11 @@ client.create_model_version(name="housing_price_model", source=model_uri)
 # Uso: mlflow.pyfunc.load_model("models:/housing_price_model/Production")
 ```
 
-En producción, tu API carga `models:/housing_price_model/Production`, **no `runs:/abc123/model`**.
+En producción, tu API carga `models:/housing_price_model/Production`, **no `runs:/<run_id>/model`**.
 
-Cuando registras una nueva versión, la transicionas a Production y el deployment **automáticamente** toma la nueva versión.
+Cuando registras una nueva versión, la transicionas a Production y el API la toma **la próxima vez que carga el modelo**: en un reinicio o un redeploy. El código no cambia, pero alguien tiene que reiniciarlo.
+
+**Si empiezas hoy:** MLflow marcó los stages como deprecated en la versión 2.9 a favor de los **aliases** (`models:/housing_price_model@production`). La idea es la misma, un nombre que apunta a una versión.
 
 #### 2. Metadata Rica en Markdown
 
@@ -1742,7 +1842,7 @@ Esto guarda **markdown en la descripción** del modelo. Cuando abres MLflow UI y
 - Qué métricas logró
 - De dónde vinieron los datos
 
-**Por qué es oro:** Seis meses después, cuando alguien pregunta "¿por qué el modelo v3 tiene mejor MAPE que v2?", abres MLflow y **la respuesta está ahí**.
+**Por qué es oro:** Seis meses después, cuando alguien pregunta "¿qué es el modelo v3 y cómo se entrenó?", abres MLflow y **la respuesta está ahí**.
 
 No necesitas buscar en logs ni preguntar a quien lo entrenó.
 
@@ -1759,7 +1859,7 @@ for key, value in tags.items():
     client.set_model_version_tag(model_name, model_version.version, key, value)
 ```
 
-En MLflow puedes **filtrar modelos por tags**. "Muéstrame todos los modelos con MAPE < 8%" es una query que funciona si taggeaste consistentemente.
+En MLflow puedes **filtrar modelos por tags**: `tag.algorithm = 'RandomForest'` funciona si taggeaste consistentemente. Pero los tags son texto, así que "todos los modelos con MAPE < 20%" no es una query de tags. Para eso, busca los runs por métrica: `mlflow.search_runs(filter_string="metrics.mape < 20")`.
 
 #### 4. Model Config File: Single Source of Truth
 
@@ -1770,7 +1870,10 @@ model_config = {
         'version': str(model_version),
         'stage': model_stage,
         'parameters': params,
-        'metrics': metrics,
+        'mape': metrics['mape'],
+        'rmse': metrics['rmse'],
+        'mae': metrics['mae'],
+        'r2_score': metrics['r2'],
         'feature_columns': feature_columns,
         'mlflow_run_id': run_id,
         'sweep_id': sweep_id
@@ -1784,23 +1887,43 @@ with open(config_path, 'w') as f:
 mlflow.log_artifact(str(config_path), artifact_path="config")
 ```
 
+Estos son los campos principales del archivo guardado para el modelo registrado:
+
+```yaml
+model:
+  name: housing_price_model
+  version: '3'
+  stage: Staging
+  mape: 20.4002041040709
+  rmse: 53277.02271475498
+  mae: 36119.02402386175
+  r2_score: 0.7833927272721485
+  num_features: 14
+  sweep_id: f73ao31m
+```
+
 Este YAML se loggea a MLflow **Y** se guarda en el repo (en `configs/model_config.yaml`).
 
-**Por qué YAML y no solo MLflow:** Tu FastAPI app necesita leer configuración al iniciar. Puede hacer `mlflow.load_model()` para el pickle, pero necesita saber los **feature names** para validación de input.
-
-El YAML es esa **single source of truth**.
+**Por qué YAML y no solo MLflow:** cualquiera que lea el repo, o un servicio sin acceso a MLflow, necesita saber qué modelo está registrado y los **feature names** que espera. El API actual todavía no lo aprovecha: tiene las 14 columnas escritas a mano en su preprocessor. Leerlas de aquí quitaría esa duplicación y haría del YAML una verdadera **single source of truth**.
 
 #### 5. Versionado en Git
 
-Cuando commiteas `model_config.yaml`, el diff muestra:
+Cuando commiteas estos YAML, el diff cuenta la historia. Este es un extracto del real para `best_params.yaml`, entre el sweep de enero y el posterior con Gradient Boosting:
 
 ```diff
-- version: 2
-+ version: 3
-- mape: 8.5
-+ mape: 7.8
-- n_estimators: 100
-+ n_estimators: 200
+-sweep_id: f73ao31m
++sweep_id: aadnfqki
++model_type: GradientBoosting
+-  n_estimators: 128
+-  max_depth: 23
++  n_estimators: 418
++  max_depth: 8
+-  mape: 20.4002
+-  rmse: 53277.02271
+-  r2: 0.78339
++  rmse: 45076.44184790461
++  r2: 0.8449426367335227
++  mape: 16.54733293504644
 ```
 
 Es **auditable**. Sabes exactamente qué cambió entre versiones.
@@ -1810,21 +1933,27 @@ Es **auditable**. Sabes exactamente qué cambió entre versiones.
 ```bash
 # 1. Model Selection (Step 05)
 python src/model/05_model_selection/main.py
-# Output: "Best: RandomForestRegressor (MAPE: 8.2%)"
+# Output: GradientBoosting (MAPE 16.98%)
 
 # 2. Hyperparameter Sweep (Step 06)
-python src/model/06_sweep/main.py --sweep_count=50
+python src/model/06_sweep/main.py --sweep_count=60
 # Output: best_params.yaml con hiperparámetros óptimos
 
 # 3. Model Registration (Step 07)
 python src/model/07_registration/main.py --params_file=best_params.yaml
 # Output: Modelo registrado en MLflow Registry
+```
 
-# 4. Transition to Production (manual)
-mlflow models transition \
-  --name housing_price_model \
-  --version 3 \
-  --stage Production
+Omito los paths de GCS, que son argumentos obligatorios. La transición a Production es manual, y no hay un comando de CLI para eso. Se hace desde la UI o con el cliente:
+
+```python
+from mlflow.tracking import MlflowClient
+
+MlflowClient().transition_model_version_stage(
+    name="housing_price_model",
+    version="3",
+    stage="Production",
+)
 ```
 
 ### Lo Que Este Approach Soluciona
@@ -1837,18 +1966,13 @@ mlflow models transition \
 **Con Model Registry:**
 - Modelos con versiones semánticas: v1, v2, v3
 - Metadata embebida: params, metrics, data sources
-- Rollback = `transition v3 to Archived` + `transition v2 to Production`
-
----
-
-<a name="github-actions"></a>
-## 8. CI/CD con GitHub Actions: Automatización del Pipeline Completo
+- Rollback = `transition v3 to Archived` + `transition v2 to Production` + reiniciar el API
 
 ---
 
 ## Navegación
 
-**[← Inicio](/es/ai-engineering/)** | **[Parte 2: Deployment e Infraestructura →](/es/post/anatomia-pipeline-mlops-parte-2/)**
+**[← Inicio](/es/post/)** | **[Parte 2: Deployment e Infraestructura →](/es/post/anatomia-pipeline-mlops-parte-2/)**
 
 En la Parte 2 cubriremos:
 - CI/CD con GitHub Actions
