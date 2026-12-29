@@ -136,7 +136,8 @@ def main() -> None:
         "C2b_Q_album_p": float(p_Q),
         "C2c_cross_frac_obs": float(frac), "C2c_cross_frac_null_mean": float(null_frac.mean()),
     }, open(EXP / "stats_robustness.json", "w"), indent=2)
-    songs.to_csv(EXP / "song_lexical.csv", index=False)
+    # This export is committed to a public repo, so it must not carry the lyrics.
+    songs.drop(columns="full_text").to_csv(EXP / "song_lexical.csv", index=False)
     print(f"\nsaved to {EXP}")
 
 
