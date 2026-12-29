@@ -30,11 +30,11 @@ Soy purista del café y me interesan especialmente los métodos de preparación.
 
 Me apasiona la música en vinilo. Lo que me atrae es seguir la evolución de una banda a lo largo de su discografía: cómo cambia su sonido, cómo se desarrollan sus letras y cómo un álbum abre un capítulo distinto del anterior. Escuchar es donde empiezan mis preguntas sobre la música.
 
-También estudio los arcos argumentales en la literatura: cómo se desarrolla una trama, cómo cambian los personajes y cómo un pasaje posterior puede transformar nuestra lectura de uno anterior. Ese interés por el movimiento de una historia se traslada a la forma en que escucho los álbumes y estudio sus letras.
+También estudio los arcos narrativos en la literatura: cómo se desarrolla una trama, cómo cambian los personajes y cómo un pasaje posterior puede transformar nuestra lectura de uno anterior. Ese interés por el movimiento de una historia se traslada a la forma en que escucho los álbumes y estudio sus letras.
 
 ## Música, embeddings y arcos argumentales
 
-La [investigación musical](/es/narrative-arcs/) es una parte central de mi trabajo intelectual. Uso embeddings, NLP y experimentos con LLMs para explorar cómo las ideas vuelven, cambian y se conectan entre canciones y álbumes. Me interesan los arcos argumentales: qué desarrolla una secuencia, qué reconsideramos al llegar a su final y qué evidencia sostiene una lectura concreta.
+La [investigación musical](/es/narrative-arcs/) es una parte central de mi trabajo intelectual. Uso embeddings, NLP y experimentos con LLMs para explorar cómo las ideas vuelven, cambian y se conectan entre canciones y álbumes. Me interesan los arcos argumentales: qué desarrolla una secuencia, qué nos hace reconsiderar un final y qué evidencia sostiene una lectura concreta.
 
 Mis [experimentos de mapeo literario](/es/post/2026-01-07-literary_mapping/) hacen preguntas parecidas sobre las historias mediante representaciones vectoriales y mapas narrativos. La lectura atenta y la escucha les dan a esas representaciones algo frente a lo cual responder. La similitud en un espacio de embeddings es un punto de partida para interpretar; el significado de una relación todavía hay que argumentarlo desde la obra.
 
