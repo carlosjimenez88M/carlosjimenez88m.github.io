@@ -1684,7 +1684,7 @@ def register_model_to_mlflow(
     Args:
         model: Trained sklearn model
         model_name: Nombre para registered model
-        model_stage: Stage (Staging/Production)
+        model_stage: Etiqueta (Staging/Production) que se usa como alias
         params: Hyperparameters
         metrics: Métricas de evaluación
         feature_columns: Lista de features
@@ -1728,13 +1728,14 @@ def register_model_to_mlflow(
     )
     logger.info(f"Version created: {model_version.version}")
 
-    # Transition to stage
-    client.transition_model_version_stage(
+    # Apuntar el alias a esta versión
+    deployment_alias = model_stage.strip().lower()  # "Staging" → "staging"
+    client.set_registered_model_alias(
         name=model_name,
-        version=model_version.version,
-        stage=model_stage  # "Staging" or "Production"
+        alias=deployment_alias,
+        version=model_version.version
     )
-    logger.info(f"Transitioned to: {model_stage}")
+    logger.info(f"Alias assigned: {deployment_alias}")
 
     # Create comprehensive description (MARKDOWN)
     description = f"""
@@ -1807,18 +1808,18 @@ mlflow.sklearn.log_model(model, "model")  # Solo artifact
 # Uso: mlflow.sklearn.load_model(f"runs:/{run_id}/model")
 ```
 
-**Registered Model:** Versionado con nombre semántico, stages y metadata.
+**Registered Model:** Versionado con nombre, aliases y metadata.
 
 ```python
 client.create_model_version(name="housing_price_model", source=model_uri)
-# Uso: mlflow.pyfunc.load_model("models:/housing_price_model/Production")
+# Uso: mlflow.pyfunc.load_model("models:/housing_price_model@production")
 ```
 
-En producción, tu API carga `models:/housing_price_model/Production`, **no `runs:/<run_id>/model`**.
+En producción, tu API carga `models:/housing_price_model@production`, **no `runs:/<run_id>/model`**.
 
-Cuando registras una nueva versión, la transicionas a Production y el API la toma **la próxima vez que carga el modelo**: en un reinicio o un redeploy. El código no cambia, pero alguien tiene que reiniciarlo.
+Cuando registras una nueva versión, le mueves el alias `production` y el API la toma **la próxima vez que carga el modelo**: en un reinicio o un redeploy. El código no cambia, pero alguien tiene que reiniciarlo.
 
-**Si empiezas hoy:** MLflow marcó los stages como deprecated en la versión 2.9 a favor de los **aliases** (`models:/housing_price_model@production`). La idea es la misma, un nombre que apunta a una versión.
+**Aliases, no stages:** MLflow marcó los stages como deprecated en la versión 2.9 a favor de los **aliases**. La idea es la misma, un nombre que apunta a una versión. Este paso usó stages hasta febrero de 2026. Por eso la configuración todavía dice `Staging` y `Production`, y el código los convierte en los aliases `staging` y `production`.
 
 #### 2. Metadata Rica en Markdown
 
@@ -1946,15 +1947,15 @@ python src/model/07_registration/main.py --params_file=best_params.yaml
 # Output: Modelo registrado en MLflow Registry
 ```
 
-Omito los paths de GCS, que son argumentos obligatorios. La transición a Production es manual, y no hay un comando de CLI para eso. Se hace desde la UI o con el cliente:
+Omito los paths de GCS, que son argumentos obligatorios. El registro deja la versión con el alias `staging`. Promoverla es un paso aparte: el repo tiene `scripts/promote_model.py`, que puede exigir antes unas métricas mínimas (la Parte 2 lo muestra con límites). También puedes mover el alias desde la UI o con el cliente:
 
 ```python
 from mlflow.tracking import MlflowClient
 
-MlflowClient().transition_model_version_stage(
+MlflowClient().set_registered_model_alias(
     name="housing_price_model",
+    alias="production",
     version="3",
-    stage="Production",
 )
 ```
 
@@ -1966,9 +1967,9 @@ MlflowClient().transition_model_version_stage(
 - Rollback = buscar el pickle correcto en GCS
 
 **Con Model Registry:**
-- Modelos con versiones semánticas: v1, v2, v3
+- Modelos con versiones numeradas: v1, v2, v3
 - Metadata embebida: params, metrics, data sources
-- Rollback = `transition v3 to Archived` + `transition v2 to Production` + reiniciar el API
+- Rollback = mover el alias `production` de la v3 a la v2 + reiniciar el API
 
 ---
 

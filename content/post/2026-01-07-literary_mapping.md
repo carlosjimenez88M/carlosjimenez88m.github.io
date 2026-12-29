@@ -33,7 +33,7 @@ Understanding a story's behavior at the level of its variance is a challenge add
 
 The problems this duo solves range from defining more precise categories in user preferences (for example, *bohemian rock* or *slow psychological horror*), understanding their emotional digital footprint, to detecting plagiarism by inspiration—as in the Coldplay vs. Joe Satriani case with the song "Viva la Vida"—where graphs can point to pairs worth comparing. The verdict still belongs to someone who reads or listens to them.
 
-Generally, this technique is not widely discussed or popularized given its hybrid approach, since it entails statistical rigor in verifying the purity of the clusters with which t-SNE maps are constructed in the context of embeddings (this is one of the reasons for the model selection itself; I will detail this more precisely later).
+Generally, this technique is not widely discussed or popularized given its hybrid approach, since it entails statistical rigor in verifying the purity of the clusters with which t-SNE maps are constructed in the context of embeddings.
 
 
 
