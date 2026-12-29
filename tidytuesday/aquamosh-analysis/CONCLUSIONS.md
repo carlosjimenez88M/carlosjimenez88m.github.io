@@ -187,11 +187,11 @@ geometrías comparables: $\theta_{OA}=0.32$, $\theta_{LB}=0.32$.
 ## Archivos clave producidos
 
 - **Notebook ejecutado**: `aquamosh_analysis.executed.ipynb` (71 celdas, cero errores)
-- **Datos**: `outputs/exports/corpus_lyrics.parquet`, `corpus_lines.parquet`, `corpus_lines_v2.parquet`
+- **Datos**: `outputs/exports/corpus_lines_v2.parquet` (sin el texto de las letras); `corpus_lyrics.parquet` y `corpus_lines.parquet` solo en local
 - **Hallazgos**: `outputs/exports/findings_summary.json`, `deep_findings.json`
 - **Síntesis**: `outputs/exports/deep_synthesis.md` (escrita por gpt-4o sobre datos)
 - **Figuras**: `outputs/figures/{language_mosaic, language_field_residuals_v2, semantic_axes_map, dimension_robustness, language_by_track}.png`
-- **Token streams**: `outputs/html/tokenstream_*.html` (10 archivos)
+- **Token streams**: `outputs/html/tokenstream_*.html` (10 archivos, solo en local: contienen las letras)
 
 ---
 

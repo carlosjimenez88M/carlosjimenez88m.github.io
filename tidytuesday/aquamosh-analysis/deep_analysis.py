@@ -11,6 +11,8 @@ import seaborn as sns
 from scipy.stats import chi2_contingency, spearmanr
 from langdetect import DetectorFactory, detect_langs
 
+from lyrics_text import load_corpus
+
 DetectorFactory.seed = 42
 
 # Style
@@ -19,8 +21,7 @@ plt.rcParams.update({"axes.facecolor": "#0d0d1a", "figure.facecolor": "#0d0d1a",
                      "xtick.color": "white", "ytick.color": "white",
                      "text.color": "white", "axes.titlecolor": "white"})
 
-lines = pd.read_parquet("outputs/exports/corpus_lines.parquet")
-lyrics = pd.read_parquet("outputs/exports/corpus_lyrics.parquet")
+lines = load_corpus()
 
 # === 1) IMPROVED LANGUAGE DETECTION =====================================
 SPANISH_MARKERS = {"que","de","la","el","y","en","un","una","con","por","los",
@@ -208,7 +209,8 @@ Path("outputs/exports/deep_findings.json").write_text(
 print("\nGuardado: outputs/exports/deep_findings.json")
 
 # Guardar el dataframe de líneas con lang_v2 para futuras visualizaciones
-lines.to_parquet("outputs/exports/corpus_lines_v2.parquet", index=False)
+# (sin el texto: este archivo se publica en el repo)
+lines.drop(columns="line_text").to_parquet("outputs/exports/corpus_lines_v2.parquet", index=False)
 print("Guardado: outputs/exports/corpus_lines_v2.parquet")
 
 # === 7) NUEVA VISUALIZACIÓN: heatmap mejorado ============================

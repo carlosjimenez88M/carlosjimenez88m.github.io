@@ -18,6 +18,8 @@ import pandas as pd
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from lyrics_corpus import load_with_lyrics
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 load_dotenv(REPO / ".env")
@@ -52,7 +54,7 @@ def main() -> None:
         print(f"song embeddings cached: {song_emb.shape}")
     else:
         print(f"embedding {len(df_songs)} songs ...")
-        song_emb = embed_texts(client, df_songs["full_text"].tolist())
+        song_emb = embed_texts(client, load_with_lyrics("corpus_songs")["full_text"].tolist())
         np.save(song_path, song_emb)
         print(f"song embeddings: {song_emb.shape}")
 
@@ -63,7 +65,7 @@ def main() -> None:
         print(f"line embeddings cached: {line_emb.shape}")
     else:
         print(f"embedding {len(df_lines)} lines ...")
-        line_emb = embed_texts(client, df_lines["line_text"].tolist())
+        line_emb = embed_texts(client, load_with_lyrics("corpus_lines")["line_text"].tolist())
         np.save(line_path, line_emb)
         print(f"line embeddings: {line_emb.shape}")
 
@@ -77,6 +79,7 @@ def main() -> None:
     coll = chroma_client.create_collection(
         "beatles_songs", metadata={"hnsw:space": "cosine"}
     )
+    # The index is committed to a public repo, so it stores no documents (lyrics).
     coll.add(
         ids=[f"{r.album_order}_{r.track_num}" for r in df_songs.itertuples()],
         embeddings=[song_emb[i].tolist() for i in range(len(df_songs))],
@@ -84,7 +87,6 @@ def main() -> None:
             "album": r.album, "album_order": int(r.album_order), "year": int(r.year),
             "track_num": int(r.track_num), "title": r.title, "n_words": int(r.n_words),
         } for r in df_songs.itertuples()],
-        documents=df_songs["full_text"].tolist(),
     )
     print(f"ChromaDB collection 'beatles_songs' indexed: {coll.count()} vectors at {CHROMA}")
 

@@ -19,11 +19,12 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
+from lyrics_corpus import LOCAL, load_with_lyrics
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 load_dotenv(REPO / ".env")
 
-PROC = ROOT / "data" / "processed"
 EMB = ROOT / "data" / "embeddings"
 EXP = ROOT / "outputs" / "exports"
 EXP.mkdir(parents=True, exist_ok=True)
@@ -114,7 +115,7 @@ def main() -> None:
     from sklearn.decomposition import PCA
     from sklearn.feature_extraction.text import CountVectorizer
 
-    df = pd.read_parquet(PROC / "corpus_lines.parquet").reset_index(drop=True)
+    df = load_with_lyrics("corpus_lines").reset_index(drop=True)
     line_emb = np.load(EMB / "lines_openai_3large.npy")
     docs = df["line_text"].tolist()
     assert len(docs) == len(line_emb)
@@ -174,7 +175,7 @@ def main() -> None:
     print(entropy_df.to_string(index=False))
 
     # ---- persist ----
-    df.to_parquet(PROC / "corpus_lines_topics.parquet", index=False)
+    df.to_parquet(LOCAL / "corpus_lines_topics.parquet", index=False)
     profile.to_csv(EXP / "album_topic_counts.csv")
     profile_norm.to_csv(EXP / "album_topic_profile.csv")
     entropy_df.to_csv(EXP / "album_topic_entropy.csv", index=False)

@@ -25,8 +25,9 @@ import statsmodels.formula.api as smf
 from sklearn.metrics import silhouette_score
 from sklearn.metrics.pairwise import cosine_similarity
 
+from lyrics_corpus import load_with_lyrics
+
 ROOT = Path(__file__).resolve().parent
-PROC = ROOT / "data" / "processed"
 EMB = ROOT / "data" / "embeddings"
 EXP = ROOT / "outputs" / "exports"
 
@@ -50,7 +51,7 @@ def song_lexical(text: str) -> tuple[int, int, float, float]:
 
 
 def main() -> None:
-    songs = pd.read_parquet(PROC / "corpus_songs.parquet").reset_index(drop=True)
+    songs = load_with_lyrics("corpus_songs").reset_index(drop=True)
     song_emb = l2norm(np.load(EMB / "songs_openai_3large.npy"))
 
     # ---- C1: song-level lexical diversification ----

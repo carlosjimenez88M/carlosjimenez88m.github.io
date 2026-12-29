@@ -21,10 +21,12 @@ from scipy.stats import spearmanr
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score, silhouette_score
 from sklearn.metrics.pairwise import cosine_similarity
 
+from lyrics_corpus import load_with_lyrics
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 load_dotenv(REPO / ".env")
-PROC, EMB, EXP = ROOT / "data" / "processed", ROOT / "data" / "embeddings", ROOT / "outputs" / "exports"
+EMB, EXP = ROOT / "data" / "embeddings", ROOT / "outputs" / "exports"
 ALBUM_ORDER = ["Rubber Soul", "Revolver", "Sgt. Pepper's Lonely Hearts Club Band", "Abbey Road"]
 SHORT = ["Rubber Soul", "Revolver", "Sgt. Pepper's", "Abbey Road"]
 RNG = np.random.default_rng(42)
@@ -122,7 +124,7 @@ def analyse(emb, songs, label):
 
 
 def main():
-    songs = pd.read_parquet(PROC / "corpus_songs.parquet").reset_index(drop=True)
+    songs = load_with_lyrics("corpus_songs").reset_index(drop=True)
     texts = songs["full_text"].tolist()
     openai_emb = np.load(EMB / "songs_openai_3large.npy")
 
