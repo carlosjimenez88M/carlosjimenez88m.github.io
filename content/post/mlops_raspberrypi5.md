@@ -4,7 +4,7 @@ date: 2025-02-23
 draft: false
 description: "A robust implementation of facilities for MLOps development"
 categories: ["Edge Computing", "MLOps"]
-tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "kubernetes", "vscode"]
+tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "vscode"]
 ---
 
 
@@ -17,7 +17,7 @@ One of the tools I use most for practicing **MLOps**, both for designing pipelin
 - For **scalable prototype development**, it’s a great way to test artifacts and the **lifecycle of models**.
 - When designing a model from **hyperparameters**, it helps me fine-tune **grid search** or **Bayesian methods** efficiently to optimize experimentation.
 - Running **MLflow on Edge computing** enables **optimization** in model registry and updates.
-- **Using Docker and Kubernetes** helps ensure **clean code** before committing changes.
+- **Using Docker** helps ensure **clean code** before committing changes.
 
 There are many more reasons, but these are the main ones. Now, how do you set up **Raspberry Pi** to unlock its full power for MLOps?
 
@@ -28,16 +28,18 @@ First, install the **Raspberry Pi OS**. There are many tutorials, but I prefer t
 
 🔗 [Raspberry Pi OS Installation](https://www.raspberrypi.com/software/)
 
-Next, **find the Raspberry Pi’s IP address** to connect to it from the iPad or another computer:
+When you write the image, set your own username and password and enable SSH.
+
+Next, **find the Raspberry Pi’s IP address** to connect to it from the iPad or another computer. Run this on the Pi itself:
 
 ```bash
 hostname -I
 ```
 
-This will return something like `192.168.1.100 2601:123456`. You can then connect via SSH:
+The first value is the local address, something like `192.168.1.100` (the one I use in the rest of the post). You can then connect via SSH with the user you created:
 
 ```bash
-ssh pi@192.168.1.100
+ssh <user>@192.168.1.100
 ```
 
 After entering the password (set during installation), **welcome to your new server**! 🎉
@@ -54,12 +56,28 @@ bash Miniforge3-Linux-aarch64.sh
 
 ---
 
-## **2️⃣ Installing MLflow**
-Once Conda is installed, install **MLflow**:
+## **2️⃣ Installing and Starting MLflow**
+Once Conda is installed, open a new SSH session so the shell finds it, create an environment and install **MLflow** there:
 
 ```bash
+conda create -n mlops python=3.12 -y
+conda activate mlops
 pip install mlflow
 ```
+
+Then start the server, reachable only from the Pi itself:
+
+```bash
+mlflow server --host 127.0.0.1 --port 5000
+```
+
+From a second SSH session, check that it answers:
+
+```bash
+curl http://127.0.0.1:5000/health
+```
+
+It should print `OK`. To see the interface on another device, use the same SSH tunnel I explain for VS Code in section 7, with port 5000 instead of 8080.
 
 ---
 
@@ -70,9 +88,6 @@ To set up **Docker**, use:
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y docker.io
 ```
-
-For **advanced edge computing**, you can explore **DockerPi**:
-🔗 [DockerPi](https://github.com/lukechilds/dockerpi)
 
 ---
 
@@ -87,7 +102,16 @@ For **Neovim**:
 
 ```bash
 sudo apt update
-sudo apt install -y neovim python3-neovim
+sudo apt install -y neovim python3-neovim python3-venv nodejs npm git curl build-essential
+```
+
+The configuration below needs a recent Neovim, so use a Raspberry Pi OS based on Debian Trixie (it ships Neovim 0.10). Node.js is for `coc.nvim` and `python3-venv` is for Black.
+
+The plugins are managed with [vim-plug](https://github.com/junegunn/vim-plug), which is installed separately:
+
+```bash
+sh -c 'curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.vim --create-dirs \
+  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
 ```
 
 ### **🔹 Neovim Configuration for Python Development**
@@ -122,14 +146,18 @@ call plug#begin('~/.vim/plugged')
 " File explorer
 Plug 'preservim/nerdtree'
 
-" Autocompletion
+" Fuzzy file search
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+
+" Autocompletion and language servers
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 
-" Language server support
-Plug 'neovim/nvim-lspconfig'
+" Improved syntax highlighting (the master branch works with Neovim 0.10)
+Plug 'nvim-treesitter/nvim-treesitter', {'branch': 'master', 'do': ':TSUpdate'}
 
-" Improved syntax highlighting
-Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+" Python formatter
+Plug 'psf/black', {'branch': 'stable'}
 
 " Status bar
 Plug 'vim-airline/vim-airline'
@@ -137,15 +165,19 @@ Plug 'vim-airline/vim-airline'
 call plug#end()
 
 " --- Keybindings ---
-nnoremap <C-n> :NERDTreeToggle<CR> " Open/close file explorer
-nnoremap <C-p> :Files<CR> " Quick file search
+" Open/close file explorer
+nnoremap <C-n> :NERDTreeToggle<CR>
+" Quick file search
+nnoremap <C-p> :Files<CR>
 
 " --- coc.nvim Configuration ---
-let g:coc_global_extensions = ['coc-python', 'coc-json', 'coc-html', 'coc-tsserver']
+let g:coc_global_extensions = ['coc-pyright', 'coc-json', 'coc-html', 'coc-tsserver']
 
 " Auto-format Python code on save
 autocmd BufWritePre *.py :Black
 ```
+
+Open `nvim`, run `:PlugInstall` and restart it. The first time you open a file, `coc.nvim` installs its extensions; the first time you save a Python file, Black creates its own environment, so that save takes longer.
 
 ---
 
@@ -176,6 +208,8 @@ If **active (running)** appears, `code-server` is working.
 ---
 
 ## **6️⃣ Configuring `code-server` for iPad Access**
+`code-server` includes a terminal, so whoever opens it can run commands on your Pi with your user. That is why the [official guide](https://coder.com/docs/code-server/guide) says never to expose it to the internet without authentication and encryption. The configuration below keeps it listening only on the Pi itself, with a password, and you reach it through an **SSH tunnel**, which encrypts the traffic.
+
 Edit the config file:
 
 ```bash
@@ -185,9 +219,10 @@ nano ~/.config/code-server/config.yaml
 Set the following configuration:
 
 ```yaml
-bind-addr: 0.0.0.0:8080  # Change port if needed
-auth: none               # Disable authentication (or use password)
-cert: false              # No HTTPS
+bind-addr: 127.0.0.1:8080              # Only the Pi itself can connect
+auth: password                         # Ask for a password
+password: <a-long-password-of-your-own> # Or keep the one code-server generated
+cert: false                            # The SSH tunnel encrypts the traffic
 ```
 
 Save (`Ctrl + X`, `Y`, `Enter`), then restart:
@@ -196,34 +231,38 @@ Save (`Ctrl + X`, `Y`, `Enter`), then restart:
 sudo systemctl restart code-server@$USER
 ```
 
-Check the correct port:
+Check that it listens on the right address:
 
 ```bash
-sudo netstat -tulpn | grep LISTEN
+sudo ss -tlnp | grep 8080
 ```
+
+The local address must be `127.0.0.1:8080`. If you see `0.0.0.0:8080` or `*:8080`, the whole network can reach it: review the config file and restart.
 
 ---
 
 ## **7️⃣ Accessing VS Code from the iPad**
-Open **Safari or Chrome** on the iPad and enter:
-
-```
-http://<RASPBERRY_PI_IP>:8080
-```
-
-For example:
-
-```
-http://192.179.1.100:8080
-```
-
-To find your Raspberry Pi’s IP:
+First open the tunnel **from the device you want to work on**. On the iPad you need an SSH app that supports port forwarding, such as [Blink Shell](https://docs.blink.sh/advanced/advanced-ssh); on a computer, the normal terminal is enough:
 
 ```bash
-hostname -I
+ssh -N -L 8080:127.0.0.1:8080 <user>@192.168.1.100
 ```
 
-✅ If everything is correct, **VS Code (`code-server`) will open in the browser**.
+The command prints nothing and stays open: while it runs, port 8080 on your device leads to port 8080 on the Pi. Then open **Safari or Chrome** on the same device and enter:
+
+```
+http://localhost:8080
+```
+
+✅ If everything is correct, `code-server` asks for the password and **VS Code opens in the browser**.
+
+iPadOS can suspend apps in the background, and that closes the tunnel. Keeping the SSH app next to the browser in Split View avoids it.
+
+For MLflow, the tunnel is the same with its port, and the address is `http://localhost:5000`:
+
+```bash
+ssh -N -L 5000:127.0.0.1:5000 <user>@192.168.1.100
+```
 
 ---
 
@@ -237,7 +276,9 @@ hostname -I
     ```bash
     curl -v http://127.0.0.1:8080
     ```
-3. Ensure Raspberry Pi and iPad are on the **same network**.
+    It should answer with a redirect to the login page.
+3. Check that the SSH tunnel is still open on the iPad.
+4. Ensure Raspberry Pi and iPad are on the **same network**.
 
 ### **🔹 If the port is occupied (`EADDRINUSE`)**
 1. Kill previous processes:
@@ -250,11 +291,11 @@ hostname -I
     ```
 3. Verify the port:
     ```bash
-    sudo netstat -tulpn | grep LISTEN
+    sudo ss -tlnp | grep 8080
     ```
 
 
 ---
 
 With this setup, your **Raspberry Pi 5** becomes a **powerful MLOps workstation**. 🚀🔥  
-Let me know in the comments if you have questions!  
+If you have questions, write to me on [LinkedIn](https://www.linkedin.com/in/djimenezm) or [GitHub](https://github.com/carlosjimenez88M).

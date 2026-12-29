@@ -67,6 +67,8 @@ import seaborn as sns
 from scipy.stats import mannwhitneyu, ks_2samp, spearmanr
 from dotenv import load_dotenv
 
+from lyrics_text import load_line_texts
+
 # === setup ============================================================
 for p in [Path.cwd(), *Path.cwd().parents][:5]:
     if (p / ".env").exists():
@@ -90,13 +92,12 @@ print(f"Tracks: {lines['track_num'].nunique()}")
 
 # Ordenar por track, line_num — orden de aparición en la canción
 lines = lines.sort_values(["track_num", "line_num"]).reset_index(drop=True)
-texts = lines["line_text"].astype(str).tolist()
 
 # === 2) embeddings OpenAI (cacheados) =================================
 emb_oa = np.load(DATA / "embeddings/openai_lyrics_lines.npy")
 print(f"OpenAI embeddings: {emb_oa.shape}")
-assert len(texts) == len(emb_oa), \
-    f"Desajuste: {len(texts)} líneas vs {len(emb_oa)} embeddings — re-correr clasificación primero"
+assert len(lines) == len(emb_oa), \
+    f"Desajuste: {len(lines)} líneas vs {len(emb_oa)} embeddings — re-correr clasificación primero"
 
 # Normalizar (filtrar filas con norma cero antes para evitar NaN)
 norms_oa = np.linalg.norm(emb_oa, axis=1, keepdims=True)
@@ -114,7 +115,7 @@ else:
     print("Generando embeddings LaBSE (primera vez, ~1-2 min)...")
     from sentence_transformers import SentenceTransformer
     model = SentenceTransformer("sentence-transformers/LaBSE")
-    emb_lb = model.encode(texts, batch_size=64, show_progress_bar=True,
+    emb_lb = model.encode(load_line_texts(lines), batch_size=64, show_progress_bar=True,
                             normalize_embeddings=True)
     np.save(labse_path, emb_lb)
     print(f"LaBSE embeddings guardados: {emb_lb.shape}")

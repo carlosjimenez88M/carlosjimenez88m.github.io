@@ -32,22 +32,22 @@ But not everything was smooth. TensorFlow 1.x had several major drawbacks: stati
 Its technical complexity and tightly coupled architecture ultimately hindered broader adoption, especially in a Python-dominated developer ecosystem.
 
 ### The Rise of PyTorch
-A turning point came in May 2021, when PyTorch overtook TensorFlow in search volume. Several factors contributed to this shift:
+In Google searches, TensorFlow was ahead in 2020, the two were almost level through 2021 and 2022, and PyTorch pulled clearly ahead during 2023 (the chart is at the end of the post). Several factors contributed to this shift:
 
 1. NLP and LLMs: Most models on Hugging Face were built with PyTorch.
 
-2. Academic Research: Over 95% of models on Papers with Code used PyTorch, compared to only 5% with TensorFlow.
+2. Academic Research: among papers that use one of the two frameworks, PyTorch went from about 7% to almost 80% in a few years, according to [AssemblyAI](https://www.assemblyai.com/blog/pytorch-vs-tensorflow-in-2023).
 
-3. Startups and Innovation: PyTorch’s dynamic graph execution, fully Pythonic design, and ease of debugging made it the go-to choice for rapid prototyping. It became the standard in agile environments, giving rise to the famous quote: "We went from experimenting in weeks to days."
+3. Startups and Innovation: PyTorch’s dynamic graph execution, fully Pythonic design, and ease of debugging made it the go-to choice for rapid prototyping, where the time between an idea and its first experiment matters most.
 
 ### 2022: The Tipping Point
-By 2022, PyTorch had clearly become the dominant framework. According to Hugging Face:
+By 2022, PyTorch had clearly become the dominant framework for published models. In the [same AssemblyAI analysis](https://www.assemblyai.com/blog/pytorch-vs-tensorflow-in-2023), of the models on Hugging Face:
 
-* 92% of models were trained using PyTorch.
+* Almost 92% were available only for PyTorch.
 
-* Only 14% supported TensorFlow.
+* About 8% were available only for TensorFlow.
 
-Companies like OpenAI had already migrated completely to PyTorch by 2020, with many others following suit. Even in fields like Computer Vision, PyTorch established itself as the framework of choice (a topic for another post).
+OpenAI had already [announced in January 2020](https://openai.com/index/openai-pytorch/) that it was standardizing on PyTorch. Even in fields like Computer Vision, PyTorch established itself as the framework of choice.
 
 ### Google’s Shift Toward JAX
 
@@ -67,11 +67,13 @@ The battle may have been lost—not because TensorFlow lacked potential, but bec
 
 
 ### A fun fact (interesting tidbit)
-There's something that caught my attention  I'm going to present two graphs. The first one shows the trend according to Google Trends, where the blue line is TensorFlow and the red one is PyTorch. I had talked about the decline in usage of the framework, and you can see how it's falling, but what particularly catches my attention is that there's a downward trend for PyTorch in 2025. I don't know if it has something to do with Rust, or if researchers and developers have fewer publications, considering we're in an era where model releases or versions are an everyday occurrence.
-![](/img/comparative.png)
+There's something that caught my attention, and I'm going to present two graphs. The first one shows searches according to Google Trends from May 2020 to May 2025, where the blue line is TensorFlow and the red one is PyTorch. I had talked about the decline of the framework, and you can see how interest in it falls from 2023 on, but what particularly catches my attention is that PyTorch also goes down at the end, after its peak in 2024. I don't know if it has something to do with Rust, or if researchers and developers have fewer publications, considering we're in an era where model releases or versions are an everyday occurrence.
 
-In the second graph, also obtained from Google Trends, something else caught my attention even more: In Latin America, Africa, and Eastern Europe, TensorFlow still predominates (there's something to infer from that), although in India's case, usage is 59% TF and the rest PyTorch, which means that in industry it continues to be applied aggressively. It would be worth analyzing which industries these are. I don't know if it has something to do with Vision Language Models, but well, these are the data points and they should be shared.
-![](/img/tf2.png)
+![Google Trends chart of searches from May 2020 to May 2025: TensorFlow (blue) starts ahead, both run almost level through 2021 and 2022, and PyTorch (red) pulls ahead in 2023, peaks in 2024 and drops at the end while TensorFlow keeps falling](/img/comparative.png)
+
+In the second graph, also obtained from Google Trends, something else caught my attention even more: TensorFlow (in blue) still leads the searches in most of Latin America, in the African countries with data, in India and in part of Eastern Europe, such as Ukraine. The five places with the most interest in it are Ecuador, Colombia, Iraq, Indonesia and Peru. These are searches, not usage in industry, but there's something to infer from that, and it would be worth analyzing who is still searching for it and why.
+
+![Google Trends map by country: TensorFlow (blue) leads in most of Latin America, India, Indonesia, Spain, Turkey, Ukraine and several African countries; PyTorch (red) leads in the United States, Canada, Russia, China and Australia. The list of regions with the most interest in TensorFlow shows Ecuador, Colombia, Iraq, Indonesia and Peru](/img/tf2.png)
 
 
 ### Final Thoughts

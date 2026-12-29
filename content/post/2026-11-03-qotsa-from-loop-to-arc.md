@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
-lastmod: 2026-12-22T00:00:00-06:00
+lastmod: 2026-12-29
 title: "More Dimensions, Same Blind Spot: What Embeddings Miss in 25 Years of Queens of the Stone Age"
 description: "Eight embedding variants detect when a lyric stops repeating itself. None detects the relation between passages that makes an argument: who does what to whom, in what order, under what condition. Adding dimensions does not fix it. Queens of the Stone Age is the test bed."
 categories: ["Engineering", "Music Analysis"]
@@ -10,7 +10,7 @@ draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
 socialImageAlt: "More dimensions, same blind spot: what embeddings miss in 25 years of Queens of the Stone Age."
 readerGuide:
-  summary: "Embeddings capture what a text is about and whether it repeats material. They lose the relation between passages: who acts on whom, in what order, under what condition. Raising the dimension does not help. The case study is 88 Queens of the Stone Age lyrics, read by two LLM readers and six text representations."
+  summary: "Embeddings capture what a text is about and whether it repeats material. They lose the relation between passages: who acts on whom, in what order, under what condition. Raising the dimension did not help on any of the four measures where I compared sizes. The case study is 88 Queens of the Stone Age lyrics, read by two LLM readers and six text representations."
   scope: "Eight studio albums (1998–2023), 88 lyrics, 513 stanzas. Two automated readers (gpt-5.4-mini, claude-haiku-4-5), six text representations, OpenAI's embedding models at four dimensions each, and close readings of selected songs. Exploratory; lyrics only, no audio; no human annotation yet."
   resources:
     - label: "Album-level arcs, mechanisms and controls (JSON)"
@@ -23,11 +23,11 @@ readerGuide:
 
 > **TL;DR, ordered by how much I trust each finding**
 > - **Solid:** every embedding I tested (6 representations, 8 OpenAI dimension variants) detects that later lyrics stop returning to earlier stanzas. That is mostly the refrain disappearing.
-> - **Solid, and negative:** none of them detects the direction a song takes, or tells apart the songs where readers see an argument. 256 dimensions see what 3,072 see.
+> - **Solid, and negative:** they do see lyrics drift away from their start, but they see it in every era, and none of them tells apart the songs where readers see an argument. On those measures, 256 dimensions see what 3,072 see.
 > - **Strong lead:** the band's topics barely move in 25 years; how it handles them does. Songs with an arc rise from 2 of 34 to 11 of 29.
-> - **Exploratory:** half of those arcs are open: offers and promises the lyric never resolves.
+> - **Exploratory:** of the twelve arcs whose subject both readers agree on, across all periods, half are open: offers and promises the lyric never resolves.
 
-Embeddings are good at telling you what a text is about. They are also good at noticing when a text repeats itself. What they lose is the relation between two passages: who does what to whom, in what order, and on what condition. Giving the vector more dimensions does not bring that relation back.
+Embeddings are good at telling you what a text is about. They are also good at noticing when a text repeats itself. What they lose is the relation between two passages: who does what to whom, in what order, and on what condition. Giving the vector more dimensions did not help it find the songs that depend on that relation.
 
 I did not set out to show that. I set out to answer a music question. Listening to Queens of the Stone Age straight through, I had the impression that their songs move from circling to advancing. "Feel Good Hit of the Summer" (2000) is a list of substances that loops like a riff, with no before or after. In "Fortress" (2017), an image changes owners: first the fortress is someone else's defense, then the voice offers its own in case that one falls. The song stops describing a state and starts proposing a deal.
 
@@ -84,7 +84,7 @@ One suspicion remained: maybe 1,024 numbers are too few to keep the relation bet
 
 The answer is clear. In all eight variants, novelty rises, recurrence falls, and drift does not change. No variant separates the songs where the readers see an arc (p between 0.38 and 0.91). At 256 dimensions, the large model ranks songs by novelty almost exactly as it does at 3,072 (ρ = 0.95, a rank correlation).
 
-Dimension is not the bottleneck. What is missing is a representation that records who does what to whom, and in what order.
+For these four measures, dimension is not the bottleneck. I did not repeat the role-swap controls described below at other sizes: they ran at 1,024 dimensions only. My reading is that what is missing is a representation that records who does what to whom, and in what order.
 
 {{< figure class="wide" link="/img/qotsa-evolution/catalogue-pca-centroids.svg" src="/img/qotsa-evolution/catalogue-pca-centroids.svg" alt="Six panels place the center of each album's stanzas on the catalog's first two principal components, connected in release order" caption="Each dot is the center of one album's stanzas. Rust, violet and green: early, middle and late periods." >}}
 
@@ -96,21 +96,21 @@ The gap is easiest to see in two cases. In six songs I took an early and a late 
 
 {{< figure class="wide" link="/img/qotsa-evolution/arc-endpoints.svg" src="/img/qotsa-evolution/arc-endpoints.svg" alt="Six panels show early and late margins between two descriptions for each song at windows of one, three and six lines" caption="OpenAI large. Hollow circle: early passage. Filled dot: late passage. Right of zero: closer to the transformation (B)." >}}
 
-**"Fortress."** The two passages fall on opposite sides of zero in all eighteen dense configurations. It looks like a win. But TF–IDF separates them too, and OpenAI's models failed the control sentences where only the roles are swapped. The vector notices that the late passage is different. There is no evidence it notices who is protecting whom.
+**"Fortress."** The two passages fall on opposite sides of zero in all eighteen dense configurations. It looks like a win. But TF–IDF separates them too, and OpenAI's models failed the two control cases where only the roles are swapped. The vector notices that the late passage is different. There is no evidence it notices who is protecting whom.
 
 **"I Sat by the Ocean."** Two ships pass in silence. The image returns twice near the end, and right after it comes the collision. With one line of context, all three dense models see the shift from distance to collision. With six lines, none does. The wider window also takes in the returns of the distance image, and the vector averages them with the collision. The collision means something *because* it follows the distance. That order is exactly what averaging destroys. Neither catalog reader records this arc either: their rubric has no slot for an image that changes meaning.
 
-## What the readers see: more arcs, mostly open
+## What the readers see: more arcs, half of them open
 
 {{< figure class="wide" link="/img/qotsa-evolution/arcs-by-album.svg" src="/img/qotsa-evolution/arcs-by-album.svg" alt="Share of lyrics with an arc by album and reader, rising on the later albums, with a comparison by thirds of lyric length" caption="An arc is a subtopic that, within the song, is attempted, changed or revalued rather than sustained." >}}
 
-Where the vectors see no direction, the readers see more arcs on the later albums: both agree on an arc in 2 of 34 lyrics from 1998–2002 and in 11 of 29 from 2013–2023, with *Villains* at 5 of 9. The rise holds at equal length but lives mostly in the long lyrics. The arc arrives with the form that gives it room, and with 88 songs the two cannot be pulled apart.
+Where the vectors see no direction, the readers see more arcs on the later albums: both agree on an arc in 2 of 34 lyrics from 1998–2002 and in 11 of 29 from 2013–2023, with *Villains* at 5 of 9. Shuffling the periods only among lyrics in the same third of length, the rise is still larger than chance would give (p = 0.002 for Mini, 0.027 for Haiku). But thirds are coarse, and the rise lives mostly in the long lyrics: when length and repetition enter a model as continuous values, almost nothing of Haiku's increase is left (its odds ratio per decade goes from 1.8 to 1.1). The arc arrives with the form that gives it room, and with 88 songs the two cannot be pulled apart.
 
 One awkward caveat: under the first rubric, fixed before reading, Mini reproduces the rise (p = 0.013) and Haiku does not. I treat the trend as a strong lead, not a fact.
 
 {{< figure class="wide" link="/img/qotsa-evolution/arc-swimlane.svg" src="/img/qotsa-evolution/arc-swimlane.svg" alt="Matrix of subtopics by album with the fourteen lyrics in which both readers see an arc, marking open arcs, asserted changes and disagreements about type" caption="Hollow circle: an open arc (an offer or an attempt). Filled: a change the lyric treats as having happened. Half circle: the readers agree on the subtopic but not on the type of development." >}}
 
-What kind of arc is it? In twelve lyrics both readers also agree on the subtopic, and **half are open arcs**: something is offered, promised or attempted, and the lyric never says whether it happens. "Villains of Circumstance" promises to come back, and does not. Only four lyrics treat a change as done, and even then partially: in "Emotion Sickness" the fever breaks, but nothing says what broke it.
+What kind of arc is it? In twelve lyrics both readers also agree on the subtopic, and **half are open arcs**: something is offered, promised or attempted, and the lyric never says whether it happens. "Villains of Circumstance" promises to come back, and does not. That is six lyrics. Four more treat a change as done, and even then partially: in "Emotion Sickness" the fever breaks, but nothing says what broke it. In the remaining two, "Battery Acid" and "Made to Parade," the readers disagree on whether the change is attempted or has happened.
 
 "Fortress" is missing from the matrix. Haiku sees three open arcs in it (an offer of shelter, a promise, an attempt to hold on); Mini sees the same positions, standing still. The song whose change seems clearest to me is the one that splits the readers. A conditional offer can read as a position or as a movement. That is not a bug; it is how these lyrics build their arcs.
 
@@ -138,10 +138,10 @@ Each point below rests on a result above. None of the fixes has been tested here
 
 - **Refrains dominate the geometry.** Stanza novelty tracks literal repetition (ρ from −0.59 to −0.75). Repeated chunks will crowd retrieval results. Deduplicate repeated sections before indexing, and chunk by section rather than by fixed length.
 - **Wider windows can erase order.** The ships' collision is visible at one line and gone at six in all three dense models. Store small units with their position and fetch neighbors explicitly.
-- **Roles do not survive the vector.** OpenAI's models failed both participant-swap controls, and TF–IDF also separated the two "Fortress" passages. If your memory must know who promised what to whom, extract actor, action, addressee and condition as fields before indexing.
-- **Test retrievers on the passages a claim needs.** With four passages per query, catalog-wide search completed 0 of 6 tasks and found 2 of 18 required passages. Restricted to the right songs, it completed 2 of 6, about what random picks give (1.89). Measure coverage of required evidence against a random baseline, and add participant-swap pairs to your eval set.
+- **Do not assume roles survive the vector.** OpenAI's models failed both participant-swap controls. There were only two, so this is a warning and not a failure rate. TF–IDF also separated the two "Fortress" passages. If your memory must know who promised what to whom, extract actor, action, addressee and condition as fields before indexing.
+- **Test retrievers on the passages a claim needs.** With four passages per query, catalog-wide search completed 0 of 6 tasks and found 2 of 18 required passages. Restricted to the right songs, it completed 2 of 6, about what random picks give (1.89), and one of those two had only four candidates, so it could not fail. Measure coverage of required evidence against a random baseline, and add participant-swap pairs to your eval set.
 - **Separate "the evidence arrived" from "the claim holds."** One reader, given the right lines from "Feel Good Hit of the Summer," still accepted successive actions and a change of behavior in what is a list. Valid citations did not stop an unsupported claim.
-- **More dimensions will not fix it.** 256 behaved like 3,072 on every measure here.
+- **Do not count on more dimensions.** 256 behaved like 3,072 on the four measures I compared: novelty, recurrence, drift, and telling apart the songs with an arc. The role controls were not part of that comparison.
 
 ## Limits, and what would fix them
 
@@ -167,9 +167,9 @@ I have not yet measured how long annotation takes per lyric. A timed pilot on tw
 
 ## What I take away
 
-**About the band.** The obsessions stay; the terms change. QOTSA sings about desiring and dominating for twenty-five years, but moves from doubting the world to negotiating with someone. The later songs do not *tell* more; they **negotiate** more, and their offers stay open. Before the lyrics change what they say, they change how they say it: the loop gives way to the stanza.
+**About the band.** The obsessions stay; the terms change. QOTSA sings about desiring and dominating for twenty-five years, but moves from doubting the world to negotiating with someone. The later songs do not *tell* more; they **negotiate** more, and their offers often stay open. Before the lyrics change what they say, they change how they say it: the loop gives way to the stanza.
 
-**About the tools.** Three different tests fail in the same place. Drift does not separate the songs with an arc, even at 3,072 dimensions. The vectors do not know who protects whom. The ships' collision dissolves once the window includes the distance that gives it meaning. A vector summarizes a text; an arc is a relation between two moments of it, with an actor, an addressee and a condition. That convergence is what I would want an engineer to take from a study about a rock band.
+**About the tools.** Three different tests fail in the same place. Drift does not separate the songs with an arc, even at 3,072 dimensions. In two role-swap controls, the vectors did not keep who acts on whom. The ships' collision dissolves once the window includes the distance that gives it meaning. A vector summarizes a text; an arc is a relation between two moments of it, with an actor, an addressee and a condition. That convergence is what I would want an engineer to take from a study about a rock band.
 
 <details>
 <summary><strong>Experiment record and practical limits</strong></summary>

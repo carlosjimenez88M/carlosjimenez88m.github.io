@@ -4,7 +4,7 @@ title: "Anatomy of an MLOps Pipeline - Part 2: Deployment and Infrastructure"
 date: 2026-01-13
 draft: false
 tags: ["mlops", "ci-cd", "docker", "fastapi", "github-actions", "wandb", "mlflow"]
-categories: ["LLMOps", "MLOps", "Engineering"]
+categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
 description: "Part 2: CI/CD with GitHub Actions, W&B vs MLflow comparison, complete containerization with Docker, and production-ready API architecture with FastAPI."
 series: ["Anatomy of an MLOps Pipeline"]
@@ -17,8 +17,6 @@ readerGuide:
 
 > **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
 
-# Anatomy of an MLOps Pipeline - Part 2: Deployment and Infrastructure
-
 <a name="github-actions"></a>
 ## 8. CI/CD with GitHub Actions: The Philosophy of Automated MLOps
 
@@ -30,114 +28,107 @@ The naive answer is "to save time." The real answer is more profound: **because 
 
 Consider this scenario: You trained a model 6 months ago. It's in production. Now there's a bug. You need to retrain with the exact same configuration. Can you do it?
 
-- **Without CI/CD:** You search through Slack messages, local notebooks, commented code. You find 3 different sets of hyperparameters. You don't know which one is the real one. You guess. You're wrong. The model behaves differently. Production breaks.
+- **Without a record:** You search through Slack messages, local notebooks, commented code. You find 3 different sets of hyperparameters. You don't know which one is the real one. You guess. You're wrong. The model behaves differently. Production breaks.
 
-- **With CI/CD:** You look at the GitHub Actions run from 6 months ago. Every parameter, every dependency version, every data hash is there. You trigger the same workflow. The model is identical. Production is stable.
+- **With a record:** The commit pins the code, the lockfile pins the dependencies, and the registry stores the hyperparameters, the metrics and the sweep they came from. You retrain from those, instead of from memory.
 
 **This is not about convenience. This is about engineering rigor.**
 
-### The Complete Pipeline: From Commit to Production
+### The Complete Pipeline: From Commit to a Tested Image
 
-This project implements a **single, comprehensive workflow** that orchestrates the entire ML lifecycle. Let's dissect it.
+This project implements a **single workflow**, `.github/workflows/mlops-complete-pipeline.yml`, that covers the checks on every change and, when you ask for it, the training. Let's dissect it.
 
-#### The Architecture: 11 Jobs, 1 Pipeline
+#### The Architecture: 4 Jobs and a Summary
 
 ```
-Commit to master/main
-    ↓
-┌─────────────────────────────────────────────┐
-│ 01. SETUP & VALIDATION                      │
-│     - Validate project structure            │
-│     - Install dependencies with uv          │
-│     - Cache for speed                       │
-└─────────────────────────────────────────────┘
-         ↓
-    ┌────────────┬────────────┐
-    ↓            ↓            ↓
-┌────────┐  ┌────────┐  ┌──────────────┐
-│  LINT  │  │ TESTS  │  │ STEP 01:     │
-│  CODE  │  │ & COV  │  │ DOWNLOAD     │
-└────────┘  └────────┘  └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ STEP 02:     │
-                        │ PREPROCESS   │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ STEP 03:     │
-                        │ FEATURE ENG  │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ STEP 04:     │
-                        │ SEGREGATION  │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ STEP 05:     │
-                        │ MODEL SELECT │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ STEP 06:     │
-                        │ SWEEP        │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ STEP 07:     │
-                        │ REGISTRATION │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ DOCKER BUILD │
-                        │ & TEST       │
-                        └──────────────┘
-                             ↓
-                        ┌──────────────┐
-                        │ SUMMARY      │
-                        └──────────────┘
+Pull request / push                 Manual run (workflow_dispatch)
+        ↓                                       ↓
+┌───────────────────────────────────────────────────────────────┐
+│ QUALITY GATE (always)                                         │
+│   uv sync --frozen → ruff → pytest → API tests → MLflow smoke │
+└───────────────────────────────────────────────────────────────┘
+                                ↓  only if run_training_pipeline
+              ┌───────────────────────────────────┐
+              │ TRAIN, SWEEP AND REGISTER         │
+              │   steps 01-07 in one mlflow run   │
+              │   uploads training-run-artifacts  │
+              └───────────────────────────────────┘
+                  ↓                           ↓
+   ┌─────────────────────────────┐  ┌──────────────────────┐
+   │ PROMOTE TO PRODUCTION       │  │ DOCKER API SMOKE     │
+   │ only if                     │  │ build, run, /health  │
+   │ promote_to_production       │  │                      │
+   │ guardrails: min R², max MAPE│  │                      │
+   └─────────────────────────────┘  └──────────────────────┘
+                  ↓                           ↓
+              ┌───────────────────────────────────┐
+              │ SUMMARY (always)                  │
+              └───────────────────────────────────┘
 ```
 
-**Key insight:** The pipeline jobs are **sequential where necessary** (you can't train before downloading data) and **parallel where possible** (linting doesn't need to wait for tests).
+**Key insight:** The cheap checks run on every change. The expensive part (GCP, W&B, a sweep) runs only when someone asks for it.
+
+An earlier version of this workflow split every pipeline step into its own job, and the two screenshots in this section come from it. The current one runs the seven steps inside a single job, so there are no artifacts to pass from step to step.
+
+![GitHub Actions run number 10 of an earlier version of the workflow, in progress: setup, linting, tests and steps 1 to 4 are finished and step 5, model selection, is running](/mlops/img/action.png)
+
+*Run #10, captured while it was still in progress, on the earlier version with one job per step.*
 
 ### Anatomy of the Workflow
 
-Let's examine the critical sections of `.github/workflows/mlops_pipeline.yaml`:
+Let's examine the critical sections. The excerpts below come from that file, without the repeated setup steps.
 
 #### 1. Triggers: When Does This Run?
 
 ```yaml
 on:
-  push:
-    branches:
-      - master
-      - main
-      - cap2-end_to_end
   pull_request:
-    branches:
-      - master
-      - main
-      - cap2-end_to_end
+    branches: [main, master, cap2-end_to_end]
+    paths:
+      - "cap2-end_to_end/**"
+      - ".github/workflows/mlops-complete-pipeline.yml"
+      - ".github/workflows/mlops-model-monitoring.yml"
+  push:
+    branches: [main, master, cap2-end_to_end]
+    paths:
+      - "cap2-end_to_end/**"
+      - ".github/workflows/mlops-complete-pipeline.yml"
+      - ".github/workflows/mlops-model-monitoring.yml"
   workflow_dispatch:
     inputs:
-      run_full_pipeline:
-        description: 'Run complete 7-step pipeline'
+      run_training_pipeline:
+        description: "Run full 7-step pipeline in GCP/W&B"
         required: true
-        default: true
         type: boolean
+        default: false
       sweep_count:
-        description: 'Number of sweep runs'
+        description: "W&B Bayesian sweep runs (step 06)"
         required: true
-        default: '5'
         type: string
+        default: "20"
+      promote_to_production:
+        description: "Promote latest Staging model to Production after registration"
+        required: true
+        type: boolean
+        default: false
+      min_r2:
+        description: "Promotion guardrail: minimum r2 tag"
+        required: true
+        type: string
+        default: "0.40"
+      max_mape:
+        description: "Promotion guardrail: maximum mape tag"
+        required: true
+        type: string
+        default: "30.0"
 ```
 
-**Three trigger modes:**
+**Two ways in:**
 
-1. **Push to master/main:** Automatic full pipeline on every merge
-2. **Pull Request:** Validation before merge (runs linting, tests, but may skip expensive steps)
-3. **Manual (workflow_dispatch):** You can trigger manually from GitHub UI with custom parameters
+1. **Pull request or push:** only the quality gate runs. It never trains.
+2. **Manual (`workflow_dispatch`):** the quality gate runs first; training, promotion and the Docker test depend on the inputs you choose.
+
+One GitHub rule to remember: `workflow_dispatch` only works if the workflow file exists on the repository's **default branch**. In my repo the file lives on `cap2-end_to_end` and the default branch is `master`, so the manual path needs the file there first. The same goes for the second workflow, `mlops-model-monitoring.yml`, which checks for data drift every Monday: scheduled runs only start from the default branch.
 
 **Philosophy:** Automation doesn't mean "always run everything." It means "make it trivial to run everything when needed."
 
@@ -145,505 +136,374 @@ on:
 
 ```yaml
 env:
+  WORKING_DIR: "cap2-end_to_end"
   PYTHON_VERSION: "3.12"
   WANDB_PROJECT: "housing-mlops-gcp"
-  WANDB_CONSOLE: "wrap"
-  WANDB__SERVICE_WAIT: "300"
-  WANDB_MODE: "online"
-  WANDB_SILENT: "false"
-  WORKING_DIR: "cap2-end_to_end"
+
+concurrency:
+  group: mlops-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 ```
 
 **Why define these globally?**
 
-- **Python version:** Change once, apply everywhere. When Python 3.13 is stable, you update one line.
-- **W&B config:** Consistent logging behavior across all jobs.
-- **Working directory:** If the repo structure changes, one update fixes all jobs.
+- **Python version:** Change once, apply everywhere.
+- **Working directory:** If the repo structure changes, most jobs follow. The Docker job still has the path written by hand, so check that one too.
+- **`concurrency`:** A new push to the same branch cancels the run in progress. That's what you want for checks. It also applies to a manual training run on that branch, so don't push while one is running.
 
 **This is not DRY for the sake of DRY. This is defense against configuration drift.**
 
-#### 3. Job 1: Setup & Validation
+#### 3. Job 1: Quality Gate
 
 ```yaml
-setup:
-  name: Setup and Validate
+quality-gate:
+  name: Quality Gate
   runs-on: ubuntu-latest
-  outputs:
-    python-version: ${{ env.PYTHON_VERSION }}
 
   steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+    # checkout, setup-python and setup-uv (with its cache enabled)
 
-    - name: Validate project structure
-      run: |
-        echo "Validating project structure..."
-        if [ ! -d "${{ env.WORKING_DIR }}" ]; then
-          echo "ERROR: Working directory ${{ env.WORKING_DIR }} not found!"
-          exit 1
-        fi
-
-        if [ ! -f "${{ env.WORKING_DIR }}/pyproject.toml" ]; then
-          echo "ERROR: pyproject.toml not found!"
-          exit 1
-        fi
-
-        if [ ! -f "${{ env.WORKING_DIR }}/main.py" ]; then
-          echo "ERROR: main.py not found!"
-          exit 1
-        fi
-
-        echo "✓ Project structure validated"
-
-    - name: Set up Python ${{ env.PYTHON_VERSION }}
-      uses: actions/setup-python@v5
-      with:
-        python-version: ${{ env.PYTHON_VERSION }}
-
-    - name: Cache pip dependencies
-      uses: actions/cache@v3
-      with:
-        path: |
-          ~/.cache/pip
-          ~/.cache/uv
-        key: ${{ runner.os }}-pip-${{ hashFiles('**/pyproject.toml') }}
-        restore-keys: |
-          ${{ runner.os }}-pip-
-
-    - name: Install uv package manager
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
-
-    - name: Install project dependencies
+    - name: Install dependencies
       working-directory: ${{ env.WORKING_DIR }}
+      run: uv sync --extra dev --extra api --frozen
+
+    - name: Ruff lint
+      working-directory: ${{ env.WORKING_DIR }}
+      run: uv run ruff check src tests api streamlit_app
+
+    - name: Ruff format check
+      working-directory: ${{ env.WORKING_DIR }}
+      run: uv run ruff format --check src tests api streamlit_app
+
+    - name: Run pipeline tests
+      working-directory: ${{ env.WORKING_DIR }}
+      run: uv run pytest tests -q
+
+    - name: Run API tests
+      working-directory: ${{ env.WORKING_DIR }}
+      run: uv run --extra api pytest api/tests -q
+
+    - name: MLflow smoke test
+      working-directory: ${{ env.WORKING_DIR }}
+      env:
+        GCP_PROJECT_ID: "ci-project"
+        GCS_BUCKET_NAME: "ci-bucket"
+        WANDB_API_KEY: "ci-key"
+        WANDB_PROJECT: "ci-project"
       run: |
-        export PATH="$HOME/.cargo/bin:$PATH"
-        echo "Installing dependencies..."
-        uv pip install --system -e .
-        echo "✓ Dependencies installed successfully"
+        uv run mlflow run . --env-manager local -P hydra_overrides="main.execute_steps=[]"
 ```
 
 **What's happening here:**
 
-1. **Validation first:** Before installing anything, verify the repo structure is correct. Fail fast.
-2. **Dependency caching:** `~/.cache/pip` is cached based on `pyproject.toml` hash. If dependencies haven't changed, installation is ~10x faster.
-3. **uv package manager:** Traditional `pip` is slow. `uv` is a Rust-based alternative that's 10-100x faster for large dependency trees.
+1. **`uv sync --frozen`:** installs exactly what `uv.lock` says and refuses to change it. Same lockfile, same dependencies.
+2. **No `|| true`:** a lint error or a failing test fails the job. Every other job needs this one, so nothing trains on top of broken code.
+3. **MLflow smoke test:** starts the orchestrator with an empty list of steps and dummy credentials. It checks that the configuration loads and the entry point works, without touching GCP.
 
-**When to use uv vs pip:**
-- **Use uv:** Projects with 50+ dependencies, CI/CD environments, when speed matters
-- **Use pip:** Simple projects, maximum compatibility, when you don't control the environment
+**Does this mean nobody can skip the tests?** No. The gate runs on its own, but a red check only blocks a merge if the branch has a protection rule that requires it. That's a repository setting, not something the YAML can enforce.
 
-#### 4. Parallel Validation: Linting & Tests
+**One thing to fix if you clone the repo:** its `.gitignore` has a `models/` rule that also excludes `api/app/models/schemas.py`. Without that file the API doesn't import, and the API tests stop there. Its contents are in [section 10.5](#api-architecture).
 
-```yaml
-lint-and-format:
-  name: Code Quality Checks
-  needs: setup
-  runs-on: ubuntu-latest
-
-  steps:
-    - name: Run Ruff linter
-      working-directory: ${{ env.WORKING_DIR }}
-      run: |
-        echo "Running Ruff linter..."
-        ruff check src/ --output-format=github || true
-        echo "✓ Linting completed"
-
-unit-tests:
-  name: Unit Tests & Coverage
-  needs: setup
-  runs-on: ubuntu-latest
-  if: always()  # Run even if linting fails
-
-  steps:
-    - name: Run tests with coverage
-      working-directory: ${{ env.WORKING_DIR }}
-      run: |
-        export PATH="$HOME/.cargo/bin:$PATH"
-        uv run pytest tests/ -v --cov=src --cov-report=xml --cov-report=term-missing || true
-        echo "✓ Tests completed"
-
-    - name: Upload coverage
-      if: always()
-      uses: codecov/codecov-action@v4
-      with:
-        files: ./${{ env.WORKING_DIR }}/coverage.xml
-        flags: unittests
-        fail_ci_if_error: false
-```
-![](/mlops/img/action2.png)
-
-**Key patterns:**
-
-- **`needs: setup`:** These jobs wait for setup to finish, but run in parallel with each other.
-- **`if: always()`:** Tests run even if linting fails. You want to see all failures, not just the first one.
-- **`|| true`:** Linting and tests don't fail the pipeline (notice the `|| true`). Why? Because in some orgs, code quality is aspirational, not blocking. Adjust based on your team's culture.
-
-**Philosophical note:** Should bad tests block deployment? **Yes, in mature teams. No, in research-heavy teams where velocity matters more than rigor.** This workflow is configured for research. In production, remove the `|| true`.
-
-#### 5. The ML Pipeline: Steps 01-07
-
-Each ML step is a separate job. Let's examine Step 06 (Hyperparameter Sweep) as representative:
+#### 4. Job 2: Train, Sweep and Register
 
 ```yaml
-step-06-sweep:
-  name: Step 6 - Hyperparameter Sweep
-  needs: step-05-model-selection
+train-register:
+  name: Train, Sweep and Register
+  needs: quality-gate
+  if: github.event_name == 'workflow_dispatch' && inputs.run_training_pipeline
   runs-on: ubuntu-latest
-  if: always() && needs.step-05-model-selection.result == 'success'
 
   steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+    # checkout, setup-python, setup-uv and uv sync --frozen
 
     - name: Authenticate to Google Cloud
-      uses: google-github-actions/auth@v2
+      uses: google-github-actions/auth@v3
       with:
         credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-    - name: Configure environment
+    - name: Run full pipeline with MLflow
+      working-directory: ${{ env.WORKING_DIR }}
+      env:
+        GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+        GCS_BUCKET_NAME: ${{ secrets.GCS_BUCKET_NAME }}
+        WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        WANDB_ENTITY: ${{ secrets.WANDB_ENTITY }}
+        WANDB_PROJECT: ${{ env.WANDB_PROJECT }}
+        WANDB_CONSOLE: wrap
+        WANDB__SERVICE_WAIT: "300"
       run: |
-        echo "GCS_BUCKET_NAME=${{ secrets.GCS_BUCKET_NAME }}" >> $GITHUB_ENV
-        echo "GCP_PROJECT_ID=${{ secrets.GCP_PROJECT_ID }}" >> $GITHUB_ENV
-        echo "WANDB_API_KEY=${{ secrets.WANDB_API_KEY }}" >> $GITHUB_ENV
-        echo "WANDB_PROJECT=${{ env.WANDB_PROJECT }}" >> $GITHUB_ENV
+        uv run mlflow run . --env-manager local -P hydra_overrides="sweep.sweep_count=${{ inputs.sweep_count }}"
 
-    - name: Run Step 06 - Hyperparameter Sweep
+    - name: Validate registration outputs
       working-directory: ${{ env.WORKING_DIR }}
       run: |
-        python main.py main.execute_steps='["06_sweep"]' sweep.sweep_count=${{ github.event.inputs.sweep_count || '5' }}
+        test -f src/model/06_sweep/best_params.yaml
+        test -f configs/model_config.yaml
+        test -f models/trained/housing_price_model.pkl
 
-    - name: Verify best_params.yaml generated
-      working-directory: ${{ env.WORKING_DIR }}
-      run: |
-        if [ -f "src/model/06_sweep/best_params.yaml" ]; then
-          echo "✓ best_params.yaml generated successfully"
-          cat src/model/06_sweep/best_params.yaml
-        else
-          echo "ERROR: best_params.yaml not found!"
-          exit 1
-        fi
-
-    - name: Upload sweep results
-      if: always()
-      uses: actions/upload-artifact@v4
+    - name: Upload pipeline artifacts
+      uses: actions/upload-artifact@v6
       with:
-        name: step-06-sweep-results
+        name: training-run-artifacts
         path: |
+          ${{ env.WORKING_DIR }}/mlruns
+          ${{ env.WORKING_DIR }}/mlflow.db
+          ${{ env.WORKING_DIR }}/models/trained
+          ${{ env.WORKING_DIR }}/configs/model_config.yaml
           ${{ env.WORKING_DIR }}/src/model/06_sweep/best_params.yaml
-          ${{ env.WORKING_DIR }}/mlruns/
+          ${{ env.WORKING_DIR }}/artifacts
+        if-no-files-found: error
         retention-days: 30
 ```
 
 **Critical patterns:**
 
-1. **Conditional execution:** `if: always() && needs.step-05-model-selection.result == 'success'`
-   - **Translation:** Run this job even if earlier jobs failed (`always()`), but ONLY if step-05 succeeded.
-   - **Why:** If model selection failed, there's no point in running hyperparameter sweep. But if linting failed, we still want to see ML results.
+1. **Conditional execution:** the `if` needs both a manual trigger and the checkbox. A push can't start a sweep by accident.
 
 2. **Secret management:** `${{ secrets.GCP_SA_KEY }}`
    - Secrets are configured in GitHub Settings → Secrets and variables → Actions
-   - They're encrypted at rest and only exposed during job execution
-   - **Never log secrets.** GitHub masks them automatically in logs, but be careful with `cat` or `echo`.
+   - GitHub masks them in logs, but be careful with `cat` or `echo`: a transformed value may not be masked
+   - This one is a **long-lived service account key**. The same `auth` action supports Workload Identity Federation, which avoids storing a key at all. The workflow already asks for `id-token: write`, the permission that method needs.
 
-3. **Dynamic parameters:** `sweep.sweep_count=${{ github.event.inputs.sweep_count || '5' }}`
-   - If triggered manually, use the user-provided `sweep_count`
-   - If triggered by push, default to `5`
-   - This lets you run quick validation sweeps (sweep_count=3) vs production sweeps (sweep_count=50)
+3. **Dynamic parameters:** `sweep.sweep_count=${{ inputs.sweep_count }}` passes the form value to Hydra. A small number to check that everything connects, a larger one for a real search.
 
-4. **Artifact verification:** The job explicitly checks that `best_params.yaml` was created
-   - **Why:** Fail loudly if the step silently failed to produce output
-   - Silent failures are the worst kind of failure
+4. **Artifact verification:** three `test -f` lines check that the sweep and the registration left their files. Silent failures are the worst kind of failure.
 
-5. **Artifact upload:** `actions/upload-artifact@v4`
-   - Artifacts are stored by GitHub for 30 days (configurable)
-   - Subsequent jobs can download them with `actions/download-artifact@v4`
-   - **Use case:** Step 07 (registration) downloads `best_params.yaml` from Step 06
+5. **Artifact upload:** GitHub keeps this bundle for **30 days**. After that it's gone, so it's a handoff between jobs and a short-term backup, not your model archive.
 
-#### 6. Step 07: Model Registration with Artifact Dependency
+**A detail about the registry:** the job doesn't set `MLFLOW_TRACKING_URI`, so MLflow writes to a SQLite file on the runner. Each run starts with an empty registry, and version numbers start again at 1. To keep one history across runs, point that variable at a tracking server ([section 10](#docker-mlflow)).
+
+![GitHub Actions run number 13 of the same earlier version, in progress: the seven pipeline steps are finished and the Docker Build and Test job is running](/mlops/img/action2.png)
+
+*Run #13, also in progress and also on the earlier version: the seven steps finished, the Docker job still running.*
+
+#### 5. Job 3: Promotion with Guardrails
 
 ```yaml
-step-07-registration:
-  name: Step 7 - Model Registration
-  needs: step-06-sweep
+promote-to-production:
+  name: Promote Model to Production
+  needs: train-register
+  if: github.event_name == 'workflow_dispatch' && inputs.run_training_pipeline && inputs.promote_to_production
   runs-on: ubuntu-latest
+  environment:
+    name: production
 
   steps:
-    - name: Download sweep results
-      uses: actions/download-artifact@v4
-      with:
-        name: step-06-sweep-results
-        path: ${{ env.WORKING_DIR }}
+    # checkout, Python, uv, dependencies and artifact download
 
-    - name: Verify best_params.yaml exists
+    - name: Promote model version with guardrails
       working-directory: ${{ env.WORKING_DIR }}
+      env:
+        MLFLOW_TRACKING_URI: sqlite:///${{ github.workspace }}/cap2-end_to_end/mlflow.db
       run: |
-        if [ -f "src/model/06_sweep/best_params.yaml" ]; then
-          echo "✓ best_params.yaml found"
-          cat src/model/06_sweep/best_params.yaml
-        else
-          echo "ERROR: best_params.yaml not found after download!"
-          ls -R src/model/06_sweep/
-          exit 1
-        fi
-
-    - name: Run Step 07 - Model Registration
-      working-directory: ${{ env.WORKING_DIR }}
-      run: |
-        python main.py main.execute_steps='["07_registration"]'
-
-    - name: Upload registered model artifacts
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: step-07-registered-model
-        path: |
-          ${{ env.WORKING_DIR }}/models/trained/
-          ${{ env.WORKING_DIR }}/configs/model_config.yaml
-          ${{ env.WORKING_DIR }}/mlruns/
-        retention-days: 90  # Models kept longer than intermediate artifacts
+        uv run python scripts/promote_model.py \
+          --model-name "${{ needs.train-register.outputs.model_name }}" \
+          --from-stage Staging \
+          --to-stage Production \
+          --min-r2 "${{ inputs.min_r2 }}" \
+          --max-mape "${{ inputs.max_mape }}" \
+          --archive-existing-production \
+          --report-path artifacts/promotion/promotion_report.json
 ```
 
-**Key insight:** Artifacts enable **stateful pipelines** in stateless environments.
+The script finds the version that carries the `staging` alias, reads its `r2` and `mape` tags, and compares them with the two limits. If both pass, it moves the `production` alias to that version. If one fails, it writes the reason and exits with code 1, which fails the job.
 
-GitHub Actions runners are ephemeral—each job gets a fresh VM. But ML pipelines have dependencies: you can't register a model without hyperparameters from the sweep.
+Run against a local registry where version 3 carries the metrics of this series' RandomForest, the script promotes it with the default limits. With `--max-mape 15.0` it doesn't, and it writes this report:
 
-**Artifact flow:**
-1. Step 06 uploads `best_params.yaml`
-2. GitHub stores it temporarily
-3. Step 07 downloads it
-4. Step 07 uses it to train the final model
-5. Step 07 uploads the trained model (retention: 90 days, because models are more important than intermediate data)
+```json
+{
+  "promoted": false,
+  "model_name": "housing_price_model",
+  "from_stage": "Staging",
+  "to_stage": "Production",
+  "candidate_version": "3",
+  "reason": "mape guardrail failed (20.4000 > 15.0000)",
+  "r2": 0.7834,
+  "mape": 20.4,
+  "promoted_at": "2026-12-29T17:32:47.118493+00:00"
+}
+```
 
-#### 7. Docker Build & Test
+**Look at those defaults:** a minimum R² of 0.40 and a maximum MAPE of 30% are loose. They stop a broken model, not a mediocre one. Set them from the model you already have in production.
+
+**`environment: production`:** if you add required reviewers to that environment in GitHub, the job waits for a person to approve it. Without that setting it just runs.
+
+#### 6. Job 4: Docker API Smoke Test
 
 ```yaml
-docker-test:
-  name: Docker Build & Test
-  needs: step-07-registration
+docker-api-smoke:
+  name: Docker API Smoke Test
+  needs: train-register
+  if: github.event_name == 'workflow_dispatch' && inputs.run_training_pipeline
   runs-on: ubuntu-latest
 
   steps:
-    - name: Download model artifacts
-      uses: actions/download-artifact@v4
-      with:
-        name: step-07-registered-model
-        path: ${{ env.WORKING_DIR }}
+    # checkout, artifact download and Buildx setup
 
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
-
-    - name: Build API Docker image
-      uses: docker/build-push-action@v5
+    - name: Build API image
+      uses: docker/build-push-action@v6
       with:
-        context: ./${{ env.WORKING_DIR }}/api
-        push: false  # Don't push to registry, just build and test
+        context: ./cap2-end_to_end/api
+        push: false
+        load: true
         tags: housing-mlops-api:test
-        cache-from: type=gha  # Use GitHub Actions cache
-        cache-to: type=gha,mode=max
 
-    - name: Test Docker image
+    - name: Run API container and health check
       run: |
-        docker run -d --name test-api -p 8000:8000 housing-mlops-api:test
-        sleep 10
-        curl -f http://localhost:8000/health || exit 1
-        echo "✓ Docker image works correctly"
-        docker stop test-api
+        docker run -d --name housing-api-test \
+          -p 8080:8080 \
+          -v "${PWD}/cap2-end_to_end/models/trained:/app/models/trained" \
+          -e LOCAL_MODEL_PATH="/app/models/trained/housing_price_model.pkl" \
+          housing-mlops-api:test
+
+        for _ in $(seq 1 30); do
+          if curl -fsS http://localhost:8080/health > /tmp/health.json; then
+            break
+          fi
+          sleep 2
+        done
+
+        # then it reads /tmp/health.json, prints the logs and removes the container
 ```
 
 **Why test Docker in CI?**
 
-**Scenario:** You add a new Python dependency. You update `pyproject.toml`. You test locally. It works. You push to prod. The Docker build fails because you forgot to rebuild the `requirements.txt` that Docker uses.
+**Scenario:** You add a new Python dependency. You update `pyproject.toml`. You test locally. It works. The Docker build fails because the API image installs from `requirements.txt`, and you forgot to update it.
 
-**With Docker testing in CI:** This fails before it reaches production.
+**With Docker testing in CI:** You find out here, not in production.
 
-**Buildx caching:** Docker layer caching (via GitHub Actions cache) speeds up builds by ~5-10x. Only changed layers are rebuilt.
+**Two lines that matter:**
 
-#### 8. Pipeline Summary
+- **`load: true`:** Buildx builds in its own container, so the image doesn't show up in the local Docker by default. Without this line, `docker run` can't find `housing-mlops-api:test`.
+- **`-p 8080:8080`:** the port the API listens on. If you map another one, the check never gets an answer.
+
+**What it proves, and what it doesn't:** the job accepts `healthy` or `degraded` as the status, and `/health` returns `degraded` when no model is loaded. So a green check means the image builds and the server answers. To test the model as well, require `healthy` or send a real prediction.
+
+**Before you rely on the manual path, two more things need fixing:**
+
+1. **Where the artifacts land.** `upload-artifact` takes the common folder of all the paths as the root, here `cap2-end_to_end`, and drops it from the names. Jobs 3 and 4 download to `path: .`, so the files end up outside that folder, where neither the promotion nor the Docker mount looks. `path: ${{ env.WORKING_DIR }}` puts them back.
+2. **`uv` in the Docker job.** It calls `uv run` to read the health file but never sets up `uv`, unlike the other jobs. Add the setup step or use plain `python3`.
+
+#### 7. Pipeline Summary
 
 ```yaml
-pipeline-summary:
-  name: Pipeline Summary
+summary:
+  name: Summary
   runs-on: ubuntu-latest
-  needs:
-    - setup
-    - lint-and-format
-    - unit-tests
-    - step-01-download
-    - step-02-preprocessing
-    - step-03-feature-engineering
-    - step-04-segregation
-    - step-05-model-selection
-    - step-06-sweep
-    - step-07-registration
-    - docker-test
   if: always()
+  needs:
+    - quality-gate
+    - train-register
+    - promote-to-production
+    - docker-api-smoke
 
   steps:
-    - name: Generate summary
+    - name: Publish run summary
       run: |
-        echo "## MLOps Pipeline Execution Summary" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
-        echo "**Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "### Pipeline Steps Status" >> $GITHUB_STEP_SUMMARY
-        echo "| Step | Status |" >> $GITHUB_STEP_SUMMARY
-        echo "|------|--------|" >> $GITHUB_STEP_SUMMARY
-        echo "| Setup & Validation | ${{ needs.setup.result }} |" >> $GITHUB_STEP_SUMMARY
-        echo "| Code Quality | ${{ needs.lint-and-format.result }} |" >> $GITHUB_STEP_SUMMARY
-        echo "| 01 - Download Data | ${{ needs.step-01-download.result }} |" >> $GITHUB_STEP_SUMMARY
-        # ... etc
-
-    - name: Check overall status
-      run: |
-        if [ "${{ needs.step-07-registration.result }}" == "success" ] && \
-           [ "${{ needs.docker-test.result }}" == "success" ]; then
-          echo "Pipeline completed successfully!"
-          exit 0
-        else
-          echo "Pipeline failed or incomplete"
-          exit 1
-        fi
+        echo "## MLOps CI/CD Summary" >> "$GITHUB_STEP_SUMMARY"
+        echo "" >> "$GITHUB_STEP_SUMMARY"
+        echo "| Job | Status |" >> "$GITHUB_STEP_SUMMARY"
+        echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+        echo "| quality-gate | ${{ needs.quality-gate.result }} |" >> "$GITHUB_STEP_SUMMARY"
+        echo "| train-register | ${{ needs.train-register.result }} |" >> "$GITHUB_STEP_SUMMARY"
+        echo "| promote-to-production | ${{ needs.promote-to-production.result }} |" >> "$GITHUB_STEP_SUMMARY"
+        echo "| docker-api-smoke | ${{ needs.docker-api-smoke.result }} |" >> "$GITHUB_STEP_SUMMARY"
 ```
 
-**Value:** This generates a markdown summary visible in the GitHub Actions UI. One glance tells you:
-- Which steps succeeded/failed
-- Links to W&B dashboard
-- Links to MLflow UI
-- Commit SHA (for reproducibility)
+`if: always()` makes it run even when something failed. A second step, "Enforce final status", then fails the run if the gate failed, or if you asked for training or promotion and it didn't succeed. On a normal push the other jobs show up as `skipped`, and that's fine.
 
 **This is the "control tower" view of your pipeline.**
 
 ### Version Management: When to Update GitHub Actions
 
-You've probably noticed version tags like `@v4`, `@v5`, `@v2`. Let's address this philosophically.
+You've probably noticed version tags like `@v6`, `@v7`, `@v3`. Let's address this philosophically.
 
 #### The Actions We Use
 
-| Action | Current Version | Purpose | Update Frequency |
-|--------|----------------|---------|------------------|
-| `actions/checkout` | `@v4` | Clone the repository | Stable, update yearly |
-| `actions/setup-python` | `@v5` | Install Python | Stable, update yearly |
-| `actions/cache` | `@v3` | Cache dependencies | Stable, update when cache bugs occur |
-| `actions/upload-artifact` | `@v4` | Upload job artifacts | Critical, update when retention/size policies change |
-| `actions/download-artifact` | `@v4` | Download job artifacts | Critical, update with upload-artifact |
-| `google-github-actions/auth` | `@v2` | GCP authentication | Security-critical, update quarterly |
-| `docker/setup-buildx-action` | `@v3` | Set up Docker Buildx | Update when Docker features needed |
-| `docker/build-push-action` | `@v5` | Build/push Docker images | Update when new cache strategies available |
-| `codecov/codecov-action` | `@v4` | Upload test coverage | Update when Codecov API changes |
+| Action | Version | Purpose |
+|--------|---------|---------|
+| `actions/checkout` | `@v6` | Clone the repository |
+| `actions/setup-python` | `@v6` | Install Python |
+| `astral-sh/setup-uv` | `@v7` | Install uv and cache its downloads |
+| `actions/upload-artifact` | `@v6` | Upload job artifacts |
+| `actions/download-artifact` | `@v7` | Download them in another job |
+| `google-github-actions/auth` | `@v3` | GCP authentication |
+| `docker/setup-buildx-action` | `@v3` | Set up Docker Buildx |
+| `docker/build-push-action` | `@v6` | Build the API image |
 
 #### The Philosophy of Version Pinning
 
-**Two schools of thought:**
+**Three options:**
 
-1. **"Always use latest" (`@main` or no version tag)**
-   - **Pro:** Automatic security patches, new features
-   - **Con:** Breaking changes can silently break your pipeline at 3 AM
+1. **A branch (`@main`)**
+   - **Pro:** Always the latest
+   - **Con:** A breaking change can break your pipeline at 3 AM
 
-2. **"Pin to major version" (`@v4`, `@v5`)**
-   - **Pro:** Stability, predictable behavior
-   - **Con:** You manually update, which means you might miss security patches
+2. **A major version (`@v6`)**
+   - **Pro:** You get fixes, and breaking changes wait for the next major
+   - **Con:** The tag can move, so you're trusting whoever controls it
 
-**This pipeline uses pinned major versions.** Why?
+3. **A full commit SHA**
+   - **Pro:** The code can't change under you. It's what GitHub's security guide recommends
+   - **Con:** You update by hand, or let Dependabot do it
 
-**Because ML pipelines should break loudly during development, not silently in production.**
+**This pipeline uses major versions.** It's a reasonable balance here. For a workflow that holds production credentials, pinning by SHA is safer.
 
 #### When to Update Versions
 
 **Update immediately:**
-1. **Security vulnerability announced** (GitHub Dependabot alerts you)
-2. **Action is deprecated** (GitHub shows warnings in Actions UI)
-3. **Bug affecting your workflow** (check action's GitHub Issues)
+1. **A security vulnerability is announced** (GitHub Dependabot alerts you)
+2. **An action is deprecated** (GitHub shows warnings in the Actions UI)
+3. **A bug affects your workflow** (check the action's GitHub Issues)
 
-**Update proactively (quarterly):**
-1. Read release notes for major actions (`checkout`, `setup-python`, `auth`)
-2. Test in a dev branch
-3. If stable, update in main
-
-**Never update blindly:**
-- `actions/checkout@v4` → `@v5`: Read breaking changes first
-- `google-github-actions/auth@v2` → `@v3`: Authentication changes can break cloud access
-
-**Example update process:**
+**Never update blindly:** a new major of `auth` can break your cloud access, and one of the artifact actions can change how files are laid out. Read the release notes and test in a branch:
 
 ```bash
 # Create update branch
 git checkout -b chore/update-actions
 
-# Edit .github/workflows/mlops_pipeline.yaml
-# Change: actions/checkout@v4 → actions/checkout@v5
+# Edit .github/workflows/mlops-complete-pipeline.yml
+# and bump one action at a time
 
-# Push and test
+# Push, open a pull request and watch the quality gate
 git push origin chore/update-actions
-# Watch GitHub Actions run
-# If green, merge. If red, investigate.
 ```
 
-#### Specific Version Recommendations
-
-**`actions/setup-python@v5`:**
-- Use `@v5` (current stable as of 2024-2025)
-- Update when Python 3.13+ requires it
-- Avoid `@v4` (deprecated)
-
-**`google-github-actions/auth@v2`:**
-- Use `@v2` (supports Workload Identity Federation)
-- Critical for security: avoids long-lived service account keys
-- Update when GCP releases new auth methods
-
-**`docker/build-push-action@v5`:**
-- Use `@v5` (supports new cache modes)
-- Update when you need new BuildKit features
-- The `cache-from: type=gha` requires `@v5`
-
-**`actions/cache@v3` vs `@v4`:**
-- Use `@v3` (more stable)
-- `@v4` exists but has edge cases with cache corruption
-- Update when `@v4` is widely adopted (check GitHub's own workflows)
+The quality gate only uses three of these actions. To try the others, start a manual run from the branch.
 
 ### What CI/CD Solves in MLOps
 
 **Without CI/CD:**
-- Manual deployment prone to errors ("Did I use the right Python version?")
 - "Works on my machine" syndrome
 - Inconsistent testing (someone skips pytest to save time)
-- Rollback requires panic debugging at 2 AM
-- No history of what was deployed when
-- Each team member has their own deployment ritual
+- No history of what was checked and when
+- Each team member has their own ritual
 
-**With CI/CD:**
-- One command: `git push`
-- Tests run automatically (no one can skip them)
-- Rollback is `git revert` + `git push`
-- Complete audit trail in GitHub Actions UI
-- Every deployment is reproducible (same code + same workflow = same result)
-- New team members deploy on day 1 without specialized knowledge
+**With this workflow:**
+- The same checks run on every pull request
+- Training from CI uses the same command as on your laptop
+- A model only gets the `production` alias if it passes the guardrails
+- Each run leaves its inputs, logs and results in the Actions UI
 
-### The Real Value: Time Machine for ML Models
+**What it doesn't do:** deploy. It builds and tests the API image with `push: false`, and nothing here publishes it to Cloud Run. Going back to an earlier model isn't a `git revert` either: you move the alias in the registry and restart the API ([section 9.5](#wandb-vs-mlflow)).
+
+### The Real Value: Rebuilding an Old Model
 
 Here's the ultimate test of an MLOps system:
 
 **Scenario:** A model deployed 8 months ago is behaving strangely. You need to debug it.
 
-**Question:** Can you recreate the exact model?
+**Question:** Can you recreate it?
 
-**With this CI/CD pipeline:**
-1. Go to GitHub Actions → Workflows → MLOps CI/CD Pipeline
-2. Find the run from 8 months ago (search by commit SHA or date)
-3. Click on it
-4. See:
-   - Exact Python version (3.12)
-   - Exact dependency versions (from `pyproject.toml` in that commit)
-   - Exact hyperparameters (from `best_params.yaml` artifact)
-   - Exact data hash (logged to W&B)
-   - Exact W&B sweep ID (`f73ao31m` in the logs)
-5. Download the artifacts
-6. Trigger the workflow with `workflow_dispatch`
-7. Compare the new run to the old run
+**What this workflow alone gives you:** not enough. The artifacts are deleted after 30 days, and so are the SQLite registry and the model file inside them.
 
-**This is time-travel debugging.** You can reproduce any model from any point in history.
+**What you need to keep somewhere permanent:**
+1. **The commit:** it brings back the code, `config.yaml` and `uv.lock`
+2. **The hyperparameters and the seed:** in the registry, on a tracking server that outlives the runner
+3. **The training data:** the exact Parquet files, for example with Object Versioning on the bucket
+4. **The sweep ID:** `f73ao31m` in our case, to see what else was tried
+
+With those four you can retrain and compare the new metrics with the old ones. Without the third, you'll train the same recipe on different data.
 
 **Without this setup:** You search through Slack, local files, old notebooks. You guess. You're wrong. You give up.
 
@@ -659,17 +519,13 @@ If a task:
 **→ Automate it.**
 
 This workflow automates:
-- Data download
-- Preprocessing
-- Feature engineering
-- Model selection
-- Hyperparameter tuning
-- Model registration
-- Docker packaging
-- Deployment verification
+- Linting, formatting and tests
+- The seven pipeline steps, from download to registration
+- Promotion, with metric limits
+- The Docker build and a basic health check
 
-**What it doesn't automate (intentionally):**
-- Deployment to production (requires manual approval in most orgs)
+**What it doesn't automate:**
+- Deployment to production
 - Data labeling (still requires human judgment)
 - Model interpretability analysis (exploratory, not deterministic)
 
@@ -696,11 +552,12 @@ The long answer is what this section covers.
 # notebook.ipynb
 
 # Cell 1
+import numpy as np
 import pandas as pd
 df = pd.read_csv('housing.csv')
 
 # Cell 2
-df = df.dropna()
+df['median_income'] = np.log(df['median_income'])
 
 # Cell 3
 from sklearn.ensemble import RandomForestRegressor
@@ -712,9 +569,9 @@ import pickle
 pickle.dump(model, open('model.pkl', 'wb'))
 
 # Cell 5
-# Wait, did I drop the right columns?
+# Wait, did I transform the right column?
 # Let me rerun cell 2... oh no, I ran it twice
-# Now I have 0 rows, what happened?
+# Now it's the log of a log, and nothing failed
 ```
 
 **Problems:**
@@ -727,36 +584,38 @@ pickle.dump(model, open('model.pkl', 'wb'))
 #### Production Code (This Pipeline)
 
 ```python
-# src/model/05_model_selection/main.py
+# src/model/07_registration/main.py (simplified)
 
-@hydra.main(config_path=".", config_name="config")
-def train(config: DictConfig) -> None:
-    """Train model with versioned configuration."""
+# Data from GCS (single source of truth)
+train_df = repository.download_dataframe(config.gcs_train_path)
+test_df = repository.download_dataframe(config.gcs_test_path)
+x_train, y_train = prepare_data(train_df, config.target_column)
+x_test, y_test = prepare_data(test_df, config.target_column)
 
-    # Load data from GCS (single source of truth)
-    df = load_from_gcs(config.gcs_train_path)
+# Hyperparameters from the sweep's file, not typed by hand
+best_params = load_best_params(config.best_params_path)
 
-    # Apply serialized preprocessing pipeline
-    pipeline = joblib.load('artifacts/preprocessing_pipeline.pkl')
-    X = pipeline.transform(df)
+with mlflow.start_run(run_name="model_registration"):
+    model = train_final_model(
+        x_train=x_train,
+        y_train=y_train,
+        params=best_params.hyperparameters,
+        model_type=best_params.model_type,
+    )
+    metrics = evaluate_model(model=model, x_test=x_test, y_test=y_test)
 
-    # Train with config params
-    model = RandomForestRegressor(**config.hyperparameters)
-    model.fit(X, y)
-
-    # Log to MLflow
-    mlflow.log_params(config.hyperparameters)
-    mlflow.log_metrics(evaluate(model, X_test, y_test))
+    # Everything needed to audit it later
+    mlflow.log_params(best_params.hyperparameters)
+    mlflow.log_metrics(metrics)
+    mlflow.log_param("sweep_id", best_params.sweep_id)
     mlflow.sklearn.log_model(model, "model")
-
-    return model
 ```
 
 **Benefits:**
-- Reproducible (same config = same output)
+- Reproducible (same data, config, dependencies and seed)
 - Testable (pure functions, mocking)
 - Versionable (readable git diff)
-- Scalable (runs locally or on cluster)
+- Portable (the same command runs on a laptop or in CI)
 - Auditable (MLflow tracking)
 
 ### Value #1: Code Modularization
@@ -768,12 +627,12 @@ def train(config: DictConfig) -> None:
 **In this pipeline:**
 
 ```bash
-# Bug is in preprocessing → only edit src/data/02_preprocessing/
-# Tests fail → pytest tests/test_preprocessor.py
+# Bug is in preprocessing → only edit src/data/02_preprocessing_and_imputation/
+# Check it → pytest tests/
 # Fix → re-run only steps 02-07, not 01
 ```
 
-**Time saved:** Hours per bug.
+**What you save:** Reading 300 lines to find the 20 that matter, and downloading the data again.
 
 #### Separation of Concerns
 
@@ -816,72 +675,68 @@ models/
 ```
 gs://bucket-name/
 ├── data/
-│   ├── 01-raw/housing.parquet                    # Immutable
-│   ├── 02-processed/housing_processed.parquet    # Versioned by date
+│   ├── 01-raw/housing.parquet
+│   ├── 02-processed/housing_processed.parquet
 │   ├── 03-features/housing_features.parquet
 │   └── 04-split/
 │       ├── train/train.parquet
 │       └── test/test.parquet
-├── artifacts/
-│   ├── imputer.pkl                               # Preprocessing artifacts
-│   ├── preprocessing_pipeline.pkl
-│   └── scaler.pkl
 └── models/
-    └── trained/housing_price_model.pkl           # Latest trained
+    ├── 05-selection/                             # Step 05 candidate
+    └── 07-registration/housing_price_model.pkl   # Registered model
 ```
 
 **Benefits:**
-- **Immutability:** `01-raw/` never changes, you can always re-run the pipeline
-- **Versioning:** Each run has a timestamp, you can compare versions
+- **Separation:** Later steps read `01-raw/` and never edit it, so you can always re-run the pipeline from there
+- **Known paths:** Each step reads and writes a fixed path. The flip side is that a new run overwrites the previous one: turn on Object Versioning on the bucket if you want to keep both
 - **Sharing:** The whole team accesses the same data, not "send me the CSV via Slack"
+
+**What's missing in that tree:** the fitted imputer and scaler. The pipeline saves the transformed data, not the objects that transformed it, and that has consequences when the API has to repeat the same steps ([section 10.5](#api-architecture)).
 
 **2. MLflow for models:**
 
 ```python
-# Register model
+# Step 07 logs three things explicitly
+mlflow.log_params(params)      # n_estimators=128, max_depth=23, ...
+mlflow.log_metrics(metrics)    # mape=20.4002, r2=0.78339, ...
 mlflow.sklearn.log_model(model, "model")
 
-# MLflow automatically saves:
-# - The model pickle
-# - The hyperparameters (n_estimators=200, max_depth=20)
-# - The metrics (MAPE=7.8%, R²=0.87)
-# - Metadata (date, duration, user)
-# - Code (git commit SHA)
-
-# Load model in production
-model = mlflow.pyfunc.load_model("models:/housing_price_model/Production")
+# Load the version that carries the "production" alias
+model = mlflow.sklearn.load_model("models:/housing_price_model@production")
 ```
 
+`log_model` saves the model and its dependencies. The hyperparameters and the metrics are there because the code logs them: if you forget, nobody does it for you.
+
 **Benefits:**
-- **Semantic versioning:** v1, v2, v3 with stages (Staging/Production)
+- **Incremental versions:** v1, v2, v3, with aliases (`staging`, `production`) that point to one of them
 - **Rich metadata:** You know exactly what each version is
-- **Trivial rollback:** `transition v2 to Production`
-- **Comparison:** MLflow UI shows table comparing all versions
+- **Simple rollback:** Point `production` at the previous version and restart the API
+- **Comparison:** MLflow UI shows a table comparing the versions
 
 **3. W&B for experiments:**
 
 ```python
-# Each sweep run logs:
+# Each sweep run logs its hyperparameters and metrics.
+# These are the values of the run this series registers:
 wandb.log({
-    "hyperparameters/n_estimators": 200,
-    "hyperparameters/max_depth": 20,
-    "metrics/mape": 7.8,
-    "metrics/r2": 0.87,
-    "plots/feature_importances": wandb.Image(fig),
-    "dataset/train_size": 16512,
+    "n_estimators": 128,
+    "max_depth": 23,
+    "mape": 20.4002,
+    "r2": 0.78339,
+    # ... the rest of the metrics and the top 10 feature importances
 })
 
 # W&B dashboard:
-# - Table with 50 sweep runs
-# - Filter by MAPE < 8%
-# - Parallel coordinates plot showing relationship between hyperparameters and MAPE
-# - Compare top 5 runs side-by-side
+# - Table with one row per run
+# - Filter and sort by any metric
+# - Parallel coordinates plot: hyperparameters against the metric
+# - Compare several runs side-by-side
 ```
 
 **Benefits:**
 - **Visualization:** Interactive plots of how each hyperparameter affects metrics
 - **Collaboration:** Your team sees your experiments in real-time
-- **Reproducibility:** Each run has a permanent link with all context
+- **Traceability:** Each run has its own page with its configuration and results
 
 ### Value #3: Pipeline Architecture
 
@@ -912,7 +767,7 @@ def main():
 **Problems:**
 - If it fails in train_model(), you re-run EVERYTHING (including slow download)
 - You can't run just feature engineering to experiment
-- Changing preprocessing requires retraining everything
+- You can't reuse the output of a step that did finish
 - No intermediate checkpoints
 
 **Modular pipeline:**
@@ -925,16 +780,15 @@ make run-pipeline
 make run-preprocessing
 
 # Run from feature engineering onwards
-python main.py main.execute_steps=[03_feature_engineering,04_segregation,05_model_selection]
+python main.py 'main.execute_steps=[03_feature_engineering,04_segregation,05_model_selection]'
 
 # Debugging: run only the step that failed
-python src/data/03_feature_engineering/main.py --debug
+python main.py 'main.execute_steps=[03_feature_engineering]'
 ```
 
 **Benefits:**
 - **Selective execution:** Only re-run what changed
 - **Fast debugging:** Test a step in isolation
-- **Parallelization:** Independent steps can run in parallel
 - **Checkpointing:** If step 05 fails, steps 01-04 are already done
 
 #### The Contract Between Steps
@@ -945,7 +799,7 @@ Each step:
 - **Side effects:** Logs to MLflow/W&B
 
 ```python
-# Step 03: Feature Engineering
+# Step 03: Feature Engineering (simplified)
 def run(config):
     # Input
     df = load_from_gcs(config.gcs_input_path)
@@ -957,8 +811,7 @@ def run(config):
     save_to_gcs(df_transformed, config.gcs_output_path)
 
     # Side effects
-    mlflow.log_artifact("preprocessing_pipeline.pkl")
-    wandb.log({"optimization/optimal_k": 8})
+    wandb.log({"optimized_n_clusters": 2})
 ```
 
 This **contract** allows each step to be:
@@ -977,9 +830,9 @@ This **contract** allows each step to be:
 | **Configuration** | Hardcoded | Versioned YAML |
 | **Secrets** | Exposed in code | .env + GitHub Secrets |
 | **Logs** | print() statements | Structured logging |
-| **Monitoring** | "Hope it works" | W&B + MLflow tracking |
-| **Deployment** | Manual | Automatic CI/CD |
-| **Rollback** | Panic debugging | Transition in MLflow |
+| **Monitoring** | "Hope it works" | W&B prediction logs + a drift check in GitHub Actions |
+| **Deployment** | Copying a pickle | Image tested in CI, published by hand |
+| **Rollback** | Panic debugging | Move an alias in MLflow and restart |
 | **Documentation** | Outdated README | Self-documented code + Markdown in MLflow |
 | **Collaboration** | "Run these 10 cells in order" | `make run-pipeline` |
 
@@ -988,22 +841,20 @@ This **contract** allows each step to be:
 **Scenario:** A model in production has a bug that causes incorrect predictions.
 
 **Without MLOps (Research Code):**
-1. Detect the bug: User reports → 2 hours
-2. Reproduce the bug: Search for what code/data was used → 4 hours
-3. Fix: Run notebook locally → 1 hour
-4. Deploy: SSH, copy pickle, restart server → 30 min
-5. Verify: Run manual tests → 1 hour
-6. **Total: 8.5 hours of downtime**
+1. **Detect it:** a user reports it
+2. **Reproduce it:** search for which code and which data were used
+3. **Contain it:** find the previous pickle, if someone kept it
+4. **Fix it:** run the notebook locally
+5. **Deploy it:** SSH, copy the pickle, restart the server, test by hand
 
 **With MLOps (This Pipeline):**
-1. Detect the bug: Automatic monitoring alerts → 5 min
-2. Rollback: `transition v3 to Archived` + `transition v2 to Production` → 2 min
-3. Fix: Identify issue with MLflow metadata, fix code → 1 hour
-4. Deploy: Push to GitHub → Automatic CI/CD → 10 min
-5. Verify: Automatic smoke tests pass → 1 min
-6. **Total: 1 hour 18 min of downtime (>85% reduction)**
+1. **Detect it:** the prediction logs and the drift check give you a chance to see it first
+2. **Contain it:** point the `production` alias at the previous version and restart the API
+3. **Reproduce it:** the registry has the hyperparameters, the metrics and the sweep ID
+4. **Fix it:** change one step, and the quality gate checks it
+5. **Deploy it:** a manual run of the workflow has already built the image and checked that it starts
 
-**Annual savings:** If this happens 4 times a year, you save 29 hours of engineer time.
+The project doesn't measure how long either path takes, so there's no honest figure for hours saved. The difference that matters is the order: with a registry you can contain the problem **before** you understand it.
 
 ### Value #5: Data-Driven Decisions
 
@@ -1018,36 +869,37 @@ This **contract** allows each step to be:
 Every decision has quantifiable metrics:
 
 **1. Imputation:**
-- Compared 4 strategies (Simple median, Simple mean, KNN, IterativeImputer)
-- IterativeImputer won with RMSE=0.52 (vs 0.78 for median)
-- Comparison plot in W&B: `wandb.ai/project/run/imputation_comparison`
+- Compared 4 strategies (median, mean, KNN, IterativeImputer) by hiding known values of `total_bedrooms` and predicting them
+- IterativeImputer won with an RMSE of 48.80 bedrooms, against 450.53 for the median and 65.48 for KNN
 
 **2. Feature Engineering:**
-- Optimized K from 5 to 15
-- K=8 maximized silhouette score (0.64)
-- Elbow method plot in W&B
+- Tried K from 2 to 20 for the geographic clusters
+- K=2 had the highest silhouette score (0.7562), so the pipeline chose it
 
-**3. Hyperparameter Tuning:**
-- Bayesian sweep of 50 runs
-- Optimal config: `n_estimators=200, max_depth=20`
-- MAPE improved from 8.5% to 7.8%
-- Link to sweep: `wandb.ai/project/sweeps/abc123`
+**3. Model selection:**
+- Step 05 compared the candidates on the same split, and **GradientBoosting scored better**: MAPE 16.98% and R² 0.8378
+- The model this series follows is the RandomForest: MAPE 20.40% and R² 0.7834
+- The repo doesn't record why RandomForest was kept. That's a gap: the comparison is there, the reason isn't
 
-**Benefit:** Six months later, when the stakeholder asks "why do we use this model?", you open W&B/MLflow and the answer is there with plots and metrics.
+**4. Hyperparameter Tuning:**
+- Bayesian sweep `f73ao31m`, minimizing MAPE (the repo's configuration switched to wMAPE later)
+- Best run, `5q1840qa`: `n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9, max_features=log2`
+
+**Benefit:** Six months later, when the stakeholder asks "why do we use this model?", you can show what was compared and by how much. And the third point is the lesson: the metrics don't answer that question by themselves. **Write the reason down too**, in the model version's description.
 
 ### The ROI of MLOps
 
 **Initial investment:**
-- Setup of GCS, MLflow, W&B, CI/CD: 2-3 days
-- Refactoring code to modular pipeline: 1-2 weeks
+- Setup of GCS, MLflow, W&B and CI/CD
+- Refactoring notebook code into a modular pipeline
 
 **Return:**
-- Deployment time: 8 hours → 10 minutes (48x faster)
-- Debugging time: 4 hours → 30 min (8x faster)
-- Onboarding new engineers: 1 week → 1 day
-- Team confidence: "Hope it works" → "I know it works"
+- Less time looking for which code, data and parameters produced a model
+- Fewer manual steps between a change and a tested image
+- New engineers start from `make run-pipeline`, not from someone's memory
+- Team confidence: "Hope it works" → "I know what I checked"
 
-**For a team of 5 people, breakeven is ~1 month.**
+**Does it pay off?** It depends on how often you retrain, how many people touch the code and what a bad prediction costs you. For a model you train once, a notebook may be enough. Measure your own before and after: time to reproduce a model and time to roll back are two good ones to start with.
 
 ### The Final Lesson For MLOps Engineers
 
@@ -1063,8 +915,8 @@ Every decision has quantifiable metrics:
 2. **Artifact Management:** Versioned data and models, not `model_final_v3.pkl`
 3. **Automation:** CI/CD eliminates toil
 4. **Observability:** Logs, metrics, tracking
-5. **Reproducibility:** Same input → same output
-6. **Data-driven decisions:** Every choice backed by metrics
+5. **Reproducibility:** Same data, code and seed → same model
+6. **Data-driven decisions:** Every choice backed by metrics, and its reason written down
 
 **When you understand this, you're an MLOps engineer. When you implement it, you're a good MLOps engineer.**
 
@@ -1087,29 +939,29 @@ The long answer is what this section covers, with examples from this project's a
 
 ### The Real Problem: Experimentation vs Governance
 
-#### Phase 1: Experimentation (50-100 runs/day)
+#### Phase 1: Experimentation (many runs, most of them thrown away)
 
 When you're in experimentation phase:
-- You run 50 sweep runs testing hyperparameter combinations
+- You run dozens of sweep runs testing hyperparameter combinations
 - You need to see **in real-time** how each run evolves
 - You want to visually compare 20 runs simultaneously
 - You need to see convergence plots, feature distributions, confusion matrices
-- Logging overhead must be minimal (asynchronous logging)
+- Logging can't slow down the training
 
-**Correct tool:** Weights & Biases
+**What this project uses:** Weights & Biases
 
-#### Phase 2: Governance and Deployment (1-2 models/week)
+#### Phase 2: Governance and Deployment (few models, each one matters)
 
 When you promote a model to production:
-- You need semantic versioning (v1, v2, v3)
-- You need stages (Staging → Production)
+- You need numbered versions (v1, v2, v3)
+- You need to mark which one is in staging and which one in production
 - You need rich metadata (what hyperparameters? what data? what commit?)
-- You need an API to load models (`models:/housing_price_model/Production`)
-- You need trivial rollback (transition v2 to Production)
+- You need an API to load models (`models:/housing_price_model@production`)
+- You need a simple rollback (point `production` at v2)
 
-**Correct tool:** MLflow Model Registry
+**What this project uses:** MLflow Model Registry
 
-**The uncomfortable truth:** No tool does both things well.
+**The uncomfortable truth:** Today each tool can do part of the other's job. W&B has a registry, and MLflow works with optimizers like Optuna. So this is a choice, not an obligation.
 
 ---
 
@@ -1118,115 +970,85 @@ When you promote a model to production:
 #### 1. Hyperparameter Sweep (Step 06): Bayesian Optimization
 
 ```python
-# src/model/06_sweep/main.py
+# src/model/06_sweep/main.py (simplified)
 
-# Sweep configuration (Bayesian optimization)
+# In the repo this lives in sweep_config.yaml
 sweep_config = {
-    "method": "bayes",  # Bayesian > Grid > Random
+    "method": "bayes",
     "metric": {
         "name": "wmape",
         "goal": "minimize"
     },
     "early_terminate": {
         "type": "hyperband",
-        "min_iter": 3
+        "min_iter": 10,
+        "eta": 3,
+        "s": 2
     },
     "parameters": {
-        "n_estimators": {"min": 50, "max": 300},
+        "n_estimators": {"min": 50, "max": 500},
         "max_depth": {"min": 5, "max": 30},
         "min_samples_split": {"min": 2, "max": 20},
-        "min_samples_leaf": {"min": 1, "max": 10}
+        "min_samples_leaf": {"min": 1, "max": 10},
+        "max_features": {"values": ["sqrt", "log2"]}
     }
 }
 
 # Initialize sweep
 sweep_id = wandb.sweep(sweep=sweep_config, project="housing-mlops-gcp")
 
-# Training function that W&B calls 50 times
+# Training function that the W&B agent calls once per run
 def train():
-    run = wandb.init()  # W&B automatically assigns hyperparameters
+    run = wandb.init()  # W&B assigns the hyperparameters
 
-    # Get hyperparameters suggested by Bayesian optimizer
-    config = wandb.config
-
-    # Train model
-    model = RandomForestRegressor(
-        n_estimators=config.n_estimators,
-        max_depth=config.max_depth,
-        # ...
-    )
+    params = dict(wandb.config)
+    model = RandomForestRegressor(**params, random_state=42)
     model.fit(X_train, y_train)
 
-    # Evaluate
     metrics = evaluate_model(model, X_test, y_test)
 
-    # Log to W&B (asynchronous, non-blocking)
-    wandb.log({
-        "hyperparameters/n_estimators": config.n_estimators,
-        "hyperparameters/max_depth": config.max_depth,
-        "metrics/mape": metrics['mape'],
-        "metrics/wmape": metrics['wmape'],  # Optimizer uses this
-        "metrics/r2": metrics['r2'],
-        "plots/feature_importances": wandb.Image(fig),
-    })
+    # The metric must have the same name as in sweep_config: "wmape"
+    wandb.log({**params, **metrics})
 
     run.finish()
 
-# Run 50 runs with Bayesian optimization
-wandb.agent(sweep_id, function=train, count=50)
+# config.yaml asks for 60 runs
+wandb.agent(sweep_id, function=train, count=60)
 ```
 
-**What W&B does here that MLflow can't:**
+**This is the repo's current configuration.** `f73ao31m`, the sweep behind this series' model, ran before the metric changed: it minimized `mape`.
 
-1. **Bayesian Optimization**: W&B suggests the next hyperparameters based on previous runs. It's not random—it uses Gaussian Processes to efficiently explore the space.
+**One warning about this design:** the sweep picks its winner with the test set, and we report the metrics on that same test set. They're a bit optimistic. The clean way is to choose with cross-validation or a validation split, and touch the test set once.
 
-   ```
-   Run 1: n_estimators=100, max_depth=15 → wMAPE=8.5%
-   Run 2: n_estimators=200, max_depth=20 → wMAPE=7.9%  # Better
-   Run 3: n_estimators=250, max_depth=22 → wMAPE=7.8%  # W&B suggests values close to Run 2
-   ```
+**What W&B gives us here:**
 
-2. **Early Termination (Hyperband)**: If a run is performing badly in the first 3 iterations (epochs), W&B kills it automatically and tries other hyperparameters. Saves ~40% of compute.
+1. **Bayesian Optimization**: W&B builds a probabilistic model from the previous runs and uses it to choose the next hyperparameters. It's not random and it's not a grid.
 
-   ```python
-   "early_terminate": {
-       "type": "hyperband",
-       "min_iter": 3  # Minimum 3 iterations before terminating
-   }
-   ```
+2. **Early Termination (Hyperband)**: W&B can stop a run that's going badly at certain checkpoints. The configuration asks for it, but **here it does nothing**: Hyperband counts how many times a run logs the metric, and each of our runs logs it once, at the end, when the forest is already trained. It makes sense for models that report progress, such as a neural network by epochs.
 
-3. **Parallel Coordinates Plot**: Interactive visualization showing which hyperparameter combination produces the best wMAPE.
+3. **Parallel Coordinates Plot**: An interactive view of which hyperparameter combinations go with which result.
 
-   ![W&B Parallel Coordinates](https://docs.wandb.ai/assets/images/parallel-coordinates.png)
+![W&B parallel coordinates plot of a RandomForest sweep: each line is a run that crosses the axes max_depth, min_samples_leaf, max_features, MAE and RMSE, colored by RMSE from 50,000 to 74,000](/mlops/img/optimization.png)
 
-   **Interpretation:** Blue lines (runs with low wMAPE) converge at `n_estimators=200-250` and `max_depth=20-25`. This visually tells you where the optimum is.
+*A RandomForest sweep of this project in W&B. The capture doesn't show the sweep ID, so it can't be tied to `f73ao31m`: read it as an example of the plot.*
 
-4. **Asynchronous Logging**: `wandb.log()` doesn't block. While the model trains, W&B uploads metrics in the background. Total overhead: <1% of training time.
+   **How to read it:** each line is a run, and its color is the RMSE. In this capture most of the runs with the lowest RMSE go through small values of `min_samples_leaf` (1 to 3), and the worst ones through 5 or more. `max_depth` separates them much less. It's a hint about where to look next, not proof of an optimum.
 
-**MLflow doesn't have:**
-- Bayesian optimization (only Grid/Random search via scikit-learn)
-- Intelligent early termination
-- Parallel coordinates plots
-- Asynchronous logging (mlflow.log is synchronous)
+4. **Logging that doesn't wait for the network**: `wandb.log()` writes to a local file, and a separate process uploads it.
+
+**And MLflow?** It covers a good part of this: it logs Optuna searches, its UI also has parallel coordinates, and its logging calls accept `synchronous=False`. What it doesn't give you is the hosted service that hands out the hyperparameters to each agent. That's what we use W&B for.
 
 ---
 
 #### 2. Real-Time Monitoring: See Runs While They Run
 
-```python
-# In W&B dashboard (web UI):
-# - See 50 simultaneous runs in interactive table
-# - Filter by "wmape < 8.0%" → shows only 12 runs
-# - Compare top 5 runs side-by-side
-# - See convergence plots (MAPE vs iteration)
-```
+In the W&B web dashboard you can:
+- See every run of the sweep in an interactive table
+- Filter by a metric and keep only the runs that interest you
+- Compare a few runs side-by-side
+- Check whether the best result is still improving or has stalled
 
-**Real use case:** You start a 50-run sweep at 9 AM. At 10 AM, from your laptop at the coffee shop:
-1. Open W&B dashboard
-2. See that 30 runs have finished
-3. Filter by `wmape < 8.0%` → 8 runs qualify
-4. Compare those 8 runs → identify that `max_depth=20` appears in all
-5. **Decision:** Cancel the sweep, adjust `max_depth` range to [18, 25], restart
+**When it's useful:** you start a sweep and go get a coffee. From your phone you see that the best runs share a narrow range of `max_depth`. You stop the sweep, adjust the range and start again.
 
 **Value:** Immediate feedback without SSH to the server, without reading terminal logs. Experimentation is **interactive**, not batch.
 
@@ -1235,17 +1057,16 @@ wandb.agent(sweep_id, function=train, count=50)
 #### 3. Lightweight Artifact Tracking (References to GCS)
 
 ```python
-# src/model/05_model_selection/main.py
+# src/model/05_model_selection/main.py (simplified)
 
 # Upload model to GCS
-model_gcs_uri = upload_model_to_gcs(model, "models/05-selection/randomforest_best.pkl")
-# gs://bucket/models/05-selection/randomforest_best.pkl
+model_gcs_uri = upload_model_to_gcs(model, f"models/05-selection/{model_name}_best.pkl")
 
 # Log reference in W&B (does NOT upload the pickle, only the URI)
 artifact = wandb.Artifact(
     name="best_model_selection",
     type="model",
-    description="Best model selected: RandomForest"
+    description=f"Best model selected: {model_name}"
 )
 artifact.add_reference(model_gcs_uri, name="best_model.pkl")  # Only the URI
 run.log_artifact(artifact)
@@ -1259,145 +1080,132 @@ run.log_artifact(artifact)
 
 ### How This Project Uses MLflow
 
-#### 1. Model Registry (Step 07): Versioning and Stages
+#### 1. Model Registry (Step 07): Versions and Aliases
 
 ```python
-# src/model/07_registration/main.py
+# src/model/07_registration/main.py (simplified)
 
-with mlflow.start_run(run_name="model_registration"):
+with mlflow.start_run(run_name="model_registration") as run:
+    # Log params and metrics
+    mlflow.log_params({
+        "n_estimators": 128,
+        "max_depth": 23,
+        "min_samples_split": 9,
+        "min_samples_leaf": 9,
+        "max_features": "log2",
+        "random_state": 42
+    })
+    mlflow.log_metrics({
+        "mape": 20.4002,
+        "rmse": 53277.02,
+        "mae": 36119.02,
+        "r2": 0.78339
+    })
+    mlflow.log_param("sweep_id", "f73ao31m")  # The way back to W&B
+
     # Log model
     mlflow.sklearn.log_model(model, "model")
 
-    # Log params and metrics
-    mlflow.log_params({
-        "n_estimators": 200,
-        "max_depth": 20,
-        "min_samples_split": 2
-    })
-    mlflow.log_metrics({
-        "mape": 7.82,
-        "r2": 0.8654
-    })
-
-    # Register in Model Registry
     client = MlflowClient()
 
-    # Create registered model (if it doesn't exist)
+    # Create registered model (the repo ignores the error if it already exists)
     client.create_registered_model(
         name="housing_price_model",
-        description="Housing price prediction - Random Forest"
+        description="Housing price prediction model using RandomForest"
     )
 
     # Create new version
     model_version = client.create_model_version(
         name="housing_price_model",
-        source=f"runs:/{run_id}/model",
-        run_id=run_id
+        source=f"runs:/{run.info.run_id}/model",
+        run_id=run.info.run_id
     )
-    # Result: housing_price_model/v3
+    # In our run: version 3
 
-    # Transition to stage
-    client.transition_model_version_stage(
+    # Point the alias at it
+    client.set_registered_model_alias(
         name="housing_price_model",
-        version=model_version.version,
-        stage="Staging"  # Staging → Production when validated
+        alias="staging",
+        version=model_version.version
     )
 ```
 
-**What MLflow does here that W&B can't:**
+**Why aliases and not stages?** Older tutorials move a model through `None → Staging → Production → Archived`. MLflow deprecated those stages and will remove them. An **alias** is a name that points to one version, and you move it when you want. In this repo the settings still say `Staging` and `Production`, but the code turns them into the aliases `staging` and `production`.
 
-1. **Semantic Versioning**: Each model is `housing_price_model/v1`, `v2`, `v3`. They're not random IDs—they're incremental versions.
+**What MLflow gives us here:**
 
-2. **Stages**: A model goes through `None → Staging → Production → Archived`. This lifecycle is explicit.
+1. **Incremental versions**: Each model is version 1, 2, 3 of `housing_price_model`. They're not random IDs.
+
+2. **Aliases**: You see at a glance which version does what. For example:
 
    ```
-   v1: Production (current in API)
-   v2: Staging (being validated)
-   v3: None (just trained)
-   v4: Archived (deprecated)
+   v2  ← production   (the API loads this one)
+   v3  ← staging      (being validated)
    ```
 
-3. **Model-as-Code API**: Loading a model in the API is trivial:
+3. **One address to load it**:
 
    ```python
-   # api/app/core/model_loader.py
-
-   model = mlflow.pyfunc.load_model("models:/housing_price_model/Production")
+   model = mlflow.sklearn.load_model("models:/housing_price_model@production")
    ```
 
    **You don't need to know:**
-   - Where the pickle is physically located
-   - What version it is (MLflow resolves "Production" → v1)
-   - How to deserialize it (mlflow.pyfunc abstracts this)
+   - Where the model is physically located
+   - What version it is (MLflow resolves the alias)
 
-4. **Rollback in 10 Seconds**:
-
-   ```bash
-   # Problem: v3 in Production has a bug
-   # Rollback to v2:
-   mlflow models transition \
-     --name housing_price_model \
-     --version 2 \
-     --stage Production
-
-   # API detects the change and automatically reloads v2
-   ```
-
-5. **Rich Metadata with Tags and Description**:
+4. **Rollback in one call**:
 
    ```python
-   # Add searchable tags
-   client.set_model_version_tag(
-       "housing_price_model",
-       version,
-       "training_date",
-       "2026-01-13"
-   )
-   client.set_model_version_tag(
-       "housing_price_model",
-       version,
-       "sweep_id",
-       "abc123xyz"  # Link to W&B sweep
-   )
+   from mlflow import MlflowClient
+
+   client = MlflowClient()
+
+   # Problem: v3 in production has a bug. Go back to v2:
+   client.set_registered_model_alias("housing_price_model", "production", "2")
+   ```
+
+   **Then restart the API.** It loads the model once, at startup, and doesn't watch the registry. In a test with three versions in a local registry, after moving the alias from v3 to v2, the model already in memory kept answering as v3, and a fresh load answered as v2.
+
+5. **Metadata with Tags and Description**:
+
+   ```python
+   # Tags you can search, and that the promotion script reads
+   for key, value in {"algorithm": "RandomForest", "r2": "0.7834", "mape": "20.40"}.items():
+       client.set_model_version_tag("housing_price_model", version, key, value)
 
    # Description in Markdown
    client.update_model_version(
        name="housing_price_model",
        version=version,
        description="""
-       # Housing Price Model v3
+   # Housing Price Prediction Model
 
-       **Trained:** 2026-01-13
-       **Algorithm:** Random Forest
-       **Metrics:** MAPE=7.8%, R²=0.865
-       **Sweep:** [W&B Link](https://wandb.ai/project/sweeps/abc123)
-       """
+   **Algorithm:** RandomForest
+   **Metrics:** MAPE 20.40%, R² 0.7834
+   """
    )
    ```
 
-   **Result:** 6 months later, when a stakeholder asks "what model is in Production?", you open MLflow UI and all the info is there—not in a lost Slack thread.
+   **Result:** 6 months later, when a stakeholder asks "what model is in production?", you open the MLflow UI and it's there, not in a lost Slack thread. It's also the right place for the reason the repo doesn't record: why this model and not the GradientBoosting.
 
-**W&B doesn't have:**
-- Model Registry (only basic artifact tracking)
-- Stages (Staging/Production)
-- Load API (`models:/name/stage`)
-- Transition history (who changed v2 to Production, when, why)
+**And W&B?** It has its own Registry too, with versions, aliases and lineage. It would work here. What tips the balance towards MLflow in this project is that the same tool already launches the pipeline, and that you can host it yourself.
 
 ---
 
 #### 2. Pipeline Orchestration (main.py)
 
 ```python
-# main.py
+# main.py (simplified)
 
-@hydra.main(config_path=".", config_name="config")
+@hydra.main(config_path="conf", config_name="config", version_base="1.3")
 def go(config: DictConfig) -> None:
-    # MLflow orchestrates steps as sub-runs
+    # MLflow launches each step as a project
 
     # Step 01: Download
     mlflow.run(
         uri="src/data/01_download_data",
         entry_point="main",
+        env_manager="local",
         parameters={
             "file_url": config.download_data.file_url,
             "gcs_output_path": config.download_data.gcs_output_path,
@@ -1409,6 +1217,7 @@ def go(config: DictConfig) -> None:
     mlflow.run(
         uri="src/data/02_preprocessing_and_imputation",
         entry_point="main",
+        env_manager="local",
         parameters={
             "gcs_input_path": config.preprocessing.gcs_input_path,
             # ...
@@ -1418,98 +1227,90 @@ def go(config: DictConfig) -> None:
     # ... Steps 03-07
 ```
 
-**MLflow creates a hierarchical run:**
+**Each step is its own MLflow run**, with the parameters it received. If you'd like to see the whole execution as a tree, open a parent run around the calls and MLflow links the steps to it:
 
-```
-Parent Run: end_to_end_pipeline
-├── Child Run: 01_download_data
-│   ├── params: file_url, gcs_output_path
-│   └── artifacts: housing.parquet
-├── Child Run: 02_preprocessing_and_imputation
-│   ├── params: imputation_strategy
-│   └── artifacts: imputer.pkl, housing_processed.parquet
-├── Child Run: 03_feature_engineering
-│   └── ...
-└── Child Run: 07_registration
-    └── artifacts: model.pkl, model_config.yaml
+```python
+with mlflow.start_run(run_name="end_to_end_pipeline"):
+    ...  # the mlflow.run(...) calls go here and show up as child runs
 ```
 
-**Value:** In MLflow UI, you see the entire pipeline execution as a tree. Each step is auditable—what params it used, how long it took, what artifacts it produced.
+The current `main.py` doesn't do it, so the steps appear one after another in the list.
 
-**W&B doesn't have pipeline orchestration**—only tracking of individual runs.
+**W&B has its own way of launching jobs** (Launch), but here it only tracks: MLflow does the launching.
 
 ---
 
 ### The Division of Labor in This Project
 
-| Responsibility | W&B | MLflow | Reason |
-|-----------------|-----|--------|-------|
-| **Bayesian hyperparameter optimization** | ✓ | ✗ | W&B has intelligent sweep, MLflow only Grid/Random |
-| **Real-time dashboards** | ✓ | ✗ | W&B UI is interactive, MLflow UI is static |
-| **Parallel coordinates plots** | ✓ | ✗ | W&B has advanced visualizations |
-| **Early termination (Hyperband)** | ✓ | ✗ | W&B implements Hyperband/ASHA/Median stopping |
-| **Model Registry with stages** | ✗ | ✓ | MLflow has Staging/Production, W&B doesn't |
-| **Model-as-code API** | ✗ | ✓ | `mlflow.pyfunc.load_model()` is the standard |
-| **Model rollback** | ✗ | ✓ | MLflow transition, W&B has no stage concept |
-| **Pipeline orchestration** | ✗ | ✓ | `mlflow.run()` executes nested steps |
-| **Artifact storage (physical)** | ✗ | ✗ | Both point to GCS, don't duplicate storage |
-| **Asynchronous logging** | ✓ | ✗ | W&B doesn't block training, MLflow does |
-| **Searchable metadata** | ✓ | ✓ | Both allow tags/search, different implementations |
+| Responsibility | We use | Could the other one do it? |
+|-----------------|--------|----------------------------|
+| **Bayesian hyperparameter search** | W&B Sweeps | Yes, MLflow with Optuna |
+| **Dashboards while the sweep runs** | W&B | Yes, the MLflow UI, if you host the server |
+| **Parallel coordinates** | W&B | Yes |
+| **Model registry** | MLflow | Yes, W&B Registry |
+| **Loading the model in the API** | MLflow | Yes, downloading a W&B artifact |
+| **Rollback** | MLflow aliases | Yes, W&B aliases |
+| **Launching the pipeline steps** | MLflow Projects | Partly, W&B Launch |
+| **Storing data** | Neither: GCS | — |
+| **API prediction logs** | W&B | Yes |
 
 ---
 
 ### The Complete Flow: W&B → MLflow
 
-**Day 1-3: Experimentation (W&B)**
+**1. Experimentation (W&B)**
 
 ```bash
-# Run 50-run sweep
+# Run the sweep
 make run-sweep
 
-# W&B dashboard shows:
-# - 50 runs in table
+# In W&B you see:
+# - One row per run
 # - Parallel coordinates plot
-# - Best run: n_estimators=200, max_depth=20, wMAPE=7.8%
-# - Sweep ID: abc123xyz
+# - The best run: 5q1840qa (dry-sweep-5)
 ```
 
-**Output:** `src/model/06_sweep/best_params.yaml`
+**Output:** `best_params.yaml`
 
 ```yaml
+sweep_id: f73ao31m  # Link to W&B
+best_run_id: 5q1840qa
+best_run_name: dry-sweep-5
 hyperparameters:
   n_estimators: 128
   max_depth: 23
   min_samples_split: 9
   min_samples_leaf: 9
   max_features: log2
+  random_state: 42
 metrics:
   mape: 20.4002
-  wmape: 19.12
+  rmse: 53277.02271
   r2: 0.78339
   within_10pct: 36.2
-sweep_id: f73ao31m  # Link to W&B
-best_run_id: 5q1840qa
-best_run_name: dry-sweep-5
 ```
 
-**Day 4: Registration (MLflow)**
+Step 06 writes this file in `src/model/06_sweep/`. The one shown here is the RandomForest's, which the repo keeps in `src/model/07_registration/`: the copy in `06_sweep/` was overwritten by a later GradientBoosting sweep. That's the problem with fixed paths again.
+
+**2. Registration (MLflow)**
 
 ```bash
 # Step 07 reads best_params.yaml
-python main.py main.execute_steps=[07_registration]
+python main.py 'main.execute_steps=[07_registration]'
 
-# MLflow:
-# 1. Trains model with best_params
-# 2. Registers as housing_price_model/v3
-# 3. Transitions to Staging
-# 4. Saves metadata (including sweep_id)
+# Step 07:
+# 1. Trains the model with best_params
+# 2. Registers it as version 3 of housing_price_model
+# 3. Gives it the "staging" alias
+# 4. Saves the metadata (including sweep_id)
 ```
 
-**Day 5-7: Staging Validation**
+**3. Staging Validation**
 
 ```bash
-# API runs with model in Staging
+# The API loads the version with the "staging" alias
 docker run -p 8080:8080 \
+  -e MLFLOW_TRACKING_URI=https://mlflow.example.com \
   -e MLFLOW_MODEL_NAME=housing_price_model \
   -e MLFLOW_MODEL_STAGE=Staging \
   housing-api:latest
@@ -1517,71 +1318,61 @@ docker run -p 8080:8080 \
 # Run tests, validate metrics, review predictions
 ```
 
-**Day 8: Promotion to Production**
+**4. Promotion to Production**
 
-```bash
-mlflow models transition \
-  --name housing_price_model \
-  --version 3 \
-  --stage Production
+```python
+from mlflow import MlflowClient
 
-# Production API auto-reloads v3
-# v2 becomes fallback (stage: Archived)
+client = MlflowClient()
+
+candidate = client.get_model_version_by_alias("housing_price_model", "staging")
+client.set_registered_model_alias("housing_price_model", "production", candidate.version)
+
+# Restart the API so it loads the new version
 ```
 
-**If something fails:**
+In the repo you don't do it by hand: `scripts/promote_model.py` checks the guardrails from section 8 first.
 
-```bash
-# Rollback in 10 seconds
-mlflow models transition \
-  --name housing_price_model \
-  --version 2 \
-  --stage Production
+**5. If something fails:**
+
+```python
+# Back to the previous version, and restart the API
+client.set_registered_model_alias("housing_price_model", "production", "2")
 ```
+
+Write down which version was in production before you promote. MLflow moves the alias, but it doesn't keep a "previous" one for you.
 
 ---
 
-### Why Both, Definitely
+### Why Both, in This Project
 
 **Question:** "Can I use only W&B?"
 
-**Answer:** You can, but you lose:
-- Model Registry (versioning, stages, rollback)
-- Standard API for loading models in production
-- Pipeline orchestration with hierarchical runs
-
-**Result:** You end up building your own model versioning system with custom scripts—reinventing the wheel badly.
+**Answer:** Yes. W&B Registry would cover the versions and the aliases. You'd have to:
+- Change how the API loads the model
+- Launch the steps another way, because here `mlflow.run()` does it
 
 **Question:** "Can I use only MLflow?"
 
-**Answer:** You can, but you lose:
-- Bayesian optimization (you'll have to do slow Grid Search)
-- Interactive visualizations (parallel coordinates, real-time dashboards)
-- Intelligent early termination (you waste compute)
+**Answer:** Yes. You'd have to:
+- Replace the sweep with Optuna or something similar, and log each trial
+- Host the tracking server yourself if the team wants to see it from anywhere
 
-**Result:** Your sweeps take 3x longer, and you have no visual feedback on what works.
+**So why both?** Because each one saves us from building something. The price is two places to look at and two sets of credentials. If you're starting from zero, start with one and add the other when you miss it.
 
 ---
 
 ### The Real Cost
 
 **W&B:**
-- Free tier: 100GB storage, unlimited collaborators
-- Team tier: $50/user/month (for teams >5 people)
+- A hosted service with a free plan and paid plans per user. Check the limits and the price on their page before you decide: they change
 
 **MLflow:**
 - Open source, free
-- Cost: Hosting the tracking server (Cloud Run: ~$20/month for moderate use)
-- Storage: GCS (you already pay for data)
+- You pay for hosting: a server, a database and the storage for the artifacts
+- And for the time to maintain it, which rarely shows up in the comparison
 
-**Total for team of 5:** ~$20-50/month (if using W&B free tier) or ~$270/month (if using W&B Team).
-
-**ROI:** If a more efficient sweep saves 30 minutes of compute/day:
-- Compute saved: ~15 hours/month
-- In GCP: 15 hours × $2/hour (GPU) = $30/month saved in compute alone
-- Plus engineer time (more valuable)
-
-**Breakeven in <1 month.**
+**How to compare them:** don't start with the subscription. Start with what your team already runs. If you have someone who maintains servers, MLflow is cheap. If you don't, the hosted service may be.
 
 ---
 
@@ -1590,15 +1381,15 @@ mlflow models transition \
 **Don't choose tools by hype or popularity.** Choose by **clear responsibilities**:
 
 1. **Fast, interactive experimentation:** W&B, Neptune, Comet
-2. **Governance and deployment:** MLflow, Seldon, BentoML
+2. **Registry and deployment:** MLflow, W&B Registry, Seldon, BentoML
 3. **Artifact storage:** GCS, S3, Azure Blob (not tracking tools)
 
 **This project uses:**
-- **W&B:** Because it needs efficient Bayesian sweep
-- **MLflow:** Because it needs production-ready Model Registry
-- **GCS:** Because it needs high-availability storage
+- **W&B:** For the Bayesian sweep and the prediction logs
+- **MLflow:** For the registry and for launching the steps
+- **GCS:** For the data and the models
 
-**There's no redundancy—there's specialization.**
+**There is some redundancy. What matters is knowing what you get in exchange for it.**
 
 When you understand this, you stop asking "W&B or MLflow?" and start asking "what problem am I solving?"
 
@@ -1618,7 +1409,7 @@ This project uses **three distinct Dockerfiles**, each optimized for its specifi
 3. **Streamlit Container (`streamlit_app/Dockerfile`)**: Provides interactive web interface
 
 This separation is not accidental—it's an architectural decision that reflects the different requirements of each component.
-![](/mlops/img/app1.png)
+
 ---
 
 ### 1. Pipeline Container: Training with MLflow Tracking
@@ -1678,9 +1469,9 @@ CMD ["python", "main.py"]
 RUN apt-get install -y gcc g++ git curl
 ```
 
-Many ML packages (numpy, scipy, scikit-learn) compile C/C++ extensions during installation. Without these compilers, `pip install` fails with cryptic errors like "error: command 'gcc' failed".
+They're there for packages that have to compile C/C++ code when they install. The big ones (numpy, scipy, scikit-learn) publish wheels that are already compiled for Linux, so with `python:3.12-slim` on a common architecture you often don't need them. They matter when a dependency has no wheel for your platform or your Python version.
 
-**Trade-off:** Larger image (~500MB vs ~150MB of pure Python slim), but guarantees all dependencies install correctly.
+**Trade-off:** A bigger image in exchange for not getting stuck on "error: command 'gcc' failed". Try removing them: if the build passes, you don't need them.
 
 **2. Layer Caching Strategy**
 
@@ -1694,7 +1485,7 @@ RUN pip install ...
 COPY . .
 ```
 
-Docker caches layers. If you change Python code but not dependencies, Docker reuses the `pip install` layer (takes 5 minutes) and only recopies the code (10 seconds).
+Docker caches layers. If you change Python code but not dependencies, Docker reuses the install layer, which is the slow one, and only recopies the code.
 
 **Without this optimization:** Every code change requires reinstalling all dependencies.
 
@@ -1704,7 +1495,7 @@ Docker caches layers. If you change Python code but not dependencies, Docker reu
 RUN mkdir -p mlruns outputs models
 ```
 
-MLflow writes artifacts to `mlruns/` by default if a remote tracking server isn't configured. If this directory doesn't exist with correct permissions, MLflow fails silently.
+MLflow uses `mlruns/` for the artifacts when there's no remote server. The folder doesn't need to exist beforehand, MLflow creates it. Having it in the image makes it clear where to mount the volume.
 
 **`outputs/`**: For plots and intermediate analysis
 **`models/`**: For model checkpoints before uploading to GCS
@@ -1713,17 +1504,15 @@ MLflow writes artifacts to `mlruns/` by default if a remote tracking server isn'
 
 **Option 1: Local MLflow (Default)**
 
-When you run the pipeline in this container, MLflow writes to `mlruns/` inside the container:
+If you don't set `MLFLOW_TRACKING_URI`, `main.py` uses a SQLite file, `mlflow.db`, next to the code. That's where the runs, the metrics and the registry go:
 
 ```bash
 docker run --env-file .env housing-pipeline:latest
 
-# MLflow writes to /app/mlruns/
-# To see the UI:
-docker exec -it <container-id> mlflow ui --host 0.0.0.0 --port 5000
+# MLflow writes to /app/mlflow.db inside the container
 ```
 
-**Limitation:** Runs are lost when the container stops.
+**Limitation:** That file lives in the container. When you delete the container, you lose the history and the registered versions.
 
 **Option 2: MLflow Remote Tracking Server**
 
@@ -1733,21 +1522,19 @@ To persist runs, configure a separate MLflow server:
 # docker-compose.yaml
 services:
   mlflow:
-    image: ghcr.io/mlflow/mlflow:v2.9.2
+    image: ghcr.io/mlflow/mlflow:v3.8.1
     container_name: mlflow-server
     ports:
-      - "5000:5000"
-    environment:
-      - BACKEND_STORE_URI=sqlite:///mlflow.db
-      - DEFAULT_ARTIFACT_ROOT=gs://your-bucket/mlflow-artifacts
+      - "127.0.0.1:5000:5000"
     volumes:
       - mlflow-data:/mlflow
     command: >
       mlflow server
-      --backend-store-uri sqlite:///mlflow/mlflow.db
-      --default-artifact-root gs://your-bucket/mlflow-artifacts
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
       --host 0.0.0.0
       --port 5000
+      --allowed-hosts "mlflow:5000,localhost:*"
 
   pipeline:
     build: .
@@ -1756,6 +1543,7 @@ services:
       - GCP_PROJECT_ID=${GCP_PROJECT_ID}
       - GCS_BUCKET_NAME=${GCS_BUCKET_NAME}
       - WANDB_API_KEY=${WANDB_API_KEY}
+      - WANDB_PROJECT=${WANDB_PROJECT}
     depends_on:
       - mlflow
 
@@ -1763,45 +1551,67 @@ volumes:
   mlflow-data:
 ```
 
+The repo's `docker-compose.yaml` doesn't include this server; this is a way to add it. Three details:
+
+- **The version:** 3.8.1 is the one in the project's `uv.lock`. Keep the client and the server close: the pipeline's Dockerfile installs from `pyproject.toml`, which only asks for `mlflow>=2.10.0`, so pin it there too.
+- **`--allowed-hosts`:** without it, MLflow 3.8.1 answers `403 Invalid Host header` to anyone who calls it `mlflow:5000`, and that's exactly the name the pipeline uses.
+- **`127.0.0.1` in the port:** the server has no login. This way only your machine can open the UI.
+
+To store the artifacts in GCS instead of the volume, change `--artifacts-destination` to `gs://your-bucket/mlflow` and build an image with `google-cloud-storage` installed: the official one doesn't bring it.
+
 **Configuration in code:**
 
 ```python
-# main.py
+# main.py (simplified)
 import os
+from pathlib import Path
+
 import mlflow
 
+PROJECT_ROOT = Path(__file__).parent
+
 # If MLFLOW_TRACKING_URI is configured, use that server
-mlflow_uri = os.getenv("MLFLOW_TRACKING_URI", "file:./mlruns")
-mlflow.set_tracking_uri(mlflow_uri)
+tracking_uri = os.getenv("MLFLOW_TRACKING_URI")
+if not tracking_uri:
+    tracking_uri = f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').resolve()}"
+    os.environ["MLFLOW_TRACKING_URI"] = tracking_uri  # The steps inherit it
 
-mlflow.set_experiment("housing_price_prediction")
-
-with mlflow.start_run():
-    # Log params, metrics, artifacts
-    mlflow.log_param("n_estimators", 200)
-    mlflow.log_metric("mape", 7.82)
-    mlflow.sklearn.log_model(model, "model")
+mlflow.set_tracking_uri(tracking_uri)
 ```
 
-**Option 3: MLflow in Cloud (Production)**
+**Option 3: MLflow in the Cloud (Production)**
 
-For production, use a managed MLflow server:
+You can host that same server on Cloud Run. This is a starting point, not something the repo includes:
 
 ```bash
-# Deploy MLflow to Cloud Run (serverless)
+# IMAGE is your own: the official one plus google-cloud-storage and psycopg2-binary
 gcloud run deploy mlflow-server \
-  --image ghcr.io/mlflow/mlflow:v2.9.2 \
-  --platform managed \
+  --image "$IMAGE" \
   --region us-central1 \
-  --set-env-vars="BACKEND_STORE_URI=postgresql://user:pass@host/mlflow_db,DEFAULT_ARTIFACT_ROOT=gs://bucket/mlflow" \
-  --allow-unauthenticated
-
-# Get URL
-MLFLOW_URL=$(gcloud run services describe mlflow-server --format 'value(status.url)')
-
-# Configure in pipeline
-export MLFLOW_TRACKING_URI=$MLFLOW_URL
+  --port 5000 \
+  --no-allow-unauthenticated \
+  --service-account "$MLFLOW_SERVICE_ACCOUNT" \
+  --set-secrets "MLFLOW_BACKEND_STORE_URI=mlflow-db-uri:latest" \
+  --command mlflow \
+  --args "server,--host=0.0.0.0,--port=5000,--artifacts-destination=gs://your-bucket/mlflow,--allowed-hosts=*"
 ```
+
+**What you shouldn't skip:**
+
+- **`--no-allow-unauthenticated`:** with a public MLflow, anyone with the URL can read your experiments and move the `production` alias. Leave access to IAM.
+- **`--set-secrets`:** the database address carries a password. It goes in Secret Manager, not in the command or in a visible environment variable.
+- **An external database:** Cloud Run's disk disappears with each instance, so SQLite doesn't work here. PostgreSQL does.
+- **`--allowed-hosts=*`:** acceptable here only because IAM already filters who gets in. Once you know the service URL, put that host instead.
+
+The clients need an identity token to get in. For a test from your machine:
+
+```bash
+export MLFLOW_TRACKING_URI=$(gcloud run services describe mlflow-server \
+  --region us-central1 --format 'value(status.url)')
+export MLFLOW_TRACKING_TOKEN=$(gcloud auth print-identity-token)
+```
+
+That token expires, so a long pipeline needs to renew it.
 
 #### Pipeline Container Execution
 
@@ -1809,23 +1619,26 @@ export MLFLOW_TRACKING_URI=$MLFLOW_URL
 # Build
 docker build -t housing-pipeline:latest .
 
-# Run with env vars
+# Run, keeping the MLflow history on your machine
+mkdir -p mlflow-data mlruns
 docker run \
   --env-file .env \
-  -v $(pwd)/mlruns:/app/mlruns \
+  -e MLFLOW_TRACKING_URI=sqlite:////app/mlflow-data/mlflow.db \
+  -v "$(pwd)/mlflow-data:/app/mlflow-data" \
+  -v "$(pwd)/mlruns:/app/mlruns" \
   housing-pipeline:latest
 
 # Run with specific steps
 docker run \
   --env-file .env \
   housing-pipeline:latest \
-  python main.py main.execute_steps=[03_feature_engineering,05_model_selection]
+  python main.py 'main.execute_steps=[03_feature_engineering,05_model_selection]'
 
 # See logs in real-time
 docker logs -f <container-id>
 ```
 
-**Volume Mount (`-v`)**: Mounts `mlruns/` from the host to the container to persist MLflow runs even after the container stops.
+**Volume Mounts (`-v`)**: The first one keeps the database with the runs and the registry; the second, the artifacts. Mounting only `mlruns/` isn't enough, because the history is in the database.
 
 ---
 
@@ -1882,16 +1695,14 @@ CMD exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT}
 
 #### Critical Technical Decisions
 
-**1. Lighter Image**
+**1. Fewer System Packages**
 
 Compared to the pipeline container:
-- **Doesn't need `gcc`/`g++`**: Dependencies are already compiled in wheels
-- **Doesn't need `git`**: Doesn't clone repos
+- **Doesn't install `gcc`/`g++`**: Its dependencies come as compiled wheels
+- **Doesn't install `git`**: Doesn't clone repos
 - **Only `curl`**: For the healthcheck
 
-**Result:** Image of ~200MB vs ~500MB for the pipeline.
-
-**Why it matters:** Cloud Run charges for memory usage. A smaller image = less memory = less cost.
+**Why it matters:** Less to download when you build and push, and less software to keep patched. What it doesn't do is lower the Cloud Run bill: you pay for the CPU and memory you **assign** to the service, and according to Google the image size doesn't count towards the memory or the startup time.
 
 **2. Native Health Check**
 
@@ -1900,14 +1711,31 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
     CMD curl -f http://localhost:8080/health || exit 1
 ```
 
-Docker marks the container as "unhealthy" if the `/health` endpoint fails 3 consecutive times.
+Docker marks the container as "unhealthy" if the `/health` endpoint fails 3 consecutive times. You see it in `docker ps`, and Compose can use it to order the startup. Docker doesn't restart the container because of it: `restart: unless-stopped` only reacts when the process ends.
 
-**Cloud Run** and **Kubernetes** use this to:
-- Not send traffic to unhealthy containers
-- Restart failing containers
-- Uptime reporting
+**Cloud Run and Kubernetes don't use this instruction.** They have their own probes, and you configure them separately. The repo does it in `api/cloudrun.yaml`:
 
-**start-period=40s**: Gives the API 40 seconds to load the model before starting health checks.
+```yaml
+startupProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  periodSeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+```
+
+**start-period=40s**: For the first 40 seconds, failures don't count. It gives the API time to load the model.
+
+**A trap in this `/health`:** when the model doesn't load, it answers `degraded` but still with a 200 code. For the probes that's a healthy container. If you don't want traffic without a model, return a 503 in that case.
 
 **3. Flexible Port Configuration**
 
@@ -1916,9 +1744,7 @@ ENV PORT=8080
 CMD exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT}
 ```
 
-![](/mlops/img/action.png)
-
-Cloud Run injects `PORT` as an env var (can be 8080, 8081, etc.). The API must read this value, not hardcode it.
+Cloud Run injects `PORT` as an env var (8080 by default, but you can change it). The API must read this value, not hardcode it.
 
 **`exec`**: Replaces the shell process with uvicorn, allowing Docker to send signals (SIGTERM) directly to uvicorn for graceful shutdown.
 
@@ -1926,53 +1752,20 @@ Cloud Run injects `PORT` as an env var (can be 8080, 8081, etc.). The API must r
 
 The API has **three model loading strategies** with automatic fallback:
 
-```python
-# api/app/core/model_loader.py
-
-class ModelLoader:
-    """Load model from MLflow → GCS → Local with fallback."""
-
-    def load_model(self) -> Any:
-        """Priority: MLflow > GCS > Local"""
-
-        # Strategy 1: From MLflow Registry
-        if self.mlflow_model_name:
-            try:
-                model_uri = f"models:/{self.mlflow_model_name}/{self.mlflow_stage}"
-                self._model = mlflow.pyfunc.load_model(model_uri)
-                logger.info(f"Loaded from MLflow: {model_uri}")
-                return self._model
-            except Exception as e:
-                logger.warning(f"MLflow load failed: {e}, trying GCS...")
-
-        # Strategy 2: From GCS
-        if self.gcs_model_path:
-            try:
-                storage_client = storage.Client()
-                bucket = storage_client.bucket(self.gcs_bucket)
-                blob = bucket.blob(self.gcs_model_path)
-
-                model_bytes = blob.download_as_bytes()
-                self._model = pickle.loads(model_bytes)
-                logger.info(f"Loaded from GCS: gs://{self.gcs_bucket}/{self.gcs_model_path}")
-                return self._model
-            except Exception as e:
-                logger.warning(f"GCS load failed: {e}, trying local...")
-
-        # Strategy 3: From local file (fallback)
-        if self.local_model_path and Path(self.local_model_path).exists():
-            with open(self.local_model_path, 'rb') as f:
-                self._model = pickle.load(f)
-            logger.info(f"Loaded from local: {self.local_model_path}")
-            return self._model
-
-        raise RuntimeError("No model could be loaded from any source")
 ```
+1. MLflow Registry   if MLFLOW_MODEL_NAME is set
+        ↓ fails
+2. GCS               if GCS_BUCKET is set
+        ↓ fails
+3. Local file        LOCAL_MODEL_PATH
+```
+
+The code is in [section 10.5](#api-architecture). From the outside, all you choose is the environment variables.
 
 **Configuration with env vars:**
 
 ```bash
-# Production: Load from MLflow
+# Production: Load from MLflow (the "production" alias)
 docker run -p 8080:8080 \
   -e MLFLOW_TRACKING_URI=https://mlflow.example.com \
   -e MLFLOW_MODEL_NAME=housing_price_model \
@@ -2061,12 +1854,13 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
 RUN echo '...' > .streamlit/config.toml
 ```
 
-Streamlit requires configuration to run in containers (headless mode, CORS, etc.). Instead of committing a `config.toml` file to the repo, we generate it at build time.
+In a container Streamlit has to listen on `0.0.0.0` and not try to open a browser (headless mode). Instead of committing a `config.toml` file to the repo, we generate it at build time.
 
 **Advantages:**
 - One less file in the repo
 - Configuration versioned with the Dockerfile
-- No risk of forgetting to commit the config
+
+**Watch out for one line:** the file asks for `enableCORS = false` together with `enableXsrfProtection = true`. Streamlit doesn't accept that pair and turns CORS protection back on. For this app that's fine, so you can delete the line.
 
 **2. Streamlit Health Check**
 
@@ -2091,9 +1885,11 @@ The theme defines button colors, backgrounds, etc. This gives visual consistency
 #### How Streamlit Connects to the API
 
 ```python
-# streamlit_app/app.py
+# streamlit_app/app.py (simplified)
 
 import os
+from typing import Any, Dict, Optional
+
 import requests
 import streamlit as st
 
@@ -2101,7 +1897,7 @@ import streamlit as st
 API_URL = os.getenv("API_URL", "http://localhost:8080")
 API_PREDICT_ENDPOINT = f"{API_URL}/api/v1/predict"
 
-def make_prediction(features: Dict[str, Any]) -> Dict[str, Any]:
+def make_prediction(features: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """Call API to get prediction."""
     payload = {"instances": [features]}
 
@@ -2131,13 +1927,13 @@ with st.form("prediction_form"):
         features = {
             "longitude": longitude,
             "latitude": latitude,
-            # ...
+            # ... all nine fields the API requires
         }
 
         result = make_prediction(features)
 
         if result:
-            prediction = result["predictions"][0]["median_house_value"]
+            prediction = result["predictions"][0]["predicted_price"]
             st.success(f"Predicted Price: ${prediction:,.2f}")
 ```
 
@@ -2157,10 +1953,12 @@ API_URL=https://housing-api-xyz.run.app streamlit run app.py
 
 ---
 
-### Docker Compose: Orchestrating the Three Containers
+### Docker Compose: The API and the Frontend Together
+
+The training container isn't here: it runs, finishes and leaves a model. Compose keeps the two services that stay up.
 
 ```yaml
-# docker-compose.yaml
+# docker-compose.yaml (shortened)
 services:
   api:
     build:
@@ -2232,7 +2030,7 @@ volumes:
 
 The API mounts `models/` in **read-only mode (`:ro`)**. The container can read the model but not modify it.
 
-**Why:** Security. If the container is compromised, an attacker can't overwrite the model with a malicious one.
+**Why:** Security. If the container is compromised, an attacker can't overwrite that file from inside it. It matters more than usual here because the model is a pickle, and loading a pickle runs code.
 
 **3. Dependency Order**
 
@@ -2241,23 +2039,35 @@ depends_on:
   - api
 ```
 
-Docker Compose starts the API before Streamlit. This prevents Streamlit from failing when trying to connect to an API that's not yet running.
+Docker Compose starts the API container before Streamlit's.
 
-**Limitation:** `depends_on` only waits for the container to **start**, not for the API to be **ready** (healthcheck pass). For that, you need an init container or retry logic in Streamlit.
+**Limitation:** Written like this, `depends_on` only waits for the container to **start**, not for the API to be **ready**. Since the API already has a healthcheck, you can ask for it:
 
+```yaml
+depends_on:
+  api:
+    condition: service_healthy
+```
 
-![](/mlops/img/app1.png)
-![](/mlops/img/app2.png)
+This is the frontend, before and after asking for a prediction:
+
+![Streamlit form with the fields of a block: median age 18, 880 rooms, a map of California with the location and the Predict House Price button](/mlops/img/app1.png)
+
+![Result in Streamlit: a predicted value of $337,393.51, a radar chart that compares the block with typical values, and the table with the inputs that were sent](/mlops/img/app2.png)
+
+*The inputs in this capture aren't the ones in the `curl` example of section 10.5, so the price is different.*
+
 ---
 
 ### Complete Execution Commands
 
 ```bash
-# 1. Build all images
+# 1. Build the API and Streamlit images
 docker-compose build
 
-# 2. Train the model (pipeline container)
-docker run --env-file .env -v $(pwd)/models:/app/models housing-pipeline:latest
+# 2. Train the model (its image isn't in Compose)
+docker build -t housing-pipeline:latest .
+docker run --env-file .env -v "$(pwd)/models:/app/models" housing-pipeline:latest
 
 # 3. Start API + Streamlit
 docker-compose up -d
@@ -2283,13 +2093,13 @@ docker-compose down
 - Manual setup in every environment (dev, staging, prod)
 
 **With this architecture:**
-- **Reproducibility:** Same container runs on laptop, CI/CD, and production
+- **Reproducibility:** The same image runs on your laptop, in CI and in production. If you rebuild it, pin the versions and the base image, or you'll get a different one
 - **Isolation:** API doesn't interfere with Streamlit, pipeline doesn't interfere with API
-- **Deployment:** `docker push` → `gcloud run deploy` in <5 minutes
-- **Rollback:** `docker pull previous-image` → restart
-- **Observability:** Automatic health checks, centralized logs
+- **Deployment:** `docker push` → `gcloud run deploy`
+- **Rollback:** Deploy the previous image tag. For the model, move the alias
+- **Observability:** A health endpoint and logs in one place
 
-**The real value:** A data scientist without DevOps experience can deploy to production without knowing how to configure nginx, systemd, or virtual environments. Docker abstracts all that complexity.
+**The real value:** You don't have to configure virtual environments, systemd or nginx on each server. Docker doesn't remove the rest of the work: secrets, permissions, networks and monitoring are still yours.
 
 ---
 
@@ -2298,9 +2108,9 @@ docker-compose down
 
 ### Why This Section Matters
 
-You've seen training pipelines, hyperparameter sweeps, and model registry. But **90% of the time, your model isn't training—it's serving predictions in production.**
+You've seen training pipelines, hyperparameter sweeps, and model registry. But **a model spends most of its life serving predictions, not training.**
 
-A poorly designed API is the bottleneck between an excellent model and a useful product. This section breaks down how this project builds a production-ready API, not a tutorial prototype.
+A poorly designed API is the bottleneck between an excellent model and a useful product. This section breaks down how this project builds its API, and points out what's still missing.
 
 ---
 
@@ -2314,7 +2124,7 @@ api/
 │   │   ├── config.py              # Pydantic Settings (env vars)
 │   │   ├── model_loader.py        # Multi-source model loading
 │   │   ├── wandb_logger.py        # Prediction logging
-│   │   └── preprocessor.py        # Feature engineering
+│   │   └── preprocessor.py        # Raw features → model columns
 │   ├── routers/
 │   │   └── predict.py             # Prediction endpoints
 │   └── models/
@@ -2344,19 +2154,19 @@ api/
 # BAD: Load model on every request
 @app.post("/predict")
 def predict(features):
-    model = pickle.load(open("model.pkl", "rb"))  # 5 seconds every request
+    model = pickle.load(open("model.pkl", "rb"))  # Every single request
     return model.predict(features)
 ```
 
 **Problems:**
-- First request takes 5 seconds (load model)
-- Every subsequent request also (no caching)
-- If 10 concurrent requests → 10 model loads (50 seconds total)
+- The first request waits for the model to load
+- So does every other one (no caching)
+- 10 concurrent requests → 10 copies of the model in memory
 
 #### The Solution: asynccontextmanager
 
 ```python
-# api/app/main.py
+# api/app/main.py (simplified)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -2367,26 +2177,27 @@ async def lifespan(app: FastAPI):
     logger.info("Starting up API...")
 
     # STARTUP: Load model ONCE
-    wandb_logger = WandBLogger(
-        project=settings.WANDB_PROJECT,
-        enabled=True
-    )
+    wandb_logger = WandBLogger(project=settings.WANDB_PROJECT, enabled=True)
+    predict.set_wandb_logger(wandb_logger)
 
     model_loader = ModelLoader(
         local_model_path=settings.LOCAL_MODEL_PATH,
-        gcs_bucket=settings.GCS_BUCKET,
-        gcs_model_path=settings.GCS_MODEL_PATH,
-        mlflow_model_name=settings.MLFLOW_MODEL_NAME,
+        gcs_bucket=settings.GCS_BUCKET or None,
+        gcs_model_path=settings.GCS_MODEL_PATH if settings.GCS_BUCKET else None,
+        mlflow_model_name=settings.MLFLOW_MODEL_NAME or None,
         mlflow_model_stage=settings.MLFLOW_MODEL_STAGE,
-        mlflow_tracking_uri=settings.MLFLOW_TRACKING_URI
+        mlflow_tracking_uri=settings.MLFLOW_TRACKING_URI or None,
     )
 
     try:
         logger.info("Loading model...")
-        model_loader.load_model()  # Takes 5 seconds, but ONLY once
+        model_loader.load_model()
         logger.info(f"Model loaded: {model_loader.model_version}")
 
-        # Save in app state (available to all endpoints)
+        # Hand the loader to the router: without this line, /predict returns 500
+        predict.set_model_loader(model_loader)
+
+        # And keep it in the app state, where /health looks for it
         app.state.model_loader = model_loader
         app.state.wandb_logger = wandb_logger
 
@@ -2403,33 +2214,30 @@ async def lifespan(app: FastAPI):
 
 # Use lifespan in FastAPI
 app = FastAPI(
-    title="Housing Price Prediction API",
-    version="1.0.0",
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
     lifespan=lifespan  # CRITICAL
 )
+
+app.include_router(predict.router)
 ```
 
 **What it does:**
 
 1. **Startup (before `yield`):**
-   - Load model into memory (5 seconds, **only once**)
-   - Initialize W&B logger
-   - Save both in `app.state` (singleton pattern)
+   - Loads the model into memory, **only once**
+   - Initializes the W&B logger
+   - Passes both to the router and saves them in `app.state`
 
-2. **Running (after `yield`):**
-   - All requests use the cached model in `app.state.model_loader`
-   - Latency per request: <50ms (only inference, no I/O)
+2. **Running (while it's stopped at `yield`):**
+   - All requests use the model that's already in memory
 
-3. **Shutdown (after context manager):**
-   - Close W&B run (flush pending logs)
-   - Free resources
+3. **Shutdown (after `yield`):**
+   - Closes the W&B run, which sends whatever is pending
 
-**Result:**
-- First request: <50ms (model already loaded)
-- Subsequent requests: <50ms
-- 10 concurrent requests: <100ms average (parallelizable)
+**Trade-off:** The API takes longer to start, and a new model doesn't come in until you restart it. In exchange, no request pays for loading the model.
 
-**Trade-off:** 5-10 second startup time. Acceptable for production—better than 5 seconds per request.
+**How fast is it?** The repo doesn't include a load test, so there's no number to quote. Measure yours with your model and your machine: the size of the forest and the CPU change it a lot.
 
 ---
 
@@ -2440,7 +2248,7 @@ app = FastAPI(
 ```python
 # api/app/core/config.py
 
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Housing Price Prediction API"
@@ -2463,17 +2271,19 @@ class Settings(BaseSettings):
     WANDB_API_KEY: str = ""
     WANDB_PROJECT: str = "housing-mlops-api"
 
-    class Config:
-        env_file = ".env"  # Read from .env automatically
-        case_sensitive = True  # MLFLOW_MODEL_NAME != mlflow_model_name
+    model_config = SettingsConfigDict(
+        env_file=".env",      # Read from .env automatically
+        case_sensitive=True,  # MLFLOW_MODEL_NAME != mlflow_model_name
+        extra="ignore",       # Other variables in .env don't break it
+    )
 ```
 
 **Why Pydantic Settings:**
 
 1. **Type Safety**: `settings.VERSION` is `str`, not `Optional[Any]`
-2. **Validation**: If `MLFLOW_MODEL_STAGE` is not a string, fails at startup (not on first request)
-3. **Auto .env loading**: You don't need `python-dotenv` manually
-4. **Default values**: `LOCAL_MODEL_PATH` has a default, `MLFLOW_MODEL_NAME` doesn't
+2. **Validation**: Values are converted and checked at startup, not on the first request. If you add `PORT: int` and someone writes `PORT=abc`, the API doesn't start
+3. **Auto .env loading**: You don't have to call `load_dotenv()`
+4. **Default values**: `LOCAL_MODEL_PATH` has one, and an empty `MLFLOW_MODEL_NAME` means "skip MLflow"
 
 **Usage in code:**
 
@@ -2494,9 +2304,9 @@ Try to load from:
    ↓ If fails
 2. GCS (if GCS_BUCKET is configured)
    ↓ If fails
-3. Local filesystem (always available as last resort)
+3. Local filesystem (last resort)
    ↓ If fails
-4. API starts but `/predict` returns 500
+4. API starts but `/predict` returns 500 and `/health` says "degraded"
 ```
 
 **Configuration by environment:**
@@ -2506,12 +2316,12 @@ Try to load from:
 MLFLOW_MODEL_NAME=housing_price_model
 MLFLOW_MODEL_STAGE=Production
 MLFLOW_TRACKING_URI=https://mlflow.company.com
-# GCS and Local stay empty → not used
+# GCS_BUCKET stays empty → GCS is skipped
 
 # Staging (.env.staging)
 MLFLOW_MODEL_NAME=housing_price_model
 MLFLOW_MODEL_STAGE=Staging
-# Same setup, different stage
+# Same setup, different alias
 
 # Local development (.env.local)
 LOCAL_MODEL_PATH=models/trained/housing_price_model.pkl
@@ -2520,6 +2330,8 @@ LOCAL_MODEL_PATH=models/trained/housing_price_model.pkl
 
 **Value:** One codebase, multiple environments. No `if ENVIRONMENT == "production"` in the code.
 
+**Careful with a silent fallback:** `LOCAL_MODEL_PATH` always has a value. If MLflow fails in production and the image has an old pickle at that path, the API serves it with only a warning in the logs. Check `model_version` in the response, or `/api/v1/model/info`, after every deployment.
+
 ---
 
 ### 3. Model Loader: Multi-Source with Intelligent Fallback
@@ -2527,7 +2339,7 @@ LOCAL_MODEL_PATH=models/trained/housing_price_model.pkl
 #### The Loader Architecture
 
 ```python
-# api/app/core/model_loader.py
+# api/app/core/model_loader.py (simplified)
 
 class ModelLoader:
     """Handles loading ML models from various sources."""
@@ -2551,8 +2363,24 @@ class ModelLoader:
         self._model_version: str = "unknown"
         self._preprocessor = HousingPreprocessor()
 
+    def load_from_mlflow(self, name: str, stage: str, tracking_uri: Optional[str]) -> Any:
+        """Resolve the alias and load the model."""
+        if tracking_uri:
+            mlflow.set_tracking_uri(tracking_uri)
+
+        alias = stage.strip().lower()  # "Production" → "production"
+        model_uri = f"models:/{name}@{alias}"
+        model = mlflow.sklearn.load_model(model_uri)
+        self._model_version = model_uri
+        return model
+
+    # load_from_gcs and load_from_local download or open the pickle,
+    # and use the file name as the version
+
     def load_model(self) -> Any:
         """Load model with cascade fallback strategy."""
+        if self._model is not None:
+            return self._model  # Already loaded: it doesn't check the registry again
 
         # Priority 1: MLflow Registry
         if self.mlflow_model_name:
@@ -2593,13 +2421,19 @@ class ModelLoader:
         if not self.is_loaded:
             raise RuntimeError("Model not loaded")
 
-        # Apply same preprocessing as the training pipeline
+        # One-hot encoding, cluster label and column order.
+        # It does NOT scale the features as training does
         processed_features = self._preprocessor.transform(features)
 
         # Predict
         predictions = self._model.predict(processed_features)
 
         return predictions
+
+    @property
+    def model_version(self) -> str:
+        """Where the loaded model came from."""
+        return self._model_version
 
     @property
     def is_loaded(self) -> bool:
@@ -2613,14 +2447,14 @@ class ModelLoader:
 
 ```python
 # MLflow load
-model = mlflow.sklearn.load_model("models:/housing_price_model/Production")
+model = mlflow.sklearn.load_model("models:/housing_price_model@production")
 ```
 
 **Advantages over GCS/Local:**
 - **Model URI abstracts storage**: The model can be in S3, GCS, HDFS—MLflow resolves it
-- **Stage resolution**: `Production` automatically resolves to the correct version (v1, v2, etc.)
-- **Metadata included**: MLflow also loads `conda.yaml`, `requirements.txt`, feature metadata
-- **Trivial rollback**: Change stage in MLflow UI, API automatically reloads on next restart
+- **Alias resolution**: `production` resolves to whichever version you pointed it at
+- **Metadata included**: Next to the model, MLflow stores its `requirements.txt`, and the version has its metrics and tags
+- **Simple rollback**: Move the alias, restart the API
 
 **2. GCS As Fallback (Not Primary)**
 
@@ -2635,9 +2469,9 @@ model = pickle.loads(model_bytes)
 ```
 
 **Why not primary:**
-- **No versioning:** `models/trained/housing_price_model.pkl` is always the "latest"—you can't load v1 vs v2 without changing the path
-- **No metadata:** You only get the pickle, you don't know what hyperparameters/features it expects
-- **No stages:** No concept of Staging vs Production
+- **No model versions:** `models/trained/housing_price_model.pkl` is always the "latest"—you can't load v1 vs v2 without changing the path
+- **No metadata:** You only get the pickle, without its metrics or where it came from
+- **No aliases:** Nothing says which file is staging and which is production
 
 **When to use GCS as primary:**
 - MLflow is unavailable (outage)
@@ -2655,11 +2489,12 @@ with open("models/trained/housing_price_model.pkl", "rb") as f:
 **Only for:**
 - Local development (don't want to depend on GCS/MLflow)
 - Debugging (broken model in GCS, test with local copy)
-- CI/CD tests (GitHub Actions doesn't have access to GCS)
+- CI/CD (the Docker smoke test mounts the model it has just trained)
+- Docker Compose, which in this repo uses it as its main source
 
-**Never for real production**—if GCS and MLflow are down, you have bigger problems than the model.
+**In production it's better not to depend on it**: nothing tells you which version that file is.
 
-**4. Embedded Preprocessing Pipeline**
+**4. Preprocessing Inside the API**
 
 ```python
 self._preprocessor = HousingPreprocessor()
@@ -2670,7 +2505,23 @@ def predict(self, features: pd.DataFrame) -> np.ndarray:
     return predictions
 ```
 
-**Why critical:** The model expects processed features (one-hot encoding of `ocean_proximity`, cluster feature engineering). If the client sends raw features, the model fails.
+**Why critical:** The model expects 14 columns in a fixed order. The client sends 9. `HousingPreprocessor` does three things to get from one to the other:
+
+1. **One-hot encoding** of `ocean_proximity`: 5 columns
+2. **`cluster_label`:** a KMeans with 10 clusters, fitted at startup on 1,000 **synthetic** points spread over California
+3. **Column order:** the same one as in training
+
+**What it doesn't do is the important part.** Training passes the 8 numeric columns through a `StandardScaler`, and the API sends them **unscaled**. The model learned to split on values like 0.5 or -1.2 and receives 880 rooms. It doesn't fail: it answers with a price, and the price is wrong.
+
+Measured on the 4,128 rows of the test set:
+
+| What the model receives | MAPE |
+|---|---|
+| Features exactly as in training | 20.40% |
+| Scaled, but with the API's synthetic cluster | 20.44% |
+| What the API sends today (unscaled) | 107.01% |
+
+The synthetic cluster barely matters. The missing scaler makes the API unusable for real decisions. It's called **training-serving skew**, and [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) explains where it comes from and how to fix it: save the fitted preprocessing together with the model.
 
 **Implementation options:**
 
@@ -2699,12 +2550,12 @@ predictions = model.predict(processed)
 
 | Approach | Advantage | Disadvantage |
 |----------|---------|------------|
-| **Preprocessing in API** | Client doesn't need to know preprocessing | More complex API, +5ms latency |
-| **Preprocessing in client** | Simple API, low latency | Client must replicate exact preprocessing |
+| **Preprocessing in API** | Client doesn't need to know preprocessing | The API must repeat training's steps exactly |
+| **Preprocessing in client** | Simple API | Every client must repeat them exactly |
 
 **For public APIs:** Always preprocessing in the API. Clients shouldn't know internal model details.
 
-**For internal APIs:** Depends. If the client is another service you control, you can do preprocessing there to reduce latency.
+**For internal APIs:** Depends. If the client is another service you control, you can do preprocessing there, but then you have two places where it can drift.
 
 ---
 
@@ -2733,8 +2584,12 @@ def predict(request: dict):
 
 #### The Solution: Pydantic Schemas
 
+This is the file that the repo's `.gitignore` leaves out. If you cloned it, create it with the classes in this section.
+
 ```python
 # api/app/models/schemas.py
+
+from typing import List, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -2788,17 +2643,17 @@ class HousingFeatures(BaseModel):
 
 1. **Type validation:**
    ```json
-   {"longitude": "not a number"}  // Rejected: ValidationError
+   {"longitude": "not a number"}  // Rejected: 422
    ```
 
 2. **Range validation:**
    ```json
-   {"longitude": -200}  // Rejected: must be >= -180
+   {"longitude": -200}  // Rejected: 422, "Input should be greater than or equal to -180"
    ```
 
 3. **Custom validation:**
    ```json
-   {"ocean_proximity": "INVALID"}  // Rejected: must be one of [...]
+   {"ocean_proximity": "INVALID"}  // Rejected: 422, "ocean_proximity must be one of: ..."
    ```
 
 4. **Automatic documentation at `/docs`:**
@@ -2837,21 +2692,17 @@ class PredictionRequest(BaseModel):
 }
 ```
 
-
-![](/mlops/img/api.png)
-
 **Why support batch:**
-- **Reduced latency:** 3 individual requests = 150ms. 1 batch of 3 = 60ms.
-- **Reduced cost:** Less HTTP overhead (headers, handshake, etc.)
-- **Efficient inference:** The model can vectorize operations
+- **Fewer HTTP calls:** One request with 100 houses instead of 100 requests, each with its headers and its validation
+- **Efficient inference:** The forest predicts the whole table in one call
 
-**Trade-off:** Very large batch size (>1000) can cause timeouts. Implement limit:
+**Trade-off:** A very large batch takes longer, uses more memory and can hit a timeout. The repo doesn't set a limit; it's worth adding one:
 
 ```python
 instances: List[HousingFeatures] = Field(
     ...,
     min_length=1,
-    max_length=100  # Maximum 100 predictions per request
+    max_length=100  # Pick yours by measuring
 )
 ```
 
@@ -2875,16 +2726,31 @@ class PredictionResponse(BaseModel):
         "json_schema_extra": {
             "examples": [{
                 "predictions": [{
-                    "predicted_price": 452600.0,
+                    "predicted_price": 352009.54,
                     "confidence_interval": None
                 }],
-                "model_version": "randomforest_v1"
+                "model_version": "housing_price_model"
             }]
         }
     }
+
+
+class ErrorResponse(BaseModel):
+    """Body of the 400 and 500 errors."""
+    error: str
+    detail: Optional[str] = None
+
+
+class HealthResponse(BaseModel):
+    """What /health returns."""
+    status: str
+    model_loaded: bool
+    version: str
 ```
 
-**`model_version` in response:** Crucial for debugging. If a client reports incorrect predictions, the `model_version` tells you which model was used (v1, v2, Production, etc.).
+`confidence_interval` is always `null`: the API doesn't calculate one. The field is there for when it does.
+
+**`model_version` in response:** Crucial for debugging, but look at what it contains. If the model came from a file, it's the file name (`housing_price_model`). If it came from MLflow, it's the address with the alias (`models:/housing_price_model@production`). **Neither tells you the version number**, and the alias moves. If you need to know which one answered, resolve the alias when you load the model and return the number.
 
 ---
 
@@ -2904,9 +2770,13 @@ model_loader: ModelLoader = None
 wandb_logger: WandBLogger = None
 
 def set_model_loader(loader: ModelLoader) -> None:
-    """Dependency injection pattern."""
+    """Called from the lifespan, once the model is loaded."""
     global model_loader
     model_loader = loader
+
+def set_wandb_logger(logger_instance: WandBLogger) -> None:
+    global wandb_logger
+    wandb_logger = logger_instance
 ```
 
 **Why `prefix="/api/v1"`:**
@@ -2919,7 +2789,7 @@ def set_model_loader(loader: ModelLoader) -> None:
 You can run both versions simultaneously during migration:
 - Legacy clients use `/api/v1/`
 - New clients use `/api/v2/`
-- Deprecate v1 after 6 months
+- Retire v1 when nobody uses it
 
 **Without versioning:** Breaking change → all clients break at the same time.
 
@@ -2937,7 +2807,7 @@ You can run both versions simultaneously during migration:
     summary="Predict housing prices",
     description="Make predictions for housing prices based on input features"
 )
-async def predict(request: PredictionRequest) -> PredictionResponse:
+def predict(request: PredictionRequest) -> PredictionResponse:
     """
     Predict housing prices for given features.
     """
@@ -2967,7 +2837,7 @@ async def predict(request: PredictionRequest) -> PredictionResponse:
             for pred in predictions
         ]
 
-        # 6. Log to W&B (async, non-blocking)
+        # 6. Log to W&B
         if wandb_logger:
             wandb_logger.log_prediction(
                 features=features_list,
@@ -2982,7 +2852,7 @@ async def predict(request: PredictionRequest) -> PredictionResponse:
         )
 
     except ValueError as e:
-        # Validation error (e.g., feature out of expected range)
+        # The preprocessing couldn't handle the data
         if wandb_logger:
             wandb_logger.log_error("validation_error", str(e), features_list)
         raise HTTPException(
@@ -3000,26 +2870,21 @@ async def predict(request: PredictionRequest) -> PredictionResponse:
         )
 ```
 
+**Why `def` and not `async def`:** The repo declares it with `async def`, and it's worth changing. `model.predict()` keeps the CPU busy and has no `await`, so inside an `async def` it blocks the event loop: while one prediction runs, the API answers nobody else, not even `/health`. With a normal `def`, FastAPI runs it in a separate thread.
+
 **Error handling decisions:**
 
-```python
-try:
-    # Inference
-except ValueError:
-    # Client sent invalid data → 400 Bad Request
-    # Log to W&B for analysis
-    return 400
-except Exception:
-    # Unexpected error (bug in code/model) → 500 Internal Server Error
-    # Log to W&B for alerting
-    return 500
-```
+| Code | Who returns it | When |
+|---|---|---|
+| **422** | FastAPI, before entering the function | The body doesn't match the schema: a missing field, a type or range error, an invalid `ocean_proximity` |
+| **400** | Our `except ValueError` | The data passed the schema but the preprocessing rejected it |
+| **500** | Our `except Exception`, or no model loaded | Something broke on our side |
 
-**Why distinguish 400 vs 500:**
-- **400:** Client's fault. No automatic retries.
-- **500:** Server's fault. Client can retry.
+**Why distinguish them:**
+- **400 and 422:** Client's fault. Sending the same thing again won't help.
+- **500:** Server's fault. The client can retry.
 
-**Error logging to W&B:** Allows detecting patterns. If you see 1000 `validation_error` for `ocean_proximity="INVALID"`, add a clearer error message.
+**What gets logged in W&B:** The 400 and the 500 raised by the prediction. The 422 **never reaches our code**, so if a client sends `ocean_proximity="INVALID"` a thousand times, W&B doesn't know. To count those, add a handler for `RequestValidationError` or look at the access logs.
 
 ---
 
@@ -3037,26 +2902,22 @@ except Exception:
 W&B logs tell you:
 - **What features** were used
 - **What prediction** was made
-- **Distribution of predictions** (are they all in $200k-$500k? are there outliers?)
-- **Average latency** per request
-- **Error rate** (how many requests fail?)
+- **Distribution of predictions** (are they all in the same range? are there outliers?)
+- **Response time** of each request
+- **Errors** inside the prediction
 
-**Real use case:** Stakeholder reports "predictions are too high lately". You open W&B dashboard:
+**Example:** A stakeholder reports "predictions are too high lately". You open W&B and see that `prediction/mean` went up, and so did the `median_income` that clients are sending.
 
-```
-prediction/mean: $450k (before: $380k)
-features/median_income: 9.2 (before: 7.5)
-```
-
-**Conclusion:** No bug—clients are simply querying houses in more expensive areas (`median_income` higher). Without W&B, you'd be debugging code for hours.
+**Possible conclusion:** The model didn't change; the questions did. Clients are asking about more expensive areas. Without the inputs next to the predictions, you'd start by looking for a bug in the code.
 
 #### The Implementation
 
 ```python
-# api/app/core/wandb_logger.py
+# api/app/core/wandb_logger.py (simplified)
 
 class WandBLogger:
     def __init__(self, project: str = "housing-mlops-api", enabled: bool = True):
+        self.project = project
         self.enabled = enabled and bool(os.getenv("WANDB_API_KEY"))
 
         if self.enabled:
@@ -3091,7 +2952,7 @@ class WandBLogger:
             "timestamp": datetime.now().isoformat()
         })
 
-        # Feature distributions (sample first 100)
+        # Detail per house, only in requests of up to 100
         if len(features) <= 100:
             for i, (feat, pred) in enumerate(zip(features, predictions)):
                 wandb.log({
@@ -3100,38 +2961,28 @@ class WandBLogger:
                 })
 ```
 
-**Why `job_type="api-inference"`:**
+**Why `job_type="api-inference"`:** In W&B you can filter by job type, so production predictions don't get mixed with training runs. The registration step, for example, uses `registration`.
 
-In W&B dashboard, you can filter by job type:
-- `training`: Training pipeline runs
-- `sweep`: Hyperparameter sweep runs
-- `api-inference`: Production predictions
+**Why `reinit=True`:** It allows starting another W&B run in the same process, for example when the tests start the application several times.
 
-**Why `reinit=True`:** A uvicorn process can live for days. `reinit=True` allows creating multiple W&B runs within the same process (one per startup/restart).
+**What happens with large requests:** With more than 100 houses, it logs only the aggregates: count, mean, minimum and maximum. **It isn't a sample of the first 100**: the detail isn't saved at all. If you want a sample, loop over `features[:100]` and remove the `if`.
 
-**Why sample first 100:** Logging 10,000 individual features per request would be too much overhead. Sampling 100 gives a representative distribution without killing performance.
+**Does it slow down the response?** `wandb.log()` writes to a local file and a separate process uploads it, so it doesn't wait for the network. It isn't free either: a request with 100 houses makes 101 calls.
 
-#### W&B Dashboard in Production
+**Before you log user data:** here they're features of a block. If your model receives personal data, decide what you send to a third party before you turn this on.
 
-```
-# Metrics to monitor:
+#### What to Watch in the Dashboard
 
-prediction/count: Requests per minute (RPM)
-  - Expected: 100-500 RPM
-  - Alert: <10 RPM (is it down?) or >2000 RPM (DDoS?)
+| Metric | What it is | What to look for |
+|---|---|---|
+| `prediction/count` | Houses in each request (not requests per minute) | A change in how clients use the API |
+| `prediction/mean` | Average price in the request | A jump with no change in the inputs |
+| `performance/response_time_ms` | Preprocessing and prediction time | A slow rise, or peaks with large batches |
+| `error/type` | Errors inside the prediction | Any repetition |
 
-prediction/mean: Average predicted price
-  - Expected: $300k-$450k (depending on market)
-  - Alert: >$1M (broken model) or <$50k (data drift)
+There are no alert thresholds here because this API has no real traffic to take them from. Leave it running for a few days, look at what's normal for you and set them from there. For requests per minute and the total latency, use the metrics of Cloud Run or your load balancer.
 
-performance/response_time_ms: Latency
-  - Expected: 30-60ms
-  - Alert: >200ms (slow model or CPU throttling)
-
-error/count: Errors per minute
-  - Expected: 0-5 errors/min
-  - Alert: >50 errors/min (investigate immediately)
-```
+And remember the skew: with the scaler missing, this dashboard would show steady, plausible prices that are wrong. **Logging predictions doesn't tell you whether they're right.** For that you need to compare them with real prices.
 
 ---
 
@@ -3143,37 +2994,28 @@ error/count: Errors per minute
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",     # Local frontend (React/Streamlit)
+        "http://localhost:3000",     # Local frontend
         "http://localhost:8080",
-        "https://app.company.com",   # Production frontend
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:8080",
     ],
-    allow_credentials=False,  # No cookies (API is stateless)
+    allow_credentials=False,  # No cookies
     allow_methods=["GET", "POST"],  # Only necessary methods
     allow_headers=["Content-Type", "Authorization"],
     max_age=3600,  # Cache preflight requests for 1 hour
 )
 ```
 
-**Why restricted origins:**
+**What CORS does:** It tells the **browser** which other websites can read this API's responses from their JavaScript. If you have a web frontend, add its domain to the list and leave the others out.
 
-**Anti-pattern (permissive):**
-```python
-allow_origins=["*"]  # BAD: Any site can call your API
-```
+**What CORS doesn't do:** Protect the API. `curl`, a script or another server ignore it completely. It doesn't stop someone from using up your quota, sending junk or attempting a denial of service. Our Streamlit doesn't need it either, because it calls the API from the server, not from the browser.
 
-**Problem:** A malicious site `evil.com` can make requests to your API from the user's browser, potentially:
-- Consuming your GCP quota (if no auth)
-- Making spam predictions
-- DoS attack
+**What does protect it, and this project doesn't have yet:**
+- **Authentication:** IAM on Cloud Run, or an API key
+- **Rate limiting:** in a gateway or a load balancer
+- **Limits:** a maximum batch size and a maximum number of instances
 
-**Correct pattern (restrictive):**
-```python
-allow_origins=["https://app.company.com"]  # Only your frontend
-```
-
-**For local development:** Add `http://localhost:3000` temporarily, remove in production.
-
-**Why `allow_credentials=False`:** This API is stateless—doesn't use cookies or sessions. `allow_credentials=True` would be unnecessary and an additional attack surface.
+**Why `allow_credentials=False`:** This API doesn't use cookies or sessions, so there's no reason to let the browser send them.
 
 ---
 
@@ -3198,75 +3040,77 @@ curl -X POST http://localhost:8080/api/v1/predict \
   }'
 ```
 
-**The internal journey (< 50ms):**
+**The internal journey:**
 
 ```
-1. FastAPI receives request (1ms)
-   ├─ CORS middleware validates origin
+1. FastAPI receives the request
    └─ Router match: POST /api/v1/predict
 
-2. Pydantic validation (2ms)
+2. Pydantic validation (a failure here returns 422)
    ├─ Parse JSON → PredictionRequest object
-   ├─ Validate types (longitude: float ✓)
-   ├─ Validate ranges (longitude: -122.23, within [-180, 180] ✓)
+   ├─ Validate types and ranges (longitude: -122.23, within [-180, 180] ✓)
    └─ Custom validator (ocean_proximity: "NEAR BAY" → valid ✓)
 
-3. Endpoint handler: predict() (40ms)
-   ├─ Check model_loader.is_loaded (0.1ms)
-   ├─ Convert Pydantic → DataFrame (1ms)
-   ├─ Preprocessing (5ms)
+3. Endpoint handler: predict()
+   ├─ Check model_loader.is_loaded
+   ├─ Convert Pydantic → DataFrame
+   ├─ Preprocessing
    │   ├─ One-hot encode ocean_proximity
-   │   ├─ Compute cluster similarity features
-   │   └─ Scale numerical features
-   ├─ Model inference (30ms)
-   │   └─ RandomForest.predict(processed_features)
-   ├─ Format response (1ms)
-   └─ Log to W&B (async, <1ms non-blocking)
+   │   ├─ Assign cluster_label with the synthetic KMeans
+   │   └─ Put the columns in the training order (no scaling)
+   ├─ RandomForest.predict(processed_features)
+   ├─ Format the response
+   └─ Log to W&B
 
-4. FastAPI serializes response (2ms)
+4. FastAPI serializes the response
    └─ PredictionResponse → JSON
-
-5. HTTP response sent (1ms)
-
-Total: ~50ms
 ```
 
-**Response:**
+**Response** (with the model loaded from a local file):
 ```json
 {
-  "predictions": [{
-    "predicted_price": 452600.0,
-    "confidence_interval": null
-  }],
-  "model_version": "models:/housing_price_model/Production"
+  "predictions": [
+    {
+      "predicted_price": 352009.5380420117,
+      "confidence_interval": null
+    }
+  ],
+  "model_version": "housing_price_model"
 }
 ```
+
+![Swagger UI after running a prediction: the request body, the equivalent curl command and a 200 response with predicted_price 352009.5380420117, confidence_interval null and model_version housing_price_model](/mlops/img/api.png)
+
+*The same endpoint from `/docs`. This capture sends 80 rooms instead of 880, and the price comes out identical.*
+
+**Don't trust that price.** It's the real response of the API, and it's skewed by the missing scaler. With the features scaled as in training, the same model gives **405,361.77 dollars** for this block, and the value in the dataset is **452,600**. That's why 80 rooms and 880 rooms can give the same answer: without scaling, both are far beyond every threshold the model learned.
+
+A 200 code, valid JSON and a believable number. That's what makes this kind of error dangerous, and [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) is about how to catch it.
 
 ---
 
 ### 9. What This Architecture Achieves
 
 **Without this architecture (naive API):**
-- Load model on every request (5 seconds/request)
+- Load model on every request
 - Manual validation prone to errors
 - No observability (debugging is guessing)
 - No API versioning (breaking changes break clients)
-- Open CORS (vulnerability)
 
 **With this architecture:**
-- **Latency:** <50ms per prediction (cached model)
-- **Reliability:** Pydantic guarantees valid requests before reaching the model
-- **Observability:** W&B dashboard shows prediction distribution, latency, errors
+- **Startup:** The model loads once, and requests find it in memory
+- **Validation:** Pydantic rejects malformed requests before they reach the model
+- **Observability:** W&B keeps the inputs, the predictions and the errors
 - **Maintainability:** Separation of concerns (core/routers/models)
-- **Security:** Restrictive CORS, robust error handling
 - **Versioning:** `/api/v1/` allows evolving the API without breaking clients
 
-**The real value:** This API can scale from 10 requests/min to 10,000 requests/min without code changes—just add more containers with a load balancer. The architecture is already ready.
+**What's missing before real production:**
+- Apply training's scaler, which is the first thing to fix
+- Authentication and rate limiting
+- A load test, to know how much each instance can take
+- A `/health` that fails when there's no model
 
----
-
-<a name="model-strategies"></a>
-## 11. Model Selection and Parameter Strategies
+**The real value:** Each request is independent, so you can add instances behind a load balancer without changing the code. How many you need is something a load test will tell you, not the architecture.
 
 ---
 

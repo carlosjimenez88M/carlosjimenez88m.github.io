@@ -17,13 +17,15 @@ Lo importante: si los embeddings dicen "ruptura" mientras el LLM dice
 idioma — entonces los embeddings están midiendo discontinuidad léxica
 y no semántica. Esa es la validación dura.
 """
-import os, json
+import hashlib, os, json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, confusion_matrix
 from dotenv import load_dotenv
 from openai import OpenAI
+
+from lyrics_text import load_line_texts
 
 for p in [Path.cwd(), *Path.cwd().parents][:5]:
     if (p / ".env").exists():
@@ -34,6 +36,7 @@ client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 # === datos =============================================================
 lines = pd.read_parquet("outputs/exports/corpus_lines_v2.parquet")
 lines = lines.sort_values(["track_num", "line_num"]).reset_index(drop=True)
+lines["line_text"] = load_line_texts(lines)
 emb_oa = np.load("data/embeddings/openai_lyrics_lines.npy")
 emb_lb = np.load("data/embeddings/labse_lyrics_lines.npy")
 
@@ -103,14 +106,14 @@ def judge_pair(line_a: str, line_b: str) -> dict:
     except Exception as e:
         return {"continuidad": None, "razon": f"[ERROR: {e}]"}
 
-# Con cache
+# Con cache. Las claves son hashes: el archivo se publica en el repo y no debe llevar letras.
 cache_path = Path("data/processed/llm_judge_cache.json")
 cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
 
 print("\nLlamando al LLM judge (cache caliente acelera mucho)...")
 judgments = []
 for i, r in df_pairs.iterrows():
-    key = f"{r['line_a']}|||{r['line_b']}"
+    key = hashlib.sha256(f"{r['line_a']}|||{r['line_b']}".encode()).hexdigest()
     if key in cache:
         judgments.append(cache[key])
         continue

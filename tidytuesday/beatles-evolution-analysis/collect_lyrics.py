@@ -26,6 +26,8 @@ import pandas as pd
 from dotenv import load_dotenv
 from lyricsgenius import Genius
 
+from lyrics_corpus import LOCAL
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 load_dotenv(REPO / ".env")
@@ -34,6 +36,7 @@ RAW = ROOT / "data" / "raw"
 PROC = ROOT / "data" / "processed"
 RAW.mkdir(parents=True, exist_ok=True)
 PROC.mkdir(parents=True, exist_ok=True)
+LOCAL.mkdir(parents=True, exist_ok=True)
 
 ARTIST = "The Beatles"
 
@@ -142,9 +145,12 @@ def main() -> None:
 
     df_lines = pd.DataFrame(corpus_lines)
     df_songs = pd.DataFrame(corpus_songs)
-    for df, name in [(df_lines, "corpus_lines"), (df_songs, "corpus_songs")]:
-        df.to_parquet(PROC / f"{name}.parquet", index=False)
-        df.to_csv(PROC / f"{name}.csv", index=False)
+    # data/processed/ is committed to a public repo; the lyrics stay in data/local/.
+    for df, name, text in [(df_lines, "corpus_lines", "line_text"),
+                           (df_songs, "corpus_songs", "full_text")]:
+        df.to_parquet(LOCAL / f"{name}.parquet", index=False)
+        df.to_csv(LOCAL / f"{name}.csv", index=False)
+        df.drop(columns=text).to_parquet(PROC / f"{name}.parquet", index=False)
 
     print("\n=== SUMMARY ===")
     summary = (df_songs.groupby(["album_order", "album", "year"])

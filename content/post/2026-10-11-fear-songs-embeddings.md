@@ -68,7 +68,7 @@ The percentages give English and Spanish equal weight; in parentheses, the numbe
 
 **The 2010s: the street returns, in the plural.** The story is not a straight line. The collective threat rebounds to 25% (3.5 of 12) with *Alright*, *This Is America*, *Latinoamérica*, and *Stressed Out*. But in the first three the voice no longer flees: it confronts, and it does so in the plural, as "we". Meanwhile, mental health moves to the center of pop with *Demons*, *Chandelier*, and *bury a friend*, which Billie Eilish described as written [from the perspective of the monster under her bed, which is herself](https://www.rollingstone.com/music/music-news/billie-eilish-bury-a-friend-video-new-lp-786599/).
 
-**2020–26: fear as a state of mind.** One's own mind is the most frequent place (35%; 2 of 6.5 songs): *Ansiedad*, *Anti-Hero*. The body and other people's power appear in *Your Power* and *Ay Mamá*. And a passing fear grows, a moment of vertigo inside a love song: *Tengo Un Pensamiento*, *Algo tú*, *Die With a Smile*. It is the decade with the fewest cases (6.5 fear songs), so its percentages are the most fragile.
+**2020–26: fear as a state of mind.** One's own mind is the most frequent place (35% of what has an identified place; 2 of 6.5 songs): *Ansiedad*, *Anti-Hero*. One reading left the place as uncertain; counting it, the figure drops to 32.5%. The body and other people's power appear in *Your Power* and *Ay Mamá*. And a passing fear grows, a moment of vertigo inside a love song: *Tengo Un Pensamiento*, *Algo tú*, *Die With a Smile*. It is the decade with the fewest cases (6.5 fear songs), so its percentages are the most fragile.
 
 Across the full sample, the collective threat falls **12.9 percentage points per decade** (p = 0.01) and the inner threat rises **8.2 points per decade** (p = 0.02). These are weighted slopes with language effects, and the p-value comes from permuting years within each language. They are two of the 18 slopes I tested; after correcting for multiple comparisons they keep q = 0.065 and 0.084 (see "What holds and what does not").
 
@@ -78,9 +78,9 @@ In English, the mind appears in the nineties and accounts for a third of fear so
 
 ## From "you" to "I", and to "we"
 
-Whose fear is it? In the eighties, only 33% of readings (9 of 27) attribute the fear to the singing voice; the rest belongs to a "you" being addressed (30%; 8), as in *Thriller*, or to characters in a story (26%; 7), as in *Cruz de Navajas* or *Hijo de la Luna*. In the 2000s, the voice confesses its own fear in 80% of readings (20 of 25). In the 2010s, 42% of readings (10 of 24) find a "we": fear becomes collective again, but now it is sung by those who suffer it.
+Whose fear is it? I count readings first, without weighting by language. In the eighties, only 33% of readings (9 of 27) attribute the fear to the singing voice; the rest belongs to a "you" being addressed (30%; 8), as in *Thriller*, or to characters in a story (26%; 7), as in *Cruz de Navajas* or *Hijo de la Luna*. In the 2000s, the voice confesses its own fear in 80% of readings (20 of 25). In the 2010s, 42% of readings (10 of 24) find a "we": fear becomes collective again, but now it is sung by those who suffer it.
 
-Counting "I" and "we" together, the fear belongs to the singer in 40% of songs in the eighties (5.5 of 13.5) and in 100% in 2010–19 (12 of 12), a rise of **12.7 points per decade** (p = 0.005; q = 0.065 after correction). It is the strongest trend in the study, and it is not a quirk of this sample. [DeWall and colleagues](https://uknow.uky.edu/research/hit-songs-offer-window-societys-psyche) found more first-person pronouns in Billboard hits between 1980 and 2007, and [Parada-Cabaleiro and colleagues](https://www.nature.com/articles/s41598-024-55742-x), in 353,320 English lyrics, found that songs became more personal, more repetitive, and more negative. Those studies count words. Here we see what the first person does with fear: it confesses it.
+Going back to songs, with equal weight for each language, and counting "I" and "we" together, the fear belongs to the singer in 40% of songs in the eighties (5.5 of 13.5) and in 100% in 2010–19 (12 of 12), a rise of **12.7 points per decade** (p = 0.005; q = 0.065 after correction). It is the strongest trend in the study, and it is not a quirk of this sample. [DeWall and colleagues](https://uknow.uky.edu/research/hit-songs-offer-window-societys-psyche) found more first-person pronouns in Billboard hits between 1980 and 2007, and [Parada-Cabaleiro and colleagues](https://www.nature.com/articles/s41598-024-55742-x), in 353,320 English lyrics, found that songs became more personal, more repetitive, and more negative. Those studies count words. Here we see what the first person does with fear: it confesses it.
 
 ## The subtopics: from war and the street to mental health
 
@@ -167,7 +167,7 @@ Read in sequence, it tells another version of the same move: first the body is p
 
 ## What endures and what changes
 
-**Love** endures as what fear protects, and **the loop** endures: in every decade, at least three in ten of these songs circle their fear without resolving it, because a chorus can also be a way of staying stuck.
+**Love** endures as what fear protects, and **the loop** endures: in every decade, about three in ten of these songs, and almost half in the eighties, circle their fear without resolving it, because a chorus can also be a way of staying stuck.
 
 **The place** of the threat changes: it moved from the street to the home and from the home to the mind. **The person** who fears changes, from the narrated "you" to the "I" who confesses. **The ending** seems to change: songs appear to learn to work through fear as well as suffer it, although that shift is suggestive rather than firm. And **what is protected** changes: from surviving, to being dignified, and now to healing.
 

@@ -10,11 +10,9 @@ series:
 ---
 
 
-> **September 2026 update:** This article is retained as an earlier overview. Its evaluation and judge snippets do not reflect the current GenAI API. For current examples and the prompt lifecycle, read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/).
+> **September 2026 update:** This article is retained as an earlier overview of the ideas, with short snippets. For a complete example and the prompt lifecycle, read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/).
 
-# MLflow for Generative AI Systems
-
-I'll start this post by recalling what Hayen said in her book **Designing Machine Learning Systems (2022): 'Systems are meant to learn'.** This statement reflects a simple fact: today, LLMs and to a lesser extent vision language models are winning in the Data Science world. But how do we measure this learning? RLHF work is always a good indicator that perplexity will improve, but let's return to a key point: LLMs must work as a system, therefore debugging is important, and that's where the necessary tool for every Data Scientist, AI Engineer, ML Engineer, and MLOps Engineer comes in: MLflow.
+I'll start this post by recalling an idea from Chip Huyen's book **Designing Machine Learning Systems (2022)**: the model is only one part of a system, and that system has to keep learning once it is in production. It matters even more today, when LLMs and to a lesser extent vision language models are winning in the Data Science world. But how do we measure this learning? Perplexity tells you how well a model predicts text, not whether its answer is useful, so let's return to a key point: LLMs must work as a system, therefore debugging is important, and that's where the necessary tool for every Data Scientist, AI Engineer, ML Engineer, and MLOps Engineer comes in: MLflow.
 
 ## What problems can MLflow solve at the Generative AI level?
 
@@ -33,14 +31,16 @@ The idea is simple: capture each step of your GenAI application as a hierarchica
 ```python
 import mlflow
 
-# For LangChain or LlamaIndex: one line
+# For LangChain: one line (for LlamaIndex, mlflow.llama_index.autolog())
 mlflow.langchain.autolog()
 
 # For your custom code: a decorator
-@mlflow.trace 
+documents = ["MLflow records traces", "MLflow versions models"]
+
+@mlflow.trace
 def my_retrieval_function(query):
-    # your logic here
-    return results
+    # your logic here; this one just looks for the text
+    return [doc for doc in documents if query.lower() in doc.lower()]
 ```
 
 This gives you:
@@ -61,31 +61,43 @@ There are four approaches, ordered by complexity:
 1. **Predefined scorers** → Standard metrics already configured
     
     ```python
-    from mlflow.metrics.genai import relevance
+    from mlflow.genai.scorers import Correctness, RelevanceToQuery
     ```
     
 2. **Guidelines** → Rules in natural language
     
     ```python
-    guidelines = "The response must be concise and not mention prices"
+    from mlflow.genai.scorers import Guidelines
+
+    no_prices = Guidelines(
+        name="no_prices",
+        guidelines="The response must be concise and not mention prices",
+    )
     ```
     
 3. **make_judge()** → Your own custom evaluator
     
     ```python
-    judge = mlflow.metrics.genai.make_judge(
-        definition="Evaluate if the response directly answers the question"
+    from mlflow.genai.judges import make_judge
+
+    direct_answer = make_judge(
+        name="direct_answer",
+        instructions="Evaluate whether {{ outputs }} directly answers the question in {{ inputs }}.",
+        feedback_value_type=bool,
     )
     ```
     
-4. **Agent-as-a-Judge** → Evaluates the complete process, not just the output
+4. **Agent-as-a-Judge** → Evaluates the complete process, not just the output. The `{{ trace }}` variable gives the judge the whole trace
     
     ```python
-    judge = make_judge(
-        definition="Evaluate if the agent used the correct tool",
-        trace_aware=True
+    right_tool = make_judge(
+        name="right_tool",
+        instructions="Read {{ trace }} and evaluate whether the agent used the correct tool.",
+        feedback_value_type=bool,
     )
     ```
+
+All four call an LLM. By default it is an OpenAI model, so they need an `OPENAI_API_KEY`; the `model` argument lets you choose another provider.
 
 You can also capture human feedback and attach it to traces. This is useful for:
 
@@ -102,9 +114,11 @@ The solution: version the code directly.
 ```python
 mlflow.langchain.log_model(
     lc_model="agent.py",  # Path to file
-    artifact_path="agent"
+    name="agent",
 )
 ```
+
+Inside `agent.py`, a call to `mlflow.models.set_model(agent)` tells MLflow which object is the model.
 
 MLflow packages:
 
@@ -114,13 +128,15 @@ MLflow packages:
 
 When you load the model, you get exactly what you saved.
 
-**Bonus:** Model registry webhooks for automation. When you mark a version as "production", you can automatically trigger your deployment pipeline. I'll talk about MLproject, which is a contract manager, in another post.
+**Bonus:** [Model registry webhooks](https://mlflow.org/docs/latest/ml/webhooks/) for automation. When you assign the alias `production` to a version, the webhook can automatically trigger your deployment pipeline. For MLproject, which is a contract manager, see [Artifact Design and Pipeline in MLOps](/post/artifacts-designs/).
 
 ## How to get started
 
 **Step 1:** Add tracing to your existing application
 
 ```python
+import mlflow
+
 mlflow.langchain.autolog()
 ```
 
@@ -129,12 +145,37 @@ mlflow.langchain.autolog()
 **Step 3:** Set up basic evaluation with predefined scorers
 
 ```python
-result = mlflow.evaluate(
-    model=my_agent,
+import mlflow
+from mlflow.genai.scorers import Correctness, RelevanceToQuery
+
+test_cases = [
+    {
+        "inputs": {"question": "What does MLflow tracing record?"},
+        "expectations": {"expected_response": "Each step of a request, with its inputs and outputs."},
+    }
+]
+
+def my_agent(question):
+    # call your application here
+    return "It records each step of a request, with its inputs and outputs."
+
+result = mlflow.genai.evaluate(
     data=test_cases,
-    metrics=[relevance(), correctness()]
+    predict_fn=my_agent,
+    scorers=[RelevanceToQuery(), Correctness()],
 )
+print(result.metrics)
 ```
+
+With a real judge, this needs an `OPENAI_API_KEY` and each scorer costs a call. To show what it prints without paying for a model, the block was run unchanged with MLflow 3.19.0 against a **simulated judge** that always answers "yes". This is the last line of the output:
+
+```text
+{'correctness/mean': np.float64(1.0), 'relevance_to_query/mean': np.float64(1.0)}
+```
+
+Each value is the fraction of cases that passed. Here the 1.0 comes from the scripted "yes", so it shows the format and says nothing about the quality of the answer.
+
+The keys in `inputs` have to match the arguments of your function.
 
 **Step 4:** When you have a working agent, version it with "Models from Code"
 
@@ -161,7 +202,7 @@ MLflow isn't perfect, but it provides sensible primitives for these common probl
 
 ## Resources
 
-- Tracing documentation: `mlflow.org/docs/latest/tracing`
-- Evaluation guide: `mlflow.org/docs/latest/llm-eval`
-- Examples on GitHub: `mlflow/mlflow-examples`
+- [Tracing documentation](https://mlflow.org/docs/latest/genai/tracing/)
+- [Evaluation guide](https://mlflow.org/docs/latest/genai/eval-monitor/)
+- [Examples on GitHub](https://github.com/mlflow/mlflow/tree/master/examples)
 

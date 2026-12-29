@@ -78,6 +78,15 @@ execution_log.txt
 
 # Full song lyrics: keep locally, never commit
 lyrics_raw.csv
+/tidytuesday/beatles-evolution-analysis/data/local/
+/tidytuesday/beatles-evolution-analysis/data/raw/
+/tidytuesday/beatles-evolution-analysis/data/processed/corpus_*.csv
+/tidytuesday/beatles-evolution-analysis/data/processed/corpus_lines_topics.parquet
+/tidytuesday/aquamosh-analysis/data/raw/lyrics_*.json
+/tidytuesday/aquamosh-analysis/outputs/exports/corpus_lines.parquet
+/tidytuesday/aquamosh-analysis/outputs/exports/corpus_lyrics.parquet
+/tidytuesday/aquamosh-analysis/outputs/exports/llm_judge_pairs.parquet
+/tidytuesday/aquamosh-analysis/outputs/html/tokenstream_*.html
 
 # Private research inputs, provider responses, and local MLflow stores
 .research-cache/
