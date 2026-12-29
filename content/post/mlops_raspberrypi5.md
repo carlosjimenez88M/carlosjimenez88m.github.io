@@ -1,8 +1,8 @@
 ---
-title: "MLops into Raspberry Pi 5"
+title: "MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad"
 date: 2025-02-23
 draft: false
-description: "A robust implementation of facilities for MLOps development"
+description: "A setup guide for using a Raspberry Pi 5 as an MLOps development machine, reached from an iPad."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "vscode"]
 ---

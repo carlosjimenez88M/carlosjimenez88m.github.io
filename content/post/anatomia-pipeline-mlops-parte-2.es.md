@@ -6,7 +6,7 @@ draft: false
 tags: ["mlops", "ci-cd", "docker", "fastapi", "github-actions", "wandb", "mlflow"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Parte 2: CI/CD con GitHub Actions, comparación W&B vs MLflow, containerización completa con Docker, y arquitectura de API con FastAPI en producción."
+description: "Parte 2: CI/CD con GitHub Actions, comparación W&B vs MLflow, containerización con Docker y un servicio con FastAPI, incluido lo que todavía le falta para producción."
 series: ["Anatomía de un Pipeline MLOps"]
 readerGuide:
   summary: "Del pipeline de entrenamiento a un servicio que se puede desplegar. Esta parte cubre automatización, seguimiento de experimentos, containers y una interfaz con FastAPI, y conecta las decisiones de deployment con la reproducibilidad y la operación."
@@ -3115,7 +3115,7 @@ Un código 200, un JSON válido y un número creíble. Eso es lo que hace peligr
 
 ## Navegación
 
-**[← Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)** | **[Parte 3: Producción y Best Practices →](/es/post/anatomia-pipeline-mlops-parte-3/)**
+**[← Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)** | **[Parte 3: Testing, Training/Serving Skew y Preparación para Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)**
 
 En la Parte 3 cubriremos:
 - Estrategias de selección de modelos y parámetros

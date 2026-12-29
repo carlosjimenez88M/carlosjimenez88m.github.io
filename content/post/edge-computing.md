@@ -1,8 +1,8 @@
 ---
 author: Carlos Daniel Jiménez
-title: Edge Computing and Edge Machine Learning
+title: "Edge Computing and Edge ML: Raspberry Pi 5 or Jetson Nano?"
 date: 2024-10-14
-description: A Brief Introduction to AI/Edge Computing
+description: "A brief introduction to edge computing and edge machine learning, and what each board is suited for."
 categories: ["Edge Computing"]
 tags: ["raspberry-pi", "jetson-nano", "edge-ai", "iot"]
 series:

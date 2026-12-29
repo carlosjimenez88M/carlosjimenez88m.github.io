@@ -39,7 +39,7 @@ These studies work with model-produced paraphrases of lyrics. They do not observ
 
 [When Lyrics Change Language: Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) examines the association between language transitions and similarity thresholds. Its revised interpretation distinguishes an automated judge from human validation.
 
-[Attention Windows: Beatles and Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/) now documents an unresolved numerical provenance issue and explains why a similarity statistic cannot simply be interpreted as listener attention.
+[The Threshold Sets the Number](/post/2026-02-10-attention-windows-beatles-floyd/) compares the same two albums under two embedding models and several thresholds, and explains why a similarity statistic cannot simply be interpreted as listener attention.
 
 Both articles have dated entries in the [correction log](/research-notes/).
 

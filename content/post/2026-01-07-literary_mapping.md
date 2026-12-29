@@ -2,7 +2,8 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
-title: "Literary Mapping of Christmas Novels: A Vector Narrative Arc Approach"
+title: "Christmas Novels in Embedding Space: A Map That Tells You Where to Read"
+description: "An exploration of Christmas novels with embeddings, PCA, and t-SNE: the clearest groups come from books and authors, not themes, and the closest match between authors turns out to be editorial advertising."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
 series:

@@ -1,8 +1,8 @@
 ---
-title: "Raspberry Pi de 16 GB, servidores y MLOps"
+title: "La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales"
 date: 2025-03-10
 draft: false
-description: "La Raspberry Pi 5 (16 GB) como servidor"
+description: "Una guía para configurar una Raspberry Pi 5 de 16 GB como servidor casero para MLOps y modelos de lenguaje locales."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 ---

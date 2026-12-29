@@ -1,7 +1,8 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-06-16
-title: "Un solo registro que se difunde poco a poco: la evolución de las letras de los Beatles (1965–1969) leída con modelado de tópicos, una base de datos vectorial y teoría de grafos"
+title: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
+description: "Modelado de tópicos, embeddings y grafos de canciones sobre cuatro álbumes de los Beatles: las letras conservan un rastro débil del álbum al que pertenecen, pero no alcanza para separarlos."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "bertopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
 series:
@@ -332,4 +333,4 @@ La evolución es real. Solo que no está donde las portadas de los álbumes nos 
 
 ---
 
-*Anteriores en la serie: [Ventanas de atención: qué puede decirnos la similitud entre embeddings sobre los Beatles y Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
+*Anteriores en la serie: [El umbral pone el número: similitud entre embeddings en los Beatles y Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
