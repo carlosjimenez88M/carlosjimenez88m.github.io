@@ -75,6 +75,13 @@ if os.path.exists(embeddings_ada002_cache_path):
         df_lyrics_ada = pickle.load(f)
     print(f"✓ Loaded {len(df_lyrics_ada)} embeddings from cache")
 else:
+    if not os.path.exists('data/lyrics_raw.csv'):
+        raise SystemExit(
+            "Missing data/lyrics_raw.csv. Song lyrics are not distributed with this "
+            "repository: supply the file locally in tidytuesday/data/ (columns: album, "
+            "artist, song, line_number, lyric_line, word_count) and run this script "
+            "from tidytuesday/."
+        )
     print("Generating OpenAI ada-002 embeddings...")
     df_lyrics_ada = pd.read_csv('data/lyrics_raw.csv')
 

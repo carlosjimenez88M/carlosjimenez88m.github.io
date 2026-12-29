@@ -69,7 +69,7 @@ If `data/embeddings_cache.pkl` exists from a previous run, subsequent executions
 ### 4. Expected Outputs
 
 **Data Files:**
-- `data/lyrics_raw.csv` - Raw lyrics (492 lines)
+- `data/lyrics_raw.csv` - Raw lyrics (local only: ignored by git, not distributed with this repo)
 - `data/embeddings_cache.pkl` - Cached embeddings (768-dim vectors)
 - `data/attention_windows_results.csv` - Attention window metrics
 - `data/coherence_results.csv` - Rolling coherence scores

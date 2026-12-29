@@ -76,6 +76,9 @@ execution_log.txt
 .LSOverride
 ._*
 
+# Full song lyrics: keep locally, never commit
+lyrics_raw.csv
+
 # Private research inputs, provider responses, and local MLflow stores
 .research-cache/
 mlruns/
