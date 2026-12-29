@@ -1,6 +1,6 @@
 """Generate EN and ES (desktop + mobile) SVG figures for the revised QOTSA essay:
   1. relational-benchmark*.svg   (210-item / 840-comparison benchmark + surface-order bias)
-  2. directional-axis-check*.svg (synthetic reversal-invariance proof + 6 close-reading songs on pre-registered axes)
+  2. directional-axis-check*.svg (synthetic reversal-invariance proof + 6 close-reading songs on axes fixed in advance)
 
 Matches the exact visual language of existing QOTSA SVGs (#fbfaf6 canvas, #24343a ink,
 #52666e muted, #008f83 teal, #5b5bd0 indigo, #c25e22 terracotta).
@@ -228,17 +228,17 @@ def build_directional_svg(d, lang="en", mobile=False):
     if lang == "en":
         title = "A measure that flips sign: synthetic check and six QOTSA songs"
         sub1 = "Left: synthetic pole-to-pole songs played forward vs reversed — drift is identical, while projection onto a fixed axis flips sign."
-        sub2 = "Right: Spearman ρ of stanza order on each song’s pre-registered multi-anchor axis across four local encoders (filled if one-sided p < 0.05)."
+        sub2 = "Right: Spearman ρ of stanza order on each song’s multi-anchor axis, fixed in advance, across four local encoders (filled if one-sided p < 0.05)."
         h_left = "Synthetic check (forward vs reversed)"
-        h_right = "Six QOTSA close-reading songs (pre-registered axes)"
+        h_right = "Six QOTSA close-reading songs (axes fixed in advance)"
         foot1 = "Across all 87 QOTSA songs with ≥ 3 stanzas, reversing stanza order changes drift by 0.000 in all four encoders."
         foot2 = "Only Fortress (CP03) survives BH-FDR (BGE-M3 ρ = +0.833, p = 0.0035, q = 0.042). Persistence controls (CP04–CP06) give 0/12 false positives."
     else:
         title = "Una medida que cambia de signo: prueba sintética y seis canciones de QOTSA"
         sub1 = "Izquierda: canciones sintéticas de un polo a otro al derecho y al revés — la deriva es idéntica; la proyección sobre un eje fijo invierte el signo."
-        sub2 = "Derecha: ρ de Spearman del orden de estrofas sobre el eje prerregistrado de cada canción en cuatro encoders locales (relleno si p < 0,05)."
+        sub2 = "Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, fijado de antemano, en cuatro encoders locales (relleno si p < 0,05)."
         h_left = "Prueba sintética (al derecho vs al revés)"
-        h_right = "Seis canciones de lectura cercana (ejes prerregistrados)"
+        h_right = "Seis canciones de lectura cercana (ejes fijados de antemano)"
         foot1 = "En las 87 canciones de QOTSA con ≥ 3 estrofas, invertir el orden cambia la deriva en 0,000 en los cuatro encoders."
         foot2 = "Solo Fortress (CP03) sobrevive a BH-FDR (BGE-M3 ρ = +0,833, p = 0,0035, q = 0,042). Los controles de persistencia (CP04–CP06) dan 0/12 falsos positivos."
 
@@ -331,7 +331,7 @@ def build_directional_svg(d, lang="en", mobile=False):
     # Mobile
     W, H = 380, 490
     m_title = "Fixed-axis projection flips sign" if lang == "en" else "La proyección en eje fijo invierte el signo"
-    m_sub = "Six QOTSA songs on pre-registered axes (4 local encoders)" if lang == "en" else "Seis canciones de QOTSA en ejes prerregistrados (4 encoders)"
+    m_sub = "Six QOTSA songs on axes fixed in advance (4 local encoders)" if lang == "en" else "Seis canciones de QOTSA en ejes fijados de antemano (4 encoders)"
     lines = [
         f'<text x="16" y="30" font-size="16.5" font-weight="700" fill="#24343a">{esc(m_title)}</text>',
         f'<text x="16" y="48" font-size="11" fill="#52666e">{esc(m_sub)}</text>',
