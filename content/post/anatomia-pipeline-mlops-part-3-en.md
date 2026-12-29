@@ -11,455 +11,352 @@ series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-3-en/
 readerGuide:
-  summary: "What should happen after the model is trained? This part examines selection, testing, drift, monitoring, and the operational checks needed to maintain a deployed system."
-  scope: "Engineering patterns and examples. Choose evaluation criteria and monitoring thresholds for the application and its failure costs."
+  summary: "In this project, two saved runs with different algorithms are 3.4 points of MAPE apart, while an API that prepares the data differently from training costs almost 87. That leads to a parity test, run before anyone argues about which model is better, and to a second look at the tests, the model selection, and the monitoring."
+  scope: "One project, on the California Housing dataset, with no real traffic. The figures come from the saved run and from local measurements that reproduce it. The repository is described as of February 2026 (commit 22f75b5), with the bug in its API, and the alert thresholds are starting points that depend on your application."
 ---
 
 > **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: Deployment](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)**
 
-<a name="model-strategies"></a>
-## 11. Model and Parameter Selection Strategies
+The RandomForest this project registered in January 2026 misses, on average, by 20.40% of the value it's trying to predict. GradientBoosting, which was also tried, misses by 16.98%. Between the two saved runs there are 3.4 points of MAPE (mean absolute percentage error). Now take that same RandomForest and hand it the test set prepared the way its own API prepares it. The error goes up to 107.01%.
 
-### The Complete Flow: Selection → Sweep → Registration
+It's the same model in both measurements. What changes is the data it receives, because training standardizes the columns and the API doesn't. That difference costs almost 87 points, far more than what separates the two algorithms.
 
-This pipeline implements a **three-phase strategy** for model optimization, each with a specific purpose:
+You can see it by asking for a price. The dataset has a district next to San Francisco Bay with a recorded value of $452,600. With its 880 rooms, the API's path answers $352,009.54. With 80 rooms it answers $352,009.54, the same to the cent. Nothing raises an error, and the price looks reasonable. `/health` wouldn't warn you either, because all it checks is whether the model loaded.
 
-```
-Step 05: Model Selection
-├── Compares 5 algorithms with GridSearch (from 9 to 300 combos/model)
-├── Objective: Compare model families (Random Forest vs Gradient Boosting vs ...)
-├── Primary metric: MAPE (Mean Absolute Percentage Error)
-└── Output: Best algorithm + its best grid parameters
+So there's a question that comes before which model is better. Is the model that answers the one you evaluated?
 
-Step 06: Hyperparameter Sweep
-├── Optimizes ONE algorithm, the one set in config.yaml
-├── Bayesian optimization with 60 runs (sweep_count in config.yaml)
-├── Objective: Find a good configuration for that algorithm
-├── Primary metric: wMAPE (Weighted MAPE, less biased)
-└── Output: best_params.yaml with the sweep's best hyperparameters
+<a name="production-patterns"></a>
+## The API prepares the data its own way
 
-Step 07: Model Registration
-├── Trains final model with parameters from Step 06
-├── Registers in MLflow Model Registry with rich metadata
-├── Assigns an alias (staging/production)
-└── Output: Versioned model ready for deployment
-```
+I'd love to tell you that this pipeline avoids the problem. It doesn't. In the repository as of February 2026 (commit `22f75b5`), preprocessing is written twice, in two classes that don't know about each other:
 
-**Why three separate steps?** A 60-run sweep for each of the 5 algorithms would be 300 runs, most of them spent on models you're going to discard. First decide **strategy** (which algorithm), then **tactics** (which hyperparameters).
+| Transformation | Training (`feature_engineer.py`) | API (`preprocessor.py`) |
+|---|---|---|
+| 8 numeric columns | median imputation + `StandardScaler` | raw values |
+| `ocean_proximity` | `OneHotEncoder` | one-hot written by hand, same columns |
+| `cluster_label` | KMeans fitted on the real data | synthetic KMeans |
 
----
+Step 03 saves the table after transforming it, and Step 07 registers the model by itself. The means and scales worked out along the way weren't saved anywhere, so the API has nowhere to load them from.
 
-### Step 05: Model Selection - Algorithm Comparison
+The model learned from standardized columns, where `total_rooms` is measured in standard deviations from the mean, and the API sends it an 880. To the trees, 880 standard deviations and 80 standard deviations are the same thing: a value beyond every threshold they know. That's why the district by the bay costs the same with 880 rooms as with 80.
 
-#### The 5 Candidate Models
+This is called **training/serving skew**: the features the model receives in production aren't built the way the ones it trained on were. In Chapter 7 of *Designing Machine Learning Systems*, Huyen warns that keeping two pipelines, one for training and one for inference, is a common source of bugs. The textbook example fits on one line (it's hypothetical, not from this project):
 
 ```python
-def get_available_models() -> Dict[str, Any]:
-    """Get dictionary of available regression models."""
-    models = {
-        "RandomForest": RandomForestRegressor(random_state=42),
-        "GradientBoosting": GradientBoostingRegressor(random_state=42),
-        "Ridge": Ridge(random_state=42),
-        "Lasso": Lasso(random_state=42),
-        "DecisionTree": DecisionTreeRegressor(random_state=42)
-    }
-    return models
+# In your training notebook
+df['total_rooms_log'] = np.log1p(df['total_rooms'])
+
+# 6 months later, someone implements the API
+# (without reading the complete notebook)
+features['total_rooms_log'] = np.log(features['total_rooms'])  # BUG: log vs log1p
+
+# With 880 rooms the difference is 0.001 and nobody notices.
+# With 0 rooms, log1p gives 0 and log gives -inf.
 ```
 
-**Why these models:**
+That bug sits quietly until a district with no rooms comes along. The one here affects the whole test set, where the average error is larger than the value being predicted, and still nothing raises an error.
 
-1. **RandomForest**: Tree ensemble, robust, handles non-linearities
-2. **GradientBoosting**: Sequential boosting, often more accurate than RF but slower to train
-3. **Ridge**: Linear regression with L2 regularization, fast, interpretable
-4. **Lasso**: Linear regression with L1 regularization, does feature selection
-5. **DecisionTree**: Simple baseline, useful for comparison
+### The API's KMeans is a different one
 
-**What's missing (deliberately):**
-- **XGBoost/LightGBM**: Not included to reduce dependencies, but easy to add
-- **Neural Networks**: Overkill for this problem (20k samples, tabular features)
-- **SVR**: Very slow on large datasets, doesn't scale well
-
-#### Parameter Grids: Initial GridSearch
+In Step 03 the pipeline trains a KMeans on latitude and longitude, and the model gets the result as one more feature, `cluster_label`. The saved run used 2 clusters, the value with the highest silhouette (0.7562). Taking the model to production raises the question this code ends with:
 
 ```python
-def get_default_param_grids() -> Dict[str, Dict[str, list]]:
-    """
-    Parameter grids for initial model selection.
-    Refined based on domain knowledge.
-    """
-    param_grids = {
-        "RandomForest": {
-            "n_estimators": [50, 100, 200, 300],         # 4 options
-            "max_depth": [10, 15, 20, 25, None],         # 5 options
-            "min_samples_split": [2, 5, 10],             # 3 options
-            "min_samples_leaf": [1, 2, 4],               # 3 options
-        },
-        # Total combinations: 4×5×3×3 = 180
-        # With 5-fold CV: 180×5 = 900 fits
+# During training
+kmeans = KMeans(n_clusters=2, random_state=42)
+kmeans.fit(X_geo)  # Trains on the 20,640 districts in the dataset
+df['cluster_label'] = kmeans.predict(X_geo)
 
-        "GradientBoosting": {
-            "n_estimators": [50, 100, 150, 200],         # 4 options
-            "learning_rate": [0.01, 0.05, 0.1, 0.15, 0.2], # 5 options
-            "max_depth": [3, 4, 5, 6, 7],                # 5 options
-            "subsample": [0.8, 0.9, 1.0],                # 3 options
-        },
-        # Total: 4×5×5×3 = 300 combinations
+# Train the model
+model.fit(df, y)
 
-        "Ridge": {
-            "alpha": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0],
-        },
-        # Total: 9 combinations (fast)
-
-        "Lasso": {
-            "alpha": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0],
-        },
-        # Total: 9 combinations
-
-        "DecisionTree": {
-            "max_depth": [5, 10, 15, 20, 25, None],      # 6 options
-            "min_samples_split": [2, 5, 10, 20],         # 4 options
-            "min_samples_leaf": [1, 2, 4, 8],            # 4 options
-        }
-        # Total: 6×4×4 = 96 combinations
-    }
-    return param_grids
+# Now what? How do you get that kmeans to the API?
 ```
 
-In total: 180 + 300 + 9 + 9 + 96 = **594 combinations**, or 2,970 fits with 5 folds.
-
-#### Grid Design Decisions
-
-**1. RandomForest: Focus on Overfitting Control**
+It's tempting not to take it anywhere: you rebuild it in the API, and there's one less artifact to store, version, and keep in sync. That's what this project does in `api/app/core/preprocessor.py`:
 
 ```python
-"max_depth": [10, 15, 20, 25, None],
-"min_samples_leaf": [1, 2, 4],
+class HousingPreprocessor:
+    def __init__(self, n_clusters: int = 10):
+        self.n_clusters = n_clusters
+        self.kmeans = None
+        self._init_kmeans()
+
+    def _init_kmeans(self):
+        np.random.seed(42)
+
+        # Create synthetic data representing California's geography
+        n_samples = 1000
+        lon_samples = np.random.uniform(-124, -114, n_samples)
+        lat_samples = np.random.uniform(32, 42, n_samples)
+
+        major_centers = np.array([
+            [-118, 34],    # LA
+            [-122, 37.5],  # SF
+            [-117, 33],    # San Diego
+            [-121, 38.5],  # Sacramento
+            [-119, 36.5],  # Fresno area
+        ])
+
+        # Add major centers multiple times for proper weighting
+        lon_samples[:50] = major_centers[:, 0].repeat(10)
+        lat_samples[:50] = major_centers[:, 1].repeat(10)
+
+        X_geo = np.column_stack([lon_samples, lat_samples])
+
+        self.kmeans = KMeans(
+            n_clusters=self.n_clusters,
+            init="random",
+            n_init=10,
+            random_state=42,
+        )
+        self.kmeans.fit(X_geo)
 ```
 
-**Reasoning:** Random Forest tends to overfit on small datasets. `max_depth` and `min_samples_leaf` control how far each tree grows: a **lower** `max_depth` and a **higher** `min_samples_leaf` keep the model from memorizing noise.
+It shares the seed and `n_init` with the training KMeans, but not the data, the number of clusters, or the order of the coordinates:
 
-**None in max_depth:** Allows unlimited depth trees. Useful when the dataset has complex patterns requiring deep splits.
+| | Training | API |
+|---|---|---|
+| Data | 20,640 real districts | 950 uniform random points + 50 on five cities |
+| Clusters | 2 | 10 |
+| Coordinate order | latitude, longitude | longitude, latitude |
 
-**2. GradientBoosting: Balance Learning Rate vs N_estimators**
+A seed fixes the algorithm's random choices, not its result. With other data and another number of clusters, cluster 1 in the API has nothing to do with cluster 1 in training. How different are they? In a local comparison on the public dataset, with a RandomForest that reproduces the saved run's metrics exactly, **98.2%** of the districts got a different label. Part of that is just numbering, so the comparison was repeated with the pairing of labels that favors the API the most. Even then, 19.9% don't match.
+
+In the predictions, though, the wrong cluster hardly shows:
+
+| What the model receives | MAPE |
+|---|---:|
+| Features prepared as in training | 20.40% |
+| Same features, but with the API's synthetic `cluster_label` | 20.44% |
+| Everything the API's preprocessor produces, as written | **107.01%** |
+
+The second row looks reassuring, and it's a trap. The MAPE barely moves because this model barely uses the feature, which has an importance of 0.0048 against 0.4083 for `median_income`. The trick is wrong in a place that weighs very little, and a model that did rely on its clusters wouldn't have that cushion. What separates the second row from the third is the missing standardization.
+
+## What training learned travels with the model
+
+The pattern that solves this is called Transform. In *Machine Learning Design Patterns*, by Lakshmanan, Robinson, and Munn (O'Reilly, 2020, Chapter 6), it means the opposite of rebuilding: the transformations, with everything they learned from the training data, are saved together with the model, so that they're applied automatically at prediction time.
+
+What can you recompute in the API, then? Whatever learns nothing from the data. A ratio between two columns, a `log1p`, or the parts of a date depend only on the row. Medians for imputation, the means of a `StandardScaler`, the categories of a `OneHotEncoder`, clusters, a PCA, or a target encoding depend on the training set. They're **learned state**: you can't work them out again from one incoming row, so they have to be saved.
+
+Saving it is cheap here. The complete fitted preprocessing takes up 87 KB of a 23.5 MB file, and transforming one row took about 4 ms on a laptop. Since it travels in the same artifact as the model, the two can't get out of sync either.
+
+### From 107.01% to 20.40% with a single file
+
+Preprocessing is defined once, in a module that both sides import:
 
 ```python
-"n_estimators": [50, 100, 150, 200],
-"learning_rate": [0.01, 0.05, 0.1, 0.15, 0.2],
+# features.py: imported by both training and the API
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.cluster import KMeans
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+NUMERIC = ["longitude", "latitude", "housing_median_age", "total_rooms",
+           "total_bedrooms", "population", "households", "median_income"]
+
+
+class ClusterSimilarity(BaseEstimator, TransformerMixin):
+    def __init__(self, n_clusters=2, random_state=42):
+        self.n_clusters = n_clusters
+        self.random_state = random_state
+
+    def fit(self, X, y=None):
+        self.kmeans_ = KMeans(n_clusters=self.n_clusters, n_init=10,
+                              random_state=self.random_state).fit(X)
+        return self
+
+    def transform(self, X):
+        return self.kmeans_.predict(X).reshape(-1, 1)
+
+
+def build_preprocessing():
+    return ColumnTransformer([
+        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
+                          ("scale", StandardScaler())]), NUMERIC),
+        ("cat", Pipeline([("impute", SimpleImputer(strategy="most_frequent")),
+                          ("onehot", OneHotEncoder(handle_unknown="ignore"))]),
+         ["ocean_proximity"]),
+        ("geo", ClusterSimilarity(), ["latitude", "longitude"]),
+    ])
 ```
 
-**Classic trade-off:**
-- **Low learning rate (0.01) + many estimators (200):** Slow but accurate learning
-- **High learning rate (0.2) + few estimators (50):** Fast but may diverge
-
-GridSearch explores both extremes.
-
-**subsample < 1.0:** Stochastic Gradient Boosting. Only uses 80-90% of data in each iteration, reduces overfitting.
-
-**3. Ridge/Lasso: Alpha in Logarithmic Scale**
+Training fits it, joins it to the model, and saves the two in one file. It also writes out the raw rows of the test set, each with the prediction that belongs to it:
 
 ```python
-"alpha": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0],
+# train.py
+import joblib
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+
+from features import build_preprocessing
+
+df = pd.read_parquet("housing_imputed.parquet")  # the dataset, imputed by Step 02
+X_raw, y = df.drop(columns="median_house_value"), df["median_house_value"]
+
+# Same order as the repo: Step 03 fits on every row, Step 04 splits afterwards
+preprocessing = build_preprocessing().fit(X_raw)
+X_train, X_test, y_train, y_test = train_test_split(
+    X_raw, y, test_size=0.2, random_state=42)
+
+model = RandomForestRegressor(
+    n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9,
+    max_features="log2", random_state=42, n_jobs=-1)
+model.fit(preprocessing.transform(X_train), y_train)
+
+# One artifact: fitted preprocessing + fitted model
+pipeline = Pipeline([("preprocessing", preprocessing), ("model", model)])
+joblib.dump(pipeline, "housing_pipeline.joblib")
+
+X_test.assign(median_house_value=y_test,
+              training_prediction=pipeline.predict(X_test)).to_parquet("test_raw.parquet")
 ```
 
-Alpha controls regularization:
-- **Low alpha (0.01):** Almost no regularization, complex model
-- **High alpha (500):** Strong regularization, simple model (coefficients close to 0)
-
-Logarithmic scale covers the space more uniformly than linear scale.
-
-**Lasso vs Ridge:**
-- **Lasso (L1):** Forces coefficients to **exactly 0** → automatic feature selection
-- **Ridge (L2):** Small coefficients but **not zero** → keeps all features
-
-If Lasso wins, it may be a sign that some features are noise.
-
-**4. DecisionTree: Comparison Baseline**
-
-A single tree has high variance and overfits easily, but it serves to:
-- Verify that the pipeline works correctly
-- Set a floor: if RandomForest and GradientBoosting, which combine many trees, don't beat a single one, something's wrong
-
-#### Training Function with GridSearch
+The API no longer needs a preprocessor of its own. It loads the file and hands it the raw row:
 
 ```python
-def train_model_with_gridsearch(
-    model: Any,
-    param_grid: Dict[str, list],
-    X_train: pd.DataFrame,
-    y_train: pd.Series,
-    cv: int = 5
-) -> Tuple[Any, Dict[str, Any], float, Dict[str, float]]:
-    """Train model with K-fold Cross-Validation via GridSearchCV."""
-
-    start_time = time.time()
-
-    grid_search = GridSearchCV(
-        estimator=model,
-        param_grid=param_grid,
-        cv=cv,  # 5-fold cross-validation by default
-        scoring='neg_mean_absolute_error',  # CRITICAL
-        n_jobs=-1,  # Parallelization
-        verbose=0,
-        return_train_score=True  # To detect overfitting
-    )
-
-    grid_search.fit(X_train, y_train)
-
-    training_time = time.time() - start_time
-
-    # Extract cross-validation results
-    cv_metrics = {
-        "mean_test_score": float(-grid_search.best_score_),
-        "std_test_score": float(grid_search.cv_results_['std_test_score'][grid_search.best_index_]),
-        "mean_train_score": float(-grid_search.cv_results_['mean_train_score'][grid_search.best_index_]),
-        "std_train_score": float(grid_search.cv_results_['std_train_score'][grid_search.best_index_]),
-    }
-
-    return grid_search.best_estimator_, grid_search.best_params_, training_time, cv_metrics
+pipeline = joblib.load("housing_pipeline.joblib")
+prediction = pipeline.predict(raw_row)  # scales, encodes, clusters, and predicts
 ```
 
-#### Critical Decisions
-
-**1. Scoring: neg_mean_absolute_error**
+To find out whether that works, this script runs in a separate process, compares both paths over the 4,128 rows of the test set, and asks again about the district by the bay:
 
 ```python
-scoring='neg_mean_absolute_error'
+# serve.py
+import joblib
+import numpy as np
+import pandas as pd
+
+from app.core.preprocessor import HousingPreprocessor  # the repo's API, as written
+
+test = pd.read_parquet("test_raw.parquet")
+y = test.pop("median_house_value")
+training_prediction = test.pop("training_prediction")
+pipeline = joblib.load("housing_pipeline.joblib")
+
+
+def mape(prediction):
+    return np.mean(np.abs(prediction - y) / y) * 100
+
+
+api_features = HousingPreprocessor().transform(test).to_numpy(dtype=float)
+before = pipeline.named_steps["model"].predict(api_features)
+after = pipeline.predict(test)  # raw rows in, fitted preprocessing applied inside
+
+print(f"API preprocessor as written: MAPE {mape(before):.2f}%")
+print(f"Serialized pipeline:         MAPE {mape(after):.2f}%")
+print(f"Largest gap vs. training:    ${np.abs(after - training_prediction).max():.2f}")
+
+house = pd.DataFrame([{
+    "longitude": -122.23, "latitude": 37.88, "housing_median_age": 41,
+    "total_rooms": 880, "total_bedrooms": 129, "population": 322,
+    "households": 126, "median_income": 8.3252, "ocean_proximity": "NEAR BAY"}])
+for rooms in (880, 80):
+    row = house.assign(total_rooms=rooms)
+    old = pipeline.named_steps["model"].predict(
+        HousingPreprocessor().transform(row).to_numpy(dtype=float))[0]
+    print(f"total_rooms={rooms}: API ${old:,.2f} | pipeline ${pipeline.predict(row)[0]:,.2f}")
 ```
 
-**Why MAE and not RMSE or R²?**
+```
+API preprocessor as written: MAPE 107.01%
+Serialized pipeline:         MAPE 20.40%
+Largest gap vs. training:    $0.00
+total_rooms=880: API $352,009.54 | pipeline $405,361.77
+total_rooms=80: API $352,009.54 | pipeline $391,743.37
+```
 
-- **MAE (Mean Absolute Error)**: Penalizes errors linearly
-- **RMSE**: Penalizes errors quadratically (large errors weigh much more)
-- **R²**: Relative metric, difficult to interpret in business terms
+There isn't a cent of difference from the predictions made during training, and the number of rooms matters again.
 
-With hypothetical numbers:
-- MAE = $15,000 → "The model is off by $15k on average"
-- R² = 0.85 → What does this mean for the business?
+Before you copy it: the measurement is local, on a model that reproduces the saved run exactly (MAPE of 20.40%, RMSE of 53,277.02), and to get there `KMeans` uses its default initialization, the one the pipeline had at the time of that run (the February version uses `init="random"`). The API in the repo uses `HousingPreprocessor`. This is the change it needs, not something it already does.
 
-**neg_mean_absolute_error:** GridSearchCV always **maximizes** the score. Since a lower MAE is better, scikit-learn negates it: maximizing `-MAE` is the same as minimizing MAE. That's why the function above flips the sign back when it saves the results.
+`joblib` stores a reference to your class, not its code, so the API needs `features.py` in its image, along with the same scikit-learn version you trained with.
 
-**2. Cross-Validation: 5 Folds**
+Finally, the script fits the preprocessing before splitting the data, as the repo does, so that it can be compared with the saved run. In a new project, call `fit` with `X_train` only, so the test set doesn't leak into the means.
+
+### A feature store would solve the same thing at another price
+
+A feature store (Feast, Tecton, Databricks) gives training and serving the same definition of each feature. (Huyen covers them in Chapter 10.) It makes sense when several teams or several models reuse features, like a `customer_lifetime_value` that 10 models consume, or when some features are calculated daily, like a credit score, and others arrive with each request, like a location.
+
+This project has one model, its features come from the incoming row, and transforming that row and predicting took about 10 ms on a laptop. A feature store would ask for Redis or DynamoDB for serving, Spark for the batch jobs, and servers that stay on when there's no traffic.
+
+It would be worth reconsidering if a feature like the average house price in a zip code shows up, which means querying a database, if a second model comes along that reuses a good part of the features, or if preprocessing starts to weigh on the response time. Until then, YAGNI (*You Ain't Gonna Need It*).
+
+## The parity test would have failed on all 4,128 rows
+
+Importing the training code into the API isn't enough. You also have to load what that code learned, and that's the half the mantra "If you can't import it, you can't trust it" leaves out. One equality checks both. The served predictions have to be the training ones:
 
 ```python
-cv=5
+import joblib
+import numpy as np
+import pandas as pd
+
+
+def test_serving_reproduces_training_predictions():
+    rows = pd.read_parquet("test_raw.parquet")
+    expected = rows.pop("training_prediction")
+    rows = rows.drop(columns="median_house_value")
+
+    served = joblib.load("housing_pipeline.joblib").predict(rows)
+
+    np.testing.assert_allclose(served, expected, rtol=1e-6)
 ```
 
-**Why 5 and not 10?**
-
-- **5-fold:** Balance between bias and variance
-  - Each fold has 80% training, 20% validation
-  - Faster than 10-fold (2x fewer fits)
-
-- **10-fold:** Less bias but higher computational cost
-  - Useful when you have few samples (<1000 samples)
-
-With 16,512 training samples, 5-fold is sufficient.
-
-**3. return_train_score=True**
-
-```python
-return_train_score=True
-```
-
-This logs the score on **training set** in addition to validation set. Allows detecting overfitting:
-
-```python
-# Both are MAE, so lower is better: overfitting shows up as a
-# train error much lower than the validation error.
-ratio = cv_metrics['mean_test_score'] / cv_metrics['mean_train_score']
-if ratio > 1.5:
-    print(f"WARNING: validation MAE is {ratio:.2f}x train MAE")
-```
-
-With the values Step 05 saved for its winner (train MAE of 16,663.88 and validation MAE of 30,908.51), it prints:
+With the saved pipeline, it passes. The same comparison through the API's own preprocessor fails like this:
 
 ```
-WARNING: validation MAE is 1.85x train MAE
+E       Not equal to tolerance rtol=1e-06, atol=0
+E       
+E       Mismatched elements: 4128 / 4128 (100%)
 ```
 
-The 1.5 threshold is an arbitrary cutoff, not a standard. A gap like that doesn't disqualify the model on its own, because what counts is the validation error, but it does tell you there's room to regularize.
+Every row fails. And nobody had to decide how much error is acceptable, because the test doesn't judge the model; it only checks that the API gives the same answers as the model you evaluated.
 
-**4. n_jobs=-1: Parallelization**
+That's why it goes first. As long as it fails, the training metrics describe predictions the API doesn't make, and nobody knows how much of those 3.4 points would be left once the API prepared the data its own way.
 
-```python
-n_jobs=-1
-```
-
-Uses all available CPU cores. On an 8-core machine, 180 combinations × 5 folds = 900 fits are distributed in parallel.
-
-If each fit took 2 seconds (a hypothetical figure, to get an idea):
-
-- **Without parallelization:** 900 fits × 2s = 30 minutes
-- **With 8 cores:** ~4 minutes, assuming a perfect split
-
-#### Evaluation Metrics: Beyond MAPE
-
-```python
-def evaluate_model(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dict[str, float]:
-    """Evaluates model with business-focused metrics."""
-
-    y_pred = model.predict(X_test)
-    y_true = y_test.values
-
-    # Traditional metrics
-    mae = mean_absolute_error(y_test, y_pred)
-    rmse = np.sqrt(mean_squared_error(y_test, y_pred))
-    r2 = r2_score(y_test, y_pred)
-
-    # Business-focused percentage error metrics
-    mape = mean_absolute_percentage_error(y_true, y_pred)
-    smape = symmetric_mean_absolute_percentage_error(y_true, y_pred)
-    wmape = weighted_mean_absolute_percentage_error(y_true, y_pred)
-    median_ape = median_absolute_percentage_error(y_true, y_pred)
-
-    # Prediction accuracy at different thresholds
-    within_5pct = predictions_within_threshold(y_true, y_pred, 0.05)
-    within_10pct = predictions_within_threshold(y_true, y_pred, 0.10)
-    within_15pct = predictions_within_threshold(y_true, y_pred, 0.15)
-
-    return {
-        "mae": float(mae),
-        "rmse": float(rmse),
-        "r2": float(r2),
-        "mape": float(mape),
-        "smape": float(smape),
-        "wmape": float(wmape),
-        "median_ape": float(median_ape),
-        "within_5pct": float(within_5pct),
-        "within_10pct": float(within_10pct),
-        "within_15pct": float(within_15pct)
-    }
-```
-
-**Why 4 Variants of MAPE:**
-
-**1. MAPE (Mean Absolute Percentage Error)**
-
-```python
-mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100
-```
-
-**Problem:** Biased towards low values.
-
-- If you predict $500k and the actual value is $510k → error = 2%
-- If you predict $100k and the actual value is $110k → error = 9%
-
-Both are off by $10k, but MAPE penalizes the second more.
-
-**2. SMAPE (Symmetric MAPE)**
-
-```python
-smape = np.mean(np.abs(y_true - y_pred) / ((np.abs(y_true) + np.abs(y_pred)) / 2)) * 100
-```
-
-Uses the average of `y_true` and `y_pred` in the denominator:
-- Range: 0-200% (vs 0-∞% for MAPE), so one huge overprediction can't blow up the average
-- Despite the name, it isn't perfectly symmetric: for the same error in dollars, it penalizes underprediction a bit more
-
-**3. wMAPE (Weighted MAPE)**
-
-```python
-wmape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100
-```
-
-Total sum of errors divided by total sum of actual values. Cheap houses stop dominating the result, because each error weighs what it's worth in dollars.
-
-**Used in Step 06 (Sweep)** as the metric to optimize, because it's more stable than MAPE when prices vary a lot. The registered RandomForest comes from an earlier sweep, `f73ao31m`, which still minimized plain MAPE.
-
-**4. Median APE**
-
-```python
-median_ape = np.median(np.abs((y_true - y_pred) / y_true)) * 100
-```
-
-Median instead of mean. Robust to outliers.
-
-Hypothetical example: 95% of predictions miss by 4% and the other 5% miss by 60%:
-- **MAPE:** 6.8% (the average includes the outliers)
-- **Median APE:** 4% (the outliers don't move the median)
-
-**Within-X% Metrics**
-
-```python
-within_5pct = predictions_within_threshold(y_true, y_pred, 0.05)
-# Percentage of predictions with error <5%
-```
-
-**Business interpretation:** "45% of our predictions are within ±10% of the actual value." That's the figure for Step 05's winner, and stakeholders find it easier to read than "MAPE = 16.98%".
-
-#### Step 05 Output
-
-The step saves its winner in `best_model_summary.yaml`. This is the saved file, without the 5-fold deviations:
-
-```yaml
-best_model:
-  best_model_name: GradientBoosting
-  metrics:
-    mae: 30165.953204020556
-    rmse: 46096.54538979274
-    r2: 0.8378451664971276
-    mape: 16.982594727558084
-    smape: 15.351920253241126
-    wmape: 14.679273848181436
-    median_ape: 11.255930380422164
-    within_5pct: 24.709302325581394
-    within_10pct: 45.32461240310077
-    within_15pct: 60.876937984496124
-  cv_metrics:
-    mean_test_score: 30908.51392500937
-    mean_train_score: 16663.880972609153
-  best_params:
-    learning_rate: 0.1
-    max_depth: 7
-    n_estimators: 200
-    subsample: 0.9
-  training_time: 677.9820940494537
-  source_step: 05_model_selection
-all_model_names:
-- DecisionTree
-- GradientBoosting
-- Lasso
-- RandomForest
-- Ridge
-```
-
-**GradientBoosting won**, with a MAPE of 16.98%. The file only keeps the winner's metrics, so I can't give you the other four models' numbers.
-
-#### The Model That Continues Isn't the One That Won
-
-Step 06 doesn't read this result. It tunes whichever algorithm `config.yaml` sets, and there it says `best_model_type: "RandomForest"`. That's the model that was tuned, registered, and used in the rest of this series:
-
-| Test metric | GradientBoosting (Step 05) | RandomForest (Step 06, registered) | GradientBoosting (later sweep) |
-|---|---:|---:|---:|
-| MAPE | 16.98% | 20.40% | 16.55% |
-| RMSE | 46,096.55 | 53,277.02 | 45,076.44 |
-| MAE | 30,165.95 | 36,119.02 | 29,325.18 |
-| R² | 0.8378 | 0.7834 | 0.8449 |
-
-GradientBoosting scored better both times, before and after the sweep. The repo doesn't record why RandomForest was kept, so I won't make up a reason. If you reproduce this pipeline, the numbers say to change `best_model_type` to `GradientBoosting`.
-
----
-
-### What This Strategy Achieves
-
-**Without model selection:**
-- "I used Random Forest because everyone uses it"
-- You have no evidence of how it compares with Gradient Boosting
-
-**With model selection:**
-- "I compared 5 algorithms with 5-fold CV. GradientBoosting won with a MAPE of 16.98%. Here's the saved summary."
-- You have the evidence, and also a way to notice when a later decision doesn't follow it
-
-Comparing isn't enough: **you have to connect the result to the next step, or write down why you didn't.** One line in `config.yaml` with the reason would have been enough here.
-
----
+For it to protect you, it has to come in through the same door as a request. Here `served` comes from loading the file, so it only tests the file. In the repo it would have to come from the function the API predicts with, because that's where the bug is. There are things it won't notice, too. A mediocre model passes if it's served faithfully, and production data can drift away from the training data without a single row failing.
 
 <a name="testing"></a>
-## 12. Testing: Fixtures, Mocking and Real Coverage
+## The 80% coverage was a single step
 
-### Why Testing ML Is Different
+What about the tests that were already there? This is the repo's suite, run on a clean copy, with no cloud credentials and no network. The variables are dummies: without `GCS_BUCKET_NAME`, Step 01's configuration fails on import and pytest doesn't even collect the tests.
 
-Tests in ML are not like tests in web apps. You can't do:
+```bash
+GCS_BUCKET_NAME=test-bucket GCP_PROJECT_ID=test-project \
+WANDB_PROJECT=test WANDB_MODE=disabled \
+pytest tests --cov=src --cov-report=term
+```
+
+```
+Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+src/data/01_download_data/config.py          26      2    92%
+src/data/01_download_data/downloader.py     179     23    87%
+src/data/01_download_data/models.py          71     13    82%
+src/utils/__init__.py                         0      0   100%
+src/utils/colored_logger.py                  23     23     0%
+-------------------------------------------------------------
+TOTAL                                       299     61    80%
+
+======= 2 failed, 32 passed, 1 skipped, 31 warnings in 97.58s (0:01:37) ========
+```
+
+The two failures come from the environment. One test needs Docker installed, and the other expects the trained model, which isn't in git. The skipped one downloads the dataset from GitHub.
+
+The 80% is misleading, and you can tell by looking at which files it includes. Only Step 01 appears in the table, because by default coverage leaves out files that no test imports when they live in folders without `__init__.py`, and here those are Steps 02 to 07. With `include_namespace_packages = true` in the `[report]` section of its configuration, the same suite gives:
+
+```
+TOTAL                                                              2661   2423     9%
+```
+
+That's **9%**, with Steps 02 to 07 at zero. Several tests in the suite do talk about imputation or feature engineering, but they exercise pandas and scikit-learn directly, not the pipeline's classes. The API has its own tests, and they don't start from a clean clone, because a `models/` rule in `.gitignore` left `app/models/schemas.py` out of git. Neither version of the preprocessing went through a test you could run from there.
+
+### What you can ask of a model in a test
+
+Not this:
 
 ```python
 def test_model_predicts_correct_value():
@@ -467,17 +364,9 @@ def test_model_predicts_correct_value():
     assert model.predict([[1, 2, 3]]) == 452600.0  # ERROR: This is absurd
 ```
 
-A trained model with a fixed seed is deterministic, but its exact number changes every time you retrain with other data or other hyperparameters. Pinning it in a test only tells you that something changed, not that something broke.
+A model trained with a fixed seed is deterministic, but its exact number changes every time you retrain with other data or other hyperparameters. Pinning it in a test tells you that something changed, not that something broke. The parity test gets around that because its expected value comes out of the same training run as the model.
 
-**What you CAN test:**
-
-1. **Data contracts:** Inputs/outputs have correct types
-2. **Invariants:** Predictions are in expected range
-3. **Reproducibility:** Same input → same output (with fixed seed)
-4. **Pipeline integrity:** Steps run without exploding
-5. **Integration:** Components communicate correctly
-
-### conftest.py: Shared Fixtures
+You can ask for the right types on the way in and out, predictions within an expected range, and the same output for the same input. You can also ask the pipeline to run without crashing and its components to work together. Step 02, which fills in missing values, is a good place to start. The fixtures go in `conftest.py`: 100 made-up districts, with 20 gaps in `total_bedrooms`, and stand-ins for GCS and MLflow so that nothing touches the network.
 
 ```python
 """
@@ -551,9 +440,7 @@ def mock_mlflow(monkeypatch):
     }
 ```
 
-### Imputation Test: Data Contracts
-
-The two tests use the previous fixture and Step 02's real class:
+With those districts and the step's real class, one test checks that the imputer leaves no gaps in `total_bedrooms` and doesn't touch the other columns. The other compares the imputation methods twice with the same seed and expects the same errors:
 
 ```python
 import pandas as pd
@@ -583,9 +470,7 @@ def test_imputation_is_reproducible(sample_housing_data):
     assert {name: r.rmse for name, r in a.items()} == {name: r.rmse for name, r in b.items()}
 ```
 
-### Integration Test: Step 02 from Bucket to Bucket
-
-An integration test doesn't need the real cloud. An in-memory bucket is enough: what the step uploads can be downloaded and inspected. This one covers Step 02 only, not the seven steps:
+An integration test doesn't need the real cloud either. An in-memory bucket is enough, because whatever the step uploads can be downloaded and inspected. This one covers Step 02 only, not all seven:
 
 ```python
 import io
@@ -656,384 +541,345 @@ tests/test_step02_post.py::test_step_02_from_bucket_to_bucket PASSED     [100%]
 ============================== 3 passed in 10.02s ==============================
 ```
 
-### Real Coverage
+<a name="model-strategies"></a>
+## Once parity holds, the 3.4 points count
 
-This is the repo's suite, run on a clean copy, with no cloud credentials and no network. The variables are dummies: without `GCS_BUCKET_NAME`, Step 01's configuration fails on import and pytest doesn't even collect the tests.
-
-```bash
-GCS_BUCKET_NAME=test-bucket GCP_PROJECT_ID=test-project \
-WANDB_PROJECT=test WANDB_MODE=disabled \
-pytest tests --cov=src --cov-report=term
-```
-
-The coverage table and the final line:
+When the API serves what was evaluated, an improvement in the model can reach the people who use it, and then it's worth looking for one. This pipeline looks for it in three steps:
 
 ```
-Name                                      Stmts   Miss  Cover
--------------------------------------------------------------
-src/data/01_download_data/config.py          26      2    92%
-src/data/01_download_data/downloader.py     179     23    87%
-src/data/01_download_data/models.py          71     13    82%
-src/utils/__init__.py                         0      0   100%
-src/utils/colored_logger.py                  23     23     0%
--------------------------------------------------------------
-TOTAL                                       299     61    80%
+Step 05: Model Selection
+├── Compares 5 algorithms with GridSearch (from 9 to 300 combos/model)
+├── Objective: Compare model families (Random Forest vs Gradient Boosting vs ...)
+├── Primary metric: MAPE (Mean Absolute Percentage Error)
+└── Output: Best algorithm + its best grid parameters
 
-======= 2 failed, 32 passed, 1 skipped, 31 warnings in 97.58s (0:01:37) ========
+Step 06: Hyperparameter Sweep
+├── Optimizes ONE algorithm, the one set in config.yaml
+├── Bayesian optimization with 60 runs (sweep_count in config.yaml)
+├── Objective: Find a good configuration for that algorithm
+├── Primary metric: wMAPE (Weighted MAPE, less biased)
+└── Output: best_params.yaml with the sweep's best hyperparameters
+
+Step 07: Model Registration
+├── Trains final model with parameters from Step 06
+├── Registers in MLflow Model Registry with rich metadata
+├── Assigns an alias (staging/production)
+└── Output: Versioned model ready for deployment
 ```
 
-**The two failures** come from the environment: one test needs Docker installed and the other expects the trained model, which isn't in git. The skipped one downloads the dataset from GitHub.
+(The line about `config.yaml` in Step 06 describes January. In February that changed.)
 
-**The 80% is misleading.** Look at the table: only Step 01 appears. By default, coverage leaves out the files that no test imports when they live in folders without `__init__.py`, and here those are Steps 02 to 07. With `include_namespace_packages = true` in the `[report]` section of the coverage configuration, the same suite gives:
+The steps are separate because of what they cost. A 60-run sweep for each of the 5 algorithms would be 300 runs, most of them spent on models you're going to discard. First you decide the strategy (which algorithm), then the tactics (which hyperparameters).
 
-```
-TOTAL                                                              2661   2423     9%
-```
-
-**9%**, with Steps 02 to 07 at zero. Several tests in the suite do talk about imputation or feature engineering, but they exercise pandas and scikit-learn directly, not the pipeline's classes. The API has its own tests, and they don't start from a clean clone: a `models/` rule in `.gitignore` left `app/models/schemas.py` out of git.
-
-### What This Achieves
-
-**Without tests:** "I think it works, I ran the notebook once and it didn't explode."
-
-**With tests, and an honest look at coverage:** "Step 01 is covered. Steps 02 to 07 and the API aren't, and I know where to start."
-
-Tests **don't guarantee the model is good**. They only vouch for the code they actually run, so before trusting the percentage, look at which files it includes.
-
----
-
-<a name="production-patterns"></a>
-## 13. Production Patterns Nobody Tells You About
-
-### The Real Problem of Serving
-
-Here's what few tutorials tell you: training the model is the short part. The long part is making that model serve reliable predictions, day after day, without exploding.
-
-ML courses end with `model.save('model.pkl')`. The reality of production starts with questions like:
-
-- What if the model needs a trained KMeans to generate features?
-- Do you save the KMeans too? What if it weighs 500MB?
-- How do you guarantee that preprocessing in production is EXACTLY the same as in training?
-- What if the data distribution changes and your model starts failing silently?
-
-This pipeline answers some of these questions well and got one of them wrong, the most expensive one. Let's dissect them.
-
----
-
-### 13.1. The Transform Pattern: What the Synthetic KMeans Trick Gets Wrong
-
-**Context:** In Step 03 (Feature Engineering), the pipeline trains a KMeans on latitude/longitude. In the saved run it used 2 clusters, the value with the highest silhouette (0.7562). The final model needs `cluster_label` as a feature.
-
-**Classic problem:**
+### Five algorithms and 594 combinations
 
 ```python
-# During training
-kmeans = KMeans(n_clusters=2, random_state=42)
-kmeans.fit(X_geo)  # Trains on the 20,640 districts in the dataset
-df['cluster_label'] = kmeans.predict(X_geo)
-
-# Train the model
-model.fit(df, y)
-
-# Now what? How do you get that kmeans to the API?
+def get_available_models() -> Dict[str, Any]:
+    """Get dictionary of available regression models."""
+    models = {
+        "RandomForest": RandomForestRegressor(random_state=42),
+        "GradientBoosting": GradientBoostingRegressor(random_state=42),
+        "Ridge": Ridge(random_state=42),
+        "Lasso": Lasso(random_state=42),
+        "DecisionTree": DecisionTreeRegressor(random_state=42)
+    }
+    return models
 ```
 
-**The tempting solution:** don't take it anywhere. Rebuild it in the API and save yourself an artifact to store, version, and keep in sync with the model. That's what this project does in `api/app/core/preprocessor.py`:
+RandomForest and GradientBoosting combine many trees. The second one trains them one after another, and it's often more accurate and slower. Ridge and Lasso are regularized linear regressions, fast and easy to interpret. The single tree is there for comparison: it has high variance and overfits easily, so if the two that combine many can't beat one, something's wrong.
+
+XGBoost and LightGBM were left out to avoid adding dependencies; a neural network, because it would be overkill for about 20,000 tabular rows; and SVR, because it's very slow on large datasets.
 
 ```python
-class HousingPreprocessor:
-    def __init__(self, n_clusters: int = 10):
-        self.n_clusters = n_clusters
-        self.kmeans = None
-        self._init_kmeans()
+def get_default_param_grids() -> Dict[str, Dict[str, list]]:
+    """
+    Parameter grids for initial model selection.
+    Refined based on domain knowledge.
+    """
+    param_grids = {
+        "RandomForest": {
+            "n_estimators": [50, 100, 200, 300],         # 4 options
+            "max_depth": [10, 15, 20, 25, None],         # 5 options
+            "min_samples_split": [2, 5, 10],             # 3 options
+            "min_samples_leaf": [1, 2, 4],               # 3 options
+        },
+        # Total combinations: 4×5×3×3 = 180
+        # With 5-fold CV: 180×5 = 900 fits
 
-    def _init_kmeans(self):
-        np.random.seed(42)
+        "GradientBoosting": {
+            "n_estimators": [50, 100, 150, 200],         # 4 options
+            "learning_rate": [0.01, 0.05, 0.1, 0.15, 0.2], # 5 options
+            "max_depth": [3, 4, 5, 6, 7],                # 5 options
+            "subsample": [0.8, 0.9, 1.0],                # 3 options
+        },
+        # Total: 4×5×5×3 = 300 combinations
 
-        # Create synthetic data representing California's geography
-        n_samples = 1000
-        lon_samples = np.random.uniform(-124, -114, n_samples)
-        lat_samples = np.random.uniform(32, 42, n_samples)
+        "Ridge": {
+            "alpha": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0],
+        },
+        # Total: 9 combinations (fast)
 
-        major_centers = np.array([
-            [-118, 34],    # LA
-            [-122, 37.5],  # SF
-            [-117, 33],    # San Diego
-            [-121, 38.5],  # Sacramento
-            [-119, 36.5],  # Fresno area
-        ])
+        "Lasso": {
+            "alpha": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0],
+        },
+        # Total: 9 combinations
 
-        # Add major centers multiple times for proper weighting
-        lon_samples[:50] = major_centers[:, 0].repeat(10)
-        lat_samples[:50] = major_centers[:, 1].repeat(10)
-
-        X_geo = np.column_stack([lon_samples, lat_samples])
-
-        self.kmeans = KMeans(
-            n_clusters=self.n_clusters,
-            init="random",
-            n_init=10,
-            random_state=42,
-        )
-        self.kmeans.fit(X_geo)
+        "DecisionTree": {
+            "max_depth": [5, 10, 15, 20, 25, None],      # 6 options
+            "min_samples_split": [2, 5, 10, 20],         # 4 options
+            "min_samples_leaf": [1, 2, 4, 8],            # 4 options
+        }
+        # Total: 6×4×4 = 96 combinations
+    }
+    return param_grids
 ```
 
-It looks elegant: zero extra artifacts and an API that doesn't depend on anything. The problem is that **this isn't the training KMeans. It's a different one.** The only thing they share is `random_state=42`:
+In total that's 180 + 300 + 9 + 9 + 96 = 594 combinations, or 2,970 fits with 5 folds.
 
-| | Training | API |
-|---|---|---|
-| Data | 20,640 real districts | 950 uniform random points + 50 on five cities |
-| Clusters | 2 | 10 |
-| Coordinate order | latitude, longitude | longitude, latitude |
-
-A seed fixes the algorithm's random choices, not its result. With other data and another number of clusters, cluster 1 in the API has nothing to do with cluster 1 in training.
-
-**How different are they?** A local comparison on the public dataset, with a RandomForest that reproduces the saved run's metrics exactly, gives:
-
-- **98.2%** of the districts get a different label than in training.
-- Part of that is just numbering, so the comparison was repeated with the pairing of labels that favors the API the most. Even then, **19.9%** don't match.
-
-And this is what it does to the predictions on the test set:
-
-| What the model receives | MAPE |
-|---|---:|
-| Features prepared as in training | 20.40% |
-| Same features, but with the API's synthetic `cluster_label` | 20.44% |
-| Everything the API's preprocessor produces, as written | **107.01%** |
-
-The second row looks reassuring, and it's a trap. The MAPE barely moves because this model hardly uses the feature: `cluster_label` has an importance of 0.0048, against 0.4083 for `median_income`. The trick isn't right, it's just wrong somewhere that weighs very little. In a model that did rely on its clusters, there'd be no such cushion.
-
-The third row is another problem, a much bigger one, and it's the subject of the next section.
-
-**What the Transform pattern really says**
-
-The name comes from *Machine Learning Design Patterns*, by Lakshmanan, Robinson, and Munn (O'Reilly, 2020, Chapter 6), and it means the opposite of rebuilding: the transformations, with everything they learned from the training data, are saved **together with the model**, so that they're applied automatically at prediction time.
-
-A fitted KMeans is learned state, just like the means of a `StandardScaler` or the categories of a `OneHotEncoder`. **Learned state gets saved. It doesn't get recreated.**
-
-**What can you recompute in the API, then?** Whatever learns nothing from the data:
-
-- **You can recompute:** ratios between columns, `log1p`, parts of a date. They only depend on the row.
-- **You have to save:** medians for imputation, scalers, encoders, clusters, PCA, target encoding. They depend on the training set.
-
-And the usual excuses for not saving it don't hold up here. In the fix you'll see below, the complete fitted preprocessing takes 87 KB out of a 23.5 MB file. It travels inside the same artifact as the model, so they can't get out of sync. Transforming one row took about 4 ms on a laptop.
-
----
-
-### 13.2. Training/Serving Skew: The Silent Killer
-
-**Training/serving skew** is when the features the model receives in production aren't built the same way as the ones it was trained on. Huyen warns about it in Chapter 7: keeping two separate pipelines, one for training and one for inference, is a common source of bugs.
-
-**The textbook example** (hypothetical, it's not from this project):
+For RandomForest, the grid is mostly about keeping overfitting in check. A lower `max_depth` and a higher `min_samples_leaf` keep each tree from memorizing noise, and `None` lets the trees grow without a limit in case the dataset calls for deep splits:
 
 ```python
-# In your training notebook
-df['total_rooms_log'] = np.log1p(df['total_rooms'])
-
-# 6 months later, someone implements the API
-# (without reading the complete notebook)
-features['total_rooms_log'] = np.log(features['total_rooms'])  # BUG: log vs log1p
-
-# With 880 rooms the difference is 0.001 and nobody notices.
-# With 0 rooms, log1p gives 0 and log gives -inf.
+"max_depth": [10, 15, 20, 25, None],
+"min_samples_leaf": [1, 2, 4],
 ```
 
-**How this project fell into it**
-
-I'd love to tell you that this pipeline avoids the problem. It doesn't. Preprocessing is written twice, in two classes that don't know about each other:
-
-| Transformation | Training (`feature_engineer.py`) | API (`preprocessor.py`) |
-|---|---|---|
-| 8 numeric columns | median imputation + `StandardScaler` | raw values |
-| `ocean_proximity` | `OneHotEncoder` | one-hot written by hand, same columns |
-| `cluster_label` | KMeans fitted on the real data | synthetic KMeans |
-
-The model learned with standardized columns, where `total_rooms` is measured in standard deviations from the mean. The API sends it an 880. For the trees, 880 standard deviations and 80 standard deviations are the same thing: a value beyond every threshold they know.
-
-You can see it by asking for a price. This is a real district from the dataset, next to San Francisco Bay, whose recorded value is 452,600:
-
-- With `total_rooms=880`, the API's path answers **$352,009.54**.
-- With `total_rooms=80`, it answers **$352,009.54**. The same, to the cent.
-
-On the full test set, that's the 107.01% from the table: on average, the error is larger than the price of the house itself. And nothing fails. There's no exception, `/health` says everything is fine, and the response is a price that looks reasonable. **That's why it's called silent.**
-
-**The fix: a single artifact**
-
-Preprocessing is defined once, in a module that both sides import:
+For GradientBoosting, the work has to be divided between how much each tree learns and how many trees there are. A learning rate of 0.01 with 200 trees learns slowly; 0.2 with 50 finishes sooner, at some risk to accuracy. The grid tries both extremes. Separately, a `subsample` of 0.8 or 0.9 trains each tree on that fraction of the data, which also reduces overfitting.
 
 ```python
-# features.py: imported by both training and the API
-from sklearn.base import BaseEstimator, TransformerMixin
-from sklearn.cluster import KMeans
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-
-NUMERIC = ["longitude", "latitude", "housing_median_age", "total_rooms",
-           "total_bedrooms", "population", "households", "median_income"]
-
-
-class ClusterSimilarity(BaseEstimator, TransformerMixin):
-    def __init__(self, n_clusters=2, random_state=42):
-        self.n_clusters = n_clusters
-        self.random_state = random_state
-
-    def fit(self, X, y=None):
-        self.kmeans_ = KMeans(n_clusters=self.n_clusters, n_init=10,
-                              random_state=self.random_state).fit(X)
-        return self
-
-    def transform(self, X):
-        return self.kmeans_.predict(X).reshape(-1, 1)
-
-
-def build_preprocessing():
-    return ColumnTransformer([
-        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
-                          ("scale", StandardScaler())]), NUMERIC),
-        ("cat", Pipeline([("impute", SimpleImputer(strategy="most_frequent")),
-                          ("onehot", OneHotEncoder(handle_unknown="ignore"))]),
-         ["ocean_proximity"]),
-        ("geo", ClusterSimilarity(), ["latitude", "longitude"]),
-    ])
+"n_estimators": [50, 100, 150, 200],
+"learning_rate": [0.01, 0.05, 0.1, 0.15, 0.2],
 ```
 
-Training fits it, joins it to the model, and saves **both in one file**:
+For Ridge and Lasso, `alpha` goes from hardly regularizing at all (0.01) to pushing the coefficients toward 0 (500), on a roughly logarithmic scale that covers the space better than a linear one. Lasso leaves some coefficients at exactly 0, which drops features; Ridge shrinks them and keeps every one. If Lasso wins, it may be a sign that some features are noise.
 
 ```python
-# train.py
-import joblib
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
-
-from features import build_preprocessing
-
-df = pd.read_parquet("housing_imputed.parquet")  # the dataset, imputed by Step 02
-X_raw, y = df.drop(columns="median_house_value"), df["median_house_value"]
-
-# Same order as the repo: Step 03 fits on every row, Step 04 splits afterwards
-preprocessing = build_preprocessing().fit(X_raw)
-X_train, X_test, y_train, y_test = train_test_split(
-    X_raw, y, test_size=0.2, random_state=42)
-
-model = RandomForestRegressor(
-    n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9,
-    max_features="log2", random_state=42, n_jobs=-1)
-model.fit(preprocessing.transform(X_train), y_train)
-
-# One artifact: fitted preprocessing + fitted model
-pipeline = Pipeline([("preprocessing", preprocessing), ("model", model)])
-joblib.dump(pipeline, "housing_pipeline.joblib")
-
-X_test.assign(median_house_value=y_test,
-              training_prediction=pipeline.predict(X_test)).to_parquet("test_raw.parquet")
+"alpha": [0.01, 0.1, 0.5, 1.0, 5.0, 10.0, 50.0, 100.0, 500.0],
 ```
 
-And the API stops having a preprocessor of its own. It loads the file and passes it the raw row. This script runs in a separate process and compares both paths over the 4,128 rows of the test set:
+All the algorithms go through the same function:
 
 ```python
-# serve.py
-import joblib
-import numpy as np
-import pandas as pd
+def train_model_with_gridsearch(
+    model: Any,
+    param_grid: Dict[str, list],
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+    cv: int = 5
+) -> Tuple[Any, Dict[str, Any], float, Dict[str, float]]:
+    """Train model with K-fold Cross-Validation via GridSearchCV."""
 
-from app.core.preprocessor import HousingPreprocessor  # the repo's API, as written
+    start_time = time.time()
 
-test = pd.read_parquet("test_raw.parquet")
-y = test.pop("median_house_value")
-training_prediction = test.pop("training_prediction")
-pipeline = joblib.load("housing_pipeline.joblib")
+    grid_search = GridSearchCV(
+        estimator=model,
+        param_grid=param_grid,
+        cv=cv,  # 5-fold cross-validation by default
+        scoring='neg_mean_absolute_error',  # CRITICAL
+        n_jobs=-1,  # Parallelization
+        verbose=0,
+        return_train_score=True  # To detect overfitting
+    )
 
+    grid_search.fit(X_train, y_train)
 
-def mape(prediction):
-    return np.mean(np.abs(prediction - y) / y) * 100
+    training_time = time.time() - start_time
 
+    # Extract cross-validation results
+    cv_metrics = {
+        "mean_test_score": float(-grid_search.best_score_),
+        "std_test_score": float(grid_search.cv_results_['std_test_score'][grid_search.best_index_]),
+        "mean_train_score": float(-grid_search.cv_results_['mean_train_score'][grid_search.best_index_]),
+        "std_train_score": float(grid_search.cv_results_['std_train_score'][grid_search.best_index_]),
+    }
 
-api_features = HousingPreprocessor().transform(test).to_numpy(dtype=float)
-before = pipeline.named_steps["model"].predict(api_features)
-after = pipeline.predict(test)  # raw rows in, fitted preprocessing applied inside
-
-print(f"API preprocessor as written: MAPE {mape(before):.2f}%")
-print(f"Serialized pipeline:         MAPE {mape(after):.2f}%")
-print(f"Largest gap vs. training:    ${np.abs(after - training_prediction).max():.2f}")
-
-house = pd.DataFrame([{
-    "longitude": -122.23, "latitude": 37.88, "housing_median_age": 41,
-    "total_rooms": 880, "total_bedrooms": 129, "population": 322,
-    "households": 126, "median_income": 8.3252, "ocean_proximity": "NEAR BAY"}])
-for rooms in (880, 80):
-    row = house.assign(total_rooms=rooms)
-    old = pipeline.named_steps["model"].predict(
-        HousingPreprocessor().transform(row).to_numpy(dtype=float))[0]
-    print(f"total_rooms={rooms}: API ${old:,.2f} | pipeline ${pipeline.predict(row)[0]:,.2f}")
+    return grid_search.best_estimator_, grid_search.best_params_, training_time, cv_metrics
 ```
 
-The output:
-
-```
-API preprocessor as written: MAPE 107.01%
-Serialized pipeline:         MAPE 20.40%
-Largest gap vs. training:    $0.00
-total_rooms=880: API $352,009.54 | pipeline $405,361.77
-total_rooms=80: API $352,009.54 | pipeline $391,743.37
-```
-
-From 107.01% to 20.40%, and not a single cent of difference from the predictions made during training. The number of rooms matters again, too.
-
-Three notes before you copy it:
-
-- The measurement is local, on a model that reproduces the saved run exactly (MAPE of 20.40%, RMSE of 53,277.02). To get that, `KMeans` uses its default initialization, the one the pipeline had at the time of that run. The API in the repo still uses `HousingPreprocessor`, so this is the change it needs, not something it already does.
-- `joblib` stores a reference to your class, not its code. The API needs `features.py` in its image, and the same scikit-learn version you trained with.
-- The script keeps the repo's order, which fits the preprocessing before splitting the data, so that it can be compared against the saved run. In a new project, call `fit` with `X_train` only, so the test set doesn't leak into the means.
-
-**The test that would have caught it**
-
-A single test is enough to protect this: the served predictions must be the training ones.
+Four of its arguments decide how it searches. The first is the metric used to choose within each grid:
 
 ```python
-import joblib
-import numpy as np
-import pandas as pd
-
-
-def test_serving_reproduces_training_predictions():
-    rows = pd.read_parquet("test_raw.parquet")
-    expected = rows.pop("training_prediction")
-    rows = rows.drop(columns="median_house_value")
-
-    served = joblib.load("housing_pipeline.joblib").predict(rows)
-
-    np.testing.assert_allclose(served, expected, rtol=1e-6)
+scoring='neg_mean_absolute_error'
 ```
 
-With the serialized pipeline, it passes. If you run the same comparison through the API's current preprocessor, it fails like this:
+You read the MAE in dollars. With a hypothetical one of $15,000 you can say the model is off by $15,000 on average, while an R² of 0.85 still leaves you explaining what it means for the business. The RMSE is in dollars too, but large errors weigh much more in it. The `neg_` is there because GridSearchCV always maximizes, and maximizing `-MAE` is the same as minimizing the MAE. That's why the function flips the sign back when it saves the results.
 
-```
-E       Not equal to tolerance rtol=1e-06, atol=0
-E       
-E       Mismatched elements: 4128 / 4128 (100%)
+```python
+cv=5
 ```
 
-**The mantra:**
+```python
+n_jobs=-1
+```
 
-"If you can't import it, you can't trust it." If your preprocessing is copy/pasted between training and serving, **you've already lost**. And importing the code isn't enough either: you also have to load what that code learned.
+With 5 folds, each round trains on 80% and validates on 20%. Going to 10 would mean less bias and twice as many fits, which pays off when you have little data (under 1,000 rows); here there are 16,512. And `n_jobs=-1` spreads the fits over every core. If each one took 2 seconds, a hypothetical figure, RandomForest's 900 would go from 30 minutes to about 4 with 8 cores and a perfect split.
 
----
+The last argument also saves the error on the training data, and with both you can measure the gap:
 
-### 13.3. Data Drift: The Enemy This Project (Still) Doesn't Monitor
+```python
+return_train_score=True
+```
 
-Now let's talk about what this project only has halfway but is critical for production systems.
+```python
+# Both are MAE, so lower is better: overfitting shows up as a
+# train error much lower than the validation error.
+ratio = cv_metrics['mean_test_score'] / cv_metrics['mean_train_score']
+if ratio > 1.5:
+    print(f"WARNING: validation MAE is {ratio:.2f}x train MAE")
+```
 
-**Data drift** is when the distribution of your features in production changes compared to training.
+With the values Step 05 saved for its winner (MAE of 16,663.88 in training and 30,908.51 in validation), it prints:
 
-The repo includes a script that calculates PSI (`scripts/monitor_drift.py`) and a workflow that runs it every week. The catch is what they compare: by default, `train.parquet` against `test.parquet`. Both come from the same split of the same dataset, so that check can't find drift. The piece that's missing is saving the API's real requests and comparing those.
+```
+WARNING: validation MAE is 1.85x train MAE
+```
 
-Huyen covers this in Chapter 8 ("Data Distribution Shifts and Monitoring"). There are three types. The training values are real, from the 1990 census that this dataset comes from. The production ones are **hypothetical**.
+The 1.5 threshold is an arbitrary cutoff, not a standard. A gap like that doesn't disqualify the model on its own, because what counts is the validation error, but it does tell you there's room to regularize.
 
-**1. Covariate Shift:** the inputs change, but not their relationship with the price.
+### Four ways to average the same error
+
+```python
+def evaluate_model(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dict[str, float]:
+    """Evaluates model with business-focused metrics."""
+
+    y_pred = model.predict(X_test)
+    y_true = y_test.values
+
+    # Traditional metrics
+    mae = mean_absolute_error(y_test, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+    r2 = r2_score(y_test, y_pred)
+
+    # Business-focused percentage error metrics
+    mape = mean_absolute_percentage_error(y_true, y_pred)
+    smape = symmetric_mean_absolute_percentage_error(y_true, y_pred)
+    wmape = weighted_mean_absolute_percentage_error(y_true, y_pred)
+    median_ape = median_absolute_percentage_error(y_true, y_pred)
+
+    # Prediction accuracy at different thresholds
+    within_5pct = predictions_within_threshold(y_true, y_pred, 0.05)
+    within_10pct = predictions_within_threshold(y_true, y_pred, 0.10)
+    within_15pct = predictions_within_threshold(y_true, y_pred, 0.15)
+
+    return {
+        "mae": float(mae),
+        "rmse": float(rmse),
+        "r2": float(r2),
+        "mape": float(mape),
+        "smape": float(smape),
+        "wmape": float(wmape),
+        "median_ape": float(median_ape),
+        "within_5pct": float(within_5pct),
+        "within_10pct": float(within_10pct),
+        "within_15pct": float(within_15pct)
+    }
+```
+
+Predicting $500,000 when the value is $510,000 is a 2% error. Predicting $100,000 when it's $110,000 is a 9% one. Both are off by $10,000, and the second hurts the MAPE more, so cheap districts weigh more in the average. Of the other three measures, only wMAPE counts those two errors the same:
+
+```python
+mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100
+```
+
+```python
+smape = np.mean(np.abs(y_true - y_pred) / ((np.abs(y_true) + np.abs(y_pred)) / 2)) * 100
+```
+
+```python
+wmape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100
+```
+
+```python
+median_ape = np.median(np.abs((y_true - y_pred) / y_true)) * 100
+```
+
+SMAPE divides by the average of the actual and the predicted value. It runs from 0 to 200%, while MAPE has no ceiling, so one huge overprediction can't blow up the result. Despite the name it isn't perfectly symmetric: for the same error in dollars, it penalizes predicting too low a bit more.
+
+wMAPE adds up all the errors and divides them by the sum of the actual values, so $10,000 weighs the same in a cheap district as in an expensive one. It's the metric Step 06 optimizes, because it's more stable when prices vary a lot. (The registered RandomForest comes from an earlier sweep, `f73ao31m`, which still minimized plain MAPE.)
+
+The median doesn't let the extremes move it. If 95% of the predictions miss by 4% and the other 5% miss by 60%, the MAPE is 6.8% and the median is 4%.
+
+For telling someone outside the team there's an easier one:
+
+```python
+within_5pct = predictions_within_threshold(y_true, y_pred, 0.05)
+# Percentage of predictions with error <5%
+```
+
+Step 05's winner puts 24.7% of its predictions within that 5%. Widen the threshold to 10% and it's 45.3%. Stakeholders find that easier to read than a MAPE of 16.98%.
+
+### In January, the winner never reached Step 06
+
+Within each algorithm the grid chooses by MAE, and among the five the one with the lowest MAPE wins. The step saves its winner in `best_model_summary.yaml`; this is the saved file, without the 5-fold deviations:
+
+```yaml
+best_model:
+  best_model_name: GradientBoosting
+  metrics:
+    mae: 30165.953204020556
+    rmse: 46096.54538979274
+    r2: 0.8378451664971276
+    mape: 16.982594727558084
+    smape: 15.351920253241126
+    wmape: 14.679273848181436
+    median_ape: 11.255930380422164
+    within_5pct: 24.709302325581394
+    within_10pct: 45.32461240310077
+    within_15pct: 60.876937984496124
+  cv_metrics:
+    mean_test_score: 30908.51392500937
+    mean_train_score: 16663.880972609153
+  best_params:
+    learning_rate: 0.1
+    max_depth: 7
+    n_estimators: 200
+    subsample: 0.9
+  training_time: 677.9820940494537
+  source_step: 05_model_selection
+all_model_names:
+- DecisionTree
+- GradientBoosting
+- Lasso
+- RandomForest
+- Ridge
+```
+
+GradientBoosting won. The file only keeps the winner's metrics, so I can't give you the other four models' numbers.
+
+In January, that result stayed in the file. `main.py` didn't pass it to Step 06, which always tuned a random forest, and that's the model that was registered and that the series follows:
+
+| Test metric | GradientBoosting (Step 05) | RandomForest (Step 06, registered) | GradientBoosting (later sweep) |
+|---|---:|---:|---:|
+| MAPE | 16.98% | 20.40% | 16.55% |
+| RMSE | 46,096.55 | 53,277.02 | 45,076.44 |
+| MAE | 30,165.95 | 36,119.02 | 29,325.18 |
+| R² | 0.8378 | 0.7834 | 0.8449 |
+
+GradientBoosting scored better both times, in Step 05 and in the later sweep. The repo doesn't record why the January run kept RandomForest, and I won't make up a reason. If there was one, it would have fit in a one-line comment in `config.yaml`.
+
+In February the repo fixed that handoff. `main.py` now reads the winner from `best_model_summary.yaml` and passes it to Step 06, and the `RandomForest` in `config.yaml` is only used when the file can't be read. The preprocessing needs the same thing: the step that fits it saves it, and the API loads it.
+
+## The API can log the clue, but nothing compares it
+
+Once the model is deployed, what's left is watching how it answers. This project's W&B Logger (`api/app/core/wandb_logger.py`) saves a few figures if you give it an API key:
+
+```python
+wandb.log({
+    "prediction/count": len(predictions),
+    "prediction/mean": sum(predictions) / len(predictions),
+    "prediction/min": min(predictions),
+    "prediction/max": max(predictions),
+    "performance/response_time_ms": response_time_ms,
+    "model/version": model_version,
+})
+```
+
+The skew would show up there. On the test set, the mean prediction is 205,502 with the correct features and 313,737 through the API's path. With enough requests, `prediction/mean` would settle a long way from that baseline, but nothing in the repo compares the two.
+
+### The drift check compares the dataset with itself
+
+**Data drift** is when the distribution of your features in production changes compared with training. The repo includes a script that calculates PSI (`scripts/monitor_drift.py`) and a weekly workflow, whose schedule doesn't run because the file isn't on the default branch. Out of the box they compare `train.parquet` with `test.parquet`, and both come from the same split of the same dataset, so that check can't find drift. The missing piece is saving the API's real requests and comparing those.
+
+In Chapter 8, Huyen distinguishes three changes, and they don't all show up in the same place. Suppose incomes rise but a given income still goes with the same price. That's *covariate shift*, and you see it in the inputs. (The training values in these examples are real, from the 1990 census the dataset comes from; the production ones are hypothetical.)
 
 ```python
 # Training data (1990 census), median_income in tens of thousands of dollars
@@ -1045,7 +891,7 @@ Huyen covers this in Chapter 8 ("Data Distribution Shifts and Monitoring"). Ther
 # The model receives many more high-income districts than it saw in training
 ```
 
-**2. Label Shift:** the distribution of what you predict changes.
+If the prices themselves go up, what moves is the distribution of what you're predicting, and it's called *label shift*:
 
 ```python
 # Training data (1990 census)
@@ -1058,7 +904,7 @@ Huyen covers this in Chapter 8 ("Data Distribution Shifts and Monitoring"). Ther
 # it can't predict above the highest one in training
 ```
 
-**3. Concept Drift:** the relationship between features and target changes.
+In *concept drift*, the same district is no longer worth the same, even though its features haven't changed:
 
 ```python
 # Hypothetical: with remote work, being near the ocean stops
@@ -1068,17 +914,11 @@ Huyen covers this in Chapter 8 ("Data Distribution Shifts and Monitoring"). Ther
 # even if the inputs look the same
 ```
 
-**How to detect drift:**
+The measurement below only moves `median_income`, so it's an example of the first. You won't see the third one by watching inputs; that takes actual prices.
 
-The examples use the files from the previous section: the training rows as the reference and the test rows as "production", with a simulated income increase so there's something to detect.
+There are two usual tools for the inputs. Kolmogorov-Smirnov (KS) is a statistical test. The Population Stability Index (PSI), widely used in banking, compares the proportion of data in each bin. Below 0.1 it's usually read as no significant drift; between 0.1 and 0.2, as moderate drift; and from 0.2 up, as significant drift, which needs looking into and may call for retraining.
 
-**Options 1 and 2: Kolmogorov-Smirnov and Population Stability Index (PSI)**
-
-KS is a statistical test. PSI, widely used in banking, compares the proportion of data in each bin. The usual reading is:
-
-- PSI < 0.1: no significant drift
-- PSI between 0.1 and 0.2: moderate drift
-- PSI >= 0.2: significant drift, look into it and consider retraining
+The example uses the files from the fix. The training rows are the reference and the test rows stand in for production, with a simulated rise in income so there's something to detect:
 
 ```python
 import numpy as np
@@ -1114,11 +954,9 @@ simulated +10% income  PSI=0.0325  KS p-value=1.2e-19
 simulated +40% income  PSI=0.4680  KS p-value=8.7e-249
 ```
 
-Look at the second row. With a 10% increase, KS shouts (p = 1.2e-19) and PSI doesn't flinch (0.03). With thousands of rows, KS detects differences that are real but small, so a `p < 0.05` alert would go off all the time. That's why I'd use PSI for the alert and KS to investigate.
+Look at the second row. With a 10% increase, KS shouts (p = 1.2e-19) and PSI doesn't flinch (0.03). With thousands of rows, KS detects differences that are real but small, and a `p < 0.05` alert would go off all the time. That's why I'd use PSI for the alert and KS to investigate.
 
-**Option 3: Evidently AI**
-
-If you don't want to write each test, Evidently picks one per column and builds the report (this is the API from version 0.7 on):
+If you don't want to write each test, Evidently picks one per column and builds the report (this is its API from version 0.7 on):
 
 ```python
 import pandas as pd
@@ -1138,20 +976,9 @@ print("drifted columns:", result.dict()["metrics"][0]["value"])
 drifted columns: {'count': 1.0, 'share': 0.1}
 ```
 
-One column out of ten, the one with the simulated shift. The HTML shows the test used, the score, and the distributions for each column. To produce a report you don't need a database, only the two tables.
+That's one column out of ten, the one with the simulated shift. The HTML shows the test used, the score, and the distributions for each column.
 
-**When to add drift detection:**
-
-Start saving the API's inputs **from Day 1**. It's cheap, and without them there'll be nothing to compare. The alerts can wait, because:
-- You need enough traffic for each bin to have data
-- There are false positives at the beginning (people testing the API with made-up data)
-
-As a rule of thumb, **turn on the alerts when:**
-- You have several weeks of real traffic
-- You observe that production MAPE > test set MAPE
-- The model has been in production for months without retraining
-
-**Example alerting:**
+Start saving the API's inputs from day 1. It's cheap, and without them there'll be nothing to compare. The alerts can wait until each bin has enough data and people stop trying the API out with made-up districts. As a rule of thumb, turn them on when you have several weeks of real traffic, when the MAPE in production goes above the test set's, or when the model has gone months without retraining:
 
 ```python
 # W&B logger extension (what you would add to wandb_logger.py)
@@ -1171,40 +998,11 @@ class WandBLogger:
             })
 ```
 
-**The cost of NOT monitoring drift:**
+With a weekly check on real data, a shift that crosses the threshold shows up that same week. Without it, you hear about it from a customer, or when you go back and work out the MAPE of old predictions.
 
-Without drift detection, your model **fails silently**. Nobody notices until:
+### The 20.40% hides the inland districts
 
-- A customer complains: "Your predictions are very wrong lately"
-- You calculate retrospective MAPE and discover it doubled
-- You've spent 3 months serving garbage predictions
-
-With a weekly check on real data, you find out **within a week**, not months later.
-
----
-
-### 13.4. Model Monitoring: Beyond Accuracy
-
-This project's W&B Logger (`api/app/core/wandb_logger.py`) logs basic metrics:
-
-```python
-wandb.log({
-    "prediction/count": len(predictions),
-    "prediction/mean": sum(predictions) / len(predictions),
-    "prediction/min": min(predictions),
-    "prediction/max": max(predictions),
-    "performance/response_time_ms": response_time_ms,
-    "model/version": model_version,
-})
-```
-
-**This is a good start, but incomplete.** These numbers are saved, but nothing compares them with training, and the skew from Section 13.2 was right there: on the test set, the mean prediction goes from 205,502 with the correct features to 313,737 through the API's path. Watching `prediction/mean` against that baseline would have been enough to get suspicious.
-
-In real production, you also need to monitor:
-
-#### 1. Business Metrics (most important)
-
-They need the actual price, which usually arrives later. When you have it:
+The actual price usually arrives after the prediction. Once it does, you can measure the error in production, and this alert goes off when fewer than 30% of the predictions land within 10% of the actual value (on the test set, the model gets 36.2%):
 
 ```python
 # How many predictions are "very wrong"?
@@ -1222,48 +1020,7 @@ if within_10pct < 0.30:  # this model gets 36.2% on the test set
     send_alert("Model quality degraded: only {:.1%} within 10%".format(within_10pct))
 ```
 
-#### 2. Prediction Distribution
-
-```python
-# Is the model always predicting the same value?
-# (sign of a broken model or of features that arrive wrong)
-
-prediction_std = np.std(predictions)
-prediction_range = np.max(predictions) - np.min(predictions)
-
-wandb.log({
-    "prediction/std": prediction_std,
-    "prediction/range": prediction_range,
-    "prediction/median": np.median(predictions)
-})
-
-# Red flag: If std is very low
-if prediction_std < 10000:  # $10k
-    alert("Model predictions have very low variance - model may be broken")
-```
-
-#### 3. Input Feature Distribution
-
-```python
-# Are you receiving inputs outside training range?
-
-for feature in NUMERIC_FEATURES:
-    feature_values = [pred[feature] for pred in prediction_batch]
-
-    wandb.log({
-        f"input/{feature}/mean": np.mean(feature_values),
-        f"input/{feature}/p95": np.percentile(feature_values, 95),
-        f"input/{feature}/p05": np.percentile(feature_values, 5)
-    })
-
-    # Alert if there are extreme outliers
-    if np.max(feature_values) > TRAINING_MAX[feature] * 2:
-        alert(f"Extreme outlier detected in {feature}")
-```
-
-#### 4. Error Patterns
-
-Does the model consistently fail on certain segments? With the pipeline and the test set from Section 13.2:
+That error needs splitting by segment. With the fixed pipeline and its test set:
 
 ```python
 import joblib
@@ -1288,9 +1045,44 @@ NEAR BAY         22.10     436
 NEAR OCEAN       20.57     572
 ```
 
-The overall 20.40% hides that the model misses more in the inland districts than near the coast. And look at `ISLAND`: 50.45% is alarming until you see that it's **a single row**. Always publish the count next to the error.
+The overall average hides that the model misses more in the inland districts than near the coast. And look at `ISLAND`: 50.45% is alarming until you see that it's a single row. Always publish the count next to the error.
 
-#### 5. Latency Percentiles
+Some faults can be caught before the actual prices arrive. If the predictions hardly vary, the model may be broken or the features may be arriving wrong. An input far above the training maximum deserves a warning too. Latency calls for percentiles, because the slowest requests get lost in an average.
+
+```python
+# Is the model always predicting the same value?
+# (sign of a broken model or of features that arrive wrong)
+
+prediction_std = np.std(predictions)
+prediction_range = np.max(predictions) - np.min(predictions)
+
+wandb.log({
+    "prediction/std": prediction_std,
+    "prediction/range": prediction_range,
+    "prediction/median": np.median(predictions)
+})
+
+# Red flag: If std is very low
+if prediction_std < 10000:  # $10k
+    alert("Model predictions have very low variance - model may be broken")
+```
+
+```python
+# Are you receiving inputs outside training range?
+
+for feature in NUMERIC_FEATURES:
+    feature_values = [pred[feature] for pred in prediction_batch]
+
+    wandb.log({
+        f"input/{feature}/mean": np.mean(feature_values),
+        f"input/{feature}/p95": np.percentile(feature_values, 95),
+        f"input/{feature}/p05": np.percentile(feature_values, 5)
+    })
+
+    # Alert if there are extreme outliers
+    if np.max(feature_values) > TRAINING_MAX[feature] * 2:
+        alert(f"Extreme outlier detected in {feature}")
+```
 
 ```python
 # The current logger saves the time of each request
@@ -1310,7 +1102,7 @@ if np.percentile(response_times, 99) > 200:  # 200ms
     alert("API latency p99 exceeds 200ms")
 ```
 
-**Recommended dashboard (W&B or Grafana).** This is an illustrative layout, not a screenshot: the blanks are what you'd have to fill in with production data, and the baselines are the real ones from the test set.
+All of that fits on a W&B or Grafana dashboard. This is an illustrative layout, not a screenshot: the blanks get filled in with production data, and the baselines are the real ones from the test set.
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -1333,13 +1125,9 @@ if np.percentile(response_times, 99) > 200:  # 200ms
 └──────────────────────────────────────────────┘
 ```
 
----
+## The API starts even when MLflow is down
 
-### 13.5. Cascading Fallback: Resilience When Loading the Model
-
-This project does implement a resilience pattern well: when it starts, the API looks for the model in several places, in order, until it finds one. I call it a cascading fallback. Don't confuse it with the *Cascade* pattern from *Machine Learning Design Patterns*, which is something else: splitting a problem into several chained models.
-
-Look at the `ModelLoader` in `api/app/core/model_loader.py` (simplified):
+This resilience pattern is well solved. When it starts, the API looks for the model in several places, in order, until it finds one. This is how the `ModelLoader` in `api/app/core/model_loader.py` does it (simplified):
 
 ```python
 def load_model(self) -> Any:
@@ -1372,21 +1160,9 @@ def load_model(self) -> Any:
     raise ValueError("No model path configured")
 ```
 
-**What does this achieve?**
+I call it a cascading fallback. Don't confuse it with the *Cascade* pattern from *Machine Learning Design Patterns*, which is something else: splitting a problem into several chained models.
 
-**Resilience to failures:**
-- MLflow server down at startup → API loads the model from GCS
-- GCS doesn't respond → API uses the local model
-- Once the model is in memory, MLflow or GCS can go down without affecting predictions
-
-It has a cost: the three sources may hold different versions, and the API would start with an old model without complaining. That's why it matters that each response is logged with its `model_version`.
-
-**Deployment flexibility:**
-- **Production:** Uses MLflow (robust versioning)
-- **Staging:** Uses GCS (simpler)
-- **Local development:** Uses local file (no credentials)
-
-**Same code, three environments:**
+If MLflow is down at startup, the API loads the model from GCS, and if GCS doesn't respond, it uses the local one. With the model already in memory, both can go down without affecting predictions. The same code also covers three environments, and only the variables change:
 
 ```bash
 # Production
@@ -1405,28 +1181,20 @@ docker run -v $(pwd)/models:/app/models \
            housing-api
 ```
 
-**What's missing (and you should add):**
+The cost looks a lot like the problem this post started with. The three sources may hold different versions, and the API would start with an old model without complaining. That's why each response should be logged with an exact version. The `model_version` the API logs doesn't always have one: when the model comes from GCS or from disk, it's just the file name.
 
-#### 1. Circuit Breaker Pattern (Only If You Query MLflow More Than Once)
+### When the network fails, starting up can take minutes
 
-The API loads the model a single time, at startup. **It doesn't query MLflow for each prediction**, so today a circuit breaker would protect nothing. It'd make sense if you added a task that checks every so often whether there's a new version:
+The loader doesn't set any timeout, so MLflow's defaults apply: 120 seconds per HTTP request and up to 7 retries. With the server down, your API can take minutes to start before it tries GCS. You can change that without touching the code:
 
-```python
-from circuitbreaker import circuit
-
-@circuit(failure_threshold=5, recovery_timeout=60)
-def find_production_version(model_name, tracking_uri):
-    """
-    If MLflow fails 5 consecutive times, the circuit opens
-    and for 60 seconds the calls fail without touching the network.
-    """
-    client = MlflowClient(tracking_uri)
-    return client.get_model_version_by_alias(model_name, "production").version
+```bash
+docker run -e MLFLOW_HTTP_REQUEST_TIMEOUT=10 \
+           -e MLFLOW_HTTP_REQUEST_MAX_RETRIES=2 \
+           -e MLFLOW_MODEL_NAME=housing_price_model \
+           housing-api
 ```
 
-**Why:** without it, each check against a downed MLflow waits for the whole timeout. With it, after five failures it stops trying until the server has had time to recover, and the API keeps serving the model it already has.
-
-#### 2. Retry with Exponential Backoff
+GCS has transient failures too, and a retry that waits a little longer each time keeps one of them from bringing down the startup:
 
 ```python
 from tenacity import retry, stop_after_attempt, wait_exponential
@@ -1448,24 +1216,7 @@ def load_from_gcs(self, bucket_name, blob_path):
     return pickle.loads(blob.download_as_bytes())
 ```
 
-**Why:** GCS can have transient failures (rate limiting, network blips). Automatic retry prevents a momentary failure from bringing down your API.
-
-#### 3. Timeout Configuration
-
-The loader doesn't set any timeout, so MLflow's defaults apply: 120 seconds per HTTP request and up to 7 retries. With the server down, your API can take minutes to start before trying GCS. You can change it without touching the code:
-
-```bash
-docker run -e MLFLOW_HTTP_REQUEST_TIMEOUT=10 \
-           -e MLFLOW_HTTP_REQUEST_MAX_RETRIES=2 \
-           -e MLFLOW_MODEL_NAME=housing_price_model \
-           housing-api
-```
-
-**Why:** A short timeout fails fast and moves on to the next source.
-
-#### 4. Health Check Endpoint
-
-The API already has `/health`, which says whether the model is loaded. What's missing is one that also checks the dependencies. `settings` and `model_loader` are the API's own:
+The API already has `/health`, which says whether the model is loaded. What's missing is one that also checks the dependencies (`settings` and `model_loader` are the API's own):
 
 ```python
 from fastapi import APIRouter
@@ -1513,419 +1264,84 @@ With MLflow down, no GCS credentials, and a simulated model already loaded, it r
 }
 ```
 
-**Why:** It tells you, the person on call, what's broken. If MLflow is down but the model is already in memory, the API is "degraded" but functional. For that same reason, leave `/health` as the probe that Cloud Run or Kubernetes uses: you don't want them to restart a healthy API because MLflow went down.
+That tells you, the person on call, what's broken. For Cloud Run or Kubernetes, keep using `/health`, because a "degraded" API with the model in memory still works, and you don't want it restarted because MLflow went down.
 
----
-
-### 13.6. Feature Store Anti-Pattern: When You DON'T Need One
-
-Feature Stores (Feast, Tecton, Databricks) are very popular, and Huyen covers them in Chapter 10, among the infrastructure tools. But for a project with one model and few features, they're usually **overkill**.
-
-**When you DO need a Feature Store:**
-
-1. **You reuse features across multiple models**
-   - Example: `customer_lifetime_value` is used in 10 different models
-   - Without feature store: Each model recalculates the same feature (waste)
-   - With feature store: Calculate once, serve many times
-
-2. **You need features with different freshness**
-   - Batch features: Calculated daily (credit score)
-   - Real-time features: Calculated per request (current location)
-   - Feature store orchestrates both
-
-3. **Many teams share features and skew is hard to control**
-   - Feature store gives training and serving the same definition of each feature
-
-**When you DON'T need a Feature Store (like this project):**
-
-1. **All features are computed on-the-fly**
-   - This project: Features are straightforward (lat, lon, income, age)
-   - The rest is scaling, one-hot, and `cluster_label`, and they fit inside the serialized pipeline
-   - No complex aggregations like "average income in last 30 days"
-
-2. **Single model consumes the features**
-   - No reuse across models
-   - Feature store would add complexity without benefit
-
-3. **Latency isn't tight**
-   - Transforming a row and predicting took about 10 ms on a laptop
-   - If you needed much less than that, pre-computing features would be worthwhile
-
-**Real cost of a Feature Store:**
-
-- **Infrastructure:** Redis/DynamoDB for serving, Spark for batch processing
-- **Cost:** Servers that stay on even when there's no traffic
-- **Complexity:** Another system to monitor, debug, operate
-
-**Lightweight alternative:** the pipeline from Section 13.2, which computes the features on-the-fly with the state it learned in training:
+A circuit breaker, on the other hand, would protect nothing here: the API loads the model a single time and doesn't query MLflow for each prediction. It'd make sense if you added a task that checks every so often for a new version. Without the breaker, each check against a downed MLflow waits out the whole timeout. With it, after five failures the task stops trying for 60 seconds, and the API keeps serving the model it already has.
 
 ```python
-pipeline = joblib.load("housing_pipeline.joblib")
-prediction = pipeline.predict(raw_row)  # scales, encodes, clusters, and predicts
+from circuitbreaker import circuit
+
+@circuit(failure_threshold=5, recovery_timeout=60)
+def find_production_version(model_name, tracking_uri):
+    """
+    If MLflow fails 5 consecutive times, the circuit opens
+    and for 60 seconds the calls fail without touching the network.
+    """
+    client = MlflowClient(tracking_uri)
+    return client.get_model_version_by_alias(model_name, "production").version
 ```
-
-It solves the skew without adding another system.
-
-**When to reconsider:**
-
-- If you add features like "average house price in zipcode" (requires DB query)
-- If preprocessing starts to weigh in your response time
-- If you add a second model that reuses a good part of the features
-
-Until then, YAGNI (You Ain't Gonna Need It).
-
----
-
-### 13.7. Production Readiness: An Honest Checklist
-
-After going through the code and running it, here's the **real** state of this project:
-
-#### What This Project Does Well
-
-1. **Complete versioning**
-   - Models in MLflow Registry with metrics, parameters, and tags
-   - Data artifacts in GCS
-   - Code in git
-   - Config in versioned YAML
-
-2. **Reproducibility**
-   - Fixed seeds (`random_state=42`)
-   - Pinned dependencies (`uv.lock`)
-   - The metrics of the saved run can be reproduced exactly from the public dataset
-
-3. **CI and controlled promotion**
-   - Pushes to the main branches and pull requests run lint, tests, and an MLflow check
-   - Training, registering, and testing the API image is launched by hand from GitHub Actions
-   - Promoting to Production is manual too, with minimum R² and maximum MAPE thresholds
-
-4. **API Design**
-   - Pydantic validation
-   - Cascading fallback (MLflow→GCS→Local)
-   - Lifespan management (load model once, not per request)
-   - Batch prediction support
-
-5. **Observability (Basic)**
-   - W&B logging of predictions, with the model version
-   - Response time tracking
-
-#### What's Missing (And When To Add It)
-
-1. **A Single Preprocessing for Training and Serving** [MISSING]
-   - **Impact:** Critical (107.01% MAPE as served, versus 20.40%)
-   - **Cost:** Low (serialize the pipeline and add the parity test, Section 13.2)
-   - **When:** Before serving a single prediction
-
-2. **Tests for Steps 02 to 07 and for the API** [MISSING]
-   - **Impact:** High (coverage of `src/` is 9%)
-   - **Cost:** Medium
-   - **When:** Now, starting with the preprocessing
-
-3. **Data Drift Detection** [HALFWAY]
-   - **Impact:** High (model fails silently)
-   - **Cost:** Medium (save the API's inputs and compare them with training)
-   - **When:** Save the inputs from Day 1, alerts once there's traffic
-
-4. **Model Performance Tracking** [MISSING]
-   - **Impact:** High (don't know if model degrades)
-   - **Cost:** Low (extend W&B logger)
-   - **When:** As soon as you have actual prices to compare
-
-5. **Automated Deployment and Rollback** [MISSING]
-   - **Impact:** Medium (deploying to Cloud Run is a script you run by hand, and so is going back to an earlier version)
-   - **Cost:** Medium
-   - **When:** When you deploy often enough for it to hurt
-
-6. **Advanced Monitoring Dashboards** [MISSING]
-   - **Impact:** Medium (better debugging)
-   - **Cost:** Medium (Grafana + Prometheus)
-   - **When:** When more than one person is on call
-
-7. **Circuit Breakers** [MISSING]
-   - **Impact:** Low today (the model is loaded only once)
-   - **Cost:** Low (`circuitbreaker` library)
-   - **When:** If you query MLflow while serving
-
-8. **Canary Deployments** [MISSING]
-   - **Impact:** Low at this scale
-   - **Cost:** High (requires traffic splitting)
-   - **When:** If you deploy several times a week
-
-9. **Feature Store** [MISSING]
-   - **Impact:** None (features are lightweight)
-   - **Cost:** High
-   - **When:** Never, unless you add heavy features
-
-**Overkill For This Project:**
-
-- Multi-model orchestration (A/B testing)
-- Real-time retraining
-- Federated learning
-- AutoML pipeline
-
-#### Prioritized Recommendations
-
-**FIRST (Correctness):**
-
-1. Serialize the preprocessing together with the model and delete `HousingPreprocessor`
-2. Add the parity test to CI
-3. Commit `app/models/schemas.py` so the API's tests can run
-
-**THEN (Stabilization):**
-
-4. Cover Steps 02 to 07 with tests
-5. Add the `/health/deep` endpoint, timeouts, and retry with backoff
-6. Save each request with its prediction and model version
-
-**WITH REAL TRAFFIC (Monitoring):**
-
-7. Point the drift workflow at the real requests instead of `test.parquet`
-8. Configure alerts in W&B when MAPE clearly exceeds the test set's (20.40%)
-9. Decide what to do when PSI > 0.2: investigate first, retrain later
-
-**IF IT GROWS (Optimization):**
-
-10. Automate deployment and rollback
-11. Add Redis for prediction caching (if latency is an issue)
-12. Configure Grafana dashboard for business metrics
-
-**DON'T Do (Until You Scale 10x):**
-
-- Don't implement Feature Store
-- Don't add Kafka streaming
-- Don't use Kubernetes (Cloud Run is sufficient)
-- Don't implement multi-model serving (until clear use case)
-
----
-
-### 13.8. The Difference Between "Works" and "Works in Production"
-
-You've probably run into models in production that have:
-
-- Notebooks instead of modular scripts
-- Models saved as `model_v3_FINAL_FINAL.pkl`
-- Zero tests
-- Manual deployment with `scp`
-- No monitoring
-
-This project has:
-
-- Modular code
-- MLflow Registry with numbered versions and aliases
-- CI on each push, with tests that cover Step 01
-- Scripted deployment to Cloud Run
-- Basic W&B monitoring
-
-And even so, its API multiplies the model's error by five. That's the difference between "works" and "works in production": **everything responds, nothing fails, and the predictions are wrong.**
-
-Not all the gaps weigh the same. Advanced monitoring, circuit breakers, or canary deployments **only matter when you have real users and significant traffic**, and there's no need to optimize for problems you don't have yet. That the API receives the same features as the model matters from the first prediction.
-
-My rule: the simplest system that meets the requirements, but first check that it meets them.
-
----
 
 <a name="conclusions"></a>
 <a name="conclusiones"></a>
-## 14. Conclusions: MLOps As an Engineering Discipline
+## Correct first, better later
 
-### What This Pipeline Implements (And Why It Matters)
+This project would pass most checklists. The data is in GCS, the code and configuration are in git, the seeds are fixed, and `uv.lock` pins the training environment. Each model in the registry keeps its parameters and metrics. Pull requests run lint and tests, and promoting a model to Production requires a minimum R² and a maximum MAPE. The service validates its inputs with Pydantic and can log each request to W&B.
 
-This is not a scikit-learn tutorial. It's a complete system, from the raw data to the API, that implements:
+Even so, the API multiplies the model's error by five.
 
-1. **Complete versioning:** Data (GCS), code (git), models (MLflow), configuration (YAML)
-2. **Reproducibility:** Same code + same config + same seed = same model
-3. **Observability:** Structured logs, metrics in W&B, tracking in MLflow
-4. **Testing:** a suite that covers Step 01 (80% of the files it imports, 9% of all of `src/`)
-5. **CI/CD:** GitHub Actions with automated tests, and training and promotion launched by hand
-6. **Deployment:** REST API with FastAPI, frontend with Streamlit, Docker Compose ready
-7. **Data-backed decisions:** Every choice (imputation, K clusters, hyperparameters) has quantifiable metrics
-8. **Production patterns:** cascading fallback when loading the model, and a pending lesson about the Transform pattern
+All that order didn't prevent the bug, but it made it possible to find. The model, its parameters, and its metrics had been saved; the same data and the same seed gave the same model; there was a figure, 20.40%, to compare against. Being an MLOps engineer means building systems where models are one more piece, and what broke here was the piece next to it, where there were no tests.
 
-### The Anti-Patterns It Avoids (That Kill Projects)
+### What order to fix it in
 
-**X Notebooks in production:** Everything is modular and testable Python. Notebooks are great for exploration, terrible for reliable systems.
+| What | Why | Cost | When |
+|---|---|---|---|
+| A single preprocessing, without `HousingPreprocessor`, and the parity test in CI | 107.01% MAPE as served, versus 20.40% | Low | Before serving a single prediction |
+| Tests for Steps 02 to 07 and for the API, with `app/models/schemas.py` in git | Coverage of `src/` is 9% | Medium | Now, starting with the preprocessing |
+| Drift on the real inputs instead of `test.parquet` | The model fails without warning | Medium | Save each request with its prediction from day 1; alerts, once there's traffic |
+| Tracking the error in production | You don't know whether the model is degrading | Low | As soon as you have actual prices, with an alert if the MAPE clearly exceeds 20.40% |
+| Automated deployment and rollback | Both are run by hand | Medium | When you deploy often enough for it to hurt |
+| Dashboards with Grafana and Prometheus | Easier debugging | Medium | When more than one person is on call |
+| Circuit breaker | Little impact: the model is loaded once | Low | If you query MLflow while serving |
+| Canary deployments | Little impact at this scale | High | If you deploy several times a week |
+| Feature store | None: the features are lightweight | High | Never, unless you add heavy features |
 
-**X Hardcoded configuration:** config.yaml versioned in git. If you change a parameter, it's recorded in the commit, with date and author.
+The `/health/deep` endpoint, the timeouts, and the retries come right after the tests. When PSI goes above 0.2, investigate first and retrain later. Redis for caching predictions is only needed if latency becomes a problem. And until you scale 10x, leave out Kafka, Kubernetes, and serving several models at once, because Cloud Run with HTTP is enough and autoscales on its own.
 
-**X "I used median because yes":** Compared 4 imputation strategies with quantifiable metrics. The best one (iterative, with a RandomForest) got an RMSE of 48.80, versus 450.53 for the median and 65.48 for KNN.
+### With another dataset, some choices would change
 
-**X Models as `final_v3_REAL_final.pkl`:** MLflow Registry with numbered versions and metadata. You know what hyperparameters and what metrics each version has.
+The KMeans was chosen with the silhouette and not with cross-validation of the complete model, which is more rigorous and slower. It matters little here, because `cluster_label` weighs 0.0048. If clustering is important in your model, reconsider it.
 
-**X "I don't know what hyperparameters I used 3 months ago":** Each registered version keeps its hyperparameters, its test set metrics, and the number of features.
+The sweep's 60 runs are a reasonable budget for a dataset this size, but a complex one, with many non-linear interactions, might need more than 200. The steps run one after another, and the slowest are the search ones: in Step 05, GradientBoosting's grid alone took 678 seconds, a little over 11 minutes. If your pipeline takes hours, look at parallel tasks with Airflow or Prefect.
 
-**X Manual deployment with scp:** Docker + a script that builds the image and publishes it to Cloud Run. Somebody still has to launch it, but nobody copies files to a server.
+MAPE works with these prices, which go from about $15,000 to $500,000 and are never zero. With values close to zero the division blows up, and if large errors are what worries you, use RMSE.
 
-**And one it didn't avoid, Training/Serving Skew:** Preprocessing is written twice and the two versions don't match. Section 13.2 shows what it costs and how to fix it.
+### What the parity test costs
 
-### Conscious Trade-Offs (Because There Are No Perfect Solutions)
+The test fits in a few lines, but it asks for something in return. Every training run has to leave behind some raw rows with their predictions, and the API has to load the same module and the same scikit-learn version that produced them.
 
-This project makes deliberate decisions. Here are the trade-offs and when to reconsider them:
+Almost everything else can wait. This project took months to reach this state, and you don't need to implement all of it on the first day. Start by versioning with git and a `requirements.txt`, and write a few smoke tests, with this one among the first. After that come Docker, CI, MLflow, and monitoring, in that order. My rule is the simplest system that meets the requirements, but first check that it meets them.
 
-**1. Cluster optimization independent of final model:**
+With the test in place, when someone brings you a model that's 3.4 points better, you'll be able to tell them whether those points make it to the API.
 
-Optimizes KMeans with silhouette score instead of cross-validation of complete model. **Faster but less rigorous.** Here it matters little, because `cluster_label` has an importance of 0.0048. Reconsider if clustering is one of your model's important features.
+## References and resources
 
-**2. 60 sweep runs in W&B:**
+**Books:**
+- Géron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow* (3rd ed.). O'Reilly. Chapter 2 is the base of this project: the California Housing dataset, the feature engineering, and the model selection. The book focuses on the model, and this series adds the production infrastructure.
+- Huyen, C. (2022). *Designing Machine Learning Systems*. O'Reilly. Chapter 7 deals with deployment and the danger of keeping two pipelines; Chapter 8, with drift and monitoring; Chapter 10, with infrastructure, including feature stores. If you only read one book about MLOps, make it this one.
+- Lakshmanan, V., Robinson, S., & Munn, M. (2020). *Machine Learning Design Patterns*. O'Reilly. Chapter 6 collects the reproducibility patterns, including Transform.
 
-It's a reasonable budget for California Housing (medium dataset, ~20k samples). **You might need 200+ runs** on complex datasets with many non-linear interactions.
+**Tools:** [MLflow](https://mlflow.org/) for the registry and experiments, [Weights & Biases](https://wandb.ai/) for the sweeps, [Hydra](https://hydra.cc/) for configuration, [FastAPI](https://fastapi.tiangolo.com/) for the API, [Streamlit](https://streamlit.io/) for the frontend, [Google Cloud Storage](https://cloud.google.com/storage) for the artifacts, [Evidently AI](https://evidentlyai.com/) for drift, and [Docker](https://www.docker.com/) for the containers.
 
-**3. Sequential pipeline without parallelization:**
-
-Steps run one after another. The slowest are the search ones: in Step 05, GradientBoosting's grid alone took 678 seconds, a little over 11 minutes. If your pipeline takes hours, use Airflow/Prefect with parallel tasks.
-
-**4. MAPE as primary metric:**
-
-Works for this dataset (prices between roughly $15k and $500k, no zeros). **Doesn't work** if you have values close to zero (division by zero) or if you want to penalize large errors disproportionately (use RMSE).
-
-**5. Data drift detection halfway:**
-
-The repo calculates PSI, but between two pieces of the same dataset (Section 13.3). To make it useful, you have to save the API's inputs from Day 1 and compare those.
-
-**6. Synthetic KMeans in the API:**
-
-This was the trade-off that didn't pay off. It saved 87 KB and in exchange 98.2% of the districts get a different label (Section 13.1). The MAPE doesn't show it, but only because the model hardly uses that feature.
-
-### What's Missing (And When To Add It)
-
-The complete checklist is in Section 13.7. In order:
-
-1. **Correctness, before serving anything:** a single serialized preprocessing and the parity test
-2. **Stabilization:** tests for Steps 02 to 07, deep health check, timeouts, and retries
-3. **Monitoring, with real traffic:** drift on the API's inputs and alerts on MAPE
-4. **Optimization, if it grows:** automated deployment and rollback, caching, dashboards
-
-**DON'T do (until you scale 10x):**
-- Feature Store (features are lightweight)
-- Kafka streaming (Cloud Run with HTTP is sufficient)
-- Kubernetes (Cloud Run autoscales without complexity)
-- Multi-model A/B testing (until clear use case)
-
-### The Uncomfortable Truth About MLOps
-
-Plenty of models never leave the notebook, and some of the ones that do reach production break without anyone noticing.
-
-**Why?**
-
-Not because the models are bad. It's because:
-
-- The engineer who trained the model is no longer at the company
-- Nobody knows what hyperparameters were used
-- Preprocessing in production is different from training
-- There are no tests, so every change breaks something
-- Deployment depends on steps that only one person remembers
-- There's no monitoring, model fails silently for months
-
-This project avoids several of those problems and fell squarely into the third one. What made it possible to find it and measure it were basic software engineering principles:
-
-- **Versioning:** The model, its parameters, and its metrics were saved
-- **Reproducibility:** The same data and the same seed gave the same model
-- **Observability:** There was a figure, 20.40%, to compare against
-
-And what would have prevented it is the one that was missing: **a test comparing what's trained with what's served.**
-
-### The Most Important Lesson
-
-This project doesn't use the best model it tried. GradientBoosting got a MAPE of 16.98% and RandomForest, the one that's registered, 20.40%.
-
-Those 3.4 points matter, and changing the algorithm is one line in `config.yaml`. But put them next to the other figure: **the preprocessing in the API costs almost 87 points.** No algorithm makes up for that.
-
-That's why, before looking for a better model, I'd check that the system:
-
-- Serves the same model you evaluated, with the same features
-- Records which version answered each request
-- Can go back to an earlier version, even if it's by hand
-- Can be understood and modified by someone who didn't write it
-- Logs enough information to debug problems
-
-**An improvement in MAPE is worth nothing if it doesn't make it to the API.**
-
-### Who This Post Is For
-
-If you are:
-
-- **Data Scientist** trying to take your first model to production → This is your roadmap
-- **ML Engineer** explaining why "you can't just deploy the notebook" → Send this post
-- **Engineering Manager** evaluating if your team does MLOps correctly → Use Section 13.7 as checklist
-- **Student** wanting to learn MLOps beyond tutorials → This is real code, with its mistakes included
-
-### The Next Step
-
-This post is long because I didn't want to simplify. MLOps is complex. There are trade-offs in every decision.
-
-But don't let complexity paralyze you. **Start simple, iterate, improve.**
-
-1. **Week 1:** Basic versioning (git + requirements.txt)
-2. **Week 2:** Basic tests (at least smoke tests)
-3. **Week 3:** Docker for consistent deployment
-4. **Week 4:** Basic CI (GitHub Actions running tests)
-5. **Month 2:** MLflow for model registry
-6. **Month 3:** Basic monitoring (W&B or Prometheus)
-
-**You don't need to implement everything on Day 1.** This project took months to reach this state.
-
-### The Last Word
-
-**Being an MLOps engineer is not just training models—it's building systems where models are one more piece.**
-
-What separates a research project from a production product is:
-
-- **Order:** Everything in its place (not "works on my machine")
-- **Testing:** What isn't tested, breaks (and here it broke right where there were no tests)
-- **Observability:** If you can't measure it, you can't improve it (W&B + MLflow)
-- **Reproducibility:** Today and in 6 months should give the same result (fixed seeds, Docker)
-- **Automation:** Humans are bad at repetitive tasks (CI/CD)
-- **Humility:** Recognizing what's missing and when to add it (Section 13.7)
-
-This post doesn't teach you to be better at machine learning.
-
-**It teaches you to be better at machine learning engineering.**
-
-And that difference is what separates models in notebooks from models in production creating real value.
-
----
-
-You don't need to implement everything in this post. If you're only going to take one thing with you, make it the parity test from Section 13.2. For the rest, use the Production Checklist (Section 13.7) to prioritize what you need and when.
-
----
-
-## References and Resources
-
-**Fundamental books:**
-- Géron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow* (3rd ed.). O'Reilly.
-  - **Chapter 2:** Base of this project (California Housing dataset, feature engineering, model selection)
-  - Focus on ML, this post adds production infrastructure
-- Huyen, C. (2022). *Designing Machine Learning Systems*. O'Reilly.
-  - **Chapter 7:** Model deployment and the danger of keeping two pipelines (Section 13.2 of this post)
-  - **Chapter 8:** Data Distribution Shifts and Monitoring (Sections 13.3 and 13.4)
-  - **Chapter 10:** Infrastructure and tooling, including feature stores (Section 13.6)
-  - **Complete book:** If you only read one book about MLOps, make it this one
-- Lakshmanan, V., Robinson, S., & Munn, M. (2020). *Machine Learning Design Patterns*. O'Reilly.
-  - **Chapter 6:** Reproducibility patterns, including Transform (Section 13.1)
-
-**Tools (with links to docs):**
-- [MLflow](https://mlflow.org/): Model registry and experiment tracking
-- [Weights & Biases](https://wandb.ai/): Sweep and experiment visualization
-- [Hydra](https://hydra.cc/): Configuration management with composable configs
-- [FastAPI](https://fastapi.tiangolo.com/): REST API framework with Pydantic validation
-- [Streamlit](https://streamlit.io/): Interactive frontend for ML apps
-- [Google Cloud Storage](https://cloud.google.com/storage): Artifact storage
-- [Evidently AI](https://evidentlyai.com/): Data drift detection (recommended for production)
-- [Docker](https://www.docker.com/): Containerization and reproducibility
-
-**Complete repository:**
-- [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
-  - `/api`: FastAPI with cascading fallback, and the preprocessing that needs replacing
-  - `/src`: Modular pipeline (01-07) with MLflow tracking
-  - `/tests`: Tests for Step 01 and shared fixtures
-  - `/.github/workflows` (at the root of the repository): CI, training, promotion, and drift
-
----
+**Repository:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
+- `/api`: FastAPI with the cascading fallback, and the preprocessing that needs replacing
+- `/src`: the modular pipeline (01-07) with MLflow tracking
+- `/tests`: tests for Step 01 and shared fixtures
+- `/.github/workflows` (at the root of the repository): CI, training, promotion, and drift
 
 **Author:** Carlos Daniel Jiménez
 **Email:** danieljimenez88m@gmail.com
 **LinkedIn:** [linkedin.com/in/djimenezm](https://www.linkedin.com/in/djimenezm)
 **Date:** January 2026
-
----
 
 ## Navigation
 
