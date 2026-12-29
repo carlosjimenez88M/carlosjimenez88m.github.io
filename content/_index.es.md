@@ -1,4 +1,5 @@
 ---
+layout: front
 description: "Carlos Daniel Jiménez estudia cómo las canciones y las historias construyen arcos argumentales y qué pierden los embeddings, y escribe sobre ingeniería de software de IA y Edge AI."
 featured: 2026-11-03-qotsa-from-loop-to-arc
 # Se usa mientras el ensayo destacado no tenga versión en español.

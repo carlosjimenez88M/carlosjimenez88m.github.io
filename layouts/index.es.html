@@ -1,0 +1,74 @@
+{{ define "main" }}
+{{- /* English is the main language of the site. This page keeps the essays that
+       exist in Spanish apart from the latest studies in English. */ -}}
+{{- $essays := partial "lines/essays.html" . }}
+{{- $featuredPage := site.GetPage .Params.featured }}
+{{- $featured := index (where $essays "page" $featuredPage) 0 }}
+{{- $rest := where $essays "page" "ne" $featuredPage }}
+{{- $spanish := slice }}{{ $english := slice }}
+{{- range $rest }}
+  {{- if eq .page.Lang "es" }}{{ $spanish = $spanish | append . }}{{ else }}{{ $english = $english | append . }}{{ end }}
+{{- end }}
+<div class="home">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Carlos Daniel Jiménez · investigación e ingeniería</p>
+      <h1>Cómo construyen <em>arcos argumentales</em> las canciones y las historias, y qué pierden los embeddings.</h1>
+      <p class="hero-lead">Estudio cómo desarrollan significado las letras, los álbumes y las novelas,
+        con embeddings, lectura atenta y experimentos estadísticos.</p>
+      <p class="hero-sub">Las mismas preguntas (qué conserva un vector, qué no encuentra un retriever, qué funciona
+        con restricciones reales) guían lo que escribo sobre <a href="/es/ai-engineering/">ingeniería de software de IA</a>
+        y <a href="/es/edge-ai/">Edge AI con Raspberry Pi</a>.</p>
+      <p class="hero-actions">
+        <a class="btn-primary" href="{{ $featuredPage.RelPermalink }}">Leer el ensayo destacado →</a>
+        <a class="link-quiet" href="/es/start-here/">Empieza aquí</a>
+      </p>
+    </div>
+    {{ partial "home/plate.html" . }}
+  </section>
+
+  {{ partial "home/featured.html" (dict "item" $featured "home" .) }}
+
+  {{- with $spanish }}
+  <section class="track" aria-labelledby="en-espanol">
+    <div class="track-header"><h2 id="en-espanol">Más ensayos en español</h2></div>
+    <div class="card-grid">
+      {{- range first 3 . }}{{ partial "essay_card.html" . }}{{ end }}
+    </div>
+    <a class="link-quiet" href="/es/post/">Todos los ensayos en español →</a>
+  </section>
+  {{- end }}
+
+  <div class="secondary-tracks">
+    <section aria-labelledby="en-ingles">
+      <div class="track-header"><h2 id="en-ingles">Últimos estudios en inglés</h2></div>
+      <p class="track-desc">La mayor parte del archivo está en inglés y todavía no tiene traducción.</p>
+      {{- range first 4 $english }}{{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}{{ end }}
+      <a class="link-quiet" href="/post/" hreflang="en">Archivo completo en inglés →</a>
+    </section>
+    <section aria-labelledby="lineas">
+      <div class="track-header"><h2 id="lineas">Tres líneas de trabajo</h2></div>
+      <p class="track-desc">Cada línea reúne sus ensayos en los dos idiomas.</p>
+      {{- range hugo.Data.lines.order }}
+      {{- $info := index hugo.Data.lines.lines . }}
+      {{- $line := . }}
+      {{- with site.GetPage $info.hub }}
+      <article class="list-row" data-line="{{ $line }}">
+        <h3><span class="track-num">{{ $info.number }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Params.hubDescription }}</p>
+      </article>
+      {{- end }}
+      {{- end }}
+    </section>
+  </div>
+
+  <section class="advisory" aria-labelledby="advisory-title">
+    <div>
+      <h2 id="advisory-title">Tu sistema da respuestas. ¿En cuáles puedes confiar?</h2>
+      <p>También trabajo con equipos de ingeniería. Un diagnóstico acotado examina un flujo de RAG o de agentes,
+        normalmente con 20 a 30 casos durante dos semanas.</p>
+    </div>
+    <a class="btn-outline" href="/es/work-with-me/">Trabaja conmigo →</a>
+  </section>
+</div>
+{{ end }}

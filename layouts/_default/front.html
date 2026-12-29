@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{- /* Both languages share this page. Its text lives in content/_index.md and
-       content/_index.es.md. */ -}}
+{{- /* The home page of both languages: content/_index.md and content/_index.es.md
+       hold its text and choose this template with "layout: front". */ -}}
 {{- $essays := partial "lines/essays.html" . }}
 {{- $t := .Params.home }}
 {{- $featuredPage := partial "essay_ref.html" .Params.featured }}
