@@ -12,7 +12,7 @@ Investigo la música a través de embeddings y arcos argumentales, y estudio có
 
 Empieza por [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/): 120 canciones de 1980 a 2026, en inglés y en español, leídas por un modelo de lenguaje y medidas con embeddings. En esta muestra, la amenaza se mudó de la calle a la propia mente.
 
-Después lee [Más dimensiones, el mismo punto ciego](/es/post/2026-11-03-qotsa-from-loop-to-arc/). Parte de 25 años de Queens of the Stone Age y termina en lo que los embeddings no ven: quién hace qué a quién, en qué orden y bajo qué condición.
+Después lee [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/). Parte de 25 años de Queens of the Stone Age, audita qué miden de verdad las métricas vectoriales y prueba cuatro bi-encoders y dos rerankers locales en 210 ítems relacionales de pares mínimos.
 
 Si te interesa la memoria de los agentes, [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/) compara formas de retener evidencia a lo largo de cuatro álbumes. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/) muestra que un contexto final más pequeño puede esconder muchas llamadas adicionales al modelo, y que un verificador automático puede aceptar una interpretación sin respaldo.
 

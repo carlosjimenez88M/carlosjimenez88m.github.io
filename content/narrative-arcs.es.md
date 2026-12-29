@@ -17,7 +17,7 @@ Estudio esas relaciones con lectura atenta, NLP, embeddings y experimentos con L
 
 [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/) lee 120 canciones de 1980 a 2026 en inglés y en español. En esta muestra, la amenaza se muda de la calle a la mente.
 
-[Más dimensiones, el mismo punto ciego](/es/post/2026-11-03-qotsa-from-loop-to-arc/) sigue 25 años de Queens of the Stone Age. Los temas de la banda casi no cambian; sí cambia cómo los tratan sus canciones. Los embeddings detectan que desaparece el estribillo, pero no la relación entre pasajes que construye un argumento.
+[Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/) sigue 25 años de Queens of the Stone Age. En seis representaciones, el hallazgo firme es formal —el estribillo desaparece—, mientras una deriva simétrica no puede probar dirección. Una prueba sintética en inglés de 210 ítems separa después qué conservan cuatro bi-encoders y dos rerankers locales cuando se invierten roles, orden o condición.
 
 [Cuando vuelve el motivo, ¿vuelve también su significado?](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) lee ocho retornos en The Beatles, Metallica y Maluma con Farina. Distingue un eco, una postura que persiste y una idea a la que responde otra voz.
 

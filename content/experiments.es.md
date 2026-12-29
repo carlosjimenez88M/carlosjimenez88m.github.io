@@ -30,15 +30,15 @@ El estudio sigue las trayectorias completas además del contexto final. Incluye 
 
 El paquete de revisión funciona localmente en el navegador y te permite descargar tus valoraciones. No me las envía. Los experimentos de enrutamiento y presupuesto propuestos para la Parte III no se han ejecutado.
 
-## ¿Qué pierden los embeddings en la evolución de una banda?
+## ¿Qué miden los embeddings cuando una canción deja de repetirse?
 
-**Pregunta:** a lo largo de 25 años de Queens of the Stone Age, ¿las letras pasan de girar a avanzar?, ¿y pueden los embeddings detectar ese movimiento?
+**Pregunta:** a lo largo de 25 años de Queens of the Stone Age, ¿qué captan realmente las representaciones vectoriales y qué sobrevive al probar directamente roles, orden y condición?
 
-**Estado:** estudio exploratorio de ocho álbumes de estudio (1998–2023), 88 letras y 513 estrofas. Dos lectores automáticos (κ = 0,34 para «tiene un arco»), seis representaciones del texto y embeddings de OpenAI con cuatro tamaños de vector cada uno. Los períodos y la rúbrica de subtemas se definieron después de explorar el corpus. Solo letras; todavía no hay anotación humana. Cargos estimados de los proveedores: USD 3,61.
+**Estado:** estudio exploratorio del catálogo de ocho discos de estudio (1998–2023), 88 letras y 513 estrofas (dos lectores automáticos, κ = 0,34 para «tiene arco»; seis representaciones del texto; embeddings de OpenAI en cuatro dimensiones; ejes direccionales prerregistrados y ajustes Benjamini–Hochberg FDR), acompañado por un benchmark relacional sintético en inglés de 210 ítems (840 comparaciones) en cuatro bi-encoders locales, dos rerankers cross-encoder locales y sondas post hoc sobre vectores congelados. Solo letras; todavía sin anotación humana. Cargos originales de proveedores: USD 3,61; todas las corridas locales USD 0,00.
 
-El resultado más sólido es modesto: todas las representaciones detectan que el estribillo desaparece. Ninguna detecta la dirección que toma una canción, y 256 dimensiones se comportan como 3.072. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican las letras ni las respuestas sin procesar de los proveedores.
+El resultado más firme del catálogo es formal: la novedad sube en las seis representaciones y la recurrencia baja en cinco de seis sobre tres periodos (cuatro de seis comparando solo temprano frente a tardío), siguiendo la desaparición del estribillo sin un relevo hacia arcos en 2005–2007. La deriva original es simétrica ante la inversión del orden y no puede probar dirección ni con un modelo perfecto; en ejes fijos, solo «Fortress» sobrevive a FDR. En los 210 ítems sintéticos (solapamiento léxico y posición superficial en 0,500), cuatro bi-encoders locales puntúan entre 0,538 y 0,671 (al azar en orden bajo coseno, casi sin mejora con sondas post hoc), `BAAI/bge-reranker-v2-m3` llega a 0,826 y `ms-marco-MiniLM-L-6-v2` queda en 0,556. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican letras ni respuestas crudas de proveedores.
 
-[Lee el estudio](/es/post/2026-11-03-qotsa-from-loop-to-arc/) · [Arcos por álbum y controles (JSON)](/research/qotsa-evolution/arc-development.json) · [Trayectorias de las estrofas (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Series de tiempo de los temas (JSON)](/research/qotsa-evolution/topics-timeline.json)
+[Lee el estudio](/es/post/2026-11-03-qotsa-from-loop-to-arc/) · [Arcos por álbum y controles (JSON)](/research/qotsa-evolution/arc-development.json) · [Trayectorias de las estrofas (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Series de tiempo de los temas (JSON)](/research/qotsa-evolution/topics-timeline.json) · [Ejes direccionales y FDR (JSON)](/research/qotsa-evolution/directional-axis-and-fdr.json) · [Benchmark relacional de 210 ítems (JSON)](/research/qotsa-evolution/relational-benchmark-results.json) · [Sondas post hoc de embeddings (JSON)](/research/qotsa-evolution/relational-probe-results.json)
 
 ## Cuando vuelve un motivo, ¿vuelve su significado?
 

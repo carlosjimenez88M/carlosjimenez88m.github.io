@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 680" role="img" aria-labelledby="title description">
+<title id="title">Same words, flipped relation</title>
+<desc id="description">210 synthetic items (840 comparisons), local models</desc>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="680" fill="#fbfaf6"/>
+<text x="16" y="30" font-size="17" font-weight="700" fill="#24343a">Same words, flipped relation</text>
+<text x="16" y="48" font-size="11.5" fill="#52666e">210 synthetic items (840 comparisons), local models</text>
+<text x="16" y="74" font-size="12" font-weight="700" fill="#24343a">Overall (840)</text>
+<line x1="220.7" y1="84" x2="220.7" y2="328" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="16" y="98.0" font-size="10.5" fill="#24343a">Unigram overlap</text>
+<line x1="165" y1="94.0" x2="360" y2="94.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="220.7" y1="94.0" x2="220.7" y2="94.0" stroke="#8a989a" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="220.7" cy="94.0" r="4.5" fill="#8a989a"/>
+<text x="227.7" y="97.5" font-size="9" fill="#8a989a">0.50</text>
+<text x="16" y="124.0" font-size="10.5" fill="#24343a">Surface position</text>
+<line x1="165" y1="120.0" x2="360" y2="120.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="220.7" y1="120.0" x2="220.7" y2="120.0" stroke="#8a989a" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="220.7" cy="120.0" r="4.5" fill="#8a989a"/>
+<text x="227.7" y="123.5" font-size="9" fill="#8a989a">0.50</text>
+<text x="16" y="150.0" font-size="10.5" fill="#24343a">TF–IDF (1–2 grams)</text>
+<line x1="165" y1="146.0" x2="360" y2="146.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="219.7" y1="146.0" x2="225.0" y2="146.0" stroke="#8a989a" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="222.4" cy="146.0" r="4.5" fill="#8a989a"/>
+<text x="229.4" y="149.5" font-size="9" fill="#8a989a">0.51</text>
+<text x="16" y="176.0" font-size="10.5" fill="#24343a">E5-small</text>
+<line x1="165" y1="172.0" x2="360" y2="172.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="226.0" y1="172.0" x2="237.0" y2="172.0" stroke="#008f83" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="231.3" cy="172.0" r="4.5" fill="#008f83"/>
+<text x="238.3" y="175.5" font-size="9" fill="#008f83">0.54</text>
+<text x="16" y="202.0" font-size="10.5" fill="#24343a">MiniLM</text>
+<line x1="165" y1="198.0" x2="360" y2="198.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="226.3" y1="198.0" x2="242.9" y2="198.0" stroke="#008f83" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="234.6" cy="198.0" r="4.5" fill="#008f83"/>
+<text x="241.6" y="201.5" font-size="9" fill="#008f83">0.55</text>
+<text x="16" y="228.0" font-size="10.5" fill="#24343a">BGE-M3</text>
+<line x1="165" y1="224.0" x2="360" y2="224.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="243.6" y1="224.0" x2="259.5" y2="224.0" stroke="#008f83" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="251.2" cy="224.0" r="4.5" fill="#008f83"/>
+<text x="258.2" y="227.5" font-size="9" fill="#008f83">0.61</text>
+<text x="16" y="254.0" font-size="10.5" fill="#24343a">E5-large</text>
+<line x1="165" y1="250.0" x2="360" y2="250.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="260.2" y1="250.0" x2="276.8" y2="250.0" stroke="#008f83" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="268.5" cy="250.0" r="4.5" fill="#008f83"/>
+<text x="275.5" y="253.5" font-size="9" fill="#008f83">0.67</text>
+<text x="16" y="280.0" font-size="10.5" fill="#24343a">MS-MARCO MiniLM ★</text>
+<line x1="165" y1="276.0" x2="360" y2="276.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="228.3" y1="276.0" x2="244.6" y2="276.0" stroke="#c25e22" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="236.3" cy="276.0" r="4.5" fill="#c25e22"/>
+<text x="243.3" y="279.5" font-size="9" fill="#c25e22">0.56</text>
+<text x="16" y="306.0" font-size="10.5" fill="#24343a">BGE-reranker-v2-m3 ★</text>
+<line x1="165" y1="302.0" x2="360" y2="302.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="304.0" y1="302.0" x2="318.9" y2="302.0" stroke="#5b5bd0" stroke-width="2.2" stroke-opacity="0.45"/>
+<circle cx="311.6" cy="302.0" r="4.5" fill="#5b5bd0"/>
+<text x="318.6" y="305.5" font-size="9" fill="#5b5bd0">0.83</text>
+<text x="16" y="360" font-size="12" font-weight="700" fill="#24343a">Surface-order gap (● Congruent / ○ Incongruent)</text>
+<line x1="262.5" y1="370" x2="262.5" y2="614" stroke="#9fb0ab" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="16" y="384.0" font-size="10.5" fill="#24343a">Unigram overlap</text>
+<line x1="165" y1="380.0" x2="360" y2="380.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="262.5" y1="380.0" x2="262.5" y2="380.0" stroke="#8a989a" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="262.5" cy="380.0" r="4.0" fill="#fbfaf6" stroke="#8a989a" stroke-width="1.8"/>
+<circle cx="262.5" cy="380.0" r="4.2" fill="#8a989a"/>
+<text x="16" y="410.0" font-size="10.5" fill="#24343a">Surface position</text>
+<line x1="165" y1="406.0" x2="360" y2="406.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="165.0" y1="406.0" x2="360.0" y2="406.0" stroke="#8a989a" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="165.0" cy="406.0" r="4.0" fill="#fbfaf6" stroke="#8a989a" stroke-width="1.8"/>
+<circle cx="360.0" cy="406.0" r="4.2" fill="#8a989a"/>
+<text x="16" y="436.0" font-size="10.5" fill="#24343a">TF–IDF (1–2 grams)</text>
+<line x1="165" y1="432.0" x2="360" y2="432.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="258.3" y1="432.0" x2="269.0" y2="432.0" stroke="#8a989a" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="258.3" cy="432.0" r="4.0" fill="#fbfaf6" stroke="#8a989a" stroke-width="1.8"/>
+<circle cx="269.0" cy="432.0" r="4.2" fill="#8a989a"/>
+<text x="16" y="462.0" font-size="10.5" fill="#24343a">E5-small</text>
+<line x1="165" y1="458.0" x2="360" y2="458.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="269.0" y1="458.0" x2="270.9" y2="458.0" stroke="#008f83" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="269.0" cy="458.0" r="4.0" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
+<circle cx="270.9" cy="458.0" r="4.2" fill="#008f83"/>
+<text x="16" y="488.0" font-size="10.5" fill="#24343a">MiniLM</text>
+<line x1="165" y1="484.0" x2="360" y2="484.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="256.5" y1="484.0" x2="288.0" y2="484.0" stroke="#008f83" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="256.5" cy="484.0" r="4.0" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
+<circle cx="288.0" cy="484.0" r="4.2" fill="#008f83"/>
+<text x="16" y="514.0" font-size="10.5" fill="#24343a">BGE-M3</text>
+<line x1="165" y1="510.0" x2="360" y2="510.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="256.0" y1="510.0" x2="311.7" y2="510.0" stroke="#008f83" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="256.0" cy="510.0" r="4.0" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
+<circle cx="311.7" cy="510.0" r="4.2" fill="#008f83"/>
+<text x="16" y="540.0" font-size="10.5" fill="#24343a">E5-large</text>
+<line x1="165" y1="536.0" x2="360" y2="536.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="279.7" y1="536.0" x2="312.2" y2="536.0" stroke="#008f83" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="279.7" cy="536.0" r="4.0" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
+<circle cx="312.2" cy="536.0" r="4.2" fill="#008f83"/>
+<text x="16" y="566.0" font-size="10.5" fill="#24343a">MS-MARCO MiniLM ★</text>
+<line x1="165" y1="562.0" x2="360" y2="562.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="231.9" y1="562.0" x2="315.0" y2="562.0" stroke="#c25e22" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="231.9" cy="562.0" r="4.0" fill="#fbfaf6" stroke="#c25e22" stroke-width="1.8"/>
+<circle cx="315.0" cy="562.0" r="4.2" fill="#c25e22"/>
+<text x="16" y="592.0" font-size="10.5" fill="#24343a">BGE-reranker-v2-m3 ★</text>
+<line x1="165" y1="588.0" x2="360" y2="588.0" stroke="#e7ecea" stroke-width="1"/>
+<line x1="311.7" y1="588.0" x2="340.5" y2="588.0" stroke="#5b5bd0" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="311.7" cy="588.0" r="4.0" fill="#fbfaf6" stroke="#5b5bd0" stroke-width="1.8"/>
+<circle cx="340.5" cy="588.0" r="4.2" fill="#5b5bd0"/>
+<text x="16" y="638" font-size="10.5" fill="#52666e">★ Cross-encoder reranker. Dashed line = 0.50 chance.</text>
+</g>
+</svg>

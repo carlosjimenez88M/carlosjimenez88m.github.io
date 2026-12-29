@@ -1,0 +1,57 @@
+{
+  "schema": "rag-relational-benchmark-protocol-v2",
+  "status": "locked_before_validation_and_scoring",
+  "language": "en",
+  "purpose": "Direct test of whether local dense bi-encoders and cross-encoder retrieval rerankers preserve participant roles, temporal/causal order, and conditional dependency when right and wrong candidates contain the exact same words and two paraphrase frames cancel out surface position. Designed to double as a standalone RAG regression test.",
+  "hypotheses": {
+    "H1_biencoder_relational_insensitivity": "Because right and wrong candidates share the exact same word multiset and surface position is balanced across two paraphrase frames, a bi-encoder that lacks relational sensitivity will hover near the 0.50 baseline (or succeed mainly on surface-congruent frames while failing on surface-incongruent frames).",
+    "H2_reranker_vs_biencoder": "Cross-encoder retrieval rerankers that attend jointly across query and candidate (BAAI/bge-reranker-v2-m3 vs BAAI/bge-m3 on the same XLM-RoBERTa-large backbone; cross-encoder/ms-marco-MiniLM-L-6-v2 vs paraphrase-multilingual-MiniLM-L12-v2) will outperform bi-encoders on relational preference accuracy. Any category where rerankers also fail or underperform will be reported as-is.",
+    "H3_surface_position_diagnostic": "Comparing accuracy on surface-congruent vs surface-incongruent frames reveals whether a model tracks relational meaning or merely mimics left-to-right token order."
+  },
+  "pair_design": {
+    "items": 210,
+    "comparisons": 840,
+    "categories": {
+      "roles": "70 items (280 comparisons): 30 agent_patient, 20 dative_transfer, 20 asymmetric_social",
+      "order": "70 items (280 comparisons): 35 temporal_before_after, 35 causal_chain",
+      "condition": "70 items (280 comparisons): 35 if_then_converse, 35 only_if_converse"
+    },
+    "invariants": {
+      "exact_same_word_multiset": "Counter(tokens(c1)) == Counter(tokens(c2)) verified by assertion on all 210 items.",
+      "two_paraphrase_frames_per_state": "For each of c1 and c2, one paraphrase mentions entities/clauses in the right candidate's left-to-right order (congruent) and one mentions them in the wrong candidate's left-to-right order (incongruent).",
+      "word_overlap_baseline": "0.500 (exact tie on all 840 comparisons under any unigram overlap scorer).",
+      "surface_position_baseline": "0.500 (420/840: 100% on congruent frames, 0% on incongruent frames)."
+    }
+  },
+  "primary_metrics": {
+    "comparison_accuracy": "Share of comparisons where score(query, right) > score(query, wrong) (with 0.5 credit for exact ties reported alongside strict margin > 0 accuracy), per category and overall, with 95% Wilson CIs and item-clustered bootstrap 95% CIs (10,000 resamples over items).",
+    "strict_item_accuracy": "Share of items where ALL 4 of 4 comparisons (both states x both surface frames) have margin > 0. Chance = 1/16 (6.25%); pure surface-order scorer = 0%.",
+    "congruent_vs_incongruent_gap": "Accuracy on congruent frames minus accuracy on incongruent frames (measures surface-position bias).",
+    "paired_comparison": "Cross-encoder minus bi-encoder accuracy difference with item-clustered 10,000-resample bootstrap 95% CI and two-sided paired permutation p-value over items, adjusted by Benjamini-Hochberg FDR across categories."
+  },
+  "validity_check_and_exclusions": {
+    "validator_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "validator_family": "Microsoft DeBERTa-v3 (NLI encoder, distinct from the authoring model and from every scored BGE, E5, and MiniLM retrieval model).",
+    "validator_separation": "Used strictly to audit item validity before scoring; excluded from the primary bi-encoder vs retrieval-reranker table.",
+    "exclusion_rules": [
+      "For each comparison (query, right, wrong): right must be mutually entailed with query (P_ent(q->right) >= 0.50 and P_ent(right->q) >= 0.50, neither argmax contradiction).",
+      "Wrong must NOT be mutually entailed with query (min(P_ent(q->wrong), P_ent(wrong->q)) < 0.50).",
+      "Primary validated set keeps items where ALL 4 comparisons pass (strict item-level validity) AND also reports comparison-level validated set and unfiltered all-840 sensitivity check."
+    ]
+  },
+  "scored_models_local_only": {
+    "baselines": ["Unigram Jaccard", "Surface-position oracle", "TF-IDF word 1-2"],
+    "bi_encoders": [
+      "BAAI/bge-m3",
+      "intfloat/multilingual-e5-large-instruct",
+      "intfloat/multilingual-e5-small",
+      "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    ],
+    "cross_encoder_rerankers": [
+      "BAAI/bge-reranker-v2-m3",
+      "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    ],
+    "reranker_direction": "Primary: f(query, candidate) matching RAG reranking. Sensitivity: symmetrized 0.5*(f(query, candidate) + f(candidate, query)).",
+    "paid_api_calls": 0
+  }
+}

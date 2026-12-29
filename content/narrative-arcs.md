@@ -29,7 +29,7 @@ These studies work with model-produced paraphrases of lyrics. They do not observ
 
 ## Recent studies
 
-[More Dimensions, Same Blind Spot](/post/2026-11-03-qotsa-from-loop-to-arc/) follows 25 years of Queens of the Stone Age. The band's topics barely move; how its songs handle them does. Embeddings detect the refrain disappearing but not the relation between passages that makes an argument.
+[When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/) follows 25 years of Queens of the Stone Age. Across six representations, the solid finding is formal — the refrain disappears — while a symmetric drift score cannot test direction. A 210-item synthetic English test then separates what four local bi-encoders and two rerankers preserve when roles, order, or condition flip.
 
 [When the Motif Returns, Does Its Meaning Return Too?](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) reads eight returns across the Beatles, Metallica, and Maluma featuring Farina. It distinguishes an echo, a position that persists, and an idea answered by another voice.
 
