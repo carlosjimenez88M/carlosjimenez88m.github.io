@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 1153" role="img" aria-labelledby="title description">
+<title id="title">Los temas permanecen; los subtemas se mueven</title>
+<desc id="description">Serie temporal por disco de ocho temas y seis subtemas, con franja entre acuerdo y unión de dos lectores.</desc>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="1153" fill="#fbfaf6"/>
+<text x="16.0" y="35.0" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">Los temas permanecen; los</text>
+<text x="16.0" y="61.2" font-size="21" font-weight="700" fill="#24343a" text-anchor="start">subtemas se mueven</text>
+<text x="16.0" y="83.0" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">Cada fila es una serie temporal: porcentaje de letras</text>
+<text x="16.0" y="100.2" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">de cada disco que tratan el tema. La franja va de «lo</text>
+<text x="16.0" y="117.5" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">marcan ambos lectores» a «lo marca al menos uno»;</text>
+<text x="16.0" y="134.8" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">la línea es el promedio de los dos. Los subtemas</text>
+<text x="16.0" y="152.0" font-size="12.5" font-weight="400" fill="#52666e" text-anchor="start">cuelgan del tema con el que más coinciden.</text>
+<rect x="16.0" y="160.8" width="22.0" height="12.0" rx="2" fill="#cfe6e2" stroke="none" fill-opacity="1"/>
+<line x1="16.0" y1="166.8" x2="38.0" y2="166.8" stroke="#006e65" stroke-width="2" stroke-linecap="butt"/>
+<text x="44.0" y="170.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">tema (rúbrica fijada antes de leer)</text>
+<rect x="16.0" y="178.8" width="22.0" height="12.0" rx="2" fill="#f2dccd" stroke="none" fill-opacity="1"/>
+<line x1="16.0" y1="184.8" x2="38.0" y2="184.8" stroke="#a24c18" stroke-width="2" stroke-linecap="butt"/>
+<text x="44.0" y="188.8" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">subtema (rúbrica exploratoria)</text>
+<rect x="13.4" y="232.8" width="79.7" height="788.0" rx="0" fill="#f3f1ea" stroke="none" fill-opacity="1"/>
+<rect x="101.0" y="232.8" width="69.1" height="788.0" rx="0" fill="#fbfaf6" stroke="none" fill-opacity="1"/>
+<rect x="203.3" y="232.8" width="163.3" height="788.0" rx="0" fill="#eef3f1" stroke="none" fill-opacity="1"/>
+<text x="24.0" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">98</text>
+<line x1="24.0" y1="232.8" x2="24.0" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="50.6" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">00</text>
+<line x1="50.6" y1="232.8" x2="50.6" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="77.1" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">02</text>
+<line x1="77.1" y1="232.8" x2="77.1" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="117.0" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">05</text>
+<line x1="117.0" y1="232.8" x2="117.0" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="143.5" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">07</text>
+<line x1="143.5" y1="232.8" x2="143.5" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="223.2" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">13</text>
+<line x1="223.2" y1="232.8" x2="223.2" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="276.3" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">17</text>
+<line x1="276.3" y1="232.8" x2="276.3" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="356.0" y="226.8" font-size="10.5" font-weight="400" fill="#52666e" text-anchor="middle">23</text>
+<line x1="356.0" y1="232.8" x2="356.0" y2="1020.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="249.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Deseo y apego</text>
+<line x1="16.0" y1="288.8" x2="364.0" y2="288.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,254.8 L50.6,268.4 L77.1,264.5 L117.0,262.0 L143.5,273.3 L223.2,264.9 L276.3,258.5 L356.0,268.4 L356.0,278.6 L276.3,266.1 L223.2,268.4 L143.5,276.4 L117.0,266.9 L77.1,269.3 L50.6,278.6 L24.0,275.1 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,264.9 50.6,273.4 77.1,266.9 117.0,264.5 143.5,274.8 223.2,266.6 276.3,262.3 356.0,273.4" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="264.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="273.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="266.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="264.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="274.8" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="266.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="262.3" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="273.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="271.8" x2="21.0" y2="271.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="28.0" y="305.8" font-size="12" font-weight="400" fill="#24343a" text-anchor="start">↳ Retención del vínculo</text>
+<line x1="16.0" y1="344.8" x2="364.0" y2="344.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,317.6 L50.6,327.8 L77.1,322.9 L117.0,315.6 L143.5,320.0 L223.2,324.4 L276.3,318.3 L356.0,320.9 L356.0,334.6 L276.3,318.3 L223.2,331.1 L143.5,335.5 L117.0,325.3 L77.1,325.3 L50.6,337.9 L24.0,331.1 Z" fill="#f2dccd" stroke="none"/>
+<polyline points="24.0,324.4 50.6,332.9 77.1,324.1 117.0,320.5 143.5,327.8 223.2,327.8 276.3,318.3 356.0,327.8" fill="none" stroke="#a24c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="324.4" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="50.6" cy="332.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="77.1" cy="324.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="117.0" cy="320.5" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="143.5" cy="327.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="223.2" cy="327.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="276.3" cy="318.3" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="356.0" cy="327.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<line x1="16.0" y1="327.8" x2="21.0" y2="327.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="28.0" y="361.8" font-size="12" font-weight="400" fill="#24343a" text-anchor="start">↳ Amparo ofrecido</text>
+<line x1="16.0" y1="400.8" x2="364.0" y2="400.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,397.4 L50.6,397.4 L77.1,398.3 L117.0,395.9 L143.5,391.5 L223.2,390.6 L276.3,378.1 L356.0,397.4 L356.0,397.4 L276.3,385.6 L223.2,393.9 L143.5,397.7 L117.0,400.8 L77.1,400.8 L50.6,400.8 L24.0,400.8 Z" fill="#f2dccd" stroke="none"/>
+<polyline points="24.0,399.1 50.6,399.1 77.1,399.5 117.0,398.3 143.5,394.6 223.2,392.2 276.3,381.9 356.0,397.4" fill="none" stroke="#a24c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="399.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="50.6" cy="399.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="77.1" cy="399.5" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="117.0" cy="398.3" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="143.5" cy="394.6" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="223.2" cy="392.2" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="276.3" cy="381.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="356.0" cy="397.4" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<line x1="16.0" y1="383.8" x2="21.0" y2="383.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="417.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Pérdida y separación</text>
+<line x1="16.0" y1="456.8" x2="364.0" y2="456.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,446.6 L50.6,439.8 L77.1,439.8 L117.0,430.0 L143.5,441.3 L223.2,436.4 L276.3,445.4 L356.0,436.4 L356.0,446.6 L276.3,453.0 L223.2,446.6 L143.5,447.5 L117.0,447.0 L77.1,447.0 L50.6,453.4 L24.0,453.4 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,449.9 50.6,446.6 77.1,443.4 117.0,438.5 143.5,444.4 223.2,441.4 276.3,449.2 356.0,441.4" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="449.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="446.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="443.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="438.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="444.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="441.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="449.2" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="441.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="439.8" x2="21.0" y2="439.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="28.0" y="473.8" font-size="12" font-weight="400" fill="#24343a" text-anchor="start">↳ Rastros del vínculo</text>
+<line x1="16.0" y1="512.8" x2="364.0" y2="512.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,499.1 L50.6,505.9 L77.1,498.2 L117.0,498.2 L143.5,500.4 L223.2,482.1 L276.3,497.6 L356.0,488.9 L356.0,509.4 L276.3,505.2 L223.2,505.9 L143.5,506.6 L117.0,507.9 L77.1,503.0 L50.6,512.8 L24.0,512.8 Z" fill="#f2dccd" stroke="none"/>
+<polyline points="24.0,505.9 50.6,509.4 77.1,500.6 117.0,503.0 143.5,503.5 223.2,494.1 276.3,501.4 356.0,499.1" fill="none" stroke="#a24c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="505.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="50.6" cy="509.4" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="77.1" cy="500.6" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="117.0" cy="503.0" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="143.5" cy="503.5" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="223.2" cy="494.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="276.3" cy="501.4" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="356.0" cy="499.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<line x1="16.0" y1="495.8" x2="21.0" y2="495.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="529.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Poder y control</text>
+<line x1="16.0" y1="568.8" x2="364.0" y2="568.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,545.0 L50.6,541.5 L77.1,542.0 L117.0,549.3 L143.5,540.9 L223.2,548.4 L276.3,534.8 L356.0,538.1 L356.0,545.0 L276.3,546.1 L223.2,558.5 L143.5,544.0 L117.0,554.2 L77.1,559.0 L50.6,551.8 L24.0,551.8 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,548.4 50.6,546.6 77.1,550.5 117.0,551.8 143.5,542.5 223.2,553.5 276.3,540.4 356.0,541.5" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="548.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="546.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="550.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="551.8" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="542.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="553.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="540.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="541.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="551.8" x2="21.0" y2="551.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="585.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Evasión y alteración</text>
+<line x1="16.0" y1="624.8" x2="364.0" y2="624.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,607.8 L50.6,607.8 L77.1,617.5 L117.0,617.5 L143.5,618.6 L223.2,618.0 L276.3,613.4 L356.0,614.5 L356.0,621.4 L276.3,624.8 L223.2,624.8 L143.5,621.7 L117.0,622.3 L77.1,622.3 L50.6,611.1 L24.0,624.8 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,616.2 50.6,609.5 77.1,619.9 117.0,619.9 143.5,620.1 223.2,621.4 276.3,619.1 356.0,618.0" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="616.2" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="609.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="619.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="619.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="620.1" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="621.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="619.1" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="618.0" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="607.8" x2="21.0" y2="607.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="28.0" y="641.8" font-size="12" font-weight="400" fill="#24343a" text-anchor="start">↳ Remedio</text>
+<line x1="16.0" y1="680.8" x2="364.0" y2="680.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,663.8 L50.6,660.4 L77.1,656.5 L117.0,663.8 L143.5,665.3 L223.2,653.5 L276.3,658.1 L356.0,646.8 L356.0,663.8 L276.3,669.4 L223.2,674.0 L143.5,674.6 L117.0,675.9 L77.1,671.0 L50.6,674.0 L24.0,674.0 Z" fill="#f2dccd" stroke="none"/>
+<polyline points="24.0,668.9 50.6,667.1 77.1,663.8 117.0,669.8 143.5,669.9 223.2,663.8 276.3,663.8 356.0,655.2" fill="none" stroke="#a24c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="668.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="50.6" cy="667.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="77.1" cy="663.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="117.0" cy="669.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="143.5" cy="669.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="223.2" cy="663.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="276.3" cy="663.8" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="356.0" cy="655.2" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<line x1="16.0" y1="663.8" x2="21.0" y2="663.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="697.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Identidad y máscara</text>
+<line x1="16.0" y1="736.8" x2="364.0" y2="736.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,719.8 L50.6,719.8 L77.1,729.5 L117.0,727.0 L143.5,712.0 L223.2,713.0 L276.3,721.6 L356.0,723.1 L356.0,733.4 L276.3,729.2 L223.2,719.8 L143.5,721.3 L117.0,731.9 L77.1,734.3 L50.6,733.4 L24.0,730.0 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,724.9 50.6,726.5 77.1,731.9 117.0,729.5 143.5,716.7 223.2,716.4 276.3,725.4 356.0,728.2" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="724.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="726.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="731.9" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="729.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="716.7" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="716.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="725.4" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="728.2" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="719.8" x2="21.0" y2="719.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="753.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Muerte y tiempo</text>
+<line x1="16.0" y1="792.8" x2="364.0" y2="792.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,786.0 L50.6,782.5 L77.1,778.2 L117.0,783.0 L143.5,786.6 L223.2,782.5 L276.3,785.2 L356.0,786.0 L356.0,789.4 L276.3,785.2 L223.2,792.8 L143.5,792.8 L117.0,787.9 L77.1,783.0 L50.6,792.8 L24.0,789.4 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,787.6 50.6,787.6 77.1,780.6 117.0,785.5 143.5,789.7 223.2,787.6 276.3,785.2 356.0,787.6" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="787.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="787.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="780.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="785.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="789.7" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="787.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="785.2" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="787.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="775.8" x2="21.0" y2="775.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="809.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Alienación social</text>
+<line x1="16.0" y1="848.8" x2="364.0" y2="848.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,828.4 L50.6,838.5 L77.1,834.2 L117.0,836.6 L143.5,839.5 L223.2,828.4 L276.3,837.4 L356.0,828.4 L356.0,842.0 L276.3,845.0 L223.2,838.5 L143.5,845.7 L117.0,841.5 L77.1,843.9 L50.6,845.4 L24.0,842.0 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,835.1 50.6,842.0 77.1,839.0 117.0,839.0 143.5,842.6 223.2,833.5 276.3,841.2 356.0,835.1" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="835.1" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="842.0" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="839.0" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="839.0" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="842.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="833.5" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="841.2" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="835.1" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="831.8" x2="21.0" y2="831.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="28.0" y="865.8" font-size="12" font-weight="400" fill="#24343a" text-anchor="start">↳ Credibilidad y promesa</text>
+<line x1="16.0" y1="904.8" x2="364.0" y2="904.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,884.4 L50.6,884.4 L77.1,878.0 L117.0,880.5 L143.5,870.8 L223.2,874.1 L276.3,874.5 L356.0,870.8 L356.0,881.0 L276.3,889.6 L223.2,877.5 L143.5,880.0 L117.0,887.8 L77.1,887.8 L50.6,898.0 L24.0,898.0 Z" fill="#f2dccd" stroke="none"/>
+<polyline points="24.0,891.1 50.6,891.1 77.1,882.9 117.0,884.1 143.5,875.4 223.2,875.9 276.3,882.1 356.0,875.9" fill="none" stroke="#a24c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="891.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="50.6" cy="891.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="77.1" cy="882.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="117.0" cy="884.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="143.5" cy="875.4" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="223.2" cy="875.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="276.3" cy="882.1" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="356.0" cy="875.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<line x1="16.0" y1="887.8" x2="21.0" y2="887.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="921.8" font-size="12" font-weight="700" fill="#24343a" text-anchor="start">Intercambio material</text>
+<line x1="16.0" y1="960.8" x2="364.0" y2="960.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,960.8 L50.6,960.8 L77.1,955.9 L117.0,960.8 L143.5,957.7 L223.2,957.4 L276.3,957.0 L356.0,954.0 L356.0,957.4 L276.3,957.0 L223.2,960.8 L143.5,957.7 L117.0,960.8 L77.1,960.8 L50.6,960.8 L24.0,960.8 Z" fill="#cfe6e2" stroke="none"/>
+<polyline points="24.0,960.8 50.6,960.8 77.1,958.3 117.0,960.8 143.5,957.7 223.2,959.0 276.3,957.0 356.0,955.6" fill="none" stroke="#006e65" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="960.8" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="50.6" cy="960.8" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="77.1" cy="958.3" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="117.0" cy="960.8" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="143.5" cy="957.7" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="223.2" cy="959.0" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="276.3" cy="957.0" r="2.6" fill="#006e65" fill-opacity="1"/>
+<circle cx="356.0" cy="955.6" r="2.6" fill="#006e65" fill-opacity="1"/>
+<line x1="16.0" y1="943.8" x2="21.0" y2="943.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="28.0" y="977.8" font-size="12" font-weight="400" fill="#24343a" text-anchor="start">↳ El yo como precio</text>
+<line x1="16.0" y1="1016.8" x2="364.0" y2="1016.8" stroke="#b9c6c2" stroke-width="1" stroke-linecap="butt"/>
+<path d="M24.0,996.4 L50.6,999.8 L77.1,999.8 L117.0,1007.0 L143.5,998.2 L223.2,1003.1 L276.3,1001.6 L356.0,993.0 L356.0,1010.0 L276.3,1005.4 L223.2,1010.0 L143.5,1010.6 L117.0,1014.3 L77.1,1014.3 L50.6,1016.8 L24.0,1013.4 Z" fill="#f2dccd" stroke="none"/>
+<polyline points="24.0,1004.9 50.6,1008.2 77.1,1007.0 117.0,1010.7 143.5,1004.4 223.2,1006.5 276.3,1003.5 356.0,1001.5" fill="none" stroke="#a24c18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="24.0" cy="1004.9" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="50.6" cy="1008.2" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="77.1" cy="1007.0" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="117.0" cy="1010.7" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="143.5" cy="1004.4" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="223.2" cy="1006.5" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="276.3" cy="1003.5" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<circle cx="356.0" cy="1001.5" r="2.6" fill="#a24c18" fill-opacity="1"/>
+<line x1="16.0" y1="999.8" x2="21.0" y2="999.8" stroke="#9fb0ab" stroke-width="1" stroke-linecap="butt"/>
+<text x="16.0" y="1043.8" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">Escala de cada fila: 0 a 100 %; la marca corta a la izquierda</text>
+<text x="16.0" y="1058.9" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">señala el 50 %. Lectores: gpt-5.4-mini y claude-haiku-4-5, sin</text>
+<text x="16.0" y="1074.1" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">título ni año. Flecha: cambio de al menos 8 puntos entre</text>
+<text x="16.0" y="1089.3" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">1998–2002 y 2013–2023 en el promedio de lectores. La</text>
+<text x="16.0" y="1104.5" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">pertenencia de cada subtema a un tema se calcula por</text>
+<text x="16.0" y="1119.7" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">coocurrencia y es descriptiva. El eje horizontal respeta los</text>
+<text x="16.0" y="1134.8" font-size="11" font-weight="400" fill="#52666e" text-anchor="start">años reales, de ahí el hueco entre 2007 y 2013.</text>
+</g>
+</svg>

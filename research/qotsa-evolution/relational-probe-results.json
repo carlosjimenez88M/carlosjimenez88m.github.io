@@ -1,0 +1,459 @@
+{
+  "schema": "rag-relational-posthoc-embedding-probes-v2",
+  "timing": "post_hoc_after_cosine_scoring",
+  "items_sha256": "51b081e267ab3c415186c20c9051210272df9cc92c974dc50ed1dbc27704fa21",
+  "n_items": 210,
+  "n_comparisons": 840,
+  "cv_design": "5-fold StratifiedKFold over item_id (stratified by subcategory; all 4 comparisons of an item stay in the same fold; zero pair leakage; scalers and C tuned inside each training fold).",
+  "cross_template_design": "Leave-one-subcategory-out (train on 6 subcategories, test on unseen 7th subcategory).",
+  "models": {
+    "bge_m3": {
+      "model_id": "BAAI/bge-m3",
+      "dim": 1024,
+      "uniform_cosine": {
+        "overall": 0.6095,
+        "strict_accuracy": 0.6095,
+        "n_ties": 0,
+        "item_boot_ci95": [
+          0.5821,
+          0.6393
+        ],
+        "by_category": {
+          "roles": 0.6179,
+          "order": 0.5143,
+          "condition": 0.6964
+        },
+        "congruent": 0.7524,
+        "incongruent": 0.4667,
+        "strict_4of4_item": 0.1571
+      },
+      "weighted_cosine_5fold_cv": {
+        "overall": 0.6024,
+        "item_boot_ci95": [
+          0.5762,
+          0.6286
+        ],
+        "by_category": {
+          "roles": 0.6036,
+          "order": 0.5179,
+          "condition": 0.6857
+        },
+        "congruent": 0.7262,
+        "incongruent": 0.4786,
+        "strict_4of4_item": 0.1333
+      },
+      "bilinear_pca32_5fold_cv": {
+        "overall": 0.531,
+        "item_boot_ci95": [
+          0.5143,
+          0.55
+        ],
+        "by_category": {
+          "roles": 0.5,
+          "order": 0.5071,
+          "condition": 0.5857
+        },
+        "congruent": 0.5333,
+        "incongruent": 0.5286,
+        "strict_4of4_item": 0.0571
+      },
+      "antisym_mlp_5fold_cv": {
+        "overall": 0.6333,
+        "item_boot_ci95": [
+          0.6036,
+          0.6631
+        ],
+        "by_category": {
+          "roles": 0.6679,
+          "order": 0.525,
+          "condition": 0.7071
+        },
+        "congruent": 0.7452,
+        "incongruent": 0.5214,
+        "strict_4of4_item": 0.1762
+      },
+      "weighted_cosine_leave_one_subcat_out": {
+        "overall": 0.606,
+        "item_boot_ci95": [
+          0.5798,
+          0.6322
+        ],
+        "by_category": {
+          "roles": 0.6143,
+          "order": 0.5214,
+          "condition": 0.6821
+        },
+        "congruent": 0.7429,
+        "incongruent": 0.469,
+        "strict_4of4_item": 0.1143
+      },
+      "bilinear_pca32_leave_one_subcat_out": {
+        "overall": 0.5274,
+        "item_boot_ci95": [
+          0.5107,
+          0.5452
+        ],
+        "by_category": {
+          "roles": 0.5143,
+          "order": 0.5143,
+          "condition": 0.5536
+        },
+        "congruent": 0.519,
+        "incongruent": 0.5357,
+        "strict_4of4_item": 0.0476
+      },
+      "antisym_mlp_leave_one_subcat_out": {
+        "overall": 0.5952,
+        "item_boot_ci95": [
+          0.5702,
+          0.6202
+        ],
+        "by_category": {
+          "roles": 0.65,
+          "order": 0.5071,
+          "condition": 0.6286
+        },
+        "congruent": 0.7048,
+        "incongruent": 0.4857,
+        "strict_4of4_item": 0.081
+      },
+      "leakage_control_diff_only_5fold_cv": 0.5
+    },
+    "e5_large": {
+      "model_id": "intfloat/multilingual-e5-large-instruct",
+      "dim": 1024,
+      "uniform_cosine": {
+        "overall": 0.6714,
+        "strict_accuracy": 0.6714,
+        "n_ties": 0,
+        "item_boot_ci95": [
+          0.6417,
+          0.7012
+        ],
+        "by_category": {
+          "roles": 0.7679,
+          "order": 0.525,
+          "condition": 0.7214
+        },
+        "congruent": 0.7548,
+        "incongruent": 0.5881,
+        "strict_4of4_item": 0.2286
+      },
+      "weighted_cosine_5fold_cv": {
+        "overall": 0.6464,
+        "item_boot_ci95": [
+          0.6179,
+          0.675
+        ],
+        "by_category": {
+          "roles": 0.7357,
+          "order": 0.5143,
+          "condition": 0.6893
+        },
+        "congruent": 0.7048,
+        "incongruent": 0.5881,
+        "strict_4of4_item": 0.1952
+      },
+      "bilinear_pca32_5fold_cv": {
+        "overall": 0.5476,
+        "item_boot_ci95": [
+          0.5286,
+          0.5679
+        ],
+        "by_category": {
+          "roles": 0.5286,
+          "order": 0.5214,
+          "condition": 0.5929
+        },
+        "congruent": 0.55,
+        "incongruent": 0.5452,
+        "strict_4of4_item": 0.0714
+      },
+      "antisym_mlp_5fold_cv": {
+        "overall": 0.6929,
+        "item_boot_ci95": [
+          0.6619,
+          0.7238
+        ],
+        "by_category": {
+          "roles": 0.7857,
+          "order": 0.5643,
+          "condition": 0.7286
+        },
+        "congruent": 0.7595,
+        "incongruent": 0.6262,
+        "strict_4of4_item": 0.2667
+      },
+      "weighted_cosine_leave_one_subcat_out": {
+        "overall": 0.6357,
+        "item_boot_ci95": [
+          0.606,
+          0.6655
+        ],
+        "by_category": {
+          "roles": 0.7143,
+          "order": 0.5071,
+          "condition": 0.6857
+        },
+        "congruent": 0.7024,
+        "incongruent": 0.569,
+        "strict_4of4_item": 0.1952
+      },
+      "bilinear_pca32_leave_one_subcat_out": {
+        "overall": 0.5131,
+        "item_boot_ci95": [
+          0.5012,
+          0.525
+        ],
+        "by_category": {
+          "roles": 0.5143,
+          "order": 0.5,
+          "condition": 0.525
+        },
+        "congruent": 0.5167,
+        "incongruent": 0.5095,
+        "strict_4of4_item": 0.0095
+      },
+      "antisym_mlp_leave_one_subcat_out": {
+        "overall": 0.669,
+        "item_boot_ci95": [
+          0.6381,
+          0.6988
+        ],
+        "by_category": {
+          "roles": 0.7821,
+          "order": 0.525,
+          "condition": 0.7
+        },
+        "congruent": 0.7357,
+        "incongruent": 0.6024,
+        "strict_4of4_item": 0.2429
+      },
+      "leakage_control_diff_only_5fold_cv": 0.5
+    },
+    "e5_small": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "dim": 384,
+      "uniform_cosine": {
+        "overall": 0.5381,
+        "strict_accuracy": 0.5381,
+        "n_ties": 0,
+        "item_boot_ci95": [
+          0.519,
+          0.5583
+        ],
+        "by_category": {
+          "roles": 0.5821,
+          "order": 0.4821,
+          "condition": 0.55
+        },
+        "congruent": 0.5429,
+        "incongruent": 0.5333,
+        "strict_4of4_item": 0.0571
+      },
+      "weighted_cosine_5fold_cv": {
+        "overall": 0.5238,
+        "item_boot_ci95": [
+          0.506,
+          0.5417
+        ],
+        "by_category": {
+          "roles": 0.55,
+          "order": 0.4821,
+          "condition": 0.5393
+        },
+        "congruent": 0.531,
+        "incongruent": 0.5167,
+        "strict_4of4_item": 0.0381
+      },
+      "bilinear_pca32_5fold_cv": {
+        "overall": 0.5155,
+        "item_boot_ci95": [
+          0.5024,
+          0.5298
+        ],
+        "by_category": {
+          "roles": 0.5107,
+          "order": 0.5,
+          "condition": 0.5357
+        },
+        "congruent": 0.5071,
+        "incongruent": 0.5238,
+        "strict_4of4_item": 0.0238
+      },
+      "antisym_mlp_5fold_cv": {
+        "overall": 0.5226,
+        "item_boot_ci95": [
+          0.5012,
+          0.5452
+        ],
+        "by_category": {
+          "roles": 0.55,
+          "order": 0.4714,
+          "condition": 0.5464
+        },
+        "congruent": 0.531,
+        "incongruent": 0.5143,
+        "strict_4of4_item": 0.0429
+      },
+      "weighted_cosine_leave_one_subcat_out": {
+        "overall": 0.4893,
+        "item_boot_ci95": [
+          0.4702,
+          0.5083
+        ],
+        "by_category": {
+          "roles": 0.5464,
+          "order": 0.4786,
+          "condition": 0.4429
+        },
+        "congruent": 0.5024,
+        "incongruent": 0.4762,
+        "strict_4of4_item": 0.019
+      },
+      "bilinear_pca32_leave_one_subcat_out": {
+        "overall": 0.475,
+        "item_boot_ci95": [
+          0.4595,
+          0.4893
+        ],
+        "by_category": {
+          "roles": 0.4964,
+          "order": 0.4893,
+          "condition": 0.4393
+        },
+        "congruent": 0.4738,
+        "incongruent": 0.4762,
+        "strict_4of4_item": 0.0
+      },
+      "antisym_mlp_leave_one_subcat_out": {
+        "overall": 0.4881,
+        "item_boot_ci95": [
+          0.4679,
+          0.5083
+        ],
+        "by_category": {
+          "roles": 0.5464,
+          "order": 0.4607,
+          "condition": 0.4571
+        },
+        "congruent": 0.4976,
+        "incongruent": 0.4786,
+        "strict_4of4_item": 0.0143
+      },
+      "leakage_control_diff_only_5fold_cv": 0.5
+    },
+    "minilm": {
+      "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dim": 384,
+      "uniform_cosine": {
+        "overall": 0.55,
+        "strict_accuracy": 0.55,
+        "n_ties": 0,
+        "item_boot_ci95": [
+          0.5202,
+          0.5798
+        ],
+        "by_category": {
+          "roles": 0.6036,
+          "order": 0.45,
+          "condition": 0.5964
+        },
+        "congruent": 0.631,
+        "incongruent": 0.469,
+        "strict_4of4_item": 0.1048
+      },
+      "weighted_cosine_5fold_cv": {
+        "overall": 0.5202,
+        "item_boot_ci95": [
+          0.4952,
+          0.5464
+        ],
+        "by_category": {
+          "roles": 0.5357,
+          "order": 0.4464,
+          "condition": 0.5786
+        },
+        "congruent": 0.5738,
+        "incongruent": 0.4667,
+        "strict_4of4_item": 0.0714
+      },
+      "bilinear_pca32_5fold_cv": {
+        "overall": 0.5179,
+        "item_boot_ci95": [
+          0.5,
+          0.5357
+        ],
+        "by_category": {
+          "roles": 0.5107,
+          "order": 0.4964,
+          "condition": 0.5464
+        },
+        "congruent": 0.519,
+        "incongruent": 0.5167,
+        "strict_4of4_item": 0.0381
+      },
+      "antisym_mlp_5fold_cv": {
+        "overall": 0.5405,
+        "item_boot_ci95": [
+          0.519,
+          0.5631
+        ],
+        "by_category": {
+          "roles": 0.5679,
+          "order": 0.4786,
+          "condition": 0.575
+        },
+        "congruent": 0.5738,
+        "incongruent": 0.5071,
+        "strict_4of4_item": 0.0571
+      },
+      "weighted_cosine_leave_one_subcat_out": {
+        "overall": 0.4464,
+        "item_boot_ci95": [
+          0.4238,
+          0.469
+        ],
+        "by_category": {
+          "roles": 0.525,
+          "order": 0.45,
+          "condition": 0.3643
+        },
+        "congruent": 0.4881,
+        "incongruent": 0.4048,
+        "strict_4of4_item": 0.0048
+      },
+      "bilinear_pca32_leave_one_subcat_out": {
+        "overall": 0.4893,
+        "item_boot_ci95": [
+          0.475,
+          0.5036
+        ],
+        "by_category": {
+          "roles": 0.5071,
+          "order": 0.4929,
+          "condition": 0.4679
+        },
+        "congruent": 0.4952,
+        "incongruent": 0.4833,
+        "strict_4of4_item": 0.0048
+      },
+      "antisym_mlp_leave_one_subcat_out": {
+        "overall": 0.4405,
+        "item_boot_ci95": [
+          0.4131,
+          0.4667
+        ],
+        "by_category": {
+          "roles": 0.55,
+          "order": 0.475,
+          "condition": 0.2964
+        },
+        "congruent": 0.5,
+        "incongruent": 0.381,
+        "strict_4of4_item": 0.0048
+      },
+      "leakage_control_diff_only_5fold_cv": 0.5
+    }
+  }
+}
