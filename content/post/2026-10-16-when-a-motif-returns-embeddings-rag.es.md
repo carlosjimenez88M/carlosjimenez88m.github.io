@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-10-16T00:00:00-06:00
-title: "Cuando vuelve el motivo, ¿vuelve también su significado? Arcos narrativos puestos a prueba con LangGraph"
+title: "Cuando vuelve el motivo, ¿vuelve también su significado? Lecturas cercanas, embeddings y un experimento de RAG"
 description: "The Beatles, Metallica y Maluma con Farina: cómo distinguir un eco semántico, una postura que persiste y una idea que otra voz discute, con lecturas cercanas, embeddings y un experimento de RAG que se puede inspeccionar."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evaluation"]

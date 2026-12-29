@@ -5,7 +5,7 @@ lastmod: 2026-12-29
 editorialNote:
   date: "December 22, 2026"
   text: "The Midjourney TPU figures are now attributed to press reports rather than stated as fact, details that could not be traced to a primary source were removed, and the H100 price claim now cites its sources and notes the 2026 rebound."
-title: "AI Architecture - Notions on Training and Inference"
+title: "Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge"
 draft: false
 description: "A technical breakdown of CPU, GPU, TPU, and Edge AI hardware tradeoffs for training and inference workloads — with real-world cost data and a deep dive into Raspberry Pi 5 + Hailo-10H."
 categories: ["Engineering", "LLMOps"]

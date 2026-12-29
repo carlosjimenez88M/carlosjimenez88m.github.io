@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2026-12-29
-title: "Ventanas de atención: qué puede decirnos la similitud entre embeddings sobre los Beatles y Pink Floyd"
+title: "El umbral pone el número: similitud entre embeddings en los Beatles y Pink Floyd"
 description: "Una lectura exploratoria de la similitud entre letras: los mismos dos álbumes, dos modelos de embeddings, un umbral que mueve todos los números y los límites de interpretar una métrica como atención."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology"]

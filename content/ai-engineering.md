@@ -16,8 +16,8 @@ That is one of the three lines of this blog. I write about the engineering neede
 - [A Statistical Framework for Luck in AI Evaluation](/post/statistical-luck-ai-evaluation/): pass@k, sampling units, and separating a favorable run from a real improvement.
 - [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) — distinguish the final prompt from the complete agent trajectory, and verifier acceptance from independently supported answers.
 - [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) — version prompts, evaluate changes, inspect traces, and make controlled releases.
-- [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/) — orchestration and reproducible pipelines; continue with [deployment](/post/anatomia-pipeline-mlops-part-2-en/) and [production](/post/anatomia-pipeline-mlops-part-3-en/).
-- [AI Architecture: Training and Inference](/post/2026-04-05-ai-architecture-training-inference/) — hardware and the operational constraints around inference.
+- [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/) — orchestration and reproducible pipelines; continue with [deployment](/post/anatomia-pipeline-mlops-part-2-en/) and [testing and production readiness](/post/anatomia-pipeline-mlops-part-3-en/).
+- [Choosing Hardware for AI Inference](/post/2026-04-05-ai-architecture-training-inference/) — hardware and the operational constraints around inference.
 - [Statistical Learning: Foundations](/post/2026-03-12-statistical-learning-foundations/) — estimation, bias, and variance behind the evaluation work.
 
 For constrained hardware and autonomous workflows, see [Edge AI & Raspberry Pi](/edge-ai/). The first line of the blog is [narrative arcs and embeddings](/narrative-arcs/): how songs and albums develop ideas, and what computational methods can tell us about that structure.

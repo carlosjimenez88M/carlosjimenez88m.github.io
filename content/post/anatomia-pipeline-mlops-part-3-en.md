@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-3"
-title: "Anatomy of an MLOps Pipeline - Part 3: Production and Best Practices"
+title: "Anatomy of an MLOps Pipeline - Part 3: Testing, Serving Skew, and Production Readiness"
 date: 2026-01-13
 draft: false
 tags: ["mlops", "testing", "production", "data-drift", "monitoring"]
@@ -1934,6 +1934,6 @@ You don't need to implement everything in this post. If you're only going to tak
 **Complete series:**
 1. [Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)
 2. [Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/)
-3. Part 3: Production and Best Practices (current)
+3. Part 3: Testing, Serving Skew, and Production Readiness (current)
 
 **Repository:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)

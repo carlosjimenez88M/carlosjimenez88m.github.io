@@ -25,13 +25,13 @@ Put differently: one line is constrained by hardware, the other by distributed c
 
 ### Start with the system boundary
 
-- [AI Architecture - Notions on Training and Inference](/post/2026-04-05-ai-architecture-training-inference/)
+- [Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge](/post/2026-04-05-ai-architecture-training-inference/)
 
 ### Then move to edge computing directly
 
-- [Edge Computing and Edge Machine Learning](/post/edge-computing/)
-- [Raspberry Pi 16GB, Servers, and MLOps](/post/mlops-servers-raspberry/)
-- [MLops into Raspberry Pi 5](/post/mlops_raspberrypi5/)
+- [Edge Computing and Edge ML: Raspberry Pi 5 or Jetson Nano?](/post/edge-computing/)
+- [Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs](/post/mlops-servers-raspberry/)
+- [MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad](/post/mlops_raspberrypi5/)
 
 ---
 

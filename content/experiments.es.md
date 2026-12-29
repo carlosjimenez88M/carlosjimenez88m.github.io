@@ -76,9 +76,9 @@ El resultado más sólido es modesto: todas las representaciones detectan que el
 
 **Pregunta:** ¿mantenerse por encima de un umbral de similitud de embeddings describe continuidad narrativa?
 
-**Estado:** estudio exploratorio con un problema de procedencia numérica en revisión. El artículo actual retira la inferencia principal anterior y separa la inspección de un CSV existente de un experimento reproducido.
+**Estado:** estudio exploratorio. El problema de procedencia numérica está resuelto: los dos conjuntos de medias vienen de dos configuraciones de modelo y umbral. El artículo actual retira la inferencia principal anterior y separa la inspección de un CSV existente de un experimento reproducido.
 
-[Lee la nota revisada sobre las ventanas de atención](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Lee el registro de correcciones](/es/research-notes/)
+[Lee la nota revisada: El umbral pone el número](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Lee el registro de correcciones](/es/research-notes/)
 
 ## ¿Cómo debería llegar a producción un cambio de prompt?
 

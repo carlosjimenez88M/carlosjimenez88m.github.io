@@ -1,5 +1,5 @@
 ---
-title: "The Decline of a Framework"
+title: "Why TensorFlow Lost Ground to PyTorch"
 date: 2025-05-12
 draft: false
 description: "Reflections on TensorFlow in the context of the modern AI engine and the evolving role of Data Scientists"
