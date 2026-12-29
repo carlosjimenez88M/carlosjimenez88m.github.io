@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
-lastmod: 2026-09-11T11:02:07-05:00
+lastmod: 2026-12-29
 title: "La memoria no es contexto: presupuestos de tokens, relaciones narrativas y economía de los agentes"
 description: "Optimizar el contexto no es optimizar el agente: un estudio crítico de cuatro álbumes sobre recuperación, fallos del verificador y contabilidad de trayectorias completas con LangGraph y MLflow."
 categories: ["Engineering", "Music Analysis"]
@@ -116,6 +116,8 @@ En *Abbey Road*, la respuesta de referencia para la pregunta de transformación 
 
 El contraste entre las dos canciones es legítimo, y la pregunta lo permitía. Lo que el disco no respalda es el orden. Corregir solo las respuestas dejaría intacta la referencia, y también una pregunta que, al decir «transformación», invita a suponer una dirección. La próxima evaluación tendría que nombrar por separado el **contraste**, el **cambio ordenado** y la **continuidad de una voz**.
 
+No era la única referencia con problemas. En seis de las 20 preguntas positivas, siete ID eran de la canción anterior a la que describe la referencia. El verificador nunca vio las referencias, así que las respuestas aceptadas y los tokens son los mismos. Lo que estaba mal, en la [tabla completa de resultados](/examples/album-memory-v2/policy_means.csv), es cuánta de la evidencia que nombran las referencias recuperó y citó cada política. Con los ID corregidos, las respuestas con el contexto completo citan el 61,4 %, y la tabla decía 68,2 %. Toda la baja viene de tres preguntas sobre canciones distantes, que también le quedan bien a la canción del ID original. En las tres, la respuesta con el contexto completo citó esa. Otra pregunta, sobre *Californication*, pide dos canciones vecinas, y su referencia describe la quinta y la séptima.
+
 ### Tres papeles repartidos entre cuatro canciones
 
 En la pregunta de tres canciones sobre *Californication*, el contexto completo y los embeddings describen un comienzo, un medio y un final, pero citan cuatro canciones. El medio junta la identidad de T02 con la presión social de T07. Cada cita puede ser cierta por separado. La compuerta pide al menos tres posiciones y cierta distancia entre los extremos, y no tiene cómo saber cuál es la canción del medio ni si la prosa sigue el orden de las citas. Un contrato mejor obligaría a nombrar la canción de cada papel y compararía sus fuentes con ese papel.
@@ -146,10 +148,12 @@ Yo detendría aquí este experimento. Agregar otra política exigiría una compa
 
 ## Datos, código y registro de revisión
 
-El [paquete del experimento](/examples/album-memory-v2-study.zip) contiene las fichas, las relaciones, las preguntas, las 504 trayectorias, los 32 turnos de conversación, el uso reportado por el proveedor, los scripts de análisis, las figuras y los materiales de revisión, y separa el análisis offline de las ejecuciones pagadas de la API. La [tabla completa de resultados](/examples/album-memory-v2/policy_means.csv) conserva la aceptación original y el filtro de ID; la [tabla por tarea](/examples/album-memory-v2/revision_task_table.csv) respalda el mapa de calor.
+El [paquete del experimento](/examples/album-memory-v2-study.zip) contiene las fichas, las relaciones, las preguntas, las 504 trayectorias, los 32 turnos de conversación, el uso reportado por el proveedor, los scripts de análisis, las figuras y los materiales de revisión, y separa el análisis offline de las ejecuciones pagadas de la API. La [tabla completa de resultados](/examples/album-memory-v2/policy_means.csv) conserva la aceptación original y el filtro de ID, y trae las columnas de evidencia con los ID corregidos junto a las originales; la [tabla por tarea](/examples/album-memory-v2/revision_task_table.csv) respalda el mapa de calor.
 
 El entorno está fijado en MLflow 3.16.0 y LangGraph 1.2.11. Responde `gpt-4o-mini`; la preparación, la suficiencia y la verificación usan `gpt-4.1-mini`. La recuperación usa `text-embedding-3-small` sobre el `InMemoryStore` de LangGraph, con espacios separados para fichas y relaciones. El ranking de relaciones tiene una preferencia fija por los tipos que convienen a cada tarea, y ningún retriever recibe los ID de la respuesta de referencia. En MLflow, la [API de valoraciones](https://mlflow.org/docs/latest/genai/assessments/feedback/) distingue si un juicio viene de un modelo, de código o de una persona. La auditoría de Codex es de un modelo, no `HUMAN`, y quedó en un archivo aparte, sin tocar las trazas ni los puntajes originales.
 
 La tabla completa incluye dos controles que no aparecen en la del principio: con las tres fichas más recientes se aceptaron 4/20 positivas, y con el resumen original, ninguna, porque no conserva afirmaciones con dirección. Ese cero no demuestra que fallaría un resumen que sí las conservara. Al escoger el umbral dejando un álbum fuera, la adaptativa llega a 18/20 con unos 10.905 tokens por consulta, y al 85 % después del filtro de ID. Esa prueba solo escoge umbrales; el corpus ya se conocía y el presupuesto de los embeddings ya estaba elegido.
 
 **Revisión, 11 de septiembre de 2026:** el argumento se reorganizó alrededor del costo de la trayectoria y la validez del evaluador. Esa versión agregó la auditoría de IA de 72 respuestas, las figuras por tarea y de conversación, y una captura de la traza original de *Infest* en MLflow. No cambió las salidas de los modelos ni incluyó juicios humanos, y las ablaciones propuestas no se han ejecutado. Las letras completas, las credenciales, las bases de datos privadas de trazas y la clave de políticas de la revisión a ciegas siguen excluidas.
+
+**Corrección, 29 de diciembre de 2026:** siete ID, en seis preguntas, apuntaban a la canción anterior a la que describe su referencia. Con los registros guardados se volvió a contar cuánta de esa evidencia le llegó al agente y cuánta citó. No se volvió a generar ni a verificar ninguna respuesta. Los valores originales siguen en la tabla, en las columnas `_as_run`. El paquete explica por qué cambió cada ID y muestra cómo varían los resultados con otras opciones.
