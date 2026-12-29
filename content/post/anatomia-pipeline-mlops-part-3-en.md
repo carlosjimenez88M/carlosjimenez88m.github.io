@@ -2,6 +2,7 @@
 translationKey: "mlops-anatomy-3"
 title: "Anatomy of an MLOps Pipeline - Part 3: Testing, Serving Skew, and Production Readiness"
 date: 2026-01-13
+lastmod: 2026-12-29
 draft: false
 tags: ["mlops", "testing", "production", "data-drift", "monitoring"]
 categories: ["MLOps", "Engineering"]
@@ -10,12 +11,15 @@ description: "Part 3: Model selection, testing, training/serving skew measured a
 series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-3-en/
+editorialNote:
+  date: "December 29, 2026"
+  text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases and the API bug still in place. Since then everything is recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
 readerGuide:
   summary: "In this project, two saved runs with different algorithms are 3.4 points of MAPE apart, while an API that prepares the data differently from training costs almost 87. That leads to a parity test, run before anyone argues about which model is better, and to a second look at the tests, the model selection, and the monitoring."
   scope: "One project, on the California Housing dataset, with no real traffic. The figures come from the saved run and from local measurements that reproduce it. The repository is described as of February 2026 (commit 22f75b5), with the bug in its API, and the alert thresholds are starting points that depend on your application."
 ---
 
-> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: Deployment](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)**
+> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)**
 
 The RandomForest this project registered in January 2026 misses, on average, by 20.40% of the value it's trying to predict. GradientBoosting, which was also tried, misses by 16.98%. Between the two saved runs there are 3.4 points of MAPE (mean absolute percentage error). Now take that same RandomForest and hand it the test set prepared the way its own API prepares it. The error goes up to 107.01%.
 
@@ -1345,11 +1349,11 @@ With the test in place, when someone brings you a model that's 3.4 points better
 
 ## Navigation
 
-**[← Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/)** | **[← Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)**
+**[← Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/)** | **[← Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)**
 
 **Complete series:**
 1. [Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)
-2. [Part 2: Deployment and Infrastructure](/post/anatomia-pipeline-mlops-part-2-en/)
+2. [Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/)
 3. Part 3: Testing, Serving Skew, and Production Readiness (current)
 
 **Repository:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)

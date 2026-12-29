@@ -18,6 +18,10 @@ Esta publicación reúne interpretación y experimentos. Una lectura musical es 
 
 El [índice de experimentos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
+## 29 de diciembre de 2026: pipeline de MLOps, parte 2
+
+La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) de la serie se reescribió después de una corrida nueva de los siete pasos. El proyecto ya no usa Weights & Biases, y el error de preprocesamiento del API está corregido. El MAPE del modelo ajustado es ahora 16,64 %, frente al 16,55 % de febrero. La cifra anterior salió de una búsqueda que elegía al ganador con los datos de test; la nueva usa validación cruzada con los datos de entrenamiento. El algoritmo todavía se elige con los datos de test, así que la cifra nueva sigue siendo algo optimista. Las Partes 1 y 3 conservan los resultados de febrero, con una nota.
+
 ## 29 de diciembre de 2026: cotejo de las versiones en español y en inglés
 
 Se leyó cada par de páginas lado a lado, salvo la Parte 2 de la serie de MLOps, y las cifras dudosas se cotejaron con los datos guardados. No se repitió ningún experimento. Casi todos los cambios ponen de acuerdo una traducción con la otra. Estos corrigen algo que decían las dos versiones:
