@@ -83,7 +83,8 @@ Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la
 Hacen falta las letras y dos entornos de Python 3.12 (`requirements.txt` y, para la morfología, `requirements-ud.txt`), R 4.6 con `widyr`, `tidygraph` y `ggraph`, y los modelos BGE-M3, multilingual-e5-large-instruct, Qwen3-Embedding-0.6B y MiniLM en `hf/`. Todo se corre desde esta carpeta.
 
 1. `private/base/lyrics.json` son las letras de 1990, 1992 y 1995, que baja [`collect_lyrics.py`](../mana-angeles/collect_lyrics.py). Las demás las bajan `collect_ext.py`, `collect_ref.py`, `collect_pop.py`, `collect_poe.py`, `vecinos.py bajar` y `vecinos2.py bajar`, cada una a su carpeta de `private/`.
-2. `src/run_set.sh private/base private/ext …` anota los verbos y calcula los embeddings; `src/run_vecinos.sh` hace lo mismo con la prosa.
-3. Cada script dice en su primera línea qué lee y qué escribe. `export_public.py` arma `data/` y `figures.py` dibuja.
+2. `.venv-ud/bin/python src/dump_verbs.py` guarda en `private/` los infinitivos que lee `features.py`. También hace falta WordNet en español, que se baja con `.venv/bin/python -m nltk.downloader -d nltk wordnet omw-2.0`; sin él, `features.py` imprime «falta…» y sigue con cero palabras de daño.
+3. `src/run_set.sh private/base private/ext …` anota los verbos y calcula los embeddings; `src/run_vecinos.sh` hace lo mismo con la prosa.
+4. Cada script dice en su primera línea qué lee y qué escribe. `export_public.py` arma `data/` y `figures.py` dibuja.
 
 El audio de 1995 (cinco pistas) tampoco se publica. `src/sound/` contiene los scripts que lo midieron y los tiempos de cada estrofa.
