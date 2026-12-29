@@ -34,7 +34,7 @@ Supón que comparamos dos políticas con una diferencia de puntuación continua 
 
 $$D_{itr}=\Delta+U_i+V_{it}+E_{itr},$$
 
-donde $\Delta=0.02$ es la ventaja verdadera, $U_i\sim N(0,0.06^2)$ es lo propio de cada usuario, $V_{it}\sim N(0,0.04^2)$ lo de cada tarea y $E_{itr}\sim N(0,0.04^2)$ lo de cada generación. Los componentes son independientes, pero el de un usuario se repite en todas sus tareas y el de una tarea, en todas sus generaciones.
+donde $\Delta=0{,}02$ es la ventaja verdadera, $U_i\sim N(0;\,0{,}06^2)$ es lo propio de cada usuario, $V_{it}\sim N(0;\,0{,}04^2)$ lo de cada tarea y $E_{itr}\sim N(0;\,0{,}04^2)$ lo de cada generación. Los componentes son independientes, pero el de un usuario se repite en todas sus tareas y el de una tarea, en todas sus generaciones.
 
 Son **unidades de puntuación continuas y sintéticas**, no porcentajes de acierto ni probabilidades que alguien haya observado. Como las inventamos, conocemos la media verdadera y podemos comprobar si un intervalo la encuentra. El modelo es además lo bastante simple para derivar la incertidumbre exacta:
 
@@ -57,7 +57,7 @@ Los dos intervalos rodean la misma media, pero el segundo es tan estrecho que de
 
 Corregir la dependencia no siempre cambia la conclusión. En este panel los dos intervalos están por encima de cero, así que la dirección es la misma, y lo que cambia es cuánta precisión creemos tener. Si hubiéramos declarado que solo una ganancia de 0,025 justifica el despliegue, el límite inferior ingenuo la superaría y el otro no. (Ese umbral es un ejemplo de regla de decisión; no sale de los datos.)
 
-Contar por usuario también puede fallar. Las sesiones compartidas, las organizaciones que se superponen o una perturbación común del evaluador pueden romper la independencia entre usuarios. Si unos tienen más tareas que otros, darle el mismo peso a cada usuario y dárselo a cada respuesta estiman cantidades distintas. Con resultados no normales y pocos grupos se pierde la cómoda justificación exacta. Y con el intervalo correcto, una muestra que no representa a los usuarios o una rúbrica que premia respuestas sin respaldo siguen estando mal.
+Contar por usuario también puede fallar. Las sesiones compartidas, las organizaciones que se superponen o un choque común que afecte al evaluador pueden romper la independencia entre usuarios. Si unos tienen más tareas que otros, darle el mismo peso a cada usuario y dárselo a cada respuesta estiman cantidades distintas. Con resultados no normales y pocos grupos se pierde la cómoda justificación exacta. Y con el intervalo correcto, una muestra que no representa a los usuarios o una rúbrica que premia respuestas sin respaldo siguen estando mal.
 
 ## Qué compra un tercer intento
 
@@ -96,7 +96,7 @@ Una única «puntuación de suerte» revolvería todo lo anterior. Un modelo pue
 | Pregunta | Objeto estadístico | Evidencia necesaria |
 | --- | --- | --- |
 | ¿Fue favorable este resultado en relación con nuestra predicción? | Un exceso, un rango o una cola realizados bajo una distribución predictiva congelada | Una referencia prospectiva defendible y un resultado definido |
-| ¿Qué diferencias se reproducen entre ocasiones? | Componentes de varianza poblacional y un coeficiente de confiabilidad propio del diseño | Unidades y ocasiones repetidas, con las perturbaciones compartidas representadas |
+| ¿Qué diferencias se reproducen entre ocasiones? | Componentes de varianza poblacional y un coeficiente de confiabilidad propio del diseño | Unidades y ocasiones repetidas, con los choques compartidos representados |
 | ¿Sobrevive el resultado a cambios creíbles? | Un contraste de políticas a través de perturbaciones especificadas | Variantes emparejadas de las tareas y un conjunto explícito de perturbaciones o una ley de muestreo |
 | ¿Cambiar la política mejora los resultados esperados? | Un contraste causal como $\mathbb E[Y(1)-Y(0)]$ | Un diseño de intervención o supuestos de identificación defendibles |
 | ¿Quién recibe una exposición o unas condiciones iniciales favorables? | Una distribución del acceso y de los resultados entre grupos definidos | Cobertura del proceso de oportunidades; evidencia causal para afirmar mecanismos |
@@ -133,7 +133,7 @@ Con un modelo alojado hay otro límite. [Los experimentos de inferencia de Think
 
 ### Volver a ejecutar en un entorno válido
 
-De un timeout registrado, conserva la solicitud, los argumentos, la versión de la herramienta, la respuesta o excepción, el tiempo transcurrido y el estado antes y después de la llamada. Reproducir esas entradas sirve para verificar el entorno de pruebas, pero todavía no revela qué habría hecho otra política.
+De un timeout registrado, conserva la solicitud, los argumentos, la versión de la herramienta, la respuesta o excepción, el tiempo transcurrido y el estado antes y después de la llamada. Reproducir esas entradas sirve para verificar el harness de pruebas, pero todavía no revela qué habría hecho otra política.
 
 Para averiguarlo hay que intervenir. Se restaura un estado inicial válido, se cambia la regla de reintentos, o la que decide qué hacer con una memoria no confiable, y se vuelven a ejecutar las decisiones posteriores en varias continuaciones, con las mismas condiciones de falla. (También se puede quitar un elemento de la memoria, o reemplazar el timeout por una respuesta exitosa, pero eso contesta otra pregunta: qué habría pasado con otra memoria, o sin la falla.) La respuesta registrada de una herramienta se reutiliza solo cuando coinciden la solicitud y el estado relevante. Si la nueva política hace otra pregunta o modifica la cuenta, usa un sandbox con estado, o un simulador especificado de forma explícita, que pueda producir una respuesta válida. Darle la siguiente respuesta de la rama anterior puede fabricar un contrafactual que el entorno nunca habría producido.
 

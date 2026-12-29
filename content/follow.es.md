@@ -48,9 +48,16 @@ Para ver un ejemplo, lee [¿Qué debería recordar un agente?](/es/post/2026-09-
 Es la forma más fiable de seguir el blog. Añade esta dirección a tu lector:
 
 **Feed en español:** [https://carlosdanieljimenez.com/es/index.xml](https://carlosdanieljimenez.com/es/index.xml)
+
 **Feed en inglés:** [https://carlosdanieljimenez.com/index.xml](https://carlosdanieljimenez.com/index.xml)
 
 Lectores conocidos: [Feedly](https://feedly.com/) · [Inoreader](https://www.inoreader.com/) · [NetNewsWire](https://netnewswire.com/) · [Reeder](https://reederapp.com/)
+
+### Feeds por tema
+
+- **LLMOps:** [/es/categories/llmops/index.xml](/es/categories/llmops/index.xml)
+- **Análisis musical:** [/es/categories/music-analysis/index.xml](/es/categories/music-analysis/index.xml)
+- **Ingeniería:** [/es/categories/engineering/index.xml](/es/categories/engineering/index.xml)
 
 ### Redes
 

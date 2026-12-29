@@ -64,6 +64,8 @@ faq:
     answer: "Start with a non-sensitive description and an example you are authorized to share. If we proceed, we agree on the representative cases, traces, outputs, and source material required, along with appropriate access."
   - question: "Does this include implementation?"
     answer: "These engagements focus on evaluation, review, and technical decisions. Production integrations, large-scale data preparation, and implementation work need a separate agreed scope. Improvements in quality or cost are outcomes to measure."
+  - question: "Do you work in Spanish?"
+    answer: "Yes. I can work in English or Spanish, and deliver reports in either language."
 contactTitle: "What decision is your team working through?"
 contactText: "Tell me about your system, an example of the problem, and what you need to decide. We can use that to define a useful starting scope."
 ---

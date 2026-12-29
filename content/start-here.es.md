@@ -16,9 +16,11 @@ Después lee [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-lo
 
 Si te interesa la memoria de los agentes, [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/) compara formas de retener evidencia a lo largo de cuatro álbumes. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/) muestra que un contexto final más pequeño puede esconder muchas llamadas adicionales al modelo, y que un verificador automático puede aceptar una interpretación sin respaldo.
 
+Si evalúas sistemas de IA, la serie [Una explicación estadística de la suerte](/es/post/statistical-luck-reference/) pregunta cuándo un resultado favorable es evidencia de habilidad, y qué implica eso para [pass@k y la evaluación de agentes](/es/post/statistical-luck-ai-evaluation/).
+
 ## Revisar un experimento
 
-El [índice de experimentos](/es/experiments/) enlaza los diseños, el código, los resultados guardados y los materiales de revisión. Cada entrada indica si se trata de un estudio con mediciones, de un análisis exploratorio o de un recorrido educativo.
+El [índice de experimentos](/es/experiments/) enlaza los diseños, el código, los resultados guardados y los materiales de revisión. Cada entrada indica si se trata de un estudio con mediciones, de un análisis exploratorio o de un recorrido educativo. Puedes revisar los resultados publicados sin hacer llamadas de pago a una API. Repetir las corridas en vivo es un paso aparte, con sus propios requisitos y costos.
 
 Lee las [notas de métodos y correcciones](/es/research-notes/) junto con los resultados. Un juicio generado por un modelo no es una validación humana independiente, y un resultado sobre álbumes seleccionados no es un hallazgo sobre todos los artistas o aplicaciones.
 

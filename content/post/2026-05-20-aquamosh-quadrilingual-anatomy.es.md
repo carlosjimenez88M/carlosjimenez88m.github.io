@@ -13,7 +13,7 @@ editorialNote:
   date: "27 de septiembre de 2026"
   text: "Esta revisión retira las afirmaciones anteriores de imposibilidad arquitectónica y de validación equivalente a la humana. Coteja las tablas descriptivas con las exportaciones guardadas y acota su interpretación. No se repitió ninguna llamada a los modelos de embeddings ni al juez, y no se recogieron nuevas valoraciones humanas."
 readerGuide:
-  summary: "En Aquamosh, las cinco configuraciones de embeddings probadas marcan más rupturas donde la letra cambia de idioma. Un modelo juez, con la instrucción de no contar el idioma como cambio de tema, también marca más. Lo que falta leer son los pares en que no coinciden."
+  summary: "En Aquamosh, las cinco configuraciones de embeddings probadas marcan más rupturas donde la letra cambia de idioma. Un modelo juez, con la instrucción de no contar el idioma por sí solo como cambio de tema, también marca más. Lo que falta leer son los pares en que no coinciden."
   scope: "Un álbum, 382 pares de líneas consecutivas, un umbral para cada modelo y un juez automático, sin lectores humanos. Es una asociación descriptiva: no mide un efecto causal del idioma ni cuánto falla otra aplicación."
   resources:
     - label: "Tabla entre modelos"
@@ -28,7 +28,7 @@ Toma dos líneas seguidas de *Aquamosh*, el álbum de Plastilina Mosh, y mira qu
 
 Lo primero que uno piensa es que el embedding confunde cambiar de idioma con cambiar de tema. Puede ser. Pero GPT-4o-mini leyó los mismos pares, con la instrucción expresa de no tomar el idioma por sí solo como un cambio de tema, y también encontró más rupturas ahí: 39 % en el mismo idioma y 60 % en los cambios.
 
-Una canción puede pasar de un idioma a otro sin soltar el chiste, y puede quedarse en español y ponerse a hablar de otra cosa. Que dos procedimientos tan distintos noten más cortes en los mismos lugares deja abierta la posibilidad de que algunos estén en la letra. Los que solo ve el embedding de OpenAI son menos, y esos se pueden leer uno por uno.
+Una canción puede pasar de un idioma a otro sin soltar el chiste, y puede quedarse en un solo idioma y ponerse a hablar de otra cosa. Que dos procedimientos tan distintos noten más cortes en los mismos lugares deja abierta la posibilidad de que algunos estén en la letra. Los que solo ve el embedding de OpenAI son menos, y esos se pueden leer uno por uno.
 
 ## Los cinco modelos rompen más donde cambia el idioma
 

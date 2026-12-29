@@ -13,7 +13,7 @@ readerGuide:
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real. Las cifras vienen de la corrida guardada y de mediciones locales que la reproducen. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), con el error en su API, y los umbrales de alerta son puntos de partida que dependen de tu aplicación."
 ---
 
-> **Serie MLOps Completo:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
+> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
 
 El RandomForest que este proyecto registró en enero de 2026 se equivoca, en promedio, en un 20,40 % del valor que tiene que predecir. GradientBoosting, que también se probó, se equivoca en un 16,98 %. Entre las dos corridas guardadas hay 3,4 puntos de MAPE (el error porcentual absoluto medio). Ahora toma ese mismo RandomForest y pásale el test set tal como lo prepara el API que lo sirve. El error sube a 107,01 %.
 
@@ -61,7 +61,7 @@ En el Step 03 el pipeline entrena un KMeans con la latitud y la longitud, y el m
 ```python
 # Durante training
 kmeans = KMeans(n_clusters=2, random_state=42)
-kmeans.fit(X_geo)  # Entrena con los 20,640 distritos del dataset
+kmeans.fit(X_geo)  # Entrena con los 20.640 distritos del dataset
 df['cluster_label'] = kmeans.predict(X_geo)
 
 # Entrenas el modelo
@@ -552,7 +552,7 @@ Step 05: Model Selection
 └── Output: Mejor algoritmo + sus mejores parámetros del grid
 
 Step 06: Hyperparameter Sweep
-├── Optimiza UN algoritmo, el que indica config.yaml
+├── Optimiza UN algoritmo (en enero, siempre RandomForest)
 ├── Bayesian optimization con 60 runs (sweep_count en config.yaml)
 ├── Objetivo: Encontrar una buena configuración para ese algoritmo
 ├── Métrica principal: wMAPE (Weighted MAPE, menos sesgado)
@@ -565,7 +565,7 @@ Step 07: Model Registration
 └── Output: Modelo versionado listo para deployment
 ```
 
-(La línea del Step 06 sobre `config.yaml` describe enero. En febrero eso cambió.)
+(Desde febrero, el Step 06 ajusta el algoritmo que ganó en el Step 05.)
 
 Los pasos van separados por lo que cuestan. Un sweep de 60 runs para cada uno de los 5 algoritmos serían 300 runs, la mayoría gastados en modelos que vas a descartar. Primero decides la estrategia (qué algoritmo) y después la táctica (qué hiperparámetros).
 
@@ -843,7 +843,7 @@ all_model_names:
 
 Ganó GradientBoosting. El archivo solo conserva las métricas del ganador, así que no puedo darte los números de los otros cuatro modelos.
 
-En enero, ese resultado se quedó en el archivo. `main.py` no se lo pasaba al Step 06, que siempre afinaba un random forest, y ese es el modelo que se registró y que sigue la serie:
+En enero, el Step 05 todavía no escribía ese archivo, y su ganador se quedó en el bucket. `main.py` no se lo pasaba al Step 06, que siempre afinaba un random forest, y ese es el modelo que se registró y que sigue la serie:
 
 | Métrica en test | GradientBoosting (Step 05) | RandomForest (Step 06, registrado) | GradientBoosting (sweep posterior) |
 |---|---:|---:|---:|
@@ -893,10 +893,10 @@ Si lo que sube son los precios, se mueve la distribución de lo que quieres pred
 
 ```python
 # Datos de training (censo de 1990)
-#   media de median_house_value = 206,856
+#   media de median_house_value = 206.856
 
 # Datos de producción hipotéticos, tras un boom inmobiliario
-#   media de median_house_value = 400,000
+#   media de median_house_value = 400.000
 
 # Un RandomForest promedia precios que ya vio:
 # no puede predecir por encima del más alto de training
@@ -976,24 +976,19 @@ drifted columns: {'count': 1.0, 'share': 0.1}
 
 Es una columna de diez, la del cambio simulado. El HTML muestra el test usado, el score y las distribuciones de cada columna.
 
-Empieza a guardar los inputs del API desde el día 1. Es barato, y sin ellos no habrá nada que comparar. Las alertas pueden esperar a que cada intervalo tenga datos suficientes y a que la gente deje de probar el API con distritos inventados. Como regla general, actívalas cuando tengas varias semanas de tráfico real, cuando el MAPE en producción supere el del test set o cuando el modelo lleve meses sin reentrenar:
+Empieza a guardar los inputs del API desde el día 1. Es barato, y sin ellos no habrá nada que comparar. Las alertas pueden esperar a que cada intervalo tenga datos suficientes y a que la gente deje de probar el API con distritos inventados. Como regla general, actívalas cuando tengas varias semanas de tráfico real, cuando el MAPE en producción supere el del test set o cuando el modelo lleve meses sin reentrenar. Los fragmentos que siguen usan MLflow, que reemplazó a W&B en el proyecto después de la versión que describe este post. Escriben en el run donde el API registra sus predicciones (`api_run_id`), y `step` numera cada medición:
 
 ```python
-# W&B logger extension (lo que agregarías a wandb_logger.py)
-class WandBLogger:
-    def log_drift_alert(self, feature_name, psi_value, threshold=0.2):
-        if psi_value > threshold:
-            wandb.alert(
-                title=f"DATA DRIFT: {feature_name}",
-                text=f"PSI={psi_value:.3f} exceeds threshold {threshold}",
-                level=wandb.AlertLevel.WARN
-            )
+# Lo que agregarías a prediction_logger.py
+class PredictionLogger:
+    def log_drift(self, feature_name, psi_value, step, threshold=0.2):
+        if not self.enabled:
+            return
+        self._log({f"drift_{feature_name}": psi_value}, step)
 
-            # Log to metrics
-            wandb.log({
-                f"drift/{feature_name}": psi_value,
-                "drift/timestamp": datetime.now()
-            })
+        # MLflow guarda la cifra, pero no avisa a nadie
+        if psi_value >= threshold:
+            send_alert(f"DATA DRIFT: {feature_name}, PSI={psi_value:.3f}")
 ```
 
 Con un chequeo semanal sobre datos reales, un cambio que pase el umbral aparece esa misma semana. Sin él, te enteras por la queja de un cliente o cuando te pones a calcular el MAPE de las predicciones viejas.
@@ -1007,11 +1002,11 @@ El precio real suele llegar después que la predicción. Cuando llega, ya se pue
 errors = np.abs(y_true - y_pred) / y_true
 within_10pct = (errors < 0.10).mean()
 
-wandb.log({
+mlflow.log_metrics({
     "business/predictions_within_10pct": within_10pct,
     "business/predictions_within_20pct": (errors < 0.20).mean(),
     "business/mean_absolute_error_dollars": np.mean(np.abs(y_true - y_pred))
-})
+}, step=step, run_id=api_run_id)
 
 # Alert si la calidad cae
 if within_10pct < 0.30:  # este modelo logra 36.2% en el test set
@@ -1054,11 +1049,11 @@ Algunos fallos se pueden detectar antes de que lleguen los precios reales. Si la
 prediction_std = np.std(predictions)
 prediction_range = np.max(predictions) - np.min(predictions)
 
-wandb.log({
+mlflow.log_metrics({
     "prediction/std": prediction_std,
     "prediction/range": prediction_range,
     "prediction/median": np.median(predictions)
-})
+}, step=step, run_id=api_run_id)
 
 # Red flag: Si std es muy bajo
 if prediction_std < 10000:  # $10k
@@ -1071,11 +1066,11 @@ if prediction_std < 10000:  # $10k
 for feature in NUMERIC_FEATURES:
     feature_values = [pred[feature] for pred in prediction_batch]
 
-    wandb.log({
+    mlflow.log_metrics({
         f"input/{feature}/mean": np.mean(feature_values),
         f"input/{feature}/p95": np.percentile(feature_values, 95),
         f"input/{feature}/p05": np.percentile(feature_values, 5)
-    })
+    }, step=step, run_id=api_run_id)
 
     # Alert si hay outliers extremos
     if np.max(feature_values) > TRAINING_MAX[feature] * 2:
@@ -1088,19 +1083,19 @@ for feature in NUMERIC_FEATURES:
 
 response_times = [...]  # últimos 100 requests
 
-wandb.log({
+mlflow.log_metrics({
     "latency/p50": np.percentile(response_times, 50),
     "latency/p95": np.percentile(response_times, 95),
     "latency/p99": np.percentile(response_times, 99),
     "latency/max": np.max(response_times)
-})
+}, step=step, run_id=api_run_id)
 
 # Alert si p99 excede threshold
 if np.percentile(response_times, 99) > 200:  # 200ms
     alert("API latency p99 exceeds 200ms")
 ```
 
-Todo eso cabe en un dashboard de W&B o Grafana. Este es un diseño ilustrativo, no una captura: los espacios en blanco se llenan con datos de producción, y las referencias son las reales del test set.
+Todo eso cabe en un dashboard de Grafana, con las métricas de MLflow como una de sus fuentes. Este es un diseño ilustrativo, no una captura: los espacios en blanco se llenan con datos de producción, y las referencias son las reales del test set.
 
 ```
 ┌──────────────────────────────────────────────┐

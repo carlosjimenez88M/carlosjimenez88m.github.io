@@ -478,7 +478,7 @@ Eso no es una razón para agregar cualquier variable. Supón que los datos se re
 
 $$r \sim q^{1/p}$$
 
-Con $p = 10$ y $q = 0.01$ sale $r \approx 0.63$: para reunir el 1 % de los datos hay que abarcar más de la mitad del rango de cada variable. A esa distancia cuesta llamarlos vecinos. Es la **maldición de la dimensionalidad**, y por ella la cantidad de datos que KNN necesita crece exponencialmente con $p$. Las dos medidas del pétalo compensaron ese costo porque ayudan a separar las especies.
+Con $p = 10$ y $q = 0{,}01$ sale $r \approx 0{,}63$: para reunir el 1 % de los datos hay que abarcar más de la mitad del rango de cada variable. A esa distancia cuesta llamarlos vecinos. Es la **maldición de la dimensionalidad**, y por ella la cantidad de datos que KNN necesita crece exponencialmente con $p$. Las dos medidas del pétalo compensaron ese costo porque ayudan a separar las especies.
 
 ## Una sola partición no distingue un 2,10 de un 2,05
 

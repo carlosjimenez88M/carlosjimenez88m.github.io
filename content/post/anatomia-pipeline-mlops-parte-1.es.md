@@ -668,7 +668,7 @@ IMPUTATION METHODS COMPARISON
 ======================================================================
 ```
 
-![Gráfico de barras del RMSE de reconstrucción de total_bedrooms: median 450.53, mean 436.71, KNN 65.48 e iterative imputer con random forest 48.80, el más bajo](/img/mlops-anatomy/imputation-comparison.png)
+![Gráfico de barras del RMSE de reconstrucción de total_bedrooms: median 450,53; mean 436,71; KNN 65,48 e iterative imputer con random forest 48,80, el más bajo](/img/mlops-anatomy/imputation-comparison.png)
 
 El error del imputador iterativo es un 89 % menor que el de la mediana y un 25 % menor que el de KNN. La medida es RMSE, y no MAE, porque castiga más los errores grandes, y poner 100 dormitorios donde había 3 deforma el dataset más que muchos errores pequeños.
 
@@ -965,7 +965,7 @@ Optimal K: 2
    Silhouette: 0.7562
 ```
 
-![Silhouette score para K de 2 a 20: máximo en K=2 con 0.756, baja a 0.483 en K=8 y se mantiene entre 0.46 y 0.52 desde ahí](/img/mlops-anatomy/silhouette-by-k.png)
+![Silhouette score para K de 2 a 20: máximo en K=2 con 0,756, baja a 0,483 en K=8 y se mantiene entre 0,46 y 0,52 desde ahí](/img/mlops-anatomy/silhouette-by-k.png)
 
 El silhouette va de −1 a 1. Cerca de 1 los grupos están bien separados, en 0 se solapan y por debajo hay puntos más cercanos a otro grupo que al suyo. K=2 sacó 0,7562 y K=3, que quedó segundo, 0,6472. El índice de Davies-Bouldin, que el código calcula pero no usa para decidir, también prefiere K=2 (0,3267). Es mejor respuesta que «usé K=10 porque leí que 10 clusters es bueno».
 
@@ -1048,7 +1048,7 @@ Este pipeline parte esa decisión en dos. El Step 05 compara cinco algoritmos co
 
 En el run guardado, el Step 05 eligió gradient boosting, con un MAPE de 16,98 %, un RMSE de 46.096,55 dólares y un R² de 0,8378. El 13 de enero, el ganador guardado en el bucket ya era un gradient boosting:
 
-![Bucket de Google Cloud Storage, carpeta models/05-selection, con un solo archivo: gradientboosting_best.pkl, 313.8 KB, 13 de enero de 2026](/mlops/img/gcp2.png)
+![Bucket de Google Cloud Storage, carpeta models/05-selection, con un solo archivo: gradientboosting_best.pkl, 313,8 KB, 13 de enero de 2026](/mlops/img/gcp2.png)
 
 El sweep de enero ajustó otra cosa. Su código llamaba directamente al random forest, sin mirar qué había ganado, y un random forest fue lo que llegó al registro, con un MAPE de 20,40 %. El repositorio no guarda el motivo.
 
@@ -1337,7 +1337,7 @@ _data_cache = {
 
 W&B dibuja el resultado así. Cada línea es un run, y el color es su RMSE:
 
-![Coordenadas paralelas de W&B del sweep de Random Forest: max_depth, min_samples_leaf, max_features, MAE entre unos 33,000 y 43,000 y RMSE entre unos 50,000 y 74,000](/mlops/img/optimization.png)
+![Coordenadas paralelas de W&B del sweep de Random Forest: max_depth, min_samples_leaf, max_features, MAE entre unos 33.000 y 43.000 y RMSE entre unos 50.000 y 74.000](/mlops/img/optimization.png)
 
 ### Hyperband no tuvo nada que detener
 
@@ -1391,7 +1391,7 @@ wandb.log({
 
 La gráfica muestra las catorce del modelo registrado:
 
-![Importancia de las features del Random Forest registrado: median_income 0.4083, ocean_proximity_INLAND 0.1498, longitude 0.1284, latitude 0.1088 y, casi al final, cluster_label 0.0048 y ocean_proximity_ISLAND 0.0000](/mlops/img/feature_selection.png)
+![Importancia de las features del Random Forest registrado: median_income 0,4083; ocean_proximity_INLAND 0,1498; longitude 0,1284; latitude 0,1088 y, casi al final, cluster_label 0,0048 y ocean_proximity_ISLAND 0,0000](/mlops/img/feature_selection.png)
 
 `median_income` tiene una importancia de 0,4083. Le siguen `ocean_proximity_INLAND` (0,1498), `longitude` (0,1284) y `latitude` (0,1088). Y `cluster_label`, la feature en la que tanto trabajamos en el Step 03, se queda en 0,0048, penúltima de 14. Los árboles ya tenían las coordenadas y podían partir el mapa por su cuenta.
 

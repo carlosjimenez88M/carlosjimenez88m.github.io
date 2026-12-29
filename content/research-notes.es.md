@@ -67,4 +67,4 @@ Las tablas agregadas se cotejaron con los archivos existentes y se empaquetaron 
 
 ## Sugiere una corrección
 
-[Envía una corrección por correo](mailto:danieljimenez88m@gmail.com?subject=Research%20correction) con el artículo, la afirmación o la figura, y la evidencia que quieres que examine. Distingue, por favor, una falla de reproducción de una interpretación distinta; ambas pueden ser útiles, pero requieren comprobaciones diferentes.
+[Envía una corrección por correo](mailto:danieljimenez88m@gmail.com?subject=Research%20correction) con el artículo, la afirmación o la cifra, y la evidencia que quieres que examine. Distingue, por favor, una falla de reproducción de una interpretación distinta; ambas pueden ser útiles, pero requieren comprobaciones diferentes.

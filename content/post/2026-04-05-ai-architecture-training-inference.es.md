@@ -116,7 +116,7 @@ Ninguna de estas arquitecturas gana siempre. Antes de comparar precios, contesta
 
 **¿El modelo vive junto a los datos?** Empieza las pruebas en una CPU con AMX, en esa misma máquina, sobre todo si el tráfico es poco y no podrías mantener ocupada una GPU.
 
-**¿Investigas, o conviven en producción modelos muy distintos?** Una GPU de NVIDIA, con TensorRT-LLM y vLLM. CUDA es un monopolio de facto y, en muchos contextos, también el recurso adecuado. Lo que hay que evitar es comprometerse cuando el precio está en lo más alto.
+**¿Investigas, o usas a la vez modelos muy distintos?** Una GPU de NVIDIA, con TensorRT-LLM y vLLM. CUDA es un monopolio de facto y, en muchos contextos, también el recurso adecuado. Lo que hay que evitar es comprometerse cuando el precio está en lo más alto.
 
 **¿Es inferencia a gran escala, predecible y sin pausas?** Una TPU, después de probarla con tu propia carga. Lo que se cuenta de Midjourney sugiere que el cambio puede valer la pena.
 

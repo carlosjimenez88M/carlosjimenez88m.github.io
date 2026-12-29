@@ -124,7 +124,7 @@ A seed fixes the algorithm's random choices, not its result. With other data and
 
 In the predictions, though, the wrong cluster hardly shows:
 
-| What the model receives | MAPE |
+| What the model receives | MAPE on the test set |
 |---|---:|
 | Features prepared as in training | 20.40% |
 | Same features, but with the API's synthetic `cluster_label` | 20.44% |
@@ -554,7 +554,7 @@ Step 05: Model Selection
 └── Output: Best algorithm + its best grid parameters
 
 Step 06: Hyperparameter Sweep
-├── Optimizes ONE algorithm, the one set in config.yaml
+├── Optimizes ONE algorithm (January: always RandomForest)
 ├── Bayesian optimization with 60 runs (sweep_count in config.yaml)
 ├── Objective: Find a good configuration for that algorithm
 ├── Primary metric: wMAPE (Weighted MAPE, less biased)
@@ -567,7 +567,7 @@ Step 07: Model Registration
 └── Output: Versioned model ready for deployment
 ```
 
-(The line about `config.yaml` in Step 06 describes January. In February that changed.)
+(Since February, Step 06 has tuned the algorithm that won Step 05.)
 
 The steps are separate because of what they cost. A 60-run sweep for each of the 5 algorithms would be 300 runs, most of them spent on models you're going to discard. First you decide the strategy (which algorithm), then the tactics (which hyperparameters).
 
@@ -845,7 +845,7 @@ all_model_names:
 
 GradientBoosting won. The file only keeps the winner's metrics, so I can't give you the other four models' numbers.
 
-In January, that result stayed in the file. `main.py` didn't pass it to Step 06, which always tuned a random forest, and that's the model that was registered and that the series follows:
+In January, Step 05 didn't write that file yet, and its winner stayed in the bucket. `main.py` didn't pass it to Step 06, which always tuned a random forest, and that's the model that was registered and that the series follows:
 
 | Test metric | GradientBoosting (Step 05) | RandomForest (Step 06, registered) | GradientBoosting (later sweep) |
 |---|---:|---:|---:|
@@ -978,24 +978,19 @@ drifted columns: {'count': 1.0, 'share': 0.1}
 
 That's one column out of ten, the one with the simulated shift. The HTML shows the test used, the score, and the distributions for each column.
 
-Start saving the API's inputs from day 1. It's cheap, and without them there'll be nothing to compare. The alerts can wait until each bin has enough data and people stop trying the API out with made-up districts. As a rule of thumb, turn them on when you have several weeks of real traffic, when the MAPE in production goes above the test set's, or when the model has gone months without retraining:
+Start saving the API's inputs from day 1. It's cheap, and without them there'll be nothing to compare. The alerts can wait until each bin has enough data and people stop trying the API out with made-up districts. As a rule of thumb, turn them on when you have several weeks of real traffic, when the MAPE in production goes above the test set's, or when the model has gone months without retraining. The snippets below use MLflow, which replaced W&B in the project after the version this post describes. They write to the run where the API logs its predictions (`api_run_id`), and `step` numbers each measurement:
 
 ```python
-# W&B logger extension (what you would add to wandb_logger.py)
-class WandBLogger:
-    def log_drift_alert(self, feature_name, psi_value, threshold=0.2):
-        if psi_value > threshold:
-            wandb.alert(
-                title=f"DATA DRIFT: {feature_name}",
-                text=f"PSI={psi_value:.3f} exceeds threshold {threshold}",
-                level=wandb.AlertLevel.WARN
-            )
+# What you would add to prediction_logger.py
+class PredictionLogger:
+    def log_drift(self, feature_name, psi_value, step, threshold=0.2):
+        if not self.enabled:
+            return
+        self._log({f"drift_{feature_name}": psi_value}, step)
 
-            # Log to metrics
-            wandb.log({
-                f"drift/{feature_name}": psi_value,
-                "drift/timestamp": datetime.now()
-            })
+        # MLflow stores the figure, but it doesn't notify anyone
+        if psi_value >= threshold:
+            send_alert(f"DATA DRIFT: {feature_name}, PSI={psi_value:.3f}")
 ```
 
 With a weekly check on real data, a shift that crosses the threshold shows up that same week. Without it, you hear about it from a customer, or when you go back and work out the MAPE of old predictions.
@@ -1009,11 +1004,11 @@ The actual price usually arrives after the prediction. Once it does, you can mea
 errors = np.abs(y_true - y_pred) / y_true
 within_10pct = (errors < 0.10).mean()
 
-wandb.log({
+mlflow.log_metrics({
     "business/predictions_within_10pct": within_10pct,
     "business/predictions_within_20pct": (errors < 0.20).mean(),
     "business/mean_absolute_error_dollars": np.mean(np.abs(y_true - y_pred))
-})
+}, step=step, run_id=api_run_id)
 
 # Alert if quality drops
 if within_10pct < 0.30:  # this model gets 36.2% on the test set
@@ -1056,11 +1051,11 @@ Some faults can be caught before the actual prices arrive. If the predictions ha
 prediction_std = np.std(predictions)
 prediction_range = np.max(predictions) - np.min(predictions)
 
-wandb.log({
+mlflow.log_metrics({
     "prediction/std": prediction_std,
     "prediction/range": prediction_range,
     "prediction/median": np.median(predictions)
-})
+}, step=step, run_id=api_run_id)
 
 # Red flag: If std is very low
 if prediction_std < 10000:  # $10k
@@ -1073,11 +1068,11 @@ if prediction_std < 10000:  # $10k
 for feature in NUMERIC_FEATURES:
     feature_values = [pred[feature] for pred in prediction_batch]
 
-    wandb.log({
+    mlflow.log_metrics({
         f"input/{feature}/mean": np.mean(feature_values),
         f"input/{feature}/p95": np.percentile(feature_values, 95),
         f"input/{feature}/p05": np.percentile(feature_values, 5)
-    })
+    }, step=step, run_id=api_run_id)
 
     # Alert if there are extreme outliers
     if np.max(feature_values) > TRAINING_MAX[feature] * 2:
@@ -1090,19 +1085,19 @@ for feature in NUMERIC_FEATURES:
 
 response_times = [...]  # last 100 requests
 
-wandb.log({
+mlflow.log_metrics({
     "latency/p50": np.percentile(response_times, 50),
     "latency/p95": np.percentile(response_times, 95),
     "latency/p99": np.percentile(response_times, 99),
     "latency/max": np.max(response_times)
-})
+}, step=step, run_id=api_run_id)
 
 # Alert if p99 exceeds threshold
 if np.percentile(response_times, 99) > 200:  # 200ms
     alert("API latency p99 exceeds 200ms")
 ```
 
-All of that fits on a W&B or Grafana dashboard. This is an illustrative layout, not a screenshot: the blanks get filled in with production data, and the baselines are the real ones from the test set.
+All of that fits on a Grafana dashboard, with the MLflow metrics as one of its sources. This is an illustrative layout, not a screenshot: the blanks get filled in with production data, and the baselines are the real ones from the test set.
 
 ```
 ┌──────────────────────────────────────────────┐
