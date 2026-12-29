@@ -6,11 +6,16 @@ draft: false
 tags: ["mlops", "testing", "production", "data-drift", "monitoring"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Parte 3: Estrategias de selección de modelos, testing avanzado, patrones de producción, data drift, model monitoring y checklist de production readiness."
+description: "Parte 3: Selección de modelos, testing, training/serving skew medido y corregido, data drift, monitoreo del modelo y checklist de producción."
+series: ["Anatomía de un Pipeline MLOps"]
+readerGuide:
+  summary: "¿Qué debe pasar después de entrenar el modelo? Esta parte examina la selección, el testing, el drift, el monitoreo y las comprobaciones operativas que necesita un sistema desplegado."
+  scope: "Patrones de ingeniería y ejemplos. Elige los criterios de evaluación y los umbrales de monitoreo según tu aplicación y lo que cuestan sus errores."
 ---
 
 > **Serie MLOps Completo:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: Deployment](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)**
 
+# Anatomía de un Pipeline MLOps - Parte 3: Producción y Best Practices
 
 <a name="model-strategies"></a>
 ## 11. Estrategias de Selección de Modelos y Parámetros
@@ -21,26 +26,26 @@ Este pipeline implementa una **estrategia de tres fases** para optimización de 
 
 ```
 Step 05: Model Selection
-├── Compara 5 algoritmos con GridSearch básico (5-10 combos/modelo)
-├── Objetivo: Identificar mejor familia de modelo (Random Forest vs Gradient Boosting vs ...)
+├── Compara 5 algoritmos con GridSearch (de 9 a 300 combos/modelo)
+├── Objetivo: Comparar familias de modelos (Random Forest vs Gradient Boosting vs ...)
 ├── Métrica principal: MAPE (Mean Absolute Percentage Error)
-└── Output: Mejor algoritmo + parámetros iniciales
+└── Output: Mejor algoritmo + sus mejores parámetros del grid
 
 Step 06: Hyperparameter Sweep
-├── Optimiza SOLO el mejor algoritmo del Step 05
-├── Bayesian optimization con 50+ runs (espacio de búsqueda exhaustivo)
-├── Objetivo: Encontrar configuración óptima del mejor modelo
+├── Optimiza UN algoritmo, el que indica config.yaml
+├── Bayesian optimization con 60 runs (sweep_count en config.yaml)
+├── Objetivo: Encontrar una buena configuración para ese algoritmo
 ├── Métrica principal: wMAPE (Weighted MAPE, menos sesgado)
-└── Output: best_params.yaml con hiperparámetros óptimos
+└── Output: best_params.yaml con los mejores hiperparámetros del sweep
 
 Step 07: Model Registration
 ├── Entrena modelo final con parámetros de Step 06
 ├── Registra en MLflow Model Registry con metadata rica
-├── Transiciona a stage (Staging/Production)
+├── Asigna un alias (staging/production)
 └── Output: Modelo versionado listo para deployment
 ```
 
-**¿Por qué tres steps separados?** No tienes recursos computacionales para hacer sweep exhaustivo de 5 algoritmos × 50 combinaciones = 250 entrenamientos. Primero decides **estrategia** (qué algoritmo), luego **tácticas** (qué hiperparámetros).
+**¿Por qué tres steps separados?** Un sweep de 60 runs para cada uno de los 5 algoritmos serían 300 runs, la mayoría gastados en modelos que vas a descartar. Primero decides **estrategia** (qué algoritmo), luego **tácticas** (qué hiperparámetros).
 
 ---
 
@@ -64,7 +69,7 @@ def get_available_models() -> Dict[str, Any]:
 **Por qué estos modelos:**
 
 1. **RandomForest**: Ensemble de árboles, robusto, maneja no-linealidades
-2. **GradientBoosting**: Boosting secuencial, mejor precisión que RF pero más lento
+2. **GradientBoosting**: Boosting secuencial, a menudo más preciso que RF pero más lento de entrenar
 3. **Ridge**: Regresión lineal con regularización L2, rápido, interpretable
 4. **Lasso**: Regresión lineal con regularización L1, hace feature selection
 5. **DecisionTree**: Baseline simple, útil para comparación
@@ -120,6 +125,8 @@ def get_default_param_grids() -> Dict[str, Dict[str, list]]:
     return param_grids
 ```
 
+En total: 180 + 300 + 9 + 9 + 96 = **594 combinaciones**, es decir, 2,970 fits con 5 folds.
+
 #### Decisiones de Diseño de los Grids
 
 **1. RandomForest: Foco en Overfitting Control**
@@ -129,7 +136,7 @@ def get_default_param_grids() -> Dict[str, Dict[str, list]]:
 "min_samples_leaf": [1, 2, 4],
 ```
 
-**Razonamiento:** Random Forest tiende a overfit en datasets pequeños. `max_depth` y `min_samples_leaf` controlan profundidad de árboles—valores altos previenen que el modelo memorice ruido.
+**Razonamiento:** Random Forest tiende a overfit en datasets pequeños. `max_depth` y `min_samples_leaf` controlan cuánto crece cada árbol: un `max_depth` **más bajo** y un `min_samples_leaf` **más alto** evitan que el modelo memorice ruido.
 
 **None en max_depth:** Permite árboles de profundidad ilimitada. Útil cuando el dataset tiene patrones complejos que requieren splits profundos.
 
@@ -164,13 +171,13 @@ Escala logarítmica cubre el espacio de manera más uniforme que escala lineal.
 - **Lasso (L1):** Fuerza coeficientes a **exactamente 0** → feature selection automática
 - **Ridge (L2):** Coeficientes pequeños pero **no cero** → mantiene todas las features
 
-Si Lasso gana, indica que algunas features son ruido.
+Si Lasso gana, puede ser señal de que algunas features son ruido.
 
 **4. DecisionTree: Baseline de Comparación**
 
-DecisionTree es el peor modelo (alto variance, overfit fácil), pero sirve para:
+Un solo árbol tiene varianza alta y hace overfitting con facilidad, pero sirve para:
 - Verificar que el pipeline funciona correctamente
-- Baseline de comparación: Si Ridge/Lasso no superan DecisionTree, algo está mal en feature engineering
+- Marcar un mínimo: si RandomForest y GradientBoosting, que combinan muchos árboles, no superan a uno solo, algo está mal
 
 #### La Función de Entrenamiento con GridSearch
 
@@ -189,7 +196,7 @@ def train_model_with_gridsearch(
     grid_search = GridSearchCV(
         estimator=model,
         param_grid=param_grid,
-        cv=5,  # 5-fold cross-validation
+        cv=cv,  # 5-fold cross-validation por defecto
         scoring='neg_mean_absolute_error',  # CRÍTICO
         n_jobs=-1,  # Paralelización
         verbose=0,
@@ -225,11 +232,11 @@ scoring='neg_mean_absolute_error'
 - **RMSE**: Penaliza errores cuadraticamente (errores grandes pesan mucho más)
 - **R²**: Métrica relativa, difícil de interpretar en términos de negocio
 
-Para este problema:
+Con números hipotéticos:
 - MAE = $15,000 → "El modelo se equivoca $15k en promedio"
 - R² = 0.85 → ¿Qué significa para el negocio?
 
-**neg_mean_absolute_error:** GridSearchCV minimiza la métrica, pero MAE se debe minimizar, entonces usamos la negativa.
+**neg_mean_absolute_error:** GridSearchCV siempre **maximiza** el score. Como un MAE más bajo es mejor, scikit-learn le cambia el signo: maximizar `-MAE` es lo mismo que minimizar el MAE. Por eso la función de arriba vuelve a invertir el signo al guardar los resultados.
 
 **2. Cross-Validation: 5 Folds**
 
@@ -257,10 +264,20 @@ return_train_score=True
 Esto loggea el score en **training set** además de validation set. Permite detectar overfitting:
 
 ```python
-if cv_metrics['mean_train_score'] >> cv_metrics['mean_test_score']:
-    print("WARNING: Model is overfitting!")
-    # Train MAE = $5k, Test MAE = $20k → Overfitting claro
+# Los dos son MAE, así que más bajo es mejor: el overfitting se ve
+# como un error de training mucho menor que el de validación.
+ratio = cv_metrics['mean_test_score'] / cv_metrics['mean_train_score']
+if ratio > 1.5:
+    print(f"WARNING: validation MAE is {ratio:.2f}x train MAE")
 ```
+
+Con los valores que el Step 05 guardó para su ganador (MAE de 16,663.88 en training y de 30,908.51 en validación), imprime:
+
+```
+WARNING: validation MAE is 1.85x train MAE
+```
+
+El umbral de 1.5 lo elegí yo, no es un estándar. Una brecha así no descalifica al modelo por sí sola, porque lo que cuenta es el error de validación, pero sí te dice que hay margen para regularizar.
 
 **4. n_jobs=-1: Paralelización**
 
@@ -270,8 +287,10 @@ n_jobs=-1
 
 Usa todos los CPU cores disponibles. En una máquina con 8 cores, 180 combinaciones × 5 folds = 900 fits se distribuyen en paralelo.
 
-**Sin paralelización:** 900 fits × 2s/fit = 30 minutos
-**Con 8 cores:** ~4 minutos
+Si cada fit tardara 2 segundos (un valor hipotético, para hacerse una idea):
+
+- **Sin paralelización:** 900 fits × 2s = 30 minutos
+- **Con 8 cores:** ~4 minutos, suponiendo un reparto perfecto
 
 #### Métricas de Evaluación: Más Allá de MAPE
 
@@ -322,10 +341,10 @@ mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100
 
 **Problema:** Sesgado hacia valores bajos.
 
-Si predices $500k en vez de $510k → error = 2%
-Si predices $10k en vez de $11k → error = 9%
+- Si predices $500k y el valor real es $510k → error = 2%
+- Si predices $100k y el valor real es $110k → error = 9%
 
-Ambos son $10k de error absoluto, pero MAPE penaliza más el segundo.
+Ambos fallan por $10k, pero MAPE penaliza más el segundo.
 
 **2. SMAPE (Symmetric MAPE)**
 
@@ -333,9 +352,9 @@ Ambos son $10k de error absoluto, pero MAPE penaliza más el segundo.
 smape = np.mean(np.abs(y_true - y_pred) / ((np.abs(y_true) + np.abs(y_pred)) / 2)) * 100
 ```
 
-Usa el promedio de `y_true` y `y_pred` en el denominador. Más simétrico:
-- Overprediction y underprediction tienen peso similar
-- Rango: 0-200% (vs 0-∞% de MAPE)
+Usa el promedio de `y_true` y `y_pred` en el denominador:
+- Rango: 0-200% (vs 0-∞% de MAPE), así que una sola predicción desorbitada no dispara el promedio
+- A pesar del nombre, no es perfectamente simétrico: con el mismo error en dólares, penaliza un poco más predecir de menos
 
 **3. wMAPE (Weighted MAPE)**
 
@@ -343,9 +362,9 @@ Usa el promedio de `y_true` y `y_pred` en el denominador. Más simétrico:
 wmape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100
 ```
 
-Suma total de errores dividido por suma total de valores reales. No afectado por valores individuales extremos.
+Suma total de errores dividida por suma total de valores reales. Las casas baratas dejan de dominar el resultado, porque cada error pesa lo que vale en dólares.
 
-**Usado en Step 06 (Sweep)** porque es más robusto que MAPE para datasets con varianza alta.
+**Es la métrica que optimiza el Step 06 (Sweep)**, porque es más estable que MAPE cuando los precios varían mucho.
 
 **4. Median APE**
 
@@ -355,9 +374,9 @@ median_ape = np.median(np.abs((y_true - y_pred) / y_true)) * 100
 
 Mediana en lugar de media. Robusto a outliers.
 
-Si 95% de predicciones tienen <5% error pero 5% tienen >50% error:
-- **MAPE:** ~7% (promedio incluye outliers)
-- **Median APE:** ~4% (outliers no afectan la mediana)
+Ejemplo hipotético: el 95% de las predicciones falla por un 4% y el otro 5% falla por un 60%:
+- **MAPE:** 6.8% (el promedio incluye los outliers)
+- **Median APE:** 4% (los outliers no mueven la mediana)
 
 **Within-X% Metrics**
 
@@ -366,43 +385,58 @@ within_5pct = predictions_within_threshold(y_true, y_pred, 0.05)
 # Porcentaje de predicciones con error <5%
 ```
 
-**Business interpretation:** "El 75% de nuestras predicciones están dentro de ±10% del valor real."
-
-Más interpretable para stakeholders que "MAPE = 8.2%".
+**Interpretación de negocio:** "El 45% de nuestras predicciones está dentro de ±10% del valor real." Es el dato del ganador del Step 05, y a los stakeholders les resulta más fácil de leer que "MAPE = 16.98%".
 
 #### Output del Step 05
 
-```python
-logger.info(" BEST MODEL: RandomForestRegressor")
-logger.info("Business Metrics (Test Set):")
-logger.info("  MAPE (Mean APE): 8.23%")
-logger.info("  SMAPE (Symmetric MAPE): 7.95%")
-logger.info("  wMAPE (Weighted MAPE): 8.01%")
-logger.info("  Median APE: 6.45%")
-logger.info("  Within ±5%: 45.2%")
-logger.info("  Within ±10%: 72.8%")
-logger.info("  Within ±15%: 85.3%")
-logger.info("\nTraditional Metrics (Test Set):")
-logger.info("  R²: 0.8654")
-logger.info("  RMSE: $48,234.12")
-logger.info("  MAE: $32,456.78")
-logger.info("\nCross-Validation Results (5-fold):")
-logger.info("  Mean CV MAE: $33,125.45 (±$2,341.23)")
-logger.info("  Mean CV Train MAE: $28,934.56 (±$1,892.34)")
+El step guarda a su ganador en `best_model_summary.yaml`. Este es el archivo guardado, sin las desviaciones de los 5 folds:
+
+```yaml
+best_model:
+  best_model_name: GradientBoosting
+  metrics:
+    mae: 30165.953204020556
+    rmse: 46096.54538979274
+    r2: 0.8378451664971276
+    mape: 16.982594727558084
+    smape: 15.351920253241126
+    wmape: 14.679273848181436
+    median_ape: 11.255930380422164
+    within_5pct: 24.709302325581394
+    within_10pct: 45.32461240310077
+    within_15pct: 60.876937984496124
+  cv_metrics:
+    mean_test_score: 30908.51392500937
+    mean_train_score: 16663.880972609153
+  best_params:
+    learning_rate: 0.1
+    max_depth: 7
+    n_estimators: 200
+    subsample: 0.9
+  training_time: 677.9820940494537
+  source_step: 05_model_selection
+all_model_names:
+- DecisionTree
+- GradientBoosting
+- Lasso
+- RandomForest
+- Ridge
 ```
 
-**Best params guardados:**
+**Ganó GradientBoosting**, con un MAPE de 16.98%. El archivo solo conserva las métricas del ganador, así que no puedo darte los números de los otros cuatro modelos.
 
-```python
-best_params = {
-    "n_estimators": 200,
-    "max_depth": 20,
-    "min_samples_split": 2,
-    "min_samples_leaf": 1
-}
-```
+#### El Modelo Que Sigue No Es el Que Ganó
 
-Estos params se usan como **punto de partida** para el Step 06 (Sweep exhaustivo).
+El Step 06 no lee este resultado. Afina el algoritmo que indique `config.yaml`, y ahí dice `best_model_type: "RandomForest"`. Ese es el modelo que se afinó, se registró y se usa en el resto de esta serie:
+
+| Métrica en test | GradientBoosting (Step 05) | RandomForest (Step 06, registrado) | GradientBoosting (sweep posterior) |
+|---|---:|---:|---:|
+| MAPE | 16.98% | 20.40% | 16.55% |
+| RMSE | 46,096.55 | 53,277.02 | 45,076.44 |
+| MAE | 30,165.95 | 36,119.02 | 29,325.18 |
+| R² | 0.8378 | 0.7834 | 0.8449 |
+
+GradientBoosting salió mejor las dos veces, antes y después del sweep. El repo no registra por qué se mantuvo RandomForest, así que no me voy a inventar una razón. Si reproduces este pipeline, los números dicen que cambies `best_model_type` a `GradientBoosting`.
 
 ---
 
@@ -410,16 +444,18 @@ Estos params se usan como **punto de partida** para el Step 06 (Sweep exhaustivo
 
 **Sin model selection:**
 - "Usé Random Forest porque lo usa todo el mundo"
-- No tienes evidencia de que es mejor que Gradient Boosting
+- No tienes evidencia de cómo se compara con Gradient Boosting
 
 **Con model selection:**
-- "Comparé 5 algoritmos con 5-fold CV. Random Forest logró MAPE=8.2% (vs GradientBoosting=8.9%, Ridge=12.3%). Aquí está la tabla comparativa en W&B."
-- **Decisión respaldada por datos, no intuición.**
+- "Comparé 5 algoritmos con 5-fold CV. Ganó GradientBoosting con un MAPE de 16.98%. Aquí está el resumen guardado."
+- Tienes la evidencia, y también una forma de notar cuando una decisión posterior no la sigue
+
+Comparar no basta: **hay que conectar el resultado con el siguiente paso, o dejar escrito por qué no se hizo.** Aquí habría bastado una línea en `config.yaml` con la razón.
 
 ---
 
 <a name="testing"></a>
-## 11. Testing: Fixtures, Mocking y Coverage Real
+## 12. Testing: Fixtures, Mocking y Coverage Real
 
 ### Por Qué Testear ML Es Diferente
 
@@ -431,7 +467,7 @@ def test_model_predicts_correct_value():
     assert model.predict([[1, 2, 3]]) == 452600.0  # ERROR: Esto es absurdo
 ```
 
-Los modelos ML son **probabilísticos**. La salida no es determinística en el sentido de software tradicional.
+Un modelo entrenado con seed fijo es determinístico, pero su número exacto cambia cada vez que lo reentrenas con otros datos u otros hiperparámetros. Fijarlo en un test solo te dice que algo cambió, no que algo se rompió.
 
 **Lo que SÍ puedes testear:**
 
@@ -517,126 +553,161 @@ def mock_mlflow(monkeypatch):
 
 ### Test de Imputación: Contratos de Datos
 
+Los dos tests usan la fixture anterior y la clase real del Step 02:
+
 ```python
-"""
-Tests para ImputationAnalyzer
-"""
-import pytest
 import pandas as pd
-import numpy as np
 from imputation_analyzer import ImputationAnalyzer
 
-def test_imputation_analyzer_returns_dataframe(sample_housing_data):
-    """Test que imputer retorna DataFrame con missing values rellenados."""
-    analyzer = ImputationAnalyzer(sample_housing_data, target_column="total_bedrooms")
 
-    # Comparar estrategias
+def test_imputer_fills_the_gaps_and_nothing_else(sample_housing_data):
+    analyzer = ImputationAnalyzer(sample_housing_data, target_column="total_bedrooms")
     results = analyzer.compare_all_methods()
 
-    # Assertions
-    assert len(results) == 4  # 4 estrategias
-    assert analyzer.best_method is not None
+    assert len(results) == 4  # mediana, media, KNN, iterativo
+    assert analyzer.best_method in results
     assert all(result.rmse >= 0 for result in results.values())
 
-    # Aplicar mejor imputer
-    df_imputed = analyzer.apply_best_imputer(sample_housing_data)
+    imputed = analyzer.apply_best_imputer(sample_housing_data)
+    assert imputed["total_bedrooms"].isnull().sum() == 0
 
-    # Verificar que no quedan NaNs
-    assert df_imputed['total_bedrooms'].isnull().sum() == 0
+    others = sample_housing_data.columns.drop("total_bedrooms")
+    pd.testing.assert_frame_equal(imputed[others], sample_housing_data[others])
 
-    # Verificar que el resto de columnas no cambió
-    assert len(df_imputed) == len(sample_housing_data)
 
-def test_imputation_analyzer_reproducibility():
-    """Test que la imputación es reproducible con seed fijo."""
-    np.random.seed(42)
-    df1 = generate_sample_data(n=100)
+def test_imputation_is_reproducible(sample_housing_data):
+    first = ImputationAnalyzer(sample_housing_data.copy(), random_state=42)
+    second = ImputationAnalyzer(sample_housing_data.copy(), random_state=42)
+    a, b = first.compare_all_methods(), second.compare_all_methods()
 
-    analyzer1 = ImputationAnalyzer(df1, random_state=42)
-    results1 = analyzer1.compare_all_methods()
-
-    np.random.seed(42)
-    df2 = generate_sample_data(n=100)
-
-    analyzer2 = ImputationAnalyzer(df2, random_state=42)
-    results2 = analyzer2.compare_all_methods()
-
-    # Mismo input + mismo seed = mismo output
-    assert results1['simple_median'].rmse == results2['simple_median'].rmse
+    assert {name: r.rmse for name, r in a.items()} == {name: r.rmse for name, r in b.items()}
 ```
 
-### Test de Pipeline Completo: Integration Test
+### Test de Integración: El Step 02 de Bucket a Bucket
+
+Un test de integración no necesita la nube real. Basta con un bucket en memoria: lo que el step sube se puede descargar y revisar. Este cubre solo el Step 02, no los siete steps:
 
 ```python
-"""
-Integration test del pipeline completo
-"""
-import pytest
-from pathlib import Path
+import io
 
-def test_pipeline_runs_end_to_end(tmp_path, mock_gcs_client, sample_housing_data):
-    """Test que el pipeline corre de principio a fin sin explotar."""
+import pandas as pd
+from preprocessor import DataPreprocessor
 
-    # Setup: Guardar datos sintéticos
-    data_path = tmp_path / "housing.parquet"
-    sample_housing_data.to_parquet(data_path, index=False)
+from models import PreprocessingConfig
 
-    # Step 01: Download (mockeado)
-    # ...
 
-    # Step 02: Preprocessing
-    from preprocessor import DataPreprocessor
+class FakeBucket:
+    """Bucket en memoria: lo que se sube se puede descargar."""
+
+    def __init__(self):
+        self.files = {}
+
+    def exists(self):
+        return True
+
+    def blob(self, path):
+        return FakeBlob(self.files, path)
+
+
+class FakeBlob:
+    def __init__(self, files, path):
+        self.files, self.path = files, path
+
+    def exists(self):
+        return self.path in self.files
+
+    def download_as_bytes(self):
+        return self.files[self.path]
+
+    def upload_from_string(self, data, content_type=None):
+        self.files[self.path] = data
+
+
+def test_step_02_from_bucket_to_bucket(monkeypatch, sample_housing_data):
+    bucket = FakeBucket()
+    bucket.files["raw.csv"] = sample_housing_data.to_csv(index=False).encode()
+
+    def use_fake_bucket(self):
+        self.bucket = bucket
+
+    monkeypatch.setattr(DataPreprocessor, "_init_gcs_client", use_fake_bucket)
+
     config = PreprocessingConfig(
-        gcs_input_path=str(data_path),
-        gcs_output_path=str(tmp_path / "processed.parquet"),
-        bucket_name="test-bucket"
+        input_artifact_name="housing_data_raw:latest",
+        gcs_input_path="raw.csv",
+        gcs_output_path="processed.parquet",
+        bucket_name="test-bucket",
     )
+    result = DataPreprocessor(config).run()
 
-    preprocessor = DataPreprocessor(config)
-    result = preprocessor.run()
+    assert result.success, result.error_message
+    output = pd.read_parquet(io.BytesIO(bucket.files["processed.parquet"]))
+    assert len(output) == len(sample_housing_data)
+    assert output["total_bedrooms"].isnull().sum() == 0
+```
 
-    assert result.success
-    assert result.num_rows_output > 0
+Estos tres tests no forman parte de la suite del repo. Corridos contra su código, en un solo archivo dentro de `tests/`, dan:
 
-    # Step 03: Feature Engineering
-    # ...
+```
+tests/test_step02_post.py::test_imputer_fills_the_gaps_and_nothing_else PASSED [ 33%]
+tests/test_step02_post.py::test_imputation_is_reproducible PASSED        [ 66%]
+tests/test_step02_post.py::test_step_02_from_bucket_to_bucket PASSED     [100%]
 
-    # Verificar que outputs existen
-    assert (tmp_path / "processed.parquet").exists()
+============================== 3 passed in 10.02s ==============================
 ```
 
 ### Coverage Real
 
-```bash
-# Ejecutar tests con coverage
-pytest tests/ --cov=src --cov-report=html --cov-report=term-missing
+Esta es la suite del repo, corrida sobre una copia limpia, sin credenciales de nube y sin red. Las variables son de relleno: sin `GCS_BUCKET_NAME`, la configuración del Step 01 falla al importarse y pytest ni siquiera recolecta los tests.
 
-# Output:
-# ==================== test session starts ====================
-# tests/test_imputation_analyzer.py ........    [80%]
-# tests/test_feature_engineering.py ....       [100%]
-#
-# ----------- coverage: 87% -----------
-# src/data/02_preprocessing/imputation_analyzer.py   92%
-# src/data/03_feature_engineering/feature_engineer.py   85%
+```bash
+GCS_BUCKET_NAME=test-bucket GCP_PROJECT_ID=test-project \
+WANDB_PROJECT=test WANDB_MODE=disabled \
+pytest tests --cov=src --cov-report=term
 ```
+
+La tabla de coverage y la línea final:
+
+```
+Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+src/data/01_download_data/config.py          26      2    92%
+src/data/01_download_data/downloader.py     179     23    87%
+src/data/01_download_data/models.py          71     13    82%
+src/utils/__init__.py                         0      0   100%
+src/utils/colored_logger.py                  23     23     0%
+-------------------------------------------------------------
+TOTAL                                       299     61    80%
+
+======= 2 failed, 32 passed, 1 skipped, 31 warnings in 97.58s (0:01:37) ========
+```
+
+**Los dos fallos** vienen del entorno: un test necesita Docker instalado y el otro espera el modelo entrenado, que no está en git. El que se salta descarga el dataset de GitHub.
+
+**El 80% engaña.** Mira la tabla: solo aparece el Step 01. Por defecto, coverage deja fuera los archivos que ningún test importa cuando están en carpetas sin `__init__.py`, y aquí esos son los Steps 02 a 07. Con `include_namespace_packages = true` en la sección `[report]` de la configuración de coverage, la misma suite da:
+
+```
+TOTAL                                                              2661   2423     9%
+```
+
+**9%**, con los Steps 02 a 07 en cero. Varios tests de la suite sí hablan de imputación o de feature engineering, pero ejercitan pandas y scikit-learn directamente, no las clases del pipeline. El API tiene sus propios tests, y no arrancan desde un clon limpio: una regla `models/` en `.gitignore` dejó `app/models/schemas.py` fuera de git.
 
 ### Lo Que Esto Logra
 
 **Sin tests:** "Creo que funciona, corrí el notebook una vez y no explotó."
 
-**Con tests:** "87% de coverage. Todos los components críticos están testeados. CI corre los tests en cada commit."
+**Con tests, y una mirada honesta al coverage:** "El Step 01 está cubierto. Los Steps 02 a 07 y el API no, y sé por dónde empezar."
 
-Los tests **no garantizan que el modelo sea bueno**, pero garantizan que el **sistema que produce el modelo es confiable**.
+Los tests **no garantizan que el modelo sea bueno**. Solo responden por el código que de verdad ejecutan, así que antes de confiar en el porcentaje, mira qué archivos incluye.
 
 ---
 
 <a name="production-patterns"></a>
-## 12. Patrones de Producción Que Nadie Te Cuenta
+## 13. Patrones de Producción Que Nadie Te Cuenta
 
 ### El Problema Real del Serving
 
-Aquí está lo que ningún tutorial te dice: el 90% del esfuerzo en ML no es entrenar un modelo—es hacer que ese modelo sirva predicciones confiables 24/7 sin explotar.
+Aquí está lo que pocos tutoriales te dicen: entrenar el modelo es la parte corta. La larga es hacer que ese modelo sirva predicciones confiables, día tras día, sin explotar.
 
 Los cursos de ML terminan con `model.save('model.pkl')`. La realidad de producción empieza con preguntas como:
 
@@ -645,150 +716,115 @@ Los cursos de ML terminan con `model.save('model.pkl')`. La realidad de producci
 - ¿Cómo garantizas que el preprocesamiento en producción es EXACTAMENTE igual al de entrenamiento?
 - ¿Y si la distribución de datos cambia y tu modelo empieza a fallar silenciosamente?
 
-Este pipeline implementa soluciones a estos problemas que rara vez se discuten. Vamos a diseccionarlas.
+Este pipeline responde bien a algunas de estas preguntas y se equivocó en una, la más cara. Vamos a diseccionarlas.
 
 ---
 
-### 12.1. El Transform Pattern: El Truco del KMeans Sintético
+### 13.1. El Transform Pattern: En Qué Falla el Truco del KMeans Sintético
 
-**Contexto:** En el Step 03 (Feature Engineering), el pipeline entrena un KMeans con 10 clusters sobre latitud/longitud. El modelo final necesita `cluster_label` como feature.
+**Contexto:** En el Step 03 (Feature Engineering), el pipeline entrena un KMeans sobre latitud/longitud. En la corrida guardada usó 2 clusters, el valor con el silhouette más alto (0.7562). El modelo final necesita `cluster_label` como feature.
 
 **Problema clásico:**
 
 ```python
 # Durante training
-kmeans = KMeans(n_clusters=10)
-kmeans.fit(X_geo)  # Entrena en 16,000 samples de California
+kmeans = KMeans(n_clusters=2, random_state=42)
+kmeans.fit(X_geo)  # Entrena con los 20,640 distritos del dataset
 df['cluster_label'] = kmeans.predict(X_geo)
 
 # Entrenas el modelo
 model.fit(df, y)
 
-# ¿Ahora qué? ¿Cómo guardas el kmeans para usarlo en el API?
+# ¿Ahora qué? ¿Cómo llevas ese kmeans al API?
 ```
 
-**Solución naive (la que hace el 80% de la gente):**
-
-```python
-# Guarda AMBOS modelos
-pickle.dump(kmeans, open('kmeans.pkl', 'wb'))
-pickle.dump(model, open('model.pkl', 'wb'))
-
-# En el API: Carga ambos
-kmeans = pickle.load(open('kmeans.pkl', 'rb'))
-model = pickle.load(open('model.pkl', 'rb'))
-
-# Para cada predicción:
-cluster = kmeans.predict([[lon, lat]])
-features = [..., cluster]
-prediction = model.predict(features)
-```
-
-**Por qué esto es terrible:**
-
-1. **Overhead de almacenamiento:** KMeans serializado puede pesar 96KB por cada modelo. Multiplica eso por 50 versiones de modelo.
-2. **Coupling:** Ahora tu API necesita cargar DOS artifacts por cada versión de modelo. ¿Qué pasa si se desincronan?
-3. **Latency:** Llamar `kmeans.predict()` añade ~2ms por request.
-
-**La solución brillante que este proyecto implementa:**
-
-Chip Huyen llama a esto el **Transform Pattern** en "Designing Machine Learning Systems" (Capítulo 7, sección sobre feature consistency): cuando el preprocesamiento es ligero y determinístico, **recréalo en el serving layer en lugar de serializarlo**.
-
-Mira el código real en `api/app/core/preprocessor.py` (líneas 61-110):
+**La solución tentadora:** no llevarlo a ninguna parte. Lo reconstruyes en el API y te ahorras un artifact que guardar, versionar y mantener sincronizado con el modelo. Es lo que hace este proyecto en `api/app/core/preprocessor.py`:
 
 ```python
 class HousingPreprocessor:
+    def __init__(self, n_clusters: int = 10):
+        self.n_clusters = n_clusters
+        self.kmeans = None
+        self._init_kmeans()
+
     def _init_kmeans(self):
-        """
-        Initialize KMeans with California housing geographical clusters.
-        Uses typical California housing coordinates to create clusters.
-        This is an approximation but works for the API use case.
-        """
-        # California housing typical ranges:
-        # Longitude: -124 to -114
-        # Latitude: 32 to 42
+        np.random.seed(42)
 
-        np.random.seed(42)  # CRÍTICO: Mismo seed que en training
-
-        # Crea datos sintéticos representando geografía de California
+        # Crea datos sintéticos que representan la geografía de California
         n_samples = 1000
         lon_samples = np.random.uniform(-124, -114, n_samples)
         lat_samples = np.random.uniform(32, 42, n_samples)
 
-        # Peso hacia centros poblacionales principales
         major_centers = np.array([
-            [-118, 34],   # LA
-            [-122, 37.5], # SF
-            [-117, 33],   # San Diego
-            [-121, 38.5], # Sacramento
-            [-119, 36.5], # Fresno
+            [-118, 34],    # LA
+            [-122, 37.5],  # SF
+            [-117, 33],    # San Diego
+            [-121, 38.5],  # Sacramento
+            [-119, 36.5],  # Zona de Fresno
         ])
 
-        # Añade centros principales múltiples veces para proper weighting
+        # Repite los centros principales para darles más peso
         lon_samples[:50] = major_centers[:, 0].repeat(10)
         lat_samples[:50] = major_centers[:, 1].repeat(10)
 
         X_geo = np.column_stack([lon_samples, lat_samples])
 
-        # Fit KMeans
         self.kmeans = KMeans(
-            n_clusters=10,
+            n_clusters=self.n_clusters,
+            init="random",
             n_init=10,
-            random_state=42  # MISMO seed que training
+            random_state=42,
         )
         self.kmeans.fit(X_geo)
 ```
 
-**¿Qué está pasando aquí?**
+Se ve elegante: cero artifacts adicionales y un API que no depende de nada. El problema es que **este no es el KMeans de training. Es otro.** Lo único que comparten es `random_state=42`:
 
-En lugar de serializar el KMeans entrenado con 16,512 samples reales, el API **recrea un KMeans sintético** usando:
+| | Training | API |
+|---|---|---|
+| Datos | 20,640 distritos reales | 950 puntos aleatorios uniformes + 50 en cinco ciudades |
+| Clusters | 2 | 10 |
+| Orden de coordenadas | latitud, longitud | longitud, latitud |
 
-1. **Datos sintéticos** que aproximan la distribución geográfica de California
-2. **Mismo seed (42)** que se usó en training
-3. **Mismo n_clusters (10)**
-4. **Centros ponderados** hacia ciudades principales (LA, SF, San Diego)
+Un seed fija las decisiones aleatorias del algoritmo, no su resultado. Con otros datos y otro número de clusters, el cluster 1 del API no tiene nada que ver con el cluster 1 de training.
 
-**Trade-offs de esta solución:**
+**¿Qué tan distintos son?** Comparé los dos sobre el dataset público, con un RandomForest entrenado localmente que reproduce exactamente las métricas de la corrida guardada:
 
-**Ventajas:**
-- Zero overhead de almacenamiento (no guardas el KMeans)
-- Zero coupling (API es autónomo, no necesita artifacts adicionales)
-- Latency idéntica (~2ms de todas formas)
-- Stateless serving (puedes escalar el API horizontalmente sin state compartido)
+- El **98.2%** de los distritos recibe una etiqueta distinta a la de training.
+- Parte de eso es solo numeración, así que también busqué el emparejamiento de etiquetas que más favorece al API. Aun así, el **19.9%** no coincide.
 
-**Desventajas:**
-- **Cluster drift:** Los clusters sintéticos NO son exactamente los mismos que los de training
-  - En testing interno: ~2% de mismatch en cluster labels
-  - En California Housing: impacto en MAPE < 0.3%
-- Requiere que el preprocesamiento sea **determinístico y ligero**
-  - No funciona si tu KMeans necesita 1 millón de samples para converger
-  - No funciona si tienes embeddings de texto de 512 dimensiones
+Y esto es lo que les hace a las predicciones en el test set:
 
-**Cuándo usar este pattern:**
+| Lo que recibe el modelo | MAPE |
+|---|---:|
+| Features preparadas como en training | 20.40% |
+| Las mismas features, pero con el `cluster_label` sintético del API | 20.44% |
+| Todo lo que produce el preprocesador del API, tal como está | **107.01%** |
 
-**SÍ úsalo si:**
-- El preprocesamiento es ligero (<10ms)
-- El feature es geográfico/categórico con pocos valores únicos
-- El impacto de ligera inconsistencia es tolerable (regresión, clasificación con margen)
+La segunda fila tranquiliza, y es una trampa. El MAPE casi no se mueve porque este modelo apenas usa esa feature: `cluster_label` tiene una importancia de 0.0048, frente a 0.4083 de `median_income`. El truco no está bien; está mal en un lugar que pesa muy poco. En un modelo que sí dependiera de sus clusters, no habría ese colchón.
 
-**NO lo uses si:**
-- El feature es un embedding profundo (BERT, ResNet)
-- Necesitas 100% reproducibilidad bit-a-bit
-- El preprocesamiento requiere gigabytes de state
+La tercera fila es otro problema, mucho más grande, y es el tema de la siguiente sección.
 
-**La lección:**
+**Lo que dice de verdad el Transform pattern**
 
-Chip Huyen lo resume así: "The best feature engineering pipeline is the one that doesn't exist." Si puedes computar features on-the-fly sin cost prohibitivo, evita serializar state. Tu sistema será más simple, más robusto, y más fácil de debuggear.
+El nombre viene de *Machine Learning Design Patterns*, de Lakshmanan, Robinson y Munn (O'Reilly, 2020, capítulo 6), y significa lo contrario de reconstruir: las transformaciones, con todo lo que aprendieron de los datos de entrenamiento, se guardan **junto con el modelo**, para que se apliquen solas al momento de predecir.
 
-Este truco del KMeans sintético es un ejemplo perfecto. **No lo vas a encontrar en ningún tutorial de Kaggle.**
+Un KMeans ajustado es estado aprendido, igual que las medias de un `StandardScaler` o las categorías de un `OneHotEncoder`. **El estado aprendido se guarda. No se recrea.**
+
+**¿Qué puedes recalcular entonces en el API?** Lo que no aprende nada de los datos:
+
+- **Puedes recalcular:** ratios entre columnas, `log1p`, partes de una fecha. Solo dependen de la fila.
+- **Tienes que guardar:** medianas para imputar, scalers, encoders, clusters, PCA, target encoding. Dependen del training set.
+
+Y las excusas de siempre para no guardarlo aquí no se sostienen. En la corrección que verás más abajo, todo el preprocesamiento ajustado ocupa 87 KB de un archivo de 23.5 MB. Viaja dentro del mismo artifact que el modelo, así que no se pueden desincronizar. Transformar una fila tomó unos 4 ms en la máquina donde lo medí.
 
 ---
 
-### 12.2. Training/Serving Skew: El Asesino Silencioso
+### 13.2. Training/Serving Skew: El Asesino Silencioso
 
-Huyen dedica una sección completa a esto en el Capítulo 7. El **training/serving skew** es cuando el preprocesamiento en training es diferente al de serving.
+El **training/serving skew** ocurre cuando las features que recibe el modelo en producción no se construyen igual que aquellas con las que se entrenó. Huyen advierte sobre esto en el capítulo 7: mantener dos pipelines separados, uno para training y otro para inferencia, es una fuente común de bugs.
 
-**Ejemplo clásico que mata proyectos:**
+**El ejemplo de libro** (hipotético, no es de este proyecto):
 
 ```python
 # En tu notebook de training
@@ -798,188 +834,322 @@ df['total_rooms_log'] = np.log1p(df['total_rooms'])
 # (sin leer el notebook completo)
 features['total_rooms_log'] = np.log(features['total_rooms'])  # BUG: log vs log1p
 
-# Resultado: El modelo falla silenciosamente
-# MAPE en training: 8%
-# MAPE en producción: 24%
-# ¿Por qué? Porque log(0) = -inf, log1p(0) = 0
+# Con 880 habitaciones la diferencia es 0.001 y nadie se da cuenta.
+# Con 0 habitaciones, log1p da 0 y log da -inf.
 ```
 
-**Cómo este proyecto evita esto:**
+**Cómo cayó este proyecto**
 
-El preprocesamiento está encapsulado en **UNA sola clase** que se usa BOTH en training y serving:
+Me encantaría decirte que este pipeline evita el problema. No lo evita. El preprocesamiento está escrito dos veces, en dos clases que no se conocen entre sí:
+
+| Transformación | Training (`feature_engineer.py`) | API (`preprocessor.py`) |
+|---|---|---|
+| 8 columnas numéricas | imputación por mediana + `StandardScaler` | valores crudos |
+| `ocean_proximity` | `OneHotEncoder` | one-hot escrito a mano, mismas columnas |
+| `cluster_label` | KMeans ajustado con los datos reales | KMeans sintético |
+
+El modelo aprendió con columnas estandarizadas, donde `total_rooms` se mide en desviaciones estándar respecto a la media. El API le manda un 880. Para los árboles, 880 desviaciones estándar y 80 desviaciones estándar son lo mismo: un valor más allá de todos los umbrales que conocen.
+
+Se ve al pedir un precio. Este es un distrito real del dataset, junto a la bahía de San Francisco, cuyo valor registrado es 452,600:
+
+- Con `total_rooms=880`, el camino del API responde **$352,009.54**.
+- Con `total_rooms=80`, responde **$352,009.54**. Lo mismo, hasta el último centavo.
+
+En el test set completo, ese es el 107.01% de la tabla: en promedio, el error es mayor que el precio de la propia casa. Y nada falla. No hay excepción, `/health` dice que todo está bien y la respuesta es un precio que parece razonable. **Por eso se le llama silencioso.**
+
+**La corrección: un solo artifact**
+
+El preprocesamiento se define una vez, en un módulo que importan los dos lados:
 
 ```python
-# src/data/02_preprocessing/preprocessor.py
-class DataPreprocessor:
-    def transform(self, df):
-        # Imputación
-        df = self._impute(df)
-        # One-hot encoding
-        df = pd.get_dummies(df, columns=['ocean_proximity'])
-        return df
+# features.py: lo importan tanto training como el API
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.cluster import KMeans
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-# Usado en training (Step 02)
-preprocessor = DataPreprocessor()
-train_processed = preprocessor.transform(train_raw)
+NUMERIC = ["longitude", "latitude", "housing_median_age", "total_rooms",
+           "total_bedrooms", "population", "households", "median_income"]
 
-# MISMO código usado en API
-# api/app/core/preprocessor.py
-class HousingPreprocessor:  # Mismo transform logic
-    def transform(self, df):
-        # Mismo one-hot encoding
-        # Mismo order de columnas
-        return df
+
+class ClusterSimilarity(BaseEstimator, TransformerMixin):
+    def __init__(self, n_clusters=2, random_state=42):
+        self.n_clusters = n_clusters
+        self.random_state = random_state
+
+    def fit(self, X, y=None):
+        self.kmeans_ = KMeans(n_clusters=self.n_clusters, n_init=10,
+                              random_state=self.random_state).fit(X)
+        return self
+
+    def transform(self, X):
+        return self.kmeans_.predict(X).reshape(-1, 1)
+
+
+def build_preprocessing():
+    return ColumnTransformer([
+        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
+                          ("scale", StandardScaler())]), NUMERIC),
+        ("cat", Pipeline([("impute", SimpleImputer(strategy="most_frequent")),
+                          ("onehot", OneHotEncoder(handle_unknown="ignore"))]),
+         ["ocean_proximity"]),
+        ("geo", ClusterSimilarity(), ["latitude", "longitude"]),
+    ])
 ```
 
-**La garantía:**
-
-Si cambias el preprocesamiento, **ambos** training y serving se actualizan porque es **el mismo código**.
-
-**El anti-pattern:**
+Training lo ajusta, lo une al modelo y guarda **los dos en un solo archivo**:
 
 ```python
-# Training: notebook_v3_FINAL.ipynb
-df['bedrooms_per_room'] = df['total_bedrooms'] / df['total_rooms']
+# train.py
+import joblib
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
 
-# API: Alguien copia/pega sin verificar
-features['bedrooms_per_room'] = features['total_bedrooms'] / features['total_rooms']
-# ¿Qué pasa con división por cero?
-# ¿Qué pasa si total_rooms es 0?
-# En training nunca pasó porque limpiaste outliers
-# En producción... BOOM
+from features import build_preprocessing
+
+df = pd.read_parquet("housing_imputed.parquet")  # el dataset, ya imputado por el Step 02
+X_raw, y = df.drop(columns="median_house_value"), df["median_house_value"]
+
+# Mismo orden que el repo: el Step 03 ajusta con todas las filas y el Step 04 divide después
+preprocessing = build_preprocessing().fit(X_raw)
+X_train, X_test, y_train, y_test = train_test_split(
+    X_raw, y, test_size=0.2, random_state=42)
+
+model = RandomForestRegressor(
+    n_estimators=128, max_depth=23, min_samples_split=9, min_samples_leaf=9,
+    max_features="log2", random_state=42, n_jobs=-1)
+model.fit(preprocessing.transform(X_train), y_train)
+
+# Un solo artifact: preprocesamiento ajustado + modelo ajustado
+pipeline = Pipeline([("preprocessing", preprocessing), ("model", model)])
+joblib.dump(pipeline, "housing_pipeline.joblib")
+
+X_test.assign(median_house_value=y_test,
+              training_prediction=pipeline.predict(X_test)).to_parquet("test_raw.parquet")
+```
+
+Y el API deja de tener un preprocesador propio. Carga el archivo y le pasa la fila cruda. Este script corre en un proceso aparte y compara los dos caminos sobre las 4,128 filas del test set:
+
+```python
+# serve.py
+import joblib
+import numpy as np
+import pandas as pd
+
+from app.core.preprocessor import HousingPreprocessor  # el API del repo, tal como está
+
+test = pd.read_parquet("test_raw.parquet")
+y = test.pop("median_house_value")
+training_prediction = test.pop("training_prediction")
+pipeline = joblib.load("housing_pipeline.joblib")
+
+
+def mape(prediction):
+    return np.mean(np.abs(prediction - y) / y) * 100
+
+
+api_features = HousingPreprocessor().transform(test).to_numpy(dtype=float)
+before = pipeline.named_steps["model"].predict(api_features)
+after = pipeline.predict(test)  # entran filas crudas; el preprocesamiento ajustado va dentro
+
+print(f"API preprocessor as written: MAPE {mape(before):.2f}%")
+print(f"Serialized pipeline:         MAPE {mape(after):.2f}%")
+print(f"Largest gap vs. training:    ${np.abs(after - training_prediction).max():.2f}")
+
+house = pd.DataFrame([{
+    "longitude": -122.23, "latitude": 37.88, "housing_median_age": 41,
+    "total_rooms": 880, "total_bedrooms": 129, "population": 322,
+    "households": 126, "median_income": 8.3252, "ocean_proximity": "NEAR BAY"}])
+for rooms in (880, 80):
+    row = house.assign(total_rooms=rooms)
+    old = pipeline.named_steps["model"].predict(
+        HousingPreprocessor().transform(row).to_numpy(dtype=float))[0]
+    print(f"total_rooms={rooms}: API ${old:,.2f} | pipeline ${pipeline.predict(row)[0]:,.2f}")
+```
+
+El output:
+
+```
+API preprocessor as written: MAPE 107.01%
+Serialized pipeline:         MAPE 20.40%
+Largest gap vs. training:    $0.00
+total_rooms=880: API $352,009.54 | pipeline $405,361.77
+total_rooms=80: API $352,009.54 | pipeline $391,743.37
+```
+
+De 107.01% a 20.40%, y ni un centavo de diferencia con las predicciones hechas durante el entrenamiento. El número de habitaciones también vuelve a importar.
+
+Tres notas antes de que lo copies:
+
+- La medición es local, sobre un modelo que reproduce exactamente la corrida guardada (MAPE de 20.40%, RMSE de 53,277.02). Para lograrlo, `KMeans` usa su inicialización por defecto, la que tenía el pipeline cuando se hizo esa corrida. El API del repo todavía usa `HousingPreprocessor`, así que este es el cambio que necesita, no algo que ya haga.
+- `joblib` guarda una referencia a tu clase, no su código. El API necesita `features.py` en su imagen, y la misma versión de scikit-learn con la que entrenaste.
+- Mantuve el orden del repo, que ajusta el preprocesamiento antes de dividir los datos, para poder comparar con la corrida guardada. En un proyecto nuevo, llama a `fit` solo con `X_train`, para que el test set no se filtre en las medias.
+
+**El test que lo habría detectado**
+
+Un solo test basta para protegerte de esto: las predicciones servidas tienen que ser las de training.
+
+```python
+import joblib
+import numpy as np
+import pandas as pd
+
+
+def test_serving_reproduces_training_predictions():
+    rows = pd.read_parquet("test_raw.parquet")
+    expected = rows.pop("training_prediction")
+    rows = rows.drop(columns="median_house_value")
+
+    served = joblib.load("housing_pipeline.joblib").predict(rows)
+
+    np.testing.assert_allclose(served, expected, rtol=1e-6)
+```
+
+Con el pipeline serializado, pasa. Si haces la misma comparación a través del preprocesador actual del API, falla así:
+
+```
+E       Not equal to tolerance rtol=1e-06, atol=0
+E       
+E       Mismatched elements: 4128 / 4128 (100%)
 ```
 
 **El mantra:**
 
-"If you can't import it, you can't trust it." Si tu preprocesamiento está copy/pasted entre training y serving, **ya perdiste**.
+"Si no puedes importarlo, no puedes confiar en él." Si tu preprocesamiento está copiado y pegado entre training y serving, **ya perdiste**. Y con importar el código tampoco basta: también hay que cargar lo que ese código aprendió.
 
 ---
 
-### 12.3. Data Drift: El Enemigo Que Este Proyecto (Aún) No Monitorea
+### 13.3. Data Drift: El Enemigo Que Este Proyecto (Aún) No Monitorea
 
-Ahora vamos a lo que **NO** está en este proyecto pero es crítico para sistemas en producción.
+Ahora vamos a algo que este proyecto solo tiene a medias, pero que es crítico para sistemas en producción.
 
 **Data drift** (deriva de datos) es cuando la distribución de tus features en producción cambia con respecto a training.
 
-Huyen lo cubre exhaustivamente en el Capítulo 8 ("Data Distribution Shifts"). Hay tres tipos:
+El repo incluye un script que calcula PSI (`scripts/monitor_drift.py`) y un workflow que lo corre cada semana. El detalle está en lo que comparan: por defecto, `train.parquet` contra `test.parquet`. Los dos salen de la misma división del mismo dataset, así que ese chequeo no puede encontrar drift. La pieza que falta es guardar los requests reales del API y comparar esos.
 
-**1. Covariate Shift (el más común):**
+Huyen lo cubre en el capítulo 8 ("Data Distribution Shifts and Monitoring"). Hay tres tipos. Los valores de training son reales, del censo de 1990 del que viene este dataset. Los de producción son **hipotéticos**.
+
+**1. Covariate Shift:** cambian los inputs, pero no su relación con el precio.
 
 ```python
-# Training data (2020-2022)
-# Distribución de median_income
-P_train(median_income): mean = $6.2k, std = $3.1k
+# Datos de training (censo de 1990), median_income en decenas de miles de dólares
+#   media = 3.87
 
-# Production data (2023-2024)
-# Después de inflación + cambios económicos
-P_prod(median_income): mean = $8.5k, std = $4.2k
+# Datos de producción hipotéticos, tras años de subidas salariales
+#   media = 5.50
 
-# Resultado:
-# - El modelo fue entrenado en features con mean=$6.2k
-# - Ahora recibe features con mean=$8.5k
-# - Las predicciones se vuelven imprecisas
+# El modelo recibe muchos más distritos de ingresos altos que los que vio en training
 ```
 
-**2. Label Shift:**
+**2. Label Shift:** cambia la distribución de lo que predices.
 
 ```python
-# Training: California 2020
-# median_house_value promedio: $250k
+# Datos de training (censo de 1990)
+#   media de median_house_value = 206,856
 
-# Production: California 2024
-# median_house_value promedio: $400k (boom inmobiliario)
+# Datos de producción hipotéticos, tras un boom inmobiliario
+#   media de median_house_value = 400,000
 
-# El modelo predice basándose en relaciones de 2020
-# Pero los precios absolutos cambiaron
+# Un RandomForest promedia precios que ya vio:
+# no puede predecir por encima del más alto de training
 ```
 
-**3. Concept Drift:**
-
-La relación entre features y target cambia.
+**3. Concept Drift:** cambia la relación entre features y target.
 
 ```python
-# 2020: ocean_proximity='NEAR OCEAN' → +$50k en precio
-# 2024: Work-from-home → gente prefiere INLAND → -$20k
+# Hipotético: con el trabajo remoto, estar cerca del mar deja
+# de subir el precio tanto como en 1990
 
-# El coeficiente del modelo para 'NEAR OCEAN' es obsoleto
+# Lo que el modelo aprendió sobre 'NEAR OCEAN' queda obsoleto,
+# aunque los inputs se vean iguales
 ```
 
-**Cómo detectar drift (lo que este proyecto debería agregar):**
+**Cómo detectar drift:**
 
-**Opción 1: Statistical Tests (Kolmogorov-Smirnov, Chi-Square)**
+Los ejemplos usan los archivos de la sección anterior: las filas de training como referencia y las de test como "producción", con una subida de ingresos simulada para que haya algo que detectar.
+
+**Opciones 1 y 2: Kolmogorov-Smirnov y Population Stability Index (PSI)**
+
+KS es un test estadístico. PSI, muy usado en banca, compara la proporción de datos en cada intervalo. La lectura habitual es:
+
+- PSI < 0.1: sin drift significativo
+- PSI entre 0.1 y 0.2: drift moderado
+- PSI >= 0.2: drift significativo; investiga y considera reentrenar
 
 ```python
+import numpy as np
+import pandas as pd
 from scipy.stats import ks_2samp
 
-# Compara distribución de training vs production
-for feature in features:
-    stat, p_value = ks_2samp(
-        training_data[feature],
-        production_data[feature]
-    )
-    if p_value < 0.05:
-        alert(f"DRIFT DETECTED in {feature}: p={p_value}")
+
+def calculate_psi(expected, actual, bins=10, eps=1e-6):
+    # Los bordes salen de la referencia; los extremos quedan abiertos para
+    # que también cuenten los valores nunca vistos en training.
+    edges = np.unique(np.quantile(expected, np.linspace(0, 1, bins + 1)))
+    edges[0], edges[-1] = -np.inf, np.inf
+
+    expected_pct = np.histogram(expected, edges)[0] / len(expected) + eps
+    actual_pct = np.histogram(actual, edges)[0] / len(actual) + eps
+    return np.sum((actual_pct - expected_pct) * np.log(actual_pct / expected_pct))
+
+
+income = pd.read_parquet("housing_imputed.parquet")["median_income"]
+current = pd.read_parquet("test_raw.parquet")["median_income"]
+reference = income.drop(current.index)
+
+for name, sample in [("test set, untouched", current),
+                     ("simulated +10% income", current * 1.10),
+                     ("simulated +40% income", current * 1.40)]:
+    p_value = ks_2samp(reference, sample).pvalue
+    print(f"{name:22s} PSI={calculate_psi(reference, sample):.4f}  KS p-value={p_value:.2g}")
 ```
 
-**Opción 2: Evidently AI (recomendado)**
+```
+test set, untouched    PSI=0.0030  KS p-value=0.096
+simulated +10% income  PSI=0.0325  KS p-value=1.2e-19
+simulated +40% income  PSI=0.4680  KS p-value=8.7e-249
+```
+
+Mira la segunda fila. Con una subida del 10%, KS grita (p = 1.2e-19) y PSI ni se inmuta (0.03). Con miles de filas, KS detecta diferencias reales pero pequeñas, así que una alerta con `p < 0.05` sonaría a cada rato. Por eso usaría PSI para la alerta y KS para investigar.
+
+**Opción 3: Evidently AI**
+
+Si no quieres escribir cada test, Evidently elige uno por columna y arma el reporte (este es el API a partir de la versión 0.7):
 
 ```python
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset
+import pandas as pd
+from evidently import Report
+from evidently.presets import DataDriftPreset
 
-report = Report(metrics=[DataDriftPreset()])
+current = pd.read_parquet("test_raw.parquet").drop(columns="training_prediction")
+reference = pd.read_parquet("housing_imputed.parquet").drop(current.index)
+current["median_income"] *= 1.40  # cambio simulado
 
-report.run(
-    reference_data=train_df,  # Training data
-    current_data=production_df  # Últimas 1000 predictions
-)
-
-# Genera dashboard HTML con drift metrics
-report.save_html("drift_report.html")
+result = Report([DataDriftPreset()]).run(current, reference)
+result.save_html("drift_report.html")
+print("drifted columns:", result.dict()["metrics"][0]["value"])
 ```
 
-**Evidently calcula:**
-- **Drift score** por cada feature (0-1)
-- **Share of drifted features** (% de features con drift)
-- **Dataset drift** (si el dataset completo driftó)
-
-**Opción 3: Population Stability Index (PSI)**
-
-Métrica usada en banca para detectar drift:
-
-```python
-def calculate_psi(expected, actual, bins=10):
-    """
-    PSI < 0.1: No significant drift
-    PSI < 0.2: Moderate drift
-    PSI >= 0.2: Significant drift (retrain needed)
-    """
-    breakpoints = np.quantile(expected, np.linspace(0, 1, bins+1))
-
-    expected_percents = np.histogram(expected, breakpoints)[0] / len(expected)
-    actual_percents = np.histogram(actual, breakpoints)[0] / len(actual)
-
-    psi = np.sum(
-        (actual_percents - expected_percents) *
-        np.log(actual_percents / expected_percents)
-    )
-
-    return psi
 ```
+drifted columns: {'count': 1.0, 'share': 0.1}
+```
+
+Una columna de diez, la que modifiqué. El HTML muestra el test usado, el score y las distribuciones de cada columna. Para generar un reporte no necesitas una base de datos, solo las dos tablas.
 
 **Cuándo agregar drift detection:**
 
-Huyen recomienda esperar hasta que tengas **suficiente tráfico de producción** (~10,000 predictions).
+Empieza a guardar los inputs del API **desde el Día 1**. Es barato, y sin ellos no habrá nada que comparar. Las alertas pueden esperar, porque:
+- Necesitas suficiente tráfico para que cada intervalo tenga datos
+- Hay falsos positivos al inicio (gente probando el API con datos inventados)
 
-**No lo agregues el Día 1** porque:
-- Necesitas baseline de "distribución normal de producción"
-- Falsos positivos al inicio (gente testeando el API con datos sintéticos)
-- Overhead de infraestructura (Evidently requiere DB para almacenar historiales)
-
-**Agrégalo cuando:**
-- Tienes 10,000+ predictions en producción
+Como regla general, **activa las alertas cuando:**
+- Tienes varias semanas de tráfico real
 - Observas que MAPE en producción > MAPE en test set
-- El modelo tiene >6 meses en producción sin reentrenar
+- El modelo lleva meses en producción sin reentrenar
 
 **Ejemplo de alerting:**
 
@@ -1006,28 +1176,35 @@ class WandBLogger:
 Sin drift detection, tu modelo **falla silenciosamente**. Nadie se da cuenta hasta que:
 
 - Un cliente se queja: "Sus predicciones están muy mal últimamente"
-- Calculas MAPE retrospectivo y descubres que subió de 8% a 18%
-- Pasaron 3 meses sirviendo predicciones basura
+- Calculas MAPE retrospectivo y descubres que se duplicó
+- Llevas 3 meses sirviendo predicciones basura
 
-Con monitoring, detectas drift **en días**, no meses.
+Con un chequeo semanal sobre datos reales, te enteras **en una semana**, no meses después.
 
 ---
 
-### 12.4. Model Monitoring: Más Allá de Accuracy
+### 13.4. Model Monitoring: Más Allá de Accuracy
 
 El W&B Logger de este proyecto (`api/app/core/wandb_logger.py`) loggea métricas básicas:
 
 ```python
 wandb.log({
     "prediction/count": len(predictions),
-    "prediction/mean": np.mean(predictions),
-    "performance/response_time_ms": response_time
+    "prediction/mean": sum(predictions) / len(predictions),
+    "prediction/min": min(predictions),
+    "prediction/max": max(predictions),
+    "performance/response_time_ms": response_time_ms,
+    "model/version": model_version,
 })
 ```
 
-**Esto es un buen comienzo, pero incompleto.** En producción real, necesitas monitorear:
+**Esto es un buen comienzo, pero incompleto.** Estos números se guardan, pero nada los compara con training, y el skew de la Sección 13.2 estaba ahí mismo: en el test set, la predicción media pasa de 205,502 con las features correctas a 313,737 por el camino del API. Vigilar `prediction/mean` contra esa referencia habría bastado para sospechar.
+
+En producción real, también necesitas monitorear:
 
 #### 1. Business Metrics (lo más importante)
+
+Necesitan el precio real, que suele llegar después. Cuando lo tengas:
 
 ```python
 # ¿Cuántas predicciones están "muy mal"?
@@ -1041,7 +1218,7 @@ wandb.log({
 })
 
 # Alert si la calidad cae
-if within_10pct < 0.65:  # Threshold del SLA
+if within_10pct < 0.30:  # este modelo logra 36.2% en el test set
     send_alert("Model quality degraded: only {:.1%} within 10%".format(within_10pct))
 ```
 
@@ -1049,7 +1226,7 @@ if within_10pct < 0.65:  # Threshold del SLA
 
 ```python
 # ¿Está el modelo prediciendo siempre el mismo valor?
-# (señal de overfitting o modelo roto)
+# (señal de un modelo roto o de features que llegan mal)
 
 prediction_std = np.std(predictions)
 prediction_range = np.max(predictions) - np.min(predictions)
@@ -1086,25 +1263,37 @@ for feature in NUMERIC_FEATURES:
 
 #### 4. Error Patterns
 
+¿El modelo falla consistentemente en ciertos segmentos? Con el pipeline y el test set de la Sección 13.2:
+
 ```python
-# ¿El modelo falla consistentemente en ciertos segmentos?
+import joblib
+import numpy as np
+import pandas as pd
 
-errors_by_segment = {}
+test = pd.read_parquet("test_raw.parquet").drop(columns="training_prediction")
+y = test.pop("median_house_value")
+errors = np.abs(joblib.load("housing_pipeline.joblib").predict(test) - y) / y * 100
 
-# Por región geográfica
-for ocean_prox in ['<1H OCEAN', 'INLAND', 'ISLAND', 'NEAR BAY']:
-    mask = (df['ocean_proximity'] == ocean_prox)
-    errors_by_segment[ocean_prox] = mape(y_true[mask], y_pred[mask])
-
-wandb.log({f"error/mape_{seg}": err for seg, err in errors_by_segment.items()})
-
-# Si ISLAND tiene MAPE = 40% pero otros tienen 8%, hay un problema
+print(errors.groupby(test["ocean_proximity"]).agg(["mean", "count"]).round(2)
+      .rename(columns={"mean": "MAPE", "count": "houses"}))
 ```
+
+```
+                  MAPE  houses
+ocean_proximity               
+<1H OCEAN        17.94    1795
+INLAND           23.08    1324
+ISLAND           50.45       1
+NEAR BAY         22.10     436
+NEAR OCEAN       20.57     572
+```
+
+El 20.40% global esconde que el modelo falla más en los distritos del interior que cerca de la costa. Y mira `ISLAND`: el 50.45% alarma hasta que ves que es **una sola fila**. Publica siempre el conteo junto al error.
 
 #### 5. Latency Percentiles
 
 ```python
-# El logger actual solo loggea mean response time
+# El logger actual guarda el tiempo de cada request
 # Pero necesitas percentiles para detectar outliers
 
 response_times = [...]  # últimos 100 requests
@@ -1121,41 +1310,43 @@ if np.percentile(response_times, 99) > 200:  # 200ms
     alert("API latency p99 exceeds 200ms")
 ```
 
-**Dashboard recomendado (W&B o Grafana):**
+**Dashboard recomendado (W&B o Grafana).** Es un diseño ilustrativo, no una captura: los espacios en blanco son lo que tendrías que llenar con datos de producción, y las referencias son las reales del test set.
 
 ```
-┌─────────────────────────────────────────────┐
-│ MODEL HEALTH DASHBOARD                       │
-├─────────────────────────────────────────────┤
+┌──────────────────────────────────────────────┐
+│ MODEL HEALTH DASHBOARD (ilustrativo)         │
+├──────────────────────────────────────────────┤
 │ PREDICTIONS (last 24h)                       │
-│   Total:        12,453                       │
-│   Within 10%:   68.2% [OK]                   │
-│   Within 20%:   89.1%                        │
-│   Mean MAPE:    9.8%  [WARN] (threshold: 10%)│
-├─────────────────────────────────────────────┤
-│ DRIFT DETECTION                              │
-│   median_income:     PSI = 0.08 [OK]        │
-│   total_rooms:       PSI = 0.15 [WARN]      │
-│   ocean_proximity:   PSI = 0.32 [ALERT]     │
-├─────────────────────────────────────────────┤
+│   Total:        ____                         │
+│   Within 10%:   ____   (test set: 36.2%)     │
+│   MAPE:         ____   (test set: 20.40%)    │
+├──────────────────────────────────────────────┤
+│ DRIFT DETECTION (alerta si PSI >= 0.2)       │
+│   median_income:     ____                    │
+│   total_rooms:       ____                    │
+│   ocean_proximity:   ____                    │
+├──────────────────────────────────────────────┤
 │ LATENCY                                      │
-│   p50:   28ms                                │
-│   p95:   67ms                                │
-│   p99:   145ms [WARN]                        │
-└─────────────────────────────────────────────┘
+│   p50:   ____                                │
+│   p95:   ____                                │
+│   p99:   ____   (alerta si > 200 ms)         │
+└──────────────────────────────────────────────┘
 ```
 
 ---
 
-### 12.5. The Cascade Pattern: Fallback Resilience
+### 13.5. Fallback en Cascada: Resiliencia al Cargar el Modelo
 
-Este proyecto implementa un patrón de resiliencia brillante que Huyen discute en el Capítulo 6: el **Cascade Pattern** (fallback en cascada).
+Este proyecto sí implementa bien un patrón de resiliencia: al arrancar, el API busca el modelo en varios lugares, en orden, hasta que encuentra uno. Yo lo llamo fallback en cascada. No lo confundas con el patrón *Cascade* de *Machine Learning Design Patterns*, que es otra cosa: dividir un problema en varios modelos encadenados.
 
-Mira el `ModelLoader` en `api/app/core/model_loader.py`:
+Mira el `ModelLoader` en `api/app/core/model_loader.py` (simplificado):
 
 ```python
 def load_model(self) -> Any:
-    """Load model with cascade fallback strategy."""
+    """Load model with cascading fallback."""
+
+    if self._model is not None:  # ya está cargado: no lo busca de nuevo
+        return self._model
 
     # Priority 1: MLflow Registry (producción)
     if self.mlflow_model_name:
@@ -1174,19 +1365,21 @@ def load_model(self) -> Any:
             logger.warning(f"GCS load failed, trying local: {e}")
 
     # Priority 3: Local (desarrollo/fallback)
-    if self.local_model_path and Path(self.local_model_path).exists():
+    if self.local_model_path:
         self._model = self.load_from_local(self.local_model_path)
         return self._model
 
-    raise RuntimeError("No model could be loaded from any source")
+    raise ValueError("No model path configured")
 ```
 
 **¿Qué logra esto?**
 
 **Resilience ante fallos:**
-- MLflow server caído → API sigue funcionando con GCS
-- GCS quota exceeded → API usa modelo local
-- Zero downtime ante infraestructura degradada
+- MLflow server caído al arrancar → API carga el modelo desde GCS
+- GCS no responde → API usa el modelo local
+- Con el modelo ya en memoria, MLflow o GCS pueden caerse sin afectar las predicciones
+
+Tiene un costo: las tres fuentes pueden guardar versiones distintas, y el API arrancaría con un modelo viejo sin quejarse. Por eso importa que cada respuesta se registre con su `model_version`.
 
 **Flexibilidad de deployment:**
 - **Producción:** Usa MLflow (versionamiento robusto)
@@ -1203,7 +1396,7 @@ docker run -e MLFLOW_MODEL_NAME=housing_price_model \
 
 # Staging
 docker run -e GCS_BUCKET=staging-bucket \
-           -e GCS_MODEL_PATH=models/v1.2.pkl \
+           -e GCS_MODEL_PATH=models/trained/housing_price_model.pkl \
            housing-api
 
 # Local development
@@ -1214,22 +1407,24 @@ docker run -v $(pwd)/models:/app/models \
 
 **Lo que falta (y deberías agregar):**
 
-#### 1. Circuit Breaker Pattern
+#### 1. Circuit Breaker Pattern (Solo Si Consultas MLflow Más de Una Vez)
+
+El API carga el modelo una sola vez, al arrancar. **No consulta MLflow en cada predicción**, así que hoy un circuit breaker no protegería nada. Tendría sentido si agregaras una tarea que revise cada cierto tiempo si hay una versión nueva:
 
 ```python
 from circuitbreaker import circuit
 
 @circuit(failure_threshold=5, recovery_timeout=60)
-def load_from_mlflow(self, model_name, stage):
+def find_production_version(model_name, tracking_uri):
     """
-    Circuit breaker: Si MLflow falla 5 veces consecutivas,
-    abre el circuito por 60 segundos y no intenta más llamadas.
+    Si MLflow falla 5 veces consecutivas, el circuito se abre
+    y durante 60 segundos las llamadas fallan sin tocar la red.
     """
-    client = MlflowClient(self.tracking_uri)
-    return mlflow.sklearn.load_model(f"models:/{model_name}/{stage}")
+    client = MlflowClient(tracking_uri)
+    return client.get_model_version_by_alias(model_name, "production").version
 ```
 
-**Por qué:** Sin circuit breaker, si MLflow está caído, el API hace 1 request por cada predicción y espera timeout (5-10s). Con circuit breaker, detecta el fallo después de 5 intentos y stop llamando hasta que MLflow se recupere.
+**Por qué:** sin él, cada revisión contra un MLflow caído espera el timeout completo. Con él, tras cinco fallos deja de intentarlo hasta que el servidor haya tenido tiempo de recuperarse, y el API sigue sirviendo el modelo que ya tiene.
 
 #### 2. Retry with Exponential Backoff
 
@@ -1238,7 +1433,7 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 @retry(
     stop=stop_after_attempt(3),
-    wait=wait_exponential(multiplier=1, min=2, max=10)
+    wait=wait_exponential(multiplier=2, max=10)
 )
 def load_from_gcs(self, bucket_name, blob_path):
     """
@@ -1257,94 +1452,74 @@ def load_from_gcs(self, bucket_name, blob_path):
 
 #### 3. Timeout Configuration
 
-```python
-# Actualmente no hay timeout configurado
-# Si MLflow tarda 60s en responder, tu API espera 60s
+El loader no configura ningún timeout, así que rigen los valores por defecto de MLflow: 120 segundos por request HTTP y hasta 7 reintentos. Con el servidor caído, tu API puede tardar minutos en arrancar antes de probar con GCS. Se cambia sin tocar el código:
 
-# Mejor:
-def load_from_mlflow(self, model_name, stage, timeout=10):
-    """Load model with timeout."""
-    import signal
-
-    def timeout_handler(signum, frame):
-        raise TimeoutError("MLflow load exceeded timeout")
-
-    signal.signal(signal.SIGALRM, timeout_handler)
-    signal.alarm(timeout)  # 10 second timeout
-
-    try:
-        model = mlflow.sklearn.load_model(...)
-        signal.alarm(0)  # Cancel alarm
-        return model
-    except TimeoutError:
-        logger.error(f"MLflow load timeout after {timeout}s")
-        raise
+```bash
+docker run -e MLFLOW_HTTP_REQUEST_TIMEOUT=10 \
+           -e MLFLOW_HTTP_REQUEST_MAX_RETRIES=2 \
+           -e MLFLOW_MODEL_NAME=housing_price_model \
+           housing-api
 ```
 
-**Por qué:** Sin timeout, un MLflow server lento puede hacer que tu API tarde minutos en responder. Con timeout, fallas rápido y pruebas el siguiente fallback.
+**Por qué:** Con un timeout corto fallas rápido y pasas a la siguiente fuente.
 
 #### 4. Health Check Endpoint
 
+El API ya tiene `/health`, que dice si el modelo está cargado. Falta uno que además revise las dependencias. `settings` y `model_loader` son los del propio API:
+
 ```python
-# api/app/routers/health.py
+from fastapi import APIRouter
+from google.cloud import storage
+from mlflow.tracking import MlflowClient
+
+router = APIRouter()
+
+
+def check(probe):
+    try:
+        probe()
+        return "healthy"
+    except Exception as e:
+        return f"unavailable: {type(e).__name__}"
+
 
 @router.get("/health/deep")
-async def deep_health_check():
-    """
-    Health check que verifica todas las dependencias.
-    Kubernetes lo llama cada 30s para routing decisions.
-    """
-    health = {
-        "status": "healthy",
+def deep_health_check():
+    dependencies = {
+        "mlflow": check(lambda: MlflowClient(settings.MLFLOW_TRACKING_URI)
+                        .search_experiments(max_results=1)),
+        "gcs": check(lambda: storage.Client().bucket(settings.GCS_BUCKET).exists()),
+    }
+    all_healthy = all(state == "healthy" for state in dependencies.values())
+    return {
+        "status": "healthy" if all_healthy else "degraded",
         "model_loaded": model_loader.is_loaded,
         "model_version": model_loader.model_version,
-        "dependencies": {}
+        "dependencies": dependencies,
     }
-
-    # Check MLflow
-    try:
-        client = MlflowClient(settings.MLFLOW_TRACKING_URI)
-        client.list_experiments(max_results=1)
-        health["dependencies"]["mlflow"] = "healthy"
-    except Exception as e:
-        health["dependencies"]["mlflow"] = f"degraded: {e}"
-        health["status"] = "degraded"
-
-    # Check GCS
-    try:
-        storage_client = storage.Client()
-        bucket = storage_client.bucket(settings.GCS_BUCKET)
-        bucket.exists()
-        health["dependencies"]["gcs"] = "healthy"
-    except Exception as e:
-        health["dependencies"]["gcs"] = f"degraded: {e}"
-
-    return health
 ```
 
-**Output:**
+Lo corrí con MLflow caído y sin credenciales de GCS, simulando un modelo ya cargado. Responde:
 
 ```json
 {
   "status": "degraded",
   "model_loaded": true,
-  "model_version": "models:/housing_price_model/Production",
+  "model_version": "models:/housing_price_model@production",
   "dependencies": {
-    "mlflow": "degraded: Connection timeout",
-    "gcs": "healthy"
+    "mlflow": "unavailable: MlflowException",
+    "gcs": "unavailable: DefaultCredentialsError"
   }
 }
 ```
 
-**Por qué:** Le dice a tu load balancer (Cloud Run, Kubernetes) si el API está healthy. Si MLflow está caído pero el modelo ya está cargado (cached), el API es "degraded" pero funcional.
+**Por qué:** Te dice a ti, que estás de guardia, qué está roto. Si MLflow está caído pero el modelo ya está en memoria, el API está "degraded" pero funciona. Por esa misma razón, deja `/health` como el chequeo que usan Cloud Run o Kubernetes: no quieres que reinicien un API sano porque se cayó MLflow.
 
 ---
 
-### 12.6. Feature Store Anti-Pattern: Cuándo NO Necesitas Uno
+### 13.6. Feature Store Anti-Pattern: Cuándo NO Necesitas Uno
 
-Huyen tiene una sección controvertida en el Capítulo 5: "You might not need a feature store."
-
-Los Feature Stores (Feast, Tecton, Databricks) son muy populares, pero son **overkill** para el 80% de proyectos.
+Los Feature Stores (Feast, Tecton, Databricks) son muy populares, y Huyen los cubre en el capítulo 10, entre las herramientas de infraestructura. Pero para un proyecto con un solo modelo y pocas features, suelen ser **overkill**.
 
 **Cuándo SÍ necesitas un Feature Store:**
 
@@ -1358,135 +1533,129 @@ Los Feature Stores (Feast, Tecton, Databricks) son muy populares, pero son **ove
    - Real-time features: Calculadas por request (current location)
    - Feature store orquesta ambos
 
-3. **Training/Serving skew es crítico**
-   - El feature store garantiza que training y serving usan EXACTAMENTE la misma lógica
+3. **Muchos equipos comparten features y el skew es difícil de controlar**
+   - El feature store da a training y serving la misma definición de cada feature
 
 **Cuándo NO necesitas un Feature Store (como este proyecto):**
 
 1. **Todas las features se computan on-the-fly**
    - Este proyecto: Features son directas (lat, lon, income, age)
-   - El único feature computado es `cluster_label` (2ms de latency)
+   - El resto es escalado, one-hot y `cluster_label`, y caben dentro del pipeline serializado
    - No hay agregaciones complejas tipo "average income in last 30 days"
 
 2. **Un solo modelo consume las features**
    - No hay reutilización entre modelos
    - Feature store añadiría complejidad sin beneficio
 
-3. **Latency budget es generoso**
-   - Este API: <50ms es OK
-   - Si necesitaras <5ms, pre-computar features valdría la pena
+3. **La latencia no aprieta**
+   - Transformar una fila y predecir tomó unos 10 ms donde lo medí
+   - Si necesitaras mucho menos que eso, pre-computar features valdría la pena
 
 **El costo real de un Feature Store:**
 
 - **Infraestructura:** Redis/DynamoDB para serving, Spark para batch processing
-- **Costo:** ~$500-2000/mes en AWS/GCP (según tráfico)
+- **Costo:** Servidores encendidos aunque no haya tráfico
 - **Complejidad:** Otro sistema que monitorear, debuggear, operar
 
-**Alternativa lightweight (lo que este proyecto hace):**
+**Alternativa lightweight:** el pipeline de la Sección 13.2, que computa las features on-the-fly con el estado que aprendió en training:
 
 ```python
-# Computa features on-the-fly en el API
-class HousingPreprocessor:
-    def transform(self, df):
-        # 1. One-hot encoding (instantáneo)
-        df_encoded = pd.get_dummies(df, columns=['ocean_proximity'])
-
-        # 2. Clustering (2ms con KMeans pre-fitted)
-        clusters = self.kmeans.predict(df[['longitude', 'latitude']])
-        df_encoded['cluster_label'] = clusters
-
-        return df_encoded
+pipeline = joblib.load("housing_pipeline.joblib")
+prediction = pipeline.predict(raw_row)  # escala, codifica, agrupa y predice
 ```
 
-**Total latency:** ~3ms. No justifica un Feature Store.
+Resuelve el skew sin agregar otro sistema.
 
 **Cuándo reconsiderar:**
 
 - Si agregas features tipo "average house price in zipcode" (requiere query a DB)
-- Si el preprocesamiento sube a >20ms
-- Si añades un segundo modelo que reutiliza 50%+ de features
+- Si el preprocesamiento empieza a pesar en tu tiempo de respuesta
+- Si añades un segundo modelo que reutiliza buena parte de las features
 
 Hasta entonces, YAGNI (You Ain't Gonna Need It).
 
 ---
 
-### 12.7. Production Readiness: Un Checklist Honesto
+### 13.7. Production Readiness: Un Checklist Honesto
 
-Basándome en el análisis exhaustivo del código, aquí está el estado **real** de este proyecto:
+Después de revisar el código y correrlo, aquí está el estado **real** de este proyecto:
 
-#### Lo Que Este Proyecto Hace MUY BIEN
-
-**Nivel 3/5 en MLOps Maturity (Production-Ready):**
+#### Lo Que Este Proyecto Hace Bien
 
 1. **Versionamiento completo**
-   - Modelos en MLflow Registry con metadata rica
-   - Data artifacts en GCS con timestamps
-   - Código en git con CI/CD
+   - Modelos en MLflow Registry con métricas, parámetros y tags
+   - Data artifacts en GCS
+   - Código en git
    - Config en YAML versionado
 
 2. **Reproducibilidad**
-   - Seeds fijos (random_state=42 en todos lados)
-   - Dependencias pinned (requirements.txt)
-   - Docker para environment consistency
+   - Seeds fijos (`random_state=42`)
+   - Dependencias fijadas (`uv.lock`)
+   - Las métricas de la corrida guardada se reproducen exactamente desde el dataset público
 
-3. **Testing**
-   - 87% code coverage
-   - Unit tests con fixtures realistas
-   - Integration tests end-to-end
-   - Security scanning (Bandit, TruffleHog)
+3. **CI y promoción controlada**
+   - Los push a las ramas principales y los pull requests corren lint, tests y un chequeo de MLflow
+   - Entrenar, registrar y probar la imagen del API se lanza a mano desde GitHub Actions
+   - Promover a Production también es manual, con umbrales de R² mínimo y MAPE máximo
 
-4. **CI/CD**
-   - GitHub Actions con tests automatizados
-   - Docker build en CI
-   - Deployment a Cloud Run con health checks
-   - Staging/Production separation
+4. **API Design**
+   - Validación con Pydantic
+   - Fallback en cascada (MLflow→GCS→Local)
+   - Lifespan management (carga el modelo una vez, no por request)
+   - Soporte para predicciones en batch
 
-5. **API Design**
-   - Pydantic validation en todos los endpoints
-   - Cascade fallback (MLflow→GCS→Local)
-   - Lifespan management (load model once, not per request)
-   - Batch prediction support
-
-6. **Observability (Básica)**
-   - W&B logging de predictions
-   - Response time tracking
-   - Structured logging
+5. **Observability (Básica)**
+   - W&B logging de predicciones, con la versión del modelo
+   - Registro del tiempo de respuesta
 
 #### Lo Que Falta (Y Cuándo Agregarlo)
 
-**Nivel 4/5 Features (Add When You Have 10k+ Daily Predictions):**
+1. **Un Solo Preprocesamiento para Training y Serving** [FALTA]
+   - **Impacto:** Crítico (107.01% de MAPE tal como se sirve, frente a 20.40%)
+   - **Costo:** Bajo (serializar el pipeline y agregar el test de paridad, Sección 13.2)
+   - **Cuándo:** Antes de servir una sola predicción
 
-1. **Data Drift Detection** [FALTA]
-   - **Impacto:** Alto (modelo falla silenciosamente)
-   - **Costo de implementación:** Medio (Evidently AI)
-   - **Cuándo:** Después de 3 meses en producción
+2. **Tests para los Steps 02 a 07 y para el API** [FALTA]
+   - **Impacto:** Alto (el coverage de `src/` es del 9%)
+   - **Costo:** Medio
+   - **Cuándo:** Ya, empezando por el preprocesamiento
 
-2. **Model Performance Tracking** [FALTA]
+3. **Data Drift Detection** [A MEDIAS]
+   - **Impacto:** Alto (el modelo falla silenciosamente)
+   - **Costo:** Medio (guardar los inputs del API y compararlos con training)
+   - **Cuándo:** Guardar los inputs desde el Día 1; las alertas, cuando haya tráfico
+
+4. **Model Performance Tracking** [FALTA]
    - **Impacto:** Alto (no sabes si el modelo degrada)
    - **Costo:** Bajo (extender W&B logger)
-   - **Cuándo:** Después de tener ground truth labels (1-2 meses)
+   - **Cuándo:** En cuanto tengas precios reales con los que comparar
 
-3. **Circuit Breakers** [FALTA]
-   - **Impacto:** Medio (mejor latency ante fallos)
-   - **Costo:** Bajo (librería `circuitbreaker`)
-   - **Cuándo:** Si ves fallos transitorios en MLflow/GCS
+5. **Deployment y Rollback Automatizados** [FALTA]
+   - **Impacto:** Medio (desplegar a Cloud Run es un script que corres a mano, y volver a una versión anterior también)
+   - **Costo:** Medio
+   - **Cuándo:** Cuando despliegues tan seguido que duela
 
-4. **Advanced Monitoring Dashboards** [FALTA]
+6. **Advanced Monitoring Dashboards** [FALTA]
    - **Impacto:** Medio (mejor debugging)
    - **Costo:** Medio (Grafana + Prometheus)
-   - **Cuándo:** Cuando el equipo crece >5 personas
+   - **Cuándo:** Cuando haya más de una persona de guardia
 
-5. **Canary Deployments** [FALTA]
-   - **Impacto:** Bajo (tienes rollback manual que funciona)
+7. **Circuit Breakers** [FALTA]
+   - **Impacto:** Bajo hoy (el modelo se carga una sola vez)
+   - **Costo:** Bajo (librería `circuitbreaker`)
+   - **Cuándo:** Si consultas MLflow mientras sirves
+
+8. **Canary Deployments** [FALTA]
+   - **Impacto:** Bajo a esta escala
    - **Costo:** Alto (requiere traffic splitting)
-   - **Cuándo:** Solo si deployeas >1x/semana
+   - **Cuándo:** Si despliegas varias veces por semana
 
-6. **Feature Store** [FALTA]
-   - **Impacto:** Ninguno (features son lightweight)
-   - **Costo:** Alto ($500-2000/mes)
-   - **Cuándo:** Nunca, a menos que agregues features pesados
+9. **Feature Store** [FALTA]
+   - **Impacto:** Ninguno (las features son ligeras)
+   - **Costo:** Alto
+   - **Cuándo:** Nunca, a menos que agregues features pesadas
 
-**Nivel 5/5 Features (Overkill Para Este Proyecto):**
+**Overkill Para Este Proyecto:**
 
 - Multi-model orchestration (A/B testing)
 - Real-time retraining
@@ -1495,23 +1664,29 @@ Basándome en el análisis exhaustivo del código, aquí está el estado **real*
 
 #### Recomendaciones Priorizadas
 
-**MES 1-3 (Estabilización):**
+**PRIMERO (Que sea correcto):**
 
-1. Agrega endpoint `/health/deep` con dependency checks
-2. Implementa retry con exponential backoff en GCS calls
-3. Configura alerts en W&B cuando MAPE > 12%
+1. Serializa el preprocesamiento junto con el modelo y elimina `HousingPreprocessor`
+2. Agrega el test de paridad al CI
+3. Sube `app/models/schemas.py` a git para que los tests del API puedan correr
 
-**MES 4-6 (Monitoring):**
+**DESPUÉS (Estabilización):**
 
-4. Implementa Evidently AI para data drift (PSI tracking)
-5. Agrega prediction distribution monitoring
-6. Configura automated retraining trigger cuando PSI > 0.2
+4. Cubre los Steps 02 a 07 con tests
+5. Agrega el endpoint `/health/deep`, timeouts y retry con backoff
+6. Guarda cada request con su predicción y la versión del modelo
 
-**MES 7-12 (Optimización):**
+**CON TRÁFICO REAL (Monitoring):**
 
-7. Implementa circuit breaker en MLflow calls
-8. Agrega Redis para prediction caching (si latency es problema)
-9. Configura Grafana dashboard para business metrics
+7. Apunta el workflow de drift a los requests reales en lugar de `test.parquet`
+8. Configura alertas en W&B cuando el MAPE supere con claridad el del test set (20.40%)
+9. Decide qué hacer cuando PSI > 0.2: primero investigar, después reentrenar
+
+**SI CRECE (Optimización):**
+
+10. Automatiza el deployment y el rollback
+11. Agrega Redis para prediction caching (si la latencia es un problema)
+12. Configura un dashboard de Grafana para business metrics
 
 **NO Hagas (Hasta Que Escales 10x):**
 
@@ -1522,67 +1697,64 @@ Basándome en el análisis exhaustivo del código, aquí está el estado **real*
 
 ---
 
-### 12.8. La Diferencia Entre "Funciona" y "Funciona en Producción"
+### 13.8. La Diferencia Entre "Funciona" y "Funciona en Producción"
 
-Este proyecto está en el top 10% de proyectos de ML en términos de engineering practices. La mayoría de los modelos en producción tienen:
+Seguro te has topado con modelos en producción que tienen:
 
 - Notebooks en lugar de scripts modulares
 - Modelos guardados como `model_v3_FINAL_FINAL.pkl`
-- Zero tests
-- Manual deployment con `scp`
-- No monitoring
+- Cero tests
+- Deployment manual con `scp`
+- Nada de monitoring
 
 Este proyecto tiene:
 
-- Código modular y testeable
-- MLflow Registry con versionamiento semántico
-- 87% test coverage
-- Automated deployment con GitHub Actions
+- Código modular
+- MLflow Registry con versiones numeradas y aliases
+- CI en cada push, con tests que cubren el Step 01
+- Deployment a Cloud Run con un script
 - W&B monitoring básico
 
-**El gap restante** (drift detection, advanced monitoring, circuit breakers) es el gap entre "producción estable" y "producción enterprise-grade".
+Y aun así, su API multiplica por cinco el error del modelo. Esa es la diferencia entre "funciona" y "funciona en producción": **todo responde, nada falla y las predicciones están mal.**
 
-Pero aquí está el secreto: **ese gap solo importa cuando tienes usuarios reales y tráfico significativo.**
+No todas las carencias pesan igual. El monitoring avanzado, los circuit breakers o los canary deployments **solo importan cuando tienes usuarios reales y tráfico significativo**, y no hace falta optimizar para problemas que aún no tienes. Que el API reciba las mismas features que el modelo importa desde la primera predicción.
 
-No optimices para problemas que aún no tienes. Este proyecto está listo para servir 100k predictions/mes sin sudar. Cuando llegues a 1M/mes, entonces agrega data drift detection. Cuando llegues a 10M/mes, entonces considera Kubernetes.
-
-Como dice Huyen: **"The best ML system is the simplest one that meets your requirements."**
-
-Este proyecto cumple ese principio perfectamente.
+Mi regla: el sistema más simple que cumpla los requisitos, pero comprobando primero que los cumple.
 
 ---
 
+<a name="conclusions"></a>
 <a name="conclusiones"></a>
 ## 14. Conclusiones: MLOps Como Disciplina de Ingeniería
 
 ### Lo Que Este Pipeline Implementa (Y Por Qué Importa)
 
-Este no es un tutorial de scikit-learn. Es un **sistema production-ready** que implementa:
+Este no es un tutorial de scikit-learn. Es un sistema completo, de los datos crudos al API, que implementa:
 
 1. **Versionamiento completo:** Datos (GCS), código (git), modelos (MLflow), configuración (YAML)
 2. **Reproducibilidad:** Mismo código + mismo config + mismo seed = mismo modelo
 3. **Observabilidad:** Logs estructurados, métricas en W&B, tracking en MLflow
-4. **Testing:** 87% coverage, unit tests, integration tests, security scanning
-5. **CI/CD:** GitHub Actions con deployment automatizado a Cloud Run
+4. **Testing:** una suite que cubre el Step 01 (80% de los archivos que importa, 9% de todo `src/`)
+5. **CI/CD:** GitHub Actions con tests automáticos, y entrenamiento y promoción lanzados a mano
 6. **Deployment:** API REST con FastAPI, frontend con Streamlit, Docker Compose listo
 7. **Decisiones respaldadas por datos:** Cada elección (imputación, K clusters, hiperparámetros) tiene métricas cuantificables
-8. **Patrones de producción:** Transform pattern, cascade fallback, training/serving consistency
+8. **Patrones de producción:** fallback en cascada al cargar el modelo, y una lección pendiente sobre el Transform pattern
 
 ### Los Anti-Patterns Que Evita (Y Que Matan Proyectos)
 
 **X Notebooks en producción:** Todo es Python modular y testeable. Los notebooks son geniales para exploración, terribles para sistemas confiables.
 
-**X Configuración hardcodeada:** config.yaml versionado en git. Si cambias un parámetro, queda registrado con timestamp y autor.
+**X Configuración hardcodeada:** config.yaml versionado en git. Si cambias un parámetro, queda registrado en el commit, con fecha y autor.
 
-**X "Usé median porque sí":** Comparó 4 estrategias de imputación con métricas cuantificables. La mejor estrategia (Iterative Imputer) ganó por 3.2% en RMSE.
+**X "Usé median porque sí":** Comparó 4 estrategias de imputación con métricas cuantificables. La mejor (iterativa, con un RandomForest) obtuvo un RMSE de 48.80, frente a 450.53 de la mediana y 65.48 de KNN.
 
-**X Modelos como `final_v3_REAL_final.pkl`:** MLflow Registry con versiones semánticas y metadata rica. Sabes exactamente qué hiperparámetros, qué datos, y qué métricas tiene cada versión.
+**X Modelos como `final_v3_REAL_final.pkl`:** MLflow Registry con versiones numeradas y metadata. Sabes qué hiperparámetros y qué métricas tiene cada versión.
 
-**X "No sé qué hiperparámetros usé hace 3 meses":** Cada modelo registra 106 líneas de metadata. Incluye desde hyperparameters hasta distribución de errores por segmento.
+**X "No sé qué hiperparámetros usé hace 3 meses":** Cada versión registrada conserva sus hiperparámetros, sus métricas en el test set y el número de features.
 
-**X Deployment manual con scp:** Docker + GitHub Actions. Push a master → tests corren → si pasan, deploya a staging automáticamente. Producción requiere aprobación manual (como debe ser).
+**X Deployment manual con scp:** Docker + un script que construye la imagen y la publica en Cloud Run. Alguien tiene que lanzarlo todavía, pero nadie copia archivos a un servidor.
 
-**X Training/Serving Skew:** El preprocesamiento está en una clase compartida entre training y serving. Cambias el código una vez, ambos ambientes se actualizan.
+**Y uno que no evitó, el Training/Serving Skew:** El preprocesamiento está escrito dos veces y las dos versiones no coinciden. La Sección 13.2 muestra cuánto cuesta y cómo se corrige.
 
 ### Los Trade-Offs Conscientes (Porque No Hay Soluciones Perfectas)
 
@@ -1590,56 +1762,46 @@ Este proyecto toma decisiones deliberadas. Aquí están los trade-offs y cuándo
 
 **1. Cluster optimization independiente del modelo final:**
 
-Optimiza KMeans con silhouette score en lugar de cross-validation del modelo completo. **Más rápido pero menos riguroso.** Reconsiderar si el clustering es el feature más importante de tu modelo.
+Optimiza KMeans con silhouette score en lugar de cross-validation del modelo completo. **Más rápido pero menos riguroso.** Aquí importa poco, porque `cluster_label` tiene una importancia de 0.0048. Reconsidéralo si el clustering es una de las features importantes de tu modelo.
 
 **2. 60 sweep runs en W&B:**
 
-Suficiente para California Housing (dataset mediano, ~20k samples). **Podrías necesitar 200+ runs** en datasets complejos con muchas interacciones no lineales.
+Es un presupuesto razonable para California Housing (dataset mediano, ~20k samples). **Podrías necesitar 200+ runs** en datasets complejos con muchas interacciones no lineales.
 
 **3. Pipeline secuencial sin paralelización:**
 
-Steps corren uno después del otro. Este pipeline tarda ~15 minutos end-to-end. Si tu pipeline tarda horas, usa Airflow/Prefect con tasks paralelos.
+Los steps corren uno después del otro. Los más lentos son los de búsqueda: en el Step 05, solo el grid de GradientBoosting tomó 678 segundos, algo más de 11 minutos. Si tu pipeline tarda horas, usa Airflow/Prefect con tasks paralelos.
 
 **4. MAPE como métrica primaria:**
 
-Funciona para este dataset (precios entre $50k-$500k). **No funciona** si tienes valores cercanos a cero (división por cero) o si quieres penalizar errores grandes desproporcionadamente (usa RMSE).
+Funciona para este dataset (precios entre unos $15k y $500k, sin ceros). **No funciona** si tienes valores cercanos a cero (división por cero) o si quieres penalizar errores grandes desproporcionadamente (usa RMSE).
 
-**5. Data drift detection ausente:**
+**5. Data drift detection a medias:**
 
-Como explica el Checklist de Producción (Sección 13.7), el drift monitoring debe agregarse **después de 3-6 meses en producción**, no el Día 1. Necesitas baseline de comportamiento normal primero.
+El repo calcula PSI, pero entre dos pedazos del mismo dataset (Sección 13.3). Para que sirva, hay que guardar los inputs del API desde el Día 1 y comparar esos.
 
 **6. KMeans sintético en el API:**
 
-El Transform Pattern (Sección 13.1) recrea clusters con ~2% de drift vs training. **Impacto en MAPE: <0.3%.** Si necesitas 100% reproducibilidad bit-a-bit, serializa el KMeans real (costo: 96KB por versión de modelo).
+Este fue el trade-off que no salió a cuenta. Ahorró 87 KB y, a cambio, el 98.2% de los distritos recibe una etiqueta distinta (Sección 13.1). El MAPE no lo delata, pero solo porque el modelo apenas usa esa feature.
 
 ### Lo Que Falta (Y Cuándo Agregarlo)
 
-Como detalla la Sección 13 (Patrones de Producción), este proyecto está en **Nivel 3/5 de MLOps Maturity**. Lo que falta:
+El checklist completo está en la Sección 13.7. En orden:
 
-**Mes 1-3 (Estabilización):**
-- Deep health check endpoint con dependency status
-- Retry con exponential backoff en calls a GCS
-- Alerts automáticos en W&B cuando MAPE > threshold
-
-**Mes 4-6 (Monitoring):**
-- Evidently AI para data drift detection (PSI tracking)
-- Prediction distribution monitoring (detectar modelo roto)
-- Trigger automático de retraining cuando PSI > 0.2
-
-**Mes 7-12 (Optimización):**
-- Circuit breaker en MLflow calls (evitar timeouts en cascada)
-- Redis para prediction caching (si latency <10ms es crítica)
-- Grafana dashboards para business metrics
+1. **Que sea correcto, antes de servir nada:** un solo preprocesamiento serializado y el test de paridad
+2. **Estabilización:** tests para los Steps 02 a 07, deep health check, timeouts y retries
+3. **Monitoring, con tráfico real:** drift sobre los inputs del API y alertas de MAPE
+4. **Optimización, si crece:** deployment y rollback automatizados, caching, dashboards
 
 **NO hagas (hasta que escales 10x):**
-- Feature Store (features son lightweight, <3ms)
+- Feature Store (las features son ligeras)
 - Kafka streaming (Cloud Run con HTTP es suficiente)
 - Kubernetes (Cloud Run autoescala sin complejidad)
 - Multi-model A/B testing (hasta tener caso de uso claro)
 
 ### La Verdad Incómoda Sobre MLOps
 
-El 90% de los modelos de ML nunca llegan a producción. De los que llegan, el 60% falla en los primeros 6 meses.
+Muchos modelos nunca salen del notebook, y algunos de los que llegan a producción se rompen sin que nadie se dé cuenta.
 
 **¿Por qué?**
 
@@ -1649,37 +1811,32 @@ No es porque los modelos son malos. Es porque:
 - Nadie sabe qué hiperparámetros se usaron
 - El preprocesamiento en producción es diferente al de training
 - No hay tests, entonces cada cambio rompe algo
-- El deployment es manual, toma 3 horas y falla 1 de cada 3 veces
+- El deployment depende de pasos que solo recuerda una persona
 - No hay monitoring, el modelo falla silenciosamente por meses
 
-Este proyecto evita todos esos problemas. **No porque sea perfecto**, sino porque implementa los principios básicos de ingeniería de software:
+Este proyecto evita varios de esos problemas y cayó de lleno en el tercero. Lo que me permitió encontrarlo y medirlo fueron principios básicos de ingeniería de software:
 
-- **Versionamiento:** De todo (datos, código, modelos, config)
-- **Testing:** 87% coverage, CI en cada commit
-- **Reproducibilidad:** Seeds fijos, ambientes Dockerizados
-- **Observabilidad:** Logs, métricas, tracking
-- **Automatización:** Deployment sin intervención humana
+- **Versionamiento:** El modelo, sus parámetros y sus métricas estaban guardados
+- **Reproducibilidad:** Con los mismos datos y el mismo seed, obtuve el mismo modelo
+- **Observabilidad:** Había una cifra, 20.40%, contra la cual comparar
+
+Y lo que lo habría evitado es lo que faltaba: **un test que compare lo que se entrena con lo que se sirve.**
 
 ### La Lección Más Importante
 
-Chip Huyen lo dice mejor que yo en "Designing Machine Learning Systems":
+Este proyecto no usa el mejor modelo que probó. GradientBoosting logró un MAPE de 16.98% y RandomForest, el que está registrado, 20.40%.
 
-> "The best ML system is not the one with the highest accuracy. It's the one that's reliable, maintainable, and meets business requirements."
+Esos 3.4 puntos importan, y cambiar de algoritmo es una línea en `config.yaml`. Pero ponlos al lado de la otra cifra: **el preprocesamiento del API cuesta casi 87 puntos.** Ningún algoritmo compensa eso.
 
-Este proyecto no tiene el mejor modelo. Probablemente puedes mejorar MAPE de 8.2% a 7.5% con XGBoost tuneado a mano.
+Por eso, antes de buscar un modelo mejor, comprobaría que el sistema:
 
-**Pero eso no importa.**
-
-Lo que importa es que este sistema:
-
-- Corre confiablemente 24/7
-- Se puede actualizar sin downtime
-- Tiene rollback automático si algo falla
-- Cualquier miembro del equipo puede entender y modificar el código
+- Sirve el mismo modelo que evaluaste, con las mismas features
+- Registra qué versión respondió cada request
+- Puede volver a una versión anterior, aunque sea a mano
+- Lo puede entender y modificar alguien que no lo escribió
 - Loggea suficiente información para debuggear problemas
-- Cuesta <$100/mes en GCP (hasta 1M predictions)
 
-**Ese 0.7% de mejora en MAPE no vale la pena si el sistema es imposible de mantener.**
+**Una mejora de MAPE no vale nada si no llega al API.**
 
 ### Para Quién Es Este Post
 
@@ -1688,11 +1845,11 @@ Si eres:
 - **Data Scientist** tratando de llevar tu primer modelo a producción → Este es tu roadmap
 - **ML Engineer** explicando por qué "no puedes simplemente deployar el notebook" → Manda este post
 - **Engineering Manager** evaluando si tu equipo hace MLOps correctamente → Usa la Sección 13.7 como checklist
-- **Estudiante** queriendo aprender MLOps más allá de tutoriales → Este es código real, no sintético
+- **Estudiante** queriendo aprender MLOps más allá de tutoriales → Este es código real, con sus errores incluidos
 
 ### El Siguiente Paso
 
-Este post tiene 6,500+ líneas porque no quise simplificar. MLOps es complejo. Hay trade-offs en cada decisión.
+Este post es largo porque no quise simplificar. MLOps es complejo. Hay trade-offs en cada decisión.
 
 Pero no dejes que la complejidad te paralice. **Start simple, iterate, improve.**
 
@@ -1712,7 +1869,7 @@ Pero no dejes que la complejidad te paralice. **Start simple, iterate, improve.*
 Lo que separa un proyecto de investigación de un producto en producción es:
 
 - **Orden:** Cada cosa en su lugar (no "funciona en mi máquina")
-- **Testing:** Lo que no se prueba, se rompe (87% coverage no es accidente)
+- **Testing:** Lo que no se prueba, se rompe (y aquí se rompió justo donde no había tests)
 - **Observabilidad:** Si no puedes medirlo, no puedes mejorarlo (W&B + MLflow)
 - **Reproducibilidad:** Hoy y en 6 meses debe dar el mismo resultado (seeds fijos, Docker)
 - **Automatización:** Los humanos son malos en tareas repetitivas (CI/CD)
@@ -1726,11 +1883,7 @@ Y esa diferencia es la que separa modelos en notebooks de modelos en producción
 
 ---
 
-Si implementas aunque sea el 50% de lo que está en este post, tu pipeline estará en el top 10% de proyectos de ML en términos de engineering practices.
-
-Si implementas el 80%, estarás listo para escalar a millones de predictions sin reestructurar todo.
-
-El 100% es overkill para la mayoría de proyectos. Usa el Checklist de Producción (Sección 13.7) para priorizar qué necesitas y cuándo.
+No necesitas implementar todo lo que hay en este post. Si solo te vas a llevar una cosa, que sea el test de paridad de la Sección 13.2. Para lo demás, usa el Checklist de Producción (Sección 13.7) para priorizar qué necesitas y cuándo.
 
 ---
 
@@ -1741,11 +1894,12 @@ El 100% es overkill para la mayoría de proyectos. Usa el Checklist de Producci�
   - **Capítulo 2:** Base de este proyecto (California Housing dataset, feature engineering, model selection)
   - Enfoque en ML, este post agrega la infraestructura de producción
 - Huyen, C. (2022). *Designing Machine Learning Systems*. O'Reilly.
-  - **Capítulo 5:** Feature stores y cuándo no necesitas uno
-  - **Capítulo 6:** Deployment patterns (Cascade, Circuit Breaker)
-  - **Capítulo 7:** Transform Pattern y Training/Serving Skew (Secciones 13.1 y 13.2 de este post)
-  - **Capítulo 8:** Data Distribution Shifts y drift detection (Sección 13.3)
+  - **Capítulo 7:** Deployment de modelos y el peligro de mantener dos pipelines (Sección 13.2 de este post)
+  - **Capítulo 8:** Data Distribution Shifts and Monitoring (Secciones 13.3 y 13.4)
+  - **Capítulo 10:** Infraestructura y herramientas, incluidos los feature stores (Sección 13.6)
   - **Libro completo:** Si solo lees un libro sobre MLOps, que sea este
+- Lakshmanan, V., Robinson, S. y Munn, M. (2020). *Machine Learning Design Patterns*. O'Reilly.
+  - **Capítulo 6:** Patrones de reproducibilidad, incluido Transform (Sección 13.1)
 
 **Herramientas (con enlaces a docs):**
 - [MLflow](https://mlflow.org/): Model registry y experiment tracking
@@ -1759,16 +1913,16 @@ El 100% es overkill para la mayoría de proyectos. Usa el Checklist de Producci�
 
 **Repositorio completo:**
 - [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
-  - `/api`: FastAPI con cascade fallback y Transform Pattern
+  - `/api`: FastAPI con fallback en cascada, y el preprocesamiento que hay que reemplazar
   - `/src`: Pipeline modular (01-07) con MLflow tracking
-  - `/tests`: 87% coverage con fixtures realistas
-  - `/.github/workflows`: CI/CD completo con security scanning
+  - `/tests`: Tests del Step 01 y fixtures compartidas
+  - `/.github/workflows` (en la raíz del repositorio): CI, entrenamiento, promoción y drift
 
 ---
 
 **Autor:** Carlos Daniel Jiménez
 **Email:** danieljimenez88m@gmail.com
-**LinkedIn:** [linkedin.com/in/carlosdanieljimenez](https://linkedin.com/in/carlosdanieljimenez)
+**LinkedIn:** [linkedin.com/in/djimenezm](https://www.linkedin.com/in/djimenezm)
 **Fecha:** Enero 2026
 
 ---
