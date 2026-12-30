@@ -45,5 +45,5 @@ essays:
   mlops-servers-raspberry: { line: edge-ai }
   2026-04-05-ai-architecture-training-inference: { line: edge-ai }
 
-  2026-03-12-statistical-learning-foundations: { line: archive }
+  2026-03-12-statistical-learning-foundations: { line: archive, next: 2026-12-29-what-happens-if-you-intervene }
   tensorflow: { line: archive }

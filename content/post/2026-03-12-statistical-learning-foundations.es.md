@@ -6,13 +6,13 @@ title: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estim
 draft: false
 description: "De qué está hecho el error de un modelo y cómo se arregla: con el BMI no ayuda un modelo más flexible, en Advertising sí, y en Iris faltaba medir los pétalos. Con código en Python y el capítulo 2 de ISLP."
 categories: ["Statistical Learning"]
-tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "islp", "sklearn", "stratified-sampling", "causal-inference"]
+tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "islp", "sklearn", "stratified-sampling"]
 series:
   - Statistical Learning
   - Machine Learning
 readerGuide:
   summary: "Con un modelo fijo, juntar más datos solo reduce una parte del error. Para predecir el avance de la diabetes con el BMI, ninguna curva le ganó a una recta; en Advertising hizo falta un modelo más flexible, y en Iris, medir también los pétalos. El recorrido sigue el capítulo 2 de ISLP, con fórmulas y código."
-  scope: "Un ensayo didáctico con datasets pequeños y conocidos, más una simulación causal inventada. Algunos resultados cambian con la semilla, y los errores de KNN son algo optimistas porque salen de los mismos folds con los que se eligió K."
+  scope: "Un ensayo didáctico con datasets pequeños y conocidos. Algunos resultados cambian con la semilla, y los errores de KNN son algo optimistas porque salen de los mismos folds con los que se eligió K."
 ---
 
 Para predecir cómo avanza la diabetes a partir del índice de masa corporal (BMI), el primer experimento prueba quince modelos, desde una recta hasta un polinomio de grado 15. Gana la recta. Y de su error de prueba, solo el 0,6 % es varianza, la parte que baja cuando se juntan más datos. El otro 99,4 % seguiría casi igual con muchos más pacientes.
@@ -338,7 +338,7 @@ Es el **clasificador de Bayes**, y en promedio nadie se equivoca menos que él. 
 
 $$\text{Tasa de error de Bayes} = 1 - E_{X}\left[\max_j Pr(Y = j \mid X)\right]$$
 
-Eso es lo que queda cuando las clases se solapan en las variables que medimos. Con datos reales no se puede calcular, porque exige conocer esas probabilidades, y cada clasificador se acerca a su manera. La regresión logística supone que la frontera es lineal en los log-odds; QDA, que es cuadrática.
+Eso es lo que queda cuando las clases se solapan en las variables que medimos. Con datos reales no se puede calcular, porque exige conocer esas probabilidades, y cada clasificador se acerca a su manera. La regresión logística supone que los log-odds son lineales en las variables, y por eso su frontera es lineal; QDA supone una cuadrática.
 
 **K vecinos más cercanos** (KNN) ni siquiera ajusta parámetros. Busca los $K$ puntos de entrenamiento más cercanos a $x_0$, el vecindario $\mathcal{N}_0$. Para predecir un número promedia sus respuestas, y para predecir una clase los pone a votar:
 
@@ -572,157 +572,6 @@ Estratificar redujo σ con cuatro de las cinco semillas y la aumentó con la otr
 
 El dato importante es que σ ronda 1 de las dos maneras. Si el modelo A saca 2,10 y el B 2,05 en una sola partición, esos 0,05 no dicen nada. Lo que ayuda es probar los dos en las *mismas* particiones, muchas veces, y mirar las diferencias pareadas. La caída de 3,07 a 0,74 en las curvas de aprendizaje salió de los mismos cinco folds, y es mucho más grande.
 
-## Predecir bien no dice qué pasa si intervienes
-
-Hasta aquí la pregunta fue cuánto se equivoca un modelo. Pero un gerente que mira Advertising quiere saber otra cosa: ¿sirve de algo anunciar en periódicos?
-
-Para eso hace falta un modelo que se pueda leer. A grandes rasgos, la regresión lineal es el más legible y el menos flexible. Después vienen la regresión polinómica, los modelos aditivos generalizados (GAM) y los árboles de decisión; random forest y gradient boosting ganan flexibilidad y se leen peor, y las redes neuronales están en la punta.
-
-Esta es la regresión lineal de las ventas sobre los tres canales:
-
-```python
-import pandas as pd
-import numpy as np
-import statsmodels.api as sm
-import matplotlib.pyplot as plt
-
-# Load Advertising dataset
-# Source: https://www.statlearning.com/resources-python
-url = "https://www.statlearning.com/s/Advertising.csv"
-ads = pd.read_csv(url, index_col=0)
-
-# Design matrix: TV + Radio + Newspaper
-X = ads[["TV", "radio", "newspaper"]]
-y = ads["sales"]
-
-X_const = sm.add_constant(X)
-model = sm.OLS(y, X_const).fit()
-
-print(model.summary())
-```
-
-```
-                            OLS Regression Results                            
-==============================================================================
-Dep. Variable:                  sales   R-squared:                       0.897
-Model:                            OLS   Adj. R-squared:                  0.896
-Method:                 Least Squares   F-statistic:                     570.3
-Date:                Tue, 29 Dec 2026   Prob (F-statistic):           1.58e-96
-Time:                        11:28:52   Log-Likelihood:                -386.18
-No. Observations:                 200   AIC:                             780.4
-Df Residuals:                     196   BIC:                             793.6
-Df Model:                           3                                         
-Covariance Type:            nonrobust                                         
-==============================================================================
-                 coef    std err          t      P>|t|      [0.025      0.975]
-------------------------------------------------------------------------------
-const          2.9389      0.312      9.422      0.000       2.324       3.554
-TV             0.0458      0.001     32.809      0.000       0.043       0.049
-radio          0.1885      0.009     21.893      0.000       0.172       0.206
-newspaper     -0.0010      0.006     -0.177      0.860      -0.013       0.011
-==============================================================================
-Omnibus:                       60.414   Durbin-Watson:                   2.084
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):              151.241
-Skew:                          -1.327   Prob(JB):                     1.44e-33
-Kurtosis:                       6.332   Cond. No.                         454.
-==============================================================================
-
-Notes:
-[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
-```
-
-Por sí solo, el gasto en periódicos se correlaciona con las ventas (0,228) y tiene una pendiente de 0,055, unas 55 unidades vendidas más por cada mil dólares adicionales. Con los otros canales en el modelo, su coeficiente es −0,001, cerca de una unidad menos, y el intervalo de confianza del 95 % va de −0,013 a 0,011, de modo que los datos no alcanzan ni para decir el signo. Lo que ocurre es que los presupuestos de radio y periódicos están correlacionados (0,354), y los periódicos se estaban llevando un mérito que era de la radio.
-
-Este modelo explica el 89,7 % de la varianza de las ventas, y es fácil tomar el 10,3 % restante por ruido del mercado. Las curvas de aprendizaje ya mostraron que no todo lo era, porque el polinomio, con las mismas variables, falla mucho menos. Un $R^2$ alto no dice qué hay en lo que falta, ni si los coeficientes son efectos.
-
-Sería razonable que el gerente moviera ese dinero a la TV o a la radio, pero seguiría siendo una apuesta, porque el coeficiente solo describe una asociación. Judea Pearl ordena las preguntas en tres niveles:
-
-| Nivel | Consulta | Ejemplo |
-|-------|-------|---------|
-| *Ver* (observacional) | $P(Y \mid X=x)$ | ¿Los pacientes que toman aspirina tienen menos dolores de cabeza? |
-| *Hacer* (intervencional) | $P(Y \mid do(X=x))$ | ¿Dar aspirina *causaría* menos dolores de cabeza? |
-| *Imaginar* (contrafactual) | $P(Y_x \mid X=x')$ | ¿Se habría recuperado *este paciente* si le hubiéramos dado aspirina? |
-
-Un modelo entrenado con datos observacionales contesta la primera, y con ella se puede predecir muy bien. Piensa en las patrullas: como se envían más a las zonas con más crimen, un modelo aprenderá que la presencia policial predice el crimen. Como predictor funciona. El error sería usarlo para decidir que hay que retirar las patrullas.
-
-La pregunta del gerente es de las otras dos: cuánto habrían vendido esos mismos mercados con otro presupuesto. Rubin propuso una manera de escribirlo. $Y_i(1)$ es lo que vendería el mercado $i$ con un gasto alto en periódicos, $Y_i(0)$ lo que vendería con uno bajo, y según el tratamiento $T_i$ que le tocó vemos uno de los dos:
-
-$$Y_i = T_i \cdot Y_i(1) + (1 - T_i) \cdot Y_i(0)$$
-
-Nunca vemos ambos, así que el efecto en un mercado concreto no se puede calcular. Sí se pueden definir promedios, en toda la población o solo entre los tratados:
-
-$$\text{ATE} = E[Y(1) - Y(0)] \quad \text{(efecto promedio del tratamiento)}$$
-$$\text{ATT} = E[Y(1) - Y(0) \mid T = 1] \quad \text{(efecto promedio del tratamiento en los tratados)}$$
-
-Comparar sin más los mercados que gastan mucho con los que gastan poco mezcla ese efecto con otra cosa:
-
-$$\underbrace{E[Y \mid T=1] - E[Y \mid T=0]}_{\text{Asociación ingenua}} = \underbrace{ATT}_{\text{Efecto causal}} + \underbrace{E[Y(0) \mid T=1] - E[Y(0) \mid T=0]}_{\text{Sesgo de selección}}$$
-
-El segundo término es el **sesgo de selección**, lo distintas que habrían sido las ventas de los dos grupos aunque ambos hubieran gastado poco en periódicos. Si los mercados más grandes anuncian más y además venden más por otras razones, es positivo y la comparación exagera el efecto. Para que desaparezca basta con que el tratamiento sea independiente de los resultados potenciales, $T \perp (Y(0), Y(1))$, y entonces la comparación es igual al ATT. En Advertising es casi seguro que esa independencia no se cumple.
-
-Con datos observacionales se suele recurrir a otro supuesto, la **independencia condicional** (CIA). Entre unidades con las mismas covariables $X$, el tratamiento ya no depende de los resultados potenciales.
-
-$$Y(0), Y(1) \perp T \mid X$$
-
-Si se cumple, y hay unidades tratadas y sin tratar para cada $X$, comparar dentro de cada grupo sí mide un efecto:
-
-$$E[Y \mid X, T=1] - E[Y \mid X, T=0] = \text{ATE}(X)$$
-
-En una regresión, ese supuesto permite leer el coeficiente $\alpha$ como un efecto causal, siempre que la forma lineal también sea correcta:
-
-$$Y = \alpha T + X\beta + \varepsilon$$
-
-El supuesto se sostiene si $X$ bloquea todos los caminos de puerta trasera (*backdoor paths*) de $T$ a $Y$ y no incluye nada que sea consecuencia del tratamiento. Una variable puede predecir $Y$ muy bien y ser un mal control: si es un paso intermedio entre el tratamiento y el resultado (un mediador), ajustar por ella esconde parte del efecto, y si los dos influyen en ella (un colisionador), ajustar por ella crea una asociación que no existía. Ninguna salida de `statsmodels` te dirá si la TV y la radio cumplen esas condiciones. Eso lo tiene que defender alguien que conozca el negocio.
-
-Una vez que alguien lo defiende, el machine learning vuelve a ser útil. El teorema de Frisch-Waugh-Lovell dice que el mismo $\alpha$ sale si primero, por mínimos cuadrados, les quitas a $Y$ y a $T$ lo que explica $X$, y después haces la regresión de lo que queda de $Y$ sobre lo que queda de $T$. Es álgebra, y no vuelve causal a un coeficiente que no lo era. El **Double Lasso** de Belloni, Chernozhukov y Hansen (2014), en su versión de *partialling-out*, da esos dos primeros pasos con LASSO, y funciona incluso con más controles que observaciones, siempre que los que importan estén entre los candidatos y sean relativamente pocos.
-
-La estimación **doblemente robusta** combina un modelo del resultado, $\mu_t(X) = E[Y \mid X, T=t]$, con uno de la probabilidad de recibir el tratamiento, $p(X) = P(T=1 \mid X)$:
-
-$$\widehat{\text{ATE}}_{DR} = \frac{1}{n}\sum_i \left[ \frac{T_i(Y_i - \hat{\mu}_1(X_i))}{\hat{p}(X_i)} + \hat{\mu}_1(X_i) \right] - \frac{1}{n}\sum_i \left[ \frac{(1-T_i)(Y_i - \hat{\mu}_0(X_i))}{1-\hat{p}(X_i)} + \hat{\mu}_0(X_i) \right]$$
-
-Bajo la misma CIA, basta con que uno de los dos modelos esté bien especificado para que el estimador sea consistente. Esta simulación lo pone en práctica con un efecto real de 2 y una variable que influye a la vez en el tratamiento y en el resultado:
-
-```python
-import numpy as np
-from sklearn.linear_model import LogisticRegression, LinearRegression
-
-np.random.seed(42)
-n = 500
-
-# Confounder
-X = np.random.normal(0, 1, (n, 1))
-# Treatment (correlated with X — selection bias)
-T = (X[:, 0] + np.random.normal(0, 1, n) > 0).astype(int)
-# Outcome (true treatment effect = 2.0)
-Y = 2.0 * T + 1.5 * X[:, 0] + np.random.normal(0, 1, n)
-
-# Naive difference-in-means (biased)
-naive_ate = Y[T == 1].mean() - Y[T == 0].mean()
-
-# Propensity model
-ps_model = LogisticRegression().fit(X, T)
-ps = ps_model.predict_proba(X)[:, 1]
-
-# Outcome models
-mu1 = LinearRegression().fit(X[T == 1], Y[T == 1]).predict(X)
-mu0 = LinearRegression().fit(X[T == 0], Y[T == 0]).predict(X)
-
-# Doubly Robust ATE
-dr_ate = np.mean(T * (Y - mu1) / ps + mu1) - np.mean((1 - T) * (Y - mu0) / (1 - ps) + mu0)
-
-print(f"True ATE:         2.00")
-print(f"Naive estimate:   {naive_ate:.3f}  ← biased by selection")
-print(f"Doubly Robust:    {dr_ate:.3f}  ← near-unbiased")
-```
-
-```
-True ATE:         2.00
-Naive estimate:   3.604  ← biased by selection
-Doubly Robust:    1.979  ← near-unbiased
-```
-
-Comparar medias da 3,604, casi el doble del efecto real, porque las unidades con $X$ alto reciben el tratamiento más a menudo y también tienen un resultado mayor. La estimación doblemente robusta da 1,979, y llega ahí con uno de sus dos modelos un poco equivocado. El resultado sí sigue una recta en $X$, como suponen las regresiones, pero la probabilidad real de recibir el tratamiento sigue una curva normal y el código ajusta una logística. Es una sola corrida, así que ilustra la propiedad y no la demuestra. Además, conocemos la variable de confusión y la medimos, y con datos reales eso es precisamente lo que no puedes dar por hecho.
-
 ## Todo modelo es una apuesta que los datos no hacen por ti
 
 La regresión lineal apuesta por una forma. KNN apuesta por los vecinos, ridge por unos coeficientes pequeños y LASSO por que muchos sean cero. En todos los casos dices de antemano cómo crees que es $f$; la estadística bayesiana lo escribe como un *prior* y los métodos frecuentistas lo dejan implícito.
@@ -745,7 +594,7 @@ Imagina que administras un hospital y te ofrecen un modelo que predice qué paci
 
 Primero pide las curvas de aprendizaje. Si el error de prueba está muy por encima del de entrenamiento y sigue bajando, como el del polinomio con pocos mercados, los datos nuevos pueden servir. Si los dos ya se juntaron, prueba un modelo más flexible en las mismas particiones; si el error baja, como en Advertising, una parte era sesgo. Si no baja, como con el BMI, busca una variable que falte, como los pétalos. Puede que nada funcione y estés en el piso, pero el error de prueba no te lo va a confirmar.
 
-De paso, pide el error de los pacientes que están en los bordes. Y si lo que quieres saber es qué pasaría al cambiar un tratamiento, ninguna de estas pruebas alcanza: necesitas un experimento, o unos supuestos que alguien del hospital esté dispuesto a defender.
+De paso, pide el error de los pacientes que están en los bordes. Y si lo que quieres saber es qué pasaría al cambiar un tratamiento, ninguna de estas pruebas alcanza: [necesitas un experimento, o unos supuestos](/es/post/2026-12-29-what-happens-if-you-intervene/) que alguien del hospital esté dispuesto a defender.
 
 Todo esto cuesta. Hay que entrenar muchas veces lo mismo, ajustar un modelo que quizá descartes y, a veces, salir a medir algo que nadie había medido, que puede ser más caro que juntar más filas de lo mismo.
 
@@ -757,9 +606,4 @@ Si quieres seguir, el propio ISLP es el camino natural: regresión lineal en pro
 - Valiant, L. G. (1984). A theory of the learnable. *Communications of the ACM*, 27(11), 1134–1142.
 - Geman, S., Bienenstock, E., & Doursat, R. (1992). Neural networks and the bias/variance dilemma. *Neural Computation*, 4(1), 1–58.
 - Hume, D. (1748). *An Enquiry Concerning Human Understanding*. Oxford University Press.
-- Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies. *Journal of Educational Psychology*, 66(5), 688–701.
-- Pearl, J. (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
-- Pearl, J., Glymour, M., & Jewell, N. P. (2016). *Causal Inference in Statistics: A Primer*. Wiley.
-- Belloni, A., Chernozhukov, V., & Hansen, C. (2014). High-dimensional methods and inference on structural and treatment effects. *Journal of Economic Perspectives*, 28(2), 29–50.
-- Riascos, Á. J. (2026). *Econometría y Aprendizaje Estadístico: Identificación Causal y Métodos de Alta Dimensión*. Notas de clase.
 - Belkin, M., Hsu, D., Ma, S., & Mandal, S. (2019). Reconciling modern machine-learning practice and the classical bias–variance trade-off. *PNAS*, 116(32), 15849–15854.

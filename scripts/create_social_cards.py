@@ -30,6 +30,7 @@ def main():
         "memory-is-not-context": ("AGENT MEMORY · EVALUATION", ["Memory is not", "context."], "Follow the evidence. Account for the whole trajectory."),
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
+        "what-happens-if-you-intervene": ("STATISTICS · CAUSAL INFERENCE", ["Predicting well doesn't", "say what to change."], "200 markets, two regressions, and the question neither one answers."),
         "aquamosh": ("MUSIC · MULTILINGUAL RETRIEVAL", ["When lyrics", "change language."], "An exploratory embedding study of Aquamosh."),
         "mana-tell-ask": ("MUSIC · LYRICS · EMBEDDINGS", ["In Maná's songs,", "the past recedes."], "94 songs, verb by verb, and what embeddings miss."),
         "qotsa-loop-to-arc": ("MUSIC · LYRICS · EMBEDDINGS", ["When the refrain", "drops out."], "25 years of Queens of the Stone Age, in 88 lyrics."),
