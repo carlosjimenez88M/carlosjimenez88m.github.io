@@ -48,5 +48,3 @@ Un umbral de similitud tampoco reemplaza ese juicio. En el estudio sobre motivos
 ## Empieza por la segunda, que es la más barata
 
 Comparar las citas solo pide guardar lo que entró en cada prompt, y el resto lo hace el código. Las otras tres necesitan a alguien que conozca los documentos: tiene que decidir qué pasajes son indispensables, escribir los pares y juzgar si una afirmación se sostiene. Las tasas de fallo de estos estudios no te dicen con qué frecuencia pasa esto en tu sistema. Sí te dicen dónde mirar.
-
-Si tu sistema cita pasajes que no puedes rastrear, este es el tipo de comprobación que hago en un [diagnóstico de fiabilidad de IA](/es/work-with-me/).

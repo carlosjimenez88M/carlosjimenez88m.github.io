@@ -100,4 +100,4 @@ The firmest catalog result is also the simplest: the share of repeated lines in 
 
 ## Use the same discipline on your application
 
-A musical example can suggest a failure mode. It cannot establish how often that failure occurs in your system. A [memory and evidence diagnostic](/work-with-me/) starts from your workflow, cases, and the decision your team needs to make.
+A musical example can suggest a failure mode. It cannot establish how often that failure occurs in your system.

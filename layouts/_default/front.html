@@ -38,12 +38,21 @@
   </section>
 
   <section class="home-block home-split" aria-labelledby="talks">
-    <div>
-      <h2 id="talks"><a href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a></h2>
-      <p class="block-note">{{ $t.talksText }}</p>
-      <a class="link-quiet" href="{{ "speaking/" | relLangURL }}">{{ $t.talksLink }}</a>
+    <h2 id="talks"><a href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a></h2>
+    <div class="home-talks">
+      <div>
+        <h3>{{ $t.topicsTitle }}</h3>
+        <ul class="topic-list">
+          {{- range $t.topics }}
+          <li><a href="{{ "speaking/" | relLangURL }}#{{ .anchor }}">{{ .title }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ $t.givenTitle }}</h3>
+        {{ partial "talks.html" dict }}
+      </div>
     </div>
-    {{ partial "talks.html" dict }}
   </section>
 
   <section class="home-block home-split" aria-labelledby="latest">

@@ -1,7 +1,7 @@
 ---
 title: "Sobre mí"
 layout: "page"
-description: "Estudio dónde pierde el hilo la IA, y cómo construir sistemas que no lo pierdan."
+description: "Estudio dónde pierde el hilo la IA, con canciones y con mi propio código."
 hideMeta: true
 ShowToc: false
 ---
@@ -48,7 +48,7 @@ Vivo entre Suecia y El Salvador, y también he vivido en Colombia, Estados Unido
 
 ## Hablemos
 
-Si tu equipo tiene una aplicación de RAG o un agente y no sabe en qué respuestas confiar, [así puedo ayudar](/es/work-with-me/). Para invitarme a una charla, [estos son mis temas](/es/speaking/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
+Para invitarme a una charla, [estos son mis temas](/es/speaking/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
 
 ## Bio corta
 

@@ -4,18 +4,18 @@ description: "Carlos Daniel Jiménez, ingeniero de IA, pone a prueba la IA con c
 featured: 2026-12-22-four-tests-before-trusting-a-retriever
 home:
   title: "Pongo a prueba la IA con canciones y con mi propio código, para ver dónde pierde el hilo."
-  who: "Soy Carlos Daniel Jiménez, ingeniero de IA en el Gobierno de El Salvador. Antes lideré en Globant la unidad de diseño e ingeniería de software con IA. [Más sobre mí](/es/about/)"
+  who: "Soy Carlos Daniel Jiménez, ingeniero de software de IA en el Gobierno de El Salvador. Antes lideré en Globant la unidad de diseño e ingeniería de software con IA. [Más sobre mí](/es/about/)"
   start: "Empieza por cuatro pruebas"
   resultsTitle: "Tres resultados"
   results:
     - value: "8 de 16"
       origin: "Experimento con letras de canciones"
-      text: "respuestas citaron un pasaje cuyo texto el modelo nunca recibió. Todos los ID eran reales, así que comprobar que el ID existe no lo habría detectado."
+      text: "respuestas citaron un pasaje cuyo texto el modelo nunca recibió. La pregunta le daba el ID y el ID era real, así que comprobar que existe no lo habría detectado."
       link: "Cuando vuelve el motivo"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
     - value: "20,40 % → 107,01 %"
       origin: "Proyecto propio, con precios de vivienda"
-      text: "fue el error medio de un mismo modelo antes y después de una API que preparaba los datos de otra forma que el entrenamiento. La API seguía respondiendo sin errores."
+      text: "es el error medio de un mismo modelo con los datos preparados como en el entrenamiento, y como los prepara su API. La API responde sin errores en los dos casos."
       link: "MLOps, parte 3"
       essay: anatomia-pipeline-mlops-parte-3
     - value: "35 % → 17 %"
@@ -23,8 +23,12 @@ home:
       text: "de las líneas de una letra típica de Queens of the Stone Age repite otra, del primer disco al último. Para verlo bastó con contar; los embeddings añadieron poco."
       link: "Cuando el estribillo desaparece"
       essay: 2026-11-03-qotsa-from-loop-to-arc
-  talksText: "Charlas que he dado y cuyas diapositivas o código están abiertos."
-  talksLink: "Charlas y temas"
+  topicsTitle: "Puedo hablar de"
+  topics:
+    - { title: "Cuatro pruebas antes de confiar en un retriever", anchor: "cuatro-pruebas-antes-de-confiar-en-un-retriever" }
+    - { title: "El mismo modelo, cinco veces el error", anchor: "el-mismo-modelo-cinco-veces-el-error" }
+    - { title: "Léelo al revés", anchor: "léelo-al-revés" }
+  givenTitle: "Charlas que he dado, con material abierto"
   latestTitle: "Últimos ensayos"
   latestText: "Todos los ensayos están en español y en inglés."
   contactTitle: "Escríbeme"

@@ -30,8 +30,6 @@ Read the [methods and corrections notes](/research-notes/) alongside the results
 
 For a team operating an AI application, start with [Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/). It connects observed failures, versioned prompts, evaluation, and release decisions using a synthetic support-documentation example.
 
-If your team needs to investigate retrieval, memory, or unsupported answers, read about the [AI reliability and evaluation diagnostic](/work-with-me/), with options for architecture review, optimization, and ongoing technical guidance.
-
 ## Explore the wider archive
 
 - [Music & Text](/narrative-arcs/) — narrative, multilingual lyrics, and computational interpretation.

@@ -28,8 +28,6 @@ Lee las [notas de métodos y correcciones](/es/research-notes/) junto con los re
 
 Si tu equipo opera una aplicación de IA, empieza por [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas que detectan fallas de recuperación que un puntaje promedio de relevancia esconde.
 
-Si necesitas investigar la recuperación, la memoria o las respuestas sin respaldo de tu sistema, conoce el [diagnóstico de fiabilidad y evaluación de IA](/es/work-with-me/).
-
 ## Recorre el archivo
 
 - [Música y texto](/es/narrative-arcs/): narrativa, letras multilingües e interpretación computacional.

@@ -48,5 +48,3 @@ A similarity threshold can't stand in for that judgment, either. In the motif st
 ## Start with the second one, which is the cheapest
 
 Checking citations only takes a log of what went into each prompt, and code does the rest. The other three need someone who knows the documents, to decide which passages are indispensable, write the pairs, and judge whether a claim holds up. The failure rates in these studies can't tell you how often this happens in your system. They do tell you where to look.
-
-If your system cites passages you can't trace, this is the kind of check I run in an [AI reliability diagnostic](/work-with-me/).

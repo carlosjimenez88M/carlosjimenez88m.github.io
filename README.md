@@ -1,7 +1,7 @@
 # Carlos Daniel Jiménez
 
 Personal site and blog of Carlos Daniel Jiménez, AI engineer. Essays, talks, and
-data on where AI loses the thread, tested on songs and on his own code. Until
+data on where AI loses the thread, tested with songs and with his own code. Until
 December 2026 it was called The Probability Engine.
 
 **Live:** https://carlosdanieljimenez.com/

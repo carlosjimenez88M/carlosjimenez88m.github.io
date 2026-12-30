@@ -23,4 +23,4 @@ Escribo sobre la ingeniería necesaria para que esos sistemas sean observables, 
 
 Para hardware limitado y flujos autónomos, visita [Edge AI y Raspberry Pi](/es/edge-ai/). La otra mitad del blog es [música y texto](/es/narrative-arcs/): cómo desarrollan ideas las canciones y los álbumes, y qué pueden decir los métodos computacionales sobre esa estructura.
 
-El código, las salidas guardadas y las notas de alcance están en [Experimentos y materiales](/es/experiments/). Si tu equipo necesita investigar la recuperación, la memoria o la evaluación de su propio flujo, conoce el [diagnóstico de memoria y evidencia](/es/work-with-me/).
+El código, las salidas guardadas y las notas de alcance están en [Experimentos y materiales](/es/experiments/).

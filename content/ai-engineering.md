@@ -23,4 +23,4 @@ I write about the engineering needed to make those systems observable, testable,
 
 For constrained hardware and autonomous workflows, see [Edge AI & Raspberry Pi](/edge-ai/). The other half of the blog is [music and text](/narrative-arcs/): how songs and albums develop ideas, and what computational methods can tell us about that structure.
 
-For code, recorded outputs, and scope notes, visit [Experiments & materials](/experiments/). If your team needs to investigate its own retrieval, memory, or evaluation workflow, read about the [memory and evidence diagnostic](/work-with-me/).
+For code, recorded outputs, and scope notes, visit [Experiments & materials](/experiments/).

@@ -1,7 +1,7 @@
 ---
 title: "About"
 layout: "page"
-description: "I study where AI loses the thread, and how to build systems that keep it."
+description: "I study where AI loses the thread, with songs and with my own code."
 hideMeta: true
 ShowToc: false
 ---
@@ -48,7 +48,7 @@ I live between Sweden and El Salvador, and I've also lived in Colombia, the Unit
 
 ## Let's talk
 
-If your team has a RAG application or an agent and doesn't know which answers to trust, [here's how I can help](/work-with-me/). To invite me to a talk, [these are my topics](/speaking/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
+To invite me to a talk, [these are my topics](/speaking/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
 
 ## Short bio
 

@@ -100,4 +100,4 @@ El resultado más firme del catálogo es también el más simple: la proporción
 
 ## Aplica la misma disciplina a tu aplicación
 
-Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema. Un [diagnóstico de memoria y evidencia](/es/work-with-me/) parte de tu flujo de trabajo, tus casos y la decisión que tu equipo necesita tomar.
+Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema.
