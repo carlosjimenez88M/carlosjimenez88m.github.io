@@ -26,7 +26,7 @@ def font(size, serif=False):
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     cards = {
-        "probability-engine": ("MUSIC · MEANING · AI", ["Music, meaning,", "and reliable AI."], "Research and engineering by Carlos Daniel Jiménez"),
+        "carlos-daniel-jimenez": ("AI ENGINEERING · MUSIC · TALKS", ["I test AI on songs", "and on my own code."], "To find where it loses the thread."),
         "memory-is-not-context": ("AGENT MEMORY · EVALUATION", ["Memory is not", "context."], "Follow the evidence. Account for the whole trajectory."),
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
@@ -38,7 +38,7 @@ def main():
         image = Image.new("RGB", (1200, 630), "#f6f4ee")
         draw = ImageDraw.Draw(image)
         draw.rectangle((0, 0, 12, 630), fill="#2465a4")
-        draw.text((66, 47), "THE PROBABILITY ENGINE", fill="#242424", font=font(24))
+        draw.text((66, 47), "CARLOS DANIEL JIMÉNEZ", fill="#242424", font=font(24))
         draw.line((66, 99, 1134, 99), fill="#cdd0cc", width=2)
         draw.text((66, 145), label, fill="#2465a4", font=font(22))
         for i, line in enumerate(lines):

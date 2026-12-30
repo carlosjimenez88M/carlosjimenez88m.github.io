@@ -8,7 +8,7 @@ hubDescription: "Evaluación, recuperación, memoria de agentes, prompts y MLOps
 
 Un modelo es solo un componente de una aplicación de IA. El trabajo que lo rodea incluye el contexto, las interfaces, las herramientas, la evaluación, la infraestructura y las decisiones que determinan cómo se comporta cuando algo falla.
 
-Es una de las tres líneas de este blog. Escribo sobre la ingeniería necesaria para que esos sistemas sean observables, comprobables y útiles bajo restricciones reales.
+Escribo sobre la ingeniería necesaria para que esos sistemas sean observables, comprobables y útiles bajo restricciones reales.
 
 ## Por dónde empezar
 
@@ -21,6 +21,6 @@ Es una de las tres líneas de este blog. Escribo sobre la ingeniería necesaria 
 - [Cómo elegir hardware para inferencia de IA](/es/post/2026-04-05-ai-architecture-training-inference/): el hardware y las restricciones operativas de la inferencia.
 - [Aprendizaje estadístico: fundamentos](/es/post/2026-03-12-statistical-learning-foundations/): estimación, sesgo y varianza detrás del trabajo de evaluación.
 
-Para hardware limitado y flujos autónomos, visita [Edge AI y Raspberry Pi](/es/edge-ai/). La primera línea del blog es la de [arcos argumentales y embeddings](/es/narrative-arcs/).
+Para hardware limitado y flujos autónomos, visita [Edge AI y Raspberry Pi](/es/edge-ai/). La otra mitad del blog es [música y texto](/es/narrative-arcs/): cómo desarrollan ideas las canciones y los álbumes, y qué pueden decir los métodos computacionales sobre esa estructura.
 
 El código, las salidas guardadas y las notas de alcance están en [Experimentos y materiales](/es/experiments/). Si tu equipo necesita investigar la recuperación, la memoria o la evaluación de su propio flujo, conoce el [diagnóstico de memoria y evidencia](/es/work-with-me/).

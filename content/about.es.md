@@ -36,7 +36,7 @@ En este blog mido qué captan de verdad los modelos de lenguaje, con canciones, 
 - **El orden se pierde con facilidad.** En los 70 pares de frases que confirmó un auditor automático, tres de los cuatro encoders locales que probé perdieron entre 25 y 49 puntos de exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta. [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
 - **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/).
 
-Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/).
+Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/). Hasta diciembre de 2026 este blog se llamó The Probability Engine.
 
 ## Café, vinilos e historias
 
@@ -48,10 +48,10 @@ Vivo entre Suecia y El Salvador, y también he vivido en Colombia, Estados Unido
 
 ## Hablemos
 
-Si tu equipo tiene una aplicación de RAG o un agente y no sabe en qué respuestas confiar, [así puedo ayudar](/es/work-with-me/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
+Si tu equipo tiene una aplicación de RAG o un agente y no sabe en qué respuestas confiar, [así puedo ayudar](/es/work-with-me/). Para invitarme a una charla, [estos son mis temas](/es/speaking/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
 
 ## Bio corta
 
 Para presentarme en una charla o firmar un artículo:
 
-> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe The Probability Engine, un blog sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.
+> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe en carlosdanieljimenez.com sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.

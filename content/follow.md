@@ -1,5 +1,5 @@
 ---
-title: "Follow The Probability Engine"
+title: "Follow this blog"
 description: "Receive new essays on music, meaning, agent memory, and AI evaluation. One email per essay, maximum."
 layout: "page"
 hideMeta: true

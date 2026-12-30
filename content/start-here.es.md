@@ -1,7 +1,7 @@
 ---
 title: "Empieza aquí"
 layout: "page"
-description: "Tres formas de entrar a The Probability Engine: entender una pregunta, revisar un experimento o aplicar el método a tu sistema de IA."
+description: "Tres formas de entrar a este blog: entender una pregunta, revisar un experimento o aplicar el método a tu sistema de IA."
 hideMeta: true
 ShowToc: false
 ---
@@ -32,7 +32,7 @@ Si necesitas investigar la recuperación, la memoria o las respuestas sin respal
 
 ## Recorre el archivo
 
-- [Arcos argumentales y embeddings](/es/narrative-arcs/): narrativa, letras multilingües e interpretación computacional.
+- [Música y texto](/es/narrative-arcs/): narrativa, letras multilingües e interpretación computacional.
 - [Ingeniería de software de IA](/es/ai-engineering/): evaluación, prompts, infraestructura y sistemas en producción.
 - [Edge AI y Raspberry Pi](/es/edge-ai/): inferencia y restricciones en dispositivos pequeños.
 - [Todos los escritos](/es/post/): el archivo completo.

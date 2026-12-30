@@ -7,7 +7,7 @@
 {{- end }}
 {{- end }}
 {{- if .Param "ShowReadingTime" }}
-<span>{{ i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime) }}</span>
+<span>{{ partial "reading_time.html" . }} min</span>
 {{- end }}
 {{- if eq .Type "post" }}
 {{- if .IsTranslated }}

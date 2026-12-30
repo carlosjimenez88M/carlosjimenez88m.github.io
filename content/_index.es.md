@@ -1,21 +1,34 @@
 ---
 layout: front
-description: "Carlos Daniel Jiménez estudia cómo las canciones y las historias construyen arcos argumentales y qué pierden los embeddings, y escribe sobre ingeniería de software de IA y Edge AI."
-featured: 2026-11-03-qotsa-from-loop-to-arc
-# Se usa mientras el ensayo destacado no tenga versión en español.
-featuredFallback:
-  essay: 2026-10-11-fear-songs-embeddings
-  image: /research/fear-lyrics/story/fear-locus-periods.svg
-  alt: "Barras por período: dónde está la amenaza y cómo responde la voz en las canciones con miedo."
+description: "Carlos Daniel Jiménez, ingeniero de IA, pone a prueba la IA con canciones y con su propio código, para ver dónde pierde el hilo. Ensayos, charlas y datos."
+featured: 2026-12-22-four-tests-before-trusting-a-retriever
 home:
-  eyebrow: "Carlos Daniel Jiménez · investigación e ingeniería"
-  title: "Cómo construyen *arcos argumentales* las canciones y las historias, y qué pierden los embeddings."
-  lead: "Estudio cómo desarrollan significado las letras, los álbumes y las novelas, con embeddings, lectura atenta y experimentos estadísticos."
-  sub: "Las mismas preguntas (qué conserva un vector, qué no encuentra un retriever, qué funciona con restricciones reales) guían lo que escribo sobre [ingeniería de software de IA](/es/ai-engineering/) y [Edge AI con Raspberry Pi](/es/edge-ai/)."
-  read: "Leer el ensayo destacado"
-  start: "Empieza aquí"
-  experiments: "Revisar los experimentos"
-  workTitle: "Tu sistema da respuestas. ¿En cuáles puedes confiar?"
-  workText: "También trabajo con equipos de ingeniería. Un diagnóstico acotado examina un flujo de RAG o de agentes, normalmente con 20 a 30 casos durante dos semanas."
+  title: "Pongo a prueba la IA con canciones y con mi propio código, para ver dónde pierde el hilo."
+  who: "Soy Carlos Daniel Jiménez, ingeniero de IA en el Gobierno de El Salvador. Antes lideré en Globant la unidad de diseño e ingeniería de software con IA. [Más sobre mí](/es/about/)"
+  start: "Empieza por cuatro pruebas"
+  resultsTitle: "Tres resultados"
+  results:
+    - value: "8 de 16"
+      origin: "Experimento con letras de canciones"
+      text: "respuestas citaron un pasaje cuyo texto el modelo nunca recibió. Todos los ID eran reales, así que comprobar que el ID existe no lo habría detectado."
+      link: "Cuando vuelve el motivo"
+      essay: 2026-10-16-when-a-motif-returns-embeddings-rag
+    - value: "20,40 % → 107,01 %"
+      origin: "Proyecto propio, con precios de vivienda"
+      text: "fue el error medio de un mismo modelo antes y después de una API que preparaba los datos de otra forma que el entrenamiento. La API seguía respondiendo sin errores."
+      link: "MLOps, parte 3"
+      essay: anatomia-pipeline-mlops-parte-3
+    - value: "35 % → 17 %"
+      origin: "Estudio de 88 letras"
+      text: "de las líneas de una letra típica de Queens of the Stone Age repite otra, del primer disco al último. Para verlo bastó con contar; los embeddings añadieron poco."
+      link: "Cuando el estribillo desaparece"
+      essay: 2026-11-03-qotsa-from-loop-to-arc
+  talksText: "Charlas que he dado y cuyas diapositivas o código están abiertos."
+  talksLink: "Charlas y temas"
+  latestTitle: "Últimos ensayos"
+  latestText: "Todos los ensayos están en español y en inglés."
+  contactTitle: "Escríbeme"
+  contactText: "Para invitarme a una charla, comentar un ensayo o contarme un proyecto."
+  email: "Enviar un correo"
   work: "Trabaja conmigo"
 ---

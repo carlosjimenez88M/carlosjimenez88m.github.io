@@ -1,0 +1,31 @@
+# Talks from github.com/carlosjimenez88M/talks whose link opens their slides or
+# code. Every link was opened on 2026-12-29. Two entries of that list have no
+# link, one repository returns 404, and one Notion page is private.
+- year: 2024
+  title: { en: "Artificial Intelligence: Prompt Design", es: "Inteligencia artificial: diseño de prompts" }
+  about:
+    en: "What ChatGPT is, and how an instruction, its context, and its input make a prompt."
+    es: "Qué es ChatGPT y cómo la instrucción, el contexto y los datos de entrada forman un prompt."
+  material: { en: "Slides, in Spanish (PDF)", es: "Diapositivas (PDF)" }
+  url: https://github.com/carlosjimenez88M/talks/blob/master/tata/Slides.pdf
+- year: 2024
+  title: { en: "Weights & Biases in an MLflow Pipeline", es: "Weights & Biases en un pipeline de MLflow" }
+  about:
+    en: "Tracking models with Weights & Biases while MLflow runs the pipeline, one script per step."
+    es: "Seguir los modelos con Weights & Biases mientras MLflow ejecuta el pipeline, un script por paso."
+  material: { en: "Slides and code", es: "Diapositivas y código" }
+  url: https://github.com/carlosjimenez88M/talks/tree/master/MLops-wandb
+- year: 2022
+  title: { en: "TidyTuesday: R for Data Science", es: "TidyTuesday: R para ciencia de datos" }
+  about:
+    en: "Weekly datasets worked through in R, from exploration to models."
+    es: "Conjuntos de datos semanales resueltos en R, desde la exploración hasta los modelos."
+  material: { en: "Code", es: "Código" }
+  url: https://github.com/carlosjimenez88M/Tidy-tuesday
+- year: 2020
+  title: { en: "An Application of Empirical Bayes", es: "Una aplicación de Bayes empírico" }
+  about:
+    en: "Updating an estimate as data arrives, and measuring its uncertainty."
+    es: "Cómo actualizar una estimación cuando llegan datos y medir su incertidumbre."
+  material: { en: "Slides and code", es: "Diapositivas y código" }
+  url: https://github.com/carlosjimenez88M/Bayes_presentation

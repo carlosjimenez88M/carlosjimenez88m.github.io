@@ -1,15 +1,13 @@
-{{- /* Colored label for a line. Context: line id, optional "link" and "short" (number only). */ -}}
+{{- /* Colored label for a line. Context: line id, optional "link". */ -}}
 {{- $info := index hugo.Data.lines.lines .line }}
 {{- if eq .line "archive" }}
 <span class="line-tag" data-line="archive"><span class="dot"></span>{{ i18n "line_archive" }}</span>
 {{- else }}
 {{- with site.GetPage $info.hub }}
-{{- if $.short }}
-<span class="line-tag" data-line="{{ $.line }}"><span class="dot"></span>{{ i18n "line_word" }} {{ $info.number }}</span>
-{{- else if $.link }}
-<a class="line-tag" data-line="{{ $.line }}" href="{{ .RelPermalink }}"><span class="dot"></span>{{ $info.number }} · {{ .Title }}</a>
+{{- if $.link }}
+<a class="line-tag" data-line="{{ $.line }}" href="{{ .RelPermalink }}"><span class="dot"></span>{{ .Title }}</a>
 {{- else }}
-<span class="line-tag" data-line="{{ $.line }}"><span class="dot"></span>{{ $info.number }} · {{ .Title }}</span>
+<span class="line-tag" data-line="{{ $.line }}"><span class="dot"></span>{{ .Title }}</span>
 {{- end }}
 {{- end }}
 {{- end -}}

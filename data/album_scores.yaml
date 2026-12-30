@@ -1,0 +1,4 @@
+# Home page figure. Source: tables of 2026-09-11-langgraph-mlflow-album-memory.
+# Bars are drawn as a share of `max`.
+- { id: coverage, max: 4, whole: 3.28, last: 3.22, decimals: 2 }
+- { id: halves, max: 100, whole: 77.8, last: 0, decimals: 1, percent: true }

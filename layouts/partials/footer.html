@@ -31,6 +31,7 @@
   </div>
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="{{ i18n "footer_nav_label" }}">
+      <a href="{{ "post/" | relLangURL }}">{{ i18n "archive" }}</a>
       <a href="{{ partial "page_url.html" "/experiments" }}">{{ i18n "experiments" }}</a>
       <a href="{{ partial "page_url.html" "/research-notes" }}">{{ i18n "methods_corrections" }}</a>
       <a href="{{ "follow/" | relLangURL }}">{{ i18n "follow" }}</a>
@@ -40,7 +41,7 @@
       <a href="https://www.linkedin.com/in/djimenezm">LinkedIn</a>
       <a href="https://x.com/DanielJimenezM9">X</a>
     </nav>
-    <p>&copy; {{ now.Year }} {{ site.Title }} · Carlos Daniel Jiménez ·
+    <p>&copy; {{ now.Year }} {{ site.Title }} ·
       <a href="https://gohugo.io/">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/">PaperMod</a></p>
   </div>
 </footer>

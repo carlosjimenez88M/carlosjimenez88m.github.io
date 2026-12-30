@@ -1,5 +1,5 @@
 ---
-title: "Sigue The Probability Engine"
+title: "Sigue este blog"
 description: "Recibe los nuevos ensayos sobre música, significado, memoria de agentes y evaluación de IA. Como máximo, un correo por ensayo."
 layout: "page"
 hideMeta: true

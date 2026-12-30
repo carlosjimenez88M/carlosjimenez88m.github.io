@@ -1,7 +1,7 @@
 ---
 title: "Start here"
 layout: "page"
-description: "Three ways into The Probability Engine: understand a question, inspect an experiment, or apply the method to your AI system."
+description: "Three ways into this blog: understand a question, inspect an experiment, or apply the method to your AI system."
 hideMeta: true
 ShowToc: false
 ---
@@ -34,7 +34,7 @@ If your team needs to investigate retrieval, memory, or unsupported answers, rea
 
 ## Explore the wider archive
 
-- [Narrative Arcs & Embeddings](/narrative-arcs/) — narrative, multilingual lyrics, and computational interpretation.
+- [Music & Text](/narrative-arcs/) — narrative, multilingual lyrics, and computational interpretation.
 - [AI Software Engineering](/ai-engineering/) — evaluation, prompts, infrastructure, and production systems.
 - [Edge AI & Raspberry Pi](/edge-ai/) — inference and constraints on smaller devices.
 - [All writing](/post/) — the complete chronological archive.

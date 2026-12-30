@@ -1,0 +1,12 @@
+<ul class="talk-list">
+  {{- range hugo.Data.talks }}
+  <li>
+    <span class="talk-year">{{ .year }}</span>
+    <div>
+      <a href="{{ .url }}">{{ index .title site.Language.Lang }}</a>
+      {{- if $.about }}<p>{{ index .about site.Language.Lang }}</p>{{ end }}
+      <span class="talk-material">{{ index .material site.Language.Lang }}</span>
+    </div>
+  </li>
+  {{- end }}
+</ul>

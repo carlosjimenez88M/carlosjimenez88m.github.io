@@ -1,61 +1,77 @@
 {{ define "main" }}
 {{- /* The home page of both languages: content/_index.md and content/_index.es.md
        hold its text and choose this template with "layout: front". */ -}}
-{{- $essays := partial "lines/essays.html" . }}
 {{- $t := .Params.home }}
-{{- $featuredPage := partial "essay_ref.html" .Params.featured }}
-{{- $image := dict }}
-{{- with .Params.featuredFallback }}
-  {{- if ne $featuredPage.Lang site.Language.Lang }}
-    {{- $featuredPage = partial "essay_ref.html" .essay }}{{ $image = . }}
-  {{- end }}
-{{- end }}
-{{- $featured := index (where $essays "page" $featuredPage) 0 }}
-{{- $rest := where $essays "page" "ne" $featuredPage }}
+{{- $start := partial "essay_ref.html" .Params.featured }}
+{{- $shown := slice $start }}
+{{- range $t.results }}{{ $shown = $shown | append (partial "essay_ref.html" .essay) }}{{ end }}
 <div class="home">
   <section class="hero">
     <div>
-      <p class="eyebrow">{{ $t.eyebrow }}</p>
-      <h1>{{ $t.title | markdownify }}</h1>
-      <p class="hero-lead">{{ $t.lead }}</p>
-      <p class="hero-sub">{{ $t.sub | markdownify }}</p>
+      <h1>{{ $t.title }}</h1>
+      <div class="hero-who">
+        <img src="/img/perfil.jpg" alt="Carlos Daniel Jiménez" width="72" height="72">
+        <p>{{ $t.who | markdownify }}</p>
+      </div>
       <p class="hero-actions">
-        <a class="btn-primary" href="{{ $featuredPage.RelPermalink }}">{{ $t.read }} →</a>
-        <a class="link-quiet" href="{{ "start-here/" | relLangURL }}">{{ $t.start }}</a>
-        <a class="link-quiet" href="{{ partial "page_url.html" "/experiments" }}">{{ $t.experiments }}</a>
+        <a class="btn-primary" href="{{ $start.RelPermalink }}">{{ $t.start }} · {{ partial "reading_time.html" $start }} min</a>
+        <a class="link-quiet" href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a>
       </p>
     </div>
-    {{ partial "home/plate.html" . }}
+    {{ partial "figures/album-scores.html" . }}
   </section>
 
-  {{ partial "home/featured.html" (dict "item" $featured "image" $image) }}
-
-  {{- with "narrative-arcs" }}
-  <section class="track" aria-labelledby="{{ . }}">
-    {{ partial "home/line_header.html" (dict "line" .) }}
-    <div class="card-grid">
-      {{- range first 3 (where $rest "line" .) }}{{ partial "essay_card.html" . }}{{ end }}
+  <section class="home-block" aria-labelledby="results">
+    <h2 id="results">{{ $t.resultsTitle }}</h2>
+    <div class="result-grid">
+      {{- range $t.results }}
+      {{- $essay := partial "essay_ref.html" .essay }}
+      {{- $line := partialCached "lines/get.html" $essay $essay.Path $essay.Lang }}
+      <article class="result" data-line="{{ $line.line }}">
+        <p class="result-origin">{{ .origin }}</p>
+        <p class="result-value">{{ .value }}</p>
+        <p>{{ .text }}</p>
+        <a class="link-quiet" href="{{ $essay.RelPermalink }}">{{ .link }} · {{ partial "reading_time.html" $essay }} min</a>
+      </article>
+      {{- end }}
     </div>
-    {{ partial "home/more.html" (dict "line" . "count" (len (where $essays "line" .))) }}
   </section>
-  {{- end }}
 
-  <div class="secondary-tracks">
-    {{- range slice (dict "line" "ai-engineering" "n" 4) (dict "line" "edge-ai" "n" 3) }}
-    <section aria-labelledby="{{ .line }}">
-      {{ partial "home/line_header.html" (dict "line" .line) }}
-      {{- range first .n (where $rest "line" .line) }}{{ partial "essay_row.html" (dict "page" .page) }}{{ end }}
-      {{ partial "home/more.html" (dict "line" .line "count" (len (where $essays "line" .line))) }}
-    </section>
-    {{- end }}
-  </div>
-
-  <section class="advisory" aria-labelledby="advisory-title">
+  <section class="home-block home-split" aria-labelledby="talks">
     <div>
-      <h2 id="advisory-title">{{ $t.workTitle }}</h2>
-      <p>{{ $t.workText }}</p>
+      <h2 id="talks"><a href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a></h2>
+      <p class="block-note">{{ $t.talksText }}</p>
+      <a class="link-quiet" href="{{ "speaking/" | relLangURL }}">{{ $t.talksLink }}</a>
     </div>
-    <a class="btn-outline" href="{{ "work-with-me/" | relLangURL }}">{{ $t.work }} →</a>
+    {{ partial "talks.html" dict }}
+  </section>
+
+  <section class="home-block home-split" aria-labelledby="latest">
+    <div>
+      <h2 id="latest">{{ $t.latestTitle }}</h2>
+      <p class="block-note">{{ $t.latestText }}</p>
+      <a class="link-quiet" href="{{ "post/" | relLangURL }}">{{ i18n "all_n_essays" (len (partialCached "lines/essays.html" . site.Language.Lang)) }}</a>
+    </div>
+    <div>
+      {{- $n := 0 }}
+      {{- range partialCached "lines/essays.html" . site.Language.Lang }}
+      {{- if and (lt $n 5) (not (in $shown .page)) }}
+      {{- $n = add $n 1 }}
+      {{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="home-contact" aria-labelledby="contact">
+    <div>
+      <h2 id="contact">{{ $t.contactTitle }}</h2>
+      <p>{{ $t.contactText }}</p>
+    </div>
+    <p class="hero-actions">
+      <a class="btn-outline" href="mailto:danieljimenez88m@gmail.com">{{ $t.email }}</a>
+      <a class="link-quiet" href="{{ "work-with-me/" | relLangURL }}">{{ $t.work }}</a>
+    </p>
   </section>
 </div>
 {{ end }}

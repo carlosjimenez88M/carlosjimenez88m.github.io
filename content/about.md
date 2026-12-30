@@ -36,7 +36,7 @@ On this blog I measure what language models actually capture, with songs, albums
 - **Order gets lost easily.** On the 70 sentence pairs an automated auditor confirmed, three of the four local encoders I tested lost 25 to 49 points of accuracy when the query told things in the opposite order from the right answer. [Four tests before you trust a retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/).
 - **Fear moved indoors.** In a sample of 120 songs from 1980 to 2026, the threat tends to move from the street into one's own mind. [The evolution of songs about fear](/post/2026-10-11-fear-songs-embeddings/).
 
-Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/).
+Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine.
 
 ## Coffee, vinyl, and stories
 
@@ -48,10 +48,10 @@ I live between Sweden and El Salvador, and I've also lived in Colombia, the Unit
 
 ## Let's talk
 
-If your team has a RAG application or an agent and doesn't know which answers to trust, [here's how I can help](/work-with-me/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
+If your team has a RAG application or an agent and doesn't know which answers to trust, [here's how I can help](/work-with-me/). To invite me to a talk, [these are my topics](/speaking/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
 
 ## Short bio
 
 To introduce me at a talk or credit an article:
 
-> Carlos Daniel Jiménez is a forward deployed engineer and AI software engineer for the Government of El Salvador, and the author of The Probability Engine, a blog about where AI loses the thread, with music and literature as a testing ground. Previous work includes Globant, Yale School of Medicine, Mercado Libre, the Inter-American Development Bank, and the United Nations. A café for manual-brew coffee, vinyl, and books is in preparation in Täby, Sweden.
+> Carlos Daniel Jiménez is a forward deployed engineer and AI software engineer for the Government of El Salvador, and writes at carlosdanieljimenez.com about where AI loses the thread, with music and literature as a testing ground. Previous work includes Globant, Yale School of Medicine, Mercado Libre, the Inter-American Development Bank, and the United Nations. A café for manual-brew coffee, vinyl, and books is in preparation in Täby, Sweden.

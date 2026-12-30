@@ -6,8 +6,8 @@
 </aside>
 {{- end }}
 {{- with .Params.readerGuide }}
-<aside class="dossier" aria-label="{{ i18n "at_a_glance" }}">
-  <p class="dossier-label">{{ i18n "at_a_glance" }}</p>
+<details class="dossier" open>
+  <summary class="dossier-label">{{ i18n "at_a_glance" }}</summary>
   <p>{{ .summary | markdownify }}</p>
   {{- with .scope }}<p class="dossier-scope"><strong>{{ i18n "scope" }}</strong> {{ . | markdownify }}</p>{{ end }}
   {{- with .resources }}
@@ -15,5 +15,6 @@
     {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
   </ul>
   {{- end }}
-</aside>
+</details>
+<script>if (matchMedia("(max-width: 600px)").matches) document.querySelector(".dossier").open = false;</script>
 {{- end }}

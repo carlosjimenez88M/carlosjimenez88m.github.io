@@ -4,12 +4,12 @@
 #   primary_line: narrative-arcs   # or ai-engineering, edge-ai, archive
 #   bridge_line: ai-engineering    # optional second line
 # Front matter wins over this file. Essays listed here predate those fields.
-order: [narrative-arcs, ai-engineering, edge-ai]
+order: [ai-engineering, narrative-arcs, edge-ai]
 
 lines:
-  narrative-arcs: { number: "01", hub: /narrative-arcs, companion: ai-engineering }
-  ai-engineering: { number: "02", hub: /ai-engineering, companion: narrative-arcs }
-  edge-ai: { number: "03", hub: /edge-ai, companion: ai-engineering }
+  narrative-arcs: { hub: /narrative-arcs, companion: ai-engineering }
+  ai-engineering: { hub: /ai-engineering, companion: narrative-arcs }
+  edge-ai: { hub: /edge-ai, companion: ai-engineering }
   archive: { hub: /post, companion: ai-engineering }
 
 # Keys are file names without language suffix or extension.
@@ -43,7 +43,7 @@ essays:
   edge-computing: { line: edge-ai }
   mlops_raspberrypi5: { line: edge-ai }
   mlops-servers-raspberry: { line: edge-ai }
-  2026-04-05-ai-architecture-training-inference: { line: edge-ai }
+  2026-04-05-ai-architecture-training-inference: { line: ai-engineering, bridge: edge-ai }
 
   2026-03-12-statistical-learning-foundations: { line: archive }
   tensorflow: { line: archive }
