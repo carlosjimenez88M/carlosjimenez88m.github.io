@@ -32,7 +32,8 @@ def main():
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
         "aquamosh": ("MUSIC · MULTILINGUAL RETRIEVAL", ["When lyrics", "change language."], "An exploratory embedding study of Aquamosh."),
         "mana-tell-ask": ("MUSIC · LYRICS · EMBEDDINGS", ["In Maná's songs,", "the past recedes."], "94 songs, verb by verb, and what embeddings miss."),
-        "qotsa-loop-to-arc": ("EMBEDDINGS · EVALUATION · RAG", ["When the refrain drops out:", "what embeddings measure"], "Queens of the Stone Age · 88 lyrics · 210 sentence pairs, 70 confirmed"),
+        "qotsa-loop-to-arc": ("MUSIC · LYRICS · EMBEDDINGS", ["When the refrain", "drops out."], "25 years of Queens of the Stone Age, in 88 lyrics."),
+        "two-opposite-queries": ("EMBEDDINGS · RERANKERS · EVALUATION", ["Two opposite queries,", "one answer."], "210 pairs of sentences with the same words, and a test for your own model."),
     }
     for name, (label, lines, subtitle) in cards.items():
         image = Image.new("RGB", (1200, 630), "#f6f4ee")

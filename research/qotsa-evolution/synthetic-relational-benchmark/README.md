@@ -2,7 +2,7 @@
 
 *The supplier refunds the customer* and *The customer refunds the supplier* have the same words. Each pair in this test is built like that. Given a query that says the same thing as one of the two sentences in other words, a model passes if it scores that sentence above the other. The words the query shares with each sentence can't give the answer away, so counting them scores 0.500, which is chance.
 
-It runs on your own machine with embedding models and rerankers, and calls no paid API. It is the test behind the sentence section of [the essay on Queens of the Stone Age](https://carlosdanieljimenez.com/post/2026-11-03-qotsa-from-loop-to-arc/).
+It runs on your own machine with embedding models and rerankers, and calls no paid API. What it found, and what that means for choosing a model, is in [Two Opposite Queries, One Answer](https://carlosdanieljimenez.com/post/2026-12-29-two-opposite-queries-one-answer/).
 
 ## Run it
 
@@ -42,17 +42,19 @@ The rates on these sentences don't carry over to manuals, policies or clinical n
     "c1": "Stop the service before you restore the backup.",
     "c2": "Restore the backup before you stop the service.",
     "comparisons": [
-      {"query": "The service has to be down first, and the backup comes after.", "right": "c1"},
-      {"query": "The backup has to be back in place first, and the service goes down after.", "right": "c2"}
+      {"query": "First shut the service down, and then recover the backup.", "right": "c1", "surface_order": "congruent"},
+      {"query": "Recover the backup only after the service is shut down.", "right": "c1", "surface_order": "incongruent"},
+      {"query": "First recover the backup, and then shut the service down.", "right": "c2", "surface_order": "congruent"},
+      {"query": "Shut the service down only after the backup is recovered.", "right": "c2", "surface_order": "incongruent"}
     ]
   }
 ]
 ```
 
 - Give `c1` and `c2` exactly the same words. The script warns you when they differ.
-- Write at least one query for each sentence. With queries for only one of them, a model that always prefers that sentence would pass.
+- Write four queries: two for each sentence, one in each word order. The script takes fewer, but then you can't tell a model that repeats its answer from one that follows word order. With queries for only one sentence, a model that always prefers that sentence would pass.
 - `category` and `subcategory` are optional and split the results.
-- `surface_order` is optional too. Mark a query `congruent` if it names things in the same order as its right sentence, and `incongruent` if it follows the order of the wrong one. With both kinds, the results show whether a model is following the order instead of the meaning.
+- `surface_order` says which order a query follows. It is optional. Mark a query `congruent` if it names things in the same order as its right sentence, and `incongruent` if it follows the order of the wrong one. With both kinds, the results show whether a model is following the order instead of the meaning.
 
 ### Check the pairs first
 
@@ -87,7 +89,7 @@ The exit code is 0 if every model reaches its floor, 1 if one falls below it, an
 
 Nothing, unless you pass `--out results.json`. Then it writes two files:
 
-- `results.json` has the accuracy of each model with its 95% interval, on the confirmed pairs and on all of them, overall and by category. `every_comparison_right` is the share of pairs in which the model got every comparison right. `paired_tests` compares each reranker with each embedding model, or the pairs of models the essay compares.
+- `results.json` has the accuracy of each model with its 95% interval, on the confirmed pairs and on all of them, overall and by category. `every_comparison_right` is the share of pairs in which the model got every comparison right. `same_answer_to_every_query` counts the pairs in which it picked the same sentence for every query, though some ask for the other one; the printed table shows its share as `same answer`. `follows_word_order` counts the pairs in which it always picked the sentence that names things in the query's order. Both failures get exactly half of the queries right, so accuracy can't tell them apart. `paired_tests` compares each reranker with each embedding model, or the pairs of models the essay compares.
 - `results-scores.csv` has one row per comparison, with the score each model gave to the right sentence and to the wrong one. Every accuracy can be worked out again from it.
 
 A tie counts as half. The intervals resample whole pairs, because the comparisons inside a pair resemble each other.
@@ -106,9 +108,11 @@ E5 large also got an instruction written for this test: *Given a query, retrieve
 
 ## What it can't tell you
 
-- DeBERTa confirmed 70 of the 210 pairs: 51 about who does what to whom, 14 about what happened first, 5 about conditions, and none of the 35 about cause and effect. No person has reviewed the other 140. The protocol makes the 70 the main result and all 210 the sensitivity check.
+- DeBERTa confirmed 70 of the 210 pairs: 51 about who does what to whom, 14 about what happened first, 5 about conditions, and none of the 35 about cause and effect. No person has validated the pairs yet; the review still to come covers the other 140. The protocol makes the 70 the main result and all 210 the sensitivity check.
 - The auditor reads both sentences together, as a reranker does, so the pairs it confirms may be easier for a reranker. On the 140 it rejected, the BGE reranker still beats BGE-M3, by 0.164.
-- The sentences are synthetic and in English.
+- When the query names things in the order of the wrong sentence, three of the four embedding models lose 25 to 49 points on the 70 confirmed pairs and 16 to 29 on all 210. The mix explains the gap: roles, where word order misleads most, are 51 of the 70 and a third of the 210.
+- The sentences are synthetic and in English. The 140 pairs about order and condition always use the same query templates, two per subcategory, and the congruent query always gets the first one. So on those pairs, the gap between word order helping and hurting also carries the change of wording.
+- `same_answer_to_every_query` and `follows_word_order` weren't in the protocol. They were added on 29 December 2026, after the results had been seen, and come from the same scores.
 - `protocol.json` says it was locked before the pairs were audited and scored. Git can't confirm it, because the protocol, the pairs, the audit and the results entered in the same commit.
 
 ## Files

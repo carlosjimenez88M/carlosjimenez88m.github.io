@@ -33,7 +33,7 @@ I studied economics and philosophy, and I'm working on a master's in artificial 
 On this blog I measure what language models actually capture, with songs, albums, and novels as test material. And I test the systems around them: retrieval, memory, evaluation, and deployment. For example:
 
 - **An API can answer without errors and be wrong.** In a house-price project of my own, the same model's average error went from 20.40% to 107.01% because the API prepared the data differently from training. [How it happened and how to catch it](/post/anatomia-pipeline-mlops-part-3-en/).
-- **Order gets lost easily.** On the 70 sentence pairs an automated auditor confirmed, three of the four local encoders I tested lost 25 to 49 points of accuracy when the query told things in the opposite order from the right answer. [Four tests before you trust a retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/).
+- **Order gets lost easily.** Three of the four local encoders I tested lost accuracy when the query told things in the opposite order from the right answer: 25 to 49 points on the 70 sentence pairs an automated auditor confirmed, and 16 to 29 on all 210. [Two opposite queries, one answer](/post/2026-12-29-two-opposite-queries-one-answer/).
 - **Fear moved indoors.** In a sample of 120 songs from 1980 to 2026, the threat tends to move from the street into one's own mind. [The evolution of songs about fear](/post/2026-10-11-fear-songs-embeddings/).
 
 Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine.

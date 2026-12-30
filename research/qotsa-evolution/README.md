@@ -1,6 +1,6 @@
 # Queens of the Stone Age: análisis ejecutado
 
-Ocho álbumes, **88 letras y dos instrumentales**, con corte documental al 26 de octubre de 2026. El artículo se publicó el 3 de noviembre de 2026, en [español](../../content/post/2026-11-03-qotsa-from-loop-to-arc.es.md) y en [inglés](../../content/post/2026-11-03-qotsa-from-loop-to-arc.md).
+Ocho álbumes, **88 letras y dos instrumentales**, con corte documental al 26 de octubre de 2026. El artículo se publicó el 3 de noviembre de 2026, en [español](../../content/post/2026-11-03-qotsa-from-loop-to-arc.es.md) y en [inglés](../../content/post/2026-11-03-qotsa-from-loop-to-arc.md). El 29 de diciembre se partió en dos: ese quedó dedicado a las letras de la banda, y la [prueba con pares de frases](synthetic-relational-benchmark/README.md) tiene su propio ensayo, en [español](../../content/post/2026-12-29-two-opposite-queries-one-answer.es.md) y en [inglés](../../content/post/2026-12-29-two-opposite-queries-one-answer.md). El registro completo de los dos está en los métodos, en [español](metodos.es.md#registro-del-estudio) y en [inglés](methods.md).
 
 - [Borrador en español anterior a la publicación](post.es.md), [notebook ejecutada](analisis-qotsa-es.ipynb) y [explorador interactivo offline](explorer.html).
 - [Cobertura actual](execution-coverage.json) y [resumen de ejecución](results/execution-summary.json).

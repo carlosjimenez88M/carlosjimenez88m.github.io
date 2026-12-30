@@ -18,6 +18,15 @@ Esta publicación reúne interpretación y experimentos. Una lectura musical es 
 
 El [índice de experimentos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
+## 29 de diciembre de 2026: Queens of the Stone Age, un ensayo se parte en dos
+
+El [ensayo](/es/post/2026-11-03-qotsa-from-loop-to-arc/) trataba de dos cosas a la vez. Ahora habla solo de las letras de la banda, en la misma dirección y con la misma fecha, y la prueba con pares de frases tiene su propio ensayo, [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/). El registro que iba plegado al final, junto con los pasajes que no caben en ninguno de los dos, está en [los métodos del estudio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md). Ningún resultado cambió, y no se retira ninguna otra conclusión.
+
+- **Un recuento nuevo.** El segundo ensayo cuenta los pares en que un modelo da la misma respuesta a las cuatro consultas, aunque dos pidan una frase y dos la otra. Sale de los puntajes ya publicados. No estaba en el protocolo, y se hizo después de ver los resultados.
+- **Dos caídas, dos conjuntos.** Cuando la consulta cuenta las cosas en el orden de la frase falsa, tres de los cuatro modelos de embeddings pierden entre 25 y 49 puntos en los 70 pares que confirmó el auditor, y entre 16 y 29 en los 210. Los rangos difieren por la mezcla: los papeles, que es donde más engaña el orden de las palabras, son 51 de los 70 y un tercio de los 210. [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/) da ahora los dos, uno al lado del otro.
+- **Un límite que no se había dicho.** Los 140 pares de orden y de condición preguntan siempre con las mismas fórmulas, dos por cada tipo de par. Con otras, los resultados podrían ser distintos.
+- **Lo que sigue pendiente.** Ninguna persona ha validado los pares.
+
 ## 29 de diciembre de 2026: Maná, el pasado se retira y la petición no siempre llega
 
 El [artículo](/es/post/2026-12-29-mana-first-tell-then-ask/) se titulaba «Primero cuentan, después piden», y decía que el pasado abre la letra y la petición la cierra. Cuatro modelos de familias distintas lo revisaron, y sus críticas se comprobaron con los datos del estudio. Esa afirmación no aguanta entera, así que cambian el título, el resumen y la primera figura. Las cuentas están en [este JSON](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/mana-tell-ask/out/revision.json).
