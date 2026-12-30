@@ -12,7 +12,7 @@ Investigo la música a través de embeddings y arcos argumentales, y estudio có
 
 Empieza por [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/): 120 canciones de 1980 a 2026, en inglés y en español, leídas por un modelo de lenguaje y medidas con embeddings. En esta muestra, la amenaza se mudó de la calle a la propia mente.
 
-Después lee [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/). Parte de 25 años de Queens of the Stone Age, audita qué miden de verdad las métricas vectoriales y prueba cuatro bi-encoders y dos rerankers locales en 210 pares de frases con las mismas palabras y la relación invertida; sus cifras principales salen de los 70 que confirmó un auditor automático.
+Después lee [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/). Sigue 25 años de letras de Queens of the Stone Age y audita qué miden de verdad las métricas vectoriales.
 
 Si te interesa la memoria de los agentes, [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/) compara formas de retener evidencia a lo largo de cuatro álbumes. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/) muestra que un contexto final más pequeño puede esconder muchas llamadas adicionales al modelo, y que un verificador automático puede aceptar una interpretación sin respaldo.
 
@@ -26,7 +26,7 @@ Lee las [notas de métodos y correcciones](/es/research-notes/) junto con los re
 
 ## Aplicar el método
 
-Si tu equipo opera una aplicación de IA, empieza por [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas que detectan fallas de recuperación que un puntaje promedio de relevancia esconde.
+Si tu equipo opera una aplicación de IA, empieza por [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas que detectan fallas de recuperación que un puntaje promedio de relevancia esconde. Para elegir un modelo de embeddings o un reranker, [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/) trae una prueba que puedes correr con pares de tus propios documentos.
 
 Si necesitas investigar la recuperación, la memoria o las respuestas sin respaldo de tu sistema, conoce el [diagnóstico de fiabilidad y evaluación de IA](/es/work-with-me/).
 

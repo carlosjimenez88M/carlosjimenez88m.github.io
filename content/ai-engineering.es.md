@@ -12,7 +12,8 @@ Es una de las tres líneas de este blog. Escribo sobre la ingeniería necesaria 
 
 ## Por dónde empezar
 
-- [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/): auditoría de métricas vectoriales en 25 años de Queens of the Stone Age y prueba de bi-encoders y rerankers locales en 210 pares de frases con la relación invertida, 70 de ellos confirmados por un auditor automático.
+- [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/): cuatro modelos de embeddings y dos rerankers en 210 pares de frases con las mismas palabras y la relación invertida, y cómo correr la prueba con tu propio modelo.
+- [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/): auditoría de métricas vectoriales en 25 años de Queens of the Stone Age, entre ellas una que da el mismo número cuando la canción se lee al revés.
 - [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas para detectar fallas de recuperación que un puntaje promedio esconde.
 - [Un marco estadístico para la suerte en la evaluación de la IA](/es/post/statistical-luck-ai-evaluation/): pass@k, unidades de muestreo y cómo distinguir una corrida favorable de una mejora real.
 - [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/): distingue el prompt final de la trayectoria completa del agente, y la aceptación de un verificador de una respuesta respaldada de forma independiente.
