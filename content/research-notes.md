@@ -18,6 +18,17 @@ This publication brings interpretation and experiments together. A musical readi
 
 The [experiment index](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
+## December 29, 2026 — Maná: the past recedes, and the request doesn't always arrive
+
+The [essay](/post/2026-12-29-mana-first-tell-then-ask/) was titled "First They Tell, Then They Ask," and said that the past opens the lyric and the request closes it. Four models from different families reviewed it, and their criticisms were checked against the study's data. That claim doesn't hold in full, so the title, the summary and the first figure change. The counts are in [this JSON](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/mana-tell-ask/out/revision.json).
+
+- **The request doesn't rise across the whole catalog.** It rises on the six albums from 1990 to 2006 and not on those from 2011 and 2015. The study already had that result and the essay didn't report it. The cut was chosen after seeing the results, and the essay now says so where it first uses it.
+- **The essay told an average as if it were every song.** The first line with a verb puts it in the past in only 34 of the 94, and in 42 of the 88 that can be compared the share of past is the same at the beginning and at the end.
+- **The fall of the past isn't Maná's.** It's in pop too, and the rule written down before comparing attributes it to the ballad. In rock it had been predicted, and the prediction failed. Compared with Wikipedia biographies, what sets the songs apart is how much they ask, not a request that grows more in proportion.
+- **The p-values for the request were the most favorable ones.** They were published one-sided and corrected for six predictions. Two-sided, the rise in the 59 test songs goes from 0.026 to 0.053, and with the study's 16 predictions, to 0.21. The fall of the past holds in every case.
+- **Other claims are withdrawn.** The forest and the break-up don't ask for the same thing: between 1990 and 1997 the social songs announce and the love songs give orders, and after that the difference disappears. "El reloj cucú" alternates plea and story, and "Selva negra" ends with "dime qué pasó" only as sung. The relation between words and chords without the variants of the refrain isn't firm. The coincidence about "Como un perro enloquecido" is gone too.
+- **The verbs were reread.** The check of 243 verbs the essay cited had none from the 1990 to 1995 albums. A model reread blind the 915 in the first and last fifths and changed the class of 2.5%, which leaves the result as it was. No person has reviewed them yet.
+
 ## December 29, 2026 — MLOps Pipeline, Part 2
 
 [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) of the series was rewritten after a new run of the seven steps. The project no longer uses Weights & Biases, and the API's preprocessing error is fixed. The tuned model's MAPE is now 16.64%, against 16.55% in February. The earlier figure came from a search that chose its winner on the test data; the new search uses cross-validation on the training data. The algorithm is still chosen on the test data, so the new figure remains somewhat optimistic. Parts 1 and 3 keep the February results, with a note.

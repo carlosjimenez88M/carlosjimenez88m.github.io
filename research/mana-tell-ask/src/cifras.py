@@ -29,26 +29,45 @@ def kappa(ids):
     pe = sum(a.count(c) * b.count(c) for c in set(a) | set(b)) / len(a) ** 2; return (po - pe) / (1 - pe)
 uno = sum('|' not in e['canciones'] for e in N['palabras']['uniones'])
 PARES = next(ast.literal_eval(n.value) for n in ast.parse((R / 'src/eje_giro.py').read_text()).body if isinstance(n, ast.Assign) and n.targets[0].id == 'PARES')
-GR = A('groove/out/groove.json'); des = lambda s: GR[s]['ref']['wander_from_straight_grid_ms']['sd_body']; OTRAS = sorted(des(s) for s in ('Selva Negra', 'Hundido en Un Rincón', 'El Reloj Cucú', 'Déjame Entrar'))
+RV, CO = J('revision'), J('acople_control')['parecidas|sin control']['r']
+QR = lambda e, k, i: RV['forma'][e]['quintos'][k][i]; PR, FO, RC, FA = RV['principio']['1990-2015'], RV['forma']['1990-2015'], RV['recuentos']['1990-2015'], RV['familias']
+FUT = RV['ultimo_tercio']['c1 | 1990-1997']['futuros_y_ordenes']; AU = RV['auditoria']
 F = [
+ ('el primer verso con verbo lo lleva en pasado solo en 34 de las 94, y en 42 de las 88', 'the first line with a verb puts it in the past in only 34 of the 94, and in 42 of the 88', [PR['primer_verbo_en_pasado'], PR['canciones'], FO['canciones_que']['pasado']['igual'], FO['n']]),
+ ('baja del 29 al 12 y las peticiones suben del 14 al 34', 'falls from 29 to 12 and the requests rise from 14 to 34', [QR('1997-2006', k, i) for k in ('pasado', 'adelante') for i in (0, -1)]),
+ ('baja del 16 al 8 y las peticiones pasan del 15 al 17', 'falls from 16 to 8 and the requests go from 15 to 17', [QR('2011-2015', k, i) for k in ('pasado', 'adelante') for i in (0, -1)]),
+ ('(p = 0,044); en la baja del pasado, la diferencia puede ser azar (p = 0,59)', '(p = 0.044); in the fall of the past, the difference could be chance (p = 0.59)', [RV['corte_2006'][k]['p_corregido'] for k in ('adelante', 'pasado')]),
+ ('empiezan en el 15 % y terminan en el 17 %, y con 23 canciones la baja del pasado, del 16 % al 8 %', 'start at 15% and end at 17%, and with 23 songs the fall of the past, from 16% to 8%', [QR('2011-2015', 'adelante', 0), QR('2011-2015', 'adelante', -1), RV['forma']['2011-2015']['canciones'], QR('2011-2015', 'pasado', 0), QR('2011-2015', 'pasado', -1)]),
+ ('Más de la mitad de los verbos está en presente de principio a fin', 'More than half of the verbs are in the present from start to finish', [min(FO['quintos']['presente']) > 50]),
+ ('De las otras 90, 63 van de contar a pedir, cuando por azar serían unas 44; 25 van al revés', 'Of the other 90, 63 go from telling to asking, when chance would give about 44; 25 go the opposite way', [RC['medibles'], RC['van_a_pedir'], RC['por_azar'], RC['al_reves']]),
+ ('contra unas 17 por azar', 'against about 17 by chance', [RC['dos_mitades_por_azar']]),
+ ('En 128 canciones de pop y balada también baja', 'In 128 pop songs and ballads it falls too', [O['pop']['textos']]),
+ ('En 128 de rock en español', 'In 128 rock songs in Spanish', [O['rock']['textos']]),
+ ('son el 13 % al principio y el 28 % al final', "they're 13% at the beginning and 28% at the end", [q(M, 'adelante', 0), q(M, 'adelante', -1)]),
+ ('las biografías sobre su 1 % (p = 0,35)', 'the biographies show on their 1% (p = 0.35)', [100 * W['artículos']['perfil']['adelante'][0], RV['momios']['adelante']['Maná 1990-2015']['p_frente_a_biografías']]),
+ ('es el más alto de 32 combinaciones probadas, y con otros recortes del audio queda en 0,03 o en −0,01', "it's the highest of 32 combinations tried, and with other crops of the audio it comes to 0.03 or −0.01", [32, *sorted((v['media'] for k, v in CO.items() if k.endswith('|chroma_orden') and not k.startswith('vad')), reverse=True)][:3] if max(CO, key=lambda k: CO[k]['media']) == 'vad|chroma_orden' and len(CO) == 32 else [False]),
+ ('traen 16 futuros y 7 órdenes, y las de amor, 6 futuros y 32 órdenes', 'have 16 futures and 7 orders, and the love songs 6 futures and 32 orders', FUT['social'] + FUT['amor']),
+ ('De 2002 en adelante esa diferencia desaparece', 'From 2002 on that difference disappears', [2002, RV['ultimo_tercio']['c1 | 2002-2015']['futuro_entre_lo_que_se_pide']['p'] > .5][1:]),
+ ('los p a una cola son 0,004 y 0,026; a dos colas, 0,008 y 0,053, y con las 16 predicciones del estudio, 0,029 y 0,21', "the one-sided p-values are 0.004 and 0.026; two-sided they're 0.008 and 0.053, and with the study's 16 predictions, 0.029 and 0.21", [FA['6 pruebas, una cola'][h]['holm'] for h in ('H6', 'H7')] + [FA['6 pruebas, dos colas'][h]['holm'] for h in ('H6', 'H7')] + [16] + [FA['16 pruebas, dos colas'][h]['holm'] for h in ('H6', 'H7')]),
+ ('el puntaje sería de −0,35', "they'd bring the score to −0.35", [RV['sin_medir']['1997-2015']['pasado']['con_ceros']]),
+ ('es de 0,33, 0,75, 1,05, 0,37, 0,80, 1,05, −0,03 y 0,19', 'is 0.33, 0.75, 1.05, 0.37, 0.80, 1.05, −0.03 and 0.19', [v['giro'] for v in RV['discos']['media'].values()]),
+ ('p = 0,06 en el pasado, que es el mínimo posible con cinco, y p = 0,19 en las peticiones', 'p = 0.06 for the past, the lowest possible with five, and p = 0.19 for the requests', [RV['discos']['p_cambio_de_signo']['cinco de prueba'][k] for k in ('pasado', 'adelante')]),
+ ('releyó a ciegas 915, los del primer quinto y los del último, y cambió de clase el 2,5 %', 'reread 915 of them blind, those in the first and last fifths, and changed the class of 2.5%', [AU['verbos'], AU['clase_cambiada']]),
+ ('el pasado pierde 15,7 puntos y las peticiones ganan 16,5', 'the past loses 15.7 points and the requests gain 16.5', [-AU['cambio']['1990-2015 | releído']['pasado']['puntos'], AU['cambio']['1990-2015 | releído']['adelante']['puntos']]),
+ ('que el pasado bajara en el rock (p = 0,34)', 'that the past would fall in rock failed too (p = 0.34)', [V['rock']['z']['pasado']['p']]),
  ('el 27 % de los verbos del primer quinto está en pasado; en el último quinto queda el 9 %', "27% of the verbs in the first fifth of a lyric are in the past tense. By the last fifth it's 9%", [q(M, 'pasado', 0), q(M, 'pasado', -1)]),
  ('del 13 % al 28 %', 'from 13% to 28%', [q(M, 'adelante', 0), q(M, 'adelante', -1)]),
  ('bajan del 31 al 7 por ciento y las órdenes, ruegos y futuros suben del 10 al 28', 'fall from 31 to 7 percent and orders, pleas and futures rise from 10 to 28', [q(M35, 'pasado', 0), q(M35, 'pasado', -1), q(M35, 'adelante', 0), q(M35, 'adelante', -1)]),
- ('baja del 24 al 11 y las peticiones suben del 14 al 27', 'falls from 24 to 11 and the requests rise from 14 to 27', [q(M59, 'pasado', 0), q(M59, 'pasado', -1), q(M59, 'adelante', 0), q(M59, 'adelante', -1)]),
- ('(p = 0,004 y p = 0,026)', '(p = 0.004 and p = 0.026)', [C6['p_holm'], C7['p_holm']]),
  ('pasan del 8 % al 16 % de los verbos', 'go from 8% to 16% of the verbs', [q(M, 'orden', 0), q(M, 'orden', -1)]),
  ('van del 5 % al 12 %', 'go from 5% to 12%', [q(M, 'futuro', 0), q(M, 'futuro', -1)]),
  ('ganan 4 puntos en lugar de 15; el pasado, que empieza a retirarse antes, todavía pierde 10 de sus 16', 'gain 4 points instead of 15; the past, which starts to withdraw earlier, still loses 10 of its 16', [sin4(M, 'adelante'), pts(M, 'adelante'), -sin4(M, 'pasado'), -pts(M, 'pasado')]),
  ('las peticiones suben 2 puntos, el pasado baja 3', 'the requests rise 2 points, the past falls 3', [sin4(M59, 'adelante'), -sin4(M59, 'pasado')]),
  ('y las dos cosas pueden ser azar', 'and both changes could be chance', [all(M59['sin_4_ultimas'][k]['ic95'][0] < 0 < M59['sin_4_ultimas'][k]['ic95'][1] for k in ('pasado', 'adelante'))]),
  ('En cuatro letras el giro no se puede medir: en tres', "In four lyrics the turn can't be measured: in three", [sorted((x['pasado'], x['adelante']) for x in K['no_medibles'].values()) == [(0, 0)] * 3 + [(1, 0)]]),
- ('De las otras 90, 63 van de contar a pedir, 25 van al revés', 'Of the other 90, 63 go from telling to asking, 25 go the opposite way', [len(giro), sum(x > 0 for x in giro.values()), sum(x < 0 for x in giro.values())]),
  ('En 30 de esas 63 se ven las dos mitades', 'In 30 of those 63 you can see both halves', [K['mitades']['con_las_dos'], K['mitades']['hacia_pedir']]),
- ('en 128 canciones de pop y balada y en 128 de rock', 'in 128 pop songs and ballads and in 128 rock songs', [O['pop']['textos'], O['rock']['textos']]),
  ('297 biografías en español, 109 cartas y 19 discursos', '297 biographies, 109 letters and 19 speeches', [BIO['textos'], O['cartas']['textos'], O['discursos']['textos']]),
  ('más de la mitad de los artículos trae secciones sobre el legado, los honores o la imagen pública', 'more than half of the articles have sections on legacy, honors or public image', [J('secciones')['con_legado_o_reconocimiento'] > J('secciones')['artículos'] / 2]),
  ('el pasado pierde 13 puntos, no muy lejos de los 16 que pierde en Maná', 'the past loses 13 points, not far from the 16 it loses in Maná', [-pts(BIO, 'pasado'), -pts(M, 'pasado')]),
- ('las órdenes y los futuros, casi a partes iguales', 'orders and futures take it, in almost equal parts', [abs(pts(M, 'orden') - pts(M, 'futuro')) < 1]),
  ('el pasado pierde 16 puntos y las órdenes, ruegos y futuros ganan 15; en las biografías de Wikipedia el pasado pierde 13 y el presente gana 11', 'the past loses 16 points and orders, pleas and futures gain 15; in Wikipedia biographies the past loses 13 and the present gains 11', [-pts(M, 'pasado'), pts(M, 'adelante'), -pts(BIO, 'pasado'), pts(BIO, 'presente')]),
  ('hay 15 puntos de diferencia', "requests gain 15 points more", [O['menos biografías (artículo)']['Maná']['adelante']['dif']]),
  ('66 palabras de 116 estrofas distintas; la prueba descuenta que se compararon 2.145 parejas', '66 words from 116 distinct stanzas; the test corrects for the 2,145 pairs compared', [N['palabras']['lemas'], N['palabras']['estrofas'], N['palabras']['pares']]),
@@ -80,7 +99,7 @@ F = [
  ('son −0,38 (p = 0,002) y 0,23 (p = 0,04)', "they're −0.38 (p = 0.002) and 0.23 (p = 0.04)", [B['todas']['sin_ultimo'][k][c] for k in ('pasado', 'adelante') for c in ('z', 'p')]),
  ('la subida de las órdenes es clara (p = 0,006) y la de los futuros, menos (p = 0,055); en las 59 nuevas no es clara ninguna (p = 0,14 y p = 0,54)', 'the rise in orders is clear (p = 0.006) and the rise in futures less so (p = 0.055); in the 59 new ones neither is clear (p = 0.14 and p = 0.54)', [OF['Maná']['pendiente']['orden']['p'], OF['Maná']['pendiente']['futuro']['p'], 59, OF['Maná nuevas']['pendiente']['orden']['p'], OF['Maná nuevas']['pendiente']['futuro']['p']]),
  ('cambia palabras en 29 letras', 'changes words in 29 lyrics', [K['otra_transcripcion']['cambian_las_palabras']]),
- ('En quince canciones de los ochenta, el pasado solo se puede medir en siete, y también baja (p = 0,03); las peticiones, en ocho, y no suben con claridad (p = 0,37)', "In fifteen songs from the eighties, the past can be measured in only seven, where it also falls (p = 0.03), and the requests in eight, where they don't clearly rise (p = 0.37)", [[J('tempranas')['canciones'], J('tempranas')['H6']['n'], J('tempranas')['H7']['n']] == [15, 7, 8], J('tempranas')['H6']['p'], J('tempranas')['H7']['p']]),
+ ('En quince canciones de los ochenta, el pasado solo se puede medir en siete, y también baja (p = 0,03, a una cola); las peticiones, en ocho, y no suben con claridad (p = 0,37)', "In fifteen songs from the eighties, the past can be measured in only seven, where it also falls (p = 0.03, one-sided), and the requests in eight, where they don't clearly rise (p = 0.37)", [[J('tempranas')['canciones'], J('tempranas')['H6']['n'], J('tempranas')['H7']['n']] == [15, 7, 8], J('tempranas')['H6']['p'], J('tempranas')['H7']['p']]),
  ('de los que 297 llegan a las 20 frases', '297 of which reach the 20 sentences', [W['artículos']['z']['eje']['n'], 20]),
  ('da −0,01 en Maná (p = 0,91), 0,17 en el pop (p = 0,06) y −0,32 en el rock', 'comes to −0.01 in Maná (p = 0.91), 0.17 in pop (p = 0.06) and −0.32 in rock', [J('peticion')['mana']['parcial'][0], J('peticion')['mana']['parcial'][1], *J('peticion')['pop']['parcial'], J('peticion')['rock']['parcial'][0]]),
  ('no lo hizo con claridad (p = 0,09)', "didn't clearly do so (p = 0.09)", [V['cartas']['z']['a2']['p']]),
@@ -99,14 +118,13 @@ F = [
  ('explican el 3 % del parecido en el primer caso y el 7 % en el segundo', 'explain 3% of the similarity in the first case and 7% in the second', [100 * X['tfidf']['R2'], 100 * X['densa']['R2']]),
  ('son 15 pares de estrofas con la letra igual o casi igual, contra 156 pares', 'are 15 pairs of stanzas with equal or nearly equal lyrics, against the 156', [SEL['n_copy_pairs'], SEL['n_pairs'] - SEL['n_copy_pairs']]),
  ('es de 0,39 (p = 0,01), y con los promedios, de −0,31; sin contar las copias son 0,30, que por sí sola no es clara (p = 0,10), y −0,42', "is 0.39 (p = 0.01), and with the averages it's −0.31; leaving the copies out, they're 0.30, which isn't clear on its own (p = 0.10), and −0.42", [SEL[k] for k in ('rho_text_vs_aligned', 'p_aligned_circshift_two_sided', 'rho_text_vs_block', 'rho_aligned_norep', 'p_aligned_norep', 'rho_block_norep')]),
- ('unos 124 milisegundos, y en las otras cuatro, entre 5 y 7', 'about 124 milliseconds, and in the other four by 5 to 7', [des('Como Un Perro Enloquecido'), OTRAS[0], OTRAS[-1]]),
  ('es de 0,76 en las canciones sociales y de 0,53 en las de amor (p = 0,34)', 'is 0.76 in the social songs and 0.53 in the love songs (p = 0.34)', [K['giro_por_tema'][k] for k in ('social', 'amor', 'p')]),
  ('(κ = 0,81)', '(κ = 0.81)', [kappa([s['id'] for s in S if int(s['anio']) <= 1995])]),
  ('(κ = 0,52)', '(κ = 0.52)', [kappa([s['id'] for s in S if int(s['anio']) > 1995])]),
 ]
 def cifras(t, coma):
     t = re.sub(r'κ|p = |q = ', '', t).replace('−', '-'); t = t.replace('.', '').replace(',', '.') if coma else re.sub(r'(\d),(\d{3})', r'\1\2', t)
-    return [x for x in re.findall(r'-?\d+(?:\.\d+)?', t) if x not in ('1990', '1995', '1997', '2002', '2015')]
+    return [x for x in re.findall(r'-?\d+(?:\.\d+)?', t) if x not in ('1990', '1995', '1997', '2002', '2006', '2011', '2015')]
 mal = 0
 for a, b, v in F:
     ok = [a in es, b in en]

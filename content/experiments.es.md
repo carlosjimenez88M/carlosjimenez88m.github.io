@@ -30,13 +30,13 @@ El estudio sigue las trayectorias completas además del contexto final. Incluye 
 
 El paquete de revisión funciona localmente en el navegador y te permite descargar tus valoraciones. No me las envía. Los experimentos de enrutamiento y presupuesto propuestos para la Parte III no se han ejecutado.
 
-## ¿Las canciones de Maná primero cuentan y después piden?
+## ¿Qué cambia entre el principio y el final de una canción de Maná?
 
 **Pregunta:** ¿cambia algo con regularidad entre el principio y el final de una letra, y qué medidas de texto alcanzan a verlo?
 
 **Estado:** 94 canciones de ocho discos de estudio (1990–2015), 35 para encontrar el patrón y 59 para probarlo con hipótesis escritas antes de medirlas. Se comparan con 256 canciones de otros 32 artistas y con fábulas, cartas, discursos y 297 biografías en español. Un programa anotó los verbos y dos modelos de lenguaje asignaron los temas, todavía sin anotación humana. El audio cubre cinco canciones de 1995. Las medidas nuevas usan modelos locales, sin llamadas de pago; la comparación entre letra y audio reutiliza embeddings de OpenAI de un estudio anterior.
 
-En estas letras el pasado abre la canción y la petición la cierra, con menos fuerza en las 59 de prueba, donde la mayor parte del cambio está en los cuatro últimos versos. Las biografías también dejan el pasado, pero pasan al presente. Esa comparación se hizo después de ver que el puntaje original no las separaba, así que es exploratoria. Los archivos públicos contienen medidas, títulos y palabras sueltas; no se publican letras.
+En promedio, los verbos en pasado bajan del 27 % al 9 % entre el principio y el final. Casi dos de cada tres canciones no abren en pasado, y la baja se ve también en el pop y en las biografías. Las órdenes, los ruegos y los futuros suben en los discos de 1990 a 2006 y no en los de 2011 y 2015, un corte que se eligió después de ver los datos. En las 59 de prueba, la mayor parte del cambio está en los cuatro últimos versos distintos. Los archivos públicos contienen medidas, títulos y palabras sueltas; no se publican letras.
 
 [Lee el estudio](/es/post/2026-12-29-mana-first-tell-then-ask/) · [Medidas por canción (CSV)](/research/mana-tell-ask/songs.csv) · [Principio y final de cada clase de texto (JSON)](/research/mana-tell-ask/profiles.json) · [Las dos redes (JSON)](/research/mana-tell-ask/networks.json) · [Código, hipótesis y resultados](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/mana-tell-ask)
 

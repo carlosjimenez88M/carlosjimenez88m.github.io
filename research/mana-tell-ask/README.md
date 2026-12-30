@@ -1,6 +1,6 @@
-# Primero cuentan, después piden: el arco de 94 canciones de Maná
+# En las canciones de Maná, el pasado se retira
 
-Código, hipótesis y resultados del artículo [«Primero cuentan, después piden»](https://carlosdanieljimenez.com/es/post/2026-12-29-mana-first-tell-then-ask/) ([en inglés](https://carlosdanieljimenez.com/post/2026-12-29-mana-first-tell-then-ask/)). Corpus: las 94 canciones de los ocho discos de estudio de 1990 a 2015, comparadas con pop, rock, fábulas, cartas, discursos y biografías en español. Fecha del estudio: 29 de diciembre de 2026.
+Código, hipótesis y resultados del artículo [«En las canciones de Maná, el pasado se retira»](https://carlosdanieljimenez.com/es/post/2026-12-29-mana-first-tell-then-ask/) ([en inglés](https://carlosdanieljimenez.com/post/2026-12-29-mana-first-tell-then-ask/)). Corpus: las 94 canciones de los ocho discos de estudio de 1990 a 2015, comparadas con pop, rock, fábulas, cartas, discursos y biografías en español. Fecha del estudio: 29 de diciembre de 2026. Ese mismo día se corrigió; antes se titulaba «Primero cuentan, después piden», y qué cambió está en las [notas de correcciones](https://carlosdanieljimenez.com/es/research-notes/).
 
 Lo corrieron agentes de IA, sin llamadas de pago. Las medidas nuevas usan modelos locales; la comparación entre letra y audio reutiliza los embeddings de OpenAI del [estudio anterior del disco](../mana-angeles). Ninguna persona ha revisado los verbos ni los temas.
 
@@ -10,7 +10,7 @@ Lo corrieron agentes de IA, sin llamadas de pago. Las medidas nuevas usan modelo
 
 | Carpeta | Contenido |
 | --- | --- |
-| `data/` | Lo que dibujan las figuras. `songs.csv`, `profiles.json` y `networks.json` se descargan también desde el artículo. |
+| `data/` | Lo que dibujan las figuras, y `verb_audit.csv`, la relectura a ciegas de los verbos, sin una palabra de las letras. `songs.csv`, `profiles.json` y `networks.json` se descargan también desde el artículo. |
 | `figures.py` | Dibuja las ocho figuras, en los dos idiomas y con versión para teléfono. Solo usa la biblioteca estándar. |
 | `out/` | Los resultados que cita el artículo, tal como los escribió cada script. |
 | `src/` | El análisis de las letras (Python y R) y `src/sound/`, el del audio. |
@@ -29,6 +29,7 @@ python figures.py        # vuelve a dibujar las figuras
 | En el artículo | Script | Resultado |
 | --- | --- | --- |
 | El pasado baja y las peticiones suben, por quintos y en puntos; qué ocupa el lugar del pasado | `ocupa.py` | `ocupa.json` |
+| Los discos de 2011 y 2015, las p a dos colas y con más predicciones, el disco como unidad, cuántas canciones abren en pasado, los conteos por azar, cómo piden las sociales y las de amor, y la relectura de los verbos | `revision.py` | `revision.json` |
 | La prueba en las 59 canciones nuevas (H6 y H7) | `confirm2.py` | `confirmacion2.json` |
 | Sin el último bloque; otros cortes; artista por artista; Maná con la regla de las otras bandas | `remate.py verbo` | `remate_verbo.json` |
 | Órdenes y futuros por separado | `ordenes.py` | `ordenes.json` |
@@ -54,13 +55,13 @@ python figures.py        # vuelve a dibujar las figuras
 
 Las 35 canciones de 1990, 1992 y 1995 sirvieron para buscar. Las hipótesis están en [HIPOTESIS.md](hypotheses/HIPOTESIS.md), escrita antes de bajar las 59 letras de 1997 a 2015, y en [HIPOTESIS-2.md](hypotheses/HIPOTESIS-2.md), escrita después de leerlas para asignarles tema y antes de medir nada en ellas. Las del giro son de la segunda.
 
-De 16 predicciones fallaron siete: C1, C2, C3, H8, H12, H13 y P2. Los candados 9 y 10 fijan la comparación con cartas, discursos y biografías; ahí fallaron V1, W2, W3 y una parte de V6.
+De 16 predicciones fallaron siete: C1, C2, C3, H8, H12, H13 y P2. Los candados 9 y 10 fijan la comparación con cartas, discursos y biografías; ahí fallaron V1, W2, W3 y una parte de V6. Fuera de esa cuenta falló también que el pasado bajara en el rock.
 
 La regla de la comparación con biografías no se escribió a ciegas. Otra revisión ya había visto el problema en 29 artículos, y el candado 10 se escribió después de conocer el resultado del 9.
 
-No estaba previsto y es exploratorio: qué ocupa el lugar del pasado y qué queda sin los cuatro últimos versos (`ocupa.py`), órdenes y futuros por separado, si cuentan para pedir, las cartas agrupadas por autor, el puntaje con las biografías en siete bloques, las secciones del final, el corte de 1997 del «nosotros», las medidas de la voz, los pasos que quitan variantes en letra y sonido, y la lectura de «dime qué pasó».
+No estaba previsto y es exploratorio: el corte entre 2006 y 2011, cómo piden las canciones sociales y las de amor, qué ocupa el lugar del pasado y qué queda sin los cuatro últimos versos (`ocupa.py`), órdenes y futuros por separado, si cuentan para pedir, las cartas agrupadas por autor, el puntaje con las biografías en siete bloques, las secciones del final, el corte de 1997 del «nosotros», las medidas de la voz, los pasos que quitan variantes en letra y sonido, y la lectura de «dime qué pasó».
 
-La revisión de 243 verbos que cita el artículo no se publica, porque está hecha de versos.
+La primera versión citaba una revisión de 243 verbos, ninguno de los discos de 1990 a 1995. La reemplaza `data/verb_audit.csv`: la canción, el número de verso, la clase que puso el programa y la que puso un modelo al releer sin verla. `program` queda vacío donde el programa no vio el verbo.
 
 Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la hora y la huella las puso el mismo agente que hizo el análisis. `embed.py` y `lexicon.py` no coinciden con su huella: al publicarlos se cambió en cada uno la línea con la ruta de una carpeta local. Todo lo demás coincide.
 

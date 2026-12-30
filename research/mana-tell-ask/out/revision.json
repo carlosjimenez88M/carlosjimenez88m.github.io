@@ -1,0 +1,2094 @@
+{
+ "epocas": {
+  "1990-2015": {
+   "pasado": {
+    "n": 67,
+    "z": -0.56,
+    "p": 0.0001
+   },
+   "adelante": {
+    "n": 83,
+    "z": 0.441,
+    "p": 0.0002
+   },
+   "giro": {
+    "n": 90,
+    "z": 0.564,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 62,
+    "z": 0.344,
+    "p": 0.0055
+   },
+   "futuro": {
+    "n": 55,
+    "z": 0.252,
+    "p": 0.0611
+   }
+  },
+  "1990-1995": {
+   "pasado": {
+    "n": 24,
+    "z": -0.702,
+    "p": 0.0005
+   },
+   "adelante": {
+    "n": 29,
+    "z": 0.66,
+    "p": 0.0005
+   },
+   "giro": {
+    "n": 33,
+    "z": 0.731,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 19,
+    "z": 0.612,
+    "p": 0.0061
+   },
+   "futuro": {
+    "n": 19,
+    "z": 0.535,
+    "p": 0.0171
+   }
+  },
+  "1997-2015": {
+   "pasado": {
+    "n": 43,
+    "z": -0.48,
+    "p": 0.0021
+   },
+   "adelante": {
+    "n": 54,
+    "z": 0.323,
+    "p": 0.0201
+   },
+   "giro": {
+    "n": 57,
+    "z": 0.467,
+    "p": 0.0009
+   },
+   "orden": {
+    "n": 43,
+    "z": 0.226,
+    "p": 0.137
+   },
+   "futuro": {
+    "n": 36,
+    "z": 0.102,
+    "p": 0.5401
+   }
+  },
+  "1990-2006": {
+   "pasado": {
+    "n": 51,
+    "z": -0.653,
+    "p": 0.0001
+   },
+   "adelante": {
+    "n": 61,
+    "z": 0.619,
+    "p": 0.0001
+   },
+   "giro": {
+    "n": 67,
+    "z": 0.735,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 44,
+    "z": 0.45,
+    "p": 0.0021
+   },
+   "futuro": {
+    "n": 38,
+    "z": 0.507,
+    "p": 0.0016
+   }
+  },
+  "1997-2006": {
+   "pasado": {
+    "n": 27,
+    "z": -0.609,
+    "p": 0.0012
+   },
+   "adelante": {
+    "n": 32,
+    "z": 0.581,
+    "p": 0.0013
+   },
+   "giro": {
+    "n": 34,
+    "z": 0.739,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 25,
+    "z": 0.327,
+    "p": 0.1004
+   },
+   "futuro": {
+    "n": 19,
+    "z": 0.479,
+    "p": 0.0366
+   }
+  },
+  "2011-2015": {
+   "pasado": {
+    "n": 16,
+    "z": -0.263,
+    "p": 0.2877
+   },
+   "adelante": {
+    "n": 22,
+    "z": -0.053,
+    "p": 0.8058
+   },
+   "giro": {
+    "n": 23,
+    "z": 0.065,
+    "p": 0.7469
+   },
+   "orden": {
+    "n": 18,
+    "z": 0.086,
+    "p": 0.7159
+   },
+   "futuro": {
+    "n": 17,
+    "z": -0.319,
+    "p": 0.1841
+   }
+  }
+ },
+ "corte_2006": {
+  "pasado": {
+   "dif": -0.345,
+   "p": 0.2438,
+   "p_corregido": 0.5941
+  },
+  "adelante": {
+   "dif": 0.634,
+   "p": 0.0131,
+   "p_corregido": 0.0444
+  },
+  "giro": {
+   "dif": 0.674,
+   "p": 0.0101,
+   "p_corregido": 0.0398
+  }
+ },
+ "discos": {
+  "media": {
+   "1990": {
+    "pasado": -0.39,
+    "adelante": 0.23,
+    "giro": 0.33
+   },
+   "1992": {
+    "pasado": -0.71,
+    "adelante": 0.69,
+    "giro": 0.75
+   },
+   "1995": {
+    "pasado": -0.92,
+    "adelante": 0.91,
+    "giro": 1.05
+   },
+   "1997": {
+    "pasado": -0.27,
+    "adelante": 0.36,
+    "giro": 0.37
+   },
+   "2002": {
+    "pasado": -0.74,
+    "adelante": 0.43,
+    "giro": 0.8
+   },
+   "2006": {
+    "pasado": -0.82,
+    "adelante": 0.93,
+    "giro": 1.05
+   },
+   "2011": {
+    "pasado": -0.19,
+    "adelante": -0.12,
+    "giro": -0.03
+   },
+   "2015": {
+    "pasado": -0.39,
+    "adelante": 0.03,
+    "giro": 0.19
+   }
+  },
+  "n": {
+   "1990": {
+    "pasado": 7,
+    "adelante": 7,
+    "giro": 10
+   },
+   "1992": {
+    "pasado": 7,
+    "adelante": 11,
+    "giro": 11
+   },
+   "1995": {
+    "pasado": 10,
+    "adelante": 11,
+    "giro": 12
+   },
+   "1997": {
+    "pasado": 9,
+    "adelante": 9,
+    "giro": 11
+   },
+   "2002": {
+    "pasado": 10,
+    "adelante": 12,
+    "giro": 12
+   },
+   "2006": {
+    "pasado": 8,
+    "adelante": 11,
+    "giro": 11
+   },
+   "2011": {
+    "pasado": 10,
+    "adelante": 12,
+    "giro": 13
+   },
+   "2015": {
+    "pasado": 6,
+    "adelante": 10,
+    "giro": 10
+   }
+  },
+  "p_cambio_de_signo": {
+   "cinco de prueba": {
+    "pasado": 0.0625,
+    "adelante": 0.1875,
+    "giro": 0.125
+   },
+   "ocho": {
+    "pasado": 0.0078,
+    "adelante": 0.0234,
+    "giro": 0.0156
+   },
+   "seis hasta 2006": {
+    "pasado": 0.0312,
+    "adelante": 0.0312,
+    "giro": 0.0312
+   }
+  }
+ },
+ "forma": {
+  "1990-2015": {
+   "canciones": 94,
+   "quintos": {
+    "pasado": [
+     26.7,
+     21.2,
+     13.8,
+     16.0,
+     9.4
+    ],
+    "adelante": [
+     12.6,
+     17.0,
+     19.8,
+     20.1,
+     27.5
+    ],
+    "orden": [
+     8.1,
+     10.2,
+     10.7,
+     12.1,
+     16.0
+    ],
+    "futuro": [
+     4.5,
+     6.9,
+     9.0,
+     8.0,
+     11.6
+    ],
+    "presente": [
+     55.7,
+     57.9,
+     60.9,
+     55.7,
+     56.0
+    ],
+    "irreal": [
+     5.1,
+     3.9,
+     5.6,
+     8.3,
+     7.0
+    ]
+   },
+   "n": 88,
+   "cambio": {
+    "pasado": {
+     "puntos": -16.4,
+     "ic95": [
+      -23.2,
+      -9.9
+     ]
+    },
+    "adelante": {
+     "puntos": 15.4,
+     "ic95": [
+      9.0,
+      22.1
+     ]
+    },
+    "orden": {
+     "puntos": 7.6,
+     "ic95": [
+      2.5,
+      13.1
+     ]
+    },
+    "futuro": {
+     "puntos": 7.8,
+     "ic95": [
+      3.1,
+      13.0
+     ]
+    },
+    "presente": {
+     "puntos": -1.6,
+     "ic95": [
+      -10.2,
+      6.8
+     ]
+    },
+    "irreal": {
+     "puntos": 2.6,
+     "ic95": [
+      -0.3,
+      5.9
+     ]
+    }
+   },
+   "mediana": {
+    "pasado": 0.0,
+    "adelante": 0.0,
+    "orden": 0.0,
+    "futuro": 0.0,
+    "presente": 0.0,
+    "irreal": 0.0
+   },
+   "canciones_que": {
+    "pasado": {
+     "bajan": 36,
+     "igual": 42,
+     "suben": 10
+    },
+    "adelante": {
+     "bajan": 12,
+     "igual": 36,
+     "suben": 40
+    }
+   },
+   "sin_4_ultimos": {
+    "pasado": {
+     "puntos": -10.0,
+     "ic95": [
+      -17.6,
+      -2.4
+     ]
+    },
+    "adelante": {
+     "puntos": 3.8,
+     "ic95": [
+      -1.9,
+      9.9
+     ]
+    }
+   }
+  },
+  "1990-1995": {
+   "canciones": 35,
+   "quintos": {
+    "pasado": [
+     31.4,
+     20.7,
+     14.1,
+     14.9,
+     7.1
+    ],
+    "adelante": [
+     9.5,
+     11.9,
+     17.1,
+     18.8,
+     28.5
+    ],
+    "orden": [
+     6.7,
+     6.8,
+     7.0,
+     6.5,
+     14.5
+    ],
+    "futuro": [
+     2.8,
+     5.1,
+     10.2,
+     12.3,
+     14.0
+    ],
+    "presente": [
+     56.1,
+     62.1,
+     64.4,
+     56.8,
+     57.5
+    ],
+    "irreal": [
+     3.0,
+     5.3,
+     4.3,
+     9.5,
+     7.0
+    ]
+   },
+   "n": 32,
+   "cambio": {
+    "pasado": {
+     "puntos": -25.5,
+     "ic95": [
+      -37.6,
+      -14.1
+     ]
+    },
+    "adelante": {
+     "puntos": 21.3,
+     "ic95": [
+      11.5,
+      31.5
+     ]
+    },
+    "orden": {
+     "puntos": 7.8,
+     "ic95": [
+      0.8,
+      15.2
+     ]
+    },
+    "futuro": {
+     "puntos": 13.5,
+     "ic95": [
+      4.9,
+      23.9
+     ]
+    },
+    "presente": {
+     "puntos": 0.5,
+     "ic95": [
+      -15.8,
+      17.0
+     ]
+    },
+    "irreal": {
+     "puntos": 3.7,
+     "ic95": [
+      0.4,
+      7.5
+     ]
+    }
+   },
+   "mediana": {
+    "pasado": -11.2,
+    "adelante": 17.1,
+    "orden": 0.0,
+    "futuro": 0.0,
+    "presente": 0.0,
+    "irreal": 0.0
+   },
+   "canciones_que": {
+    "pasado": {
+     "bajan": 17,
+     "igual": 14,
+     "suben": 1
+    },
+    "adelante": {
+     "bajan": 3,
+     "igual": 12,
+     "suben": 17
+    }
+   },
+   "sin_4_ultimos": {
+    "pasado": {
+     "puntos": -21.2,
+     "ic95": [
+      -35.6,
+      -7.3
+     ]
+    },
+    "adelante": {
+     "puntos": 6.6,
+     "ic95": [
+      -3.0,
+      16.5
+     ]
+    }
+   }
+  },
+  "1997-2015": {
+   "canciones": 59,
+   "quintos": {
+    "pasado": [
+     23.8,
+     21.6,
+     13.6,
+     16.6,
+     10.8
+    ],
+    "adelante": [
+     14.4,
+     20.1,
+     21.3,
+     20.8,
+     26.9
+    ],
+    "orden": [
+     8.8,
+     12.1,
+     13.0,
+     15.4,
+     16.8
+    ],
+    "futuro": [
+     5.6,
+     7.9,
+     8.3,
+     5.4,
+     10.2
+    ],
+    "presente": [
+     55.5,
+     55.4,
+     58.7,
+     55.0,
+     55.2
+    ],
+    "irreal": [
+     6.3,
+     3.0,
+     6.4,
+     7.6,
+     7.1
+    ]
+   },
+   "n": 56,
+   "cambio": {
+    "pasado": {
+     "puntos": -11.2,
+     "ic95": [
+      -19.3,
+      -3.7
+     ]
+    },
+    "adelante": {
+     "puntos": 12.0,
+     "ic95": [
+      3.8,
+      20.7
+     ]
+    },
+    "orden": {
+     "puntos": 7.5,
+     "ic95": [
+      0.7,
+      14.9
+     ]
+    },
+    "futuro": {
+     "puntos": 4.5,
+     "ic95": [
+      -0.4,
+      10.3
+     ]
+    },
+    "presente": {
+     "puntos": -2.8,
+     "ic95": [
+      -12.6,
+      6.7
+     ]
+    },
+    "irreal": {
+     "puntos": 2.0,
+     "ic95": [
+      -2.1,
+      6.5
+     ]
+    }
+   },
+   "mediana": {
+    "pasado": 0.0,
+    "adelante": 0.0,
+    "orden": 0.0,
+    "futuro": 0.0,
+    "presente": 0.0,
+    "irreal": 0.0
+   },
+   "canciones_que": {
+    "pasado": {
+     "bajan": 19,
+     "igual": 28,
+     "suben": 9
+    },
+    "adelante": {
+     "bajan": 9,
+     "igual": 24,
+     "suben": 23
+    }
+   },
+   "sin_4_ultimos": {
+    "pasado": {
+     "puntos": -3.3,
+     "ic95": [
+      -11.7,
+      4.5
+     ]
+    },
+    "adelante": {
+     "puntos": 2.2,
+     "ic95": [
+      -4.9,
+      9.8
+     ]
+    }
+   }
+  },
+  "1990-2006": {
+   "canciones": 71,
+   "quintos": {
+    "pasado": [
+     30.0,
+     22.5,
+     15.7,
+     15.8,
+     9.8
+    ],
+    "adelante": [
+     11.9,
+     15.7,
+     18.6,
+     19.9,
+     31.3
+    ],
+    "orden": [
+     8.6,
+     10.5,
+     10.3,
+     11.7,
+     18.3
+    ],
+    "futuro": [
+     3.2,
+     5.2,
+     8.3,
+     8.3,
+     12.9
+    ],
+    "presente": [
+     52.1,
+     56.9,
+     59.8,
+     54.4,
+     52.4
+    ],
+    "irreal": [
+     6.0,
+     4.9,
+     5.9,
+     9.9,
+     6.5
+    ]
+   },
+   "n": 65,
+   "cambio": {
+    "pasado": {
+     "puntos": -19.4,
+     "ic95": [
+      -27.9,
+      -11.5
+     ]
+    },
+    "adelante": {
+     "puntos": 20.1,
+     "ic95": [
+      12.4,
+      28.2
+     ]
+    },
+    "orden": {
+     "puntos": 9.2,
+     "ic95": [
+      2.9,
+      16.3
+     ]
+    },
+    "futuro": {
+     "puntos": 10.8,
+     "ic95": [
+      5.3,
+      17.4
+     ]
+    },
+    "presente": {
+     "puntos": -1.9,
+     "ic95": [
+      -12.4,
+      8.4
+     ]
+    },
+    "irreal": {
+     "puntos": 1.2,
+     "ic95": [
+      -2.0,
+      4.5
+     ]
+    }
+   },
+   "mediana": {
+    "pasado": 0.0,
+    "adelante": 7.1,
+    "orden": 0.0,
+    "futuro": 0.0,
+    "presente": 0.0,
+    "irreal": 0.0
+   },
+   "canciones_que": {
+    "pasado": {
+     "bajan": 29,
+     "igual": 30,
+     "suben": 6
+    },
+    "adelante": {
+     "bajan": 6,
+     "igual": 26,
+     "suben": 33
+    }
+   },
+   "sin_4_ultimos": {
+    "pasado": {
+     "puntos": -15.3,
+     "ic95": [
+      -24.7,
+      -6.6
+     ]
+    },
+    "adelante": {
+     "puntos": 4.6,
+     "ic95": [
+      -2.1,
+      11.4
+     ]
+    }
+   }
+  },
+  "1997-2006": {
+   "canciones": 36,
+   "quintos": {
+    "pasado": [
+     28.7,
+     24.2,
+     17.3,
+     16.7,
+     12.5
+    ],
+    "adelante": [
+     14.2,
+     19.4,
+     20.0,
+     21.0,
+     34.0
+    ],
+    "orden": [
+     10.5,
+     14.2,
+     13.5,
+     16.7,
+     22.1
+    ],
+    "futuro": [
+     3.7,
+     5.3,
+     6.5,
+     4.3,
+     11.9
+    ],
+    "presente": [
+     48.2,
+     51.9,
+     55.3,
+     52.1,
+     47.6
+    ],
+    "irreal": [
+     9.0,
+     4.5,
+     7.4,
+     10.2,
+     6.0
+    ]
+   },
+   "n": 33,
+   "cambio": {
+    "pasado": {
+     "puntos": -13.5,
+     "ic95": [
+      -25.2,
+      -3.1
+     ]
+    },
+    "adelante": {
+     "puntos": 18.9,
+     "ic95": [
+      7.4,
+      31.2
+     ]
+    },
+    "orden": {
+     "puntos": 10.6,
+     "ic95": [
+      0.2,
+      22.3
+     ]
+    },
+    "futuro": {
+     "puntos": 8.3,
+     "ic95": [
+      1.8,
+      16.4
+     ]
+    },
+    "presente": {
+     "puntos": -4.2,
+     "ic95": [
+      -17.6,
+      8.1
+     ]
+    },
+    "irreal": {
+     "puntos": -1.2,
+     "ic95": [
+      -6.3,
+      4.0
+     ]
+    }
+   },
+   "mediana": {
+    "pasado": 0.0,
+    "adelante": 0.0,
+    "orden": 0.0,
+    "futuro": 0.0,
+    "presente": 0.0,
+    "irreal": 0.0
+   },
+   "canciones_que": {
+    "pasado": {
+     "bajan": 12,
+     "igual": 16,
+     "suben": 5
+    },
+    "adelante": {
+     "bajan": 3,
+     "igual": 14,
+     "suben": 16
+    }
+   },
+   "sin_4_ultimos": {
+    "pasado": {
+     "puntos": -9.5,
+     "ic95": [
+      -20.8,
+      1.5
+     ]
+    },
+    "adelante": {
+     "puntos": 2.5,
+     "ic95": [
+      -6.5,
+      12.4
+     ]
+    }
+   }
+  },
+  "2011-2015": {
+   "canciones": 23,
+   "quintos": {
+    "pasado": [
+     16.3,
+     17.5,
+     7.7,
+     16.4,
+     8.4
+    ],
+    "adelante": [
+     14.8,
+     21.1,
+     23.4,
+     20.4,
+     16.9
+    ],
+    "orden": [
+     6.3,
+     9.0,
+     12.2,
+     13.5,
+     9.2
+    ],
+    "futuro": [
+     8.5,
+     12.1,
+     11.2,
+     7.0,
+     7.6
+    ],
+    "presente": [
+     66.8,
+     60.7,
+     64.2,
+     59.6,
+     66.1
+    ],
+    "irreal": [
+     2.0,
+     0.7,
+     4.7,
+     3.6,
+     8.6
+    ]
+   },
+   "n": 23,
+   "cambio": {
+    "pasado": {
+     "puntos": -7.9,
+     "ic95": [
+      -18.3,
+      1.4
+     ]
+    },
+    "adelante": {
+     "puntos": 2.1,
+     "ic95": [
+      -7.8,
+      12.2
+     ]
+    },
+    "orden": {
+     "puntos": 3.0,
+     "ic95": [
+      -3.2,
+      10.1
+     ]
+    },
+    "futuro": {
+     "puntos": -0.9,
+     "ic95": [
+      -7.5,
+      6.2
+     ]
+    },
+    "presente": {
+     "puntos": -0.7,
+     "ic95": [
+      -14.3,
+      14.2
+     ]
+    },
+    "irreal": {
+     "puntos": 6.6,
+     "ic95": [
+      0.2,
+      14.4
+     ]
+    }
+   },
+   "mediana": {
+    "pasado": 0.0,
+    "adelante": 0.0,
+    "orden": 0.0,
+    "futuro": 0.0,
+    "presente": 0.0,
+    "irreal": 0.0
+   },
+   "canciones_que": {
+    "pasado": {
+     "bajan": 7,
+     "igual": 12,
+     "suben": 4
+    },
+    "adelante": {
+     "bajan": 6,
+     "igual": 10,
+     "suben": 7
+    }
+   },
+   "sin_4_ultimos": {
+    "pasado": {
+     "puntos": 6.2,
+     "ic95": [
+      -4.3,
+      15.7
+     ]
+    },
+    "adelante": {
+     "puntos": 1.7,
+     "ic95": [
+      -9.4,
+      14.2
+     ]
+    }
+   }
+  },
+  "verbos_por_quinto": {
+   "mediana": [
+    5.0,
+    5.0,
+    5.0,
+    5.0,
+    4.0
+   ],
+   "ultimo_con_dos_o_menos": 27,
+   "ultimo_sin_verbos": 6
+  }
+ },
+ "recuentos": {
+  "1990-2015": {
+   "medibles": 90,
+   "van_a_pedir": 63,
+   "al_reves": 25,
+   "por_azar": 44.2,
+   "dos_mitades": 30,
+   "dos_mitades_por_azar": 17.3
+  },
+  "1990-1995": {
+   "medibles": 33,
+   "van_a_pedir": 22,
+   "al_reves": 9,
+   "por_azar": 15.9,
+   "dos_mitades": 13,
+   "dos_mitades_por_azar": 6.3
+  },
+  "1997-2015": {
+   "medibles": 57,
+   "van_a_pedir": 41,
+   "al_reves": 16,
+   "por_azar": 27.9,
+   "dos_mitades": 17,
+   "dos_mitades_por_azar": 11.0
+  },
+  "1990-2006": {
+   "medibles": 67,
+   "van_a_pedir": 48,
+   "al_reves": 17,
+   "por_azar": 32.9,
+   "dos_mitades": 26,
+   "dos_mitades_por_azar": 13.7
+  },
+  "1997-2006": {
+   "medibles": 34,
+   "van_a_pedir": 26,
+   "al_reves": 8,
+   "por_azar": 16.6,
+   "dos_mitades": 13,
+   "dos_mitades_por_azar": 7.0
+  },
+  "2011-2015": {
+   "medibles": 23,
+   "van_a_pedir": 15,
+   "al_reves": 8,
+   "por_azar": 11.1,
+   "dos_mitades": 4,
+   "dos_mitades_por_azar": 4.0
+  }
+ },
+ "momios": {
+  "pasado": {
+   "Maná 1990-2015": {
+    "por": 0.29,
+    "ic95": [
+     0.18,
+     0.45
+    ],
+    "casos": 407,
+    "verbos": 2364,
+    "p_frente_a_biografías": 0.085
+   },
+   "Maná 1997-2015": {
+    "por": 0.36,
+    "ic95": [
+     0.2,
+     0.59
+    ],
+    "casos": 264,
+    "verbos": 1575,
+    "p_frente_a_biografías": 0.483
+   },
+   "Maná 1990-2006": {
+    "por": 0.22,
+    "ic95": [
+     0.12,
+     0.38
+    ],
+    "casos": 323,
+    "verbos": 1712,
+    "p_frente_a_biografías": 0.017
+   },
+   "Maná 2011-2015": {
+    "por": 0.64,
+    "ic95": [
+     0.26,
+     1.55
+    ],
+    "casos": 84,
+    "verbos": 652,
+    "p_frente_a_biografías": 0.396
+   },
+   "pop": {
+    "por": 0.57,
+    "ic95": [
+     0.38,
+     0.82
+    ],
+    "casos": 741,
+    "verbos": 3691,
+    "p_frente_a_biografías": 0.263
+   },
+   "rock": {
+    "por": 0.76,
+    "ic95": [
+     0.54,
+     1.1
+    ],
+    "casos": 450,
+    "verbos": 2860,
+    "p_frente_a_biografías": 0.009
+   },
+   "cartas": {
+    "por": 0.34,
+    "ic95": [
+     0.2,
+     0.6
+    ],
+    "casos": 1194,
+    "verbos": 4463,
+    "p_frente_a_biografías": 0.415
+   },
+   "discursos": {
+    "por": 0.19,
+    "ic95": [
+     0.09,
+     0.41
+    ],
+    "casos": 196,
+    "verbos": 781,
+    "p_frente_a_biografías": 0.038
+   },
+   "biografías": {
+    "por": 0.44,
+    "ic95": [
+     0.36,
+     0.54
+    ],
+    "casos": 16152,
+    "verbos": 20365
+   }
+  },
+  "adelante": {
+   "Maná 1990-2015": {
+    "por": 2.64,
+    "ic95": [
+     1.61,
+     4.6
+    ],
+    "casos": 429,
+    "verbos": 2364,
+    "p_frente_a_biografías": 0.35
+   },
+   "Maná 1997-2015": {
+    "por": 2.06,
+    "ic95": [
+     1.16,
+     3.89
+    ],
+    "casos": 298,
+    "verbos": 1575,
+    "p_frente_a_biografías": 0.743
+   },
+   "Maná 1990-2006": {
+    "por": 4.26,
+    "ic95": [
+     2.45,
+     7.78
+    ],
+    "casos": 307,
+    "verbos": 1712,
+    "p_frente_a_biografías": 0.054
+   },
+   "Maná 2011-2015": {
+    "por": 0.9,
+    "ic95": [
+     0.44,
+     2.21
+    ],
+    "casos": 122,
+    "verbos": 652,
+    "p_frente_a_biografías": 0.218
+   },
+   "pop": {
+    "por": 1.66,
+    "ic95": [
+     1.14,
+     2.45
+    ],
+    "casos": 566,
+    "verbos": 3691,
+    "p_frente_a_biografías": 0.873
+   },
+   "rock": {
+    "por": 1.64,
+    "ic95": [
+     1.03,
+     2.59
+    ],
+    "casos": 438,
+    "verbos": 2860,
+    "p_frente_a_biografías": 0.851
+   },
+   "cartas": {
+    "por": 2.93,
+    "ic95": [
+     1.84,
+     4.68
+    ],
+    "casos": 438,
+    "verbos": 4463,
+    "p_frente_a_biografías": 0.255
+   },
+   "discursos": {
+    "por": 7.77,
+    "ic95": [
+     1.64,
+     80.89
+    ],
+    "casos": 50,
+    "verbos": 781,
+    "p_frente_a_biografías": 0.102
+   },
+   "biografías": {
+    "por": 1.78,
+    "ic95": [
+     0.9,
+     3.52
+    ],
+    "casos": 169,
+    "verbos": 20365
+   }
+  },
+  "orden": {
+   "Maná 1990-2015": {
+    "por": 2.48,
+    "ic95": [
+     1.41,
+     4.77
+    ],
+    "casos": 255,
+    "verbos": 2364,
+    "p_frente_a_biografías": 0.072
+   },
+   "Maná 1997-2015": {
+    "por": 2.12,
+    "ic95": [
+     1.07,
+     4.55
+    ],
+    "casos": 185,
+    "verbos": 1575,
+    "p_frente_a_biografías": 0.15
+   },
+   "Maná 1990-2006": {
+    "por": 3.07,
+    "ic95": [
+     1.5,
+     6.45
+    ],
+    "casos": 192,
+    "verbos": 1712,
+    "p_frente_a_biografías": 0.044
+   },
+   "Maná 2011-2015": {
+    "por": 1.4,
+    "ic95": [
+     0.57,
+     4.88
+    ],
+    "casos": 63,
+    "verbos": 652,
+    "p_frente_a_biografías": 0.479
+   },
+   "pop": {
+    "por": 1.61,
+    "ic95": [
+     0.99,
+     2.72
+    ],
+    "casos": 346,
+    "verbos": 3691,
+    "p_frente_a_biografías": 0.26
+   },
+   "rock": {
+    "por": 1.33,
+    "ic95": [
+     0.75,
+     2.32
+    ],
+    "casos": 227,
+    "verbos": 2860,
+    "p_frente_a_biografías": 0.438
+   },
+   "cartas": {
+    "por": 7.94,
+    "ic95": [
+     3.43,
+     20.35
+    ],
+    "casos": 115,
+    "verbos": 4463,
+    "p_frente_a_biografías": 0.001
+   },
+   "discursos": {
+    "por": 5.86,
+    "ic95": [
+     0.49,
+     1062.99
+    ],
+    "casos": 13,
+    "verbos": 781,
+    "p_frente_a_biografías": 0.138
+   },
+   "biografías": {
+    "por": 0.86,
+    "ic95": [
+     0.31,
+     2.35
+    ],
+    "casos": 91,
+    "verbos": 20365
+   }
+  },
+  "futuro": {
+   "Maná 1990-2015": {
+    "por": 2.29,
+    "ic95": [
+     1.13,
+     5.07
+    ],
+    "casos": 174,
+    "verbos": 2364,
+    "p_frente_a_biografías": 0.35
+   },
+   "Maná 1997-2015": {
+    "por": 1.63,
+    "ic95": [
+     0.72,
+     4.02
+    ],
+    "casos": 113,
+    "verbos": 1575,
+    "p_frente_a_biografías": 0.137
+   },
+   "Maná 1990-2006": {
+    "por": 5.02,
+    "ic95": [
+     2.09,
+     12.89
+    ],
+    "casos": 115,
+    "verbos": 1712,
+    "p_frente_a_biografías": 0.787
+   },
+   "Maná 2011-2015": {
+    "por": 0.58,
+    "ic95": [
+     0.23,
+     1.5
+    ],
+    "casos": 59,
+    "verbos": 652,
+    "p_frente_a_biografías": 0.001
+   },
+   "pop": {
+    "por": 1.56,
+    "ic95": [
+     0.98,
+     2.54
+    ],
+    "casos": 220,
+    "verbos": 3691,
+    "p_frente_a_biografías": 0.065
+   },
+   "rock": {
+    "por": 1.88,
+    "ic95": [
+     0.97,
+     3.64
+    ],
+    "casos": 211,
+    "verbos": 2860,
+    "p_frente_a_biografías": 0.171
+   },
+   "cartas": {
+    "por": 1.94,
+    "ic95": [
+     1.16,
+     3.4
+    ],
+    "casos": 323,
+    "verbos": 4463,
+    "p_frente_a_biografías": 0.143
+   },
+   "discursos": {
+    "por": 7.96,
+    "ic95": [
+     1.42,
+     204.18
+    ],
+    "casos": 37,
+    "verbos": 781,
+    "p_frente_a_biografías": 0.57
+   },
+   "biografías": {
+    "por": 4.32,
+    "ic95": [
+     1.65,
+     12.17
+    ],
+    "casos": 78,
+    "verbos": 20365
+   }
+  }
+ },
+ "familias": {
+  "6 pruebas, una cola": {
+   "H6": {
+    "p": 0.001,
+    "holm": 0.0042,
+    "bh": 0.0021
+   },
+   "H7": {
+    "p": 0.0088,
+    "holm": 0.0263,
+    "bh": 0.0124
+   }
+  },
+  "6 pruebas, dos colas": {
+   "H6": {
+    "p": 0.0021,
+    "holm": 0.0084,
+    "bh": 0.0042
+   },
+   "H7": {
+    "p": 0.0175,
+    "holm": 0.0525,
+    "bh": 0.0247
+   }
+  },
+  "11 pruebas, una cola": {
+   "H6": {
+    "p": 0.001,
+    "holm": 0.0095,
+    "bh": 0.0038
+   },
+   "H7": {
+    "p": 0.0088,
+    "holm": 0.0613,
+    "bh": 0.0162
+   }
+  },
+  "11 pruebas, dos colas": {
+   "H6": {
+    "p": 0.0021,
+    "holm": 0.0189,
+    "bh": 0.0077
+   },
+   "H7": {
+    "p": 0.0175,
+    "holm": 0.1225,
+    "bh": 0.0324
+   }
+  },
+  "16 pruebas, una cola": {
+   "H6": {
+    "p": 0.001,
+    "holm": 0.0147,
+    "bh": 0.0056
+   },
+   "H7": {
+    "p": 0.0088,
+    "holm": 0.105,
+    "bh": 0.0235
+   }
+  },
+  "16 pruebas, dos colas": {
+   "H6": {
+    "p": 0.0021,
+    "holm": 0.0294,
+    "bh": 0.0112
+   },
+   "H7": {
+    "p": 0.0175,
+    "holm": 0.21,
+    "bh": 0.0471
+   }
+  }
+ },
+ "sin_medir": {
+  "1990-2015": {
+   "pasado": {
+    "medidas": 67,
+    "media": -0.56,
+    "fuera": 27,
+    "sin_un_caso": 26,
+    "con_ceros": -0.399
+   },
+   "adelante": {
+    "medidas": 83,
+    "media": 0.441,
+    "fuera": 11,
+    "sin_un_caso": 11,
+    "con_ceros": 0.389
+   }
+  },
+  "1997-2015": {
+   "pasado": {
+    "medidas": 43,
+    "media": -0.48,
+    "fuera": 16,
+    "sin_un_caso": 15,
+    "con_ceros": -0.35
+   },
+   "adelante": {
+    "medidas": 54,
+    "media": 0.323,
+    "fuera": 5,
+    "sin_un_caso": 5,
+    "con_ceros": 0.295
+   }
+  }
+ },
+ "regla_de_signos": {
+  "pasado": {
+   "barajas": 2952,
+   "falsos": 200,
+   "pasan_la_regla": 0.88
+  },
+  "adelante": {
+   "barajas": 5718,
+   "falsos": 200,
+   "pasan_la_regla": 0.78
+  }
+ },
+ "ultimo_tercio": {
+  "c1 | 1995": {
+   "futuro_entre_lo_que_se_pide": {
+    "social": 0.76,
+    "amor": 0.12,
+    "dif": 0.638,
+    "p": 0.0253
+   },
+   "futuros_y_ordenes": {
+    "social": [
+     11,
+     5
+    ],
+    "amor": [
+     1,
+     8
+    ]
+   },
+   "futuro_entre_todos_los_verbos": {
+    "social": 19.1,
+    "amor": 2.3,
+    "dif": 16.728,
+    "p": 0.007
+   }
+  },
+  "c1 | 1990-1997": {
+   "futuro_entre_lo_que_se_pide": {
+    "social": 0.77,
+    "amor": 0.21,
+    "dif": 0.556,
+    "p": 0.0022
+   },
+   "futuros_y_ordenes": {
+    "social": [
+     16,
+     7
+    ],
+    "amor": [
+     6,
+     32
+    ]
+   },
+   "futuro_entre_todos_los_verbos": {
+    "social": 12.9,
+    "amor": 4.1,
+    "dif": 8.709,
+    "p": 0.0171
+   }
+  },
+  "c1 | 2002-2015": {
+   "futuro_entre_lo_que_se_pide": {
+    "social": 0.33,
+    "amor": 0.38,
+    "dif": -0.043,
+    "p": 0.8201
+   },
+   "futuros_y_ordenes": {
+    "social": [
+     4,
+     19
+    ],
+    "amor": [
+     23,
+     39
+    ]
+   },
+   "futuro_entre_todos_los_verbos": {
+    "social": 5.4,
+    "amor": 7.9,
+    "dif": -2.486,
+    "p": 0.4319
+   }
+  },
+  "c2 | 1995": {
+   "futuro_entre_lo_que_se_pide": {
+    "social": 0.79,
+    "amor": 0.23,
+    "dif": 0.554,
+    "p": 0.0535
+   },
+   "futuros_y_ordenes": {
+    "social": [
+     9,
+     4
+    ],
+    "amor": [
+     3,
+     9
+    ]
+   },
+   "futuro_entre_todos_los_verbos": {
+    "social": 18.7,
+    "amor": 5.4,
+    "dif": 13.266,
+    "p": 0.0361
+   }
+  },
+  "c2 | 1990-1997": {
+   "futuro_entre_lo_que_se_pide": {
+    "social": 0.86,
+    "amor": 0.23,
+    "dif": 0.627,
+    "p": 0.0017
+   },
+   "futuros_y_ordenes": {
+    "social": [
+     13,
+     4
+    ],
+    "amor": [
+     7,
+     30
+    ]
+   },
+   "futuro_entre_todos_los_verbos": {
+    "social": 14.4,
+    "amor": 4.6,
+    "dif": 9.856,
+    "p": 0.0212
+   }
+  },
+  "c2 | 2002-2015": {
+   "futuro_entre_lo_que_se_pide": {
+    "social": 0.42,
+    "amor": 0.27,
+    "dif": 0.149,
+    "p": 0.3824
+   },
+   "futuros_y_ordenes": {
+    "social": [
+     5,
+     17
+    ],
+    "amor": [
+     17,
+     39
+    ]
+   },
+   "futuro_entre_todos_los_verbos": {
+    "social": 9.4,
+    "amor": 6.1,
+    "dif": 3.343,
+    "p": 0.2871
+   }
+  }
+ },
+ "principio": {
+  "1990-2015": {
+   "canciones": 94,
+   "primer_verbo_en_pasado": 34,
+   "algun_pasado_en_el_primer_quinto": 49,
+   "sin_pasado": 26
+  },
+  "1990-1995": {
+   "canciones": 35,
+   "primer_verbo_en_pasado": 14,
+   "algun_pasado_en_el_primer_quinto": 20,
+   "sin_pasado": 11
+  },
+  "1997-2015": {
+   "canciones": 59,
+   "primer_verbo_en_pasado": 20,
+   "algun_pasado_en_el_primer_quinto": 29,
+   "sin_pasado": 15
+  },
+  "1990-2006": {
+   "canciones": 71,
+   "primer_verbo_en_pasado": 29,
+   "algun_pasado_en_el_primer_quinto": 39,
+   "sin_pasado": 19
+  },
+  "1997-2006": {
+   "canciones": 36,
+   "primer_verbo_en_pasado": 15,
+   "algun_pasado_en_el_primer_quinto": 19,
+   "sin_pasado": 8
+  },
+  "2011-2015": {
+   "canciones": 23,
+   "primer_verbo_en_pasado": 5,
+   "algun_pasado_en_el_primer_quinto": 10,
+   "sin_pasado": 7
+  }
+ },
+ "auditoria": {
+  "verbos": 915,
+  "clase_cambiada": 2.5,
+  "por_extremo": {
+   "1": 1.0,
+   "5": 4.5
+  },
+  "sin_ver": 14,
+  "peticiones": {
+   "acierta": 97.0,
+   "encuentra": 90.0
+  },
+  "cambio": {
+   "1990-2015 | programa": {
+    "pasado": {
+     "puntos": -16.4,
+     "ic95": [
+      -23.2,
+      -9.9
+     ]
+    },
+    "adelante": {
+     "puntos": 15.4,
+     "ic95": [
+      9.0,
+      22.1
+     ]
+    }
+   },
+   "1997-2015 | programa": {
+    "pasado": {
+     "puntos": -11.2,
+     "ic95": [
+      -19.3,
+      -3.7
+     ]
+    },
+    "adelante": {
+     "puntos": 12.0,
+     "ic95": [
+      3.8,
+      20.7
+     ]
+    }
+   },
+   "1990-2006 | programa": {
+    "pasado": {
+     "puntos": -19.4,
+     "ic95": [
+      -27.9,
+      -11.5
+     ]
+    },
+    "adelante": {
+     "puntos": 20.1,
+     "ic95": [
+      12.4,
+      28.2
+     ]
+    }
+   },
+   "2011-2015 | programa": {
+    "pasado": {
+     "puntos": -7.9,
+     "ic95": [
+      -18.3,
+      1.4
+     ]
+    },
+    "adelante": {
+     "puntos": 2.1,
+     "ic95": [
+      -7.8,
+      12.2
+     ]
+    }
+   },
+   "1990-2015 | releído": {
+    "pasado": {
+     "puntos": -15.7,
+     "ic95": [
+      -22.5,
+      -9.3
+     ]
+    },
+    "adelante": {
+     "puntos": 16.5,
+     "ic95": [
+      10.0,
+      23.2
+     ]
+    }
+   },
+   "1997-2015 | releído": {
+    "pasado": {
+     "puntos": -10.4,
+     "ic95": [
+      -18.4,
+      -3.2
+     ]
+    },
+    "adelante": {
+     "puntos": 13.8,
+     "ic95": [
+      5.2,
+      22.9
+     ]
+    }
+   },
+   "1990-2006 | releído": {
+    "pasado": {
+     "puntos": -18.7,
+     "ic95": [
+      -27.1,
+      -10.9
+     ]
+    },
+    "adelante": {
+     "puntos": 20.7,
+     "ic95": [
+      13.1,
+      28.8
+     ]
+    }
+   },
+   "2011-2015 | releído": {
+    "pasado": {
+     "puntos": -6.8,
+     "ic95": [
+      -17.2,
+      2.4
+     ]
+    },
+    "adelante": {
+     "puntos": 4.4,
+     "ic95": [
+      -6.5,
+      15.8
+     ]
+    }
+   }
+  }
+ },
+ "otra_transcripcion": {
+  "1990-2015": {
+   "pasado": {
+    "n": 67,
+    "z": -0.493,
+    "p": 0.0001
+   },
+   "adelante": {
+    "n": 80,
+    "z": 0.461,
+    "p": 0.0001
+   },
+   "giro": {
+    "n": 88,
+    "z": 0.561,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 59,
+    "z": 0.399,
+    "p": 0.0018
+   },
+   "futuro": {
+    "n": 55,
+    "z": 0.208,
+    "p": 0.1246
+   }
+  },
+  "1990-1995": {
+   "pasado": {
+    "n": 24,
+    "z": -0.685,
+    "p": 0.0009
+   },
+   "adelante": {
+    "n": 28,
+    "z": 0.711,
+    "p": 0.0003
+   },
+   "giro": {
+    "n": 32,
+    "z": 0.774,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 18,
+    "z": 0.695,
+    "p": 0.0026
+   },
+   "futuro": {
+    "n": 19,
+    "z": 0.533,
+    "p": 0.0185
+   }
+  },
+  "1997-2015": {
+   "pasado": {
+    "n": 43,
+    "z": -0.386,
+    "p": 0.0126
+   },
+   "adelante": {
+    "n": 52,
+    "z": 0.326,
+    "p": 0.017
+   },
+   "giro": {
+    "n": 56,
+    "z": 0.44,
+    "p": 0.0007
+   },
+   "orden": {
+    "n": 41,
+    "z": 0.27,
+    "p": 0.085
+   },
+   "futuro": {
+    "n": 36,
+    "z": 0.037,
+    "p": 0.8326
+   }
+  },
+  "1990-2006": {
+   "pasado": {
+    "n": 51,
+    "z": -0.586,
+    "p": 0.0001
+   },
+   "adelante": {
+    "n": 58,
+    "z": 0.661,
+    "p": 0.0001
+   },
+   "giro": {
+    "n": 65,
+    "z": 0.749,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 41,
+    "z": 0.527,
+    "p": 0.001
+   },
+   "futuro": {
+    "n": 38,
+    "z": 0.462,
+    "p": 0.0042
+   }
+  },
+  "1997-2006": {
+   "pasado": {
+    "n": 27,
+    "z": -0.497,
+    "p": 0.0121
+   },
+   "adelante": {
+    "n": 30,
+    "z": 0.614,
+    "p": 0.0008
+   },
+   "giro": {
+    "n": 33,
+    "z": 0.725,
+    "p": 0.0001
+   },
+   "orden": {
+    "n": 23,
+    "z": 0.396,
+    "p": 0.0575
+   },
+   "futuro": {
+    "n": 19,
+    "z": 0.392,
+    "p": 0.0861
+   }
+  },
+  "2011-2015": {
+   "pasado": {
+    "n": 16,
+    "z": -0.2,
+    "p": 0.4287
+   },
+   "adelante": {
+    "n": 22,
+    "z": -0.068,
+    "p": 0.7574
+   },
+   "giro": {
+    "n": 23,
+    "z": 0.031,
+    "p": 0.8845
+   },
+   "orden": {
+    "n": 18,
+    "z": 0.108,
+    "p": 0.6557
+   },
+   "futuro": {
+    "n": 17,
+    "z": -0.36,
+    "p": 0.142
+   }
+  }
+ }
+}

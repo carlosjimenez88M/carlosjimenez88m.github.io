@@ -3,8 +3,8 @@ Uso: export_public.py <carpeta de salida> <canciones.csv>      lee private/ y ou
 """
 import json, sys
 sys.path.insert(0, 'src')
-import pandas as pd
-import tags, contraste as Q, corpus as C, tiempos as T, nosotros as N, vecinos as V
+import numpy as np, pandas as pd
+import tags, contraste as Q, corpus as C, tiempos as T, nosotros as N, ocupa as X, vecinos as V
 
 OUT, CAN = sys.argv[1:3]
 S, U = Q.carga('base', 'ext')
@@ -15,12 +15,16 @@ d.to_csv(f'{OUT}/songs.csv')
 
 W = json.load(open('out/vecinos.json')) | {'artículos': json.load(open('out/vecinos2.json'))['artículos']}
 ZV = pd.read_csv('out/vecinos_z.csv', index_col=[0, 1])
-primeras = [s for s in S if C.YEAR[s[:3]] <= 1995]
-W['Maná primeras (35)'] = dict(textos=len(primeras), perfil=Q.perfil({s: S[s] for s in primeras}, U),
-                               z={k: V.media(ZV.loc['Maná'][k][primeras]) for k in ('pasado', 'adelante', 'giro', 'eje', 'a1', 'a2')})
-NOMBRE = {'mana': 'Maná', 'mana_first': 'Maná primeras (35)', 'mana_new': 'Maná nuevas (59)', 'pop': 'pop', 'rock': 'rock', 'fables': 'Samaniego', 'rhymes': 'Bécquer', 'letters': 'cartas',
-          'speeches': 'discursos', 'biography_leads': 'biografías', 'biographies': 'artículos'}
 O = json.load(open('out/ocupa.json'))
+EPOCAS = {'Maná primeras (35)': (1990, 1995), 'Maná 1997-2006 (36)': (1997, 2006), 'Maná 2011-2015 (23)': (2011, 2015)}      # el corte de 2006 se eligió después de ver los datos
+for g, (a, b) in EPOCAS.items():
+    e = [s for s in S if a <= C.YEAR[s[:3]] <= b]
+    W[g] = dict(textos=len(e), perfil=Q.perfil({s: S[s] for s in e}, U), z={k: V.media(ZV.loc['Maná'][k][e]) for k in ('pasado', 'adelante', 'giro', 'eje', 'a1', 'a2')})
+    if g not in O:
+        F = X.cambios({s: S[s] for s in e}, U)[1]
+        O[g] = dict(n=len(F), cambio=X.resumen(F, np.random.default_rng(Q.SEED)))
+NOMBRE = {'mana': 'Maná', 'mana_first': 'Maná primeras (35)', 'mana_new': 'Maná nuevas (59)', 'mana_1997_2006': 'Maná 1997-2006 (36)', 'mana_2011_2015': 'Maná 2011-2015 (23)', 'pop': 'pop', 'rock': 'rock', 'fables': 'Samaniego', 'rhymes': 'Bécquer', 'letters': 'cartas',
+          'speeches': 'discursos', 'biography_leads': 'biografías', 'biographies': 'artículos'}
 GRUPO = {'cartas': 'cartas', 'discursos': 'discursos', 'biografías': 'biografías (entradilla)', 'artículos': 'biografías (artículo)'}
 CLASE = dict(past='pasado', forward='adelante', orders='orden', futures='futuro', unreal='irreal', present='presente')
 MEDIDA = dict(past='pasado', forward='adelante', turn='giro', axis='eje', stops_telling='a1', asks='a2')

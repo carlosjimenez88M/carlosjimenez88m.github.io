@@ -18,6 +18,17 @@ Esta publicación reúne interpretación y experimentos. Una lectura musical es 
 
 El [índice de experimentos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
+## 29 de diciembre de 2026: Maná, el pasado se retira y la petición no siempre llega
+
+El [artículo](/es/post/2026-12-29-mana-first-tell-then-ask/) se titulaba «Primero cuentan, después piden», y decía que el pasado abre la letra y la petición la cierra. Cuatro modelos de familias distintas lo revisaron, y sus críticas se comprobaron con los datos del estudio. Esa afirmación no aguanta entera, así que cambian el título, el resumen y la primera figura. Las cuentas están en [este JSON](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/mana-tell-ask/out/revision.json).
+
+- **La petición no sube en todo el catálogo.** Sube en los seis discos de 1990 a 2006 y no en los de 2011 y 2015. El estudio ya tenía ese dato y el artículo no lo contaba. El corte se eligió después de ver los resultados, y ahora el artículo lo dice donde lo usa por primera vez.
+- **El artículo contaba un promedio como si fuera cada canción.** El primer verso con verbo lo lleva en pasado solo en 34 de las 94, y en 42 de las 88 que se pueden comparar la parte de pasado es la misma al principio y al final.
+- **La baja del pasado no es de Maná.** También está en el pop, y la regla escrita antes de comparar la atribuye a la balada. En el rock se había previsto y falló. Frente a las biografías de Wikipedia, lo que separa a las canciones es cuánto piden, y no que la petición crezca más en proporción.
+- **Las p de la petición eran las más favorables.** Se publicaron a una cola y corregidas por seis predicciones. A dos colas, la subida en las 59 canciones de prueba pasa de 0,026 a 0,053, y con las 16 predicciones del estudio, a 0,21. La baja del pasado resiste en todos los casos.
+- **Se retiran otras afirmaciones.** El bosque y la ruptura no piden lo mismo: entre 1990 y 1997 las canciones sociales anuncian y las de amor ordenan, y después esa diferencia desaparece. *El reloj cucú* alterna el ruego y el relato, y *Selva negra* solo termina con «dime qué pasó» al cantarse. La relación entre letra y acordes sin las variantes del estribillo no es firme. También sale la coincidencia de *Como un perro enloquecido*.
+- **Se releyeron los verbos.** La revisión de 243 que citaba el artículo no incluía ninguno de los discos de 1990 a 1995. Un modelo releyó a ciegas los 915 del primer quinto y del último y cambió de clase el 2,5 %, sin que cambie el resultado. Ninguna persona los ha revisado todavía.
+
 ## 29 de diciembre de 2026: pipeline de MLOps, parte 2
 
 La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) de la serie se reescribió después de una corrida nueva de los siete pasos. El proyecto ya no usa Weights & Biases, y el error de preprocesamiento del API está corregido. El MAPE del modelo ajustado es ahora 16,64 %, frente al 16,55 % de febrero. La cifra anterior salió de una búsqueda que elegía al ganador con los datos de test; la nueva usa validación cruzada con los datos de entrenamiento. El algoritmo todavía se elige con los datos de test, así que la cifra nueva sigue siendo algo optimista. Las Partes 1 y 3 conservan los resultados de febrero, con una nota.
