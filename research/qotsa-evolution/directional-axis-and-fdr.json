@@ -1,6 +1,7 @@
 {
  "schema": "qotsa-directional-axis-and-fdr-v1",
- "status": "pre_registered_axes_local_models_only",
+ "status": "local_models_only",
+ "axes_note": "Axes and results entered git in one commit (31232ff5, 29 December 2026), so git can't show that the axes came first. The axes for single songs were written after a close reading of those songs.",
  "axes_sha256": "e033af589d42f01064b5dea9c4a682343f7b715e8789e4743f18a6c845c766d0",
  "axes_sha256_as_run": "49684cc86b10b8ce84f21e93afa1429de3aa33e5d07e72ae27b8c62893831b42",
  "corrections": [
@@ -1792,13 +1793,13 @@
      "holm_p": 0.382
     },
     {
-     "test": "prereg_rubric_Mini",
+     "test": "first_rubric_Mini",
      "p_raw": 0.0131,
      "bh_q": 0.0262,
      "holm_p": 0.1048
     },
     {
-     "test": "prereg_rubric_Haiku",
+     "test": "first_rubric_Haiku",
      "p_raw": 0.6291,
      "bh_q": 0.6775,
      "holm_p": 1.0
@@ -2004,7 +2005,7 @@
    ]
   },
   "catalog_wide_axes": {
-   "family": "Catalog-wide pre-registered axes (3 axes x 4 encoders x 2 contrasts)",
+   "family": "Catalog-wide axes (3 axes x 4 encoders x 2 contrasts)",
    "n_tests": 24,
    "n_raw_lt_0_05": 3,
    "n_bh_lt_0_05": 1,
@@ -2677,13 +2678,13 @@
      "holm_p": 1.0
     },
     {
-     "test": "prereg_rubric_Mini",
+     "test": "first_rubric_Mini",
      "p_raw": 0.0131,
      "bh_q": 0.0522,
      "holm_p": 1.0
     },
     {
-     "test": "prereg_rubric_Haiku",
+     "test": "first_rubric_Haiku",
      "p_raw": 0.6291,
      "bh_q": 0.8018,
      "holm_p": 1.0

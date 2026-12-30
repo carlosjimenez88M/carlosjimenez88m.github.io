@@ -1,6 +1,7 @@
 {
   "schema": "rag-relational-benchmark-protocol-v2",
   "status": "locked_before_validation_and_scoring",
+  "status_note": "Git can't confirm the status above. This protocol, the items, the audit and the results entered the repository in one commit, 31232ff5, on 29 December 2026.",
   "language": "en",
   "purpose": "Direct test of whether local dense bi-encoders and cross-encoder retrieval rerankers preserve participant roles, temporal/causal order, and conditional dependency when right and wrong candidates contain the exact same words and two paraphrase frames cancel out surface position. Designed to double as a standalone RAG regression test.",
   "hypotheses": {

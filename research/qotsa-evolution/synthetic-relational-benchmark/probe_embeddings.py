@@ -29,10 +29,12 @@ Strict zero-leakage protocol:
   4. Cross-template check (leave-one-subcategory-out): train on 6 subcategories, test on
      the unseen 7th subcategory to separate general relational geometry from template cues.
 
-Zero paid API calls. Uses only local cached bi-encoders.
+Uses the essay's four embedding models, and no paid API.
+
+  python probe_embeddings.py --out probe-results.json
 """
 from pathlib import Path
-import hashlib
+import argparse
 import json
 import os
 import warnings
@@ -46,47 +48,20 @@ import torch
 import torch.nn as nn
 from sentence_transformers import SentenceTransformer
 
+from run_benchmark import CATEGORIES, ESSAY_MODELS, SEED, cache_folder, load_items, pick_device
+
 warnings.filterwarnings("ignore", category=FutureWarning)
 
-HERE = Path(__file__).resolve().parent
-ITEMS_PATH = HERE / "items.json"
-OUT_PATH = HERE / "probe-results.json"
-DEFAULT_MODEL_CACHE = Path(
-    "/Users/carlosdaniel/Documents/Projects/Personal/carlosjimenez88m.github.io/.research-cache/fear-lyrics/model-cache"
-)
-MODEL_CACHE = Path(os.environ.get("QOTSA_MODEL_CACHE", str(DEFAULT_MODEL_CACHE)))
-SEED = 20261103
-CATEGORIES = ("roles", "order", "condition")
 C_GRID = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0]
-
-BIENCODERS = {
-    "bge_m3": ("BAAI/bge-m3", "", "", False),
-    "e5_large": (
-        "intfloat/multilingual-e5-large-instruct",
-        "Instruct: Given a query, retrieve the passage that expresses the exact same relation.\nQuery: ",
-        "",
-        True,
-    ),
-    "e5_small": ("intfloat/multilingual-e5-small", "query: ", "passage: ", True),
-    "minilm": (
-        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-        "",
-        "",
-        True,
-    ),
-}
+BIENCODERS = {name: model for name, model in ESSAY_MODELS.items() if model.kind == "embedding"}
 
 
-def encode_items(items, spec, device):
-    mid, qp, dp, use_cf = spec
-    kwargs = {"device": device, "local_files_only": True}
-    if use_cf:
-        kwargs["cache_folder"] = str(MODEL_CACHE)
-    model = SentenceTransformer(mid, **kwargs)
+def encode_items(items, spec, device, offline):
+    model = SentenceTransformer(spec.id, device=device, revision=spec.revision, cache_folder=cache_folder(spec.id), local_files_only=offline)
     unique_cands = sorted({t for it in items for t in (it["c1"], it["c2"])})
     unique_queries = sorted({c["query"] for it in items for c in it["comparisons"]})
-    cand_vecs = model.encode([dp + t for t in unique_cands], normalize_embeddings=True, batch_size=64, show_progress_bar=False)
-    query_vecs = model.encode([qp + t for t in unique_queries], normalize_embeddings=True, batch_size=64, show_progress_bar=False)
+    cand_vecs = model.encode([spec.passage_prefix + t for t in unique_cands], normalize_embeddings=True, batch_size=64, show_progress_bar=False)
+    query_vecs = model.encode([spec.query_prefix + t for t in unique_queries], normalize_embeddings=True, batch_size=64, show_progress_bar=False)
     del model
     if device == "mps":
         torch.mps.empty_cache()
@@ -261,12 +236,15 @@ def eval_preds(correct_mask, cats, sorders, item_idx):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--out", type=Path, help="write the results here")
+    parser.add_argument("--device", default="auto", help="cpu, cuda or mps; without it, the fastest one available")
+    parser.add_argument("--offline", action="store_true", help="don't download anything")
+    args = parser.parse_args()
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = pick_device(args.device)
 
-    raw = ITEMS_PATH.read_text()
-    items_sha = hashlib.sha256(raw.encode()).hexdigest()
-    items = json.loads(raw)["items"]
+    items, items_sha = load_items()
     item_subs = np.array([it["subcategory"] for it in items])
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     item_folds = list(skf.split(np.arange(len(items)), item_subs))
@@ -277,7 +255,7 @@ def main():
         "timing": "post_hoc_after_cosine_scoring",
         "items_sha256": items_sha,
         "n_items": len(items),
-        "n_comparisons": 840,
+        "n_comparisons": sum(len(it["comparisons"]) for it in items),
         "cv_design": "5-fold StratifiedKFold over item_id (stratified by subcategory; all 4 comparisons of an item stay in the same fold; zero pair leakage; scalers and C tuned inside each training fold).",
         "cross_template_design": "Leave-one-subcategory-out (train on 6 subcategories, test on unseen 7th subcategory).",
         "models": {},
@@ -287,7 +265,7 @@ def main():
     print("-" * 82)
 
     for mkey, spec in BIENCODERS.items():
-        c_map, q_map = encode_items(items, spec, device)
+        c_map, q_map = encode_items(items, spec, device, args.offline)
         X_had, X_diff_only, Vq, V1, V2, y, item_idx, cats, subs, sorders = build_arrays(items, c_map, q_map)
         cos_margins = np.sum(Vq * V1, axis=1) - np.sum(Vq * V2, axis=1)
 
@@ -315,7 +293,7 @@ def main():
             x_mlp[te_m] = train_eval_mlp(Vq, V1, V2, y, tr_m, te_m, device, seed=SEED + 100 + s_i)
 
         m_res = {
-            "model_id": spec[0],
+            "model_id": spec.id,
             "dim": int(Vq.shape[1]),
             "uniform_cosine": eval_margins(cos_margins, y, cats, sorders, item_idx),
             "weighted_cosine_5fold_cv": eval_preds(wcos_pred == y, cats, sorders, item_idx),
@@ -338,8 +316,10 @@ def main():
             f"{m_res['leakage_control_diff_only_5fold_cv']:>6.3f}"
         )
 
-    OUT_PATH.write_text(json.dumps(results, ensure_ascii=False, indent=2))
-    print(f"\nWrote {OUT_PATH}\n")
+    if args.out:
+        args.out.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"\nWrote {args.out}")
+    print()
     for mkey, m in results["models"].items():
         print(f"=== {mkey} ===")
         for pname in (

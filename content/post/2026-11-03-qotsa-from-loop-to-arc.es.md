@@ -28,6 +28,8 @@ readerGuide:
       url: "/research/qotsa-evolution/robustness-checks.json"
     - label: "Resultados del benchmark relacional sintético de 210 ítems (JSON)"
       url: "/research/qotsa-evolution/relational-benchmark-results.json"
+    - label: "Puntajes de la prueba de frases, comparación por comparación (CSV)"
+      url: "/research/qotsa-evolution/relational-benchmark-results-scores.csv"
     - label: "Resultados de sondas post hoc sobre embeddings congelados (JSON)"
       url: "/research/qotsa-evolution/relational-probe-results.json"
 ---
@@ -191,7 +193,7 @@ Esa ceguera era de la medida, y yo se la cargué a los vectores. De ellos sé ba
 
 Las pruebas todavía no confirman lo que oí en «Fortress»: el eje que la ve avanzar se escribió después de leerla, y ese avance solo resiste la corrección en un modelo de cuatro, por muy poco. Con la banda, mi oído se apuró. Oí un solo cambio donde parece haber dos, separados por ocho años: desde 2005 las letras repiten menos, y los arcos en que coinciden los dos lectores no abundan hasta 2013. Todavía no sé qué trajo el segundo.
 
-La próxima vez que una métrica te dé un resultado, pregúntate qué tendría que pasar para que diera otro. Dale el mismo texto con los pasajes en orden inverso. Si por construcción el número no puede moverse, esa medida no distingue la ida de la vuelta, y alargar el vector no lo arregla. Corta después el texto en fragmentos de otro tamaño y mira si el hallazgo sigue ahí. A los modelos, tanto al que hace los vectores como al reranker, dales pares como el de la llave: las mismas palabras, la relación invertida, y todo escrito con la prosa de tu propio sistema. El [código de la prueba](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark) está publicado, y vale la pena medir lo tuyo, porque estas tasas no se trasladan solas a manuales técnicos, normativas internas o notas clínicas. Y antes de fiarte de tu propia lectura, pide la de alguien que no sepa qué esperabas encontrar. Si vas a medir con un eje, que los polos los escriba alguien que no haya leído el texto.
+La próxima vez que una métrica te dé un resultado, pregúntate qué tendría que pasar para que diera otro. Dale el mismo texto con los pasajes en orden inverso. Si por construcción el número no puede moverse, esa medida no distingue la ida de la vuelta, y alargar el vector no lo arregla. Corta después el texto en fragmentos de otro tamaño y mira si el hallazgo sigue ahí. A los modelos, tanto al que hace los vectores como al reranker, dales pares como el de la llave: las mismas palabras, la relación invertida, y todo escrito con la prosa de tu propio sistema. El [código de la prueba](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark) está listo para recibirlos, y conviene correrla, porque estas tasas no se trasladan solas a manuales técnicos, normativas internas o notas clínicas. Y antes de fiarte de tu propia lectura, pide la de alguien que no sepa qué esperabas encontrar. Si vas a medir con un eje, que los polos los escriba alguien que no haya leído el texto.
 
 Darle la vuelta a un texto es una línea de código. Escribir los pares lleva bastante más, y al final puede tocarte retirar algo que ya habías publicado. Este ensayo ha retirado cuatro conclusiones, y la dirección de esta página todavía lleva una de ellas: *from loop to arc*.
 

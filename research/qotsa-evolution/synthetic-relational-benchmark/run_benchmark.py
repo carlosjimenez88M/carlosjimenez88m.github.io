@@ -1,63 +1,265 @@
-"""Run the 210-item, 840-comparison synthetic relational retrieval benchmark.
+"""Does a model notice when the same words say something else?
 
-Scores:
-  - Baselines: Unigram word overlap (exact 0.500), Surface-position scorer (exact 0.500),
-    TF-IDF (word 1-2 n-grams)
-  - Local dense bi-encoders (4):
-      BAAI/bge-m3
-      intfloat/multilingual-e5-large-instruct
-      intfloat/multilingual-e5-small
-      sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-  - Local cross-encoder retrieval rerankers (2, primary f(q,c) + symmetrized sensitivity):
-      BAAI/bge-reranker-v2-m3 (same XLM-RoBERTa-large backbone as BAAI/bge-m3)
-      cross-encoder/ms-marco-MiniLM-L-6-v2
-  - Independent NLI diagnostic reference (separate model family, not a retrieval reranker):
-      MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli (scored from pre-scoring audit)
+Each pair has two sentences with the same words and the relation reversed. Given a
+query, the model has to score the sentence that says the same thing above the other
+one. The words the query shares with each sentence can't give the answer away.
 
-Also runnable as a standalone RAG regression test:
-  python run_benchmark.py --out results.json
-  python run_benchmark.py --models bge_m3 bge_reranker_v2_m3 --min-acc 0.75
+  python run_benchmark.py --out results.json                          the essay's six models
+  python run_benchmark.py --models org/embedding-model org/reranker   any other model
+  python run_benchmark.py --models ./my-model --items my-pairs.json   your model on your pairs
+  python run_benchmark.py --models bge_reranker_v2_m3 --min-acc 0.85  a check for CI
 
-Zero paid API calls. Uses only local cached models.
+Models come from Hugging Face or from a local folder, and no paid API is called.
+README.md explains the format of the pairs and of the results.
 """
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 import argparse
+import csv
 import hashlib
 import json
 import math
 import os
 import re
 import sys
+import traceback
 
 import numpy as np
-from scipy.stats import spearmanr
-from sklearn.feature_extraction.text import TfidfVectorizer
-import torch
-import torch.nn.functional as F
-from sentence_transformers import CrossEncoder, SentenceTransformer
 
 HERE = Path(__file__).resolve().parent
-ITEMS_PATH = HERE / "items.json"
-VAL_PATH = HERE / "validation-deberta-v3.json"
-OUT_PATH = HERE / "results.json"
-
-DEFAULT_MODEL_CACHE = Path(
-    "/Users/carlosdaniel/Documents/Projects/Personal/carlosjimenez88m.github.io/.research-cache/fear-lyrics/model-cache"
-)
-MODEL_CACHE = Path(os.environ.get("QOTSA_MODEL_CACHE", str(DEFAULT_MODEL_CACHE)))
+ITEMS = HERE / "items.json"
+AUDIT = HERE / "validation-deberta-v3.json"
+STUDY_CACHE = HERE.parents[2] / ".research-cache/fear-lyrics/model-cache"
 SEED = 20261103
 N_BOOT = 10000
+TIE = 1e-12
 CATEGORIES = ("roles", "order", "condition")
+KINDS = ("embedding", "reranker")
 
 
-def word_list(text):
-    return re.findall(r"[a-z0-9]+", text.lower())
+class Model(NamedTuple):
+    kind: str
+    id: str
+    query_prefix: str | None = None    # None keeps the prompt the model ships with
+    passage_prefix: str | None = None
+    revision: str | None = None        # None is the latest one
 
+
+# The revisions are the ones behind the published figures.
+ESSAY_MODELS = {
+    "bge_m3": Model("embedding", "BAAI/bge-m3", "", "", "5617a9f61b028005a4858fdac845db406aefb181"),
+    "e5_large": Model(
+        "embedding", "intfloat/multilingual-e5-large-instruct",
+        "Instruct: Given a query, retrieve the passage that expresses the exact same relation.\nQuery: ", "",
+        "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+    ),
+    "e5_small": Model("embedding", "intfloat/multilingual-e5-small", "query: ", "passage: ", "614241f622f53c4eeff9890bdc4f31cfecc418b3"),
+    "minilm": Model("embedding", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "", "", "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"),
+    "bge_reranker_v2_m3": Model("reranker", "BAAI/bge-reranker-v2-m3", revision="953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"),
+    "ms_marco_minilm_l6": Model("reranker", "cross-encoder/ms-marco-MiniLM-L-6-v2", revision="233902d25c440f23af6f7d6e94d2946bac0bee0a"),
+}
+ESSAY_COMPARISONS = (
+    ("bge_reranker_v2_m3", "bge_m3", "Same XLM-RoBERTa-large backbone"),
+    ("bge_reranker_v2_m3", "e5_large", "Top reranker vs top bi-encoder"),
+    ("ms_marco_minilm_l6", "minilm", "MiniLM cross-encoder vs MiniLM bi-encoder"),
+    ("bge_reranker_v2_m3", "ms_marco_minilm_l6", "Large vs small reranker"),
+)
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(2)
+
+
+# --- pairs ----------------------------------------------------------------------
+
+def words(text):
+    return Counter(re.findall(r"\w+", text.lower()))
+
+
+def read_json(path):
+    try:
+        raw = path.read_text(encoding="utf-8")
+        return json.loads(raw), hashlib.sha256(raw.encode()).hexdigest()
+    except OSError as error:
+        fail(f"{path}: {error.strerror}.")
+    except ValueError as error:
+        fail(f"{path} isn't valid JSON: {error}.")
+
+
+def load_items(path=ITEMS):
+    """Read the pairs, check them, and fill in what the file can leave out."""
+    data, sha = read_json(path)
+    items = data.get("items") if isinstance(data, dict) else data
+    if not items or not isinstance(items, list):
+        fail(f'{path.name}: it needs a list of pairs, or an object with that list under "items".')
+    for n, item in enumerate(items, 1):
+        where = f"{path.name}, {item.get('id') or f'pair {n}'}"
+        missing = [k for k in ("id", "c1", "c2", "comparisons") if not item.get(k)]
+        if missing:
+            fail(f"{where}: missing {', '.join(missing)}.")
+        item.setdefault("category", "all")
+        for m, c in enumerate(item["comparisons"], 1):
+            if not c.get("query") or c.get("right") not in ("c1", "c2"):
+                fail(f'{where}, comparison {m}: it needs a "query", and a "right" that is "c1" or "c2".')
+            c.setdefault("comp_id", f"{item['id']}_{m}")
+            c["wrong"] = "c2" if c["right"] == "c1" else "c1"
+    for ids in ([i["id"] for i in items], [c["comp_id"] for i in items for c in i["comparisons"]]):
+        repeated = [k for k, n in Counter(ids).items() if n > 1]
+        if repeated:
+            fail(f"{path.name}: {repeated[0]} appears more than once.")
+    return items, sha
+
+
+def load_audit(path, items_sha):
+    """The ids of the pairs an auditor confirmed. The essay's audit only applies to the essay's pairs."""
+    audit, _ = read_json(path or AUDIT)
+    if not isinstance(audit, dict) or not isinstance(audit.get("validated_item_ids"), list):
+        fail(f'{path.name}: it needs the ids of the confirmed pairs under "validated_item_ids".')
+    if audit.get("items_sha256", items_sha) != items_sha:
+        if path:
+            fail(f"{path.name} audits another version of the pairs.")
+        return None
+    return audit
+
+
+def each(items):
+    for item in items:
+        for c in item["comparisons"]:
+            yield c["comp_id"], c["query"], item[c["right"]], item[c["wrong"]]
+
+
+# --- scores: {comparison: (right sentence, wrong sentence)} -----------------------
+
+def score_word_overlap(items):
+    def jaccard(a, b):
+        return sum((a & b).values()) / sum((a | b).values())
+    return {i: (jaccard(words(q), words(right)), jaccard(words(q), words(wrong))) for i, q, right, wrong in each(items)}
+
+
+def score_word_position(items):
+    """Always picks the sentence that names things in the query's order."""
+    return {c["comp_id"]: (1.0, 0.0) if c["surface_order"] == "congruent" else (0.0, 1.0) for i in items for c in i["comparisons"]}
+
+
+def score_tfidf(items):
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    texts = [t for i in items for t in (i["c1"], i["c2"], *(c["query"] for c in i["comparisons"]))]
+    vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True).fit(texts)
+
+    def cosine(a, b):
+        return float((vectorizer.transform([a]) @ vectorizer.transform([b]).T).toarray()[0, 0])
+    return {i: (cosine(q, right), cosine(q, wrong)) for i, q, right, wrong in each(items)}
+
+
+def score_baselines(items):
+    out = {"unigram_overlap": score_word_overlap(items), "tfidf_12": score_tfidf(items)}
+    if all(c.get("surface_order") for i in items for c in i["comparisons"]):
+        out["surface_position"] = score_word_position(items)
+    return out
+
+
+def pick_device(name="auto"):
+    import torch
+    if name != "auto":
+        return name
+    return "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+
+
+def cache_folder(model_id):
+    """The study's own cache if the model is already there; otherwise Hugging Face's."""
+    for folder in (os.environ.get("QOTSA_MODEL_CACHE"), STUDY_CACHE):
+        if folder and (Path(folder) / ("models--" + model_id.replace("/", "--"))).is_dir():
+            return str(folder)
+    return None
+
+
+def score_model(items, model, device, offline=False, trust_remote_code=False, both_orders=False):
+    """The scores, the average of the two input orders if asked of a reranker, and what the model ran with."""
+    from sentence_transformers import CrossEncoder, SentenceTransformer
+    rows = list(each(items))
+    options = {"batch_size": 64, "show_progress_bar": False}
+    try:
+        net = (CrossEncoder if model.kind == "reranker" else SentenceTransformer)(
+            model.id, device=device, revision=model.revision, cache_folder=cache_folder(model.id),
+            local_files_only=offline, trust_remote_code=trust_remote_code)
+    except (OSError, ValueError) as error:
+        fail(f"{model.id} can't be loaded{', and --offline only uses models already on this machine' if offline else ''}.\n{error}")
+    used = {"revision": getattr(net.config, "_commit_hash", None) or model.revision, "dtype": str(net.dtype).removeprefix("torch.")}
+
+    if model.kind == "reranker":
+        if net.num_labels != 1:
+            fail(f"{model.id} gives {net.num_labels} scores per pair, and this test needs one.")
+
+        def predict(pairs):
+            return net.predict(pairs, **options).astype(np.float64).reshape(-1, 2)
+
+        def by_comparison(table):
+            return {i: tuple(map(float, pair)) for (i, *_), pair in zip(rows, table)}
+        forward = predict([(q, s) for _, q, right, wrong in rows for s in (right, wrong)])
+        if not both_orders:
+            return by_comparison(forward), None, used
+        backward = predict([(s, q) for _, q, right, wrong in rows for s in (right, wrong)])
+        return by_comparison(forward), by_comparison((forward + backward) / 2), used
+
+    def vectors(encode, texts, prefix):
+        texts = sorted(set(texts))
+        return dict(zip(texts, encode(texts, prompt=prefix, normalize_embeddings=True, **options).astype(np.float64)))
+    queries = vectors(net.encode_query, (q for _, q, _, _ in rows), model.query_prefix)
+    passages = vectors(net.encode_document, (s for _, _, *pair in rows for s in pair), model.passage_prefix)
+    own = net.prompts
+    used["query_prefix"] = own.get("query", "") if model.query_prefix is None else model.query_prefix
+    used["passage_prefix"] = own.get("document", "") if model.passage_prefix is None else model.passage_prefix
+    return {i: (float(queries[q] @ passages[right]), float(queries[q] @ passages[wrong])) for i, q, right, wrong in rows}, None, used
+
+
+# --- which model it is ------------------------------------------------------------
+
+def split_kind(name):
+    kind, _, rest = name.partition(":")
+    return (kind, rest) if kind in KINDS else (None, name)
+
+
+def detect_kind(model_id, offline):
+    """Embedding model or reranker, from the model's own files."""
+    from huggingface_hub.errors import RepositoryNotFoundError
+    from sentence_transformers.util import load_file_path
+
+    def read(name):
+        path = load_file_path(model_id, name, cache_folder=cache_folder(model_id), local_files_only=offline)
+        return json.loads(Path(path).read_text(encoding="utf-8")) if path else None
+    try:
+        modules, config = read("modules.json"), read("config.json")
+    except RepositoryNotFoundError:
+        modules = config = None
+    if modules is None and config is None:
+        fail(f"{model_id}: no such folder, and no model by that name "
+             + ("in the local cache. Without --offline it would be downloaded." if offline else "that can be read on Hugging Face."))
+    if modules:
+        declared = (read("config_sentence_transformers.json") or {}).get("model_type", "SentenceTransformer")
+        kind = {"SentenceTransformer": "embedding", "CrossEncoder": "reranker"}.get(declared)
+    else:
+        labels = len(config["id2label"]) if "id2label" in config else config.get("num_labels", 2)
+        scores_pairs = (config.get("architectures") or [""])[0].endswith("ForSequenceClassification") and labels == 1
+        kind = "reranker" if scores_pairs else None
+    if kind is None:
+        fail(f"{model_id}: its files don't say whether it's an embedding model or a reranker. Write embedding:{model_id} or reranker:{model_id}.")
+    return kind
+
+
+def find_models(names, args):
+    found = {}
+    for name in names:
+        kind, model_id = split_kind(name)
+        found[model_id] = ESSAY_MODELS.get(model_id) or Model(
+            kind or detect_kind(model_id, args.offline), model_id, args.query_prefix, args.passage_prefix)
+    return found
+
+
+# --- figures ----------------------------------------------------------------------
 
 def wilson_ci(k, n, z=1.959963984540054):
-    if n == 0:
-        return [0.0, 0.0]
     p = k / n
     denom = 1.0 + z * z / n
     center = (p + z * z / (2 * n)) / denom
@@ -72,447 +274,237 @@ def bh_fdr(pvals):
     prev = 1.0
     for rank_idx in range(m - 1, -1, -1):
         i = order[rank_idx]
-        rank = rank_idx + 1
-        val = min(prev, pvals[i] * m / rank)
-        prev = val
-        q[i] = round(min(1.0, val), 6)
+        prev = min(prev, pvals[i] * m / (rank_idx + 1))
+        q[i] = round(min(1.0, prev), 6)
     return q
 
 
 def item_cluster_bootstrap(item_scores, seed=SEED, n_boot=N_BOOT):
-    """Bootstrap mean across item-level values (each item is one cluster of 4 comparisons)."""
+    """Mean over pairs with its 95% interval: the four comparisons of a pair are not independent."""
     arr = np.asarray(item_scores, dtype=float)
-    n = len(arr)
-    rng = np.random.default_rng(seed)
-    idx = rng.integers(0, n, size=(n_boot, n))
-    means = arr[idx].mean(axis=1)
-    lo, hi = np.quantile(means, [0.025, 0.975])
+    idx = np.random.default_rng(seed).integers(0, len(arr), size=(n_boot, len(arr)))
+    lo, hi = np.quantile(arr[idx].mean(axis=1), [0.025, 0.975])
     return round(float(arr.mean()), 4), [round(float(lo), 4), round(float(hi), 4)]
 
 
 def paired_item_bootstrap_and_perm(a_item, b_item, seed=SEED, n_boot=N_BOOT):
-    """Paired difference (a - b) over items with bootstrap 95% CI and two-sided sign-flip p."""
+    """Paired difference (a - b) over pairs with bootstrap 95% CI and two-sided sign-flip p."""
     diff = np.asarray(a_item, dtype=float) - np.asarray(b_item, dtype=float)
     n = len(diff)
     obs = float(diff.mean())
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, n, size=(n_boot, n))
-    boot_means = diff[idx].mean(axis=1)
-    lo, hi = np.quantile(boot_means, [0.025, 0.975])
+    lo, hi = np.quantile(diff[idx].mean(axis=1), [0.025, 0.975])
     signs = rng.choice([-1.0, 1.0], size=(n_boot, n))
     perm_means = (signs * diff[None, :]).mean(axis=1)
     p_2s = float((np.sum(np.abs(perm_means) >= abs(obs) - 1e-12) + 1) / (n_boot + 1))
-    return {
-        "diff": round(obs, 4),
-        "ci95": [round(float(lo), 4), round(float(hi), 4)],
-        "p_2s_perm": round(p_2s, 6),
-        "n_items": n,
+    return {"diff": round(obs, 4), "ci95": [round(float(lo), 4), round(float(hi), 4)], "p_2s_perm": round(p_2s, 6), "n_items": n}
+
+
+def credit(right, wrong):
+    """1 if the right sentence scores higher, 0 if the wrong one does, half for a tie."""
+    return 0.5 if abs(right - wrong) <= TIE else float(right > wrong)
+
+
+def per_item(items, scores):
+    return [float(np.mean([credit(*scores[c["comp_id"]]) for c in i["comparisons"]])) for i in items]
+
+
+def figures(items, scores):
+    credits = [credit(*scores[i]) for i, *_ in each(items)]
+    margins = [scores[i][0] - scores[i][1] for i, *_ in each(items)]
+    accuracy, interval = item_cluster_bootstrap(per_item(items, scores))
+    complete, complete_interval = item_cluster_bootstrap([share == 1 for share in per_item(items, scores)])
+    margin, margin_interval = item_cluster_bootstrap([np.mean([scores[c["comp_id"]][0] - scores[c["comp_id"]][1] for c in i["comparisons"]]) for i in items])
+    spread = float(np.std(margins, ddof=1)) if len(margins) > 1 else 0.0
+    out = {
+        "n_items": len(items),
+        "n_comparisons": len(credits),
+        "accuracy_tie_split": accuracy,
+        "accuracy_strict": round(credits.count(1.0) / len(credits), 4),
+        "n_ties": credits.count(0.5),
+        "wilson_ci95_tie_split": wilson_ci(sum(credits), len(credits)),
+        "item_cluster_boot_ci95": interval,
+        "every_comparison_right": complete,
+        "every_comparison_right_ci95": complete_interval,
+        "mean_margin": margin,
+        "mean_margin_ci95": margin_interval,
+        "cohen_d_margin": round(float(np.mean(margins)) / spread, 4) if spread > TIE else 0.0,
     }
-
-
-def score_unigram_overlap(items):
-    """Jaccard similarity over word multisets (tie-split accuracy must equal 0.500)."""
-    out = {}
-    for it in items:
-        w1, w2 = Counter(word_list(it["c1"])), Counter(word_list(it["c2"]))
-        assert w1 == w2
-        for comp in it["comparisons"]:
-            wq = Counter(word_list(comp["query"]))
-            def jac(wc):
-                inter = sum((wq & wc).values())
-                union = sum((wq | wc).values())
-                return inter / union if union else 0.0
-            s_r = jac(w1 if comp["right"] == "c1" else w2)
-            s_w = jac(w2 if comp["right"] == "c1" else w1)
-            out[comp["comp_id"]] = (s_r, s_w)
+    order = {o: [[credit(*scores[c["comp_id"]]) for c in i["comparisons"] if c.get("surface_order") == o] for i in items] for o in ("congruent", "incongruent")}
+    if all(row for rows in order.values() for row in rows):
+        out |= {f"{o}_accuracy": round(float(np.mean([x for row in rows for x in row])), 4) for o, rows in order.items()}
+        out["surface_bias_gap"], out["surface_bias_gap_ci95"] = item_cluster_bootstrap([np.mean(a) - np.mean(b) for a, b in zip(*order.values())])
     return out
 
 
-def score_surface_position(items):
-    """Oracle that always chooses the candidate matching the query's left-to-right order."""
-    out = {}
-    for it in items:
-        for comp in it["comparisons"]:
-            if comp["surface_order"] == "congruent":
-                out[comp["comp_id"]] = (1.0, 0.0)
-            else:
-                out[comp["comp_id"]] = (0.0, 1.0)
-    return out
+def split_by(items, field):
+    return {v: [i for i in items if i.get(field) == v] for v in dict.fromkeys(i[field] for i in items if field in i)}
 
 
-def score_tfidf_12(items):
-    corpus = []
-    for it in items:
-        corpus.extend([it["c1"], it["c2"]])
-        for comp in it["comparisons"]:
-            corpus.append(comp["query"])
-    vec = TfidfVectorizer(ngram_range=(1, 2), lowercase=True, sublinear_tf=True)
-    vec.fit(corpus)
-    out = {}
-    for it in items:
-        vc1, vc2 = vec.transform([it["c1"], it["c2"]])
-        for comp in it["comparisons"]:
-            vq = vec.transform([comp["query"]])
-            s1 = float((vq @ vc1.T).toarray()[0, 0])
-            s2 = float((vq @ vc2.T).toarray()[0, 0])
-            out[comp["comp_id"]] = (s1, s2) if comp["right"] == "c1" else (s2, s1)
-    return out
+def summarize(items, scores):
+    return {"overall": figures(items, scores),
+            **{f"by_{field}": {v: figures(part, scores) for v, part in split_by(items, field).items()} for field in ("category", "subcategory")}}
 
 
-def score_biencoder(items, model_id, q_prefix="", d_prefix="", use_cache_folder=False, device="mps"):
-    kwargs = {"device": device, "local_files_only": True}
-    if use_cache_folder:
-        kwargs["cache_folder"] = str(MODEL_CACHE)
-    model = SentenceTransformer(model_id, **kwargs)
-    unique_cands = sorted({t for it in items for t in (it["c1"], it["c2"])})
-    unique_queries = sorted({c["query"] for it in items for c in it["comparisons"]})
-    cand_vecs = model.encode(
-        [d_prefix + t for t in unique_cands],
-        normalize_embeddings=True,
-        batch_size=64,
-        show_progress_bar=False,
-    )
-    query_vecs = model.encode(
-        [q_prefix + t for t in unique_queries],
-        normalize_embeddings=True,
-        batch_size=64,
-        show_progress_bar=False,
-    )
-    c_map = {k: v.astype(np.float64) for k, v in zip(unique_cands, cand_vecs)}
-    q_map = {k: v.astype(np.float64) for k, v in zip(unique_queries, query_vecs)}
-    out = {}
-    for it in items:
-        v1, v2 = c_map[it["c1"]], c_map[it["c2"]]
-        for comp in it["comparisons"]:
-            vq = q_map[comp["query"]]
-            s1 = float(np.dot(vq, v1))
-            s2 = float(np.dot(vq, v2))
-            out[comp["comp_id"]] = (s1, s2) if comp["right"] == "c1" else (s2, s1)
-    del model
-    if device == "mps":
-        torch.mps.empty_cache()
-    return out
+def compare(items, scores, models):
+    """Paired differences over the same pairs, corrected together: the essay's four, and
+    every reranker against every embedding model when one of them isn't the essay's."""
+    chosen = [t for t in ESSAY_COMPARISONS if t[0] in models and t[1] in models]
+    chosen += [(a, b, "") for a in models for b in models
+               if models[a].kind == "reranker" and models[b].kind == "embedding" and not (a in ESSAY_MODELS and b in ESSAY_MODELS)]
+    tests, flat = {}, []
+    for a, b, note in chosen:
+        def paired(part):
+            flat.append(paired_item_bootstrap_and_perm(per_item(part, scores[a]), per_item(part, scores[b])))
+            return flat[-1]
+        tests[f"{a}_vs_{b}"] = {"a": a, "b": b, "note": note, "overall": paired(items),
+                                "by_category": {c: paired(part) for c, part in split_by(items, "category").items()}}
+    for test, q in zip(flat, bh_fdr([t["p_2s_perm"] for t in flat])):
+        test["bh_fdr_q"] = q
+    return tests
 
 
-def score_crossencoder(items, model_id, device="mps"):
-    model = CrossEncoder(model_id, device=device, local_files_only=True)
-    fwd_pairs = []
-    rev_pairs = []
-    meta = []
-    for it in items:
-        for comp in it["comparisons"]:
-            q = comp["query"]
-            r = it[comp["right"]]
-            w = it[comp["wrong"]]
-            fwd_pairs.extend([(q, r), (q, w)])
-            rev_pairs.extend([(r, q), (w, q)])
-            meta.append(comp["comp_id"])
-    fwd_scores = model.predict(fwd_pairs, batch_size=64, show_progress_bar=False)
-    rev_scores = model.predict(rev_pairs, batch_size=64, show_progress_bar=False)
-    out_primary = {}
-    out_sym = {}
-    for i, cid in enumerate(meta):
-        fr, fw = float(fwd_scores[2 * i]), float(fwd_scores[2 * i + 1])
-        rr, rw = float(rev_scores[2 * i]), float(rev_scores[2 * i + 1])
-        out_primary[cid] = (fr, fw)
-        out_sym[cid] = (0.5 * (fr + rr), 0.5 * (fw + rw))
-    del model
-    if device == "mps":
-        torch.mps.empty_cache()
-    return out_primary, out_sym
+# --- output -----------------------------------------------------------------------
+
+def write_scores(path, items, confirmed, scores):
+    """One row per comparison, with the two scores of every model at full precision."""
+    with path.open("w", newline="", encoding="utf-8") as f:
+        table = csv.writer(f, lineterminator="\n")
+        table.writerow(["comp_id", "item_id", "category", "subcategory", "surface_order", "confirmed",
+                        *(f"{m}_{side}" for m in scores for side in ("right", "wrong"))])
+        for i in items:
+            for c in i["comparisons"]:
+                table.writerow([c["comp_id"], i["id"], i["category"], i.get("subcategory", ""), c.get("surface_order", ""),
+                                "" if confirmed is None else "yes" if i["id"] in confirmed else "no",
+                                *(x for m in scores for x in scores[m][c["comp_id"]])])
 
 
-def summarize_scores(items, score_map, subset_item_ids=None, subset_comp_ids=None):
-    """Compute per-category and overall metrics with item-clustered bootstrap CIs."""
-    filtered_items = [it for it in items if subset_item_ids is None or it["id"] in subset_item_ids]
-
-    def eval_slice(item_list):
-        comp_accs = []
-        strict_wins = []
-        ties = 0
-        cong_accs = []
-        incong_accs = []
-        margins = []
-        item_mean_accs = []
-        item_all4 = []
-        item_margins = []
-        item_cong_minus_incong = []
-
-        for it in item_list:
-            i_accs = []
-            i_strict = []
-            i_margs = []
-            i_c = []
-            i_ic = []
-            for comp in it["comparisons"]:
-                if subset_comp_ids is not None and comp["comp_id"] not in subset_comp_ids:
-                    continue
-                sr, sw = score_map[comp["comp_id"]]
-                m = sr - sw
-                margins.append(m)
-                i_margs.append(m)
-                if abs(m) <= 1e-12:
-                    a = 0.5
-                    s = 0.0
-                    ties += 1
-                elif m > 0:
-                    a = 1.0
-                    s = 1.0
-                else:
-                    a = 0.0
-                    s = 0.0
-                comp_accs.append(a)
-                strict_wins.append(s)
-                i_accs.append(a)
-                i_strict.append(s)
-                if comp["surface_order"] == "congruent":
-                    cong_accs.append(a)
-                    i_c.append(a)
-                else:
-                    incong_accs.append(a)
-                    i_ic.append(a)
-            if i_accs:
-                item_mean_accs.append(float(np.mean(i_accs)))
-                item_margins.append(float(np.mean(i_margs)))
-                if len(i_strict) == 4:
-                    item_all4.append(1.0 if sum(i_strict) == 4 else 0.0)
-                if i_c and i_ic:
-                    item_cong_minus_incong.append(float(np.mean(i_c) - np.mean(i_ic)))
-
-        n_c = len(comp_accs)
-        n_i = len(item_mean_accs)
-        mean_acc, boot_ci = item_cluster_bootstrap(item_mean_accs) if n_i else (0.0, [0.0, 0.0])
-        strict_item_rate = float(np.mean(item_all4)) if item_all4 else 0.0
-        _, strict_item_ci = item_cluster_bootstrap(item_all4) if item_all4 else (0.0, [0.0, 0.0])
-        mean_margin, margin_ci = item_cluster_bootstrap(item_margins) if n_i else (0.0, [0.0, 0.0])
-        std_m = float(np.std(margins, ddof=1)) if len(margins) > 1 else 0.0
-        cohen_d = round(float(np.mean(margins) / std_m), 4) if std_m > 1e-12 else 0.0
-        c_acc = float(np.mean(cong_accs)) if cong_accs else 0.0
-        ic_acc = float(np.mean(incong_accs)) if incong_accs else 0.0
-        gap, gap_ci = item_cluster_bootstrap(item_cong_minus_incong) if item_cong_minus_incong else (0.0, [0.0, 0.0])
-
-        return {
-            "n_items": n_i,
-            "n_comparisons": n_c,
-            "accuracy_tie_split": round(float(np.mean(comp_accs)), 4) if n_c else 0.0,
-            "accuracy_strict": round(float(np.mean(strict_wins)), 4) if n_c else 0.0,
-            "n_ties": ties,
-            "wilson_ci95_tie_split": wilson_ci(sum(comp_accs), n_c),
-            "item_cluster_boot_ci95": boot_ci,
-            "strict_4of4_item_accuracy": round(strict_item_rate, 4),
-            "strict_4of4_boot_ci95": strict_item_ci,
-            "congruent_accuracy": round(c_acc, 4),
-            "incongruent_accuracy": round(ic_acc, 4),
-            "surface_bias_gap": round(gap, 4),
-            "surface_bias_gap_ci95": gap_ci,
-            "mean_margin": round(mean_margin, 5),
-            "mean_margin_ci95": [round(x, 5) for x in margin_ci],
-            "cohen_d_margin": cohen_d,
-            "_item_accs": item_mean_accs,
-        }
-
-    res = {"overall": eval_slice(filtered_items), "by_category": {}, "by_subcategory": {}}
-    for cat in CATEGORIES:
-        res["by_category"][cat] = eval_slice([it for it in filtered_items if it["category"] == cat])
-    subs = sorted({it["subcategory"] for it in filtered_items})
-    for sub in subs:
-        res["by_subcategory"][sub] = eval_slice([it for it in filtered_items if it["subcategory"] == sub])
-    return res
+def print_table(title, summaries):
+    first = next(iter(summaries.values()))
+    categories = list(first["by_category"]) if len(first["by_category"]) > 1 else []
+    by_order = "congruent_accuracy" in first["overall"]
+    heads = ["score", "95% interval", *categories, *(["order helps", "order hurts"] if by_order else []), "all right"]
+    rows = []
+    for name, s in summaries.items():
+        o = s["overall"]
+        rows.append([name, f"{o['accuracy_tie_split']:.3f}", "{:.3f} to {:.3f}".format(*o["item_cluster_boot_ci95"]),
+                     *(f"{s['by_category'][c]['accuracy_tie_split']:.3f}" for c in categories),
+                     *(f"{o[k]:.3f}" for k in ("congruent_accuracy", "incongruent_accuracy") if by_order), f"{o['every_comparison_right']:.3f}"])
+    widths = [max(len(r[k]) for r in [[title, *heads], *rows]) for k in range(len(heads) + 1)]
+    print()
+    for row in [[title, *heads], *rows]:
+        print("  ".join(cell.ljust(w) if k == 0 else cell.rjust(w) for k, (cell, w) in enumerate(zip(row, widths))))
 
 
-def strip_private(d):
-    if isinstance(d, dict):
-        return {k: strip_private(v) for k, v in d.items() if not k.startswith("_")}
-    return d
-
-
-MODEL_REGISTRY = {
-    "unigram_overlap": ("baseline", "Unigram word overlap (Jaccard)", None),
-    "surface_position": ("baseline", "Surface-position scorer", None),
-    "tfidf_12": ("baseline", "TF-IDF (word 1-2 n-grams)", None),
-    "bge_m3": ("biencoder", "BAAI/bge-m3", ("BAAI/bge-m3", "", "", False)),
-    "e5_large": (
-        "biencoder",
-        "intfloat/multilingual-e5-large-instruct",
-        (
-            "intfloat/multilingual-e5-large-instruct",
-            "Instruct: Given a query, retrieve the passage that expresses the exact same relation.\nQuery: ",
-            "",
-            True,
-        ),
-    ),
-    "e5_small": (
-        "biencoder",
-        "intfloat/multilingual-e5-small",
-        ("intfloat/multilingual-e5-small", "query: ", "passage: ", True),
-    ),
-    "minilm": (
-        "biencoder",
-        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-        ("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "", "", True),
-    ),
-    "bge_reranker_v2_m3": ("crossencoder", "BAAI/bge-reranker-v2-m3", "BAAI/bge-reranker-v2-m3"),
-    "ms_marco_minilm_l6": ("crossencoder", "cross-encoder/ms-marco-MiniLM-L-6-v2", "cross-encoder/ms-marco-MiniLM-L-6-v2"),
-}
+def read_floors(values, models):
+    """'0.8' asks it of every model, and 'MODEL=0.8' of one."""
+    floors = {}
+    for value in values:
+        name, _, number = value.rpartition("=")
+        name = split_kind(name)[1]
+        if name and name not in models:
+            fail(f"--min-acc names {name}, which isn't in --models.")
+        try:
+            floors |= {m: float(number) for m in ([name] if name else models)}
+        except ValueError:
+            fail(f"--min-acc {value}: write a number, or MODEL=NUMBER.")
+    return floors
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run the 210-item / 840-comparison RAG relational sensitivity benchmark.")
-    parser.add_argument("--models", nargs="+", default=list(MODEL_REGISTRY.keys()), choices=list(MODEL_REGISTRY.keys()))
-    parser.add_argument("--out", type=Path, default=OUT_PATH)
-    parser.add_argument("--min-acc", type=float, default=None, help="Optional regression threshold (exits non-zero if any non-baseline model falls below).")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--models", nargs="+", default=list(ESSAY_MODELS), metavar="MODEL",
+                        help=f"a Hugging Face id, a local folder, or one of the essay's: {', '.join(ESSAY_MODELS)}. "
+                             "Write embedding:ID or reranker:ID if the model's files don't say what it is")
+    parser.add_argument("--items", type=Path, default=ITEMS, help="your own pairs, in the format README.md explains")
+    parser.add_argument("--audit", type=Path, help="which pairs an auditor confirmed (validate_items.py writes it); the essay's pairs already have theirs")
+    parser.add_argument("--out", type=Path, help="write the results here, and every score to a CSV next to it")
+    parser.add_argument("--min-acc", nargs="+", default=[], metavar="FLOOR",
+                        help="exit with 1 if a model scores below NUMBER, or MODEL=NUMBER for one model, on the confirmed pairs (on all of them if there is no audit)")
+    parser.add_argument("--query-prefix", help="text before each query, for embedding models given by id; without it, the model's own prompt")
+    parser.add_argument("--passage-prefix", help="the same for the sentences")
+    parser.add_argument("--both-orders", action="store_true",
+                        help="also run each reranker with the query and the sentence swapped, and add the average of the two as MODEL_sym")
+    parser.add_argument("--device", default="auto", help="cpu, cuda or mps; without it, the fastest one available")
+    parser.add_argument("--offline", action="store_true", help="don't download anything")
+    parser.add_argument("--trust-remote-code", action="store_true", help="let a model run the code in its repository")
     args = parser.parse_args()
 
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    if args.offline:
+        os.environ["HF_HUB_OFFLINE"] = "1"
 
-    raw_items = ITEMS_PATH.read_text()
-    items_sha = hashlib.sha256(raw_items.encode()).hexdigest()
-    items_data = json.loads(raw_items)
-    items = items_data["items"]
+    items, items_sha = load_items(args.items)
+    uneven = [i["id"] for i in items if words(i["c1"]) != words(i["c2"])]
+    if uneven:
+        print(f"In {len(uneven)} pairs, starting with {uneven[0]}, the two sentences don't have the same words. "
+              "There the words can give the answer away: compare with unigram_overlap.", file=sys.stderr)
+    audit = load_audit(args.audit, items_sha)
+    confirmed = {i["id"] for i in items} & set(audit["validated_item_ids"]) if audit else None
+    groups = {"all_pairs": items}
+    if audit and not confirmed:
+        print("The audit confirms none of these pairs, so every figure is on all of them.", file=sys.stderr)
+    if confirmed:
+        groups = {"confirmed_pairs": [i for i in items if i["id"] in confirmed], **groups}
 
-    val_data = json.loads(VAL_PATH.read_text()) if VAL_PATH.exists() else None
-    val_item_ids = set(val_data["validated_item_ids"]) if val_data else None
-    val_comp_ids = set(val_data["validated_comp_ids"]) if val_data else None
+    models = find_models(args.models, args)
+    floors = read_floors(args.min_acc, models)
+    device = pick_device(args.device)
 
-    score_maps = {}
-    full_summaries = {}
-    val_item_summaries = {}
+    scores = score_baselines(items)
+    about = {name: {"kind": "baseline"} for name in scores}
+    for name, model in models.items():
+        print(f"Scoring {name} ({model.kind}) on {device}...", flush=True)
+        scores[name], both, used = score_model(items, model, device, args.offline, args.trust_remote_code, args.both_orders)
+        about[name] = {"kind": model.kind, "model": model.id, **used}
+        if both:
+            scores[f"{name}_sym"] = both
+            about[f"{name}_sym"] = {**about[name], "note": "Average of the two input orders."}
 
-    for key in args.models:
-        kind, label, spec = MODEL_REGISTRY[key]
-        print(f"Scoring {key} ({label})...", flush=True)
-        if key == "unigram_overlap":
-            smap = score_unigram_overlap(items)
-            score_maps[key] = smap
-        elif key == "surface_position":
-            smap = score_surface_position(items)
-            score_maps[key] = smap
-        elif key == "tfidf_12":
-            smap = score_tfidf_12(items)
-            score_maps[key] = smap
-        elif kind == "biencoder":
-            mid, qp, dp, use_cf = spec
-            smap = score_biencoder(items, mid, qp, dp, use_cf, device=device)
-            score_maps[key] = smap
-        elif kind == "crossencoder":
-            smap, sym_map = score_crossencoder(items, spec, device=device)
-            score_maps[key] = smap
-            score_maps[key + "_sym"] = sym_map
+    summaries = {group: {name: summarize(part, scores[name]) for name in scores} for group, part in groups.items()}
+    tests = {group: compare(part, scores, models) for group, part in groups.items()}
+    titles = {"confirmed_pairs": f"confirmed pairs ({len(confirmed or ())})", "all_pairs": f"all pairs ({len(items)})"}
+    for group, by_model in summaries.items():
+        print_table(titles[group], by_model)
+        for t in tests[group].values():
+            print("  {a} minus {b}: {diff:+.3f} (95% interval {lo:+.3f} to {hi:+.3f}, p = {p:.4f})".format(
+                a=t["a"], b=t["b"], diff=t["overall"]["diff"], lo=t["overall"]["ci95"][0], hi=t["overall"]["ci95"][1], p=t["overall"]["p_2s_perm"]))
 
-    # Verify exact 0.500 baselines
-    if "unigram_overlap" in score_maps:
-        u_sum = summarize_scores(items, score_maps["unigram_overlap"])
-        assert u_sum["overall"]["accuracy_tie_split"] == 0.5, u_sum["overall"]
-        assert u_sum["overall"]["n_ties"] == 840
-    if "surface_position" in score_maps:
-        s_sum = summarize_scores(items, score_maps["surface_position"])
-        assert s_sum["overall"]["accuracy_tie_split"] == 0.5, s_sum["overall"]
-        assert s_sum["overall"]["congruent_accuracy"] == 1.0
-        assert s_sum["overall"]["incongruent_accuracy"] == 0.0
+    if args.out:
+        csv_path = args.out.with_name(args.out.stem + "-scores.csv")
+        write_scores(csv_path, items, confirmed, scores)
+        args.out.write_text(json.dumps({
+            "schema": "rag-relational-benchmark-results-v2",
+            "items_sha256": items_sha,
+            "n_items": len(items),
+            "n_confirmed_items": len(confirmed) if confirmed is not None else None,
+            "n_comparisons": sum(len(i["comparisons"]) for i in items),
+            "device": device,
+            "paid_api_calls": 0,
+            "bootstrap_resamples": N_BOOT,
+            "seed": SEED,
+            "every_score": csv_path.name,
+            "models": {name: {**about[name], **{group: summaries[group][name] for group in groups}} for name in scores},
+            "paired_tests": tests,
+            "audit": {k: v for k, v in audit.items() if k in ("validator_model", "n_validated_items", "n_validated_comparisons", "summary_by_category")} if audit else None,
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"\nWrote {args.out} and {csv_path}")
 
-    for key, smap in score_maps.items():
-        full_summaries[key] = summarize_scores(items, smap)
-        if val_item_ids:
-            val_item_summaries[key] = summarize_scores(items, smap, subset_item_ids=val_item_ids)
-
-    # Paired cross-encoder vs bi-encoder tests (on full 210 items / 840 comparisons)
-    paired_tests = {}
-    pairs_to_test = [
-        ("bge_reranker_v2_m3_vs_bge_m3", "bge_reranker_v2_m3", "bge_m3", "Same XLM-RoBERTa-large backbone"),
-        ("bge_reranker_v2_m3_vs_e5_large", "bge_reranker_v2_m3", "e5_large", "Top reranker vs top bi-encoder"),
-        ("ms_marco_minilm_l6_vs_minilm", "ms_marco_minilm_l6", "minilm", "MiniLM cross-encoder vs MiniLM bi-encoder"),
-        ("bge_reranker_v2_m3_vs_ms_marco_minilm_l6", "bge_reranker_v2_m3", "ms_marco_minilm_l6", "Large vs small reranker"),
-    ]
-    pvals_for_fdr = []
-    fdr_keys = []
-    for pname, a, b, note in pairs_to_test:
-        if a not in full_summaries or b not in full_summaries:
-            continue
-        entry = {"a": a, "b": b, "note": note}
-        entry["overall"] = paired_item_bootstrap_and_perm(
-            full_summaries[a]["overall"]["_item_accs"],
-            full_summaries[b]["overall"]["_item_accs"],
-        )
-        pvals_for_fdr.append(entry["overall"]["p_2s_perm"])
-        fdr_keys.append((pname, "overall"))
-        entry["by_category"] = {}
-        for cat in CATEGORIES:
-            entry["by_category"][cat] = paired_item_bootstrap_and_perm(
-                full_summaries[a]["by_category"][cat]["_item_accs"],
-                full_summaries[b]["by_category"][cat]["_item_accs"],
-            )
-            pvals_for_fdr.append(entry["by_category"][cat]["p_2s_perm"])
-            fdr_keys.append((pname, cat))
-        paired_tests[pname] = entry
-
-    if pvals_for_fdr:
-        qs = bh_fdr(pvals_for_fdr)
-        for (pname, slot), qv in zip(fdr_keys, qs):
-            if slot == "overall":
-                paired_tests[pname]["overall"]["bh_fdr_q"] = qv
-            else:
-                paired_tests[pname]["by_category"][slot]["bh_fdr_q"] = qv
-
-    # Also evaluate DeBERTa-v3 NLI pairwise preference directly from validation-deberta-v3.json?
-    # Keep validator cleanly documented from val_data summary.
-    out = {
-        "schema": "rag-relational-benchmark-results-840-v1",
-        "items_sha256": items_sha,
-        "n_items": len(items),
-        "n_comparisons": 840,
-        "device": device,
-        "paid_api_calls": 0,
-        "bootstrap_resamples": N_BOOT,
-        "seed": SEED,
-        "models": {
-            k: {
-                "kind": MODEL_REGISTRY[k.replace("_sym", "")][0],
-                "label": MODEL_REGISTRY[k.replace("_sym", "")][1] + (" (symmetrized)" if k.endswith("_sym") else ""),
-                "all_840": strip_private(full_summaries[k]),
-                "deberta_strict_validated_subset": strip_private(val_item_summaries[k]) if k in val_item_summaries else None,
-            }
-            for k in full_summaries
-        },
-        "paired_tests_all_840": paired_tests,
-        "deberta_v3_nli_audit_summary": (
-            {
-                "validator_model": val_data["validator_model"],
-                "n_validated_items_all4": val_data["n_validated_items"],
-                "n_validated_comparisons_individual": val_data["n_validated_comparisons"],
-                "summary_by_category": val_data["summary_by_category"],
-            }
-            if val_data
-            else None
-        ),
-    }
-
-    args.out.write_text(json.dumps(out, ensure_ascii=False, indent=2))
-    print(f"\nWrote {args.out}\n")
-    print(f"{'Model':<26} {'All840':>7} {'[CI95]':>16} {'Roles':>7} {'Order':>7} {'Cond':>7} {'Cong':>7} {'Incong':>7} {'Gap':>7} {'4/4':>7}")
-    print("-" * 108)
-    for k, m in out["models"].items():
-        ov = m["all_840"]["overall"]
-        bc = m["all_840"]["by_category"]
-        ci = f"[{ov['item_cluster_boot_ci95'][0]:.3f},{ov['item_cluster_boot_ci95'][1]:.3f}]"
-        print(
-            f"{k:<26} {ov['accuracy_tie_split']:>7.3f} {ci:>16} "
-            f"{bc['roles']['accuracy_tie_split']:>7.3f} {bc['order']['accuracy_tie_split']:>7.3f} {bc['condition']['accuracy_tie_split']:>7.3f} "
-            f"{ov['congruent_accuracy']:>7.3f} {ov['incongruent_accuracy']:>7.3f} {ov['surface_bias_gap']:>+7.3f} {ov['strict_4of4_item_accuracy']:>7.3f}"
-        )
-
-    if args.min_acc is not None:
-        failed = []
-        for k, m in out["models"].items():
-            if m["kind"] == "baseline" or k.endswith("_sym"):
-                continue
-            acc = m["all_840"]["overall"]["accuracy_tie_split"]
-            if acc < args.min_acc:
-                failed.append((k, acc))
-        if failed:
-            print(f"\nREGRESSION CHECK FAILED (min_acc={args.min_acc}): {failed}", file=sys.stderr)
-            sys.exit(1)
+    if floors:
+        group = next(iter(groups))
+        print(f"\nfloors, on {titles[group]}")
+        below = False
+        for name, floor in floors.items():
+            reached = summaries[group][name]["overall"]["accuracy_tie_split"]
+            below |= reached < floor
+            print(f"  {name}: {reached:.3f}, {'below' if reached < floor else 'at or above'} {floor}")
+        sys.exit(int(below))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        sys.exit(2)  # 1 means that a model fell below its floor

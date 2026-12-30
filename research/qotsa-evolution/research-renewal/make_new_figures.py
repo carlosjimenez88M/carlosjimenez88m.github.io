@@ -54,8 +54,8 @@ def build_relational_svg(rel, checks, lang="en", mobile=False):
         ("ms_marco_minilm_l6", "MS MARCO MiniLM", rust),
         ("bge_reranker_v2_m3", "BGE reranker" if en else "Reranker de BGE", indigo),
     ]
-    confirmed = {k: rel["models"][k]["deberta_strict_validated_subset"] for k, _, _ in models}
-    everything = {k: rel["models"][k]["all_840"] for k, _, _ in models}
+    confirmed = {k: rel["models"][k]["confirmed_pairs"] for k, _, _ in models}
+    everything = {k: rel["models"][k]["all_pairs"] for k, _, _ in models}
     n = {"overall": confirmed["bge_m3"]["overall"]["n_items"], **{c: confirmed["bge_m3"]["by_category"][c]["n_items"] for c in ("roles", "order", "condition")}}
     n_all = everything["bge_m3"]["overall"]["n_items"]
     n_rest = checks["sentence_test"]["bge_reranker_minus_bge_m3"]["rejected_140"]["bge_m3"]["overall"]["pairs"]
