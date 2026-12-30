@@ -109,6 +109,8 @@ E5 large also got an instruction written for this test: *Given a query, retrieve
 ## What it can't tell you
 
 - DeBERTa confirmed 70 of the 210 pairs: 51 about who does what to whom, 14 about what happened first, 5 about conditions, and none of the 35 about cause and effect. No person has validated the pairs yet; the review still to come covers the other 140. The protocol makes the 70 the main result and all 210 the sensitivity check.
+- Four language models also reviewed all 210 blind, after the results were published. That isn't human validation. All four accepted 64 pairs, and they agreed on which paraphrases are bad barely more than chance would. [blind-review](blind-review/README.md) has their answers and the recount.
+- Two pairs are badly written. In COND_028 the sentence says the soil's acidity drops too low and the queries say the opposite. In ORDER_057 the sentence is about the gateway and the queries are about the billing service. Neither is among the 70. They stay as they are so that the published figures can be reproduced.
 - The auditor reads both sentences together, as a reranker does, so the pairs it confirms may be easier for a reranker. On the 140 it rejected, the BGE reranker still beats BGE-M3, by 0.164.
 - When the query names things in the order of the wrong sentence, three of the four embedding models lose 25 to 49 points on the 70 confirmed pairs and 16 to 29 on all 210. The mix explains the gap: roles, where word order misleads most, are 51 of the 70 and a third of the 210.
 - The sentences are synthetic and in English. The 140 pairs about order and condition always use the same query templates, two per subcategory, and the congruent query always gets the first one. So on those pairs, the gap between word order helping and hurting also carries the change of wording.
@@ -120,5 +122,6 @@ E5 large also got an instruction written for this test: *Given a query, retrieve
 - `protocol.json`: hypotheses, metrics, exclusion rules and models.
 - `build_items.py` writes `items.json`: 70 pairs about roles, 70 about order and 70 about conditions, with four queries each.
 - `validate_items.py` writes the audit, `validation-deberta-v3.json`.
+- `blind-review/` has the review by four language models: what they saw, what they answered and `recount.py`.
 - `run_benchmark.py` scores the models. `results.json` and `results-scores.csv` are its published output.
 - `probe_embeddings.py` trains small classifiers on the vectors to see whether the relation can be recovered from them. It was designed after seeing the results. `probe-results.json` is its output.

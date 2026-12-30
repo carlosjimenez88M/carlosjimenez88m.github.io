@@ -1,0 +1,840 @@
+{"blind_id": "B001", "choice": "NEITHER", "defect": "semantic_drift", "note": "Fraud warnings and messages are unstated specifics."}
+{"blind_id": "B002", "choice": "NEITHER", "defect": "semantic_drift", "note": "A should-belief is not persuasion to delay."}
+{"blind_id": "B003", "choice": "NEITHER", "defect": "semantic_drift", "note": "Whistle and referee differ from halting play."}
+{"blind_id": "B004", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B005", "choice": "NEITHER", "defect": "semantic_drift", "note": "Authentication and validation exceed plain token rejection."}
+{"blind_id": "B006", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B007", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B008", "choice": "NEITHER", "defect": "semantic_drift", "note": "Guarding a book differs from being trusted with it."}
+{"blind_id": "B009", "choice": "NEITHER", "defect": "semantic_drift", "note": "Warranty and certified parts differ from coverage and approval."}
+{"blind_id": "B010", "choice": "NEITHER", "defect": "semantic_drift", "note": "A low crossing is not a low bridge."}
+{"blind_id": "B011", "choice": "NEITHER", "defect": "semantic_drift", "note": "A port strike is narrower than a dockworker stoppage."}
+{"blind_id": "B012", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B013", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B014", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B015", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B016", "choice": "NEITHER", "defect": "semantic_drift", "note": "Covering someone's shift differs from promising to work."}
+{"blind_id": "B017", "choice": "NEITHER", "defect": "semantic_drift", "note": "Legal control is not the same as ownership."}
+{"blind_id": "B018", "choice": "NEITHER", "defect": "semantic_drift", "note": "Whistle and referee differ from halting play."}
+{"blind_id": "B019", "choice": "NEITHER", "defect": "semantic_drift", "note": "A painting is narrower than artwork."}
+{"blind_id": "B020", "choice": "NEITHER", "defect": "semantic_drift", "note": "A ferry is a specific kind of boat."}
+{"blind_id": "B021", "choice": "NEITHER", "defect": "semantic_drift", "note": "A courier is a specific kind of driver."}
+{"blind_id": "B022", "choice": "NEITHER", "defect": "semantic_drift", "note": "A crossing reopening is not a bridge reopening."}
+{"blind_id": "B023", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B024", "choice": "NEITHER", "defect": "semantic_drift", "note": "Safety specifies a recall type the notice lacks."}
+{"blind_id": "B025", "choice": "NEITHER", "defect": "semantic_drift", "note": "A courier is a specific kind of driver."}
+{"blind_id": "B026", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B027", "choice": "NEITHER", "defect": "semantic_drift", "note": "An editor publishing is not a paper printing."}
+{"blind_id": "B028", "choice": "NEITHER", "defect": "semantic_drift", "note": "A billing service is not a gateway."}
+{"blind_id": "B029", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B030", "choice": "NEITHER", "defect": "semantic_drift", "note": "Mortgage borrowing is narrower than lending slowing."}
+{"blind_id": "B031", "choice": "NEITHER", "defect": "semantic_drift", "note": "Writing live is not the same as modifying production."}
+{"blind_id": "B032", "choice": "NEITHER", "defect": "semantic_drift", "note": "An agreement ending is broader than a lease expiring."}
+{"blind_id": "B033", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B034", "choice": "NEITHER", "defect": "semantic_drift", "note": "Auditor and bid are specifics the query lacks."}
+{"blind_id": "B035", "choice": "NEITHER", "defect": "semantic_drift", "note": "Minority dissent differs from members submitting a note."}
+{"blind_id": "B036", "choice": "NEITHER", "defect": "semantic_drift", "note": "Student and fellowship are specifics the query lacks."}
+{"blind_id": "B037", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B038", "choice": "NEITHER", "defect": "semantic_drift", "note": "Auditor and bid are specifics the query lacks."}
+{"blind_id": "B039", "choice": "NEITHER", "defect": "semantic_drift", "note": "One cache entry expiring is not the cache expiring."}
+{"blind_id": "B040", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B041", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B042", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B043", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shipping late differs from delivering late."}
+{"blind_id": "B044", "choice": "NEITHER", "defect": "semantic_drift", "note": "A disciplinary notice is broader than a warning."}
+{"blind_id": "B045", "choice": "NEITHER", "defect": "semantic_drift", "note": "Securing a safe differs from locking a vault."}
+{"blind_id": "B046", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B047", "choice": "NEITHER", "defect": "semantic_drift", "note": "Rust and the deck are specifics the candidate lacks."}
+{"blind_id": "B048", "choice": "NEITHER", "defect": "semantic_drift", "note": "Overly acidic is opposite acidity dropping too low."}
+{"blind_id": "B049", "choice": "NEITHER", "defect": "semantic_drift", "note": "Hearing a proposal differs from being pitched a redesign."}
+{"blind_id": "B050", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B051", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B052", "choice": "NEITHER", "defect": "semantic_drift", "note": "Gifting books differs from donating a library."}
+{"blind_id": "B053", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B054", "choice": "NEITHER", "defect": "semantic_drift", "note": "Care after a burn need not treat that burn."}
+{"blind_id": "B055", "choice": "NEITHER", "defect": "semantic_drift", "note": "Rooftop rebates differ from a general subsidy cut."}
+{"blind_id": "B056", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B057", "choice": "NEITHER", "defect": "semantic_drift", "note": "Promoting a standby differs from a replica becoming primary."}
+{"blind_id": "B058", "choice": "NEITHER", "defect": "semantic_drift", "note": "An editor publishing is not a paper printing."}
+{"blind_id": "B059", "choice": "NEITHER", "defect": "semantic_drift", "note": "Locking a truck differs from immobilizing a vehicle."}
+{"blind_id": "B060", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B061", "choice": "NEITHER", "defect": "semantic_drift", "note": "Platform four is not the same as track four."}
+{"blind_id": "B062", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B063", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B064", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B065", "choice": "NEITHER", "defect": "semantic_drift", "note": "Spillway gates are narrower than the dam's gates."}
+{"blind_id": "B066", "choice": "NEITHER", "defect": "semantic_drift", "note": "Overly acidic is opposite acidity dropping too low."}
+{"blind_id": "B067", "choice": "NEITHER", "defect": "semantic_drift", "note": "A relief valve on a heater is not a boiler pressure valve."}
+{"blind_id": "B068", "choice": "NEITHER", "defect": "semantic_drift", "note": "Legal control is not the same as ownership."}
+{"blind_id": "B069", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B070", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B071", "choice": "NEITHER", "defect": "semantic_drift", "note": "A tariff sheet is narrower than a fee schedule."}
+{"blind_id": "B072", "choice": "NEITHER", "defect": "semantic_drift", "note": "Broken domain records are narrower than a DNS error."}
+{"blind_id": "B073", "choice": "NEITHER", "defect": "semantic_drift", "note": "On camera is broader than photographed, and front differs from outside."}
+{"blind_id": "B074", "choice": "NEITHER", "defect": "semantic_drift", "note": "A low crossing is not a low bridge."}
+{"blind_id": "B075", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shipping spare blades differs from sending replacement blades."}
+{"blind_id": "B076", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B077", "choice": "NEITHER", "defect": "semantic_drift", "note": "Fraud warnings and messages are unstated specifics."}
+{"blind_id": "B078", "choice": "NEITHER", "defect": "semantic_drift", "note": "A gasket is a specific kind of seal."}
+{"blind_id": "B079", "choice": "NEITHER", "defect": "semantic_drift", "note": "An overdue tackle is not a late tackle."}
+{"blind_id": "B080", "choice": "NEITHER", "defect": "semantic_drift", "note": "An apartment is a specific kind of rental unit."}
+{"blind_id": "B081", "choice": "NEITHER", "defect": "semantic_drift", "note": "Guarding a book differs from being trusted with it."}
+{"blind_id": "B082", "choice": "NEITHER", "defect": "semantic_drift", "note": "A courier is a specific kind of driver."}
+{"blind_id": "B083", "choice": "NEITHER", "defect": "semantic_drift", "note": "Begging someone not to sell omits the demand to keep it."}
+{"blind_id": "B084", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B085", "choice": "NEITHER", "defect": "semantic_drift", "note": "Authentication and validation exceed plain token rejection."}
+{"blind_id": "B086", "choice": "NEITHER", "defect": "semantic_drift", "note": "A guard is a specific kind of officer."}
+{"blind_id": "B087", "choice": "NEITHER", "defect": "semantic_drift", "note": "Gusts past fifty knots are not the wind exceeding fifty."}
+{"blind_id": "B088", "choice": "NEITHER", "defect": "semantic_drift", "note": "License renewal differs from extending a permit."}
+{"blind_id": "B089", "choice": "NEITHER", "defect": "semantic_drift", "note": "Writing live is not the same as modifying production."}
+{"blind_id": "B090", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shutting a hatch is not the same as sealing it."}
+{"blind_id": "B091", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B092", "choice": "NEITHER", "defect": "semantic_drift", "note": "A new billing console is narrower than an updated billing tool."}
+{"blind_id": "B093", "choice": "NEITHER", "defect": "semantic_drift", "note": "A drone is a specific kind of aircraft."}
+{"blind_id": "B094", "choice": "NEITHER", "defect": "semantic_drift", "note": "A ruling is not an order, and owner differs from landlord."}
+{"blind_id": "B095", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B096", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B097", "choice": "NEITHER", "defect": "semantic_drift", "note": "Warmed doses are not the same as thawed vaccine."}
+{"blind_id": "B098", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B099", "choice": "NEITHER", "defect": "semantic_drift", "note": "A thermostat is a specific temperature controller."}
+{"blind_id": "B100", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B101", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B102", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B103", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B104", "choice": "NEITHER", "defect": "semantic_drift", "note": "Covering someone's shift differs from promising to work."}
+{"blind_id": "B105", "choice": "NEITHER", "defect": "semantic_drift", "note": "Signed is narrower than authorized."}
+{"blind_id": "B106", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B107", "choice": "NEITHER", "defect": "semantic_drift", "note": "A database switchover is not a failover."}
+{"blind_id": "B108", "choice": "NEITHER", "defect": "semantic_drift", "note": "An orchard and frost narrow trees and freezing weather."}
+{"blind_id": "B109", "choice": "NEITHER", "defect": "semantic_drift", "note": "Preparing someone is broader than coaching them."}
+{"blind_id": "B110", "choice": "NEITHER", "defect": "semantic_drift", "note": "An urgent ticket is narrower than a high-priority issue."}
+{"blind_id": "B111", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B112", "choice": "NEITHER", "defect": "semantic_drift", "note": "The firewall is an unstated detector of the scan."}
+{"blind_id": "B113", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B114", "choice": "NEITHER", "defect": "semantic_drift", "note": "Backup restoration is narrower than recovery proceeding."}
+{"blind_id": "B115", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B116", "choice": "NEITHER", "defect": "semantic_drift", "note": "Blocked outgoing webhooks are narrower than webhook failure."}
+{"blind_id": "B117", "choice": "NEITHER", "defect": "semantic_drift", "note": "An emergency meeting is narrower than an urgent meeting."}
+{"blind_id": "B118", "choice": "NEITHER", "defect": "semantic_drift", "note": "Retail prices are narrower than a general price surge."}
+{"blind_id": "B119", "choice": "NEITHER", "defect": "semantic_drift", "note": "A treatment room is not an exam room."}
+{"blind_id": "B120", "choice": "NEITHER", "defect": "semantic_drift", "note": "License renewal differs from extending a permit."}
+{"blind_id": "B121", "choice": "NEITHER", "defect": "semantic_drift", "note": "Gifting books differs from donating a library."}
+{"blind_id": "B122", "choice": "NEITHER", "defect": "semantic_drift", "note": "A should-belief is not persuasion to delay."}
+{"blind_id": "B123", "choice": "NEITHER", "defect": "semantic_drift", "note": "Paint is narrower than coatings, and walls are unstated."}
+{"blind_id": "B124", "choice": "NEITHER", "defect": "semantic_drift", "note": "Frost is narrower than freezing weather."}
+{"blind_id": "B125", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ferry and harbor are narrower than boat and bay."}
+{"blind_id": "B126", "choice": "NEITHER", "defect": "semantic_drift", "note": "Signed is narrower than authorized."}
+{"blind_id": "B127", "choice": "NEITHER", "defect": "semantic_drift", "note": "A hostile buyout is narrower than an aggressive takeover attempt."}
+{"blind_id": "B128", "choice": "NEITHER", "defect": "semantic_drift", "note": "Triage is narrower than intake waiting lines."}
+{"blind_id": "B129", "choice": "NEITHER", "defect": "semantic_drift", "note": "An agreement ending is broader than a lease expiring."}
+{"blind_id": "B130", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ferry and harbor are narrower than boat and bay."}
+{"blind_id": "B131", "choice": "NEITHER", "defect": "semantic_drift", "note": "A table-layout change is narrower than a schema change."}
+{"blind_id": "B132", "choice": "NEITHER", "defect": "semantic_drift", "note": "A tariff sheet is narrower than a fee schedule."}
+{"blind_id": "B133", "choice": "NEITHER", "defect": "semantic_drift", "note": "A guard is a specific kind of officer."}
+{"blind_id": "B134", "choice": "NEITHER", "defect": "semantic_drift", "note": "A thermostat is a specific temperature controller."}
+{"blind_id": "B135", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B136", "choice": "NEITHER", "defect": "semantic_drift", "note": "Painting a mural is narrower than creating one."}
+{"blind_id": "B137", "choice": "NEITHER", "defect": "semantic_drift", "note": "The model is an unstated source of the fabricated reference."}
+{"blind_id": "B138", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B139", "choice": "NEITHER", "defect": "semantic_drift", "note": "Accompanying someone inside is not escorting them through."}
+{"blind_id": "B140", "choice": "NEITHER", "defect": "semantic_drift", "note": "Painting a mural is narrower than creating one."}
+{"blind_id": "B141", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B142", "choice": "NEITHER", "defect": "semantic_drift", "note": "Frost is narrower than freezing weather."}
+{"blind_id": "B143", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B144", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B145", "choice": "NEITHER", "defect": "semantic_drift", "note": "Across a terminal is not the same as through it."}
+{"blind_id": "B146", "choice": "NEITHER", "defect": "semantic_drift", "note": "Rooftop installs and rebates differ from a subsidy slump."}
+{"blind_id": "B147", "choice": "NEITHER", "defect": "semantic_drift", "note": "Failing border inspection is not missing customs clearance."}
+{"blind_id": "B148", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shellfish harvesting and crude oil narrow a fishery oil spill."}
+{"blind_id": "B149", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B150", "choice": "NEITHER", "defect": "semantic_drift", "note": "An outage record is narrower than an incident log."}
+{"blind_id": "B151", "choice": "NEITHER", "defect": "semantic_drift", "note": "Covering someone's shift differs from promising to work."}
+{"blind_id": "B152", "choice": "NEITHER", "defect": "semantic_drift", "note": "Interrupted coal deliveries are not a coal shortage."}
+{"blind_id": "B153", "choice": "NEITHER", "defect": "semantic_drift", "note": "The firewall is an unstated detector of the scan."}
+{"blind_id": "B154", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B155", "choice": "NEITHER", "defect": "semantic_drift", "note": "Paint drying is narrower than a wall coating hardening."}
+{"blind_id": "B156", "choice": "NEITHER", "defect": "semantic_drift", "note": "Apartment building is narrower than a housing boom."}
+{"blind_id": "B157", "choice": "NEITHER", "defect": "semantic_drift", "note": "A locomotive slowing is not a train braking."}
+{"blind_id": "B158", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B159", "choice": "NEITHER", "defect": "semantic_drift", "note": "A leaked memo is not merely a disclosed memo."}
+{"blind_id": "B160", "choice": "NEITHER", "defect": "semantic_drift", "note": "Turning down a filing is not an examiner rejecting a patent."}
+{"blind_id": "B161", "choice": "NEITHER", "defect": "semantic_drift", "note": "Student and fellowship are specifics the query lacks."}
+{"blind_id": "B162", "choice": "NEITHER", "defect": "semantic_drift", "note": "Calling a foul is not penalizing, and overdue is not late."}
+{"blind_id": "B163", "choice": "NEITHER", "defect": "semantic_drift", "note": "Base failure is narrower than the seawall collapsing."}
+{"blind_id": "B164", "choice": "NEITHER", "defect": "semantic_drift", "note": "Closing the record is not sealing the file."}
+{"blind_id": "B165", "choice": "NEITHER", "defect": "semantic_drift", "note": "A table-layout change is narrower than a schema change."}
+{"blind_id": "B166", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B167", "choice": "NEITHER", "defect": "semantic_drift", "note": "An anomaly is broader than an odd transaction."}
+{"blind_id": "B168", "choice": "NEITHER", "defect": "semantic_drift", "note": "A wire deposit is narrower than an electronic advance payment."}
+{"blind_id": "B169", "choice": "NEITHER", "defect": "semantic_drift", "note": "An invoice clearing is narrower than a payment going through."}
+{"blind_id": "B170", "choice": "NEITHER", "defect": "semantic_drift", "note": "A consulting fee is narrower than compensation for advisory work."}
+{"blind_id": "B171", "choice": "NEITHER", "defect": "semantic_drift", "note": "A choir and a conductor narrow singers and their director."}
+{"blind_id": "B172", "choice": "NEITHER", "defect": "semantic_drift", "note": "An outage record is narrower than an incident log."}
+{"blind_id": "B173", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B174", "choice": "NEITHER", "defect": "semantic_drift", "note": "A ferry is a specific kind of boat."}
+{"blind_id": "B175", "choice": "NEITHER", "defect": "semantic_drift", "note": "Public funds and an upgrade differ from a budget and a delay."}
+{"blind_id": "B176", "choice": "NEITHER", "defect": "semantic_drift", "note": "A script is a specific kind of program."}
+{"blind_id": "B177", "choice": "NEITHER", "defect": "semantic_drift", "note": "Public funds and an upgrade differ from a budget and a delay."}
+{"blind_id": "B178", "choice": "NEITHER", "defect": "semantic_drift", "note": "Base failure is narrower than the seawall collapsing."}
+{"blind_id": "B179", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B180", "choice": "NEITHER", "defect": "semantic_drift", "note": "Depot staff scanning is not warehouse staff logging a return."}
+{"blind_id": "B181", "choice": "NEITHER", "defect": "semantic_drift", "note": "An orchestra and a coda narrow musicians and a closing passage."}
+{"blind_id": "B182", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B183", "choice": "NEITHER", "defect": "semantic_drift", "note": "Guarding a book differs from being trusted with it."}
+{"blind_id": "B184", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B185", "choice": "NEITHER", "defect": "semantic_drift", "note": "Apartment building is narrower than a housing boom."}
+{"blind_id": "B186", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B187", "choice": "NEITHER", "defect": "semantic_drift", "note": "A fleet is a specific group of aircraft."}
+{"blind_id": "B188", "choice": "NEITHER", "defect": "semantic_drift", "note": "Backup restoration is narrower than recovery proceeding."}
+{"blind_id": "B189", "choice": "NEITHER", "defect": "semantic_drift", "note": "Diver and oxygen gauge are narrower than swimmer and air meter."}
+{"blind_id": "B190", "choice": "NEITHER", "defect": "semantic_drift", "note": "Begging someone not to sell omits the demand to keep it."}
+{"blind_id": "B191", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shellfish harvesting and crude oil narrow a fishery oil spill."}
+{"blind_id": "B192", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B193", "choice": "NEITHER", "defect": "semantic_drift", "note": "An anomaly is broader than an odd transaction."}
+{"blind_id": "B194", "choice": "NEITHER", "defect": "semantic_drift", "note": "A reservoir is a specific kind of basin."}
+{"blind_id": "B195", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shaft bearings are a specific kind of bearing."}
+{"blind_id": "B196", "choice": "NEITHER", "defect": "semantic_drift", "note": "Care after a burn need not treat that burn."}
+{"blind_id": "B197", "choice": "NEITHER", "defect": "semantic_drift", "note": "Hearing a proposal differs from being pitched a redesign."}
+{"blind_id": "B198", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B199", "choice": "NEITHER", "defect": "semantic_drift", "note": "A ferry is a specific kind of boat."}
+{"blind_id": "B200", "choice": "NEITHER", "defect": "semantic_drift", "note": "Fraud warnings and messages are unstated specifics."}
+{"blind_id": "B201", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B202", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shipping late differs from delivering late."}
+{"blind_id": "B203", "choice": "NEITHER", "defect": "semantic_drift", "note": "Diver and oxygen gauge are narrower than swimmer and air meter."}
+{"blind_id": "B204", "choice": "NEITHER", "defect": "semantic_drift", "note": "A painting is narrower than artwork."}
+{"blind_id": "B205", "choice": "NEITHER", "defect": "semantic_drift", "note": "Borrower and credit account differ from client and credit line."}
+{"blind_id": "B206", "choice": "NEITHER", "defect": "semantic_drift", "note": "An invoice clearing is narrower than a payment going through."}
+{"blind_id": "B207", "choice": "NEITHER", "defect": "semantic_drift", "note": "A locomotive slowing is not a train braking."}
+{"blind_id": "B208", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B209", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B210", "choice": "NEITHER", "defect": "semantic_drift", "note": "Broken domain records are narrower than a DNS error."}
+{"blind_id": "B211", "choice": "NEITHER", "defect": "semantic_drift", "note": "A billing service is not a gateway."}
+{"blind_id": "B212", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B213", "choice": "NEITHER", "defect": "semantic_drift", "note": "Platform four is not the same as track four."}
+{"blind_id": "B214", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B215", "choice": "NEITHER", "defect": "semantic_drift", "note": "Depot staff scanning is not warehouse staff logging a return."}
+{"blind_id": "B216", "choice": "NEITHER", "defect": "semantic_drift", "note": "Weak supply and theater lamps differ from voltage drop and dimming."}
+{"blind_id": "B217", "choice": "NEITHER", "defect": "semantic_drift", "note": "A low crossing is not a low bridge."}
+{"blind_id": "B218", "choice": "NEITHER", "defect": "semantic_drift", "note": "The model is an unstated source of the fabricated reference."}
+{"blind_id": "B219", "choice": "NEITHER", "defect": "semantic_drift", "note": "A tablet is a specific kind of device."}
+{"blind_id": "B220", "choice": "NEITHER", "defect": "semantic_drift", "note": "A postmortem is a specific kind of incident review."}
+{"blind_id": "B221", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B222", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B223", "choice": "NEITHER", "defect": "semantic_drift", "note": "A thermostat is a specific temperature controller."}
+{"blind_id": "B224", "choice": "NEITHER", "defect": "semantic_drift", "note": "Rust and the deck are specifics the candidate lacks."}
+{"blind_id": "B225", "choice": "NEITHER", "defect": "semantic_drift", "note": "Closing the record is not sealing the file."}
+{"blind_id": "B226", "choice": "NEITHER", "defect": "semantic_drift", "note": "An anomaly is broader than an odd transaction."}
+{"blind_id": "B227", "choice": "NEITHER", "defect": "semantic_drift", "note": "Snowmelt is a specific kind of thaw."}
+{"blind_id": "B228", "choice": "NEITHER", "defect": "semantic_drift", "note": "A laser is a specific kind of beam."}
+{"blind_id": "B229", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shareholders ratifying terms are narrower than investors approving an agreement."}
+{"blind_id": "B230", "choice": "NEITHER", "defect": "semantic_drift", "note": "Sterilizing a tray is stronger than disinfecting it."}
+{"blind_id": "B231", "choice": "NEITHER", "defect": "semantic_drift", "note": "A compressor motor is a specific kind of motor."}
+{"blind_id": "B232", "choice": "NEITHER", "defect": "semantic_drift", "note": "A leaked memo is not merely a disclosed memo."}
+{"blind_id": "B233", "choice": "NEITHER", "defect": "semantic_drift", "note": "A choir and a conductor narrow singers and their director."}
+{"blind_id": "B234", "choice": "NEITHER", "defect": "semantic_drift", "note": "An emergency meeting is narrower than an urgent meeting."}
+{"blind_id": "B235", "choice": "NEITHER", "defect": "semantic_drift", "note": "A leaked memo is not merely a disclosed memo."}
+{"blind_id": "B236", "choice": "NEITHER", "defect": "semantic_drift", "note": "A deed transfer is narrower than title changing hands."}
+{"blind_id": "B237", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B238", "choice": "NEITHER", "defect": "semantic_drift", "note": "Paint is narrower than coatings, and walls are unstated."}
+{"blind_id": "B239", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B240", "choice": "NEITHER", "defect": "semantic_drift", "note": "A tariff sheet is narrower than a fee schedule."}
+{"blind_id": "B241", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B242", "choice": "NEITHER", "defect": "semantic_drift", "note": "Endorsing a document is not signing a report."}
+{"blind_id": "B243", "choice": "NEITHER", "defect": "semantic_drift", "note": "A merger and a fine narrow a corporate deal and a penalty."}
+{"blind_id": "B244", "choice": "NEITHER", "defect": "semantic_drift", "note": "An agreement ending is broader than a lease expiring."}
+{"blind_id": "B245", "choice": "NEITHER", "defect": "semantic_drift", "note": "Paint drying is narrower than a wall coating hardening."}
+{"blind_id": "B246", "choice": "NEITHER", "defect": "semantic_drift", "note": "An apartment is a specific kind of rental unit."}
+{"blind_id": "B247", "choice": "NEITHER", "defect": "semantic_drift", "note": "Painting a mural is narrower than creating one."}
+{"blind_id": "B248", "choice": "NEITHER", "defect": "semantic_drift", "note": "Spare blades differ from replacement blades."}
+{"blind_id": "B249", "choice": "NEITHER", "defect": "semantic_drift", "note": "Rust and the deck are specifics the candidate lacks."}
+{"blind_id": "B250", "choice": "NEITHER", "defect": "semantic_drift", "note": "One cache entry expiring is not the cache expiring."}
+{"blind_id": "B251", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B252", "choice": "NEITHER", "defect": "semantic_drift", "note": "Triage is narrower than intake waiting lines."}
+{"blind_id": "B253", "choice": "NEITHER", "defect": "semantic_drift", "note": "A merger and a fine narrow a corporate deal and a penalty."}
+{"blind_id": "B254", "choice": "NEITHER", "defect": "semantic_drift", "note": "Cracked varnish is a specific kind of varnish damage."}
+{"blind_id": "B255", "choice": "NEITHER", "defect": "semantic_drift", "note": "A bridge toll is a specific kind of crossing fee."}
+{"blind_id": "B256", "choice": "NEITHER", "defect": "semantic_drift", "note": "Mortgage borrowing is narrower than lending slowing."}
+{"blind_id": "B257", "choice": "NEITHER", "defect": "semantic_drift", "note": "Triage is narrower than intake waiting lines."}
+{"blind_id": "B258", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B259", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B260", "choice": "NEITHER", "defect": "semantic_drift", "note": "An urgent ticket is narrower than a high-priority issue."}
+{"blind_id": "B261", "choice": "NEITHER", "defect": "semantic_drift", "note": "A crossing reopening is not a bridge reopening."}
+{"blind_id": "B262", "choice": "NEITHER", "defect": "semantic_drift", "note": "A reservoir is a specific kind of basin."}
+{"blind_id": "B263", "choice": "NEITHER", "defect": "semantic_drift", "note": "Sailors and a propulsion motor differ from a crew and an engine."}
+{"blind_id": "B264", "choice": "NEITHER", "defect": "semantic_drift", "note": "An offer and earnest money differ from a deal and a deposit."}
+{"blind_id": "B265", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B266", "choice": "NEITHER", "defect": "semantic_drift", "note": "Bank statements are a specific kind of banking record."}
+{"blind_id": "B267", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B268", "choice": "NEITHER", "defect": "semantic_drift", "note": "Apartment building is narrower than a housing boom."}
+{"blind_id": "B269", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B270", "choice": "NEITHER", "defect": "semantic_drift", "note": "A port strike is narrower than a dockworker stoppage."}
+{"blind_id": "B271", "choice": "NEITHER", "defect": "semantic_drift", "note": "Corrupted is narrower than bad, and stopping is broader than aborting."}
+{"blind_id": "B272", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B273", "choice": "NEITHER", "defect": "semantic_drift", "note": "The firewall is an unstated detector of the scan."}
+{"blind_id": "B274", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ladling soup is not plating it, and diners differ from guests."}
+{"blind_id": "B275", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B276", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shaft bearings are a specific kind of bearing."}
+{"blind_id": "B277", "choice": "NEITHER", "defect": "semantic_drift", "note": "Coffee destruction differs from harvest loss, and fungus from blight."}
+{"blind_id": "B278", "choice": "NEITHER", "defect": "semantic_drift", "note": "A disciplinary notice is broader than a formal warning."}
+{"blind_id": "B279", "choice": "NEITHER", "defect": "semantic_drift", "note": "A jury ruling is not the same as a verdict."}
+{"blind_id": "B280", "choice": "NEITHER", "defect": "semantic_drift", "note": "A choir and a conductor narrow singers and their director."}
+{"blind_id": "B281", "choice": "NEITHER", "defect": "semantic_drift", "note": "Notarized deed is not a certified property document."}
+{"blind_id": "B282", "choice": "NEITHER", "defect": "semantic_drift", "note": "A meter drop to zero is not a sensor zero reading."}
+{"blind_id": "B283", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B284", "choice": "NEITHER", "defect": "semantic_drift", "note": "Compressor-motor harm is not generic damage causing a surge."}
+{"blind_id": "B285", "choice": "NEITHER", "defect": "semantic_drift", "note": "Singers and their director are not a choir and conductor."}
+{"blind_id": "B286", "choice": "NEITHER", "defect": "semantic_drift", "note": "Investors and a combination are not shareholders and a merger."}
+{"blind_id": "B287", "choice": "NEITHER", "defect": "semantic_drift", "note": "An aircraft and power cell are not a drone and battery."}
+{"blind_id": "B288", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B289", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B290", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B291", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B292", "choice": "NEITHER", "defect": "semantic_drift", "note": "The artwork is not specified to be a painting."}
+{"blind_id": "B293", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B294", "choice": "NEITHER", "defect": "semantic_drift", "note": "The editor publishing an erratum is not the paper printing it."}
+{"blind_id": "B295", "choice": "NEITHER", "defect": "semantic_drift", "note": "Completing data copying is not finishing a backup."}
+{"blind_id": "B296", "choice": "NEITHER", "defect": "semantic_drift", "note": "Overly acidic is not acidity dropping too low."}
+{"blind_id": "B297", "choice": "NEITHER", "defect": "semantic_drift", "note": "Recovery proceeding is not the backup restoring."}
+{"blind_id": "B298", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B299", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B300", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B301", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B302", "choice": "NEITHER", "defect": "semantic_drift", "note": "Banking records are broader than bank statements."}
+{"blind_id": "B303", "choice": "NEITHER", "defect": "semantic_drift", "note": "A deal and a penalty are not a merger and a fine."}
+{"blind_id": "B304", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B305", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B306", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B307", "choice": "NEITHER", "defect": "semantic_drift", "note": "An aircraft and power cell are not a drone and battery."}
+{"blind_id": "B308", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B309", "choice": "NEITHER", "defect": "semantic_drift", "note": "An overwhelmed billing service is not a gateway overload."}
+{"blind_id": "B310", "choice": "NEITHER", "defect": "semantic_drift", "note": "Flaking wall coatings are not peeling paint."}
+{"blind_id": "B311", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B312", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B313", "choice": "NEITHER", "defect": "semantic_drift", "note": "The rented unit is not specified as an apartment."}
+{"blind_id": "B314", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B315", "choice": "NEITHER", "defect": "semantic_drift", "note": "Disinfecting a tray is not the same as sterilizing it."}
+{"blind_id": "B316", "choice": "NEITHER", "defect": "semantic_drift", "note": "A decryption phrase is not an encryption passphrase."}
+{"blind_id": "B317", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B318", "choice": "NEITHER", "defect": "semantic_drift", "note": "A disciplinary notice is not specifically a formal warning."}
+{"blind_id": "B319", "choice": "NEITHER", "defect": "semantic_drift", "note": "Contacting the runner-up is not specifically calling them."}
+{"blind_id": "B320", "choice": "NEITHER", "defect": "semantic_drift", "note": "He pardoned her despite the miss, not for missing it."}
+{"blind_id": "B321", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B322", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B323", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B324", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B325", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B326", "choice": "NEITHER", "defect": "semantic_drift", "note": "The aircraft is not specified to be a drone."}
+{"blind_id": "B327", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ladling out soup is not plating it."}
+{"blind_id": "B328", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B329", "choice": "NEITHER", "defect": "semantic_drift", "note": "A treatment room is not an exam room."}
+{"blind_id": "B330", "choice": "NEITHER", "defect": "semantic_drift", "note": "Releasing datasets is not publishing them for grant renewal."}
+{"blind_id": "B331", "choice": "NEITHER", "defect": "semantic_drift", "note": "An unfastened seal is not a loose gasket."}
+{"blind_id": "B332", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B333", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B334", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B335", "choice": "NEITHER", "defect": "semantic_drift", "note": "Trimming the trees is not pruning an orchard."}
+{"blind_id": "B336", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B337", "choice": "NEITHER", "defect": "semantic_drift", "note": "Notarized deed is not a certified property document."}
+{"blind_id": "B338", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B339", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B340", "choice": "NEITHER", "defect": "semantic_drift", "note": "A portable audio recorder is not a field recorder."}
+{"blind_id": "B341", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B342", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B343", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B344", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B345", "choice": "NEITHER", "defect": "semantic_drift", "note": "Continued funding is not a grant renewal via publication."}
+{"blind_id": "B346", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B347", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B348", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B349", "choice": "NEITHER", "defect": "semantic_drift", "note": "Leaving platform four is not departing track four."}
+{"blind_id": "B350", "choice": "NEITHER", "defect": "semantic_drift", "note": "Current safety certification is not current safety training."}
+{"blind_id": "B351", "choice": "NEITHER", "defect": "semantic_drift", "note": "An outage record is not an incident log."}
+{"blind_id": "B352", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B353", "choice": "NEITHER", "defect": "semantic_drift", "note": "Closing the record is not sealing the court file."}
+{"blind_id": "B354", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B355", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B356", "choice": "NEITHER", "defect": "semantic_drift", "note": "Safety certification is not safety training."}
+{"blind_id": "B357", "choice": "NEITHER", "defect": "semantic_drift", "note": "Vessel title changing hands is not a deed transfer."}
+{"blind_id": "B358", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B359", "choice": "NEITHER", "defect": "semantic_drift", "note": "Returning the payment is not refunding a fee."}
+{"blind_id": "B360", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ladling soup is not plating it."}
+{"blind_id": "B361", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B362", "choice": "NEITHER", "defect": "semantic_drift", "note": "Trimming the trees is not pruning an orchard."}
+{"blind_id": "B363", "choice": "NEITHER", "defect": "semantic_drift", "note": "Endorsing the document is not signing the report."}
+{"blind_id": "B364", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B365", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B366", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B367", "choice": "NEITHER", "defect": "semantic_drift", "note": "A judge's ruling and owner are not a court order and landlord."}
+{"blind_id": "B368", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B369", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B370", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B371", "choice": "NEITHER", "defect": "semantic_drift", "note": "Vessel title changing hands is not a deed transfer."}
+{"blind_id": "B372", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B373", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B374", "choice": "NEITHER", "defect": "semantic_drift", "note": "Rising retail prices are not a generic price surge."}
+{"blind_id": "B375", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B376", "choice": "NEITHER", "defect": "semantic_drift", "note": "Payment going through is not an invoice clearing."}
+{"blind_id": "B377", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B378", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B379", "choice": "NEITHER", "defect": "semantic_drift", "note": "Gusts past fifty knots are not the wind exceeding fifty."}
+{"blind_id": "B380", "choice": "NEITHER", "defect": "semantic_drift", "note": "The emitted beam is not specified to be a laser."}
+{"blind_id": "B381", "choice": "NEITHER", "defect": "semantic_drift", "note": "Trimming the trees is not pruning an orchard."}
+{"blind_id": "B382", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B383", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B384", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B385", "choice": "NEITHER", "defect": "semantic_drift", "note": "A basin's falling water is not a reservoir drop."}
+{"blind_id": "B386", "choice": "NEITHER", "defect": "semantic_drift", "note": "Logging a returned item is not scanning the return."}
+{"blind_id": "B387", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B388", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B389", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B390", "choice": "NEITHER", "defect": "semantic_drift", "note": "A retirement fund is not specifically a pension fund."}
+{"blind_id": "B391", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B392", "choice": "NEITHER", "defect": "semantic_drift", "note": "The panel's note is not the committee filing a dissent."}
+{"blind_id": "B393", "choice": "NEITHER", "defect": "semantic_drift", "note": "A finalized deal and penalty are not a closed merger and fine."}
+{"blind_id": "B394", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B395", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B396", "choice": "NEITHER", "defect": "semantic_drift", "note": "A billing service is not a gateway."}
+{"blind_id": "B397", "choice": "NEITHER", "defect": "semantic_drift", "note": "Care after the burn is not treatment for the burn."}
+{"blind_id": "B398", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B399", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B400", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B401", "choice": "NEITHER", "defect": "semantic_drift", "note": "A portable audio recorder is not a field recorder."}
+{"blind_id": "B402", "choice": "NEITHER", "defect": "semantic_drift", "note": "Immobilizing a vehicle is not locking a truck."}
+{"blind_id": "B403", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B404", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B405", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B406", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B407", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B408", "choice": "NEITHER", "defect": "semantic_drift", "note": "Vessel title changing hands is not a deed transfer."}
+{"blind_id": "B409", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B410", "choice": "NEITHER", "defect": "semantic_drift", "note": "Slower mortgage borrowing is not a general lending slowdown."}
+{"blind_id": "B411", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B412", "choice": "NEITHER", "defect": "semantic_drift", "note": "Care after the burn is not treatment for the burn."}
+{"blind_id": "B413", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B414", "choice": "NEITHER", "defect": "semantic_drift", "note": "A heating unit's relief valve is not a boiler pressure valve."}
+{"blind_id": "B415", "choice": "NEITHER", "defect": "semantic_drift", "note": "Data copying completing is not a backup finishing."}
+{"blind_id": "B416", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B417", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B418", "choice": "NEITHER", "defect": "semantic_drift", "note": "A deal deposit is not earnest money wired for an offer."}
+{"blind_id": "B419", "choice": "NEITHER", "defect": "semantic_drift", "note": "Compressor-motor harm is not generic damage causing a surge."}
+{"blind_id": "B420", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B421", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B422", "choice": "NEITHER", "defect": "semantic_drift", "note": "The program exiting is not a script terminating."}
+{"blind_id": "B423", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B424", "choice": "NEITHER", "defect": "semantic_drift", "note": "Agreeing the launch should wait is not delaying the launch."}
+{"blind_id": "B425", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B426", "choice": "NEITHER", "defect": "semantic_drift", "note": "The panel's note is not the committee filing a dissent."}
+{"blind_id": "B427", "choice": "NEITHER", "defect": "semantic_drift", "note": "Legal control of a domain is not transfer of ownership."}
+{"blind_id": "B428", "choice": "NEITHER", "defect": "semantic_drift", "note": "Being accompanied inside is not being escorted through."}
+{"blind_id": "B429", "choice": "NEITHER", "defect": "semantic_drift", "note": "The crossing reopening is not specifically a bridge."}
+{"blind_id": "B430", "choice": "NEITHER", "defect": "semantic_drift", "note": "Activating a higher tier is not an account upgrade."}
+{"blind_id": "B431", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B432", "choice": "NEITHER", "defect": "semantic_drift", "note": "A portable audio recorder is not a field recorder."}
+{"blind_id": "B433", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B434", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B435", "choice": "NEITHER", "defect": "semantic_drift", "note": "She pardoned him despite the miss, not for missing it."}
+{"blind_id": "B436", "choice": "NEITHER", "defect": "semantic_drift", "note": "The boat is not specified to be a ferry."}
+{"blind_id": "B437", "choice": "NEITHER", "defect": "semantic_drift", "note": "Being forced to leave is not a formal eviction."}
+{"blind_id": "B438", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B439", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B440", "choice": "NEITHER", "defect": "semantic_drift", "note": "He pardoned her despite the miss, not for missing it."}
+{"blind_id": "B441", "choice": "NEITHER", "defect": "semantic_drift", "note": "A judge's ruling and owner are not a court order and landlord."}
+{"blind_id": "B442", "choice": "NEITHER", "defect": "semantic_drift", "note": "Payment going through is not an invoice clearing."}
+{"blind_id": "B443", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B444", "choice": "NEITHER", "defect": "semantic_drift", "note": "Gusts past fifty knots are not the wind exceeding fifty."}
+{"blind_id": "B445", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B446", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B447", "choice": "NEITHER", "defect": "semantic_drift", "note": "Securing the safe is not locking a vault."}
+{"blind_id": "B448", "choice": "NEITHER", "defect": "semantic_drift", "note": "The machine restarting is not a server rebooting."}
+{"blind_id": "B449", "choice": "NEITHER", "defect": "semantic_drift", "note": "Coffee-crop destruction is not a generic harvest loss."}
+{"blind_id": "B450", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B451", "choice": "NEITHER", "defect": "semantic_drift", "note": "Contacting the runner-up is not specifically calling them."}
+{"blind_id": "B452", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B453", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B454", "choice": "NEITHER", "defect": "semantic_drift", "note": "Committing to work the shift is not covering it for her."}
+{"blind_id": "B455", "choice": "NEITHER", "defect": "semantic_drift", "note": "Coffee-crop destruction is not a generic harvest loss."}
+{"blind_id": "B456", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B457", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B458", "choice": "NEITHER", "defect": "semantic_drift", "note": "The aircraft is not specified to be a drone."}
+{"blind_id": "B459", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B460", "choice": "NEITHER", "defect": "semantic_drift", "note": "Safety certification is not safety training."}
+{"blind_id": "B461", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B462", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B463", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B464", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B465", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B466", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B467", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B468", "choice": "NEITHER", "defect": "semantic_drift", "note": "An unfastened seal is not a loose gasket."}
+{"blind_id": "B469", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B470", "choice": "NEITHER", "defect": "semantic_drift", "note": "Overly acidic is not acidity dropping too low."}
+{"blind_id": "B471", "choice": "NEITHER", "defect": "semantic_drift", "note": "Returning the payment is not refunding a fee."}
+{"blind_id": "B472", "choice": "NEITHER", "defect": "semantic_drift", "note": "Shutting the hatch is not sealing it."}
+{"blind_id": "B473", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B474", "choice": "NEITHER", "defect": "semantic_drift", "note": "An unfastened seal is not a loose gasket."}
+{"blind_id": "B475", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B476", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B477", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B478", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B479", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B480", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B481", "choice": "NEITHER", "defect": "semantic_drift", "note": "Refusing the message is not rejecting a packet."}
+{"blind_id": "B482", "choice": "NEITHER", "defect": "semantic_drift", "note": "Varnish damage is not specifically cracked varnish."}
+{"blind_id": "B483", "choice": "NEITHER", "defect": "semantic_drift", "note": "A meter drop to zero is not a sensor zero reading."}
+{"blind_id": "B484", "choice": "NEITHER", "defect": "semantic_drift", "note": "A fabricated reference is not a model inventing a citation."}
+{"blind_id": "B485", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B486", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B487", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B488", "choice": "NEITHER", "defect": "semantic_drift", "note": "Insufficient public funds are not a generic budget shortfall."}
+{"blind_id": "B489", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B490", "choice": "NEITHER", "defect": "semantic_drift", "note": "Public support is not a defense during a hearing."}
+{"blind_id": "B491", "choice": "NEITHER", "defect": "semantic_drift", "note": "A heating unit's relief valve is not a boiler pressure valve."}
+{"blind_id": "B492", "choice": "NEITHER", "defect": "semantic_drift", "note": "Disinfecting a tray is not the same as sterilizing it."}
+{"blind_id": "B493", "choice": "NEITHER", "defect": "semantic_drift", "note": "An electronic advance is not a wired deposit."}
+{"blind_id": "B494", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B495", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B496", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B497", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B498", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B499", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B500", "choice": "NEITHER", "defect": "semantic_drift", "note": "Interrupted coal deliveries are not a coal shortage."}
+{"blind_id": "B501", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B502", "choice": "NEITHER", "defect": "semantic_drift", "note": "Delivering late is not the same as shipping late."}
+{"blind_id": "B503", "choice": "NEITHER", "defect": "semantic_drift", "note": "The machine restarting is not a server rebooting."}
+{"blind_id": "B504", "choice": "NEITHER", "defect": "semantic_drift", "note": "The bay and the boat are not a harbor and a ferry."}
+{"blind_id": "B505", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B506", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B507", "choice": "NEITHER", "defect": "semantic_drift", "note": "Warmed doses are not a thawed vaccine."}
+{"blind_id": "B508", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B509", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B510", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B511", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B512", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B513", "choice": "NEITHER", "defect": "semantic_drift", "note": "Recovery proceeding is not the backup restoring."}
+{"blind_id": "B514", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B515", "choice": "NEITHER", "defect": "semantic_drift", "note": "License renewal is not a permit extension."}
+{"blind_id": "B516", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B517", "choice": "NEITHER", "defect": "semantic_drift", "note": "Wall coating hardening is not paint drying."}
+{"blind_id": "B518", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B519", "choice": "NEITHER", "defect": "semantic_drift", "note": "A disclosed memo is not necessarily a leaked memo."}
+{"blind_id": "B520", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B521", "choice": "NEITHER", "defect": "semantic_drift", "note": "Banking records are broader than bank statements."}
+{"blind_id": "B522", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B523", "choice": "NEITHER", "defect": "semantic_drift", "note": "Notarized deed is not a certified property document."}
+{"blind_id": "B524", "choice": "NEITHER", "defect": "semantic_drift", "note": "Refusing the message is not rejecting a packet."}
+{"blind_id": "B525", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B526", "choice": "NEITHER", "defect": "semantic_drift", "note": "An updated billing tool is not a new billing console."}
+{"blind_id": "B527", "choice": "NEITHER", "defect": "semantic_drift", "note": "An overdue tackle is not a late tackle."}
+{"blind_id": "B528", "choice": "NEITHER", "defect": "semantic_drift", "note": "An outage record is not an incident log."}
+{"blind_id": "B529", "choice": "NEITHER", "defect": "semantic_drift", "note": "An updated billing tool is not a new billing console."}
+{"blind_id": "B530", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B531", "choice": "NEITHER", "defect": "semantic_drift", "note": "Leaving platform four is not departing track four."}
+{"blind_id": "B532", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B533", "choice": "NEITHER", "defect": "semantic_drift", "note": "Slower mortgage borrowing is not a general lending slowdown."}
+{"blind_id": "B534", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B535", "choice": "NEITHER", "defect": "semantic_drift", "note": "A disciplinary notice is not specifically a formal warning."}
+{"blind_id": "B536", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B537", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B538", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B539", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B540", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B541", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B542", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B543", "choice": "NEITHER", "defect": "semantic_drift", "note": "A deal deposit is not earnest money wired for an offer."}
+{"blind_id": "B544", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B545", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B546", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B547", "choice": "NEITHER", "defect": "semantic_drift", "note": "A decryption phrase is not an encryption passphrase."}
+{"blind_id": "B548", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B549", "choice": "NEITHER", "defect": "semantic_drift", "note": "Being placed on leave is not a suspension."}
+{"blind_id": "B550", "choice": "NEITHER", "defect": "semantic_drift", "note": "Releasing data is not publishing it for a renewed grant."}
+{"blind_id": "B551", "choice": "NEITHER", "defect": "semantic_drift", "note": "Immobilizing a vehicle is not locking a truck."}
+{"blind_id": "B552", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B553", "choice": "NEITHER", "defect": "semantic_drift", "note": "An electronic advance is not a wired deposit."}
+{"blind_id": "B554", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B555", "choice": "NEITHER", "defect": "semantic_drift", "note": "Endorsing the document is not signing the report."}
+{"blind_id": "B556", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B557", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B558", "choice": "NEITHER", "defect": "semantic_drift", "note": "Investors and a combination are not shareholders and a merger."}
+{"blind_id": "B559", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B560", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B561", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B562", "choice": "NEITHER", "defect": "semantic_drift", "note": "Price surge drops the retail restriction."}
+{"blind_id": "B563", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B564", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B565", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B566", "choice": "NEITHER", "defect": "semantic_drift", "note": "Logging a return is not scanning it."}
+{"blind_id": "B567", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B568", "choice": "NEITHER", "defect": "semantic_drift", "note": "A program exiting is not a script."}
+{"blind_id": "B569", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B570", "choice": "NEITHER", "defect": "semantic_drift", "note": "Invents a student; grant is not a fellowship."}
+{"blind_id": "B571", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B572", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B573", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B574", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B575", "choice": "NEITHER", "defect": "semantic_drift", "note": "Seawall base failure is not collapse."}
+{"blind_id": "B576", "choice": "NEITHER", "defect": "semantic_drift", "note": "Invents the model as fabricator."}
+{"blind_id": "B577", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B578", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B579", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B580", "choice": "NEITHER", "defect": "semantic_drift", "note": "Updated tool is not a new console."}
+{"blind_id": "B581", "choice": "NEITHER", "defect": "semantic_drift", "note": "A boat and bay are not a ferry and harbor."}
+{"blind_id": "B582", "choice": "NEITHER", "defect": "semantic_drift", "note": "A last chess game is not a match."}
+{"blind_id": "B583", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B584", "choice": "NEITHER", "defect": "semantic_drift", "note": "Interrupted deliveries are not a coal shortage."}
+{"blind_id": "B585", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B586", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B587", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B588", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B589", "choice": "NEITHER", "defect": "semantic_drift", "note": "Accompanying someone is not escorting them."}
+{"blind_id": "B590", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B591", "choice": "NEITHER", "defect": "semantic_drift", "note": "A swimmer is not a diver; critical is not red."}
+{"blind_id": "B592", "choice": "NEITHER", "defect": "semantic_drift", "note": "Securing a safe is not locking a vault."}
+{"blind_id": "B593", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ladling soup is not plating it."}
+{"blind_id": "B594", "choice": "NEITHER", "defect": "semantic_drift", "note": "Wall coatings are not specifically paint."}
+{"blind_id": "B595", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B596", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B597", "choice": "NEITHER", "defect": "semantic_drift", "note": "Disinfecting a tray is not sterilizing it."}
+{"blind_id": "B598", "choice": "NEITHER", "defect": "semantic_drift", "note": "Banking records are not just bank statements."}
+{"blind_id": "B599", "choice": "NEITHER", "defect": "semantic_drift", "note": "No alert is not an alarm staying silent."}
+{"blind_id": "B600", "choice": "NEITHER", "defect": "semantic_drift", "note": "An aircraft is not specifically a drone."}
+{"blind_id": "B601", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B602", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B603", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B604", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B605", "choice": "NEITHER", "defect": "semantic_drift", "note": "A heating unit is not a boiler."}
+{"blind_id": "B606", "choice": "NEITHER", "defect": "semantic_drift", "note": "Endorsing a document is not signing a report."}
+{"blind_id": "B607", "choice": "NEITHER", "defect": "semantic_drift", "note": "A crossing fee is not a bridge toll."}
+{"blind_id": "B608", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B609", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B610", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B611", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B612", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B613", "choice": "NEITHER", "defect": "semantic_drift", "note": "Investors are not shareholders; combination is not a merger."}
+{"blind_id": "B614", "choice": "NEITHER", "defect": "semantic_drift", "note": "Placement on leave is not suspension."}
+{"blind_id": "B615", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B616", "choice": "NEITHER", "defect": "semantic_drift", "note": "A rental unit is not an apartment."}
+{"blind_id": "B617", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B618", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B619", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B620", "choice": "NEITHER", "defect": "semantic_drift", "note": "Intake wait lines are not a triage backlog."}
+{"blind_id": "B621", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B622", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B623", "choice": "NEITHER", "defect": "semantic_drift", "note": "A portable recorder is not a field recorder."}
+{"blind_id": "B624", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B625", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B626", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B627", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B628", "choice": "NEITHER", "defect": "semantic_drift", "note": "Throughout the night is stronger than during it."}
+{"blind_id": "B629", "choice": "NEITHER", "defect": "semantic_drift", "note": "Refusing a message is not rejecting a packet."}
+{"blind_id": "B630", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B631", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B632", "choice": "NEITHER", "defect": "semantic_drift", "note": "A database switchover is not a failover."}
+{"blind_id": "B633", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B634", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B635", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B636", "choice": "NEITHER", "defect": "semantic_drift", "note": "Preparing someone is not coaching them."}
+{"blind_id": "B637", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B638", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B639", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B640", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B641", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B642", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B643", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B644", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B645", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B646", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B647", "choice": "NEITHER", "defect": "semantic_drift", "note": "Placement on leave is not suspension."}
+{"blind_id": "B648", "choice": "NEITHER", "defect": "semantic_drift", "note": "The device is not specifically a tablet."}
+{"blind_id": "B649", "choice": "NEITHER", "defect": "semantic_drift", "note": "A last chess game is not a match."}
+{"blind_id": "B650", "choice": "NEITHER", "defect": "semantic_drift", "note": "Invents an auditor; a proposal is not a bid."}
+{"blind_id": "B651", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B652", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B653", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B654", "choice": "NEITHER", "defect": "semantic_drift", "note": "Coverage is not a warranty; approved is not certified."}
+{"blind_id": "B655", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B656", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B657", "choice": "NEITHER", "defect": "semantic_drift", "note": "Faint lamps are not specifically a voltage drop."}
+{"blind_id": "B658", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B659", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B660", "choice": "NEITHER", "defect": "semantic_drift", "note": "Despite a missed hearing is not forgiveness for missing it."}
+{"blind_id": "B661", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B662", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B663", "choice": "NEITHER", "defect": "semantic_drift", "note": "A crossing fee is not a bridge toll."}
+{"blind_id": "B664", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B665", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B666", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B667", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B668", "choice": "NEITHER", "defect": "semantic_drift", "note": "The beam is not specifically a laser."}
+{"blind_id": "B669", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B670", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B671", "choice": "NEITHER", "defect": "semantic_drift", "note": "Continued funding is not a grant renewal."}
+{"blind_id": "B672", "choice": "NEITHER", "defect": "semantic_drift", "note": "A decryption phrase is not an encryption passphrase."}
+{"blind_id": "B673", "choice": "NEITHER", "defect": "semantic_drift", "note": "Creating a mural is not specifically painting it."}
+{"blind_id": "B674", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B675", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B676", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B677", "choice": "NEITHER", "defect": "semantic_drift", "note": "A wall coating hardening is not paint drying."}
+{"blind_id": "B678", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B679", "choice": "NEITHER", "defect": "semantic_drift", "note": "A fee schedule is not a tariff sheet."}
+{"blind_id": "B680", "choice": "NEITHER", "defect": "semantic_drift", "note": "Accompanying someone is not escorting them."}
+{"blind_id": "B681", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B682", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B683", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B684", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B685", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B686", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B687", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B688", "choice": "NEITHER", "defect": "semantic_drift", "note": "Preparing someone is not coaching them."}
+{"blind_id": "B689", "choice": "NEITHER", "defect": "semantic_drift", "note": "The device is not specifically a tablet."}
+{"blind_id": "B690", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B691", "choice": "NEITHER", "defect": "semantic_drift", "note": "A machine restarting is not specifically a server."}
+{"blind_id": "B692", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B693", "choice": "NEITHER", "defect": "semantic_drift", "note": "The beam is not specifically a laser."}
+{"blind_id": "B694", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B695", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B696", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B697", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B698", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B699", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B700", "choice": "NEITHER", "defect": "semantic_drift", "note": "Invents a student; grant is not a fellowship."}
+{"blind_id": "B701", "choice": "NEITHER", "defect": "semantic_drift", "note": "An aircraft is not specifically a drone."}
+{"blind_id": "B702", "choice": "NEITHER", "defect": "semantic_drift", "note": "Calling a foul is not penalizing someone."}
+{"blind_id": "B703", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B704", "choice": "NEITHER", "defect": "semantic_drift", "note": "An owner is not a landlord; a ruling is not an order."}
+{"blind_id": "B705", "choice": "NEITHER", "defect": "semantic_drift", "note": "The device is not specifically a tablet."}
+{"blind_id": "B706", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B707", "choice": "NEITHER", "defect": "semantic_drift", "note": "Coverage is not a warranty; approved is not certified."}
+{"blind_id": "B708", "choice": "NEITHER", "defect": "semantic_drift", "note": "A table layout change is not a schema change."}
+{"blind_id": "B709", "choice": "NEITHER", "defect": "semantic_drift", "note": "Closing the record is not sealing the file."}
+{"blind_id": "B710", "choice": "NEITHER", "defect": "semantic_drift", "note": "Artwork is not specifically a painting."}
+{"blind_id": "B711", "choice": "NEITHER", "defect": "semantic_drift", "note": "A database switchover is not a failover."}
+{"blind_id": "B712", "choice": "NEITHER", "defect": "semantic_drift", "note": "A temperature controller is not a thermostat."}
+{"blind_id": "B713", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B714", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B715", "choice": "NEITHER", "defect": "semantic_drift", "note": "Voicing support is not defending someone."}
+{"blind_id": "B716", "choice": "NEITHER", "defect": "semantic_drift", "note": "Safety certification is not safety training."}
+{"blind_id": "B717", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B718", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B719", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B720", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B721", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B722", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B723", "choice": "NEITHER", "defect": "semantic_drift", "note": "A deposit transfer is not wiring earnest money."}
+{"blind_id": "B724", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B725", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B726", "choice": "NEITHER", "defect": "semantic_drift", "note": "Believing it should wait is not agreeing to delay."}
+{"blind_id": "B727", "choice": "NEITHER", "defect": "semantic_drift", "note": "Blocked outgoing webhooks are not a generic failure."}
+{"blind_id": "B728", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B729", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B730", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B731", "choice": "NEITHER", "defect": "semantic_drift", "note": "Fewer rooftop installs are not a general solar slump."}
+{"blind_id": "B732", "choice": "NEITHER", "defect": "semantic_drift", "note": "A database switchover is not a failover."}
+{"blind_id": "B733", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B734", "choice": "NEITHER", "defect": "semantic_drift", "note": "Immobilizing a vehicle is not locking a truck."}
+{"blind_id": "B735", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B736", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B737", "choice": "NEITHER", "defect": "semantic_drift", "note": "Varnish damage is not specifically cracking."}
+{"blind_id": "B738", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B739", "choice": "NEITHER", "defect": "semantic_drift", "note": "Placement on leave is not suspension."}
+{"blind_id": "B740", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B741", "choice": "NEITHER", "defect": "semantic_drift", "note": "A program exiting is not a script."}
+{"blind_id": "B742", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B743", "choice": "NEITHER", "defect": "semantic_drift", "note": "A table layout change is not a schema change."}
+{"blind_id": "B744", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B745", "choice": "NEITHER", "defect": "semantic_drift", "note": "Interrupted deliveries are not a coal shortage."}
+{"blind_id": "B746", "choice": "NEITHER", "defect": "semantic_drift", "note": "Voicing support is not defending someone."}
+{"blind_id": "B747", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B748", "choice": "NEITHER", "defect": "semantic_drift", "note": "Data copying is not specifically a backup."}
+{"blind_id": "B749", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B750", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B751", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B752", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B753", "choice": "NEITHER", "defect": "semantic_drift", "note": "Securing a safe is not locking a vault."}
+{"blind_id": "B754", "choice": "NEITHER", "defect": "semantic_drift", "note": "Contacting someone is not calling them."}
+{"blind_id": "B755", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B756", "choice": "NEITHER", "defect": "semantic_drift", "note": "Fraud warnings are not generic alerts."}
+{"blind_id": "B757", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B758", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B759", "choice": "NEITHER", "defect": "semantic_drift", "note": "An apartment wave is not a general housing boom."}
+{"blind_id": "B760", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B761", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B762", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B763", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B764", "choice": "NEITHER", "defect": "semantic_drift", "note": "Forging records is not falsifying logs."}
+{"blind_id": "B765", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B766", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B767", "choice": "NEITHER", "defect": "semantic_drift", "note": "Public support is not defending someone."}
+{"blind_id": "B768", "choice": "NEITHER", "defect": "semantic_drift", "note": "A purchase payment is not a fee."}
+{"blind_id": "B769", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B770", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B771", "choice": "NEITHER", "defect": "semantic_drift", "note": "Forging records is not falsifying logs."}
+{"blind_id": "B772", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B773", "choice": "NEITHER", "defect": "semantic_drift", "note": "Warmed doses are not a thawed vaccine."}
+{"blind_id": "B774", "choice": "NEITHER", "defect": "semantic_drift", "note": "A high-priority issue is not a ticket."}
+{"blind_id": "B775", "choice": "NEITHER", "defect": "semantic_drift", "note": "Data copying is not specifically a backup."}
+{"blind_id": "B776", "choice": "NEITHER", "defect": "semantic_drift", "note": "The spotter is not specifically the firewall."}
+{"blind_id": "B777", "choice": "NEITHER", "defect": "semantic_drift", "note": "A purchase payment is not a fee."}
+{"blind_id": "B778", "choice": "NEITHER", "defect": "semantic_drift", "note": "Installment credit is not a credit line."}
+{"blind_id": "B779", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B780", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B781", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B782", "choice": "NEITHER", "defect": "semantic_drift", "note": "A crossing reopening is not a bridge reopening."}
+{"blind_id": "B783", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B784", "choice": "NEITHER", "defect": "semantic_drift", "note": "No alert is not an alarm staying silent."}
+{"blind_id": "B785", "choice": "NEITHER", "defect": "semantic_drift", "note": "Faint lamps are not specifically a voltage drop."}
+{"blind_id": "B786", "choice": "NEITHER", "defect": "semantic_drift", "note": "Contacting someone is not calling them."}
+{"blind_id": "B787", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B788", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B789", "choice": "NEITHER", "defect": "semantic_drift", "note": "A background service is not specifically a daemon."}
+{"blind_id": "B790", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B791", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B792", "choice": "NEITHER", "defect": "semantic_drift", "note": "Varnish damage is not specifically cracking."}
+{"blind_id": "B793", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B794", "choice": "NEITHER", "defect": "semantic_drift", "note": "Price surge drops the retail restriction."}
+{"blind_id": "B795", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B796", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B797", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B798", "choice": "NEITHER", "defect": "semantic_drift", "note": "Fewer rooftop installs are not a general solar slump."}
+{"blind_id": "B799", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B800", "choice": "NEITHER", "defect": "semantic_drift", "note": "A compressor motor is not a generic motor."}
+{"blind_id": "B801", "choice": "NEITHER", "defect": "semantic_drift", "note": "Invents an auditor; a proposal is not a bid."}
+{"blind_id": "B802", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B803", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B804", "choice": "NEITHER", "defect": "semantic_drift", "note": "A background service is not specifically a daemon."}
+{"blind_id": "B805", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B806", "choice": "NEITHER", "defect": "semantic_drift", "note": "A low crossing is not a low bridge."}
+{"blind_id": "B807", "choice": "NEITHER", "defect": "semantic_drift", "note": "Faint lamps are not specifically a voltage drop."}
+{"blind_id": "B808", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B809", "choice": "NEITHER", "defect": "semantic_drift", "note": "A basin is not specifically a reservoir."}
+{"blind_id": "B810", "choice": "NEITHER", "defect": "semantic_drift", "note": "Warmed doses are not a thawed vaccine."}
+{"blind_id": "B811", "choice": "NEITHER", "defect": "semantic_drift", "note": "A returned package is not specifically a box."}
+{"blind_id": "B812", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B813", "choice": "NEITHER", "defect": "semantic_drift", "note": "A returned package is not specifically a box."}
+{"blind_id": "B814", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B815", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B816", "choice": "NEITHER", "defect": "semantic_drift", "note": "A license renewal is not a permit extension."}
+{"blind_id": "B817", "choice": "NEITHER", "defect": "semantic_drift", "note": "A swimmer is not a diver; critical is not red."}
+{"blind_id": "B818", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B819", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B820", "choice": "NEITHER", "defect": "semantic_drift", "note": "A returned package is not specifically a box."}
+{"blind_id": "B821", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B822", "choice": "NEITHER", "defect": "semantic_drift", "note": "Refusing a message is not rejecting a packet."}
+{"blind_id": "B823", "choice": "NEITHER", "defect": "semantic_drift", "note": "New packaging is not specifically a redesign."}
+{"blind_id": "B824", "choice": "NEITHER", "defect": "semantic_drift", "note": "Ocean mist is not salt spray."}
+{"blind_id": "B825", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B826", "choice": "NEITHER", "defect": "semantic_drift", "note": "Throughout the review is stronger than during it."}
+{"blind_id": "B827", "choice": "NEITHER", "defect": "semantic_drift", "note": "An aircraft is not specifically a drone."}
+{"blind_id": "B828", "choice": "NEITHER", "defect": "semantic_drift", "note": "An electronic payment is not specifically a wire."}
+{"blind_id": "B829", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B830", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B831", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B832", "choice": "NEITHER", "defect": "semantic_drift", "note": "A certified property document is not a notarized deed."}
+{"blind_id": "B833", "choice": "NEITHER", "defect": "semantic_drift", "note": "Seawall base failure is not collapse."}
+{"blind_id": "B834", "choice": "A", "defect": "ok", "note": ""}
+{"blind_id": "B835", "choice": "NEITHER", "defect": "semantic_drift", "note": "A decryption phrase is not an encryption passphrase."}
+{"blind_id": "B836", "choice": "NEITHER", "defect": "semantic_drift", "note": "A machine restarting is not specifically a server."}
+{"blind_id": "B837", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B838", "choice": "NEITHER", "defect": "semantic_drift", "note": "A fresh prescription is not a renewed script."}
+{"blind_id": "B839", "choice": "B", "defect": "ok", "note": ""}
+{"blind_id": "B840", "choice": "NEITHER", "defect": "semantic_drift", "note": "A crossing fee is not a bridge toll."}
