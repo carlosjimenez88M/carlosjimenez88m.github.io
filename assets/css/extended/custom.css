@@ -322,6 +322,7 @@ button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
   .featured, .track { padding: 34px 0; }
   }
 @media (max-width: 600px) {
+  .pair-figure { padding-inline: 16px; }
   .brand { font-size: 1.1rem; gap: 8px; }
   .nav-utils { gap: 6px; margin-inline-start: auto; }
   .pill { padding-inline: 8px; }
