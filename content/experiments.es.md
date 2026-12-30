@@ -74,7 +74,7 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 
 **Estado:** muestra intencional de 120 canciones de 1980 a 2026, 12 en inglés y 12 en español por período; 56 tienen miedo explícito o implícito. Dos lecturas anonimizadas de cada canción, hechas por un modelo de lenguaje, y un análisis con embeddings de los pasajes que esas lecturas marcaron y ponderaron. Solo letras, con corte el 11 de octubre de 2026. Los porcentajes describen esta muestra, no toda la música popular.
 
-[Lee el estudio](/es/post/2026-10-11-fear-songs-embeddings/) · [Explorador: las 56 canciones y sus arcos](/research/fear-lyrics/story/explorador.html) · [Descarga el código y los resultados públicos](/examples/fear-lyrics-study.zip)
+[Lee el estudio](/es/post/2026-10-11-fear-songs-embeddings/) · [Cómo se les preguntó a los embeddings](/es/post/2026-12-29-ask-the-embedding-before-the-map/) · [Explorador: las 56 canciones y sus arcos](/research/fear-lyrics/story/explorador.html) · [Descarga el código y los resultados públicos](/examples/fear-lyrics-study.zip)
 
 ## ¿Qué puede entender la estadística por suerte?
 

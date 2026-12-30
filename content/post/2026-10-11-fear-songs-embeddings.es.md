@@ -4,7 +4,7 @@ date: 2026-10-12T11:45:00-06:00
 title: "La evolución de las canciones sobre el miedo: una lectura con embeddings"
 description: "Una muestra de 120 canciones de 1980 a 2026, leídas por un modelo de lenguaje y medidas con embeddings: la amenaza se muda de la calle a la propia mente, el miedo pasa a confesarse en primera persona y hay indicios, más débiles, de que más canciones logran atravesarlo."
 categories: ["Music Analysis", "Engineering"]
-tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "UMAP", "BERTopic", "evaluation"]
+tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]
 draft: false
 images: ["/research/fear-lyrics/story/fear-locus-periods.png"]
 socialImageAlt: "Composición de las canciones con miedo por período: la amenaza colectiva domina los ochenta y la propia mente crece hasta 2020–26"
@@ -24,7 +24,7 @@ Dos canciones bien escogidas prueban cualquier cosa, así que busqué ese cambio
 
 Lejos de criticar o alabar una época en particular, me interesa ver qué sentimientos perduran de una década a otra y cuáles cambian de forma, que es parte de lo que me atrae de seguir la evolución de una banda cuando escucho sus discos. El miedo, como en las películas, anduvo primero de puertas hacia afuera y terminó como un mantra que se repite adentro. Aquí intento convertir esa impresión en algo que se pueda contrastar.
 
-Se contrasta de dos maneras: con una lectura de cada letra, hecha por un modelo de lenguaje, y con la geometría de un modelo de embeddings. La segunda ve la mudanza, pero antes ve otra cosa, que es el idioma. Si vienes por la ingeniería, puedes ir directo a [lo que ven los embeddings y lo que no](#lo-que-ven-los-embeddings-y-lo-que-no).
+Se contrasta de dos maneras: con una lectura de cada letra, hecha por un modelo de lenguaje, y con la geometría de un modelo de embeddings. La segunda ve la mudanza, pero antes ve otra cosa, que es el idioma. Si vienes por la ingeniería, esa parte tiene [su propio post](/es/post/2026-12-29-ask-the-embedding-before-the-map/).
 
 ## Quien lee no ve el título, pero casi siempre lo reconoce
 
@@ -104,61 +104,29 @@ El miedo episódico, que aparece una vez y no se desarrolla, tiene mejor respald
 
 El bucle es lo que se queda. Son bucles el 48 % de las canciones con miedo de los ochenta (6,5 de 13,5) y alrededor del 30 % en cada década siguiente. Un estribillo también es una forma de no poder salir.
 
-## Un embedding ve primero el idioma, y el miedo solo si se lo preguntas {#lo-que-ven-los-embeddings-y-lo-que-no}
+## Al preguntarle dónde está la amenaza, un embedding también ve parte de la mudanza {#lo-que-ven-los-embeddings-y-lo-que-no}
 
-Todo lo anterior salió de un lector que reconoce el 92 % de las canciones. ¿Encontró la mudanza en las letras, o ya la traía aprendida? El modelo de embeddings, que solo tiene el texto, sirve para averiguarlo, aunque no responde a la primera.
-
-El intento más natural es dejar que los subtemas salgan solos, con BERTopic sobre los embeddings. Cuando lo probé, los grupos resultaron ser sobre todo idioma y vocabulario.
-
-{{< figure class="wide" link="/research/fear-lyrics/story/fear-language-geometry.svg" src="/research/fear-lyrics/story/fear-language-geometry.svg" alt="Tres proyecciones UMAP de los mismos bloques: con E5 small y E5 large aparecen dos islas por idioma; al retirar la media de cada idioma se mezclan" caption="Sin corrección, los cinco vecinos más cercanos de cada canción están en su mismo idioma. Retirar la media de cada idioma devuelve esa proporción al azar." >}}
-
-Con E5 small y con E5 large, el **100 %** de los cinco vecinos más próximos de cada canción está en su mismo idioma. El modelo recibe además una instrucción, *representa qué teme quien habla, de dónde viene la amenaza y cómo responde*, y ni con ella se corrige. Lo que funciona es retirar la media de cada idioma, como proponen [Libovický, Rosa y Fraser](https://aclanthology.org/2020.findings-emnlp.150/): la proporción baja al 51 %, es decir, al azar (en E5 small se queda en 57 %). Cualquier análisis de letras bilingües que se salte este paso descubrirá, con mucha confianza, que el inglés y el español son distintos.
-
-### Sin el idioma, el mapa junta escenas y estribillos
-
-{{< figure class="wide" link="/research/fear-lyrics/story/fear-map-vs-question.svg" src="/research/fear-lyrics/story/fear-map-vs-question.svg" alt="Izquierda: UMAP de 320 pasajes de miedo coloreados por el lugar de la amenaza, mezclados. Derecha: las canciones sobre el eje afuera-adentro, ordenadas por zona" caption="Los mismos pasajes de miedo, ya sin la señal de idioma. El mapa libre muestra tendencias sin fronteras; el eje separa las zonas que marcaron los lectores." >}}
-
-Quitar el idioma no hace aparecer el miedo. El agrupamiento libre de canciones se vuelve inestable (ARI bootstrap ≈ 0,4) y apenas se parece a las categorías de los lectores (NMI ≈ 0,3). Los vecinos de un pasaje comparten escena, vocabulario o estribillo, pero no el lugar de la amenaza: un clasificador de 10 vecinos acierta la zona en el 59 % de los pasajes, y contestar siempre «afuera» acierta en el 65 %. UMAP y BERTopic siguen siendo buenos para explorar. Nadie les pidió que dijeran dónde está la amenaza.
-
-### Con dos polos escritos a mano, el eje separa afuera de adentro
-
-Preguntar, en un espacio de embeddings, es escribir ejemplos de las dos respuestas. Para cada dimensión escribí dos polos de frases ancla, mitad en inglés y mitad en español, como traducciones paralelas: 16 por polo para dónde está la amenaza y para cómo responde la voz, 12 para si el miedo es de un «yo» o de un «nosotros». *Tengo miedo del extraño que sigue espiando mi casa* está en un polo y *me asustan mis propios pensamientos; no confío en mí* en el otro. En la segunda dimensión, *tengo miedo, así que me escondo y espero a que pase* frente a *tengo miedo, pero me levanto y lo enfrento*: el miedo es el mismo y solo cambia la respuesta. El eje es la diferencia entre los polos, una idea que viene de la [geometría de la cultura de Kozlowski, Taddy y Evans](https://arxiv.org/abs/1803.09288) y de [SemAxis](https://arxiv.org/abs/1806.05521), y cada letra se proyecta sobre él. La tabla dice con qué frecuencia el eje ordena bien un par de canciones que los lectores separaron; 0,5 es el azar. La segunda columna prueba el eje del «yo» frente al «nosotros» con las canciones de amenaza colectiva. En la tercera, enfrentar incluye decidir actuar, y huir incluye paralizarse, suplicar y resignarse.
-
-| AUC frente a las lecturas [intervalo del 90 %] | Afuera → adentro | Amenaza colectiva | Huir → enfrentar |
-| --- | ---: | ---: | ---: |
-| MiniLM multilingüe | 0,77 [0,61–0,91] | 0,77 [0,65–0,88] | 0,54 [0,38–0,70] |
-| E5 small | 0,79 [0,64–0,92] | 0,73 [0,61–0,84] | 0,69 [0,55–0,83] |
-| E5 large instruct, sin instrucción | 0,85 [0,74–0,94] | 0,80 [0,69–0,89] | 0,69 [0,54–0,84] |
-| **E5 large instruct, con instrucción de miedo** | **0,89 [0,79–0,96]** | **0,85 [0,74–0,93]** | **0,72 [0,57–0,85]** |
-| Canciones comparadas | 10 adentro frente a 34 afuera | 22 colectivas frente a 34 | 22 enfrentan frente a 17 huyen |
-
-El eje de afuera hacia adentro clasifica bien el 100 % de las frases ancla que quedaron fuera al construirlo, y con las canciones llega a **0,89**. Los intervalos son anchos porque son 56 canciones. En comparaciones bootstrap pareadas, el modelo grande con instrucción supera a MiniLM en los tres ejes y a E5 small en dos. Contra el mismo modelo sin instrucción gana entre 0,02 y 0,05, y los intervalos de esa diferencia incluyen el cero (+0,035 [−0,012, +0,085] en el eje de afuera hacia adentro), así que no puedo afirmar que la instrucción ayude.
+Todo lo anterior salió de un lector que reconoce el 92 % de las canciones. ¿Encontró la mudanza en las letras, o ya la traía aprendida? Las dos cosas no se pueden separar. Lo que sí se puede ver es si la mudanza aparece en los pasajes que eligió, con un modelo de embeddings que no sabe dónde puso el lector la amenaza. Ese modelo no contesta a la primera. Si se le deja solo, separa las canciones por idioma; sin el idioma, lo que queda cerca son pasajes que comparten una escena o un estribillo. Hay que preguntarle, con frases de ejemplo para las dos respuestas: una amenaza de afuera o de adentro, una voz que huye o que enfrenta. Cómo se le pregunta y hasta dónde creerle tiene [su propio post](/es/post/2026-12-29-ask-the-embedding-before-the-map/). Lo que importa aquí es que la pregunta funciona: entre una canción que los lectores ubican adentro y otra que ubican afuera, el eje las ordena bien el 89 % de las veces (AUC 0,89, intervalo del 90 % de 0,79 a 0,96).
 
 {{< figure class="wide" link="/research/fear-lyrics/story/fear-compass.svg" src="/research/fear-lyrics/story/fear-compass.svg" alt="Dispersión de las 56 canciones con miedo en dos ejes semánticos, coloreadas por el lugar de la amenaza, y medias por período con intervalos" caption="Los ejes se construyeron sin saber dónde pusieron la amenaza los lectores; el color lo muestra. Las canciones que los lectores leen como «adentro» suelen quedar a la derecha. A la derecha de la figura, las medias por período: el desplazamiento afuera→adentro, con el regreso de la calle en los 2010." >}}
 
-Eso responde en parte la duda sobre el lector. Sin saber dónde pusieron la amenaza los lectores, el eje se desplaza hacia adentro **+0,23 desviaciones estándar por década** (p = 0,01; q = 0,065). Los cuatro encoders van en la misma dirección, entre +0,20 y +0,27 (p ≤ 0,024), y el recorrido repite el zigzag de las lecturas: avanza en los 2000, retrocede en los 2010 y vuelve a avanzar. Eso apunta a que la mudanza está en el texto y no solo en lo que el lector ya sabía. El eje de huir o enfrentar, en cambio, apenas se mueve (p = 0,21).
+Sin saber dónde pusieron la amenaza los lectores, el eje se desplaza hacia adentro **+0,23 desviaciones estándar por década** (p = 0,01; q = 0,065). Los cuatro encoders (tres modelos, uno de ellos con instrucción y sin ella) van en la misma dirección, entre +0,20 y +0,27 (p ≤ 0,024), y el recorrido repite el zigzag de las lecturas: avanza en los 2000, retrocede en los 2010 y vuelve a avanzar. Eso apunta a que la mudanza está en el texto de los pasajes que eligió el lector, y no solo en lo que ya sabía. El eje de huir o enfrentar, en cambio, apenas se mueve (p = 0,21).
 
-Lo que el modelo reconoce mejor son escenas. En la columna derecha del mapa de calor de los subtemas, distingue la guerra (AUC 0,99, con solo 4 canciones), el control en la pareja (0,82), la calle y el crimen (0,81) y los monstruos (0,80). Con la pobreza (0,50), la fama (0,53) y la familia (0,54) queda casi en el azar. A una guerra se la reconoce por lo que nombra. La pobreza, en una canción, muchas veces es el fondo de otra historia, y puede que por eso se le escape; se podría comprobar escribiendo anclas de pobreza con escenas concretas, como un desalojo o un despido.
-
-### El vector ubica una letra, pero no la sigue
-
-Falta el arco, y ahí los embeddings llegan solo a medias. La correlación entre el estado que los lectores le dan a cada bloque y su posición en el eje de agencia es de 0,32 en el conjunto. Dentro de una misma canción baja, en promedio, a **0,15**, en las 116 canciones que permiten la comparación. El vector ubica una letra y casi no se entera de cuándo cambia el estado de la voz, que es lo que distingue a *Ansiedad* de *Anti-Hero*: las dos le temen a la propia cabeza, y solo en la primera la voz llega a decidir algo. Eso todavía hay que leerlo.
+Dentro de una canción ayuda mucho menos. Ahí, ese segundo eje tiene una correlación de 0,15 en promedio con el estado que los lectores le dieron a la voz, en 116 canciones, así que lo que este ensayo dice de los arcos se apoya solo en las lecturas.
 
 ## Parte del contraste lo puse yo al elegir
 
-De las 56 canciones con miedo, 24 están en el corpus porque las elegí por su miedo. Sin ellas quedan 32. La amenaza interior sube entonces 3,5 puntos por década en vez de 8,2, la colectiva baja 10,9 y el eje se mueve +0,20 desviaciones estándar. La dirección es la misma, pero los valores p quedan entre 0,07 y 0,37. Una parte del contraste vino de mi selección, y lo que sostengo es la dirección del cambio, no su tamaño. Los estudios con miles de letras apoyan esa dirección en lo que ellos miden, que es la primera persona y el tono, no el lugar de la amenaza.
+De las 56 canciones con miedo, 24 están en el corpus porque las elegí por su miedo. Sin ellas quedan 32. La amenaza interior sube entonces 3,5 puntos por década en vez de 8,2, la colectiva baja 10,9 y el eje de afuera hacia adentro se mueve +0,20 desviaciones estándar. La dirección es la misma, pero los valores p quedan entre 0,07 y 0,37. Una parte del contraste vino de mi selección, y lo que sostengo es la dirección del cambio, no su tamaño. Los estudios con miles de letras apoyan esa dirección en lo que ellos miden, que es la primera persona y el tono, no el lugar de la amenaza.
 
 Otras comprobaciones salen mejor. Con solo las 50 canciones en las que ambas lecturas ven miedo, las tendencias se mantienen o se refuerzan: +9,2 puntos por década la interior (p = 0,01) y −13,5 la colectiva (p = 0,008). Con la corrección de Benjamini–Hochberg sobre las 18 pendientes, los cinco resultados más fuertes (la primera persona, la amenaza colectiva, el eje de afuera hacia adentro, el miedo episódico y la amenaza interior) quedan con q entre 0,065 y 0,084, que pasa una tasa de falsos descubrimientos del 10 % y no una del 5 %. La escalada, el giro a la agencia y el enfrentar o decidir como respuesta tienen p > 0,05 y siguen siendo una sospecha.
 
 Y todo esto es letra. No hay aquí audio, ni interpretación, ni público, y el año en que una canción se publica no es el año en que se escucha. Para conocer el tamaño del cambio haría falta sacar las canciones de listas de éxitos sin mirar de qué hablan, y que personas leyeran al menos una parte.
 
-## Quitar el idioma, preguntar y volver a leer
+## El miedo se mudó adentro, y el amor se quedó
 
 En los ochenta de esta muestra, el miedo solía pasar afuera y la canción lo contaba. En los 2020 el lugar más frecuente es adentro, y la canción lo confiesa, a veces para salir de él. Lo que perdura es el amor, como aquello que se teme perder, y el estribillo que da vueltas sin resolver nada.
 
-Para ver algo así con embeddings, propongo este orden. Primero, quitar el idioma, porque mientras siga ahí los vecinos dicen sobre todo en qué lengua está el texto. Después, escribir la pregunta con frases ancla en los dos polos y comprobar el eje contra una lectura hecha aparte. Y cuando lo que importa es un movimiento dentro del texto, volver a leerlo. Si quien lee es un modelo de lenguaje, antes de creerle hay que probar cuántos de esos textos reconoce.
-
-El precio está en el segundo paso. Un mapa libre no exige decidir nada; un eje obliga a escribir de antemano qué cuenta como «afuera» y qué como «adentro», y quien lee el resultado tiene derecho a discutir esas frases. También hay que aceptar que el lector no estaba a ciegas y decir en cuánto. En esta muestra solo quedan cuatro canciones con miedo que el modelo no supo nombrar. Una es *Ansiedad*, y las dos lecturas pusieron la amenaza en su propia mente.
+Si le encargas una lectura así a un modelo de lenguaje, antes de creerle prueba cuántos de esos textos reconoce, y ponle al lado una segunda medición a la que no le digas la respuesta que quieres comprobar. El precio es admitir que el lector no estaba a ciegas, y decir en cuánto. En esta muestra solo quedan cuatro canciones con miedo que el modelo no supo nombrar. Una es *Ansiedad*, y las dos lecturas pusieron la amenaza en su propia mente.
 
 <details>
 <summary><strong>Método, datos y reproducción</strong></summary>

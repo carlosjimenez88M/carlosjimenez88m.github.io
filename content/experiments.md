@@ -74,7 +74,7 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 
 **Status:** Purposive sample of 120 songs from 1980 to 2026, 12 in English and 12 in Spanish per period; 56 carry explicit or implied fear. Two anonymized readings of each song by a language model, and an embedding analysis of the passages those readings marked and weighted. Lyrics only, cutoff October 11, 2026. The percentages describe this sample, not all popular music.
 
-[Read the study](/post/2026-10-11-fear-songs-embeddings/) · [Explorer: the 56 songs and their arcs](/research/fear-lyrics/story/en/explorer.html) · [Download code and public results](/examples/fear-lyrics-study.zip)
+[Read the study](/post/2026-10-11-fear-songs-embeddings/) · [How the embeddings were asked](/post/2026-12-29-ask-the-embedding-before-the-map/) · [Explorer: the 56 songs and their arcs](/research/fear-lyrics/story/en/explorer.html) · [Download code and public results](/examples/fear-lyrics-study.zip)
 
 ## What can statistics mean by luck?
 
