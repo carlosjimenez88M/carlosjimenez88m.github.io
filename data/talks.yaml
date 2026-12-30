@@ -13,7 +13,7 @@
   about:
     en: "Tracking models with Weights & Biases while MLflow runs the pipeline, one script per step."
     es: "Seguir los modelos con Weights & Biases mientras MLflow ejecuta el pipeline, un script por paso."
-  material: { en: "Slides and code", es: "Diapositivas y código" }
+  material: { en: "Slides and code", es: "Diapositivas en inglés y código" }
   url: https://github.com/carlosjimenez88M/talks/tree/master/MLops-wandb
 - year: 2022
   title: { en: "TidyTuesday: R for Data Science", es: "TidyTuesday: R para ciencia de datos" }
