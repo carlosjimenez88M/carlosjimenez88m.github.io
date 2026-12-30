@@ -54,7 +54,7 @@ enableRobotsTXT = true
 [params]
   defaultTheme = "light"
   # GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics.
-  goatcounter = ""
+  goatcounter = "carlosjimenez-aiscientist"
   # SEO
   description = "Carlos Daniel Jiménez, AI software engineer, tests AI with songs and with his own code, to find where it loses the thread."
   author = "Carlos Daniel Jiménez"
