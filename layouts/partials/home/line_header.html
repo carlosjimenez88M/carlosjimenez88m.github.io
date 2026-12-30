@@ -1,7 +1,0 @@
-{{- $info := index hugo.Data.lines.lines .line }}
-{{- with site.GetPage $info.hub }}
-<div class="track-header" data-line="{{ $.line }}">
-  <h2 id="{{ $.line }}"><span class="track-num">{{ $info.number }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-</div>
-<p class="track-desc">{{ .Params.hubDescription }}</p>
-{{- end -}}

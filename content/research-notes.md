@@ -1,6 +1,6 @@
 ---
 title: "Methods & corrections"
-description: "Evidence standards, limitations, and a dated correction log for The Probability Engine."
+description: "Evidence standards, limitations, and a dated correction log for this blog."
 layout: "page"
 hideMeta: true
 ShowToc: false

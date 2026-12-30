@@ -1,7 +1,7 @@
 ---
 title: "About"
 layout: "page"
-description: "I study where AI loses the thread, and how to build systems that keep it."
+description: "I study where AI loses the thread, with songs and with my own code."
 hideMeta: true
 ShowToc: false
 ---
@@ -26,17 +26,17 @@ That's how, in El Salvador, I designed the architecture of an assistant that gui
 - **Mercado Libre** (2020–2021). I led the pricing, demand-forecasting, and fraud-detection systems.
 - **Before that.** Chiper; Bogotá's Department of Education, where I developed models to measure the quality of education; and the United Nations, where I started in 2013.
 
-I studied economics and philosophy, and I'm working on a master's in artificial intelligence. I've taught at Universidad Nacional de Colombia and at Henry.
+I studied economics and philosophy, and I'm working on a master's in artificial intelligence. I've taught at Universidad Nacional de Colombia and at Henry. I also took part in [TidyTuesday](https://github.com/carlosjimenez88M/Tidy-tuesday), writing R code on different datasets and applying machine learning models.
 
 ## What I research here
 
-On this blog I measure what language models actually capture, with songs, albums, and novels as test material. And I test the systems around them: retrieval, memory, evaluation, and deployment. Three results:
+On this blog I measure what language models actually capture, with songs, albums, and novels as test material. And I test the systems around them: retrieval, memory, evaluation, and deployment. For example:
 
 - **An API can answer without errors and be wrong.** In a house-price project of my own, the same model's average error went from 20.40% to 107.01% because the API prepared the data differently from training. [How it happened and how to catch it](/post/anatomia-pipeline-mlops-part-3-en/).
 - **Order gets lost easily.** Three of the four local encoders I tested lost accuracy when the query told things in the opposite order from the right answer: 25 to 49 points on the 70 sentence pairs an automated auditor confirmed, and 16 to 29 on all 210. [Two opposite queries, one answer](/post/2026-12-29-two-opposite-queries-one-answer/).
 - **Fear moved indoors.** In a sample of 120 songs from 1980 to 2026, the threat tends to move from the street into one's own mind. [The evolution of songs about fear](/post/2026-10-11-fear-songs-embeddings/).
 
-Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/).
+Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine.
 
 ## Coffee, vinyl, and stories
 
@@ -48,10 +48,10 @@ I live between Sweden and El Salvador, and I've also lived in Colombia, the Unit
 
 ## Let's talk
 
-If your team has a RAG application or an agent and doesn't know which answers to trust, [here's how I can help](/work-with-me/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
+To invite me to a talk, [these are my topics](/speaking/). If you have a project, [this is how I work](/work-with-me/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
 
 ## Short bio
 
 To introduce me at a talk or credit an article:
 
-> Carlos Daniel Jiménez is a forward deployed engineer and AI software engineer for the Government of El Salvador, and the author of The Probability Engine, a blog about where AI loses the thread, with music and literature as a testing ground. Previous work includes Globant, Yale School of Medicine, Mercado Libre, the Inter-American Development Bank, and the United Nations. A café for manual-brew coffee, vinyl, and books is in preparation in Täby, Sweden.
+> Carlos Daniel Jiménez is a forward deployed engineer and AI software engineer for the Government of El Salvador, and writes at carlosdanieljimenez.com about where AI loses the thread, with music and literature as a testing ground. Previous work includes Globant, Yale School of Medicine, Mercado Libre, the Inter-American Development Bank, and the United Nations. A café for manual-brew coffee, vinyl, and books is in preparation in Täby, Sweden.

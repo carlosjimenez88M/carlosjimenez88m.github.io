@@ -1,6 +1,6 @@
 ---
 title: "Métodos y correcciones"
-description: "Criterios de evidencia, limitaciones y un registro fechado de correcciones de The Probability Engine."
+description: "Criterios de evidencia, limitaciones y un registro fechado de correcciones de este blog."
 layout: "page"
 hideMeta: true
 ShowToc: false

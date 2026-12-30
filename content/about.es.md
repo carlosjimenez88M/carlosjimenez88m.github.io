@@ -1,7 +1,7 @@
 ---
 title: "Sobre mí"
 layout: "page"
-description: "Estudio dónde pierde el hilo la IA, y cómo construir sistemas que no lo pierdan."
+description: "Estudio dónde pierde el hilo la IA, con canciones y con mi propio código."
 hideMeta: true
 ShowToc: false
 ---
@@ -26,17 +26,17 @@ En El Salvador diseñé así la arquitectura de un asistente que guía a los ciu
 - **Mercado Libre** (2020–2021). Lideré los sistemas de precios, pronóstico de demanda y detección de fraude.
 - **Antes.** Chiper, la Secretaría de Educación de Bogotá, donde desarrollé modelos para medir la calidad de la educación, y Naciones Unidas, donde empecé en 2013.
 
-Estudié Economía y Filosofía, y curso una maestría en inteligencia artificial. He sido docente en la Universidad Nacional de Colombia y en Henry.
+Estudié Economía y Filosofía, y curso una maestría en inteligencia artificial. He sido docente en la Universidad Nacional de Colombia y en Henry. También participé en [TidyTuesday](https://github.com/carlosjimenez88M/Tidy-tuesday), haciendo código en R sobre distintos conjuntos de datos y aplicando modelos de machine learning.
 
 ## Lo que investigo aquí
 
-En este blog mido qué captan de verdad los modelos de lenguaje, con canciones, álbumes y novelas como material de prueba. Y pongo a prueba los sistemas que los rodean: recuperación, memoria, evaluación y despliegue. Tres resultados:
+En este blog mido qué captan de verdad los modelos de lenguaje, con canciones, álbumes y novelas como material de prueba. Y pongo a prueba los sistemas que los rodean: recuperación, memoria, evaluación y despliegue. Por ejemplo:
 
-- **Una API puede responder sin errores y equivocarse.** En un proyecto propio de predicción de precios de vivienda, el error medio del mismo modelo pasó del 20,40% al 107,01% porque la API preparaba los datos de otra forma que el entrenamiento. [Cómo pasó y cómo detectarlo](/es/post/anatomia-pipeline-mlops-parte-3/).
+- **Una API puede responder sin errores y equivocarse.** En un proyecto propio de predicción de precios de vivienda, el error medio del mismo modelo pasó del 20,40 % al 107,01 % porque la API preparaba los datos de otra forma que el entrenamiento. [Cómo pasó y cómo detectarlo](/es/post/anatomia-pipeline-mlops-parte-3/).
 - **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta: entre 25 y 49 puntos en los 70 pares de frases que confirmó un auditor automático, y entre 16 y 29 en los 210. [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/).
 - **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/).
 
-Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/).
+Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/). Hasta diciembre de 2026 este blog se llamó The Probability Engine.
 
 ## Café, vinilos e historias
 
@@ -48,10 +48,10 @@ Vivo entre Suecia y El Salvador, y también he vivido en Colombia, Estados Unido
 
 ## Hablemos
 
-Si tu equipo tiene una aplicación de RAG o un agente y no sabe en qué respuestas confiar, [así puedo ayudar](/es/work-with-me/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
+Para invitarme a una charla, [estos son mis temas](/es/speaking/). Si tienes un proyecto, [así trabajo](/es/work-with-me/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
 
 ## Bio corta
 
 Para presentarme en una charla o firmar un artículo:
 
-> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe The Probability Engine, un blog sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.
+> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe en carlosdanieljimenez.com sobre dónde pierde el hilo la IA, con la música y la literatura como campo de prueba. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.

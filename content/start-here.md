@@ -1,7 +1,7 @@
 ---
 title: "Start here"
 layout: "page"
-description: "Three ways into The Probability Engine: understand a question, inspect an experiment, or apply the method to your AI system."
+description: "Three ways into this blog: understand a question, inspect an experiment, or apply the method to your AI system."
 hideMeta: true
 ShowToc: false
 ---
@@ -30,11 +30,9 @@ Read the [methods and corrections notes](/research-notes/) alongside the results
 
 For a team operating an AI application, start with [Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/). It connects observed failures, versioned prompts, evaluation, and release decisions using a synthetic support-documentation example. To choose an embedding model or a reranker, [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/) has a test you can run on pairs from your own documents, and [Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/) checks the system around it.
 
-If your team needs to investigate retrieval, memory, or unsupported answers, read about the [AI reliability and evaluation diagnostic](/work-with-me/), with options for architecture review, optimization, and ongoing technical guidance.
-
 ## Explore the wider archive
 
-- [Narrative Arcs & Embeddings](/narrative-arcs/) — narrative, multilingual lyrics, and computational interpretation.
+- [Music & Text](/narrative-arcs/) — narrative, multilingual lyrics, and computational interpretation.
 - [AI Software Engineering](/ai-engineering/) — evaluation, prompts, infrastructure, and production systems.
 - [Edge AI & Raspberry Pi](/edge-ai/) — inference and constraints on smaller devices.
 - [All writing](/post/) — the complete chronological archive.

@@ -1,2 +1,0 @@
-{{- $info := index hugo.Data.lines.lines .line }}
-{{- with site.GetPage $info.hub }}<a class="link-quiet" href="{{ .RelPermalink }}">{{ i18n "all_n_essays" $.count }} →</a>{{ end -}}

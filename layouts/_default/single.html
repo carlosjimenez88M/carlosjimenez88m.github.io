@@ -9,12 +9,6 @@
     {{- if $isPost }}
     <p class="post-lines" data-pagefind-ignore>
       {{ partial "lines/tag.html" (dict "line" $line.line "link" true) }}
-      {{- with $line.bridge }}
-      {{- $bridge := . }}
-      {{- with site.GetPage (index hugo.Data.lines.lines .).hub }}
-      <a class="line-bridge" data-line="{{ $bridge }}" href="{{ .RelPermalink }}">{{ i18n "bridge_to" .Title }}</a>
-      {{- end }}
-      {{- end }}
     </p>
     {{- end }}
     <h1 class="post-title" data-pagefind-meta="title">{{ .Title | markdownify }}{{ if .Draft }} <span class="chip">{{ i18n "draft" }}</span>{{ end }}</h1>
@@ -59,10 +53,8 @@
         {{- range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
       </ul>
       {{- end }}
+      {{ partial "author_card.html" . }}
       {{ partial "next-reading.html" (dict "page" . "line" $line) }}
-      {{- if eq $line.line "ai-engineering" }}
-      <p class="post-work">{{ i18n "post_next_work" }} <a href="{{ "work-with-me/" | relLangURL }}">{{ i18n "post_next_work_link" }}</a></p>
-      {{- end }}
     </footer>
     {{- end }}
     {{- if (.Param "comments") }}

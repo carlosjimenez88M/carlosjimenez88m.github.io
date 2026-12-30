@@ -1,5 +1,5 @@
 ---
-title: "Follow The Probability Engine"
+title: "Follow this blog"
 description: "Receive new essays on music, meaning, agent memory, and AI evaluation. One email per essay, maximum."
 layout: "page"
 hideMeta: true
@@ -61,4 +61,4 @@ Popular readers: [Feedly](https://feedly.com/) · [Inoreader](https://www.inorea
 
 [LinkedIn](https://www.linkedin.com/in/djimenezm) · [X / Twitter](https://x.com/DanielJimenezM9) · [GitHub](https://github.com/carlosjimenez88M) · [Email](mailto:danieljimenez88m@gmail.com)
 
-For a professional inquiry, use the [Work with me](/work-with-me/) page. Newsletter signup does not subscribe you to a separate course or sales list.
+Newsletter signup does not subscribe you to a separate course or sales list.

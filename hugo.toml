@@ -1,5 +1,5 @@
 baseURL = "https://carlosdanieljimenez.com/"
-title = "The Probability Engine"
+title = "Carlos Daniel Jiménez"
 theme = "PaperMod"
 
 enableEmoji = true
@@ -56,10 +56,10 @@ enableRobotsTXT = true
   # GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics.
   goatcounter = "carlosjimenez-aiscientist"
   # SEO
-  description = "Carlos Daniel Jiménez investigates music, meaning, and reliable AI through experiments in agent memory, retrieval, and evaluation."
+  description = "Carlos Daniel Jiménez, AI software engineer, tests AI with songs and with his own code, to find where it loses the thread."
   author = "Carlos Daniel Jiménez"
-  images = ["/img/social/probability-engine.png"]
-  socialImageAlt = "The Probability Engine — Music, meaning, and reliable AI. Carlos Daniel Jiménez."
+  images = ["/img/social/carlos-daniel-jimenez.png"]
+  socialImageAlt = "Carlos Daniel Jiménez. I test AI with songs and with my own code."
   keywords = ["AI Evaluation", "Agent Memory", "Retrieval", "RAG", "Embeddings", "Narrative Arcs", "Music Research", "Computational Musicology", "AI Software Engineering"]
 
   # Features
@@ -119,35 +119,25 @@ defaultContentLanguageInSubdir = false
     [languages.en.params]
       languageAltTitle = "English"
     [[languages.en.menus.main]]
-      identifier = "narrative-arcs"
-      name = "Narrative Arcs"
-      url = "/narrative-arcs/"
+      identifier = "ai-engineering"
+      name = "Engineering"
+      url = "/ai-engineering/"
       weight = 10
     [[languages.en.menus.main]]
-      identifier = "ai-engineering"
-      name = "AI Engineering"
-      url = "/ai-engineering/"
+      identifier = "narrative-arcs"
+      name = "Music & Text"
+      url = "/narrative-arcs/"
       weight = 20
     [[languages.en.menus.main]]
-      identifier = "edge-ai"
-      name = "Edge AI"
-      url = "/edge-ai/"
+      identifier = "speaking"
+      name = "Speaking"
+      url = "/speaking/"
       weight = 30
-    [[languages.en.menus.main]]
-      identifier = "archive"
-      name = "Archive"
-      url = "/post/"
-      weight = 40
     [[languages.en.menus.main]]
       identifier = "about"
       name = "About"
       url = "/about/"
-      weight = 50
-    [[languages.en.menus.main]]
-      identifier = "work"
-      name = "Work with me"
-      url = "/work-with-me/"
-      weight = 60
+      weight = 40
 
   [languages.es]
     label = "Español"
@@ -155,39 +145,29 @@ defaultContentLanguageInSubdir = false
     weight = 2
     [languages.es.params]
       languageAltTitle = "Español"
-      description = "Carlos Daniel Jiménez investiga dónde pierde el hilo la IA: arcos argumentales en la música, memoria y evaluación de agentes, e ingeniería de software de IA."
-      socialImageAlt = "The Probability Engine. Música, significado e IA confiable. Carlos Daniel Jiménez."
+      description = "Carlos Daniel Jiménez, ingeniero de software de IA, pone a prueba la IA con canciones y con su propio código, para ver dónde pierde el hilo."
+      socialImageAlt = "Carlos Daniel Jiménez. I test AI with songs and with my own code (texto en inglés)."
       DateFormat = "2 de January de 2006"
     [[languages.es.menus.main]]
-      identifier = "narrative-arcs"
-      name = "Arcos argumentales"
-      url = "/narrative-arcs/"
+      identifier = "ai-engineering"
+      name = "Ingeniería"
+      url = "/ai-engineering/"
       weight = 10
     [[languages.es.menus.main]]
-      identifier = "ai-engineering"
-      name = "Ingeniería de IA"
-      url = "/ai-engineering/"
+      identifier = "narrative-arcs"
+      name = "Música y texto"
+      url = "/narrative-arcs/"
       weight = 20
     [[languages.es.menus.main]]
-      identifier = "edge-ai"
-      name = "Edge AI"
-      url = "/edge-ai/"
+      identifier = "speaking"
+      name = "Charlas"
+      url = "/speaking/"
       weight = 30
-    [[languages.es.menus.main]]
-      identifier = "archive"
-      name = "Archivo"
-      url = "/post/"
-      weight = 40
     [[languages.es.menus.main]]
       identifier = "about"
       name = "Sobre mí"
       url = "/about/"
-      weight = 50
-    [[languages.es.menus.main]]
-      identifier = "work"
-      name = "Trabaja conmigo"
-      url = "/work-with-me/"
-      weight = 60
+      weight = 40
 
 # Markup configuration
 [markup]

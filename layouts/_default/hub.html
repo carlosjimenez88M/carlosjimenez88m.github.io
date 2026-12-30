@@ -3,7 +3,6 @@
 {{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
 <article class="hub-page" data-line="{{ $line }}">
   <header class="page-intro">
-    {{ partial "lines/tag.html" (dict "line" $line "short" true) }}
     <h1>{{ .Title }}</h1>
     {{- with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
   </header>

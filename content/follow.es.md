@@ -1,5 +1,5 @@
 ---
-title: "Sigue The Probability Engine"
+title: "Sigue este blog"
 description: "Recibe los nuevos ensayos sobre música, significado, memoria de agentes y evaluación de IA. Como máximo, un correo por ensayo."
 layout: "page"
 hideMeta: true
@@ -63,4 +63,4 @@ Lectores conocidos: [Feedly](https://feedly.com/) · [Inoreader](https://www.ino
 
 [LinkedIn](https://www.linkedin.com/in/djimenezm) · [X / Twitter](https://x.com/DanielJimenezM9) · [GitHub](https://github.com/carlosjimenez88M) · [Correo](mailto:danieljimenez88m@gmail.com)
 
-Para una consulta profesional, visita [Trabaja conmigo](/es/work-with-me/). Suscribirte al boletín no te inscribe en ningún curso ni lista de ventas.
+Suscribirte al boletín no te inscribe en ningún curso ni lista de ventas.

@@ -1,7 +1,7 @@
 ---
 title: "Empieza aquí"
 layout: "page"
-description: "Tres formas de entrar a The Probability Engine: entender una pregunta, revisar un experimento o aplicar el método a tu sistema de IA."
+description: "Tres formas de entrar a este blog: entender una pregunta, revisar un experimento o aplicar el método a tu sistema de IA."
 hideMeta: true
 ShowToc: false
 ---
@@ -28,11 +28,9 @@ Lee las [notas de métodos y correcciones](/es/research-notes/) junto con los re
 
 Si tu equipo opera una aplicación de IA, empieza por [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas que detectan fallas de recuperación que un puntaje promedio de relevancia esconde. Para elegir un modelo de embeddings o un reranker, [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/) trae una prueba que puedes correr con pares de tus propios documentos.
 
-Si necesitas investigar la recuperación, la memoria o las respuestas sin respaldo de tu sistema, conoce el [diagnóstico de fiabilidad y evaluación de IA](/es/work-with-me/).
-
 ## Recorre el archivo
 
-- [Arcos argumentales y embeddings](/es/narrative-arcs/): narrativa, letras multilingües e interpretación computacional.
+- [Música y texto](/es/narrative-arcs/): narrativa, letras multilingües e interpretación computacional.
 - [Ingeniería de software de IA](/es/ai-engineering/): evaluación, prompts, infraestructura y sistemas en producción.
 - [Edge AI y Raspberry Pi](/es/edge-ai/): inferencia y restricciones en dispositivos pequeños.
 - [Todos los escritos](/es/post/): el archivo completo.

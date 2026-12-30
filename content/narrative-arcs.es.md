@@ -1,5 +1,5 @@
 ---
-title: "Arcos argumentales y embeddings"
+title: "Música y texto"
 layout: "hub"
 line: narrative-arcs
 aliases: ["/music-analysis/"]

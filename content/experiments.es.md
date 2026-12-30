@@ -110,4 +110,4 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 
 ## Aplica la misma disciplina a tu aplicación
 
-Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema. Un [diagnóstico de memoria y evidencia](/es/work-with-me/) parte de tu flujo de trabajo, tus casos y la decisión que tu equipo necesita tomar.
+Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema.

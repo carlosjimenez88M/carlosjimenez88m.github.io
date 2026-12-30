@@ -1,17 +1,13 @@
-# The Probability Engine
+# Carlos Daniel Jiménez
 
-Personal blog of **Carlos Daniel Jiménez**.
+Personal site and blog of Carlos Daniel Jiménez, AI engineer. Essays, talks, and
+data on where AI loses the thread, tested with songs and with his own code. Until
+December 2026 it was called The Probability Engine.
 
-**Music, meaning, and reliable AI.** Research on interpretation and evidence,
-with a focused consulting offer for agent memory, retrieval, and evaluation.
+**Live:** https://carlosdanieljimenez.com/
 
-🌐 **Live:** https://carlosdanieljimenez.com/
-
-Three lines of research and writing, in this order:
-
-1. **Narrative Arcs & Embeddings**: how songs, albums, and novels develop ideas, and what computational interpretation misses.
-2. **AI Software Engineering**: evaluation, retrieval, agent memory, prompts, and MLOps.
-3. **Edge AI & Raspberry Pi**: inference and MLOps on constrained hardware.
+The menu has two sections of essays, **Engineering** and **Music & Text**, plus
+**Speaking** and **About**. Edge AI keeps its own page inside Engineering.
 
 Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
 theme, deployed to GitHub Pages.
@@ -25,6 +21,7 @@ theme, deployed to GitHub Pages.
 ├── content/                # Markdown source for posts and pages
 │   ├── post/               # Essays (one .md per post)
 │   ├── about.md            # /about/  (single source — no duplicates)
+│   ├── speaking.md         # Talks and topics
 │   ├── start-here.md       # Editorial entry point
 │   ├── work-with-me.md     # Scoped consulting offer
 │   ├── experiments.md      # Designs, outputs, and evidence status
@@ -32,12 +29,13 @@ theme, deployed to GitHub Pages.
 │   ├── narrative-arcs.md   # Line pages (layout: hub), one per line
 │   ├── ai-engineering.md
 │   └── edge-ai.md
-├── data/lines.yaml         # The three lines and the line of each earlier essay
+├── data/lines.yaml         # The sections and the section of each earlier essay
+├── data/talks.yaml         # Talks with open slides or code, for the home page and /speaking/
 ├── layouts/                # Theme overrides
 │   ├── post/list.html      # Complete archive, with a filter by line
 │   ├── _default/           # front (home page of both languages), single, hub, work, and the image hook
 │   ├── shortcodes/figure.html # Numbered figures
-│   └── partials/           # header, footer, search, lines/, home/, figures/
+│   └── partials/           # header, footer, search, lines/, figures/
 ├── assets/css/extended/    # custom.css (design) and fonts.css
 ├── static/fonts/           # Newsreader, Inter, and JetBrains Mono (SIL OFL)
 ├── static/img/             # Images (served at /img/...)
@@ -110,9 +108,9 @@ bridge_line: ai-engineering    # optional: also relevant to this line
 ---
 ```
 
-`primary_line` decides where the essay appears on the home page and in its line
-page. `featured` in `content/_index.md` and `content/_index.es.md` sets the
-featured essay by file name.
+`primary_line` decides the section page that lists the essay and its color.
+`featured` in `content/_index.md` and `content/_index.es.md` sets the essay behind
+the main button of the home page, by file name.
 
 The site is offered in English and Spanish, as equals. `post.md` and `post.es.md`
 are the same page in two languages; when the file names differ, give both the

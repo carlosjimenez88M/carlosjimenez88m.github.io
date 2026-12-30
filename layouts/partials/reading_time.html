@@ -1,0 +1,3 @@
+{{- /* Minutes for the text a reader sees without opening the folded sections. */ -}}
+{{- $open := replaceRE `(?s)<details.*?</details>` "" .Content }}
+{{- return math.Max 1 (math.Ceil (div (float (countwords $open)) 213)) }}
