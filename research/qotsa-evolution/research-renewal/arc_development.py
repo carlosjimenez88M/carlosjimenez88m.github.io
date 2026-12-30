@@ -268,14 +268,15 @@ def main():
                        'Mini': {st: s['development'] for st, s in a.items() if s['status'] == 'present' and s['development'] in ARC},
                        'Haiku': {st: s['development'] for st, s in b.items() if s['status'] == 'present' and s['development'] in ARC}})
 
-    # 10. Cross-check with the first, pre-specified catalogue rubric (arc_labels and
-    # external_outcome), fixed before any catalogue reading.
+    # 10. Cross-check with the catalogue's first rubric (arc_labels and external_outcome).
+    # annotation-rubric.json says it was fixed before the readings. Git can't confirm it:
+    # rubric and readings entered in the same commit.
     first = collections.defaultdict(dict)
     for row in json.loads((BASE / 'results/readings.json').read_text())['rows']:
         if row['song_id'] in manifest and isinstance(row['parsed'], dict):
             first[row['song_id']][row['provider']] = row['parsed']
     moving = {'qualification', 'refusal_or_countervoice', 'revaluation', 'reported_transition'}
-    prereg = {}
+    first_rubric = {}
     for p, name in READERS.items():
         table = {}
         for e in ERAS:
@@ -288,7 +289,7 @@ def main():
         table['permutation_within_length_terciles'] = stratified_permutation(y, eras, tercile, rng)
         y2 = [int(first[k][p].get('external_outcome') == 'desired_or_promised_change') for k in songs]
         table['promised_change_permutation'] = stratified_permutation(y2, eras, tercile, rng)
-        prereg[name] = table
+        first_rubric[name] = table
 
     result = {
         'schema': 'qotsa-arc-development-v1',
@@ -312,7 +313,7 @@ def main():
         'mechanisms_by_era': mechanisms,
         'adjusted_presence': presence,
         'songs_with_arc_by_both_readers': agreed,
-        'preregistered_rubric_check': prereg,
+        'first_rubric_check': first_rubric,
     }
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1))
     print('wrote', OUT.relative_to(BASE))

@@ -1,6 +1,6 @@
 """Directional-axis trajectory test, reversal-invariance audit, and FDR correction.
 
-Pre-registered addendum to arc_trajectories.py and arc_development.py.
+Addendum to arc_trajectories.py and arc_development.py.
 Addresses two methodological findings:
   1. The original drift metric (Spearman rho of |i - j| vs 1 - cos(v_i, v_j))
      and return_ratio are mathematically invariant to reversing stanza order.
@@ -8,8 +8,8 @@ Addresses two methodological findings:
      (closing refrains) but also fails to separate forward vs reversed clean
      monotonic A -> B trajectories.
   2. Projecting ordered stanzas onto an external semantic axis defined by
-     multiple anchor phrases per pole (fixed before inspecting projections)
-     strictly flips sign under stanza reversal (rho -> -rho, pct -> 1 - pct).
+     multiple anchor phrases per pole strictly flips sign under stanza reversal
+     (rho -> -rho, pct -> 1 - pct).
   3. Multiple-comparison adjustments (Benjamini-Hochberg FDR and Holm-Bonferroni)
      are computed across all trajectory, dimension-scaling, reader, and axis
      hypothesis families.
@@ -32,7 +32,7 @@ from sklearn.preprocessing import normalize
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-DEFAULT_CACHE = Path("/Users/carlosdaniel/Documents/Projects/Personal/carlosjimenez88m.github.io/.research-cache")
+DEFAULT_CACHE = BASE.parents[1] / ".research-cache"
 PRIVATE = Path(os.environ.get("QOTSA_PRIVATE_CACHE", str(DEFAULT_CACHE / "qotsa-evolution")))
 MODEL_CACHE = Path(os.environ.get("QOTSA_MODEL_CACHE", str(DEFAULT_CACHE / "fear-lyrics/model-cache")))
 
@@ -75,7 +75,7 @@ LOCAL_ENCODERS = {
     ),
 }
 
-# Pre-registered multi-anchor directional axes (fixed before inspecting song projections).
+# Directional axes, with several anchor phrases per pole. See AXES_NOTE.
 # Original English prose only; zero lyric quotations.
 SONG_AXES = [
     {
@@ -255,6 +255,10 @@ CATALOG_AXES = [
 # The title of CP05 was corrected after the run. Titles are part of the hashed
 # design, so the hash recorded when the axes were fixed is kept next to the current one.
 AXES_SHA256_AS_RUN = "49684cc86b10b8ce84f21e93afa1429de3aa33e5d07e72ae27b8c62893831b42"
+AXES_NOTE = (
+    "Axes and results entered git in one commit (31232ff5, 29 December 2026), so git can't show that the axes came first. "
+    "The axes for single songs were written after a close reading of those songs."
+)
 CORRECTIONS = [
     {
         "date": "2026-12-29",
@@ -556,7 +560,7 @@ def main():
             entry["encoders"][short] = fwd
         song_axis_results.append(entry)
 
-    # 3. Catalog-wide pre-registered directional-axis test across all 87 songs (k >= 3)
+    # 3. Catalog-wide directional-axis test across all 87 songs (k >= 3)
     catalog_axis_results = {}
     catalog_axis_tests_flat = []
     for ax in CATALOG_AXES:
@@ -676,8 +680,8 @@ def main():
         ("arc_logit_Mini_adj", arcdev["models"]["Mini"]["year_length_repetition"]["terms"]["decade"]["p_wald"]),
         ("arc_logit_Haiku_adj", arcdev["models"]["Haiku"]["year_length_repetition"]["terms"]["decade"]["p_wald"]),
         ("arc_logit_Both_adj", arcdev["models"]["Ambos"]["year_length_repetition"]["terms"]["decade"]["p_wald"]),
-        ("prereg_rubric_Mini", arcdev["preregistered_rubric_check"]["Mini"]["permutation_within_length_terciles"]["one_sided_p"]),
-        ("prereg_rubric_Haiku", arcdev["preregistered_rubric_check"]["Haiku"]["permutation_within_length_terciles"]["one_sided_p"]),
+        ("first_rubric_Mini", arcdev["first_rubric_check"]["Mini"]["permutation_within_length_terciles"]["one_sided_p"]),
+        ("first_rubric_Haiku", arcdev["first_rubric_check"]["Haiku"]["permutation_within_length_terciles"]["one_sided_p"]),
         ("ST02_perm_Mini", arcdev["adjusted_presence"]["ST02"]["Mini"]["permutation_within_length_terciles"]["one_sided_p"]),
         ("ST02_perm_Haiku", arcdev["adjusted_presence"]["ST02"]["Haiku"]["permutation_within_length_terciles"]["one_sided_p"]),
         ("ST04_perm_Mini", arcdev["adjusted_presence"]["ST04"]["Mini"]["permutation_within_length_terciles"]["one_sided_p"]),
@@ -707,7 +711,8 @@ def main():
 
     out = {
         "schema": "qotsa-directional-axis-and-fdr-v1",
-        "status": "pre_registered_axes_local_models_only",
+        "status": "local_models_only",
+        "axes_note": AXES_NOTE,
         "axes_sha256": hashlib.sha256(json.dumps({"song": SONG_AXES, "catalog": CATALOG_AXES}, sort_keys=True).encode()).hexdigest(),
         "axes_sha256_as_run": AXES_SHA256_AS_RUN,
         "corrections": CORRECTIONS,
@@ -726,7 +731,7 @@ def main():
             "reader_arcs_and_subtopics": pack_family("Reader arcs and subtopics (14 tests)", f3),
             "song_specific_axes_expected_shift": pack_family("Song-specific axes, expected shift (3 songs x 4 encoders)", f4_shift),
             "song_specific_axes_persistence_controls": pack_family("Song-specific axes, persistence controls (3 songs x 4 encoders)", f4_ctrl),
-            "catalog_wide_axes": pack_family("Catalog-wide pre-registered axes (3 axes x 4 encoders x 2 contrasts)", f5),
+            "catalog_wide_axes": pack_family("Catalog-wide axes (3 axes x 4 encoders x 2 contrasts)", f5),
             "novelty_asymmetry_main": pack_family("Late-minus-early novelty asymmetry (6 main reps x 2 contrasts)", f6),
             "pooled_all_primary": pack_family("Pooled primary tests (116 tests)", pooled),
         },
@@ -744,7 +749,7 @@ def main():
         print(f"\n{item['case_id']} {item['title']} ({item['year']}, k={item['blocks']}, expected={item['expected']}):")
         for short, r in item["encoders"].items():
             print(f"  {short:10s} rho={r['rho']:+.4f} (rev={r['reversed_rho_check']:+.4f}) pct={r['percentile']:.4f} p_gt={r['p_greater']:.4f} end-start={r['end_minus_start']:+.4f}")
-    print("\n=== Catalog-Wide Pre-Registered Directional Axes (87 songs, k>=3) ===")
+    print("\n=== Catalog-Wide Directional Axes (87 songs, k>=3) ===")
     for ax_id, ax_res in catalog_axis_results.items():
         print(f"\nAxis: {ax_id}")
         for short, r in ax_res["encoders"].items():
