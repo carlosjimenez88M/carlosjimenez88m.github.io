@@ -28,6 +28,8 @@ readerGuide:
       url: "/research/qotsa-evolution/robustness-checks.json"
     - label: "210-item synthetic relational benchmark results (JSON)"
       url: "/research/qotsa-evolution/relational-benchmark-results.json"
+    - label: "Scores from the sentence test, comparison by comparison (CSV)"
+      url: "/research/qotsa-evolution/relational-benchmark-results-scores.csv"
     - label: "Post-hoc frozen-embedding probe results (JSON)"
       url: "/research/qotsa-evolution/relational-probe-results.json"
 ---
@@ -191,7 +193,7 @@ That blindness belonged to the measure, and I pinned it on the vectors. I know a
 
 The tests still don't confirm what I heard in "Fortress": the axis that sees it move forward was written after reading it, and that movement survives correction in only one model out of four, barely. About the band, my ear was too quick. I heard one change where there seem to be two, eight years apart: from 2005 on, the lyrics repeat less, and the arcs both readers agree on don't become common until 2013. I still don't know what brought the second one.
 
-The next time a metric hands you a result, ask what would have to happen for it to come out differently. Run it on the same text with the passages in reverse order. If the way it's built means the number can't move, that measure can't tell going from coming back, and a longer vector won't fix it. Then cut the text into pieces of another size and see whether the finding is still there. The models, both the one that makes the vectors and the reranker, need pairs like the one with the key: the same words, the relation reversed, written in your own system's prose. The [test code](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark) is published, and it's worth measuring your own material, because these rates don't carry over by themselves to technical manuals, company policies, or clinical notes. And before you rely on your own reading, get one from somebody who doesn't know what you were hoping to find. If you're going to measure along an axis, have somebody who hasn't read the text write its poles.
+The next time a metric hands you a result, ask what would have to happen for it to come out differently. Run it on the same text with the passages in reverse order. If the way it's built means the number can't move, that measure can't tell going from coming back, and a longer vector won't fix it. Then cut the text into pieces of another size and see whether the finding is still there. The models, both the one that makes the vectors and the reranker, need pairs like the one with the key: the same words, the relation reversed, written in your own system's prose. The [test code](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark) is ready for them, and it's worth running, because these rates don't carry over by themselves to technical manuals, company policies, or clinical notes. And before you rely on your own reading, get one from somebody who doesn't know what you were hoping to find. If you're going to measure along an axis, have somebody who hasn't read the text write its poles.
 
 Reversing a text takes one line of code. Writing the pairs takes a good deal longer, and at the end of it you may have to take back something you've already published. This essay has taken back four conclusions, and the address of this page still carries one of them: *from loop to arc*.
 
