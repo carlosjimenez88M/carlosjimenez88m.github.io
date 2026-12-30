@@ -19,7 +19,7 @@ readerGuide:
   scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in the other two parts."
 ---
 
-> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: From a Price Back to Its Data →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
+> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: From a Price Back to Its Data →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: Drift and Monitoring →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 This pipeline compared five algorithms for predicting the median house value in a district, and gradient boosting won, with a mean absolute percentage error (MAPE) of 16.98%. The model that ended up in the registry, in January, is a random forest, and its error is 20.40%.
 
@@ -55,6 +55,12 @@ In [Part 3: Production](/post/anatomia-pipeline-mlops-part-3-en/):
 - [The tests: fixtures, mocks, and coverage](/post/anatomia-pipeline-mlops-part-3-en/#testing)
 - [Production patterns](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns)
 - [Conclusions for the series](/post/anatomia-pipeline-mlops-part-3-en/#conclusions)
+
+In [Part 4: Drift and Monitoring](/post/anatomia-pipeline-mlops-part-4-en/):
+
+- [What the drift check compares](/post/anatomia-pipeline-mlops-part-4-en/#drift)
+- [The error, segment by segment](/post/anatomia-pipeline-mlops-part-4-en/#segments)
+- [How the API starts without MLflow](/post/anatomia-pipeline-mlops-part-4-en/#fallback)
 
 <a name="philosophy"></a>
 ## Being organized matters more than being smart

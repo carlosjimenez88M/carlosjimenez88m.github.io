@@ -27,6 +27,7 @@ def main():
     DEST.mkdir(parents=True, exist_ok=True)
     cards = {
         "probability-engine": ("MUSIC · MEANING · AI", ["Music, meaning,", "and reliable AI."], "Research and engineering by Carlos Daniel Jiménez"),
+        "mlops-drift-check": ("MLOPS · MONITORING", ["A drift check that", "never sees production."], "It compares the dataset with itself. The requests never get saved."),
         "memory-is-not-context": ("AGENT MEMORY · EVALUATION", ["Memory is not", "context."], "Follow the evidence. Account for the whole trajectory."),
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),

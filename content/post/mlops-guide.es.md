@@ -17,11 +17,12 @@ Empieza por [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artif
 
 ## Ya tienes los pasos y necesitas que sean un sistema
 
-La serie *Anatomía de un Pipeline MLOps* lleva un modelo de precios de viviendas desde la descarga de los datos hasta las predicciones servidas por un API. Da por hecho que sabes entrenar modelos, es larga y las Partes 1 y 3 describen el repositorio como estaba en febrero de 2026. La primera vez, léela en orden:
+La serie *Anatomía de un Pipeline MLOps* lleva un modelo de precios de viviendas desde la descarga de los datos hasta las predicciones servidas por un API. Da por hecho que sabes entrenar modelos, es larga y las Partes 1, 3 y 4 describen el repositorio como estaba en febrero de 2026. La primera vez, léela en orden:
 
 1. [Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/). Siete pasos, cada uno en su carpeta, y lo que dejan por escrito: cómo se rellenaron los datos que faltaban, qué modelo ganó y cuál se registró.
 2. [Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/). Cómo volver de una respuesta del API al modelo, la búsqueda y los datos, con una corrida de diciembre de 2026.
 3. [Parte 3: Testing, Training/Serving Skew y Preparación para Producción](/es/post/anatomia-pipeline-mlops-parte-3/). De dónde sale el 107,01 %, cómo vuelve a 20,40 % y qué prueba lo habría detectado.
+4. [Parte 4: Un chequeo de drift que nunca ve producción](/es/post/anatomia-pipeline-mlops-parte-4/). Qué guardar desde el primer request para saber si un modelo desplegado sigue funcionando, y cómo arranca el API con MLflow caído.
 
 Si ya tienes un modelo detrás de un API, ve directo a la Parte 3 y compara cómo preparas los datos al entrenar y cómo los preparas al servir.
 
