@@ -54,7 +54,7 @@ EXHAUSTIVE_UP_TO = 10
 OPENAI_BLOCKS = {"small": "small-blocks-1024.npz", "large": "large-blocks-1024.npz"}
 E5_LARGE = "intfloat/multilingual-e5-large-instruct"
 E5_INSTRUCTIONS = {
-    "written_for_this_test": bench.MODEL_REGISTRY["e5_large"][2][1],
+    "written_for_this_test": bench.ESSAY_MODELS["e5_large"].query_prefix,
     "authors_web_search": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
     "authors_similar_text": "Instruct: Retrieve semantically similar text.\nQuery: ",
     "none": "",
@@ -355,10 +355,7 @@ def sentence_test(items, audit):
             "own_paraphrase_not_accepted": {"comparisons": len(paraphrase), "pairs": len(set(paraphrase))},
         }
 
-    scores = {}
-    for key in ("bge_m3", "bge_reranker_v2_m3"):
-        family, _, spec = bench.MODEL_REGISTRY[key]
-        scores[key] = bench.score_crossencoder(items, spec)[0] if family == "crossencoder" else bench.score_biencoder(items, *spec)
+    scores = {key: bench.score_model(items, bench.ESSAY_MODELS[key], bench.pick_device(), offline=True)[0] for key in ("bge_m3", "bge_reranker_v2_m3")}
     groups = {"confirmed_70": confirmed, "rejected_140": everything - confirmed, "all_210": everything}
     return {
         "auditor": audit["validator_model"],

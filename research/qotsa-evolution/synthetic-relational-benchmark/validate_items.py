@@ -1,28 +1,35 @@
-"""Independent validity audit of all 210 items / 840 comparisons using DeBERTa-v3 NLI.
+"""Are the pairs well made? An inference model from another family checks every comparison.
 
-Runs BEFORE any bi-encoder or cross-encoder reranker scoring.
-Checks all 4 comparisons per item:
+The protocol runs this before any model is scored. A pair is confirmed when all of
+its comparisons pass:
   - query <-> right: both directions P(entailment) >= 0.50 and argmax != contradiction
   - query <-> wrong: NOT mutually entailed (min(P_ent(q->wrong), P_ent(wrong->q)) < 0.50)
 
-Writes validation-deberta-v3.json with full probabilities and locked validated IDs.
+  python validate_items.py --out validation-deberta-v3.json
+  python validate_items.py --items my-pairs.json --out my-audit.json
+  python run_benchmark.py --items my-pairs.json --audit my-audit.json
+
+The auditor makes mistakes too, so read what it rejects. The default one only knows
+English; pass another with --model for pairs in other languages.
 """
 from pathlib import Path
-import hashlib
+import argparse
 import json
 import os
 
-import torch
-import torch.nn.functional as F
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from run_benchmark import ITEMS, load_items, pick_device
 
-HERE = Path(__file__).resolve().parent
-ITEMS = HERE / "items.json"
-OUT = HERE / "validation-deberta-v3.json"
 MODEL_ID = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+IN_WORDS = {
+    "q_to_right_not_entailed": "the right sentence isn't taken to follow from its query",
+    "right_to_q_not_entailed": "a query isn't taken to follow from its right sentence",
+    "wrong_mutually_entailed": "the wrong sentence is taken as equivalent",
+}
 
 
 def score_pairs(model, tokenizer, pairs, device, batch_size=64):
+    import torch
+    import torch.nn.functional as F
     probs_all = []
     for i in range(0, len(pairs), batch_size):
         batch = pairs[i : i + batch_size]
@@ -42,21 +49,28 @@ def score_pairs(model, tokenizer, pairs, device, batch_size=64):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--items", type=Path, default=ITEMS)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--model", default=MODEL_ID, help="an inference model (NLI) with entailment and contradiction labels")
+    parser.add_argument("--device", default="auto", help="cpu, cuda or mps; without it, the fastest one available")
+    parser.add_argument("--offline", action="store_true", help="don't download anything")
+    args = parser.parse_args()
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
-    raw = ITEMS.read_text()
-    items_sha = hashlib.sha256(raw.encode()).hexdigest()
-    data = json.loads(raw)
-    items = data["items"]
+    if args.offline:
+        os.environ["HF_HUB_OFFLINE"] = "1"
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID, local_files_only=True).to(device)
+    items, items_sha = load_items(args.items)
+    device = pick_device(args.device)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=args.offline)
+    model = AutoModelForSequenceClassification.from_pretrained(args.model, local_files_only=args.offline).to(device)
     model.eval()
     id2label = {int(k): v.lower() for k, v in model.config.id2label.items()}
     ent_idx = next(k for k, v in id2label.items() if "entail" in v)
     con_idx = next(k for k, v in id2label.items() if "contra" in v)
 
-    # 4 directed NLI checks per comparison x 840 comparisons = 3,360 pairs
+    # Four directed checks per comparison
     all_pairs = []
     comp_meta = []
     for it in items:
@@ -65,7 +79,7 @@ def main():
             r = it[comp["right"]]
             w = it[comp["wrong"]]
             all_pairs.extend([(q, r), (r, q), (q, w), (w, q)])
-            comp_meta.append((it["id"], it["category"], it["subcategory"], comp["comp_id"], comp["surface_order"]))
+            comp_meta.append((it["id"], it["category"], it.get("subcategory", ""), comp["comp_id"], comp.get("surface_order", "")))
 
     probs = score_pairs(model, tokenizer, all_pairs, device)
 
@@ -105,12 +119,12 @@ def main():
     validated_item_ids = [it["id"] for it in items if item_pass[it["id"]]]
     validated_comp_ids = [r["comp_id"] for r in comp_rows if r["passed"]]
     excluded_items = [
-        {"id": it["id"], "category": it["category"], "subcategory": it["subcategory"], "failures": item_reasons[it["id"]]}
+        {"id": it["id"], "category": it["category"], "subcategory": it.get("subcategory", ""), "failures": item_reasons[it["id"]]}
         for it in items if not item_pass[it["id"]]
     ]
 
     summary = {}
-    for cat in ("roles", "order", "condition"):
+    for cat in dict.fromkeys(it["category"] for it in items):
         c_items = [it for it in items if it["category"] == cat]
         c_comps = [r for r in comp_rows if r["category"] == cat]
         summary[cat] = {
@@ -118,33 +132,32 @@ def main():
             "validated_items": sum(item_pass[it["id"]] for it in c_items),
             "candidate_comparisons": len(c_comps),
             "validated_comparisons": sum(r["passed"] for r in c_comps),
-            "strict_item_validated_comparisons": 4 * sum(item_pass[it["id"]] for it in c_items),
+            "strict_item_validated_comparisons": sum(len(it["comparisons"]) for it in c_items if item_pass[it["id"]]),
         }
 
     out = {
-        "schema": "rag-relational-validation-840-deberta-v3-v1",
-        "validator_model": MODEL_ID,
-        "validator_family": "Microsoft DeBERTa-v3 (NLI)",
+        "schema": "rag-relational-validation-v2",
+        "validator_model": args.model,
         "items_sha256": items_sha,
         "n_candidate_items": len(items),
         "n_validated_items": len(validated_item_ids),
         "n_excluded_items": len(excluded_items),
         "n_candidate_comparisons": len(comp_rows),
         "n_validated_comparisons": len(validated_comp_ids),
-        "n_strict_item_validated_comparisons": 4 * len(validated_item_ids),
+        "n_strict_item_validated_comparisons": sum(len(it["comparisons"]) for it in items if item_pass[it["id"]]),
         "summary_by_category": summary,
         "validated_item_ids": validated_item_ids,
         "validated_comp_ids": validated_comp_ids,
         "excluded_items": excluded_items,
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    print(f"Validated items (all 4 comps pass): {len(validated_item_ids)}/{len(items)} ({4*len(validated_item_ids)}/{len(comp_rows)} comps)")
-    print(f"Validated individual comparisons:   {len(validated_comp_ids)}/{len(comp_rows)}")
-    print("By category:", json.dumps(summary, indent=2))
-    if excluded_items:
-        print(f"First 15 excluded items (of {len(excluded_items)}):")
-        for e in excluded_items[:15]:
-            print(" ", e)
+    args.out.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Confirmed {len(validated_item_ids)} of {len(items)} pairs.")
+    for cat, row in summary.items():
+        print(f"  {cat}: {row['validated_items']} of {row['candidate_items']}")
+    for e in excluded_items[:15]:
+        print(f"Not confirmed: {e['id']}, because", " and ".join(dict.fromkeys(IN_WORDS[r] for f in e["failures"] for r in f["reasons"])))
+    if len(excluded_items) > 15:
+        print(f"...and {len(excluded_items) - 15} more in {args.out}")
 
 
 if __name__ == "__main__":
