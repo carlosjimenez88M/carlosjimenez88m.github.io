@@ -6,9 +6,7 @@ description: "Building AI systems that can be evaluated, understood, and operate
 hubDescription: "Evaluation, retrieval, agent memory, prompts, and MLOps."
 ---
 
-A model is one component of an AI application. The work around it includes context, interfaces, tools, evaluation, infrastructure, and the decisions that determine how it behaves when something fails.
-
-Here I measure where those systems fail: a retriever that doesn't deliver the passages an answer needs, an agent that doesn't abstain, an API that serves the same model at five times the error.
+Here I measure where AI systems fail: a retriever that didn't deliver the passages an answer needed, an agent that didn't abstain, an API that served the same model at five times the error.
 
 ## Suggested starting points
 

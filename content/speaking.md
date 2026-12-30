@@ -32,4 +32,4 @@ These are the ones with open material.
 
 ## For the program
 
-There is a [short bio](/about/#short-bio) ready to copy and a [photo](/img/perfil.jpg).
+There is a [short bio](/about/#short-bio) ready to copy.

@@ -1,6 +1,6 @@
 ---
 layout: front
-description: "Carlos Daniel Jiménez, ingeniero de IA, pone a prueba la IA con canciones y con su propio código, para ver dónde pierde el hilo. Ensayos, charlas y datos."
+description: "Carlos Daniel Jiménez, ingeniero de software de IA, pone a prueba la IA con canciones y con su propio código, para ver dónde pierde el hilo. Ensayos, charlas y datos."
 featured: 2026-12-22-four-tests-before-trusting-a-retriever
 home:
   title: "Pongo a prueba la IA con canciones y con mi propio código, para ver dónde pierde el hilo."

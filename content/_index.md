@@ -1,6 +1,6 @@
 ---
 layout: front
-description: "Carlos Daniel Jiménez, AI engineer, tests AI with songs and with his own code, to find where it loses the thread. Essays, talks, and data."
+description: "Carlos Daniel Jiménez, AI software engineer, tests AI with songs and with his own code, to find where it loses the thread. Essays, talks, and data."
 featured: 2026-12-22-four-tests-before-trusting-a-retriever
 home:
   title: "I test AI with songs and with my own code, to find where it loses the thread."

@@ -6,9 +6,7 @@ description: "Construir sistemas de IA que se puedan evaluar, entender y operar 
 hubDescription: "Evaluación, recuperación, memoria de agentes, prompts y MLOps."
 ---
 
-Un modelo es solo un componente de una aplicación de IA. El trabajo que lo rodea incluye el contexto, las interfaces, las herramientas, la evaluación, la infraestructura y las decisiones que determinan cómo se comporta cuando algo falla.
-
-Aquí mido dónde fallan esos sistemas: un retriever que no entrega los pasajes que la respuesta necesita, un agente que no se abstiene, una API que sirve el mismo modelo con cinco veces el error.
+Aquí mido dónde fallan los sistemas de IA: un retriever que no entregó los pasajes que la respuesta necesitaba, un agente que no se abstuvo, una API que servía el mismo modelo con cinco veces el error.
 
 ## Por dónde empezar
 

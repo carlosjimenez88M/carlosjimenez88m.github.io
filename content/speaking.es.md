@@ -32,4 +32,4 @@ Estas son las que tienen material abierto.
 
 ## Para el programa
 
-Hay una [bio corta](/es/about/#bio-corta) lista para copiar y una [foto](/img/perfil.jpg).
+Hay una [bio corta](/es/about/#bio-corta) lista para copiar.

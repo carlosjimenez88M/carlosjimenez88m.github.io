@@ -32,7 +32,7 @@
         {{- $target = $home.Site.GetPage $path }}
         {{- $label = printf "%s. %s" $label (i18n "switch_pending" ($target.Title | default (i18n "home_page"))) }}
       {{- end }}
-      <a class="pill lang-switch{{ if $pending }} is-pending{{ end }}" href="{{ $target.RelPermalink }}" hreflang="{{ $home.Lang }}" title="{{ $label }}" aria-label="{{ $label }}"><strong>{{ upper site.Language.Lang }}</strong> / {{ upper $home.Lang }}</a>
+      <a class="pill lang-switch{{ if $pending }} is-pending{{ end }}" href="{{ $target.RelPermalink }}" hreflang="{{ $home.Lang }}" title="{{ $label }}"><strong>{{ upper site.Language.Lang }}</strong> / {{ upper $home.Lang }}</a>
       {{- end }}
       {{- if not site.Params.disableThemeToggle }}
       <button id="theme-toggle" type="button" class="pill" accesskey="t" aria-label="{{ i18n "toggle_theme" }}" title="{{ i18n "toggle_theme" }}">

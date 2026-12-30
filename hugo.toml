@@ -56,7 +56,7 @@ enableRobotsTXT = true
   # GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics.
   goatcounter = ""
   # SEO
-  description = "Carlos Daniel Jiménez, AI engineer, tests AI with songs and with his own code, to find where it loses the thread."
+  description = "Carlos Daniel Jiménez, AI software engineer, tests AI with songs and with his own code, to find where it loses the thread."
   author = "Carlos Daniel Jiménez"
   images = ["/img/social/carlos-daniel-jimenez.png"]
   socialImageAlt = "Carlos Daniel Jiménez. I test AI with songs and with my own code."
@@ -145,7 +145,7 @@ defaultContentLanguageInSubdir = false
     weight = 2
     [languages.es.params]
       languageAltTitle = "Español"
-      description = "Carlos Daniel Jiménez, ingeniero de IA, pone a prueba la IA con canciones y con su propio código, para ver dónde pierde el hilo."
+      description = "Carlos Daniel Jiménez, ingeniero de software de IA, pone a prueba la IA con canciones y con su propio código, para ver dónde pierde el hilo."
       socialImageAlt = "Carlos Daniel Jiménez. I test AI with songs and with my own code (texto en inglés)."
       DateFormat = "2 de January de 2006"
     [[languages.es.menus.main]]
