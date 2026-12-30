@@ -23,7 +23,7 @@ La música es un tema de investigación por derecho propio. También da ejemplos
 
 [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/) lee 120 canciones de 1980 a 2026 en inglés y en español. En esta muestra, la amenaza se muda de la calle a la mente.
 
-[Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/) sigue 25 años de Queens of the Stone Age. El hallazgo más firme se ve contando: la proporción de líneas repetidas en una letra típica baja del 35 % en el primer disco al 17 % en el último. Los embeddings registran esa caída y añaden poco. Una deriva simétrica no puede probar dirección. Una prueba sintética en inglés de 210 ítems mira después qué conservan cuatro bi-encoders y dos rerankers locales cuando se invierten roles, orden o condición.
+[Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/) sigue 25 años de Queens of the Stone Age. El hallazgo más firme se ve contando: la proporción de líneas repetidas en una letra típica baja del 35 % en el primer disco al 17 % en el último. Los embeddings registran esa caída y añaden poco. Una deriva simétrica no puede probar dirección. Una prueba sintética en inglés de 210 ítems mira después qué conservan cuatro bi-encoders y dos rerankers locales cuando se invierten roles, orden o condición, y pone por delante los 70 ítems que confirmó un auditor automático.
 
 [Cuando vuelve el motivo, ¿vuelve también su significado?](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) lee ocho retornos en The Beatles, Metallica y Maluma con Farina. Distingue un eco, una postura que persiste y una idea a la que responde otra voz.
 

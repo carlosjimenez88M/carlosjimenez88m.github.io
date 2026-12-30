@@ -88,6 +88,9 @@ lyrics_raw.csv
 /tidytuesday/aquamosh-analysis/outputs/exports/llm_judge_pairs.parquet
 /tidytuesday/aquamosh-analysis/outputs/html/tokenstream_*.html
 
+# Third-party review pages the Aquamosh notebook downloads: local cache only
+/tidytuesday/aquamosh-analysis/data/raw/critic_*.html
+
 # Private research inputs, provider responses, and local MLflow stores
 .research-cache/
 mlruns/
