@@ -41,7 +41,7 @@ wandb.log({
 })
 ```
 
-Ahí se vería el error. Con esos mismos distritos, `prediction/mean` daría 313.737, y nada en el repo lo compara con los 205.502 del test set.
+Ahí se vería el error. En todos esos distritos, la predicción media sería de 313.737 dólares, y nada en el repo la compara con los 205.502 del test set.
 
 ## El chequeo de drift compara el dataset consigo mismo {#drift}
 
@@ -462,7 +462,7 @@ Es decir, la fila tal como llegó, lo que respondió el modelo y la versión exa
 
 `/health/deep`, los timeouts y los reintentos van justo después de [los tests](/es/post/anatomia-pipeline-mlops-parte-3/#testing). Cuando el PSI pase de 0,2, investiga primero y reentrena después.
 
-Pide dos cosas por adelantado: una versión exacta en cada respuesta, que el API no siempre tiene, y una forma de unir esa respuesta con el precio que llega más tarde. A cambio, el día que el promedio se mueva puedes pasar las filas guardadas por el pipeline que evaluaste. Si las predicciones coinciden, lo que cambió son los distritos. Si no coinciden, el API no está sirviendo lo que evaluaste, que es lo que pasó aquí.
+Pide dos cosas por adelantado: una versión exacta en cada respuesta, que el API no siempre tiene, y una forma de unir esa respuesta con el precio que llega más tarde. A cambio, el día que el promedio se mueva puedes pasar las filas guardadas por el pipeline que evaluaste. Si las predicciones coinciden, revisa qué llegó: otros distritos, o las mismas columnas en otras unidades. Si no coinciden, el API no está sirviendo lo que evaluaste, que es lo que pasó aquí.
 
 ## Referencias y recursos
 

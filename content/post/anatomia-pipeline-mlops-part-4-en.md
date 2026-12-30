@@ -41,7 +41,7 @@ wandb.log({
 })
 ```
 
-The bug would show up there. For those same districts, `prediction/mean` would be $313,737, and nothing in the repo compares it with the test set's $205,502.
+The bug would show up there. Across all those districts, the average prediction would be $313,737, and nothing in the repo compares it with the test set's $205,502.
 
 ## The drift check compares the dataset with itself {#drift}
 
@@ -462,7 +462,7 @@ That means the row as it came in, what the model answered, and the exact version
 
 `/health/deep`, the timeouts, and the retries come right after [the tests](/post/anatomia-pipeline-mlops-part-3-en/#testing). When PSI goes above 0.2, investigate first and retrain later.
 
-It does ask for two things up front: an exact version in every answer, which the API doesn't always have, and a way to match that answer with the price that arrives later. In exchange, the day the average moves you can run the saved rows through the pipeline you evaluated. If the predictions match, it's the districts that changed. If they don't, the API isn't serving what you evaluated, which is what happened here.
+It does ask for two things up front: an exact version in every answer, which the API doesn't always have, and a way to match that answer with the price that arrives later. In exchange, the day the average moves you can run the saved rows through the pipeline you evaluated. If the predictions match, look at what came in: other districts, or the same columns in other units. If they don't, the API isn't serving what you evaluated, which is what happened here.
 
 ## References and resources
 
