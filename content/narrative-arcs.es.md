@@ -19,7 +19,7 @@ La música es un tema de investigación por derecho propio. También da ejemplos
 
 ## Estudios recientes
 
-[Primero cuentan, después piden](/es/post/2026-12-29-mana-first-tell-then-ask/) sigue los verbos de 94 canciones de Maná desde el primer verso hasta el último. El pasado abre la letra y la petición la cierra. Una biografía de Wikipedia también deja el pasado, pero no acaba pidiendo. La distancia entre embeddings no ve ese giro, porque da el mismo número con la canción al revés.
+[En las canciones de Maná, el pasado se retira](/es/post/2026-12-29-mana-first-tell-then-ask/) sigue los verbos de 94 canciones desde el primer verso hasta el último. En promedio, el pasado pierde sitio conforme avanza la letra, aunque la mayoría de las canciones no abre en pasado y la baja se ve también en el pop y en las biografías de Wikipedia. La distancia entre embeddings no la ve, porque da el mismo número con la canción al revés.
 
 [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/) lee 120 canciones de 1980 a 2026 en inglés y en español. En esta muestra, la amenaza se muda de la calle a la mente.
 

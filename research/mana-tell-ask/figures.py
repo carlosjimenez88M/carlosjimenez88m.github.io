@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the figures of "First They Tell, Then They Ask" from the measures in data/.
+"""Draws the figures of "In Maná's Songs, the Past Recedes" from the measures in data/.
 
 Standard library only. Each figure comes out in English and Spanish, for desktop
 and for phones. The data files hold measures, titles and single words: no lyrics.
@@ -116,8 +116,8 @@ def profile_panel(f, box, key, name, unit, ticks, big):
             f.circle(*at(k, v), 4.5 if big else 3.2, colour)
         for k in (0, 4):
             px, py = at(k, values[k])
-            above = values[k] >= other[k] or (other[k] - values[k]) * h / ticks[-1] > 44
-            f.text(px, py + (-11 if above else 20), percent(values[k]), 14 if big else 12 if not phone else 11, colour, 600, "middle", HALO.replace("#ffffff", PAPER))
+            above = values[k] >= (other[0] if k == 0 else values[3])
+            f.text(px + (10 if k == 0 else 0), py + (-11 if above else 20), percent(values[k]), 14 if big else 12 if not phone else 11, colour, 600, "middle", HALO.replace("#ffffff", PAPER))
     f.text(x - 8, y + h + 21, "inicio" if es else "start", small, MUTED)
     f.text(x + w + 8, y + h + 21, "final" if es else "end", small, MUTED, anchor="end")
 
@@ -125,27 +125,28 @@ def profile_panel(f, box, key, name, unit, ticks, big):
 def tell_ask_profile(lang, phone):
     es = lang == "es"
     f = Figure("tell-ask-profile", lang, phone,
-               "El pasado abre la canción; la petición la cierra" if es else "The past opens the song; the request closes it",
-               "Parte de los verbos de cada quinto de la letra que está en pasado, y parte que ordena, ruega o anuncia. Cada verso cuenta una sola vez." if es else
-               "Share of the verbs in each fifth of the lyric that are in the past, and share that order, plead or announce. Each line counts once.",
-               "Dos gráficos de Maná. En las 35 canciones de los tres primeros discos y en las 59 de los cinco siguientes, los verbos en pasado bajan del principio al final y las órdenes, ruegos y futuros suben." if es else
-               "Two charts of Maná. In the 35 songs from the first three albums and in the 59 from the next five, past-tense verbs fall from start to end while orders, pleas and futures rise.")
-    names = [("mana_first", "Donde apareció: 1990, 1992 y 1995" if es else "Where it turned up: 1990, 1992 and 1995"), ("mana_new", "Donde se probó: de 1997 a 2015" if es else "Where it was tested: 1997 to 2015")]
+               "El pasado baja en las tres épocas; la petición no sube en la última" if es else "The past falls in all three periods; the request doesn't rise in the last",
+               "Parte de los verbos de cada quinto de la letra que está en pasado, y parte que ordena, ruega o anuncia. Cada verso cuenta una sola vez. El corte después de 2006 se eligió con los datos ya vistos." if es else
+               "Share of the verbs in each fifth of the lyric that are in the past, and share that order, plead or announce. Each line counts once. The cut after 2006 was chosen with the data already in view.",
+               "Tres gráficos de Maná. Los verbos en pasado bajan del principio al final en las 35 canciones de 1990 a 1995, en las 36 de 1997 a 2006 y en las 23 de 2011 y 2015. Las órdenes, ruegos y futuros suben en los dos primeros grupos y acaban casi donde empezaron en el tercero." if es else
+               "Three charts of Maná. Past-tense verbs fall from start to end in the 35 songs from 1990 to 1995, the 36 from 1997 to 2006 and the 23 from 2011 and 2015. Orders, pleas and futures rise in the first two groups and end almost where they began in the third.")
+    names = [("mana_first", "Donde apareció: 1990–1995" if es else "Where it turned up: 1990–1995"), ("mana_1997_2006", "Donde se probó: 1997–2006" if es else "Where it was tested: 1997–2006"),
+             ("mana_2011_2015", "Donde se probó: 2011 y 2015" if es else "Where it was tested: 2011 and 2015")]
     top = f.y + (34 if phone else 40)
     for i, (key, name) in enumerate(names):
-        box = (54, top + i * 292, 296, 200) if phone else (72 + i * 524, top, 440, 320)
+        box = (54, top + i * 292, 296, 200) if phone else (72 + i * 349, top, 270, 300)
         profile_panel(f, box, key, name, f"{profiles[key]['texts']} {'canciones' if es else 'songs'}", (0, .1, .2, .3, .4), True)
         if i == 0:
             x, y, w, h = box
-            f.text(x + w * .17, y + h * (.12 if not phone else .1), "cuentan: verbos en pasado" if es else "they tell: past-tense verbs", 14 if not phone else 12.5, PAST, 600)
-            f.text(x + w * .5, y + h * .97, "piden: órdenes, ruegos y futuros" if es else "they ask: orders, pleas and futures", 14 if not phone else 12.5, ASK, 600, "middle")
+            f.text(x + w * (.17 if phone else .16), y + h * .1, "cuentan: verbos en pasado" if es else "they tell: past-tense verbs", 13.5 if not phone else 12.5, PAST, 600)
+            f.text(x + w * .5, y + h * .97, "piden: órdenes, ruegos y futuros" if es else "they ask: orders, pleas and futures", 13.5 if not phone else 12.5, ASK, 600, "middle")
     f.save(box[1] + box[3] + (34 if phone else 40))
 
 
 def what_replaces_the_past(lang, phone):
     es = lang == "es"
     f = Figure("what-replaces-the-past", lang, phone,
-               "Todos dejan el pasado; solo la enciclopedia no acaba pidiendo" if es else "They all leave the past; only the encyclopedia doesn't end up asking",
+               "Donde la enciclopedia pasa al presente, las canciones piden" if es else "Where the encyclopedia moves to the present, the songs ask",
                "Qué pierden y qué ganan los verbos entre el primer quinto del texto y el último, en puntos porcentuales." if es else
                "What the verbs lose and gain between the first fifth of the text and the last, in percentage points.",
                "Barras hacia la izquierda para lo que se pierde y hacia la derecha para lo que se gana. En Maná el pasado pierde 16 puntos y las órdenes, ruegos y futuros ganan 15. En las biografías el pasado pierde 13 puntos y lo que gana es el presente, 11." if es else

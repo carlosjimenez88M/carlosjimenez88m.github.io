@@ -29,7 +29,7 @@ These studies work with model-produced paraphrases of lyrics. They do not observ
 
 ## Recent studies
 
-[First They Tell, Then They Ask](/post/2026-12-29-mana-first-tell-then-ask/) follows the verbs of 94 Maná songs from the first line to the last. The past opens the lyric and the request closes it. A Wikipedia biography leaves the past too, but doesn't end up asking. The distance between embeddings can't see that turn, because it gives the same number with the song backwards.
+[In Maná's Songs, the Past Recedes](/post/2026-12-29-mana-first-tell-then-ask/) follows the verbs of 94 songs from the first line to the last. On average, the past loses ground as the lyric goes on, though most of the songs don't open in the past and the fall also shows up in pop and in Wikipedia biographies. The distance between embeddings can't see it, because it gives the same number with the song backwards.
 
 [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/) follows 25 years of Queens of the Stone Age. Counting is enough to see the firmest finding: the share of repeated lines in a typical lyric falls from 35% on the first album to 17% on the last. Embeddings register that drop and add little. A symmetric drift score cannot test direction. A 210-item synthetic English test then looks at what four local bi-encoders and two rerankers preserve when roles, order, or condition flip.
 

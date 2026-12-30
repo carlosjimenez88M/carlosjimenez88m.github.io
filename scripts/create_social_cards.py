@@ -31,7 +31,7 @@ def main():
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
         "aquamosh": ("MUSIC · MULTILINGUAL RETRIEVAL", ["When lyrics", "change language."], "An exploratory embedding study of Aquamosh."),
-        "mana-tell-ask": ("MUSIC · LYRICS · EMBEDDINGS", ["First they tell,", "then they ask."], "The arc of 94 Maná songs, verb by verb."),
+        "mana-tell-ask": ("MUSIC · LYRICS · EMBEDDINGS", ["In Maná's songs,", "the past recedes."], "94 songs, verb by verb, and what embeddings miss."),
         "qotsa-loop-to-arc": ("EMBEDDINGS · EVALUATION · RAG", ["When the refrain drops out:", "what embeddings measure"], "Queens of the Stone Age · 88 lyrics · 210 relational pairs"),
     }
     for name, (label, lines, subtitle) in cards.items():

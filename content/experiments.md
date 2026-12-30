@@ -30,13 +30,13 @@ The study follows complete trajectories as well as final context. It includes fa
 
 The review packet runs locally in the browser and lets you download your ratings. It does not submit them to me. The proposed Part III routing and budget experiments have not been executed.
 
-## Do Maná's songs tell first and ask later?
+## What changes between the beginning and the end of a Maná song?
 
 **Question:** Does anything change regularly between the beginning and the end of a lyric, and which measures of text can see it?
 
 **Status:** 94 songs from eight studio albums (1990–2015), 35 to find the pattern and 59 to test it with hypotheses written before they were measured. They're compared with 256 songs by 32 other artists and with fables, letters, speeches, and 297 biographies in Spanish. A program tagged the verbs and two language models assigned the themes; no human annotation yet. The audio covers five songs from 1995. The new measures use local models, with no paid calls; the comparison between lyrics and audio reuses OpenAI embeddings from an earlier study.
 
-In these lyrics the past opens the song and the request closes it, less strongly in the 59 test songs, where most of the change is in the last four lines. Biographies leave the past too, but for the present. That comparison was made after seeing that the original score didn't separate them, so it's exploratory. Public files contain measures, titles, and single words; no lyrics are published.
+On average, past-tense verbs fall from 27% to 9% between the beginning and the end. Almost two in three songs don't open in the past, and the fall also shows up in pop and in biographies. Orders, pleas, and futures rise on the albums from 1990 to 2006 and not on those from 2011 and 2015, a cut that was chosen after seeing the data. In the 59 test songs, most of the change is in the last four distinct lines. Public files contain measures, titles, and single words; no lyrics are published.
 
 [Read the study](/post/2026-12-29-mana-first-tell-then-ask/) · [Measures by song (CSV)](/research/mana-tell-ask/songs.csv) · [Beginning and end of each kind of text (JSON)](/research/mana-tell-ask/profiles.json) · [Both networks (JSON)](/research/mana-tell-ask/networks.json) · [Code, hypotheses, and results](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/mana-tell-ask)
 
