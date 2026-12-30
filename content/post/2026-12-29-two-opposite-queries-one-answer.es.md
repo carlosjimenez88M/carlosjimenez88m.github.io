@@ -47,7 +47,9 @@ La prueba son 210 pares como el de la escotilla, sintéticos y en inglés. En 70
 
 Las frases las escribió un modelo de lenguaje, y otro de una familia distinta revisó si cada consulta dice lo mismo que su frase y no lo mismo que la contraria. Dio por buenas las cuatro comparaciones en 70 de los 210 pares: 51 de papeles, 14 de orden y 5 de condición. De los 35 sobre causas y efectos no aceptó ninguno. El auditor también se equivoca. *Tessa offered shelter to Devon during the blackout* quedó fuera junto con su inversa porque, con la consulta en pasiva, le dio lo mismo quién amparaba a quién.
 
-**Ninguna persona ha validado los pares todavía**, ni los 70 ni los demás. La revisión que falta, a cargo de dos personas, cubre los 140 que el auditor no confirmó. Mientras tanto, los resultados principales van dos veces: en los 70 confirmados, que el diseño de la prueba pone primero, y en los 210.
+**Ninguna persona ha validado los pares todavía**, ni los 70 ni los demás. Cuatro modelos de lenguaje de familias distintas (Gemini, Grok, Muse y Claude) [revisaron los 210](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review) después de publicados los resultados, sin ver la respuesta esperada ni el veredicto del auditor. Cuando eligieron una de las dos frases, casi siempre fue la esperada: 2.734 veces de 2.736. En cambio, coincidieron casi como por azar en qué consultas son malas paráfrasis (alfa de Krippendorff de 0,04, donde 0 es el azar y 1 el acuerdo completo). Los cuatro aprobaron 64 pares completos. En otros 112 hubo mayoría, y en 109 de ellos solo objetó Grok. No consta qué modelo escribió las frases, así que puede ser de la familia de alguno de los cuatro.
+
+Falta que dos personas revisen los 140 que el auditor no confirmó. Mientras tanto, los resultados principales van dos veces: en los 70 confirmados, que el diseño de la prueba pone primero, y en los 210.
 
 ## Cuando cambia el orden, los cuatro repiten a menudo la respuesta
 
@@ -55,7 +57,9 @@ Una moneda daría la misma frase a las cuatro consultas en uno de cada ocho pare
 
 {{< figure class="wide" link="/img/qotsa-evolution/es/same-answer.svg" src="/img/qotsa-evolution/es/same-answer.svg" alt="Barras con lo que hace cada modelo en los 70 pares de orden, los 70 de papeles y los 70 de condición: acierta las cuatro consultas, da la misma frase a las cuatro, sigue el orden de las palabras u otra combinación" caption="Los 210 pares. En gris, cualquier otra combinación; en el reranker de BGE casi siempre es acertar tres de las cuatro." >}}
 
-El orden es donde más pasa, en E5 small a la par de la condición. Esta tabla cuenta los pares de orden en que cada modelo repite la respuesta, con su intervalo del 95 %:
+En los 210 pares, el orden es donde más pasa, en E5 small a la par de la condición. En los 64 que aprobaron Gemini, Grok, Muse y Claude no se puede decir lo mismo. BGE-M3 repite la respuesta en 6 de 12 pares de orden y en 14 de 24 de condición, y E5 small, en 9 de 12 y en 22 de 24. Son muy pocos para saber dónde pasa más, aunque los cuatro modelos de *embeddings* la siguen repitiendo a menudo con el orden, en 6 a 10 de los 12.
+
+Esta tabla cuenta los pares de orden en que cada modelo repite la respuesta, con su intervalo del 95 %:
 
 | Modelo | Los 14 que confirmó el auditor | Los 70 |
 | --- | :---: | :---: |
@@ -81,7 +85,7 @@ Con la condición parece importar cómo se diga. En los 35 pares con *if*, como 
 
 ## Leer juntas la consulta y la frase ayudó a un reranker y no al otro
 
-Un modelo de *embeddings* codifica cada texto por su lado. Un *reranker* recibe la consulta y la frase a la vez y le pone una nota a la pareja. El de BGE, construido sobre la misma base que BGE-M3, acierta las cuatro consultas en 105 de los 210 pares; BGE-M3, en 33. La exactitud pasa de 0,611 a 0,932 en los 70 confirmados y de 0,610 a 0,826 en los 210. La primera cifra puede ser generosa, porque el auditor también lee las dos frases juntas y pudo confirmar los pares más fáciles para un reranker. En los 140 que no confirmó la ventaja es la mitad, pero sigue ahí: 0,773 frente a 0,609.
+Un modelo de *embeddings* codifica cada texto por su lado. Un *reranker* recibe la consulta y la frase a la vez y le pone una nota a la pareja. El de BGE, construido sobre la misma base que BGE-M3, acierta las cuatro consultas en 105 de los 210 pares; BGE-M3, en 33. La exactitud pasa de 0,611 a 0,932 en los 70 confirmados y de 0,610 a 0,826 en los 210. La primera cifra puede ser generosa, porque el auditor también lee las dos frases juntas y pudo confirmar los pares más fáciles para un reranker. En los 140 que no confirmó la ventaja es la mitad, pero sigue ahí: 0,773 frente a 0,609. En los 64 que aprobaron Gemini, Grok, Muse y Claude, 0,852 frente a 0,621.
 
 Leerlas juntas no garantiza nada. MS MARCO MiniLM, un reranker ligero y muy usado en producción, se queda en 0,561 en los 70 pares y en 0,556 en los 210. Cuando el orden de las palabras le ayuda, acierta el 84 % de las veces en los confirmados; cuando le estorba, el 29 %. Su promedio es casi el de MiniLM, el modelo de *embeddings*, y fallan por motivos distintos: MiniLM repite la respuesta en 113 pares, y MS MARCO la repite en 54 y sigue el orden de la consulta en 49.
 

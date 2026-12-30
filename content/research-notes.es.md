@@ -18,6 +18,15 @@ Esta publicación reúne interpretación y experimentos. Una lectura musical es 
 
 El [índice de experimentos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
+## 29 de diciembre de 2026: los pares de frases, revisados por cuatro modelos
+
+Cuatro modelos de lenguaje de familias distintas (Gemini, Grok, Muse y Claude) revisaron a ciegas los 210 pares de [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/). No es validación humana, que sigue pendiente. Las hojas, las respuestas y el recuento están en [el repositorio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review). Ninguna cifra publicada cambia.
+
+- **La respuesta esperada se sostiene; las paráfrasis quedan en duda.** Cuando los modelos eligieron una de las dos frases, fue la esperada en 2.734 de 2.736 ocasiones. En qué consultas son malas paráfrasis coincidieron casi como por azar. Los cuatro aprobaron 64 pares, y la mayoría, otros 112; en 109 de esos 112 el único que objetó fue Grok.
+- **Se matiza dónde se repite más la respuesta.** El ensayo decía que el orden es donde más pasa. Es así en los 210 pares, y en los 64 que aprobaron los cuatro no se puede afirmar.
+- **En esos 64, el reranker de BGE acierta menos que en los 70 del auditor:** 0,852 frente a 0,932. En los 210 acierta 0,826.
+- **Dos pares están mal escritos.** COND_028 y ORDER_057 siguen en los datos, para que las cifras se puedan reproducir, y quedan anotados en [los métodos](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md#errores-conocidos-en-los-pares). Ninguno está entre los 70.
+
 ## 29 de diciembre de 2026: Queens of the Stone Age, un ensayo se parte en dos
 
 El [ensayo](/es/post/2026-11-03-qotsa-from-loop-to-arc/) trataba de dos cosas a la vez. Ahora habla solo de las letras de la banda, en la misma dirección y con la misma fecha, y la prueba con pares de frases tiene su propio ensayo, [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/). El registro que iba plegado al final, junto con los pasajes que no caben en ninguno de los dos, está en [los métodos del estudio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md). Ningún resultado cambió, y no se retira ninguna otra conclusión.
