@@ -30,7 +30,7 @@ In my [earlier post on MLflow for Generative AI Systems](/post/mlflow_genai/), I
 
 {{< figure src="/img/mlflow-2026/prompt-release-loop.svg" alt="Six-step prompt release loop: observe a failure, review the case, register a candidate, evaluate, release, and monitor. Monitoring returns new failures to review." caption="Figure 1. A proposed release workflow. Evaluation and human review connect a prompt change to an operational decision." >}}
 
-*Research cutoff: September 9, 2026. The latest release listed by the MLflow project at that point is [3.16.0, released September 3](https://mlflow.org/releases/3.16.0/), and the examples target it.*
+*Research cutoff: September 9, 2026. The latest release the MLflow project listed was [3.16.0, from September 3](https://mlflow.org/releases/3.16.0/), and the examples target it.*
 
 ## Explaining a change takes the whole release
 
@@ -48,9 +48,7 @@ Now suppose the second prompt performs better. Did the instruction cause the imp
 | Evaluation | Dataset snapshot, scorers, judge model, and rubric revision |
 | Operations | Timeouts, retry limits, routing, and rollback target |
 
-This is an engineering proposal, and MLflow doesn't capture all of those fields on its own. The [Prompt Registry](https://mlflow.org/docs/latest/genai/prompt-registry/) covers part of it, with text and chat templates, immutable versions, aliases, and metadata for model configuration. Whatever is missing has to go into your release manifest or the run's artifacts.
-
-Git is still the place for application code and, if it fits the way you work, for the reviewable prompt change too. What the registry adds is an identity that evaluations and traces can point to. It doesn't need to replace code review.
+This is an engineering proposal, and MLflow doesn't capture all of those fields on its own. The [Prompt Registry](https://mlflow.org/docs/latest/genai/prompt-registry/) covers part of it, with text and chat templates, immutable versions, aliases, and metadata for model configuration. The rest goes into your release manifest or the run's artifacts. Git is still the place for application code and, if it fits the way you work, for reviewing the prompt change too; what the registry adds is an identity that evaluations and traces can point to.
 
 With all of that you can reconstruct the conditions of a run, which is what I mean here by **reproducibility**. The next request may still produce different tokens, because generation is stochastic, and hosted models and external tools can change even when the prompt version is fixed.
 
@@ -165,7 +163,7 @@ A trace also stores internal documents, user questions, and tool outputs, and so
 
 ## A perfect score with one of three answers wrong
 
-The first checks should answer questions we can specify precisely. Did it abstain when evidence was missing? Did it cite the permitted document? Did it leave the answer empty when it abstained, and only then?
+The first checks should answer questions we can specify precisely. These are the three from the opening, with the cases and the comparison:
 
 ```python
 from mlflow.genai.scorers import scorer
@@ -220,7 +218,7 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
-The output below comes from the unchanged script, run against a **simulated provider**: a local HTTP stub that answers the Chat Completions request with these replies, written by hand.
+The unchanged script ran against a **simulated provider**, a local HTTP stub that answers the Chat Completions request with these replies, written by hand:
 
 | Case | Scripted reply to the baseline prompt | Scripted reply to the candidate prompt |
 | --- | --- | --- |
@@ -249,9 +247,9 @@ For the first and third cases, a specific check on the timeout would do. Broader
 
 **What was checked.** The core workflow was run with MLflow 3.16.0, OpenAI Python 3.10.0, and Pydantic 2.13.5, covering prompt registration and formatting, trace creation, evaluation, alias resolution, and the validation failure paths. The quality of a live model, the judge's decisions, and the optimizer's results were not measured.
 
-With a real provider, `python prompt_workflow.py` makes live requests that may incur charges. MLflow calls the function once more per variant to validate it on the first case, so three cases mean four requests. When you read the result, look at the errored rows too, because a high average over the responses that did get scored can hide requests that failed before scoring. And while three cases show how the pieces connect, they're much too few to justify a release.
+With a real provider, `python prompt_workflow.py` makes live requests that may incur charges. MLflow calls the function once more per variant to validate it on the first case, so three cases mean four requests. Look at the errored rows too, because a high average over the responses that did get scored can hide requests that failed before scoring. Three cases show how the pieces connect and are much too few to justify a release.
 
-A scorer takes named inputs such as `outputs` and `expectations`, and [it can return a boolean or richer feedback](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/). If you come across examples with `mlflow.evaluate()` and the metrics under `mlflow.metrics.genai`, they belong to the older evaluation workflow, which still has uses outside GenAI. Its arguments don't mix with those of `mlflow.genai.evaluate()`, and there's a [migration guide](https://mlflow.org/docs/latest/genai/eval-monitor/legacy-llm-evaluation/).
+A scorer takes named inputs such as `outputs` and `expectations`, and [it can return a boolean or richer feedback](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/). Examples with `mlflow.evaluate()` and the metrics under `mlflow.metrics.genai` belong to the older evaluation workflow, which still has uses outside GenAI. Its arguments don't mix with those of `mlflow.genai.evaluate()`, and there's a [migration guide](https://mlflow.org/docs/latest/genai/eval-monitor/legacy-llm-evaluation/).
 
 ### The judge is a model making a prediction too
 
@@ -284,7 +282,7 @@ The rubric goes in `instructions`, with template variables. A judge that needs t
 
 This judge ought to notice the 90 seconds, but that has to be checked, because what it returns is another prediction. Compare its verdicts with human labels, and keep its rubric and model fixed when you compare prompts. Examine false passes as carefully as false failures: an evaluator that approves unsupported answers can reward the very behavior we meant to remove.
 
-For an agent that uses tools, I'd separate completing the task from completing it legitimately. A good answer obtained through a forbidden tool call is still a failure. Permissions get enforced in application code, and the recorded actions get evaluated on their own.
+For an agent that uses tools, I'd separate completing the task from completing it legitimately. A good answer obtained through a forbidden tool call is still a failure, so the recorded actions get evaluated on their own.
 
 ## The average gains two points and eight cases get worse
 
@@ -338,7 +336,7 @@ I wouldn't optimize the citation scorer alone. "90 seconds" already gets past it
 
 Before you promote the resulting prompt, evaluate it on untouched cases, rerun the hard constraints, and read both the text diff and the answers, changed or not. A longer prompt may improve one measure while it increases latency, tokens, or fragility on another model.
 
-MLflow also documents an **experimental** workflow for [rewriting prompts when you change models](https://mlflow.org/docs/latest/genai/prompt-registry/rewrite-prompts/), with the application's outputs as training targets. It can help you explore a cheaper model, but the old model's errors can become the new one's targets. Keep independently reviewed examples in the comparison.
+MLflow also documents an **experimental** workflow for [rewriting prompts when you change models](https://mlflow.org/docs/latest/genai/prompt-registry/rewrite-prompts/), with the application's outputs as training targets. It can help you explore a cheaper model, but the old model's errors can become the new one's targets, so keep independently reviewed examples in the comparison.
 
 ## Moving the alias isn't approving the change
 
@@ -356,18 +354,16 @@ For a controlled release, I prefer to resolve the approved alias, write its nume
 
 In an A/B experiment, requests or users get assigned to cohorts in the application router, because an alias doesn't randomize traffic. In a rollback, restore the previous release configuration and verify which version the workers are actually using. Moving a pointer can't undo the side effect of a tool call or reverse a simultaneous database change.
 
-I'd make promotion conditional on:
+The registry doesn't say whether anyone checked these four things. I'd have the team's release policy require them for promotion:
 
 1. No violations of explicitly defined critical constraints.
 2. Acceptable quality on each required slice, with uncertainty understood.
 3. Latency and total request cost within the application's budget.
 4. A reviewed prompt diff and a known rollback configuration.
 
-A version sitting in the registry doesn't say whether anyone checked those four things. That's up to the team's release policy.
-
 ## A confirmed failure stays on as a test case
 
-The arrow that closes the loop is the one that returns production failures to the evaluation set. MLflow shortened it in [version 3.14.0](https://mlflow.org/releases/3.14.0/), with review queues for human feedback, a revamped dataset interface, a pytest integration, and an LLM Playground connected to the registry and gateway. A failure can become a reviewed example, and then a regression case, without anyone copying its context from one system to another. Fast deterministic checks go close to [ordinary CI](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/), and expensive model-based comparisons run as often as the release calls for.
+The arrow that closes the loop returns production failures to the evaluation set. MLflow shortened it in [version 3.14.0](https://mlflow.org/releases/3.14.0/), with review queues for human feedback, a revamped dataset interface, a pytest integration, and an LLM Playground connected to the registry and gateway. A failure can become a reviewed example, and then a regression case, without anyone copying its context from one system to another. Fast deterministic checks go close to [ordinary CI](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/), and expensive model-based comparisons run as often as the release calls for.
 
 The scorers in this post don't watch production by themselves. According to the documentation, automatic evaluation is limited to LLM judges, and code-based scorers work offline, in `mlflow.genai.evaluate()`. Runtime validation stays in your application or in a separate batch process.
 
@@ -391,57 +387,49 @@ A better prompt still has to survive a timeout, an expired credential, or a tool
 
 The [AI Gateway](https://mlflow.org/docs/latest/genai/governance/ai-gateway/) provides a shared interface to model providers, with routing and fallback, so each application doesn't have to implement its own router. But when a fallback sends the request to another model, the generation conditions change, and the prompt needs to be evaluated there too.
 
-The [MCP Registry](https://mlflow.org/docs/latest/genai/mcp-registry/), which arrived in [3.15.0](https://mlflow.org/releases/3.15.0/), describes server versions and lets you reference a version or an alias, so tool dependencies can be inspected alongside prompts. Registering a remote server doesn't freeze its live implementation or approve every action it exposes. Record which version is deployed and enforce its access policy separately.
+The [MCP Registry](https://mlflow.org/docs/latest/genai/mcp-registry/), which arrived in [3.15.0](https://mlflow.org/releases/3.15.0/), describes server versions and lets you reference a version or an alias, so tool dependencies can be inspected alongside prompts. Registering a remote server doesn't freeze its live implementation or approve every action it exposes, so record which version is deployed and enforce its access policy separately.
 
-I'd treat input and output [guardrails](https://mlflow.org/docs/latest/genai/governance/ai-gateway/guardrails/) as another versioned dependency, with their rejection behavior included in the tests. Authorization is enforced where the tool runs, because a text filter can't decide whether a particular user is entitled to read a particular document.
+I'd treat input and output [guardrails](https://mlflow.org/docs/latest/genai/governance/ai-gateway/guardrails/) as another versioned dependency, with their rejection behavior included in the tests. Authorization is enforced where the tool runs, because a text filter can't decide whether this user may read this document.
 
-The [gateway budget](https://mlflow.org/docs/latest/genai/governance/ai-gateway/budget-alerts-limits/) isn't an exact invoice cap. An alert policy notifies while requests continue. A reject policy blocks the ones that follow once the threshold is exceeded, and the request that crosses it can finish. The local tracker keeps a separate count per process, so the number of replicas matters; to share the count across workers there's the Redis strategy.
+The [gateway budget](https://mlflow.org/docs/latest/genai/governance/ai-gateway/budget-alerts-limits/) isn't an exact invoice cap. An alert policy notifies while requests continue; a reject policy blocks the ones that follow once the threshold is exceeded, and the request that crosses it can finish. The local tracker counts per process, so the number of replicas matters, and the Redis strategy shares the count across workers.
 
 ## On Google Cloud, the record can get lost on the way
 
-The local example has one SQLite database and one developer. A shared service needs durable storage, identifiable callers, and an explicit operational model. [MLflow's GCP guide](https://mlflow.org/docs/latest/self-hosting/deploy-to-cloud/gcp/) separates the server, on Cloud Run, from a PostgreSQL backend on Cloud SQL and an artifact store in Cloud Storage:
+The local example has one SQLite database and one developer. A shared service needs durable storage, identifiable callers, and a plan for who runs it and how. [MLflow's GCP guide](https://mlflow.org/docs/latest/self-hosting/deploy-to-cloud/gcp/) puts the server on Cloud Run and keeps outside it whatever has to survive when a container is replaced: a PostgreSQL backend on Cloud SQL and the artifacts in Cloud Storage, as in the figure:
 
 {{< figure src="/img/mlflow-2026/gcp-architecture.svg" alt="Reference GCP architecture: an agent calls Gemini for inference and sends SDK or OTLP telemetry to MLflow. CI records evaluations in MLflow. The MLflow server uses Cloud SQL for metadata and a private Cloud Storage bucket for configured artifacts and span storage." caption="Figure 3. Reference architecture, not a deployed environment. Direct model calls are shown; routing inference through AI Gateway is an alternative with its own availability and access requirements." >}}
 
-In this design, which wasn't provisioned for the post, the agent and the MLflow server run in separate containers, and whatever has to survive when one of them is replaced lives in Cloud SQL and Cloud Storage. CI evaluates the candidate and produces a release decision and a manifest.
-
-Having a bucket doesn't mean every trace ends up in it. Metadata and large artifact or span payloads have different storage roles, and the persistence path has to be configured and verified. PostgreSQL is a sensible shared backend, though not every MLflow experiment requires it. The [ADK integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/google-adk/) does require a SQL store to receive spans over OTLP, and doesn't support file-backed storage.
+Having a bucket doesn't mean every trace ends up in it: the path for artifacts and large spans has to be configured and verified. PostgreSQL is a sensible shared backend, though not every MLflow experiment requires it. The [ADK integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/google-adk/) does need a SQL store to receive spans over OTLP; files won't do.
 
 ### The agent's spans can be lost while the server is awake
 
-The guide starts with one Cloud Run instance, at least 2 GiB of memory, and one CPU. That's a starting point, not a throughput guarantee, so measure your own trace volume and evaluation workload.
+The agent has its own container and its own buffer, and the tracking server won't send the spans left there. Test that telemetry gets out before a short job ends, and decide what losing a batch would mean.
 
-Background work depends on two separate settings. [Instance-based billing](https://docs.cloud.google.com/run/docs/configuring/billing-settings) can provide CPU outside request handling, and minimum instances keep some of them up. Combining them supports background activity, but an instance can still be replaced, so scheduled work, retries, and buffered telemetry need lifecycle handling. If your tasks don't call for it, you don't need an always-on configuration.
+On the server, background work depends on two settings: [instance-based billing](https://docs.cloud.google.com/run/docs/configuring/billing-settings), which can provide CPU outside requests, and minimum instances, which keep some of them up. Even with both, an instance can be replaced, and scheduled work, retries, and buffered telemetry have to allow for that. If your tasks don't call for it, you don't need an always-on configuration.
 
-The agent runs in another container, with its own buffer, and the tracking server won't send the spans left there. Test that telemetry is exported before short-lived jobs exit, and decide what losing a batch would mean.
-
-As the service scales, every new instance opens connections. Bound the pools and count the instances when you size [the connections to Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/connect-run), so the database doesn't end up limiting concurrency by accident. I'd choose GKE when the team needs Kubernetes-level control over networking, workload placement, or operations and is prepared to own that complexity. MLflow offers a [Helm deployment](https://mlflow.org/docs/latest/self-hosting/kubernetes-helm/), but Kubernetes doesn't settle tenant isolation or authorization for you.
+The guide starts with one instance, at least 2 GiB of memory, and one CPU. That doesn't guarantee throughput, so measure your own trace volume and evaluation workload. Every new instance opens [connections to Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/connect-run), so bound the pools and count the instances before the database ends up limiting concurrency. I'd choose GKE when the team needs Kubernetes-level control over networking, workload placement, or operations and is prepared to own that complexity. MLflow offers a [Helm deployment](https://mlflow.org/docs/latest/self-hosting/kubernetes-helm/), but Kubernetes doesn't settle tenant isolation or authorization for you.
 
 ### Reaching the server and changing a prompt are separate permissions
 
-There are two permissions here. The first is whether this caller may invoke the Cloud Run service. For service-to-service access, [Google documents](https://docs.cloud.google.com/run/docs/authenticating/service-to-service) an ID token whose audience identifies the receiving service, together with the invocation permission. An OAuth access token for another API won't do in its place.
+To call the Cloud Run service, another service needs the invocation permission and [an ID token whose audience identifies the receiver](https://docs.cloud.google.com/run/docs/authenticating/service-to-service). An OAuth access token for another API won't do. If the application uses its own `Authorization` header, Cloud Run supports `X-Serverless-Authorization` for its layer. The client has to support those headers and refresh the token, because a static one won't work indefinitely. The network is a separate check: internal ingress can keep out a laptop or an external CI runner even when its identity is valid.
 
-The second is what that caller may do inside MLflow. If the application uses its own `Authorization` header, Cloud Run supports `X-Serverless-Authorization` for its layer. The client has to support those headers and refresh the token; a static one, exported once, won't work indefinitely.
-
-I'd use separate service identities for the agent, the server, and CI. CI gets the permissions its promotion step needs, and the inference service usually doesn't need permission to change aliases. Limit secret access to the secrets required and storage access to the intended bucket. The network is a separate check: internal ingress can keep out a developer's laptop or an external CI runner even when its identity is valid.
+What a caller may do inside MLflow is decided separately. I'd use separate identities for the agent, the server, and CI, each limited to the secrets and the bucket it needs. CI gets the permissions its promotion step needs, and the inference service usually doesn't need permission to change aliases.
 
 ### A new provider means measuring the baseline again
 
-In the support example, the new provider's adapter should keep validating with `Answer` and returning the same dictionary. That way the scorers and the reviewed cases still mean something. The behavior may differ, which is why you need to run a fresh baseline.
+In the support example, the new provider's adapter should keep validating with `Answer` and returning the same dictionary, so that the scorers and the reviewed cases still mean something. The behavior may differ, so run a fresh baseline: the model, project, region, credentials, and endpoint are part of the experiment's configuration.
 
-For Gemini, `mlflow.gemini.autolog()` [traces the Google Gen AI SDK](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/gemini/). It captures supported model interactions; retrieval and business operations are yours to instrument. The [SDK documentation](https://googleapis.github.io/python-genai/) sets up the client one way for Google Cloud and another way for the Gemini Developer API. Check it against the version you pin, and don't mix parameters from examples written for different releases. The model, project, region, credentials, and endpoint are part of the experiment's configuration.
+For Gemini, `mlflow.gemini.autolog()` [traces supported model calls in the Google Gen AI SDK](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/gemini/); retrieval and business operations are yours to instrument. The [SDK documentation](https://googleapis.github.io/python-genai/) sets up the client one way for Google Cloud and another way for the Gemini Developer API, so check it against the version you pin and don't mix parameters from examples for different releases.
 
-ADK sends its spans over OpenTelemetry to `/v1/traces`, with an `x-mlflow-experiment-id` header. The exporter and authentication get configured in the agent's actual runtime, because setting an endpoint variable doesn't instrument the code. If the runtime already has a tracer provider, don't blindly add another.
-
-[OpenTelemetry](https://mlflow.org/docs/latest/genai/tracing/) also lets you separate destinations. My proposal is to leave infrastructure latency and error investigation in the SRE workflow, and keep the prompt, evaluation, and review context in MLflow. A Collector can send to both, with its exporters, permissions, and sampling configured explicitly.
+ADK sends its spans over OpenTelemetry to `/v1/traces`, with an `x-mlflow-experiment-id` header. The exporter and authentication get configured in the agent's runtime, because setting an endpoint variable doesn't instrument the code, and if there's already a tracer provider, don't blindly add another. [OpenTelemetry](https://mlflow.org/docs/latest/genai/tracing/) also lets you separate destinations. I'd leave infrastructure latency and error investigation in the SRE workflow, and keep the prompt, evaluation, and review context in MLflow. A Collector can send to both, with its exporters, permissions, and sampling configured explicitly.
 
 ### A failing test blocks the merge only if the repository requires it
 
-A CI job can go red and the merge can still go through, if no repository rule requires that job. There's another gap further along: promoting an alias isn't atomic with deploying a new container. Pin compatible versions in the manifest and control the order in which the runtime starts using them.
+CI can go red and the merge still go through, if no repository rule requires that job. Promoting an alias isn't atomic with deploying a container: pin compatible versions in the manifest and control the order in which the runtime starts using them.
 
-I'd have the candidate pipeline leave a small set of durable outputs: the dataset snapshot, the per-case results, the prompt and model identifiers, the image digest, and the manifest. Only a passing gate leads to deployment. The image that runs the evaluation needs the locked Python environment, the test runner, and an identity that can reach both MLflow and the model; a Python container doesn't gain the Google Cloud CLI just because it runs in Cloud Build.
+I'd have the candidate pipeline leave durable outputs: the release decision, the dataset snapshot, the per-case results, the prompt and model identifiers, the image digest, and the manifest. Only a passing gate leads to deployment. The image that runs the evaluation needs the locked Python environment, the test runner, and an identity that can reach MLflow and the model; running in Cloud Build doesn't give it the Google Cloud CLI.
 
-I wouldn't quote a single monthly number for all this, either. Part of it gets paid even on a day with no requests: the database, the stored traces and, with instance-based billing, [the container for as long as it's up](https://cloud.google.com/run/pricing), idle time included. The rest grows with use, in tokens for generating, judging, and optimizing.
+I wouldn't quote a single monthly number for all this. Part of it gets paid even on a day with no requests: the database, the stored traces and, with instance-based billing, [the container for as long as it's up](https://cloud.google.com/run/pricing). The rest grows with use, in tokens.
 
 ## Start with one prompt and one kind of failure
 
