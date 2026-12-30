@@ -14,11 +14,11 @@ Los tres salen de ensayos publicados, así que puedes leer la evidencia antes de
 
 ### Cuatro pruebas antes de confiar en un retriever
 
-En 8 de 16 respuestas, un modelo citó un pasaje cuyo texto nunca había recibido. La pregunta le había dado el ID, y el ID existía. El público se lleva cuatro comprobaciones para correr con sus propios datos. [Lee el ensayo](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
+En 8 de 16 respuestas con pasajes elegidos por similitud, el modelo citó otro cuyo texto nunca había recibido. La pregunta le había dado el ID, y el ID existía. El público se lleva cuatro comprobaciones para correr con sus propios datos. [Lee el ensayo](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
 
 ### El mismo modelo, cinco veces el error
 
-Una API prepara los datos de otra forma que el entrenamiento, y con ellos el error medio del mismo modelo es del 107,01 %, frente al 20,40 % original. La API responde sin errores. El público se lleva una prueba de paridad que lo detecta. [Lee el ensayo](/es/post/anatomia-pipeline-mlops-parte-3/).
+Una API prepara los datos de otra forma que el entrenamiento, y con ellos el error medio del mismo modelo es del 107,01 %, frente al 20,40 % con el preprocesamiento del entrenamiento. La API responde sin errores. El público se lleva una prueba de paridad que lo detecta. [Lee el ensayo](/es/post/anatomia-pipeline-mlops-parte-3/).
 
 ### Léelo al revés
 

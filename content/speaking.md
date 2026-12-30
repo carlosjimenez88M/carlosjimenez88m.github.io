@@ -14,11 +14,11 @@ These three come from published essays, so you can read the evidence before you 
 
 ### Four tests before you trust a retriever
 
-In 8 of 16 answers, a model cited a passage whose text it had never received. The question had given it the ID, and the ID existed. The audience leaves with four checks to run on their own data. [Read the essay](/post/2026-12-22-four-tests-before-trusting-a-retriever/).
+In 8 of 16 answers written from passages picked by similarity, the model cited another whose text it had never received. The question had given it the ID, and the ID existed. The audience leaves with four checks to run on their own data. [Read the essay](/post/2026-12-22-four-tests-before-trusting-a-retriever/).
 
 ### Same model, five times the error
 
-An API prepares the data differently from training, and the same model's average error is 107.01% through the API, against 20.40% in training, while the API answers without errors. The audience leaves with a parity test that catches it. [Read the essay](/post/anatomia-pipeline-mlops-part-3-en/).
+An API prepares the data differently from training, and the same model's average error is 107.01% through the API, against 20.40% with the training preprocessing, while the API answers without errors. The audience leaves with a parity test that catches it. [Read the essay](/post/anatomia-pipeline-mlops-part-3-en/).
 
 ### Read it backwards
 

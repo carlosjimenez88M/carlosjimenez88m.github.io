@@ -8,7 +8,7 @@ hubDescription: "Evaluation, retrieval, agent memory, prompts, and MLOps."
 
 A model is one component of an AI application. The work around it includes context, interfaces, tools, evaluation, infrastructure, and the decisions that determine how it behaves when something fails.
 
-I write about the engineering needed to make those systems observable, testable, and useful under real constraints.
+Here I measure where those systems fail: a retriever that doesn't deliver the passages an answer needs, an agent that doesn't abstain, an API that serves the same model at five times the error.
 
 ## Suggested starting points
 

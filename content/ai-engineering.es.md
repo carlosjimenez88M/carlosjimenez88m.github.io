@@ -8,7 +8,7 @@ hubDescription: "Evaluación, recuperación, memoria de agentes, prompts y MLOps
 
 Un modelo es solo un componente de una aplicación de IA. El trabajo que lo rodea incluye el contexto, las interfaces, las herramientas, la evaluación, la infraestructura y las decisiones que determinan cómo se comporta cuando algo falla.
 
-Escribo sobre la ingeniería necesaria para que esos sistemas sean observables, comprobables y útiles bajo restricciones reales.
+Aquí mido dónde fallan esos sistemas: un retriever que no entrega los pasajes que la respuesta necesita, un agente que no se abstiene, una API que sirve el mismo modelo con cinco veces el error.
 
 ## Por dónde empezar
 

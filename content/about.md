@@ -30,7 +30,7 @@ I studied economics and philosophy, and I'm working on a master's in artificial 
 
 ## What I research here
 
-On this blog I measure what language models actually capture, with songs, albums, and novels as test material. And I test the systems around them: retrieval, memory, evaluation, and deployment. Three results:
+On this blog I measure what language models actually capture, with songs, albums, and novels as test material. And I test the systems around them: retrieval, memory, evaluation, and deployment. For example:
 
 - **An API can answer without errors and be wrong.** In a house-price project of my own, the same model's average error went from 20.40% to 107.01% because the API prepared the data differently from training. [How it happened and how to catch it](/post/anatomia-pipeline-mlops-part-3-en/).
 - **Order gets lost easily.** On the 70 sentence pairs an automated auditor confirmed, three of the four local encoders I tested lost 25 to 49 points of accuracy when the query told things in the opposite order from the right answer. [Four tests before you trust a retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/).

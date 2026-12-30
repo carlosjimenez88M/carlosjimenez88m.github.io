@@ -10,7 +10,7 @@ home:
   results:
     - value: "8 of 16"
       origin: "Experiment with song lyrics"
-      text: "answers cited a passage whose text the model never received. The question gave it the ID and the ID was real, so checking that it exists wouldn't have caught it."
+      text: "answers written from passages picked by similarity cited another whose text the model never received. The question gave it the ID and the ID was real, so checking that it exists wouldn't have caught it."
       link: "When a motif returns"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
     - value: "20.40% → 107.01%"
@@ -27,7 +27,7 @@ home:
   topics:
     - { title: "Four tests before you trust a retriever", anchor: "four-tests-before-you-trust-a-retriever" }
     - { title: "Same model, five times the error", anchor: "same-model-five-times-the-error" }
-    - { title: "Read it backwards", anchor: "read-it-backwards" }
+    - { title: "Read it backwards: a metric that can't tell the start from the end", anchor: "read-it-backwards" }
   givenTitle: "Talks I've given, with open material"
   latestTitle: "Latest essays"
   latestText: "Every essay is in English and in Spanish."

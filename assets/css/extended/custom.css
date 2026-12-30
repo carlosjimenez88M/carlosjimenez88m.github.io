@@ -74,7 +74,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .line-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--line); font-weight: 500; }
 .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--line); }
 .chip { border: 1px solid var(--border); border-radius: 3px; background: var(--entry); padding: 1px 7px; color: var(--content); font-size: .82rem; white-space: nowrap; }
-.link-quiet { display: inline-block; font-size: .88rem; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+.link-quiet { display: inline-block; font-size: .88rem; color: var(--primary); border-bottom: 1px solid var(--secondary); padding-bottom: 2px; }
 .link-quiet:hover { text-decoration: none; border-color: currentColor; }
 .btn-primary, .btn-outline { display: inline-block; border: 1px solid var(--primary); border-radius: var(--radius); padding: 10px 17px; font-size: .88rem; font-weight: 500; }
 .btn-primary { background: var(--primary); color: var(--theme); }

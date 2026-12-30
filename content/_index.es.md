@@ -10,15 +10,15 @@ home:
   results:
     - value: "8 de 16"
       origin: "Experimento con letras de canciones"
-      text: "respuestas citaron un pasaje cuyo texto el modelo nunca recibió. La pregunta le daba el ID y el ID era real, así que comprobar que existe no lo habría detectado."
+      text: "respuestas con pasajes elegidos por similitud citaron otro cuyo texto el modelo nunca recibió. La pregunta le daba el ID y el ID era real, así que comprobar que existe no lo habría detectado."
       link: "Cuando vuelve el motivo"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
-    - value: "20,40 % → 107,01 %"
+    - value: "20,40 % → 107,01 %"
       origin: "Proyecto propio, con precios de vivienda"
       text: "es el error medio de un mismo modelo con los datos preparados como en el entrenamiento, y como los prepara su API. La API responde sin errores en los dos casos."
       link: "MLOps, parte 3"
       essay: anatomia-pipeline-mlops-parte-3
-    - value: "35 % → 17 %"
+    - value: "35 % → 17 %"
       origin: "Estudio de 88 letras"
       text: "de las líneas de una letra típica de Queens of the Stone Age repite otra, del primer disco al último. Para verlo bastó con contar; los embeddings añadieron poco."
       link: "Cuando el estribillo desaparece"
@@ -27,7 +27,7 @@ home:
   topics:
     - { title: "Cuatro pruebas antes de confiar en un retriever", anchor: "cuatro-pruebas-antes-de-confiar-en-un-retriever" }
     - { title: "El mismo modelo, cinco veces el error", anchor: "el-mismo-modelo-cinco-veces-el-error" }
-    - { title: "Léelo al revés", anchor: "léelo-al-revés" }
+    - { title: "Léelo al revés: una métrica que no distingue el principio del final", anchor: "léelo-al-revés" }
   givenTitle: "Charlas que he dado, con material abierto"
   latestTitle: "Últimos ensayos"
   latestText: "Todos los ensayos están en español y en inglés."
