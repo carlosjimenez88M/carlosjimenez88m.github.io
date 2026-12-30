@@ -500,7 +500,7 @@ Con otras fórmulas los recuentos podrían cambiar. Además, en esos pares la co
 
 #### Revisión a ciegas por cuatro modelos
 
-Esto no es validación humana: ninguna persona ha validado ningún par. El 29 de diciembre de 2026, con los resultados ya publicados, cuatro modelos de lenguaje de familias distintas (`gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0` y Claude Opus) juzgaron las 840 comparaciones. Veían la consulta y las dos frases, en un orden sorteado, y no el tipo de par, la respuesta esperada, los puntajes ni el veredicto del auditor. Podían elegir una frase, las dos o ninguna. Los criterios, las hojas, las respuestas y el recuento están en [blind-review](synthetic-relational-benchmark/blind-review/README.md).
+Esto no es validación humana: ninguna persona ha validado ningún par. El 29 de diciembre de 2026, con los resultados ya publicados, cuatro modelos de lenguaje de familias distintas (`gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0` y Claude Opus) juzgaron las 840 comparaciones. Recibían la consulta y las dos frases, en un orden sorteado. No se les mostró el tipo de par, la respuesta esperada, los puntajes ni el veredicto del auditor. Podían elegir una frase, las dos o ninguna. Los criterios, las hojas, las respuestas y el recuento están en [blind-review](synthetic-relational-benchmark/blind-review/README.md).
 
 De los 3.360 juicios, 2.736 eligieron una frase, y 2.734 veces fue la esperada. En los otros 624 respondieron que no servía ninguna (621) o que servían las dos (3), y en 617 el motivo fue que la consulta añadía, omitía o cambiaba algo. Un par pasa por unanimidad si los cuatro modelos eligen la frase esperada en sus cuatro consultas, y por mayoría si en cada consulta la eligen al menos tres:
 
@@ -510,13 +510,13 @@ De los 3.360 juicios, 2.736 eligieron una frase, y 2.734 veces fue la esperada. 
 | Los 70 que confirmó el auditor | 30 | 36 | 4 |
 | Los 140 que no confirmó | 34 | 76 | 30 |
 
-La regla escrita antes de empezar usaba solo tres familias, sin Claude, porque un commit del día en que se escribieron los pares lo lleva como coautor. Con tres o con cuatro pasan los mismos pares. No consta qué modelo los escribió, así que las otras familias tampoco se pueden descartar.
+La regla escrita antes de empezar usaba solo tres familias, sin Claude, por precaución: un commit del día en que se escribieron los pares lo lleva como coautor, aunque no los toca. Con tres o con cuatro pasan los mismos pares. No consta qué modelo los escribió, así que las otras familias tampoco se pueden descartar.
 
 El acuerdo sobre qué paráfrasis fallan es casi el del azar. Por consulta, el alfa de Krippendorff es de 0,04 con las cuatro familias y de −0,04 sin Claude; por par, de 0,04 y −0,10. El AC1 de Gwet sale más alto (0,68 por consulta), porque casi todas las respuestas son la esperada, y no dice que coincidan en cuáles no lo son. Gemini y Claude son los únicos que coinciden bastante (κ de 0,67 por par). Las demás parejas van de 0,00 a 0,16, y cada modelo con el auditor, de 0,02 a 0,20.
 
 Casi todas las disputas vienen de Grok. Aprobó 66 pares, frente a 174 de Gemini, 190 de Claude y 206 de Muse, y en 109 de los 112 que pasan por mayoría es el único que objeta. Sin él, el alfa sube a 0,25 por consulta y a 0,36 por par. Además cambió de exigencia entre sesiones: no aceptó el 74 % de las consultas en las hojas 1 a 4, el 46 % en las 5 a 8 y el 44 % en las 9 a 12, aunque el orden era aleatorio. Los 64 son, en la práctica, casi todos los que aprobó Grok. El par de la escotilla, con el que abre el ensayo, pasa por mayoría: Grok objeta que cerrarla (*shut*) no es sellarla (*sealed*). Los otros tres que cita el ensayo pasan por unanimidad, también el de Tessa y Devon, que el auditor había dejado fuera.
 
-La exactitud en los pares que pasan, y los puntos que se pierden cuando la consulta cuenta las cosas en el orden de la frase falsa:
+La exactitud en los 64, y en los 176 que resultan de sumarles los 112, con los puntos que se pierden cuando la consulta cuenta las cosas en el orden de la frase falsa:
 
 | Modelo | 64 por unanimidad [IC 95 %] | 176 con mayoría [IC 95 %] | 70 del auditor | Los 210 | Caída en los 64 | Caída en los 176 | Caída en los 70 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

@@ -2,7 +2,7 @@
 
 This is not human validation. No person has validated the pairs yet.
 
-On 29 December 2026, after the results had been published, four language models from different families judged the 840 comparisons in `../items.json`: `gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0` and Claude Opus. For each one they saw the query and the two sentences, and answered A, B, both or neither. They didn't see the type of pair, the expected answer, the scores or the auditor's verdict.
+On 29 December 2026, after the results had been published, four language models from different families judged the 840 comparisons in `../items.json`: `gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0` and Claude Opus. For each one they were given the query and the two sentences, and answered A, B, both or neither. They weren't shown the type of pair, the expected answer, the scores or the auditor's verdict.
 
 ## What it found
 
@@ -31,6 +31,6 @@ python recount.py --out results.json
 
 ## What to keep in mind
 
-- There's no record of which model wrote the pairs. A commit from the same day has Claude as co-author, so the rule fixed beforehand used the other three families. Adding Claude gives the same 64 and the same 112.
+- There's no record of which model wrote the pairs. A commit from the same day has Claude as co-author, though it doesn't touch the pairs, so as a precaution the rule fixed beforehand used the other three families. Adding Claude gives the same 64 and the same 112.
 - Grok became less strict between sessions. It didn't accept 74% of the queries on sheets 1 to 4, 46% on 5 to 8 and 44% on 9 to 12.
 - Gemini, Grok and Muse ran on a machine that also had the repository. They were told to read only the criteria and their sheets, and nothing stopped them from reading more. Claude ran with no tools (`claude -p --model opus --effort max --tools ""`).

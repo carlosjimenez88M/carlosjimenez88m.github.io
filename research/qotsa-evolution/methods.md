@@ -203,7 +203,7 @@ Other wordings might change the counts. And in those pairs the congruent query a
 
 #### Blind review by four models
 
-This isn't human validation: no person has validated any pair. On December 29, 2026, with the results already published, four language models from different families (`gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0`, and Claude Opus) judged the 840 comparisons. They saw the query and the two sentences, in an order drawn at random, and not the type of pair, the expected answer, the scores, or the auditor's verdict. They could pick one sentence, both, or neither. The criteria, the sheets, the answers, and the recount are in [blind-review](synthetic-relational-benchmark/blind-review/README.md).
+This isn't human validation: no person has validated any pair. On December 29, 2026, with the results already published, four language models from different families (`gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0`, and Claude Opus) judged the 840 comparisons. They were given the query and the two sentences, in an order drawn at random. They weren't shown the type of pair, the expected answer, the scores, or the auditor's verdict. They could pick one sentence, both, or neither. The criteria, the sheets, the answers, and the recount are in [blind-review](synthetic-relational-benchmark/blind-review/README.md).
 
 Of the 3,360 judgments, 2,736 picked a sentence, and 2,734 times it was the expected one. In the other 624 they answered that neither would do (621) or that both would (3), and in 617 the reason was that the query added, left out, or changed something. A pair passes unanimously if all four models pick the expected sentence for its four queries, and by majority if at least three do for each query:
 
@@ -213,13 +213,13 @@ Of the 3,360 judgments, 2,736 picked a sentence, and 2,734 times it was the expe
 | The 70 the auditor confirmed | 30 | 36 | 4 |
 | The 140 it didn't confirm | 34 | 76 | 30 |
 
-The rule written beforehand used only three families, without Claude, because a commit from the day the pairs were written has it as co-author. With three or with four, the same pairs pass. There is no record of which model wrote them, so the other families can't be ruled out either.
+The rule written beforehand used only three families, without Claude, as a precaution: a commit from the day the pairs were written has it as co-author, though it doesn't touch them. With three or with four, the same pairs pass. There is no record of which model wrote them, so the other families can't be ruled out either.
 
 Agreement on which paraphrases fail is close to chance. By query, Krippendorff's alpha is 0.04 with the four families and −0.04 without Claude; by pair, 0.04 and −0.10. Gwet's AC1 comes out higher (0.68 by query) because almost every answer is the expected one, and it doesn't say that they agree on which ones aren't. Gemini and Claude are the only two that agree much (κ of 0.67 by pair). The other pairings run from 0.00 to 0.16, and each model against the auditor, from 0.02 to 0.20.
 
 Almost all the disputes come from Grok. It accepted 66 pairs, against 174 for Gemini, 190 for Claude, and 206 for Muse, and in 109 of the 112 that pass by majority it's the only one to object. Without it, alpha rises to 0.25 by query and 0.36 by pair. It also changed how strict it was between sessions: it didn't accept 74% of the queries on sheets 1 to 4, 46% on 5 to 8, and 44% on 9 to 12, although the order was random. In practice, the 64 are nearly all the pairs Grok accepted. The pair about the hatch, which opens the essay, passes by majority: Grok objects that shutting a hatch isn't sealing it. The other three the essay quotes pass unanimously, including the one about Tessa and Devon, which the auditor had left out.
 
-Accuracy on the pairs that pass, and the points lost when the query tells things in the order of the wrong sentence:
+Accuracy on the 64, and on the 176 you get by adding the 112, with the points lost when the query tells things in the order of the wrong sentence:
 
 | Model | 64 unanimous [95% CI] | 176 by majority [95% CI] | Auditor's 70 | All 210 | Drop on the 64 | Drop on the 176 | Drop on the 70 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
