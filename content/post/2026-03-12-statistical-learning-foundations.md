@@ -348,7 +348,7 @@ $$\hat{Y}(x_0) = \arg\max_j \frac{1}{K}\sum_{x_i \in \mathcal{N}_0} \mathbf{1}(y
 
 Its "training" consists of storing the data and doing nothing else. It doesn't assume that $f$ is linear or that $Y$ follows a distribution; it only counts on neighbors being alike. And yet, as $n$ and $K$ grow without limit and $K/n \to 0$, its error approaches the Bayes rate, that of an oracle who knows every one of those probabilities.
 
-With finite data you have to choose $K$. At 1, each prediction hangs on a single flower and variance is at its maximum; at $n$, every flower votes every time and bias is at its maximum. The code tries values from 1 to 50 on Iris and, so that the result can be drawn, uses only sepal length and sepal width:
+With finite data you have to choose $K$. At 1, a single flower decides and the answer can change with every sample: that's variance. At $n$, every flower votes every time and the answer is the same for any flower, whatever its measurements: that's where bias comes from. The code tries values from 1 to 50 on Iris and, so that the result can be drawn, uses only sepal length and sepal width:
 
 ```python
 import numpy as np
@@ -582,7 +582,7 @@ This is Hume's problem of induction. No finite set of black ravens lets you dedu
 
 The same thing happens outside regression. The [post on Beatles and Floyd lyrics](/post/2026-02-10-attention-windows-beatles-floyd/) runs into something similar: how much similarity there is between lines depends on the embedding model and on the threshold you choose before looking.
 
-And what does it cost to bet on something more flexible? PAC theory (Valiant, 1984) puts the price in data. The flexibility of a hypothesis class $\mathcal{H}$ is measured by its **VC dimension**, which sums up its capacity to fit arbitrary labels. If some hypothesis in the class makes no errors, then for the learned one to be off by at most $\varepsilon$ with probability at least $1 - \delta$, a sample of this order is enough (here $\varepsilon$ is the error you'll tolerate, not the noise from before):
+And what does it cost to bet on something more flexible? PAC theory (Valiant, 1984) puts the price in data. The flexibility of a hypothesis class $\mathcal{H}$ is measured by its **VC dimension**, which sums up its capacity to fit arbitrary labels. If some hypothesis in the class makes no errors, and you keep one that gets every training example right, then for that one to be off by at most $\varepsilon$ with probability at least $1 - \delta$, a sample of this order is enough (here $\varepsilon$ is the error you'll tolerate, not the noise from before):
 
 $$n = O\!\left(\frac{1}{\varepsilon}\left(\text{VC}(\mathcal{H}) \ln\frac{1}{\varepsilon} + \ln\frac{1}{\delta}\right)\right)$$
 

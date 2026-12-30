@@ -81,7 +81,7 @@ Notes:
 [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
 ```
 
-Por sí solo, el gasto en periódicos se correlaciona con las ventas (0,228) y tiene una pendiente de 0,055, las 55 unidades del principio. Con los otros canales en el modelo, su coeficiente es −0,001, y el intervalo de confianza del 95 % va de −0,013 a 0,011, de modo que los datos no alcanzan ni para decir el signo. Lo que ocurre es que los presupuestos de radio y periódicos están correlacionados (0,354), y en la primera regresión los periódicos estaban hablando por la radio.
+Por sí solo, el gasto en periódicos se correlaciona con las ventas (0,228) y tiene una pendiente de 0,055, las 55 unidades del principio. Con los otros canales en el modelo, su coeficiente es −0,001, y el intervalo de confianza del 95 % va de −0,013 a 0,011, de modo que los datos no alcanzan ni para decir el signo. Lo que ocurre es que los presupuestos de radio y periódicos están correlacionados (0,354), y en la primera regresión los periódicos estaban hablando, sobre todo, por la radio.
 
 Es fácil tomar por ruido del mercado el 10,3 % que el modelo no explica, pero no todo lo es. Con esos mismos tres presupuestos, un polinomio de grado 3 [baja el error cuadrático medio, en mercados que no había visto, de 3,07 a 0,74](/es/post/2026-03-12-statistical-learning-foundations/#en-advertising-la-mayor-parte-del-piso-era-sesgo). Un $R^2$ alto no dice qué hay en lo que falta, ni si los coeficientes son efectos.
 

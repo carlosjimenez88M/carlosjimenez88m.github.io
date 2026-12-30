@@ -348,7 +348,7 @@ $$\hat{Y}(x_0) = \arg\max_j \frac{1}{K}\sum_{x_i \in \mathcal{N}_0} \mathbf{1}(y
 
 Su «entrenamiento» consiste en guardar los datos y no hacer nada más. No supone que $f$ sea lineal ni que $Y$ siga una distribución; solo cuenta con que los vecinos se parezcan. Y aun así, cuando $n$ y $K$ crecen sin límite y $K/n \to 0$, su error se acerca al de Bayes, el de un oráculo que conociera todas las probabilidades.
 
-Con datos finitos hay que elegir $K$. Si es 1, cada predicción depende de una sola flor y la varianza es máxima; si es $n$, votan todas siempre y el sesgo es máximo. El código prueba los valores de 1 a 50 en Iris y, para poder dibujar el resultado, usa solo el largo y el ancho del sépalo:
+Con datos finitos hay que elegir $K$. Si es 1, decide una sola flor y la respuesta puede cambiar con cada muestra: eso es varianza. Si es $n$, votan todas siempre y la respuesta es la misma para cualquier flor, sean cuales sean sus medidas: de ahí sale el sesgo. El código prueba los valores de 1 a 50 en Iris y, para poder dibujar el resultado, usa solo el largo y el ancho del sépalo:
 
 ```python
 import numpy as np
@@ -582,7 +582,7 @@ Es el problema de la inducción de Hume. De ningún conjunto finito de cuervos n
 
 Lo mismo pasa fuera de la regresión. El [post sobre las letras de los Beatles y Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/) se topa con algo parecido: cuánta similitud hay entre las líneas depende del modelo de embeddings y del umbral que eliges antes de mirar.
 
-¿Y cuánto cuesta apostar por algo más flexible? La teoría PAC (Valiant, 1984) mide ese costo en la cantidad de datos que hacen falta. La flexibilidad de una clase de hipótesis $\mathcal{H}$ se mide con su **dimensión VC**, que resume su capacidad de ajustarse a etiquetas arbitrarias. Si alguna hipótesis de la clase no comete errores, para que la aprendida falle a lo sumo un $\varepsilon$ con probabilidad de al menos $1 - \delta$ basta una muestra de este orden (aquí $\varepsilon$ es el error que toleras, no el ruido de antes):
+¿Y cuánto cuesta apostar por algo más flexible? La teoría PAC (Valiant, 1984) mide ese costo en la cantidad de datos que hacen falta. La flexibilidad de una clase de hipótesis $\mathcal{H}$ se mide con su **dimensión VC**, que resume su capacidad de ajustarse a etiquetas arbitrarias. Si alguna hipótesis de la clase no comete errores y te quedas con una que acierte en todo el entrenamiento, para que esa falle a lo sumo un $\varepsilon$ con probabilidad de al menos $1 - \delta$ basta una muestra de este orden (aquí $\varepsilon$ es el error que toleras, no el ruido de antes):
 
 $$n = O\!\left(\frac{1}{\varepsilon}\left(\text{VC}(\mathcal{H}) \ln\frac{1}{\varepsilon} + \ln\frac{1}{\delta}\right)\right)$$
 

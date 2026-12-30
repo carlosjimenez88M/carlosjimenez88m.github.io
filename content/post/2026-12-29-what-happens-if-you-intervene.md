@@ -81,7 +81,7 @@ Notes:
 [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
 ```
 
-On its own, newspaper spending correlates with sales (0.228) and has a slope of 0.055, the 55 units from the opening. With the other channels in the model, its coefficient is −0.001, and the 95% confidence interval runs from −0.013 to 0.011, so the data can't even settle the sign. What's going on is that radio and newspaper budgets are correlated (0.354), and in the first regression newspapers were speaking for radio.
+On its own, newspaper spending correlates with sales (0.228) and has a slope of 0.055, the 55 units from the opening. With the other channels in the model, its coefficient is −0.001, and the 95% confidence interval runs from −0.013 to 0.011, so the data can't even settle the sign. What's going on is that radio and newspaper budgets are correlated (0.354), and in the first regression newspapers were mostly speaking for radio.
 
 It's easy to write off the 10.3% the model doesn't explain as market noise, but not all of it is. With the same three budgets, a degree-3 polynomial [takes the mean squared error on unseen markets from 3.07 down to 0.74](/post/2026-03-12-statistical-learning-foundations/#in-advertising-most-of-the-floor-was-bias). A high $R^2$ doesn't say what's in the part that's left, or whether the coefficients are effects.
 
