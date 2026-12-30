@@ -218,21 +218,21 @@ def build_same_answer_svg(rel, lang="en", mobile=False):
 
     colors = (teal, rust, indigo, rest)
     if en:
-        title = "On order, the same answer; on roles, it depends on the model"
+        title = "On order, often the same answer; on roles, it depends on the model"
         sub1 = f"In each pair, two queries ask for one sentence and two for the other. Bars: all {n_all} pairs, {n['order']} of each kind."
         sub2 = f"A language model wrote them and another confirmed {n_ok}. No person has validated them yet."
         heads = {"order": "Order: what happened first", "roles": "Roles: who does what to whom", "condition": "Condition: if, only if"}
         legend = ("All four right", "Same sentence for all four", "Follows the query’s word order", "Anything else")
-        coin = "A coin, on average"
+        coin, m_coin = "A coin, on average", "A coin (average)"
         m_title, m_sub = "Same sentence for all four queries", f"All {n_all} pairs, not yet validated by people. ★ Reranker."
         foot = "★ Reranker. Each number is a count of pairs."
     else:
-        title = "Con el orden, la misma respuesta; con los papeles, depende del modelo"
+        title = "Con el orden, a menudo la misma respuesta; con los papeles, depende del modelo"
         sub1 = f"En cada par, dos consultas piden una frase y dos piden la otra. Barras: los {n_all} pares, {n['order']} de cada clase."
         sub2 = f"Los escribió un modelo de lenguaje y otro confirmó {n_ok}. Ninguna persona los ha validado todavía."
         heads = {"order": "Orden: qué pasó primero", "roles": "Papeles: quién le hace qué a quién", "condition": "Condición: if, only if"}
         legend = ("Acierta las cuatro", "La misma frase para las cuatro", "Sigue el orden de la consulta", "Otra combinación")
-        coin = "Una moneda, en promedio"
+        coin, m_coin = "Una moneda, en promedio", "Moneda (promedio)"
         m_title, m_sub = "La misma frase para las cuatro", f"Los {n_all} pares, sin validar por personas. ★ Reranker."
         foot = "★ Reranker. Cada número cuenta pares."
 
@@ -287,7 +287,7 @@ def build_same_answer_svg(rel, lang="en", mobile=False):
             lines.append(f'<text x="16" y="{y + 13}" font-size="10.8" fill="{ink}">{esc(label)}</text>')
             lines += bar(150, 214, y, 18, outcomes(key, kind), n[kind], 10)
         y = top + 10 + 24 * len(models)
-        lines.append(f'<text x="16" y="{y + 13}" font-size="10.8" fill="{muted}">{esc(coin)}</text>')
+        lines.append(f'<text x="16" y="{y + 13}" font-size="10.8" fill="{muted}">{esc(m_coin)}</text>')
         lines += coin_bar(150, 214, y, 18, n[kind])
         top += 206
     return svg_wrap(W, H, m_title, m_sub, "\n".join(lines))

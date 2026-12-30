@@ -11,8 +11,8 @@ bridge_line: narrative-arcs
 images: ["/img/social/two-opposite-queries.png"]
 socialImageAlt: "Dos consultas opuestas, la misma respuesta: una prueba para embeddings y rerankers."
 readerGuide:
-  summary: "En 210 pares de frases con las mismas palabras y la relación invertida, cuatro modelos de embeddings dieron la misma frase para las cuatro consultas de un par en 71 a 166 pares, aunque dos consultas pedían una frase y dos la otra. Una moneda lo haría en unos 26. En los 70 pares sobre el orden pasó en 36 a 59. En los 14 de ellos que confirmó un auditor automático pasó en 6 a 11, y con tan pocos ese 6 cabe en cualquier tasa entre el 21 % y el 67 %. Leer juntas la consulta y la frase ayudó mucho a un reranker, que acierta el 82,6 % de las 840 comparaciones, y casi nada al otro, que se queda en el 55,6 %. Los pares los escribió un modelo y los revisó otro: ninguna persona los ha validado todavía."
-  scope: "Habla de estos cuatro modelos de embeddings y de estos dos rerankers, que corren localmente, y no de los embeddings en general; los de OpenAI no entraron en la prueba. Las frases son sintéticas y en inglés, y en los pares de orden y de condición las consultas repiten siempre las mismas fórmulas. El recuento de respuestas repetidas se hizo después de ver los resultados. Las tasas no se trasladan a tus documentos; la prueba, sí."
+  summary: "En 210 pares de frases con las mismas palabras y la relación invertida, escritos por un modelo y sin validar todavía por ninguna persona, cuatro modelos de embeddings dieron a menudo la misma frase para las cuatro consultas de un par, aunque dos pedían una y dos la otra: en 71 a 166 pares, según el modelo, cuando una moneda lo haría en unos 26. En los 70 pares sobre el orden pasó en 36 a 59. En los 14 de ellos que confirmó un auditor automático pasó en 6 a 11; con tan pocos pares, ese 6 es compatible con cualquier tasa entre el 21 % y el 67 %. Leer juntas la consulta y la frase ayudó mucho a un reranker, que acierta el 82,6 % de las 840 comparaciones, y casi nada al otro, que se queda en el 55,6 %."
+  scope: "Habla de estos cuatro modelos de embeddings y de estos dos rerankers, que corren localmente, y no de los embeddings en general; los de OpenAI no entraron en la prueba. Las frases son sintéticas y en inglés, y en los pares de orden y de condición las consultas repiten siempre las mismas fórmulas. El recuento de respuestas repetidas se hizo después de ver los resultados. En tus documentos las tasas serán otras, y para saberlas hay que correr la prueba con tus frases."
   resources:
     - label: "Resultados de la prueba en los 70 pares confirmados y en los 210 (JSON)"
       url: "/research/qotsa-evolution/relational-benchmark-results.json"
@@ -26,7 +26,7 @@ readerGuide:
 
 *The crew sealed the hatch before the pressure dropped. The pressure dropped before the crew sealed the hatch.* Las dos frases tienen las mismas palabras. En la primera, la escotilla ya estaba cerrada cuando bajó la presión; en la segunda, todavía no.
 
-Un modelo de *embeddings* convierte cada texto en una lista de números, y un buscador devuelve el que queda más cerca de la consulta, aquí el de mayor coseno. BGE-M3, uno de los cuatro que se probaron, recibió cuatro consultas sobre la escotilla. Las dos primeras piden la primera frase y las otras dos, la segunda:
+Un modelo de *embeddings* convierte cada texto en una lista de números, un vector, y un buscador devuelve el que queda más cerca de la consulta. Aquí la cercanía es el coseno entre los dos vectores: cuanto más alto, más cerca. BGE-M3, uno de los cuatro que se probaron, recibió cuatro consultas sobre la escotilla. Las dos primeras piden la primera frase y las otras dos, la segunda:
 
 | Consulta | Cercanía a la primera frase | Cercanía a la segunda | ¿Acierta? |
 | --- | :---: | :---: | :---: |
@@ -35,11 +35,11 @@ Un modelo de *embeddings* convierte cada texto en una lista de números, y un bu
 | *First the pressure fell, and afterward the crew shut the hatch* | 0,861 | **0,910** | Sí |
 | *The crew shut the hatch only after the pressure fell* | 0,883 | **0,907** | Sí |
 
-Siempre devuelve la segunda. Cuando la consulta pasa a decir lo contrario, los números casi no se mueven, así que el modelo contesta lo mismo a las cuatro y acierta dos. Con este par, los otros tres modelos de *embeddings* hacen igual. ¿Es mala suerte con una frase, o lo hacen a menudo?
+Siempre devuelve la segunda. Cuando la consulta pasa a decir lo contrario, los números casi no se mueven, así que el modelo contesta lo mismo a las cuatro y acierta dos. Con este par, los otros tres modelos de *embeddings* hacen lo mismo. ¿Es mala suerte con una frase, o lo hacen a menudo?
 
 ## 210 pares en los que contar palabras no ayuda
 
-La pregunta viene de un estudio mío sobre [25 años de letras de Queens of the Stone Age](/es/post/2026-11-03-qotsa-from-loop-to-arc/). Allí se pusieron en orden inverso las líneas de tres pasajes, y para los tres modelos que los leyeron seguían siendo casi el mismo pasaje. En doce tríos de frases, los dos modelos de OpenAI fallaron los dos en que los participantes intercambian papeles. Estos resultados sugieren que los embeddings pueden perder las relaciones entre pasajes: quién actúa sobre quién, en qué orden y bajo qué condición. Una canción no puede confirmarlo, porque de un pasaje a otro cambian a la vez las palabras, el tamaño y el tema. Hacía falta un texto en el que lo único distinto fuera la relación.
+La pregunta viene de un estudio mío sobre [25 años de letras de Queens of the Stone Age](/es/post/2026-11-03-qotsa-from-loop-to-arc/). Allí se pusieron en orden inverso las líneas de tres pasajes, y para los tres modelos que los leyeron seguían siendo casi el mismo pasaje. También hubo doce tríos de frases (una, otra que dice lo mismo y otra que dice algo distinto), y los dos modelos de OpenAI fallaron los dos en que los participantes intercambian papeles. Estos resultados sugieren que los embeddings pueden perder las relaciones entre pasajes: quién actúa sobre quién, en qué orden y bajo qué condición. Una canción no puede confirmarlo, porque de un pasaje a otro cambian a la vez las palabras, el tamaño y el tema. Hacía falta un texto en el que lo único distinto fuera la relación.
 
 La prueba son 210 pares como el de la escotilla, sintéticos y en inglés. En 70 se invierte el orden (qué pasó antes, qué causó qué), en 70 los papeles (quién le entrega la llave a quién) y en 70 la condición (*if*, *only if*). Las dos frases de un par tienen exactamente las mismas palabras, y cada una se busca con dos consultas: una nombra las cosas en el orden de esa frase y la otra, en el orden de la contraria. Son 840 comparaciones, y los atajos no sirven. Quien cuente palabras empata siempre, y quien se guíe por lo que se nombra primero acierta la mitad. Los dos sacan 0,500, lo mismo que una moneda.
 
@@ -47,7 +47,7 @@ La prueba son 210 pares como el de la escotilla, sintéticos y en inglés. En 70
 
 Las frases las escribió un modelo de lenguaje, y otro de una familia distinta revisó si cada consulta dice lo mismo que su frase y no lo mismo que la contraria. Dio por buenas las cuatro comparaciones en 70 de los 210 pares: 51 de papeles, 14 de orden y 5 de condición. De los 35 sobre causas y efectos no aceptó ninguno. El auditor también se equivoca. *Tessa offered shelter to Devon during the blackout* quedó fuera junto con su inversa porque, con la consulta en pasiva, le dio lo mismo quién amparaba a quién.
 
-**Ninguna persona ha validado los pares todavía**, ni los 70 ni los demás. La revisión que falta, a cargo de dos personas, cubre los 140 que el auditor no confirmó. Mientras tanto, los resultados principales van dos veces: en los 70 confirmados, que el protocolo pone primero, y en los 210.
+**Ninguna persona ha validado los pares todavía**, ni los 70 ni los demás. La revisión que falta, a cargo de dos personas, cubre los 140 que el auditor no confirmó. Mientras tanto, los resultados principales van dos veces: en los 70 confirmados, que el diseño de la prueba pone primero, y en los 210.
 
 ## Cuando cambia el orden, los cuatro repiten a menudo la respuesta
 
@@ -65,19 +65,19 @@ El orden es donde más pasa, en E5 small a la par de la condición. Esta tabla c
 | E5 large | 9 (39–84 %) | 48 (57–78 %) |
 | Una moneda, en promedio | 1,75 | 8,75 |
 
-Catorce pares que ninguna persona ha revisado muestran que esto ocurre, y no alcanzan para decir cuánto. El patrón es el mismo en los 70, y también en los 56 que el auditor dejó fuera, tomados por separado. Hay además una reserva que ningún intervalo cuenta: los 35 pares con *before* preguntan siempre de las mismas dos maneras, *First…, and afterward…* y *… only after…*, y con otras podría salir otra cosa. Y este recuento no estaba en el protocolo. Salió de los puntajes ya publicados, después de ver los resultados.
+Catorce pares escritos por un modelo y sin revisar por ninguna persona muestran que esto ocurre, y no alcanzan para decir cuánto. El patrón es el mismo en los 70, y también en los 56 que el auditor dejó fuera, tomados por separado. Los pares de orden preguntan siempre con las mismas fórmulas (los de *before*, con *First…, and afterward…* y *… only after…*), y con otras el recuento podría cambiar. Además, no estaba en el diseño: se hizo con los puntajes ya publicados, después de ver los resultados.
 
 ## Cuando cambian los papeles, BGE-M3 sigue a quien se nombra primero
 
 *Nadia handed the backup key to Omar. Omar handed the backup key to Nadia.* Al final, la llave está en manos distintas. Con la consulta *Omar received the spare key from Nadia*, que dice lo mismo que la primera frase, BGE-M3 devuelve la segunda, la que también empieza por Omar. En 37 de los 70 pares de papeles hace eso con las cuatro consultas, cuando una moneda lo haría en unos 4, y solo en 5 repite la respuesta. El mismo modelo falla de dos maneras, según lo que cambie en la frase.
 
-El orden de las palabras engaña a tres de los cuatro. Cuando la consulta cuenta las cosas en el orden contrario al de la frase correcta, MiniLM, BGE-M3 y E5 large pierden exactitud: **entre 25 y 49 puntos en los 70 pares que confirmó el auditor, y entre 16 y 29 en los 210.** Los dos rangos difieren por la mezcla. Donde más engaña el orden de las palabras es en los papeles, que son 51 de los 70 y solo un tercio de los 210. E5 small apenas pierde, porque casi nunca sigue las palabras. Lo suyo es repetir la respuesta.
+El orden de las palabras engaña a tres de los cuatro. Cuando la consulta cuenta las cosas en el orden contrario al de la frase correcta, MiniLM, BGE-M3 y E5 large pierden exactitud: **entre 25 y 49 puntos en los 70 pares que confirmó el auditor, y entre 16 y 29 en los 210.** Los dos rangos difieren por la mezcla. Donde más engaña el orden de las palabras es en los papeles, que son 51 de los 70 y solo un tercio de los 210. En los otros dos tipos, además, la consulta que va en el orden contrario usa otra fórmula, y parte de la caída puede venir de ahí. E5 small casi no cambia, porque casi nunca sigue ese orden. Lo suyo es repetir la respuesta.
 
-Repetir la respuesta y seguir las palabras dan exactamente dos aciertos de cuatro, y en el promedio son indistinguibles. En los 70 pares confirmados, los cuatro modelos sacan entre 0,571 y 0,732; en los 210, entre 0,538 y 0,671. Un 0,6 no dice si el modelo duda, repite la respuesta o copia el orden de la consulta. Para saberlo hay que mirar juntas las cuatro respuestas de cada par.
+Repetir la respuesta y seguir el orden de las palabras dan exactamente dos aciertos de cuatro, y en el promedio son indistinguibles. En los 70 pares confirmados, los cuatro modelos sacan entre 0,571 y 0,732; en los 210, entre 0,538 y 0,671. Un 0,6 no dice si el modelo duda, repite la respuesta o copia el orden de la consulta. Para saberlo hay que mirar juntas las cuatro respuestas de cada par.
 
 {{< figure class="wide" link="/img/qotsa-evolution/es/relational-benchmark.svg" src="/img/qotsa-evolution/es/relational-benchmark.svg" alt="Los paneles izquierdos muestran la exactitud total, en los pares de papeles y en los de orden, para tres referencias, cuatro modelos de embeddings y dos rerankers; el panel derecho compara la exactitud cuando el orden de las palabras ayuda y cuando estorba" caption="Punto lleno: los 70 pares que confirmó el auditor, con un intervalo del 95 % por par. Aro tenue: los 210. A la derecha, los mismos 70 con el orden de las palabras a favor (lleno) y en contra (vacío)." >}}
 
-Con la condición parece importar cómo se diga. Si la frase es *If the server overheats, the scheduler pauses new jobs* y la consulta empieza por *Whenever*, los cuatro sacan entre 0,607 y 0,900. Con *only if* bajan a entre 0,393 y 0,579. De los 70 pares de condición el auditor confirmó 5, así que esto queda en pista.
+Con la condición parece importar cómo se diga. En los 35 pares con *if*, como *If the server overheats, the scheduler pauses new jobs*, las consultas usan *whenever* y los cuatro sacan entre 0,607 y 0,900. En los 35 con *only if* bajan a entre 0,393 y 0,579, pero ahí también cambia la manera de preguntar. De los 70 el auditor confirmó 5, así que por ahora es solo una pista.
 
 ## Leer juntas la consulta y la frase ayudó a un reranker y no al otro
 
@@ -87,11 +87,11 @@ Leerlas juntas no garantiza nada. MS MARCO MiniLM, un reranker ligero y muy usad
 
 ## Ni otra lectura del vector ni otra instrucción lo cambiaron
 
-Quizá la relación sí está en el vector y la distancia no sabe leerla. Ya vistos los resultados, se entrenaron tres clasificadores pequeños sobre los mismos vectores. El mejor le sumó 0,024 a la exactitud, y en el orden ninguno pasó de 0,564. Con 168 pares para entrenar no se puede descartar que otro, con muchos más datos, la encuentre.
+Quizá la relación sí está en el vector y la distancia no sabe leerla. Ya vistos los resultados, se entrenaron tres clasificadores pequeños para elegir la frase correcta a partir de los mismos vectores. El mejor le sumó 0,024 a la exactitud, y en el orden ninguno pasó de 0,564. Con 168 pares para entrenar no se puede descartar que otro, con muchos más datos, la encuentre.
 
-La instrucción tampoco lo explica. E5 large, el mejor de los cuatro, recibió una escrita para esta prueba, la de buscar el pasaje que expresa exactamente la misma relación, y con ella saca 0,732 en los 70 pares. Con dos instrucciones de sus autores, o sin ninguna, saca entre 0,704 y 0,736.
+La instrucción tampoco lo explica. E5 large, el mejor de los cuatro, lee antes de cada consulta una frase que le dice qué buscar. Con la que se escribió para esta prueba, la de buscar el pasaje que expresa exactamente la misma relación, saca 0,732 en los 70 pares. Con dos instrucciones de sus autores, o sin ninguna, saca entre 0,704 y 0,736.
 
-¿Y un vector más largo? No se probó con los pares. En el estudio de las letras, 256 dimensiones de los modelos de OpenAI llevaron a la misma conclusión que 3.072, pero con medidas que no preguntan quién le hace qué a quién.
+¿Y un vector más largo? No se probó con los pares. En el estudio de las letras, los modelos de OpenAI [llevaron a la misma conclusión con 256 números por pasaje que con 3.072](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md#dimensiones-y-discos), pero con medidas que no preguntan quién le hace qué a quién.
 
 ## Pruébalo con tu modelo y con tus frases
 
@@ -109,7 +109,7 @@ python run_benchmark.py --models BAAI/bge-m3 BAAI/bge-reranker-v2-m3
 
 En la tabla que imprime, mira cuatro columnas antes que el promedio. `same answer` es la proporción de pares en que el modelo repite la respuesta, `order helps` y `order hurts` muestran si se guía por el orden de las palabras, y `all right`, en cuántos pares lo acierta todo.
 
-Después cambia las frases de la prueba por las tuyas. Este archivo está completo:
+Después cambia las frases de la prueba por las tuyas, en un archivo como este, `mis-pares.json`:
 
 ```json
 [
@@ -127,26 +127,28 @@ Después cambia las frases de la prueba por las tuyas. Este archivo está comple
 ]
 ```
 
+`surface_order` dice si la consulta nombra las cosas en el orden de la frase correcta (`congruent`) o en el de la otra (`incongruent`).
+
 ```bash
 python run_benchmark.py --models ./mi-modelo --items mis-pares.json --out mis-resultados.json
 ```
 
-En ese par aparecen las tres conductas: E5 small da la misma respuesta a las cuatro consultas, MS MARCO sigue el orden de las palabras y el reranker de BGE acierta todo. Un par enseña el problema y no sirve para elegir modelo. Con los 14 de arriba, la tasa de BGE-M3 podía estar entre el 21 % y el 67 %; con 70, entre el 40 % y el 63 %.
+En ese par aparecen las tres conductas, igual que con la escotilla: E5 small da la misma respuesta a las cuatro consultas, MS MARCO sigue el orden de las palabras y el reranker de BGE acierta todo. Un par enseña el problema y no sirve para elegir modelo. Con los 14 de arriba, la tasa de BGE-M3 podía estar entre el 21 % y el 67 %; con 70, entre el 40 % y el 63 %.
 
-Escribe siempre las cuatro consultas, dos por frase y en los dos órdenes, porque con menos no se ve de cuál de las dos maneras falla el modelo. Pueden estar en español. Y que las revise alguien que conozca los documentos, porque una paráfrasis floja le baja la nota al modelo sin que tenga la culpa. `validate_items.py` hace una primera revisión automática, solo en inglés, con el mismo auditor que se equivocó con Tessa y Devon.
+Escribe siempre las cuatro consultas, dos por frase y en los dos órdenes, porque con menos no se ve de cuál de las dos maneras falla el modelo. Pueden estar en español. Y que las revise alguien que conozca los documentos, porque una paráfrasis floja le baja la nota al modelo sin que tenga la culpa. `validate_items.py` hace una primera revisión automática, solo en inglés, con el mismo auditor que se equivocó con Tessa y Devon. El [README](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark) explica cómo usarlo y qué opciones necesitan algunos modelos.
 
 Con el modelo ya elegido, la misma prueba puede vigilarlo en integración continua:
 
 ```bash
-python run_benchmark.py --models bge_reranker_v2_m3 --min-acc 0.85
+python run_benchmark.py --models ./mi-modelo --items mis-pares.json --min-acc 0.85
 ```
 
-Esa orden falla si el reranker de BGE baja de 0,85 en los pares confirmados. El 0,85 es un ejemplo: nadie fijó de antemano cuánto es suficiente, y el tuyo depende de lo que te cueste un error.
+Esa orden falla si tu modelo baja de 0,85 en tus pares. El 0,85 es un ejemplo: nadie fijó de antemano cuánto es suficiente, y el tuyo depende de lo que te cueste un error.
 
-## Esta prueba elige una pieza; las otras cuatro revisan el sistema
+## Esta prueba elige una pieza; «Cuatro pruebas» revisa el sistema
 
-[Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/) recorre el sistema completo: si llegaron los pasajes que la respuesta necesita, si las citas corresponden a algo que el modelo recibió, si la evidencia sostiene lo que se afirma. La tercera usa pares como estos, y aquí está desarrollada. Esta prueba se queda con la pieza que ordena los pasajes, y sirve para elegirla o para decidir si hace falta un reranker. Un modelo puede pasarla entera y el sistema seguir fallando, porque el pasaje nunca llegó.
+[Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/) recorre el sistema completo: si llegaron los pasajes que la respuesta necesita, si las citas corresponden a algo que el modelo recibió, si la evidencia sostiene lo que se afirma. La tercera usa pares como estos, y aquí está desarrollada. Esta solo mira la pieza que ordena los pasajes, y sirve para elegirla o para decidir si hace falta un reranker. Un modelo puede pasarla entera y el sistema seguir fallando, porque el pasaje nunca llegó.
 
-Queda la escotilla. A quien busque si se cerró antes o después de que bajara la presión, los cuatro modelos de *embeddings* le ponen delante la misma frase, pregunte una cosa o la contraria. El reranker de BGE las distingue. Para saber cuál de los dos se parece al que tienes en producción bastan cuatro consultas por par. Lo caro es escribirlas: piden tiempo de alguien que conozca los documentos, y al final puede tocarte cambiar de modelo o pagar un paso más en cada búsqueda.
+A quien busque si la escotilla se cerró antes o después de que bajara la presión, los cuatro modelos de *embeddings* le ponen delante la misma frase, pregunte una cosa o la contraria. El reranker de BGE las distingue. Para saber cuál de los dos se parece al que tienes en producción bastan cuatro consultas por par. Lo caro es escribirlas: piden tiempo de alguien que conozca los documentos, y al final puede tocarte cambiar de modelo o pagar un paso más en cada búsqueda.
 
 *Las tablas por clase de par, los intervalos, los clasificadores, las versiones de los modelos y lo que el historial de git no puede probar están en [los métodos del estudio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md#prueba-de-frases).*

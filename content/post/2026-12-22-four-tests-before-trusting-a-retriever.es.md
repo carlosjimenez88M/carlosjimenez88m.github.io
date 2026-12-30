@@ -37,7 +37,7 @@ Dos intercambios son muy pocos. Una prueba posterior tiene 210 pares sintéticos
 | --- | :---: | :---: |
 | Cuatro modelos locales de embeddings | 0,571 a 0,732 | 0,538 a 0,671 |
 | Lo que pierden tres de ellos cuando la consulta cuenta las cosas en el orden contrario al de la respuesta correcta, como en este ejemplo | 25 a 49 puntos | 16 a 29 puntos |
-| El cuarto, E5 small, en ese mismo caso | Nada (se queda en 0,582) | 1 punto (se queda en 0,538) |
+| El cuarto, E5 small, en ese mismo caso | Gana 2 puntos (0,582 en total) | Pierde 1 punto (0,538 en total) |
 | El reranker `BAAI/bge-reranker-v2-m3` | 0,932 | 0,826 |
 | El reranker `cross-encoder/ms-marco-MiniLM-L-6-v2` | 0,561 | 0,556 |
 
@@ -45,7 +45,7 @@ En los 14 pares confirmados sobre el orden, los cuatro modelos de embeddings que
 
 Toma una muestra de tus pasajes y escribe dos versiones de cada uno: una paráfrasis fiel y otra casi idéntica que intercambie a los participantes, niegue la afirmación o convierta un hecho en una posibilidad. Cambia el orden en algunas de las paráfrasis, para que el orden de las palabras no delate la respuesta. El retriever debería poner la paráfrasis por encima. Si no lo hace, extrae actor, acción, destinatario y condición como campos antes de indexar. Si prefieres agregar un reranker, pásalo antes por los mismos pares.
 
-¿Bastaría con un vector más grande? Los pares que se midieron con los modelos de OpenAI no lo dicen, porque usaron solo 1.024 dimensiones, y el benchmark tampoco varió el tamaño. En el estudio sobre QOTSA sí [comparé tamaños](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md#dimensiones-y-discos), y 256 dimensiones se comportaron como 3.072, pero en otras medidas: cuánto repite cada bloque a los anteriores, si los bloques distantes quedan más lejos entre sí que los vecinos y si eso identifica las canciones que tienen un arco. Tus propios pares de frases pueden contestarlo antes de que pagues por más dimensiones.
+¿Bastaría con un vector más grande? Los pares que se midieron con los modelos de OpenAI no lo dicen, porque usaron solo 1.024 dimensiones, y la prueba tampoco varió el tamaño. Tus propios pares de frases pueden contestarlo antes de que pagues por más dimensiones.
 
 ## 4. Califica por separado la evidencia y la afirmación
 

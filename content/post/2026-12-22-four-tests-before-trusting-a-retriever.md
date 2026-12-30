@@ -37,7 +37,7 @@ Two swaps are very few. A later test has 210 synthetic pairs, in English, that f
 | --- | :---: | :---: |
 | Four local embedding models | 0.571 to 0.732 | 0.538 to 0.671 |
 | What three of them lose when the query tells things in the opposite order from the right answer, as this one does | 25 to 49 points | 16 to 29 points |
-| The fourth, E5 small, in that same case | None (it stays at 0.582) | 1 point (it stays at 0.538) |
+| The fourth, E5 small, in that same case | Gains 2 points (0.582 overall) | Loses 1 point (0.538 overall) |
 | The reranker `BAAI/bge-reranker-v2-m3` | 0.932 | 0.826 |
 | The reranker `cross-encoder/ms-marco-MiniLM-L-6-v2` | 0.561 | 0.556 |
 
@@ -45,7 +45,7 @@ On the 14 confirmed pairs about order, all four embedding models fell below chan
 
 Take a sample of your passages and write two versions of each: a faithful paraphrase, and a near copy that swaps the participants, negates the claim, or turns a fact into a possibility. Change the order in some of the paraphrases, so that word order doesn't give the answer away. The retriever should rank the paraphrase higher. If it doesn't, extract actor, action, addressee, and condition as fields before you index. If you'd rather add a reranker, put it through the same pairs first.
 
-Would a larger vector be enough? The pairs scored with OpenAI's models can't say, because they ran at 1,024 dimensions only, and the benchmark didn't vary the size either. I did [compare sizes](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/methods.md#dimensions-and-albums) in the QOTSA study, and 256 dimensions behaved like 3,072, but on other measures: how much each block repeats earlier ones, whether distant blocks sit farther apart than adjacent ones, and whether that identifies the songs with an arc. Your own pairs can answer the question before you pay for more dimensions.
+Would a larger vector be enough? The pairs scored with OpenAI's models can't say, because they ran at 1,024 dimensions only, and the test didn't vary the size either. Your own pairs can answer the question before you pay for more dimensions.
 
 ## 4. Grade the evidence and the claim separately
 
