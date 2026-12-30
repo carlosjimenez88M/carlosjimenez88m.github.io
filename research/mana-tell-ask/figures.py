@@ -125,7 +125,7 @@ def profile_panel(f, box, key, name, unit, ticks, big):
 def tell_ask_profile(lang, phone):
     es = lang == "es"
     f = Figure("tell-ask-profile", lang, phone,
-               "El pasado baja en las tres épocas; la petición no sube en la última" if es else "The past falls in all three periods; the request doesn't rise in the last",
+               "El pasado baja en las tres épocas; la petición no sube en la última" if es else "The past falls in all three periods; requests don't rise in the last",
                "Parte de los verbos de cada quinto de la letra que está en pasado, y parte que ordena, ruega o anuncia. Cada verso cuenta una sola vez. El corte después de 2006 se eligió con los datos ya vistos." if es else
                "Share of the verbs in each fifth of the lyric that are in the past, and share that order, plead or announce. Each line counts once. The cut after 2006 was chosen with the data already in view.",
                "Tres gráficos de Maná. Los verbos en pasado bajan del principio al final en las 35 canciones de 1990 a 1995, en las 36 de 1997 a 2006 y en las 23 de 2011 y 2015. Las órdenes, ruegos y futuros suben en los dos primeros grupos y acaban casi donde empezaron en el tercero." if es else
