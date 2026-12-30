@@ -30,7 +30,7 @@ En mi [post anterior sobre MLflow para sistemas de IA generativa](/es/post/mlflo
 
 {{< figure src="/img/mlflow-2026/prompt-release-loop.svg" alt="Ciclo de release de un prompt en seis pasos: observar un fallo, revisar el caso, registrar un candidato, evaluar, publicar y monitorear. El monitoreo devuelve fallos nuevos para revisar." caption="Figura 1. Una propuesta de flujo de release. La evaluación y la revisión humana conectan un cambio en el prompt con una decisión operativa." >}}
 
-*Corte de la investigación: 9 de septiembre de 2026. El release más reciente que lista el proyecto MLflow en esa fecha es el [3.16.0, publicado el 3 de septiembre](https://mlflow.org/releases/3.16.0/), y los ejemplos apuntan a él.*
+*Corte de la investigación: 9 de septiembre de 2026. El último release que listaba el proyecto MLflow era el [3.16.0, del 3 de septiembre](https://mlflow.org/releases/3.16.0/), y los ejemplos apuntan a él.*
 
 ## Para explicar un cambio hace falta el release completo
 
@@ -48,15 +48,13 @@ Supongamos que el segundo prompt funciona mejor. ¿La instrucción causó la mej
 | Evaluación | Snapshot del dataset, scorers, modelo juez y revisión de la rúbrica |
 | Operación | Timeouts, límites de reintentos, enrutamiento y destino del rollback |
 
-Es una propuesta de ingeniería, y MLflow no captura todos esos campos por su cuenta. El [registro de prompts](https://mlflow.org/docs/latest/genai/prompt-registry/) cubre una parte: admite plantillas de texto y de chat, versiones inmutables, alias y metadatos para la configuración del modelo. Lo que falte hay que guardarlo en el manifiesto de release o en los artefactos del run.
-
-Git sigue siendo el sitio del código y, si encaja con tu forma de trabajar, también del cambio revisable del prompt. El registro le agrega una identidad a la que pueden apuntar las evaluaciones y las trazas, y no tiene por qué reemplazar la revisión de código.
+Es una propuesta de ingeniería, y MLflow no captura todos esos campos por su cuenta. El [registro de prompts](https://mlflow.org/docs/latest/genai/prompt-registry/) cubre una parte: admite plantillas de texto y de chat, versiones inmutables, alias y metadatos para la configuración del modelo. Lo demás va en el manifiesto de release o en los artefactos del run. Git sigue siendo el sitio del código y, si encaja con tu forma de trabajar, también el de la revisión del prompt; el registro agrega una identidad a la que pueden apuntar las evaluaciones y las trazas.
 
 Con todo eso puedes reconstruir las condiciones de un run, que es lo que aquí llamo **reproducibilidad**. Los tokens de la siguiente solicitud pueden ser otros, porque la generación es estocástica, y los modelos alojados y las herramientas externas pueden cambiar aunque la versión del prompt esté fija.
 
 ## El registro guarda el esquema y la aplicación lo hace cumplir
 
-La tarea del ejemplo es pequeña a propósito: responder a partir de un documento, citar su identificador o abstenerse. La recuperación queda fuera para poder cambiar el prompt sin cambiar también la calidad de la búsqueda.
+La tarea del ejemplo es pequeña a propósito: responder a partir de un documento, citar su identificador o abstenerse. La recuperación queda fuera para cambiar el prompt sin cambiar también la calidad de la búsqueda.
 
 Crea un entorno de Python aislado con el release fijado de MLflow y el cliente del proveedor. Si el experimento es compartido, fija también las dependencias resueltas.
 
@@ -124,11 +122,11 @@ baseline_uri = f"prompts:/{baseline.name}/{baseline.version}"
 candidate_uri = f"prompts:/{candidate.name}/{candidate.version}"
 ```
 
-Cada vez que se registra el mismo nombre se crea una versión más, también al volver a ejecutar el script. Por eso el código usa las versiones que le devuelve el registro, sin suponer que estaba vacío.
+Registrar el mismo nombre crea cada vez una versión más, también al volver a ejecutar el script. Por eso el código usa las versiones que le devuelve el registro, sin suponer que estaba vacío.
 
 Los dos prompts llevan un `response_format`, que deja constancia del esquema y [no lo impone durante la inferencia](https://mlflow.org/docs/latest/genai/prompt-registry/structured-output/). Tu aplicación tiene que pedirle al proveedor la salida estructurada que necesite y validar lo que recibe. En este ejemplo lo valida Pydantic, después de generar.
 
-El candidato pide además que el documento y la pregunta se traten como datos, y esa frase tampoco crea una frontera de seguridad. En producción, los permisos de las herramientas, el acceso a los documentos y el manejo de las salidas se controlan por separado. Las pruebas de inyección de prompts sí pertenecen al conjunto de evaluación, pero pasarlas no autoriza a una herramienta a hacer más.
+El candidato pide además que el documento y la pregunta se traten como datos, y esa frase tampoco crea una frontera de seguridad: en producción, los permisos de las herramientas, el acceso a los documentos y el manejo de las salidas se controlan aparte. Las pruebas de inyección de prompts sí pertenecen al conjunto de evaluación, pero pasarlas no autoriza a una herramienta a hacer más.
 
 ## La traza tiene que saber qué prompt respondió
 
@@ -155,7 +153,7 @@ def make_predict_fn(prompt_uri):
     return predict_fn
 ```
 
-El prompt se carga dentro de la función trazada, y gracias a eso MLflow [asocia la versión del prompt con esa traza](https://mlflow.org/docs/latest/genai/prompt-registry/use-prompts-in-apps/); si hay un run activo, también con el run. Yo evitaría mover esa carga a un paso de inicialización que nadie observa solo para acortar el ejemplo.
+El prompt se carga dentro de la función trazada, y gracias a eso MLflow [asocia su versión con esa traza](https://mlflow.org/docs/latest/genai/prompt-registry/use-prompts-in-apps/), y con el run si hay uno activo. Yo evitaría mover esa carga a un paso de inicialización que nadie observa solo para acortar el ejemplo.
 
 Cuando algo falla, el párrafo final no puede decirnos si el sistema recuperó la evidencia equivocada o ignoró la correcta. Empieza por el documento entregado, el prompt ya renderizado, la respuesta del modelo y el error de validación. Un sistema RAG completo necesita spans separados para la recuperación y el reranking, y un agente, los argumentos y los resultados reales de sus herramientas. Cuando un agente empieza un trabajo en una solicitud y lo continúa en otra, puedes registrar el enlace entre esos spans, y MLflow 3.16.0 lo muestra en el explorador de trazas. Lo que nunca se registró no va a aparecer ahí.
 
@@ -165,7 +163,7 @@ Una traza guarda también documentos internos, preguntas de usuarios y salidas d
 
 ## Nota perfecta, con una de tres respuestas mal
 
-Las primeras comprobaciones deberían contestar preguntas que podamos especificar con precisión. ¿Se abstuvo cuando faltaba evidencia? ¿Citó el documento permitido? ¿Dejó vacía la respuesta al abstenerse, y solo entonces?
+Las primeras comprobaciones deberían contestar preguntas que podamos especificar con precisión. Estas son las tres del principio, con los casos y la comparación:
 
 ```python
 from mlflow.genai.scorers import scorer
@@ -220,7 +218,7 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
-La salida de abajo viene del script sin cambios, ejecutado contra un **proveedor simulado**: un stub HTTP local que contesta la solicitud de Chat Completions con estas respuestas, escritas a mano.
+El script corrió sin cambios contra un **proveedor simulado**, un stub HTTP local que contesta la solicitud de Chat Completions con estas respuestas, escritas a mano:
 
 | Caso | Respuesta escrita para el prompt baseline | Respuesta escrita para el prompt candidato |
 | --- | --- | --- |
@@ -249,9 +247,9 @@ Para el primer caso y el tercero serviría una comprobación específica del tim
 
 **Qué se comprobó.** El flujo principal se ejecutó con MLflow 3.16.0, OpenAI Python 3.10.0 y Pydantic 2.13.5: el registro y el formateo de los prompts, la creación de trazas, la evaluación, la resolución de alias y las rutas de fallo de la validación. No se midieron la calidad de un modelo real, las decisiones del juez ni los resultados del optimizador.
 
-Con un proveedor real, `python prompt_workflow.py` hace solicitudes en vivo que pueden tener costo. MLflow llama a la función una vez más por variante para validarla con el primer caso, así que tres casos significan cuatro solicitudes. Al leer el resultado, revisa también las filas con error, porque un promedio alto entre las respuestas que sí recibieron puntuación puede ocultar solicitudes que fallaron antes. Y tres casos enseñan cómo se conectan las piezas, pero son demasiado pocos para justificar un release.
+Con un proveedor real, `python prompt_workflow.py` hace solicitudes en vivo que pueden tener costo. MLflow llama a la función una vez más por variante para validarla con el primer caso, así que tres casos significan cuatro solicitudes. Revisa también las filas con error, porque un promedio alto entre las respuestas que sí recibieron puntuación puede ocultar solicitudes que fallaron antes. Tres casos enseñan cómo se conectan las piezas, y son demasiado pocos para justificar un release.
 
-Un scorer recibe entradas con nombre, como `outputs` y `expectations`, y [puede devolver un booleano o un feedback más rico](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/). Si encuentras ejemplos con `mlflow.evaluate()` y las métricas de `mlflow.metrics.genai`, son del flujo de evaluación antiguo, que todavía tiene usos fuera de GenAI. Sus argumentos no se combinan con los de `mlflow.genai.evaluate()`, y hay una [guía para migrar](https://mlflow.org/docs/latest/genai/eval-monitor/legacy-llm-evaluation/).
+Un scorer recibe entradas con nombre, como `outputs` y `expectations`, y [puede devolver un booleano o un feedback más rico](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/). Los ejemplos con `mlflow.evaluate()` y las métricas de `mlflow.metrics.genai` son del flujo de evaluación antiguo, que todavía tiene usos fuera de GenAI. Sus argumentos no se combinan con los de `mlflow.genai.evaluate()`, y hay una [guía para migrar](https://mlflow.org/docs/latest/genai/eval-monitor/legacy-llm-evaluation/).
 
 ### El juez también es un modelo que predice
 
@@ -284,7 +282,7 @@ La rúbrica va en `instructions`, con variables de plantilla. Un juez que necesi
 
 Este juez sí debería fijarse en los 90 segundos, pero hay que comprobarlo, porque lo que devuelve es otra predicción. Compara sus veredictos con etiquetas humanas, y mantén fijos su rúbrica y su modelo cuando compares prompts. Examina los falsos aprobados con el mismo cuidado que los falsos rechazos: un evaluador que aprueba respuestas sin respaldo puede premiar justo el comportamiento que queríamos eliminar.
 
-En un agente que usa herramientas, separaría completar la tarea de completarla de forma legítima. Una buena respuesta obtenida con una llamada prohibida sigue siendo un fallo. Los permisos se hacen cumplir en el código de la aplicación, y las acciones registradas se evalúan por separado.
+En un agente que usa herramientas, separaría completar la tarea de completarla de forma legítima. Una buena respuesta obtenida con una llamada prohibida sigue siendo un fallo, así que las acciones registradas se evalúan por separado.
 
 ## El promedio sube dos puntos y ocho casos empeoran
 
@@ -309,7 +307,7 @@ Si repites ejecuciones estocásticas, conserva el caso como unidad al estimar la
 
 ## El optimizador hereda los puntos ciegos del objetivo
 
-Cuando el objetivo ya es creíble, editar a mano es solo una de las formas de buscar un prompt mejor. [`mlflow.genai.optimize_prompts()`](https://mlflow.org/docs/latest/genai/prompt-registry/optimize-prompts/), disponible desde MLflow 3.5.0, recibe una función de predicción, URI de prompts registrados, datos de entrenamiento, scorers y un optimizador, con integraciones para GEPA y metaprompting. `load_prompt()` tiene que seguir dentro de la función de predicción, para que el proceso pueda sustituir la plantilla por cada candidata.
+Con un objetivo creíble, editar a mano es solo una forma de buscar un prompt mejor. [`mlflow.genai.optimize_prompts()`](https://mlflow.org/docs/latest/genai/prompt-registry/optimize-prompts/), disponible desde MLflow 3.5.0, recibe una función de predicción, URI de prompts registrados, datos de entrenamiento, scorers y un optimizador, con integraciones para GEPA y metaprompting. `load_prompt()` tiene que seguir dentro de la función de predicción, para que el proceso pueda sustituir la plantilla por cada candidata.
 
 GEPA toma feedback en lenguaje natural sobre las trayectorias de ejecución, propone cambios, los evalúa y conserva los candidatos útiles en lugar de limitarse a editar el último prompt. Las ganancias que reporta [el paper](https://arxiv.org/abs/2507.19457v2) (Agrawal et al., revisado en febrero de 2026) son evidencia a favor del método en sus tareas y con sus presupuestos. No son un porcentaje que podamos asignarle a nuestro asistente.
 
@@ -334,11 +332,11 @@ optimized = mlflow.genai.optimize_prompts(
 
 El `100` es un presupuesto de búsqueda ilustrativo, no un tope en dólares ni un valor recomendado. La generación, el juicio y la reflexión consumen inferencia, así que también impondría un límite de gasto externo y revisaría el uso real del proveedor.
 
-No optimizaría solo el scorer de citas. Ya vimos que «90 segundos» lo pasa, y una búsqueda guiada por él podría aprender a devolver el identificador esperado sin respaldar la respuesta.
+No optimizaría solo el scorer de citas. «90 segundos» ya lo pasa, y una búsqueda guiada por él podría aprender a devolver el identificador esperado sin respaldar la respuesta.
 
-Antes de promover el prompt que resulte, evalúalo en casos que no se hayan tocado, vuelve a comprobar las restricciones estrictas y lee tanto el diff del texto como las respuestas, hayan cambiado o no. Un prompt más largo puede mejorar una medida y aumentar a la vez la latencia, los tokens o la fragilidad con otro modelo.
+Antes de promover el prompt que resulte, evalúalo en casos sin tocar, vuelve a comprobar las restricciones estrictas y lee el diff del texto y las respuestas, hayan cambiado o no. Un prompt más largo puede mejorar una medida y aumentar la latencia, los tokens o la fragilidad con otro modelo.
 
-MLflow documenta también un flujo **experimental** para [reescribir prompts al cambiar de modelo](https://mlflow.org/docs/latest/genai/prompt-registry/rewrite-prompts/), con las salidas de la aplicación como objetivos de entrenamiento. Puede ayudar a explorar un modelo más barato, pero los errores del modelo viejo pueden volverse los objetivos del nuevo. Mantén en la comparación ejemplos revisados de forma independiente.
+MLflow documenta también un flujo **experimental** para [reescribir prompts al cambiar de modelo](https://mlflow.org/docs/latest/genai/prompt-registry/rewrite-prompts/), con las salidas de la aplicación como objetivos de entrenamiento. Puede ayudar a explorar un modelo más barato, pero los errores del modelo viejo pueden volverse los objetivos del nuevo, así que mantén en la comparación ejemplos revisados de forma independiente.
 
 ## Mover el alias no es aprobar el cambio
 
@@ -356,18 +354,16 @@ Para un release controlado prefiero resolver el alias aprobado, escribir su vers
 
 En un experimento A/B, las solicitudes o los usuarios se asignan a cohortes en el router de la aplicación, porque un alias no aleatoriza el tráfico. En un rollback, restaura la configuración del release anterior y verifica qué versión usan de verdad los workers. Mover un puntero no deshace el efecto de una llamada a una herramienta ni revierte un cambio simultáneo en la base de datos.
 
-Yo condicionaría la promoción a:
+Que una versión esté registrada no dice si alguien comprobó estas cuatro cosas. Yo haría que la política de release del equipo las exigiera para promoverla:
 
 1. Ninguna violación de las restricciones críticas definidas de forma explícita.
 2. Una calidad aceptable en cada segmento requerido, con la incertidumbre entendida.
 3. Latencia y costo total por solicitud dentro del presupuesto de la aplicación.
 4. Un diff del prompt ya revisado y una configuración de rollback conocida.
 
-Que una versión exista en el registro no dice si alguien comprobó esas cuatro cosas. Eso le toca a la política de release del equipo.
-
 ## Un fallo confirmado se queda como caso de prueba
 
-La flecha que cierra el ciclo es la que devuelve los fallos de producción al conjunto de evaluación. MLflow la acortó en la [versión 3.14.0](https://mlflow.org/releases/3.14.0/), con colas de revisión para el feedback humano, una interfaz renovada para los datasets, una integración con pytest y un LLM Playground conectado al registro y al gateway. Un fallo puede convertirse en un ejemplo revisado, y luego en un caso de regresión, sin que nadie copie su contexto de un sistema a otro. Las comprobaciones deterministas y rápidas van cerca de la [CI habitual](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/), y las comparaciones caras, basadas en modelos, con la frecuencia que el release necesite.
+La flecha que cierra el ciclo devuelve los fallos de producción al conjunto de evaluación. MLflow la acortó en la [versión 3.14.0](https://mlflow.org/releases/3.14.0/), con colas de revisión para el feedback humano, una interfaz renovada para los datasets, una integración con pytest y un LLM Playground conectado al registro y al gateway. Un fallo puede convertirse en un ejemplo revisado, y luego en un caso de regresión, sin que nadie copie su contexto de un sistema a otro. Las comprobaciones deterministas y rápidas van cerca de la [CI habitual](https://mlflow.org/docs/latest/genai/eval-monitor/regression-testing/), y las comparaciones caras, basadas en modelos, con la frecuencia que el release necesite.
 
 Los scorers de este post no vigilan producción por sí solos. Según la documentación, la evaluación automática se limita a los jueces LLM, y los scorers de código funcionan offline, en `mlflow.genai.evaluate()`. La validación en tiempo de ejecución se queda en tu aplicación o en un proceso por lotes aparte.
 
@@ -391,62 +387,54 @@ Un prompt mejor todavía tiene que sobrevivir a un timeout, a una credencial ven
 
 El [AI Gateway](https://mlflow.org/docs/latest/genai/governance/ai-gateway/) da una interfaz compartida hacia los proveedores, con enrutamiento y fallback, sin que cada aplicación tenga que implementar su propio router. Pero si un fallback manda la solicitud a otro modelo, cambian las condiciones de generación, y el prompt también hay que evaluarlo ahí.
 
-El [MCP Registry](https://mlflow.org/docs/latest/genai/mcp-registry/), que llegó con la [3.15.0](https://mlflow.org/releases/3.15.0/), describe versiones de servidores y permite apuntar a una versión o a un alias, de modo que las dependencias de herramientas se pueden revisar junto a los prompts. Registrar un servidor remoto no congela su implementación en vivo ni aprueba todas las acciones que expone. Anota qué versión está desplegada y aplica aparte su política de acceso.
+El [MCP Registry](https://mlflow.org/docs/latest/genai/mcp-registry/), que llegó con la [3.15.0](https://mlflow.org/releases/3.15.0/), describe versiones de servidores y permite apuntar a una versión o a un alias, de modo que las dependencias de herramientas se pueden revisar junto a los prompts. Registrar un servidor remoto no congela su implementación en vivo ni aprueba todas las acciones que expone, así que anota qué versión está desplegada y aplica aparte su política de acceso.
 
-Trataría los [guardrails](https://mlflow.org/docs/latest/genai/governance/ai-gateway/guardrails/) de entrada y salida como otra dependencia versionada, con su comportamiento de rechazo incluido en las pruebas. La autorización se aplica donde se ejecuta la herramienta, porque un filtro de texto no puede decidir si un usuario en particular tiene derecho a leer un documento en particular.
+Trataría los [guardrails](https://mlflow.org/docs/latest/genai/governance/ai-gateway/guardrails/) de entrada y salida como otra dependencia versionada, con su comportamiento de rechazo incluido en las pruebas. La autorización se aplica donde se ejecuta la herramienta, porque un filtro de texto no puede decidir si este usuario tiene derecho a leer este documento.
 
-El [presupuesto del gateway](https://mlflow.org/docs/latest/genai/governance/ai-gateway/budget-alerts-limits/) no es un tope exacto de la factura. Una política de alerta avisa mientras las solicitudes continúan. Una de rechazo bloquea las siguientes una vez superado el umbral, y la que lo cruza puede terminar. El tracker local lleva una cuenta por proceso, así que el número de réplicas importa; para compartirla entre workers está la estrategia de Redis.
+El [presupuesto del gateway](https://mlflow.org/docs/latest/genai/governance/ai-gateway/budget-alerts-limits/) no es un tope exacto de la factura. Una política de alerta avisa mientras las solicitudes continúan; una de rechazo bloquea las siguientes una vez superado el umbral, y la que lo cruza puede terminar. El tracker local cuenta por proceso, así que el número de réplicas importa, y la estrategia de Redis comparte la cuenta entre workers.
 
 ## En Google Cloud, el rastro puede perderse en el camino
 
-El ejemplo local tiene una base de datos SQLite y un solo desarrollador. Un servicio compartido necesita almacenamiento durable, clientes identificables y un modelo operativo explícito. La [guía de GCP de MLflow](https://mlflow.org/docs/latest/self-hosting/deploy-to-cloud/gcp/) separa el servidor, en Cloud Run, de un backend PostgreSQL en Cloud SQL y un almacén de artefactos en Cloud Storage:
+El ejemplo local tiene una base de datos SQLite y un solo desarrollador. Un servicio compartido necesita almacenamiento durable, clientes identificables y un plan de quién lo opera y cómo. La [guía de GCP de MLflow](https://mlflow.org/docs/latest/self-hosting/deploy-to-cloud/gcp/) pone el servidor en Cloud Run y deja fuera de él lo que tenga que sobrevivir cuando se reemplace un contenedor: un backend PostgreSQL en Cloud SQL y los artefactos en Cloud Storage, como en la figura:
 
 {{< figure src="/img/mlflow-2026/gcp-architecture.svg" alt="Arquitectura de referencia en GCP: un agente llama a Gemini para la inferencia y envía telemetría por SDK u OTLP a MLflow. La CI registra evaluaciones en MLflow. El servidor de MLflow usa Cloud SQL para los metadatos y un bucket privado de Cloud Storage para los artefactos configurados y el almacenamiento de spans." caption="Figura 3. Arquitectura de referencia, no un entorno desplegado. Se muestran llamadas directas al modelo; enrutar la inferencia por AI Gateway es una alternativa con sus propios requisitos de disponibilidad y acceso." >}}
 
-En este diseño, que no se aprovisionó para el post, el agente y el servidor de MLflow corren en contenedores separados, y lo que tenga que sobrevivir cuando se reemplace uno de ellos vive en Cloud SQL y Cloud Storage. La CI evalúa al candidato y produce una decisión de release y un manifiesto.
-
-Que exista un bucket no significa que todas las trazas vayan a parar ahí. Los metadatos y los contenidos grandes de artefactos o spans cumplen papeles distintos en el almacenamiento, y hay que configurar y verificar la ruta de persistencia. PostgreSQL es razonable para un backend compartido, sin ser un requisito de todo experimento con MLflow. La [integración con ADK](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/google-adk/) sí exige un almacén SQL para recibir spans por OTLP, y no admite almacenamiento en archivos.
+Que exista un bucket no significa que todas las trazas lleguen ahí: la ruta de los artefactos y de los spans grandes hay que configurarla y verificarla. PostgreSQL es razonable para un backend compartido, sin ser un requisito de todo experimento con MLflow. La [integración con ADK](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/google-adk/) sí necesita un almacén SQL para recibir spans por OTLP; los archivos no le sirven.
 
 ### Los spans del agente pueden perderse con el servidor despierto
 
-La guía empieza con una instancia de Cloud Run, al menos 2 GiB de memoria y una CPU. Es un punto de partida, no una garantía de throughput; mide tu propio volumen de trazas y tu carga de evaluación.
+El agente tiene su propio contenedor y su propio búfer, y el servidor de tracking no envía los spans que se quedaron ahí. Prueba que la telemetría salga antes de que termine un job corto y decide qué significaría perder un lote.
 
-El trabajo en segundo plano depende de dos ajustes distintos. La [facturación por instancia](https://docs.cloud.google.com/run/docs/configuring/billing-settings) puede dar CPU fuera del manejo de solicitudes, y las instancias mínimas mantienen alguna en pie. Combinarlas permite la actividad en segundo plano, pero una instancia todavía puede reemplazarse, así que el trabajo programado, los reintentos y la telemetría en búfer necesitan un manejo del ciclo de vida. Si tus tareas no lo piden, no hace falta una configuración siempre encendida.
+En el servidor, el trabajo en segundo plano depende de dos ajustes: la [facturación por instancia](https://docs.cloud.google.com/run/docs/configuring/billing-settings), que puede dar CPU fuera de las solicitudes, y las instancias mínimas, que mantienen alguna en pie. Aun con los dos, una instancia puede reemplazarse, y el trabajo programado, los reintentos y la telemetría en búfer tienen que contar con eso. Si tus tareas no lo piden, no hace falta una configuración siempre encendida.
 
-El agente corre en otro contenedor, con su propio búfer, y el servidor de tracking no envía los spans que se quedaron ahí. Prueba que la telemetría se exporte antes de que terminen los jobs cortos, y decide qué significaría perder un lote.
-
-Al escalar, cada instancia nueva abre conexiones. Limita los pools y cuenta las instancias al dimensionar [las conexiones a Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/connect-run), para que la base de datos no acabe limitando la concurrencia por accidente. Elegiría GKE cuando el equipo necesite control a nivel de Kubernetes sobre la red, la ubicación de las cargas o la operación, y esté dispuesto a hacerse cargo de esa complejidad. MLflow ofrece un [despliegue con Helm](https://mlflow.org/docs/latest/self-hosting/kubernetes-helm/), pero Kubernetes no trae resueltos el aislamiento entre inquilinos ni la autorización.
+La guía empieza con una instancia, al menos 2 GiB de memoria y una CPU. Eso no garantiza el throughput; mide tu propio volumen de trazas y tu carga de evaluación. Cada instancia nueva abre [conexiones a Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/connect-run), así que limita los pools y cuenta las instancias antes de que la base de datos acabe limitando la concurrencia. Elegiría GKE cuando el equipo necesite control a nivel de Kubernetes sobre la red, la ubicación de las cargas o la operación, y acepte hacerse cargo de esa complejidad. MLflow ofrece un [despliegue con Helm](https://mlflow.org/docs/latest/self-hosting/kubernetes-helm/), pero Kubernetes no trae resueltos el aislamiento entre inquilinos ni la autorización.
 
 ### Llegar al servidor y cambiar un prompt son permisos distintos
 
-Aquí hay dos permisos. El primero es si este cliente puede invocar el servicio de Cloud Run. Entre servicios, [Google documenta](https://docs.cloud.google.com/run/docs/authenticating/service-to-service) un token de ID cuya audiencia identifica al servicio receptor, junto con el permiso de invocación. Un token de acceso OAuth para otra API no sirve en su lugar.
+Para llamar al servicio de Cloud Run, otro servicio necesita el permiso de invocación y [un token de ID cuya audiencia identifique al receptor](https://docs.cloud.google.com/run/docs/authenticating/service-to-service). Un token de acceso OAuth para otra API no sirve. Si la aplicación usa su propio encabezado `Authorization`, Cloud Run admite `X-Serverless-Authorization` para su capa. El cliente tiene que admitir esos encabezados y renovar el token, porque uno estático no va a funcionar para siempre. La red se comprueba aparte: un ingress interno puede dejar fuera una laptop o un runner externo de CI aunque su identidad sea válida.
 
-El segundo es qué puede hacer ese cliente dentro de MLflow. Si la aplicación usa su propio encabezado `Authorization`, Cloud Run admite `X-Serverless-Authorization` para su capa. El cliente tiene que admitir esos encabezados y renovar el token; uno estático, exportado una vez, no va a funcionar para siempre.
-
-Usaría identidades de servicio separadas para el agente, el servidor y la CI. La CI recibe los permisos que necesita su paso de promoción, y el servicio de inferencia normalmente no necesita permiso para cambiar alias. Limita los secretos a los que hagan falta y el almacenamiento al bucket previsto. La red se comprueba aparte: un ingress interno puede dejar fuera la laptop de un desarrollador o un runner externo de CI aunque su identidad sea válida.
+Lo que un cliente puede hacer dentro de MLflow se decide aparte. Usaría identidades separadas para el agente, el servidor y la CI, cada una limitada a los secretos y al bucket que necesite. La CI recibe los permisos que necesita su paso de promoción, y el servicio de inferencia normalmente no necesita permiso para cambiar alias.
 
 ### Al cambiar de proveedor hay que medir otra vez el baseline
 
-En el ejemplo de soporte, el adaptador del nuevo proveedor debería seguir validando con `Answer` y devolviendo el mismo diccionario. Así los scorers y los casos revisados conservan su sentido. El comportamiento puede ser otro, y por eso hay que ejecutar un baseline nuevo.
+En el ejemplo de soporte, el adaptador del nuevo proveedor debería seguir validando con `Answer` y devolviendo el mismo diccionario, para que los scorers y los casos revisados conserven su sentido. El comportamiento puede ser otro, así que ejecuta un baseline nuevo: el modelo, el proyecto, la región, las credenciales y el endpoint son parte de la configuración del experimento.
 
-Para Gemini, `mlflow.gemini.autolog()` [traza el Google Gen AI SDK](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/gemini/). Captura las interacciones admitidas con el modelo; instrumentar la recuperación y las operaciones de negocio te toca a ti. La [documentación del SDK](https://googleapis.github.io/python-genai/) configura el cliente de una forma para Google Cloud y de otra para la Gemini Developer API. Contrástala con la versión que fijes, sin mezclar parámetros de ejemplos escritos para releases distintos. El modelo, el proyecto, la región, las credenciales y el endpoint son parte de la configuración del experimento.
+Para Gemini, `mlflow.gemini.autolog()` [traza las llamadas admitidas del Google Gen AI SDK](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/gemini/); instrumentar la recuperación y las operaciones de negocio te toca a ti. La [documentación del SDK](https://googleapis.github.io/python-genai/) configura el cliente de una forma para Google Cloud y de otra para la Gemini Developer API, así que contrástala con la versión que fijes y no mezcles parámetros de ejemplos de otros releases.
 
-ADK envía sus spans por OpenTelemetry a `/v1/traces`, con un encabezado `x-mlflow-experiment-id`. El exportador y la autenticación se configuran en el runtime real del agente, porque definir una variable con el endpoint no instrumenta el código. Si el runtime ya tiene un proveedor de trazas, no agregues otro a ciegas.
-
-[OpenTelemetry](https://mlflow.org/docs/latest/genai/tracing/) permite además separar destinos. Mi propuesta es dejar la latencia de infraestructura y la investigación de errores en el flujo de SRE, y en MLflow el contexto de prompts, evaluación y revisión. Un Collector puede enviar a los dos, con sus exportadores, permisos y muestreo configurados de forma explícita.
+ADK envía sus spans por OpenTelemetry a `/v1/traces`, con un encabezado `x-mlflow-experiment-id`. El exportador y la autenticación se configuran en el runtime del agente, porque definir una variable con el endpoint no instrumenta el código, y si ya hay un proveedor de trazas, no agregues otro a ciegas. [OpenTelemetry](https://mlflow.org/docs/latest/genai/tracing/) permite además separar destinos. Yo dejaría la latencia de infraestructura y la investigación de errores en el flujo de SRE, y en MLflow el contexto de prompts, evaluación y revisión. Un Collector puede enviar a los dos, con sus exportadores, permisos y muestreo configurados de forma explícita.
 
 ### Una prueba que falla bloquea el merge solo si el repositorio lo exige
 
-Un job de CI puede quedar en rojo y el merge salir igual, si ninguna regla del repositorio pide ese job. Hay otro hueco más adelante: promover un alias no es atómico con desplegar un contenedor nuevo. Fija versiones compatibles en el manifiesto y controla en qué orden empieza a usarlas el runtime.
+La CI puede quedar en rojo y el merge salir igual, si ninguna regla del repositorio pide ese job. Promover un alias tampoco es atómico con desplegar un contenedor: fija versiones compatibles en el manifiesto y controla en qué orden empieza a usarlas el runtime.
 
-Haría que el pipeline del candidato dejara un conjunto pequeño de salidas durables: el snapshot del dataset, los resultados por caso, los identificadores de prompt y modelo, el digest de la imagen y el manifiesto. Solo una compuerta aprobada da paso al despliegue. La imagen que evalúa necesita el entorno de Python fijado, el ejecutor de pruebas y una identidad que llegue a MLflow y al modelo; un contenedor de Python no obtiene la CLI de Google Cloud solo por correr en Cloud Build.
+Haría que el pipeline del candidato dejara salidas durables: la decisión de release, el snapshot del dataset, los resultados por caso, los identificadores de prompt y modelo, el digest de la imagen y el manifiesto. Solo una compuerta aprobada da paso al despliegue. La imagen que evalúa necesita el entorno de Python fijado, el ejecutor de pruebas y una identidad que llegue a MLflow y al modelo; correr en Cloud Build no le da la CLI de Google Cloud.
 
-Tampoco daría una sola cifra mensual para todo esto. Una parte se paga aunque ese día no llegue ninguna solicitud: la base de datos, las trazas guardadas y, con la facturación por instancia, [el contenedor mientras siga en pie](https://cloud.google.com/run/pricing), incluido el tiempo inactivo. El resto crece con el uso, en tokens para generar, juzgar y optimizar.
+No daría una sola cifra mensual para todo esto. Una parte se paga aunque ese día no llegue ninguna solicitud: la base de datos, las trazas guardadas y, con la facturación por instancia, [el contenedor mientras siga en pie](https://cloud.google.com/run/pricing). El resto crece con el uso, en tokens.
 
 ## Empieza con un prompt y un tipo de fallo
 
-Si fuera a agregar esto a una aplicación existente, empezaría con un solo prompt y una categoría de fallo. Registra el prompt, traza su uso, reúne casos revisados, compara un candidato con el baseline y deja escrito por qué se permite publicarlo. La optimización automática puede esperar a que el objetivo sea lo bastante bueno como para optimizarlo.
+Para agregar esto a una aplicación existente, empezaría con un solo prompt y una categoría de fallo. Registra el prompt, traza su uso, reúne casos revisados, compara un candidato con el baseline y deja escrito por qué se permite publicarlo. La optimización automática puede esperar a que el objetivo sea lo bastante bueno para optimizarlo.
 
-Lo que cuesta es tiempo de lectura, también cuando la puntuación es perfecta. En el ejemplo, la única respuesta que cambió fue la de los reintentos. Los 90 segundos estaban en las dos versiones, así que a quien lea solo lo que cambió se le van a escapar. Con tres casos se lee todo. Con cientos, lee los que cambiaron y una muestra de los que quedaron igual.
+Lo que cuesta es tiempo de lectura, también cuando la puntuación es perfecta. En el ejemplo, la única respuesta que cambió fue la de los reintentos. Los 90 segundos estaban en las dos versiones, y quien lea solo lo que cambió no los va a ver. Con tres casos se lee todo. Con cientos, lee los que cambiaron y una muestra de los que quedaron igual.
 
 A cambio, la próxima vez que cambie un prompt de tres párrafos deberíamos poder explicar qué mejoró, qué empeoró y cómo volver atrás.
