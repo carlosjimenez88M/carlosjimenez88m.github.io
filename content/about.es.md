@@ -33,7 +33,7 @@ Estudié Economía y Filosofía, y curso una maestría en inteligencia artificia
 En este blog mido qué captan de verdad los modelos de lenguaje, con canciones, álbumes y novelas como material de prueba. Y pongo a prueba los sistemas que los rodean: recuperación, memoria, evaluación y despliegue. Tres resultados:
 
 - **Una API puede responder sin errores y equivocarse.** En un proyecto propio de predicción de precios de vivienda, el error medio del mismo modelo pasó del 20,40% al 107,01% porque la API preparaba los datos de otra forma que el entrenamiento. [Cómo pasó y cómo detectarlo](/es/post/anatomia-pipeline-mlops-parte-3/).
-- **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron entre 16 y 29 puntos de exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta. [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
+- **El orden se pierde con facilidad.** En los 70 pares de frases que confirmó un auditor automático, tres de los cuatro encoders locales que probé perdieron entre 25 y 49 puntos de exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta. [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/).
 - **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/).
 
 Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/).

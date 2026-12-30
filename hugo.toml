@@ -38,6 +38,16 @@ enableRobotsTXT = true
 [pagination]
   pagerSize = 5
 
+# Tag and category pages stay online for readers, but out of the sitemap and
+# of search engines: they only list essays that are already in both.
+[[cascade]]
+  [cascade.target]
+    kind = "{taxonomy,term}"
+  [cascade.sitemap]
+    disable = true
+  [cascade.params]
+    robotsNoIndex = true
+
 [outputs]
   home = ["HTML", "RSS"]
 
