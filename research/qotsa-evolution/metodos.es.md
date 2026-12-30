@@ -65,7 +65,7 @@ Un margen mayor no exige mayor afinidad con B. En las naves, small/I/seis línea
 
 ## Doce controles originales de calibración
 
-[semantic-controls.json](semantic-controls.json) contiene doce tripletas originales, ajenas a QOTSA, fijadas antes de su primera ejecución. La preferencia construida es `cos(ancla, paráfrasis conservadora) > cos(ancla, modificación)`. Hay dos ejemplos de cada operación: alcance de negación, inversión de participantes, referencia temporal, posibilidad frente a aserción, promesa frente a cumplimiento y valoración de una condición.
+[semantic-controls.json](semantic-controls.json) contiene doce tripletas originales, ajenas a QOTSA, que según el propio archivo se fijaron antes de su primera ejecución. La preferencia construida es `cos(ancla, paráfrasis conservadora) > cos(ancla, modificación)`. Hay dos ejemplos de cada operación: alcance de negación, inversión de participantes, referencia temporal, posibilidad frente a aserción, promesa frente a cumplimiento y valoración de una condición.
 
 Una modificación puede fortalecer una afirmación sin contradecirla lógicamente. Estas frases no deben llamarse doce contradicciones ni doce pruebas de tramas completas. Los resultados guardados son 9/12 en small, 7/12 en large y 3/12 en TF–IDF. Los generadores eligieron las alternativas esperadas en sus decisiones, con explicaciones que también pueden contener imprecisiones. No son la misma tarea que un ranking vectorial ni demuestran qué información contiene un vector.
 
@@ -212,7 +212,7 @@ La rúbrica de subtemas pedía a cada lector, para cada subtema presente, un **m
 
 **Mecanismos.** Las proporciones se calculan sobre las etiquetas presentes de cada subtema y periodo, por lector. Los denominadores son pequeños: por ejemplo, Mini marca rastros 4 veces en 1998–2002. Para el amparo, la regresión de Mini no es estimable por separación (cero casos tempranos), por lo que se informa la permutación (p = 0,0012; Haiku, 0,0036). Para credibilidad, el salto posterior a 2000 se mantiene en Mini al ajustar por longitud y repetición: razón de odds 4,90 [1,35–17,78]. En Haiku lo explican la longitud y la repetición.
 
-**Qué no mide.** El desarrollo es un juicio sobre subtemas definidos de antemano. La refiguración de una imagen fuera de esos subtemas, como la colisión de *I Sat by the Ocean*, no se registra. Las transcripciones no marcan verso, estribillo o puente, de modo que una repetición estructural y una repetición argumentativa cuentan igual. La autoría vocal está documentada en 11 de las 90 pistas ([auditoría de créditos](results/credits-audit.json)).
+**Qué no mide.** El desarrollo es un juicio sobre seis subtemas que se escribieron después de explorar el catálogo. La refiguración de una imagen fuera de esos subtemas, como la colisión de *I Sat by the Ocean*, no se registra. Las transcripciones no marcan verso, estribillo o puente, de modo que una repetición estructural y una repetición argumentativa cuentan igual. La autoría vocal está documentada en 11 de las 90 pistas ([auditoría de créditos](results/credits-audit.json)).
 
 Las figuras ([forma](research-renewal/specialist_figures/form-by-album.svg), [arcos](research-renewal/specialist_figures/arcs-by-album.svg), [matriz](research-renewal/specialist_figures/arc-swimlane.svg), [mecanismos](research-renewal/specialist_figures/mechanism-shift.svg)) las genera `research-renewal/arc_development_figures.py`, con versiones de escritorio y de móvil. Los dos colores de lector se validaron con un comprobador de paleta (contraste, separación para daltonismo) y van siempre acompañados de forma de marcador y etiqueta.
 
@@ -237,12 +237,12 @@ Las comparaciones entre periodos usan la mediana tardía menos la temprana y per
 
 | Representación | Novedad | Recurrencia | Deriva | ρ novedad–repetición literal | Distancia entre discos frente a años |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| OpenAI small | +0,054 (p = 0,005) | −0,225 (p = 0,001) | +0,024 (p = 0,542) | −0,64 | +0,29 (p = 0,092) |
-| OpenAI large | +0,039 (p = 0,015) | −0,225 (p < 0,001) | +0,017 (p = 0,386) | −0,64 | +0,32 (p = 0,081) |
-| E5 large instruct | +0,060 (p < 0,001) | −0,250 (p = 0,014) | +0,095 (p = 0,074) | −0,60 | +0,34 (p = 0,068) |
-| E5 small | +0,069 (p = 0,003) | −0,082 (p = 0,093) | +0,113 (p = 0,144) | −0,63 | +0,32 (p = 0,069) |
-| MiniLM multilingüe | +0,063 (p < 0,001) | −0,167 (p = 0,003) | −0,050 (p = 0,782) | −0,59 | +0,26 (p = 0,117) |
-| TF–IDF (léxico) | +0,030 (p = 0,015) | −0,309 (p < 0,001) | +0,042 (p = 0,341) | −0,75 | −0,02 (p = 0,492) |
+| OpenAI small | +0,054 (p = 0,005) | −0,225 (p = 0,001) | +0,024 (p = 0,537) | −0,64 | +0,29 (p = 0,092) |
+| OpenAI large | +0,039 (p = 0,014) | −0,225 (p < 0,001) | +0,017 (p = 0,389) | −0,64 | +0,32 (p = 0,081) |
+| E5 large instruct | +0,060 (p < 0,001) | −0,250 (p = 0,015) | +0,095 (p = 0,068) | −0,60 | +0,34 (p = 0,068) |
+| E5 small | +0,069 (p = 0,003) | −0,082 (p = 0,094) | +0,113 (p = 0,143) | −0,63 | +0,32 (p = 0,069) |
+| MiniLM multilingüe | +0,063 (p = 0,001) | −0,167 (p = 0,004) | −0,050 (p = 0,779) | −0,59 | +0,26 (p = 0,117) |
+| TF–IDF (léxico) | +0,030 (p = 0,014) | −0,309 (p < 0,001) | +0,042 (p = 0,341) | −0,75 | −0,02 (p = 0,492) |
 
 La última columna da la correlación entre la distancia coseno de los centros de cada disco, en todas las dimensiones, y los años que separan a cada par de discos. Su p sale de las 40.320 permutaciones de las etiquetas de disco. Por canción, la novedad coincide mucho entre representaciones (ρ de 0,77 a 0,97); la deriva algo menos (0,58 a 0,91). En todos los periodos y representaciones, la deriva supera el 0,5 en la mayoría de las letras (prueba binomial, p < 0,0001 en cada representación). La deriva de las 14 letras en que ambos lectores ven arco no difiere en ninguna dirección consistente de la del resto.
 
@@ -254,19 +254,31 @@ La última columna da la correlación entre la distancia coseno de los centros d
 
 `research-renewal/cut_sensitivity.py` repite las pruebas de época y los ejes de las seis canciones con otros trece cortes: las estrofas que marcan las líneas en blanco, bloques de tres a diez líneas y bloques de seis que empiezan de una a cinco líneas más abajo. Cubre E5 large, E5 small, MiniLM y TF–IDF (BGE-M3 solo en los ejes); los dos modelos de OpenAI pedirían llamadas nuevas. El resultado, sin letras, está en [cut-sensitivity.json](cut-sensitivity.json).
 
-- La proporción de líneas repetidas no depende de ningún corte: la mediana baja del 35 % al 21 % (p = 0,0002).
+- La proporción de líneas repetidas no depende de ningún corte: la mediana baja del 35 % en los tres primeros discos al 21 % en los tres últimos (p = 0,0002).
 - La subida de la novedad y la caída de la recurrencia resisten la corrección en las ocho pruebas con bloques de tres y de cuatro líneas, y en siete con el corte publicado. Con cinco o siete líneas quedan dos; con ocho o diez, ninguna. Si el corte de seis líneas empieza más abajo quedan entre una y cuatro, así que el publicado es el más favorable de los seis.
 - Con las estrofas de la transcripción, en las 73 letras que las marcan, la dirección es la misma y la corrección queda en el umbral (q desde 0,0502).
-- La deriva alta de todas las épocas es un efecto del corte fijo. Con las estrofas de la transcripción, su mediana baja a un percentil de 0,35 a 0,52.
-- «Fortress», que en la transcripción no trae líneas en blanco, avanza en los cuatro modelos con los otros doce cortes, y resiste la corrección en BGE-M3 con bloques de tres y de seis líneas.
+- La deriva alta de todas las épocas depende del corte, y lo más probable es que venga de partir estrofas en dos. Con las estrofas de la transcripción, su mediana baja a un percentil de 0,35 a 0,52.
+- «Fortress», que en la transcripción no trae líneas en blanco, avanza en los cuatro modelos con los otros once cortes. Este archivo sortea 2.000 ordenaciones; con todas las posibles, o con dos millones al azar en los tres cortes que dan más de diez bloques, resiste la corrección en BGE-M3 con tres de los doce cortes: el publicado, el de tres líneas y el de seis que empieza una línea más abajo.
+
+### Cuánto aguanta cada resultado
+
+`research-renewal/robustness_checks.py` reúne las comprobaciones que siguieron a la revisión del 29 de diciembre de 2026. Todas son posteriores a los resultados. La salida, sin letras, está en [robustness-checks.json](robustness-checks.json).
+
+- **Líneas repetidas.** La mediana baja del 35 % en el primer disco al 17 % en el último. Los tres primeros están por encima de los cinco siguientes.
+- **Las 116 pruebas principales corregidas juntas.** La novedad y la recurrencia resisten en cuatro de seis representaciones cada una, y la deriva en ninguna. El recuento es el mismo sin las seis pruebas repetidas y con 2.000.000 de permutaciones en lugar de 20.000.
+- **El disco como unidad.** Tres discos contra tres dan 20 repartos, así que p no puede bajar de 0,05, y ninguna medida baja de 0,10. Repartiendo los periodos entre los ocho discos (560 maneras), las líneas repetidas dan p = 0,005, la novedad baja de 0,05 en dos representaciones y la recurrencia en tres, sin corregir. Con la tendencia por orden de publicación son p = 0,008, una y dos.
+- **La novedad sin las líneas repetidas.** Queda entre el 24 % y el 60 % de la subida si la repetición entra en la regresión, y entre el 1 % y el 30 % si se borran las líneas ya cantadas y se vuelven a calcular los vectores en las cuatro representaciones locales.
+- **«Fortress».** q = 0,0496 con todas las ordenaciones. Sin una estrofa, supera 0,05 en ocho casos de nueve.
+- **Prueba de frases.** Resultados en los 70 pares que confirmó el auditor, en los 140 restantes y en los 210; por qué cayó cada par, y el puntaje de E5 large con cuatro instrucciones.
+- **Referencia del coseno.** Dos estrofas distintas de una canción quedan en 0,504 y 0,514 en los modelos de OpenAI y en 0,924 en E5 large.
 
 ## Temas y subtemas en el tiempo
 
-Los ocho temas proceden de la primera lectura del catálogo, con una rúbrica fijada antes de leer (`annotation-rubric.json`); los seis subtemas, de la rúbrica exploratoria posterior. Lo calcula `research-renewal/topics_timeline.py` ([topics-timeline.json](research-renewal/topics-timeline.json)). Cada subtema se asigna al tema con el que más coincide: el mayor cociente P(tema | subtema) / P(tema) dentro de la misma canción y lector, con al menos cinco coincidencias. Así, retención y amparo quedan bajo deseo y apego (1,28 y 1,15), rastros bajo pérdida y separación (1,36), credibilidad bajo alienación social (1,17), el yo como precio bajo intercambio material (3,20) y remedio bajo evasión y alteración (1,77). La asignación describe coincidencias; no es una taxonomía validada.
+Los ocho temas proceden de la primera lectura del catálogo, con una rúbrica que, según su propio archivo, se fijó antes de leer (`annotation-rubric.json`); los seis subtemas, de la rúbrica exploratoria posterior. Lo calcula `research-renewal/topics_timeline.py` ([topics-timeline.json](research-renewal/topics-timeline.json)). Cada subtema se asigna al tema con el que más coincide: el mayor cociente P(tema | subtema) / P(tema) dentro de la misma canción y lector, con al menos cinco coincidencias. Así, retención y amparo quedan bajo deseo y apego (1,28 y 1,15), rastros bajo pérdida y separación (1,36), credibilidad bajo alienación social (1,17), el yo como precio bajo intercambio material (3,20) y remedio bajo evasión y alteración (1,77). La asignación describe coincidencias; no es una taxonomía validada.
 
 ## Comprobación con la rúbrica previa
 
-La primera rúbrica del catálogo, fijada antes de cualquier lectura, ya pedía etiquetas de arco. Cuento como movimiento la calificación, la réplica, la revaloración o la transición reportada. Mini pasa de 22 de 34 letras con movimiento en 1998–2002 a 27 de 29 en 2013–2023 (permutación dentro de tercios de longitud: p = 0,013). Haiku pasa de 9 de 34 a 7 de 29 (p = 0,63). El desenlace «cambio deseado o prometido» no cambia de forma clara en ninguno de los dos. El aumento de arcos replica, por tanto, en un lector y no en el otro.
+La primera rúbrica del catálogo, que según su archivo se fijó antes de cualquier lectura, ya pedía etiquetas de arco. Cuento como movimiento la calificación, la réplica, la revaloración o la transición reportada. Mini pasa de 22 de 34 letras con movimiento en 1998–2002 a 27 de 29 en 2013–2023 (permutación dentro de tercios de longitud: p = 0,013). Haiku pasa de 9 de 34 a 7 de 29 (p = 0,63). El desenlace «cambio deseado o prometido» no cambia de forma clara en ninguno de los dos. El aumento de arcos replica, por tanto, en un lector y no en el otro.
 
 ## Material retirado del artículo
 

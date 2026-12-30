@@ -5,11 +5,11 @@
 <rect x="0" y="0" width="1080" height="440" fill="#fbfaf6"/>
 <text x="30" y="38" font-size="24" font-weight="700" fill="#24343a">Una medida que cambia de signo: prueba sintética y seis canciones de QOTSA</text>
 <text x="30" y="61" font-size="13.5" fill="#52666e">Izquierda: canciones sintéticas de un polo a otro al derecho y al revés — la deriva es idéntica; la proyección sobre un eje fijo invierte el signo.</text>
-<text x="30" y="79" font-size="13.5" fill="#52666e">Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, fijado de antemano, en cuatro encoders locales (relleno si p &lt; 0,05).</text>
+<text x="30" y="79" font-size="13.5" fill="#52666e">Derecha: ρ del orden de estrofas sobre el eje de cada canción, escrito después de leerla (relleno: p &lt; 0,05, unilateral en giros y bilateral en controles).</text>
 <text x="30" y="114" font-size="13" font-weight="700" fill="#24343a">Prueba sintética (al derecho vs al revés)</text>
-<text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">Seis canciones de lectura cercana (ejes fijados de antemano)</text>
+<text x="455" y="114" font-size="13" font-weight="700" fill="#24343a">Seis canciones leídas de cerca, cada una con su eje</text>
 <line x1="269.0" y1="128" x2="269.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>
-<text x="172.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">-1,0</text>
+<text x="172.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">−1,0</text>
 <text x="269.0" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">0,0</text>
 <text x="366.0" y="346" font-size="9.5" fill="#52666e" text-anchor="end">1,0</text>
 <text x="30" y="146.0" font-size="10.8" fill="#24343a">Limpia: Deriva (der.)</text>
@@ -31,7 +31,7 @@
 <line x1="172" y1="211.0" x2="366" y2="211.0" stroke="#e7ecea" stroke-width="1"/>
 <line x1="269.0" y1="211.0" x2="172.0" y2="211.0" stroke="#5b5bd0" stroke-width="2.5" stroke-opacity="0.5"/>
 <circle cx="172.0" cy="211.0" r="4.5" fill="#5b5bd0"/>
-<text x="426" y="214.5" font-size="9.5" font-weight="600" fill="#5b5bd0" text-anchor="end">-1,000</text>
+<text x="426" y="214.5" font-size="9.5" font-weight="600" fill="#5b5bd0" text-anchor="end">−1,000</text>
 <text x="30" y="248.0" font-size="10.8" fill="#24343a">100 ruido: Deriva (der.)</text>
 <line x1="172" y1="244.0" x2="366" y2="244.0" stroke="#e7ecea" stroke-width="1"/>
 <line x1="269.0" y1="244.0" x2="356.2" y2="244.0" stroke="#c25e22" stroke-width="2.5" stroke-opacity="0.5"/>
@@ -51,29 +51,29 @@
 <line x1="172" y1="313.0" x2="366" y2="313.0" stroke="#e7ecea" stroke-width="1"/>
 <line x1="269.0" y1="313.0" x2="172.0" y2="313.0" stroke="#5b5bd0" stroke-width="2.5" stroke-opacity="0.5"/>
 <circle cx="172.0" cy="313.0" r="4.5" fill="#5b5bd0"/>
-<text x="426" y="316.5" font-size="9.5" font-weight="600" fill="#5b5bd0" text-anchor="end">-1,000</text>
+<text x="426" y="316.5" font-size="9.5" font-weight="600" fill="#5b5bd0" text-anchor="end">−1,000</text>
 <line x1="865.0" y1="128" x2="865.0" y2="330" stroke="#9fb0ab" stroke-width="1.2"/>
-<text x="680.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">-1,0</text>
-<text x="772.5" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">-0,5</text>
+<text x="680.0" y="346" font-size="9.5" fill="#52666e" text-anchor="start">−1,0</text>
+<text x="772.5" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">−0,5</text>
 <text x="865.0" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">0,0</text>
 <text x="957.5" y="346" font-size="9.5" fill="#52666e" text-anchor="middle">0,5</text>
 <text x="1050.0" y="346" font-size="9.5" fill="#52666e" text-anchor="end">1,0</text>
 <text x="455" y="152.0" font-size="11.5" font-weight="700" fill="#24343a">Fortress (2017)</text>
-<text x="670" y="151.5" font-size="9.5" fill="#52666e" text-anchor="end">arco</text>
+<text x="670" y="151.5" font-size="9.5" fill="#52666e" text-anchor="end">giro</text>
 <line x1="680" y1="148.0" x2="1050" y2="148.0" stroke="#e7ecea" stroke-width="1"/>
-<circle cx="979.1" cy="141.7" r="4.1" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
+<circle cx="979.1" cy="141.7" r="4.6" fill="#008f83"/>
 <circle cx="988.3" cy="145.9" r="4.6" fill="#35a79c"/>
 <circle cx="951.3" cy="150.1" r="4.1" fill="#fbfaf6" stroke="#c25e22" stroke-width="1.8"/>
 <circle cx="1019.2" cy="154.3" r="4.6" fill="#5b5bd0"/>
 <text x="455" y="181.0" font-size="11.5" font-weight="700" fill="#24343a">Un-Reborn Again (2017)</text>
-<text x="670" y="180.5" font-size="9.5" fill="#52666e" text-anchor="end">arco</text>
+<text x="670" y="180.5" font-size="9.5" fill="#52666e" text-anchor="end">giro</text>
 <line x1="680" y1="177.0" x2="1050" y2="177.0" stroke="#e7ecea" stroke-width="1"/>
 <circle cx="923.2" cy="170.7" r="4.1" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
 <circle cx="965.9" cy="174.9" r="4.6" fill="#35a79c"/>
 <circle cx="968.5" cy="179.1" r="4.6" fill="#c25e22"/>
 <circle cx="916.7" cy="183.3" r="4.1" fill="#fbfaf6" stroke="#5b5bd0" stroke-width="1.8"/>
 <text x="455" y="210.0" font-size="11.5" font-weight="700" fill="#24343a">I Sat by the Ocean (2013)</text>
-<text x="670" y="209.5" font-size="9.5" fill="#52666e" text-anchor="end">arco</text>
+<text x="670" y="209.5" font-size="9.5" fill="#52666e" text-anchor="end">giro</text>
 <line x1="680" y1="206.0" x2="1050" y2="206.0" stroke="#e7ecea" stroke-width="1"/>
 <circle cx="920.5" cy="199.7" r="4.1" fill="#fbfaf6" stroke="#008f83" stroke-width="1.8"/>
 <circle cx="791.0" cy="203.9" r="4.1" fill="#fbfaf6" stroke="#35a79c" stroke-width="1.8"/>
@@ -109,6 +109,6 @@
 <circle cx="740" cy="376" r="4.4" fill="#5b5bd0"/>
 <text x="749" y="380" font-size="11" fill="#52666e">BGE-M3</text>
 <text x="30" y="405" font-size="11.5" fill="#52666e">En las 87 canciones de QOTSA con ≥ 3 estrofas, invertir el orden cambia la deriva en 0,000 en los cuatro encoders.</text>
-<text x="30" y="422" font-size="11.5" fill="#52666e">Solo Fortress (CP03) sobrevive a BH-FDR (BGE-M3 ρ = +0,833, p = 0,0035, q = 0,042). Los controles de persistencia (CP04–CP06) dan 0/12 falsos positivos.</text>
+<text x="30" y="422" font-size="11.5" fill="#52666e">Solo «Fortress» resiste BH-FDR, y por poco: BGE-M3, ρ = +0,833, p = 0,0041, q = 0,0496. Ningún control da una falsa alarma, pero 4 de las 12 pruebas no podían darla.</text>
 </g>
 </svg>

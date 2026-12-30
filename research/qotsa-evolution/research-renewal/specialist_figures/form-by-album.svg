@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 512" role="img" aria-labelledby="title description">
-<title id="title">La letra se alarga y deja de repetirse</title>
-<desc id="description">Dos paneles por disco: palabras por letra y fracción de líneas repetidas. La mediana de palabras sube de 132 en 1998 a 243 en 2017 y 218 en 2023; la repetición baja de 0,36 a 0,17, con un repunte a 0,29 en Villains.</desc>
+<title id="title">La letra se alarga y se repite menos</title>
+<desc id="description">Dos paneles por disco: palabras por letra y fracción de líneas repetidas. La mediana de palabras sube de 132 en 1998 a 243 en 2017 y 218 en 2023; la repetición baja de 0,35 a 0,17, con un repunte a 0,29 en Villains.</desc>
 <g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="1080" height="512" fill="#fbfaf6"/>
-<text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">La letra se alarga y deja de repetirse</text>
+<text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">La letra se alarga y se repite menos</text>
 <text x="30.0" y="64.5" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">Cada punto es una letra; la barra marca la mediana del disco. Villains interrumpe la tendencia: vuelve a repetir líneas con letras más largas.</text>
 <text x="30.0" y="87.8" font-size="15" font-weight="700" fill="#24343a" text-anchor="start">Palabras por letra</text>
 <line x1="74.0" y1="405.8" x2="539.0" y2="405.8" stroke="#dfe5e2" stroke-width="1" stroke-linecap="butt"/>

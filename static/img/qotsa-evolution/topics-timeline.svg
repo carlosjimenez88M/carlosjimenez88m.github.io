@@ -5,13 +5,13 @@
 <rect x="0" y="0" width="1080" height="869" fill="#fbfaf6"/>
 <text x="30.0" y="40.0" font-size="26" font-weight="700" fill="#24343a" text-anchor="start">Topics stay; subtopics move</text>
 <text x="30.0" y="64.5" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">Each row is a time series: the share of each album’s lyrics that deal with the topic. The band runs from “both readers mark it” to “at least one</text>
-<text x="30.0" y="83.8" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">marks it”; the line is the mean of the two. Subtopics hang from the topic they co-occur with most.</text>
+<text x="30.0" y="83.8" font-size="14" font-weight="400" fill="#52666e" text-anchor="start">marks it”; the line is the mean of the two. Each subtopic hangs from the topic that rises most, in proportion, when that subtopic appears.</text>
 <rect x="30.0" y="93.1" width="22.0" height="12.0" rx="2" fill="#cfe6e2" stroke="none" fill-opacity="1"/>
 <line x1="30.0" y1="99.1" x2="52.0" y2="99.1" stroke="#006e65" stroke-width="2" stroke-linecap="butt"/>
-<text x="58.0" y="103.1" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">topic (rubric fixed before reading)</text>
-<rect x="275.1" y="93.1" width="22.0" height="12.0" rx="2" fill="#f2dccd" stroke="none" fill-opacity="1"/>
-<line x1="275.1" y1="99.1" x2="297.1" y2="99.1" stroke="#a24c18" stroke-width="2" stroke-linecap="butt"/>
-<text x="303.1" y="103.1" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">subtopic (exploratory rubric)</text>
+<text x="58.0" y="103.1" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">topic (first rubric)</text>
+<rect x="178.0" y="93.1" width="22.0" height="12.0" rx="2" fill="#f2dccd" stroke="none" fill-opacity="1"/>
+<line x1="178.0" y1="99.1" x2="200.0" y2="99.1" stroke="#a24c18" stroke-width="2" stroke-linecap="butt"/>
+<text x="206.0" y="103.1" font-size="11.5" font-weight="400" fill="#52666e" text-anchor="start">subtopic (exploratory rubric)</text>
 <rect x="235.9" y="145.1" width="166.1" height="648.0" rx="0" fill="#f3f1ea" stroke="none" fill-opacity="1"/>
 <rect x="418.5" y="145.1" width="143.9" height="648.0" rx="0" fill="#fbfaf6" stroke="none" fill-opacity="1"/>
 <rect x="631.7" y="145.1" width="340.5" height="648.0" rx="0" fill="#eef3f1" stroke="none" fill-opacity="1"/>
