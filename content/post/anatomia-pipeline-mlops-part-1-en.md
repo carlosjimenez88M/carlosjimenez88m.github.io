@@ -27,7 +27,7 @@ We know this because both steps wrote down what they did. The winner of the comp
 
 Most MLOps posts teach you to train a random forest in a notebook and then tell you "now put it in production." I'm assuming you already know how to train models. What I want to show you is the shape that work takes when someone else has to be able to repeat it, using the code of a real seven-step pipeline that goes from downloading the data to registering the model.
 
-It's based on chapter 2 of Aurélien Géron's *Hands-On Machine Learning*, a classic we should all read. The book concentrates on the model: imputing data, building features, comparing algorithms, evaluating them. I'm after the system around it. This part uses Google Cloud Storage (GCS) to hold the data, Weights & Biases (W&B) to follow the experiments, and MLflow to register the model; FastAPI, Docker, and GitHub Actions come in the next two. All the code is in [the repository](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end). I describe it as it was in February 2026 (commit `22f75b5`); several of the code blocks are from January, and I say so where the difference matters.
+It's based on chapter 2 of Aurélien Géron's *Hands-On Machine Learning*, a classic we should all read. The book concentrates on the model: imputing data, building features, comparing algorithms, evaluating them. I'm after the system around it. This part uses Google Cloud Storage (GCS) to hold the data, Weights & Biases (W&B) to follow the experiments, and MLflow to register the model; FastAPI, Docker, and GitHub Actions come in the next two. All the code is in [the repository](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end). I describe it as it was in February 2026 (commit `22f75b5`); several of the code blocks are from January, and I say so where the difference matters. The longest ones are simplified excerpts, with `# ...` where something is left out, and the text links to the full files.
 
 ## What's in each part
 
@@ -74,93 +74,35 @@ It does happen to be software with probabilistic components. For it to give the 
 <a name="structure"></a>
 ## Every step lives in its own folder
 
-This is the project tree. If you're only going to open a few files, start with the ones marked (critical), which are the ones that explain the architecture:
+This is the project tree, abridged ([the complete one](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end) is in the repository). If you're only going to open a few files, start with the ones marked (critical), which are the ones that explain the architecture:
 
 ```
 cap2-end_to_end/
-├── main.py                                # Hydra + MLflow orchestrator
-├── config.yaml                            # Single source of truth
-├── pyproject.toml                         # Dependencies with UV
-├── Makefile                               # CLI for common operations
-├── Dockerfile                             # Containerized pipeline
-├── docker-compose.yaml                    # API + Streamlit + MLflow
-├── pytest.ini                             # Test configuration
-├── .env.example                           # Secrets template
-│
+├── main.py                            # Hydra + MLflow orchestrator
+├── config.yaml                        # Single source of truth
 ├── src/
-│   ├── data/                              # Processing steps (01-04)
+│   ├── data/                          # Processing steps (01-04)
 │   │   ├── 01_download_data/
-│   │   │   ├── main.py                    # Download from URL → GCS
-│   │   │   ├── downloader.py              # Download logic
-│   │   │   ├── models.py                  # Pydantic schemas
-│   │   │   ├── MLproject                  # MLflow entry point
-│   │   │   └── conda.yaml                 # Isolated dependencies
-│   │   │
 │   │   ├── 02_preprocessing_and_imputation/
-│   │   │   ├── main.py
-│   │   │   ├── preprocessor.py
-│   │   │   ├── imputation_analyzer.py     # (critical) Strategy comparison
-│   │   │   └── utils.py
-│   │   │
+│   │   │   └── imputation_analyzer.py # (critical) Strategy comparison
 │   │   ├── 03_feature_engineering/
-│   │   │   ├── main.py
-│   │   │   ├── feature_engineer.py        # (critical) KMeans clustering
-│   │   │   └── utils.py                   # Optimize n_clusters
-│   │   │
-│   │   └── 04_segregation/
-│   │       ├── main.py
-│   │       ├── segregator.py              # Train/test split
-│   │       └── models.py
-│   │
-│   ├── model/                             # Modeling steps (05-07)
-│   │   ├── 05_model_selection/
-│   │   │   ├── main.py                    # Comparison of 5 algorithms
-│   │   │   ├── model_selector.py          # (critical) GridSearch per model
-│   │   │   └── utils.py
-│   │   │
-│   │   ├── 06_sweep/
-│   │   │   ├── main.py                    # (critical) W&B Bayesian optimization
-│   │   │   ├── sweep_config.yaml          # Search space
-│   │   │   └── best_params.yaml           # Output (generated)
-│   │   │
-│   │   └── 07_registration/
-│   │       ├── main.py                    # (critical) MLflow registration
-│   │       └── configs/
-│   │           └── model_config.yaml      # Metadata (generated)
-│   │
-│   └── utils/
-│       └── colored_logger.py              # Structured logging
-│
-├── api/                                   # FastAPI REST API
-│   ├── app/
-│   │   ├── main.py                        # FastAPI + lifespan
-│   │   ├── core/
-│   │   │   ├── config.py                  # Pydantic Settings
-│   │   │   ├── model_loader.py            # Load from MLflow/GCS/Local
-│   │   │   └── wandb_logger.py            # Log predictions
-│   │   ├── models/
-│   │   │   └── schemas.py                 # Request/Response schemas
-│   │   └── routers/
-│   │       └── predict.py                 # POST /api/v1/predict
-│   ├── Dockerfile                         # API image (port 8080)
-│   └── requirements.txt
-│
-├── streamlit_app/                         # Interactive frontend
-│   ├── app.py                             # Streamlit application (450+ lines)
-│   ├── Dockerfile                         # Streamlit image (port 8501)
-│   └── requirements.txt
-│
-├── tests/                                 # Test suite
-│   ├── conftest.py                        # Shared fixtures
-│   ├── fixtures/
-│   │   └── test_data_generator.py         # Synthetic data
-│   ├── test_all_modules_realistic.py      # (critical) Data steps with realistic cases
-│   ├── test_downloader_realistic.py       # Corrupted files, timeouts
-│   ├── test_integration_simple.py         # Entry point, config and expected files
-│   └── legacy/                            # First version of the suite
-│
-├── QUICKSTART_GUIDE.md
-└── TESTING_IMPROVEMENTS.md
+│   │   │   └── feature_engineer.py    # (critical) KMeans clustering
+│   │   └── 04_segregation/            # Train/test split
+│   └── model/                         # Modeling steps (05-07)
+│       ├── 05_model_selection/
+│       │   └── model_selector.py      # (critical) GridSearch per model
+│       ├── 06_sweep/
+│       │   ├── main.py                # (critical) W&B Bayesian optimization
+│       │   ├── sweep_config.yaml      # Search space
+│       │   └── best_params.yaml       # Output (generated)
+│       └── 07_registration/
+│           ├── main.py                # (critical) MLflow registration
+│           └── configs/
+│               └── model_config.yaml  # Metadata (generated)
+├── api/                               # FastAPI REST API (port 8080)
+├── streamlit_app/                     # Interactive frontend (port 8501)
+└── tests/                             # Test suite
+    └── test_all_modules_realistic.py  # (critical) Data steps with realistic cases
 ```
 
 ### What gets rerun when something changes
@@ -205,59 +147,14 @@ python src/data/03_feature_engineering/main.py
 # ...
 ```
 
-This already beats the notebook, because the order is written somewhere. It falls short the day you want to run a single step to debug it, change a parameter without editing code, or find out which parameters each thing ran with. Here Hydra handles the configuration, MLflow runs each step, and `main.py` ties them together:
+This already beats the notebook, because the order is written somewhere. It falls short the day you want to run a single step to debug it, change a parameter without editing code, or find out which parameters each thing ran with. Here Hydra handles the configuration, MLflow runs each step, and [`main.py`](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/main.py) ties them together:
 
 ```python
-"""
-MLOps Pipeline Orchestrator
-Executes steps sequentially using MLflow + Hydra
-"""
-import os
-import sys
-import mlflow
-import hydra
-from omegaconf import DictConfig
-from pathlib import Path
-import time
-
-def validate_environment_variables() -> None:
-    """Fail fast if critical secrets are missing."""
-    required_vars = {
-        "GCP_PROJECT_ID": "Google Cloud Project ID",
-        "GCS_BUCKET_NAME": "GCS Bucket name",
-        "WANDB_API_KEY": "Weights & Biases API Key",
-    }
-
-    missing = []
-    for var, description in required_vars.items():
-        value = os.getenv(var)
-        if not value or value in ["your-project-id", "your-key"]:
-            missing.append(f"  ERROR: {var}: {description}")
-
-    if missing:
-        print("\n" + "="*70)
-        print("ERROR: MISSING REQUIRED ENVIRONMENT VARIABLES")
-        print("="*70)
-        print("\n".join(missing))
-        print("\nCreate .env file with:")
-        print("  GCP_PROJECT_ID=your-project-id")
-        print("  GCS_BUCKET_NAME=your-bucket")
-        print("  WANDB_API_KEY=your-key")
-        sys.exit(1)
-
-def get_steps_to_execute(config: DictConfig) -> list[str]:
-    """Converts execute_steps from config to list."""
-    steps = config['main']['execute_steps']
-    if isinstance(steps, str):
-        return [s.strip() for s in steps.split(',')]
-    return list(steps)
+# ... validate_environment_variables() and get_steps_to_execute()
 
 def run_step(step_name: str, step_path: Path, entry_point: str, parameters: dict):
     """Executes a step as MLflow project."""
-    print(f"\n{'='*70}")
-    print(f"EXECUTING: {step_name}")
-    print(f"{'='*70}")
-
+    # ...
     mlflow.run(
         uri=str(step_path),
         entry_point=entry_point,
@@ -298,12 +195,9 @@ def go(config: DictConfig) -> None:
     except Exception as e:
         print(f"\nERROR: PIPELINE FAILED: {e}")
         raise
-
-if __name__ == "__main__":
-    go()
 ```
 
-`main.py` doesn't know how to download data or train models. It knows whom to call, in what order, and with which parameters, and all the parameters come from the same file:
+`main.py` doesn't know how to download data or train models. It knows whom to call, in what order, and with which parameters, and all the parameters come from [the same file](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/conf/config.yaml):
 
 ```yaml
 main:
@@ -356,7 +250,7 @@ registration:
 
 Follow the paths from top to bottom. Step 02 leaves `housing_processed.parquet` and 03 opens it; 03 leaves `housing_features.parquet` and 04 splits it. Every step reads what the one before it wrote. One line breaks that rule, `best_model_type`, and its comment describes January. Since February, `main.py` has passed Step 05's winner to Step 06, and that handwritten value is only the fallback.
 
-Before spending any CPU, `main.py` checks that the environment variables it needs exist. If one is missing, it says which, and what the `.env` file has to contain. Without the W&B key, it prints this:
+Before spending any CPU, `main.py` checks that the environment variables it needs exist. If one is missing, it says which, and what the `.env` file has to contain. Without the W&B key, the message is roughly this:
 
 ```
 ======================================================================
@@ -374,7 +268,7 @@ That saves some frustration for anyone who has just joined the project. The long
 
 ### Nobody checks the steps you skip
 
-To run only part of it, you change `config.yaml`, without touching the code or commenting out imports:
+To run only part of it, you change `config.yaml` (since February, the copy in `conf/`, which is the one Hydra reads), without touching the code or commenting out imports:
 
 ```yaml
 execute_steps: ["03_feature_engineering", "05_model_selection"]
@@ -390,157 +284,24 @@ In California Housing each row is a district, and about 1% of them are missing `
 You can't measure that on the incomplete rows, because nobody knows what value they had. The trick is to take the complete ones, split them into two groups, and hide the value in one of them:
 
 ```python
-train_set, val_set = train_test_split(housing_known, test_size=0.2)
+housing_numeric = self.df.select_dtypes(include=[np.number])
+housing_known = housing_numeric.dropna(subset=[self.target_column])
+
+train_set, val_set = train_test_split(housing_known, test_size=0.2, random_state=42)
 val_set_missing = val_set.copy()
 val_set_missing[self.target_column] = np.nan
 y_val_true = val_set[self.target_column].copy()
 ```
 
-Then each imputer tries to reconstruct what was hidden, and you compare it with the truth. It's the same hold-out validation you'd use for a model, applied to preprocessing. This class does it with all four methods and keeps the one that's off by the least:
+Then each imputer tries to reconstruct what was hidden, and you compare it with the truth. It's the same hold-out validation you'd use for a model, applied to preprocessing. [This class](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/src/data/02_preprocessing_and_imputation/imputation_analyzer.py#L266-L350) does it with all four methods and keeps the one that's off by the least. Here is how it tests the one that won, and how it chooses:
 
 ```python
-"""
-Imputation Analyzer - Automatically compares strategies
-Author: Carlos Daniel Jiménez
-"""
-from dataclasses import dataclass
-from typing import Dict, Tuple
-import numpy as np
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
+# ...
 from sklearn.experimental import enable_iterative_imputer  # noqa: F401 (scikit-learn < 1.10)
 from sklearn.impute import SimpleImputer, KNNImputer, IterativeImputer
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.preprocessing import StandardScaler
-import matplotlib.pyplot as plt
-
-@dataclass
-class ImputationResult:
-    """Result of an imputation strategy."""
-    method_name: str
-    rmse: float
-    imputed_values: np.ndarray
-    imputer: object
-
+# ...
 class ImputationAnalyzer:
-    """
-    Analyzes and compares imputation strategies.
-    Automatically selects the best based on RMSE.
-    """
-
-    def __init__(
-        self,
-        df: pd.DataFrame,
-        target_column: str = "total_bedrooms",
-        test_size: float = 0.2,
-        random_state: int = 42
-    ):
-        self.df = df
-        self.target_column = target_column
-        self.test_size = test_size
-        self.random_state = random_state
-        self.results: Dict[str, ImputationResult] = {}
-        self.best_method: str = None
-        self.best_imputer: object = None
-
-    def prepare_validation_set(self) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
-        """
-        Creates masked validation set to compare strategies.
-
-        Strategy:
-        1. Remove rows with missing target (can't validate against NaN)
-        2. Split into train/val
-        3. Mask target in val set (simulate missing values)
-        4. Save ground truth
-
-        Returns:
-            (train_set, val_set_missing, y_val_true)
-        """
-        housing_numeric = self.df.select_dtypes(include=[np.number])
-        housing_known = housing_numeric.dropna(subset=[self.target_column])
-
-        train_set, val_set = train_test_split(
-            housing_known,
-            test_size=self.test_size,
-            random_state=self.random_state
-        )
-
-        # Mask target in val
-        val_set_missing = val_set.copy()
-        val_set_missing[self.target_column] = np.nan
-
-        # Ground truth
-        y_val_true = val_set[self.target_column].copy()
-
-        return train_set, val_set_missing, y_val_true
-
-    def evaluate_simple_imputer(
-        self,
-        train_set: pd.DataFrame,
-        val_set_missing: pd.DataFrame,
-        y_val_true: pd.Series,
-        strategy: str = "median"
-    ) -> ImputationResult:
-        """Evaluates SimpleImputer with given strategy."""
-        imputer = SimpleImputer(strategy=strategy)
-        imputer.fit(train_set)
-
-        val_imputed = imputer.transform(val_set_missing)
-
-        target_col_idx = train_set.columns.get_loc(self.target_column)
-        y_val_pred = val_imputed[:, target_col_idx]
-
-        rmse = np.sqrt(mean_squared_error(y_val_true, y_val_pred))
-
-        return ImputationResult(
-            method_name=f"Simple Imputer ({strategy})",
-            rmse=rmse,
-            imputed_values=y_val_pred,
-            imputer=imputer
-        )
-
-    def evaluate_knn_imputer(
-        self,
-        train_set: pd.DataFrame,
-        val_set_missing: pd.DataFrame,
-        y_val_true: pd.Series,
-        n_neighbors: int = 5
-    ) -> ImputationResult:
-        """
-        Evaluates KNNImputer with scaling.
-
-        CRITICAL: KNN requires scaled features or explodes with overflow.
-        """
-        import warnings
-        with warnings.catch_warnings():
-            warnings.filterwarnings('ignore', category=RuntimeWarning)
-
-            # Scale data
-            scaler = StandardScaler()
-            train_scaled = scaler.fit_transform(train_set)
-            val_scaled = scaler.transform(val_set_missing)
-
-            # KNN imputation
-            imputer = KNNImputer(n_neighbors=n_neighbors)
-            imputer.fit(train_scaled)
-            val_imputed_scaled = imputer.transform(val_scaled)
-
-            # Inverse scale
-            val_imputed = scaler.inverse_transform(val_imputed_scaled)
-
-        target_col_idx = train_set.columns.get_loc(self.target_column)
-        y_val_pred = val_imputed[:, target_col_idx]
-
-        rmse = np.sqrt(mean_squared_error(y_val_true, y_val_pred))
-
-        return ImputationResult(
-            method_name=f"KNN Imputer (k={n_neighbors})",
-            rmse=rmse,
-            imputed_values=y_val_pred,
-            imputer=(scaler, imputer)  # Store tuple!
-        )
-
+    # ...
     def evaluate_iterative_imputer(
         self,
         train_set: pd.DataFrame,
@@ -564,13 +325,7 @@ class ImputationAnalyzer:
         y_val_pred = val_imputed[:, target_col_idx]
 
         rmse = np.sqrt(mean_squared_error(y_val_true, y_val_pred))
-
-        return ImputationResult(
-            method_name="Iterative Imputer (RF)",
-            rmse=rmse,
-            imputed_values=y_val_pred,
-            imputer=imputer
-        )
+        # ... Return an ImputationResult with the predictions, the RMSE, and the fitted imputer
 
     def compare_all_methods(self) -> Dict[str, ImputationResult]:
         """Compares all strategies and selects the best."""
@@ -597,74 +352,8 @@ class ImputationAnalyzer:
         best_key = min(self.results, key=lambda k: self.results[k].rmse)
         self.best_method = best_key
         self.best_imputer = self.results[best_key].imputer
-
-        # Print summary
-        print("\n" + "="*70)
-        print("IMPUTATION METHODS COMPARISON")
-        print("="*70)
-        for key, result in sorted(self.results.items(), key=lambda x: x[1].rmse):
-            status = "[BEST]" if key == best_key else ""
-            print(f"  {result.method_name:30s} RMSE: {result.rmse:8.4f} {status}")
-        print("="*70)
-
+        # ... Print the comparison, sorted by RMSE
         return self.results
-
-    def apply_best_imputer(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Applies the best imputer to the complete dataset."""
-        if self.best_imputer is None:
-            raise ValueError("Run compare_all_methods() first")
-
-        df_out = df.copy()
-        numeric_df = df_out.select_dtypes(include=[np.number])
-
-        import warnings
-        with warnings.catch_warnings():
-            warnings.filterwarnings('ignore', category=RuntimeWarning)
-
-            # Check if it's a tuple (KNN with scaler)
-            if isinstance(self.best_imputer, tuple):
-                scaler, imputer = self.best_imputer
-                numeric_scaled = scaler.transform(numeric_df)
-                imputed_scaled = imputer.transform(numeric_scaled)
-                imputed_array = scaler.inverse_transform(imputed_scaled)
-            else:
-                imputed_array = self.best_imputer.transform(numeric_df)
-
-        target_col_idx = numeric_df.columns.get_loc(self.target_column)
-        df_out[self.target_column] = imputed_array[:, target_col_idx]
-
-        return df_out
-
-    def create_comparison_plot(self) -> plt.Figure:
-        """Creates bar plot comparing RMSE of methods."""
-        methods = [r.method_name for r in self.results.values()]
-        rmses = [r.rmse for r in self.results.values()]
-
-        fig, ax = plt.subplots(figsize=(10, 6))
-        colors = ['green' if i == np.argmin(rmses) else 'skyblue'
-                  for i in range(len(rmses))]
-        bars = ax.bar(methods, rmses, color=colors)
-
-        ax.set_xlabel('Imputation Method', fontweight='bold')
-        ax.set_ylabel('RMSE', fontweight='bold')
-        ax.set_title('Comparison of Imputation Strategies', fontsize=14)
-        ax.grid(axis='y', alpha=0.3)
-
-        # Value labels
-        for bar, rmse in zip(bars, rmses):
-            height = bar.get_height()
-            ax.text(
-                bar.get_x() + bar.get_width()/2.,
-                height,
-                f'{rmse:.4f}',
-                ha='center',
-                va='bottom'
-            )
-
-        plt.xticks(rotation=45, ha='right')
-        plt.tight_layout()
-
-        return fig
 ```
 
 The dataset has 20,640 districts, and 207 of them lack the value. The test hid it in 4,087 of the complete ones, and this is what `compare_all_methods()` prints:
@@ -691,6 +380,7 @@ That answer holds for the question that was asked, which was how to reconstruct 
 KNN measures distances, so a column that runs from 0 to 10,000 completely dominates one that runs from 0 to 1. Before using it you have to put them on the same scale:
 
 ```python
+# Scale data before KNN to avoid overflow issues
 scaler = StandardScaler()
 train_scaled = scaler.fit_transform(train_set)
 ```
@@ -820,40 +510,23 @@ def create_preprocessing_pipeline(n_clusters=10):
     return preprocessing
 ```
 
-One argument in there decides what happens to a category the encoder never saw:
-
-```python
-OneHotEncoder(handle_unknown="ignore")
-```
-
-Suppose training only ever saw `["<1H OCEAN", "INLAND", "NEAR BAY"]`, and one day `"ISLAND"` arrives. Without that argument, the encoder raises a `ValueError`. With it, the encoder writes a vector of zeros. You lose that piece of information, but the row goes through.
+One argument in there, `handle_unknown="ignore"`, decides what happens to a category the encoder never saw. Suppose training only ever saw `["<1H OCEAN", "INLAND", "NEAR BAY"]`, and one day `"ISLAND"` arrives. Without that argument, the encoder raises a `ValueError`. With it, the encoder writes a vector of zeros. You lose that piece of information, but the row goes through.
 
 ### The silhouette picks two
 
-So how many groups? In January, the step tried 2 through 20 and kept the number that separated them best, according to the silhouette score (since February it has used another index, Calinski-Harabasz):
+So how many groups? In January, [the step](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/0bb6a74b3654677258193eb41e644587d84e09b0/cap2-end_to_end/src/data/03_feature_engineering/feature_engineer.py#L247-L300) tried 2 through 20 and kept the number that separated them best, according to the silhouette score (since February it has used another index, Calinski-Harabasz):
 
 ```python
-from sklearn.metrics import silhouette_score, davies_bouldin_score
-
 def optimize_n_clusters(
     df: pd.DataFrame,
     min_clusters=2,
     max_clusters=20
 ) -> Tuple[int, Dict]:
-    """
-    Finds the best K for KMeans using silhouette score.
-
-    Metrics:
-    - Silhouette score (-1 to 1): Cluster separation. Maximize.
-    - Davies-Bouldin index: Internal dispersion vs separation. Minimize.
-    """
+    # ...
     geo_features = df[["latitude", "longitude"]].values
 
     cluster_range = range(min_clusters, max_clusters + 1)
-    silhouette_scores = []
-    davies_bouldin_scores = []
-    inertias = []
-
+    # ...
     for n in cluster_range:
         kmeans = KMeans(n_clusters=n, n_init=10, random_state=42)
         labels = kmeans.fit_predict(geo_features)
@@ -864,64 +537,15 @@ def optimize_n_clusters(
 
     # Select K with best silhouette
     optimal_n = cluster_range[np.argmax(silhouette_scores)]
-
-    metrics = {
-        "optimal_n_clusters": optimal_n,
-        "best_silhouette": max(silhouette_scores),
-        "cluster_range": list(cluster_range),
-        "silhouette_scores": silhouette_scores,
-        "davies_bouldin_scores": davies_bouldin_scores,
-        "inertias": inertias,
-    }
-
+    # ...
     return optimal_n, metrics
 ```
 
-That function only picks K. Another one draws the curves:
-
-```python
-def create_optimization_plots(metrics: Dict) -> Dict[str, plt.Figure]:
-    """Creates K optimization plots."""
-
-    # Plot 1: Elbow Method (Inertia)
-    fig1, ax1 = plt.subplots(figsize=(10, 6))
-    ax1.plot(metrics["cluster_range"], metrics["inertias"], 'bo-')
-    ax1.axvline(
-        metrics["optimal_n_clusters"],
-        color='r',
-        linestyle='--',
-        label=f'Optimal K={metrics["optimal_n_clusters"]}'
-    )
-    ax1.set_xlabel('Number of Clusters (K)')
-    ax1.set_ylabel('Inertia')
-    ax1.set_title('Elbow Method - KMeans Optimization')
-    ax1.legend()
-    ax1.grid(True)
-
-    # Plot 2: Silhouette Score
-    fig2, ax2 = plt.subplots(figsize=(10, 6))
-    ax2.plot(metrics["cluster_range"], metrics["silhouette_scores"], 'go-')
-    ax2.axvline(
-        metrics["optimal_n_clusters"],
-        color='r',
-        linestyle='--'
-    )
-    ax2.set_xlabel('Number of Clusters (K)')
-    ax2.set_ylabel('Silhouette Score')
-    ax2.set_title('Silhouette Score vs K')
-    ax2.grid(True)
-
-    return {"elbow_method": fig1, "silhouette_scores": fig2}
-```
-
-The script puts them together. Its last two lines save the fitted pipeline, which the repository doesn't do:
+That function only picks K. Another one draws the curves, and the script calls both. Its last two lines save the fitted pipeline, which the repository doesn't do:
 
 ```python
 # In Step 03 main.py
-import wandb
-import mlflow
-import joblib
-
+# ...
 # Download data from GCS
 df = download_from_gcs(bucket, "data/02-processed/housing_processed.parquet")
 
@@ -933,14 +557,7 @@ print(f"   Silhouette: {metrics['best_silhouette']:.4f}")
 
 # Create plots
 plots = create_optimization_plots(metrics)
-
-# Log to W&B
-wandb.log({
-    "optimization/optimal_k": optimal_k,
-    "optimization/silhouette": metrics["best_silhouette"],
-    "optimization/elbow_plot": wandb.Image(plots["elbow_method"]),
-    "optimization/silhouette_plot": wandb.Image(plots["silhouette_scores"]),
-})
+# ... Log K, the silhouette, and the plots to W&B
 
 # Create pipeline with optimal K
 preprocessing_pipeline = create_preprocessing_pipeline(n_clusters=optimal_k)
@@ -954,13 +571,7 @@ preprocessing_pipeline.fit(X, y)
 
 # Transform data
 X_transformed = preprocessing_pipeline.transform(X)
-
-# Reconstruct DataFrame with target
-df_transformed = pd.DataFrame(
-    X_transformed,
-    columns=preprocessing_pipeline.get_feature_names_out()
-)
-df_transformed[target_column] = y.values
+# ... Rebuild the table as df_transformed and put the price back
 
 # Upload to GCS
 upload_to_gcs(df_transformed, bucket, "data/03-features/housing_features.parquet")
@@ -979,7 +590,7 @@ Optimal K: 2
 
 ![Silhouette score for K from 2 to 20: highest at K=2 with 0.756, down to 0.483 at K=8, and between 0.46 and 0.52 from there on](/img/mlops-anatomy/silhouette-by-k.png)
 
-The silhouette runs from −1 to 1. Near 1 the groups are well separated, at 0 they overlap, and below that some points are closer to another group than to their own. K=2 scored 0.7562, and K=3, in second place, 0.6472. The Davies-Bouldin index, which the code calculates but doesn't use for the decision, also prefers K=2 (0.3267). That's a better answer than "I used K=10 because I read that 10 clusters is good."
+The silhouette runs from −1 to 1. Near 1 the groups are well separated, at 0 they overlap, and below that some points are closer to another group than to their own. K=2 scored 0.7562, and K=3, in second place, 0.6472. The Davies-Bouldin index, which the code calculates but doesn't use for the decision, weighs the spread inside the groups against the separation between them. Lower is better, and it also prefers K=2 (0.3267). That's a better answer than "I used K=10 because I read that 10 clusters is good."
 
 It's also good for lowering expectations, because those two groups are northern California (centered at 37.96, −121.72) and southern California (33.94, −118.01), and latitude was already telling us that.
 
@@ -1070,14 +681,9 @@ The series follows the random forest because it's the one that got registered in
 
 ### Sixty attempts out of more than four million
 
-This is the space the sweep searches:
+This is the space the sweep searches for the random forest, in [`sweep_config.yaml`](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/src/model/06_sweep/sweep_config.yaml):
 
 ```yaml
-# =================================================================
-# W&B Sweep Configuration for Random Forest
-# Author: Carlos Daniel Jiménez
-# =================================================================
-
 program: main.py
 method: bayes  # Bayesian optimization, not random, not grid
 
@@ -1111,50 +717,16 @@ early_terminate:
   min_iter: 10   # First check at the 10th log of a run
   eta: 3         # At each check, about 1/3 of the runs continue
   s: 2
-
-name: housing-rf-sweep-improved
-description: "Optimize Random Forest with wmape + feature tracking"
+# ...
 ```
 
-That's 451 × 26 × 19 × 10 × 2 = 4,455,880 combinations. A grid search with just 5 values for each of the four numeric hyperparameters, and 2 for `max_features`, would already need 5 × 5 × 5 × 5 × 2 = 1,250. A random search tries as many as you ask for, but it learns nothing from the earlier ones. The Bayesian one builds a probabilistic model of the error and uses it to decide what to try next, so if deep trees keep giving a lower error, it explores more in that direction. With 60 attempts for a space that size, it matters that each one learns from the ones before:
+That's 451 × 26 × 19 × 10 × 2 = 4,455,880 combinations. A grid search with just 5 values for each of the four numeric hyperparameters, and 2 for `max_features`, would already need 5 × 5 × 5 × 5 × 2 = 1,250. A random search tries as many as you ask for, but it learns nothing from the earlier ones. The Bayesian one builds a probabilistic model of the error and uses it to decide what to try next, so if deep trees keep giving a lower error, it explores more in that direction. With 60 attempts for a space that size, it matters that each one learns from the ones before.
 
-```yaml
-method: bayes  # Not random, not grid
-```
+The error it minimizes is wMAPE. Plain MAPE punishes errors on cheap houses more. If a house is worth $50,000 and you predict $60,000, the error is 20%. If it's worth $500,000 and you predict $510,000, it's 2%, even though you were off by $10,000 both times. wMAPE weights by the actual value and leans less toward low prices. (Prices in this dataset run from about $15,000 to $500,000, so there are no zero-value houses, which is where MAPE stops working.) The saved sweep, `f73ao31m`, predates that change: it minimized `mape`, and the file it saved has no wMAPE. That's why the figure in this series is MAPE.
 
-The error it minimizes is wMAPE:
-
-```yaml
-metric:
-  name: wmape  # Weighted MAPE
-```
-
-Plain MAPE punishes errors on cheap houses more. If a house is worth $50,000 and you predict $60,000, the error is 20%. If it's worth $500,000 and you predict $510,000, it's 2%, even though you were off by $10,000 both times. wMAPE weights by the actual value and leans less toward low prices. (Prices in this dataset run from about $15,000 to $500,000, so there are no zero-value houses, which is where MAPE stops working.) The saved sweep, `f73ao31m`, predates that change: it minimized `mape`, and its wMAPE wasn't recorded. That's why the figure in this series is MAPE.
-
-This is the whole step, in its January version. Two things to look for: `_data_cache`, which keeps the data in a global variable, and the call to `train_random_forest`, which doesn't ask anyone which model won:
+This is the core of [the step](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/b9efc01caefe98fe0bdcc14fb4b290338c50ad52/cap2-end_to_end/src/model/06_sweep/main.py), in its January version. Two things to look for: `_data_cache`, which keeps the data in a global variable, and the call to `train_random_forest`, which doesn't ask anyone which model won:
 
 ```python
-"""
-W&B Sweep for Random Forest Hyperparameter Optimization.
-Author: Carlos Daniel Jiménez
-"""
-import argparse
-import yaml
-import wandb
-import logging
-from pathlib import Path
-
-from utils import (
-    download_data_from_gcs,
-    prepare_data,
-    train_random_forest,
-    evaluate_model,
-    log_feature_importances
-)
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
 # Module-level data cache (loaded once, reused in all runs)
 _data_cache = {
     "X_train": None,
@@ -1165,30 +737,12 @@ _data_cache = {
 }
 
 def train():
-    """
-    Training function called by W&B Sweep agent.
-    Executed for each hyperparameter combination.
-
-    Uses module-level cache to avoid reloading data on each run.
-    """
+    # ...
     run = wandb.init()
     config = wandb.config
-
-    logger.info("="*70)
-    logger.info(f"SWEEP RUN: {run.name}")
-    logger.info("="*70)
-
+    # ...
     try:
-        # Prepare parameters
-        params = {
-            'n_estimators': int(config.n_estimators),
-            'max_depth': int(config.max_depth) if config.max_depth else None,
-            'min_samples_split': int(config.min_samples_split),
-            'min_samples_leaf': int(config.min_samples_leaf),
-            'max_features': config.max_features,
-            'random_state': 42
-        }
-
+        # ... Build params from config, with random_state=42
         # Train model using cached data
         model = train_random_forest(
             _data_cache["X_train"],
@@ -1216,9 +770,7 @@ def train():
             **{f"feature_importance_{k}": v
                for k, v in list(feature_importances.items())[:10]}
         })
-
-        logger.info(f"SUCCESS: MAPE={metrics['mape']:.2f}% | "
-                   f"WMAPE={metrics['wmape']:.2f}%")
+        # ...
 
     except Exception as e:
         logger.error(f"ERROR: Run failed: {str(e)}")
@@ -1233,119 +785,28 @@ def train():
         run.finish()
 
 def main():
-    """Main function to initialize and run the sweep."""
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--gcs_train_path", type=str, required=True)
-    parser.add_argument("--gcs_test_path", type=str, required=True)
-    parser.add_argument("--bucket_name", type=str, required=True)
-    parser.add_argument("--wandb_project", type=str, required=True)
-    parser.add_argument("--target_column", type=str, default="median_house_value")
-    parser.add_argument("--sweep_count", type=int, default=50)
-    parser.add_argument("--sweep_config", type=str, default="sweep_config.yaml")
-    args = parser.parse_args()
-
-    logger.info("="*70)
-    logger.info("W&B SWEEP - HYPERPARAMETER OPTIMIZATION")
-    logger.info("="*70)
-
+    # ...
     # Load data ONCE into module-level cache
-    logger.info("\nLoading data into cache...")
-    train_df = download_data_from_gcs(args.bucket_name, args.gcs_train_path)
-    X_train, y_train = prepare_data(train_df, args.target_column)
-
-    test_df = download_data_from_gcs(args.bucket_name, args.gcs_test_path)
-    X_test, y_test = prepare_data(test_df, args.target_column)
-
-    # Store in cache
+    # ...
     _data_cache["X_train"] = X_train
-    _data_cache["X_test"] = X_test
-    _data_cache["y_train"] = y_train
-    _data_cache["y_test"] = y_test
-    _data_cache["feature_names"] = X_train.columns.tolist()
-
-    logger.info(f"Data cached: Train {X_train.shape}, Test {X_test.shape}")
-
-    # Load sweep configuration
-    sweep_config_path = Path(__file__).parent / args.sweep_config
-
-    with open(sweep_config_path, 'r') as f:
-        sweep_config = yaml.safe_load(f)
-
-    logger.info(f"\nSweep config:")
-    logger.info(f"  Method: {sweep_config['method']}")
-    logger.info(f"  Metric: {sweep_config['metric']['name']} ({sweep_config['metric']['goal']})")
+    # ... The same for the rest, then read sweep_config from the YAML
 
     # Initialize sweep
     sweep_id = wandb.sweep(
         sweep=sweep_config,
         project=args.wandb_project
     )
-
-    logger.info(f"\nSweep created: {sweep_id}")
-    logger.info(f"  View at: https://wandb.ai/{args.wandb_project}/sweeps/{sweep_id}")
-
-    # Run sweep agent
-    logger.info(f"\nStarting sweep agent ({args.sweep_count} runs)...")
+    # ...
     wandb.agent(
         sweep_id,
         function=train,
         count=args.sweep_count,
         project=args.wandb_project
     )
-
-    logger.info("\n" + "="*70)
-    logger.info("SWEEP COMPLETED")
-    logger.info("="*70)
-
-    # Save best params
-    api = wandb.Api()
-    sweep = api.sweep(f"{args.wandb_project}/{sweep_id}")
-    best_run = sweep.best_run()
-
-    best_params = {
-        "sweep_id": sweep_id,
-        "best_run_id": best_run.id,
-        "best_run_name": best_run.name,
-        "hyperparameters": {
-            "n_estimators": int(best_run.config.get('n_estimators')),
-            "max_depth": int(best_run.config.get('max_depth')) if best_run.config.get('max_depth') else None,
-            "min_samples_split": int(best_run.config.get('min_samples_split')),
-            "min_samples_leaf": int(best_run.config.get('min_samples_leaf')),
-            "max_features": best_run.config.get('max_features'),
-            "random_state": 42,
-        },
-        "metrics": {
-            "mape": float(best_run.summary.get('mape')),
-            "rmse": float(best_run.summary.get('rmse')),
-            "r2": float(best_run.summary.get('r2')),
-            "within_10pct": float(best_run.summary.get('within_10pct')),
-        },
-        "sweep_url": sweep.url,
-    }
-
-    # Save to YAML
-    best_params_path = Path(__file__).parent / "best_params.yaml"
-    with open(best_params_path, 'w') as f:
-        yaml.dump(best_params, f, sort_keys=False)
-
-    logger.info(f"\nBest params saved to: {best_params_path}")
-    logger.info(f"   MAPE: {best_params['metrics']['mape']:.2f}%")
-
-if __name__ == "__main__":
-    main()
+    # ... Save the best run's ID, parameters, and metrics to best_params.yaml
 ```
 
-Global variables are usually dirty code, and here they're the right decision:
-
-```python
-_data_cache = {
-    "X_train": None,
-    "X_test": None,
-    # ...
-}
-```
-
-`wandb.agent()` calls `train()` with no arguments, once per run. Without that cache, every run would download the data from GCS again: wasted seconds with some 20,000 rows, minutes or hours with a larger dataset. The clean alternative is to wrap the function in a closure or `functools.partial`. The cache, for its part, only lives as long as the sweep's process.
+Global variables are usually dirty code, and here they're the right decision. `wandb.agent()` calls `train()` with no arguments, once per run. Without that cache, every run would download the data from GCS again: wasted seconds with some 20,000 rows, minutes or hours with a larger dataset. The clean alternative is to wrap the function in a closure or `functools.partial`. The cache, for its part, only lives as long as the sweep's process.
 
 This is how W&B draws the result. Each line is a run, and the color is its RMSE:
 
@@ -1353,20 +814,11 @@ This is how W&B draws the result. Each line is a run, and the color is its RMSE:
 
 ### Hyperband had nothing to stop
 
-The configuration also asks for bad runs to be stopped early:
-
-```yaml
-early_terminate:
-  type: hyperband
-  min_iter: 10
-  eta: 3
-```
-
-Hyperband compares runs partway through and cuts the ones that are falling behind. For that it has to see them partway through, because `min_iter` and `eta` count the logs within a run, and `train()` calls `wandb.log()` with the metric only once, at the end. By the time Hyperband sees the first value, the run is over. For it to save anything you'd have to train in stages, for example with a random forest that adds trees using `warm_start=True`, and log the metric after each one. As written, every run trains to the end.
+The configuration also asks for bad runs to be stopped early, in the `early_terminate` block. Hyperband compares runs partway through and cuts the ones that are falling behind. For that it has to see them partway through, because `min_iter` and `eta` count the logs within a run, and `train()` calls `wandb.log()` with the metric only once, at the end. By the time Hyperband sees the first value, the run is over. For it to save anything you'd have to train in stages, for example with a random forest that adds trees using `warm_start=True`, and log the metric after each one. As written, every run trains to the end.
 
 ### Almost two thirds of the predictions miss by more than 10%
 
-This is the file the sweep saved:
+This is [the file the sweep saved](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/0bb6a74b3654677258193eb41e644587d84e09b0/cap2-end_to_end/src/model/06_sweep/best_params.yaml):
 
 ```yaml
 sweep_id: f73ao31m
@@ -1391,17 +843,7 @@ On average, the prediction is off by 20.4% of the real price, and some errors ar
 
 All of these metrics are somewhat optimistic. The sweep chose the configuration by looking at the test set, and the figures come from that same test set. The same goes for February's 16.55%. For a clean estimate, take a validation set out of train for the sweep, and use test only once, at the end.
 
-The random forest also works out, at no extra cost, how much each feature weighed, and the step logs ten of them:
-
-```python
-feature_importances = log_feature_importances(model, feature_names)
-wandb.log({
-    **{f"feature_importance_{k}": v
-       for k, v in list(feature_importances.items())[:10]}
-})
-```
-
-The chart shows all fourteen for the registered model:
+The random forest also works out, at no extra cost, how much each feature weighed. The step logs ten of them, and the chart shows all fourteen for the registered model:
 
 ![Feature importances of the registered Random Forest: median_income 0.4083, ocean_proximity_INLAND 0.1498, longitude 0.1284, latitude 0.1088, and near the end cluster_label 0.0048 and ocean_proximity_ISLAND 0.0000](/mlops/img/feature_selection.png)
 
@@ -1419,164 +861,37 @@ import joblib
 joblib.dump(model, "best_model.pkl")
 ```
 
-It works until someone asks what data that model was trained on, what metrics it reached, or how to get back to the previous version. Then you open the folder and find `model_v3_final_FINAL_2.pkl`. The MLflow Model Registry keeps the model together with those answers:
+It works until someone asks what data that model was trained on, what metrics it reached, or how to get back to the previous version. Then you open the folder and find `model_v3_final_FINAL_2.pkl`. The MLflow Model Registry keeps the model together with those answers. [Step 07](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/src/model/07_registration/main.py#L73-L188) saves the model in the run, registers its name if it's new, creates a version, and gives that version an alias:
 
 ```python
-"""
-Model registration in MLflow Model Registry.
-Author: Carlos Daniel Jiménez
-"""
-import mlflow
-import mlflow.sklearn
-from mlflow.tracking import MlflowClient
+client = MlflowClient()
+run_id = mlflow.active_run().info.run_id
+model_uri = f"runs:/{run_id}/model"
 
-def register_model_to_mlflow(
-    model,
-    model_name: str,
-    model_stage: str,
-    params: dict,
-    metrics: dict,
-    feature_columns: list,
-    target_column: str,
-    gcs_train_path: str,
-    gcs_test_path: str
-) -> tuple:
-    """
-    Registers model in MLflow Model Registry with rich metadata.
-
-    Args:
-        model: Trained sklearn model
-        model_name: Name for registered model
-        model_stage: Label (Staging/Production), used as the alias
-        params: Hyperparameters
-        metrics: Evaluation metrics
-        feature_columns: List of features
-        target_column: Target column name
-        gcs_train_path: Path to training data
-        gcs_test_path: Path to test data
-
-    Returns:
-        (model_uri, model_version, run_id)
-    """
-    logger.info("="*70)
-    logger.info("REGISTERING MODEL TO MLFLOW")
-    logger.info("="*70)
-
-    client = MlflowClient()
-    run_id = mlflow.active_run().info.run_id
-    model_uri = f"runs:/{run_id}/model"
-
-    # Log model to MLflow
-    mlflow.sklearn.log_model(model, "model")
-    logger.info(f"Model logged: {model_uri}")
-
-    # Create or get registered model
-    try:
-        client.create_registered_model(
-            name=model_name,
-            description="Housing price prediction - Random Forest"
-        )
-        logger.info(f"Created new registered model: {model_name}")
-    except Exception as e:
-        if "already exists" in str(e):
-            logger.info(f"Model already exists: {model_name}")
-        else:
-            raise
-
-    # Create model version
-    model_version = client.create_model_version(
-        name=model_name,
-        source=model_uri,
-        run_id=run_id
-    )
-    logger.info(f"Version created: {model_version.version}")
-
-    # Point the alias at this version
-    deployment_alias = model_stage.strip().lower()  # "Staging" → "staging"
-    client.set_registered_model_alias(
-        name=model_name,
-        alias=deployment_alias,
-        version=model_version.version
-    )
-    logger.info(f"Alias assigned: {deployment_alias}")
-
-    # Create comprehensive description (MARKDOWN)
-    description = f"""
-# Housing Price Prediction Model
-
-**Algorithm:** Random Forest Regressor
-
-## Hyperparameters
-- n_estimators: {params['n_estimators']}
-- max_depth: {params.get('max_depth', 'None')}
-- min_samples_split: {params['min_samples_split']}
-- min_samples_leaf: {params['min_samples_leaf']}
-- max_features: {params.get('max_features', 'sqrt')}
-
-## Performance Metrics
-- MAPE: {metrics['mape']:.2f}%
-- Within 10%: {metrics['within_10pct']:.1f}%
-- RMSE: {metrics['rmse']:.2f}
-- R²: {metrics['r2']:.4f}
-
-## Features
-- Number of features: {len(feature_columns)}
-- Target: {target_column}
-
-## Data Sources
-- Training: {gcs_train_path}
-- Testing: {gcs_test_path}
-"""
-
-    client.update_model_version(
-        name=model_name,
-        version=model_version.version,
-        description=description
-    )
-
-    # Add searchable tags
-    tags = {
-        "algorithm": "RandomForest",
-        "framework": "sklearn",
-        "mape": f"{metrics['mape']:.2f}",
-        "within_10pct": f"{metrics['within_10pct']:.1f}",
-        "rmse": f"{metrics['rmse']:.2f}",
-        "r2": f"{metrics['r2']:.4f}",
-        "n_features": str(len(feature_columns)),
-        "target": target_column,
-    }
-
-    for key, value in tags.items():
-        client.set_model_version_tag(
-            model_name,
-            model_version.version,
-            key,
-            value
-        )
-
-    logger.info("Tags added to model version")
-    logger.info("="*70)
-
-    return model_uri, model_version.version, run_id
+# Log model to MLflow
+mlflow.sklearn.log_model(model, "model")
+# ... Register the name, if it's new
+# Create model version
+model_version = client.create_model_version(
+    name=model_name,
+    source=model_uri,
+    run_id=run_id
+)
+# ...
+# Point the alias at this version
+deployment_alias = model_stage.strip().lower()  # "Staging" → "staging"
+client.set_registered_model_alias(
+    name=model_name,
+    alias=deployment_alias,
+    version=model_version.version
+)
 ```
 
 ### A name that moves from one version to another
 
-A loose artifact lives inside a run, and to use it you need the `run_id`:
+A loose artifact lives inside a run, and to load it you need the `run_id`: `runs:/<run_id>/model`. A registered model has a name, numbered versions, and aliases that point to one of them.
 
-```python
-mlflow.sklearn.log_model(model, "model")  # Only artifact
-# Usage: mlflow.sklearn.load_model(f"runs:/{run_id}/model")
-```
-
-A registered model has a name, numbered versions, and aliases that point to one of them:
-
-```python
-client.create_model_version(name="housing_price_model", source=model_uri)
-# Usage: mlflow.pyfunc.load_model("models:/housing_price_model@production")
-```
-
-In production, the API loads `models:/housing_price_model@production` and not `runs:/<run_id>/model`. When you register a new version you move the alias to it, and the API picks it up the next time it loads the model, on a restart or a redeploy. The code doesn't change, but someone has to restart it. A rollback is the same thing in reverse: the alias goes back from v3 to v2, and the API is restarted.
+In production, the API loads `models:/housing_price_model@production`. When you register a new version you move the alias to it, and the API picks it up the next time it loads the model, on a restart or a redeploy. The code doesn't change, but someone has to restart it. A rollback is the same thing in reverse: the alias goes back from v3 to v2, and the API is restarted.
 
 MLflow deprecated stages in version 2.9 in favor of aliases. This step used stages until February 2026, which is why the settings still say `Staging` and `Production` and the code turns them into the aliases `staging` and `production`.
 
@@ -1617,33 +932,7 @@ for key, value in tags.items():
 
 ### YAML files let git show what changed
 
-The same summary goes into a file that's logged to MLflow and also kept in the repository, at `configs/model_config.yaml`:
-
-```python
-model_config = {
-    'model': {
-        'name': model_name,
-        'version': str(model_version),
-        'stage': model_stage,
-        'parameters': params,
-        'mape': metrics['mape'],
-        'rmse': metrics['rmse'],
-        'mae': metrics['mae'],
-        'r2_score': metrics['r2'],
-        'feature_columns': feature_columns,
-        'mlflow_run_id': run_id,
-        'sweep_id': sweep_id
-    }
-}
-
-config_path = Path("configs/model_config.yaml")
-with open(config_path, 'w') as f:
-    yaml.dump(model_config, f)
-
-mlflow.log_artifact(str(config_path), artifact_path="config")
-```
-
-These are the main fields of January's, which stayed in Step 07's folder. The one at the project root already describes February's gradient boosting:
+The same summary goes into a file that's logged to MLflow and also kept in the repository, at `configs/model_config.yaml`. These are the main fields of January's, which stayed in Step 07's folder and also lists the run ID and the 14 columns. The one at the project root already describes February's gradient boosting:
 
 ```yaml
 model:
@@ -1680,23 +969,7 @@ You'll be glad it's YAML and not a pickle when you compare versions. This is an 
 
 With a pickle, all git could tell you is that a binary file changed. Here you can read that the algorithm changed, and how far the error came down.
 
-The full route, from selection to registration, is three steps. They're abbreviated here: required arguments are missing, and Step 07 takes the file as `--best_params_path`:
-
-```bash
-# 1. Model Selection (Step 05)
-python src/model/05_model_selection/main.py
-# Output: GradientBoosting (MAPE 16.98%)
-
-# 2. Hyperparameter Sweep (Step 06)
-python src/model/06_sweep/main.py --sweep_count=60
-# Output: best_params.yaml with optimal hyperparameters
-
-# 3. Model Registration (Step 07)
-python src/model/07_registration/main.py --params_file=best_params.yaml
-# Output: Model registered in MLflow Registry
-```
-
-To actually run them, ask `main.py`, which fills in the arguments and passes the winner to Step 06: `python main.py main.execute_steps='["05_model_selection","06_sweep","07_registration"]'`.
+The full route, from selection to registration, is three steps. To run them, ask `main.py`, which fills in the arguments, passes the winner to Step 06, and passes Step 07 the path to 06's `best_params.yaml` in `--best_params_path`: `python main.py main.execute_steps='["05_model_selection","06_sweep","07_registration"]'`.
 
 The version is registered with the `staging` alias. Promoting it is a separate step. The repository has `scripts/promote_model.py`, which can require minimum metrics first (Part 2 comments on its limits), and you can also move the alias from the UI or with the client:
 
