@@ -18,6 +18,15 @@ This publication brings interpretation and experiments together. A musical readi
 
 The [experiment index](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
+## December 29, 2026 — Queens of the Stone Age: One Essay Becomes Two
+
+The [essay](/post/2026-11-03-qotsa-from-loop-to-arc/) was about two things at once. Now it's only about the band's lyrics, at the same address and with the same date, and the test with pairs of sentences has its own essay, [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/). The record that was folded at the end, along with the passages that fit in neither, is in [the study's methods](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/methods.md). No result changed, and no other conclusion is withdrawn.
+
+- **A new count.** The second essay counts the pairs in which a model gives all four queries the same answer, although two of them ask for one sentence and two for the other. It comes from the scores already published. It wasn't in the protocol, and it was made after seeing the results.
+- **Two drops, two sets.** When the query tells things in the order of the wrong sentence, three of the four embedding models lose 25 to 49 points on the 70 pairs the auditor confirmed, and 16 to 29 on all 210. The ranges differ because of the mix: roles, where word order misleads most, are 51 of the 70 and a third of the 210. [Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/) now gives both side by side.
+- **A limit that hadn't been stated.** The 140 pairs about order and condition always use the same query templates, two for each type of pair. With other wordings the results might be different.
+- **Still pending.** No person has validated the pairs.
+
 ## December 29, 2026 — Maná: the past recedes, and the request doesn't always arrive
 
 The [essay](/post/2026-12-29-mana-first-tell-then-ask/) was titled "First They Tell, Then They Ask," and said that the past opens the lyric and the request closes it. Four models from different families reviewed it, and their criticisms were checked against the study's data. That claim doesn't hold in full, so the title, the summary and the first figure change. The counts are in [this JSON](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/mana-tell-ask/out/revision.json).

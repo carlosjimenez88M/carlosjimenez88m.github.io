@@ -14,7 +14,7 @@ I research music through embeddings and narrative arcs, and study how AI systems
 
 Then read [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/): a smaller final context can conceal many additional model calls, and an automated verifier can accept an unsupported interpretation.
 
-For the musical questions behind this work, read [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/). It starts with 25 years of Queens of the Stone Age, audits what vector metrics actually measure, and tests four local bi-encoders and two rerankers on 210 sentence pairs with the same words and the relation reversed; its main figures come from the 70 an automated auditor confirmed. [The Evolution of Songs About Fear](/post/2026-10-11-fear-songs-embeddings/) follows 120 songs from 1980 to 2026. Then explore [Narrative Arcs & Embeddings](/narrative-arcs/).
+For the musical questions behind this work, read [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/). It follows the lyrics of Queens of the Stone Age over 25 years and audits what vector metrics actually measure. [The Evolution of Songs About Fear](/post/2026-10-11-fear-songs-embeddings/) follows 120 songs from 1980 to 2026. Then explore [Narrative Arcs & Embeddings](/narrative-arcs/).
 
 If you evaluate AI systems, the series [A Statistical Account of Luck](/post/statistical-luck-reference/) asks when a favorable result is evidence of skill, and what that means for [pass@k and agent evaluation](/post/statistical-luck-ai-evaluation/).
 
@@ -28,7 +28,7 @@ Read the [methods and corrections notes](/research-notes/) alongside the results
 
 ## Apply the method
 
-For a team operating an AI application, start with [Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/). It connects observed failures, versioned prompts, evaluation, and release decisions using a synthetic support-documentation example.
+For a team operating an AI application, start with [Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/). It connects observed failures, versioned prompts, evaluation, and release decisions using a synthetic support-documentation example. To choose an embedding model or a reranker, [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/) has a test you can run on pairs from your own documents, and [Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/) checks the system around it.
 
 If your team needs to investigate retrieval, memory, or unsupported answers, read about the [AI reliability and evaluation diagnostic](/work-with-me/), with options for architecture review, optimization, and ongoing technical guidance.
 

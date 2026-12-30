@@ -310,6 +310,19 @@ def per_item(items, scores):
     return [float(np.mean([credit(*scores[c["comp_id"]]) for c in i["comparisons"]])) for i in items]
 
 
+def picks(item, scores):
+    """The sentence the model puts first for each query; None is a tie."""
+    def pick(c):
+        right, wrong = scores[c["comp_id"]]
+        return None if abs(right - wrong) <= TIE else c["right"] if right > wrong else c["wrong"]
+    return [pick(c) for c in item["comparisons"]]
+
+
+def pairs_where(held):
+    """How many pairs, their share, and its 95% interval. It counts pairs, so it stays usable with a handful of them."""
+    return {"pairs": sum(held), "share": round(sum(held) / len(held), 4), "wilson_ci95": wilson_ci(sum(held), len(held))}
+
+
 def figures(items, scores):
     credits = [credit(*scores[i]) for i, *_ in each(items)]
     margins = [scores[i][0] - scores[i][1] for i, *_ in each(items)]
@@ -335,6 +348,10 @@ def figures(items, scores):
     if all(row for rows in order.values() for row in rows):
         out |= {f"{o}_accuracy": round(float(np.mean([x for row in rows for x in row])), 4) for o, rows in order.items()}
         out["surface_bias_gap"], out["surface_bias_gap_ci95"] = item_cluster_bootstrap([np.mean(a) - np.mean(b) for a, b in zip(*order.values())])
+        out["follows_word_order"] = pairs_where([set(a) == {1.0} and set(b) == {0.0} for a, b in zip(*order.values())])
+    two_way = [i for i in items if {c["right"] for c in i["comparisons"]} == {"c1", "c2"}]
+    if two_way:
+        out["same_answer_to_every_query"] = pairs_where([set(picks(i, scores)) in ({"c1"}, {"c2"}) for i in two_way])
     return out
 
 
@@ -383,14 +400,15 @@ def write_scores(path, items, confirmed, scores):
 def print_table(title, summaries):
     first = next(iter(summaries.values()))
     categories = list(first["by_category"]) if len(first["by_category"]) > 1 else []
-    by_order = "congruent_accuracy" in first["overall"]
-    heads = ["score", "95% interval", *categories, *(["order helps", "order hurts"] if by_order else []), "all right"]
+    by_order, two_way = (k in first["overall"] for k in ("congruent_accuracy", "same_answer_to_every_query"))
+    heads = ["score", "95% interval", *categories, *(["order helps", "order hurts"] if by_order else []), "all right", *(["same answer"] if two_way else [])]
     rows = []
     for name, s in summaries.items():
         o = s["overall"]
         rows.append([name, f"{o['accuracy_tie_split']:.3f}", "{:.3f} to {:.3f}".format(*o["item_cluster_boot_ci95"]),
                      *(f"{s['by_category'][c]['accuracy_tie_split']:.3f}" for c in categories),
-                     *(f"{o[k]:.3f}" for k in ("congruent_accuracy", "incongruent_accuracy") if by_order), f"{o['every_comparison_right']:.3f}"])
+                     *(f"{o[k]:.3f}" for k in ("congruent_accuracy", "incongruent_accuracy") if by_order), f"{o['every_comparison_right']:.3f}",
+                     *([f"{o['same_answer_to_every_query']['share']:.3f}"] if two_way else [])])
     widths = [max(len(r[k]) for r in [[title, *heads], *rows]) for k in range(len(heads) + 1)]
     print()
     for row in [[title, *heads], *rows]:
