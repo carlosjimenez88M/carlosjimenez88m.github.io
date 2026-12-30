@@ -26,8 +26,9 @@ def font(size, serif=False):
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     cards = {
-        "carlos-daniel-jimenez": ("AI ENGINEERING · MUSIC · TALKS", ["I test AI with songs", "and with my own code."], "To find where it loses the thread."),
+        "probability-engine": ("MUSIC · MEANING · AI", ["Music, meaning,", "and reliable AI."], "Research and engineering by Carlos Daniel Jiménez"),
         "memory-is-not-context": ("AGENT MEMORY · EVALUATION", ["Memory is not", "context."], "Follow the evidence. Account for the whole trajectory."),
+        "carlos-daniel-jimenez": ("AI ENGINEERING · MUSIC · TALKS", ["I test AI with songs", "and with my own code."], "To find where it loses the thread."),
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
         "aquamosh": ("MUSIC · MULTILINGUAL RETRIEVAL", ["When lyrics", "change language."], "An exploratory embedding study of Aquamosh."),

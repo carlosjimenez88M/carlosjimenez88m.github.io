@@ -12,9 +12,9 @@ Here I measure where those systems fail: a retriever that doesn't deliver the pa
 
 ## Suggested starting points
 
+- [Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/): four checks for retrieval failures that an average score hides.
 - [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/): four embedding models and two rerankers on 210 pairs of sentences with the same words and the relation reversed, and how to run the test on your own model.
 - [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/): auditing vector metrics across 25 years of Queens of the Stone Age, including one that gives the same number when a song is read backwards.
-- [Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/): four checks for retrieval failures that an average score hides.
 - [A Statistical Framework for Luck in AI Evaluation](/post/statistical-luck-ai-evaluation/): pass@k, sampling units, and separating a favorable run from a real improvement.
 - [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) — distinguish the final prompt from the complete agent trajectory, and verifier acceptance from independently supported answers.
 - [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) — version prompts, evaluate changes, inspect traces, and make controlled releases.

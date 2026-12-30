@@ -12,9 +12,9 @@ Aquí mido dónde fallan esos sistemas: un retriever que no entrega los pasajes 
 
 ## Por dónde empezar
 
+- [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas para detectar fallas de recuperación que un puntaje promedio esconde.
 - [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/): cuatro modelos de embeddings y dos rerankers en 210 pares de frases con las mismas palabras y la relación invertida, y cómo correr la prueba con tu propio modelo.
 - [Cuando el estribillo desaparece](/es/post/2026-11-03-qotsa-from-loop-to-arc/): auditoría de métricas vectoriales en 25 años de Queens of the Stone Age, entre ellas una que da el mismo número cuando la canción se lee al revés.
-- [Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/): cuatro pruebas para detectar fallas de recuperación que un puntaje promedio esconde.
 - [Un marco estadístico para la suerte en la evaluación de la IA](/es/post/statistical-luck-ai-evaluation/): pass@k, unidades de muestreo y cómo distinguir una corrida favorable de una mejora real.
 - [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/): distingue el prompt final de la trayectoria completa del agente, y la aceptación de un verificador de una respuesta respaldada de forma independiente.
 - [MLflow para AI Engineering: los prompts son artefactos de release](/es/post/2026-09-08-mlflow-prompt-engineering/): versionar prompts, evaluar cambios, inspeccionar trazas y publicar de forma controlada.
