@@ -72,6 +72,8 @@ With [tidygraph](https://tidygraph.data-imaginist.com/) you can build another ne
 
 Both networks are also missing the one thing that mattered here, and they lost it before they began. To count *lloré* and *llórame* as the same word, each is reduced to its dictionary form, *llorar*. It's a routine step. After it, the two lines at the top of this essay say almost the same thing: you keep what the lyric is about and lose who is speaking, to whom and when.
 
+Which form gets counted matters for *olvido* too, the noun for forgetting and for being forgotten. It turns up in 12 of Maná's 94 songs, or 12.8%, the highest share among the 41 artists compared, all singing rock, pop or ranchera in Spanish. José Alfredo Jiménez is close behind, with 19 of 186 (10.2%), and the gap between the two could be chance. Count the forms of the verb *olvidar* (to forget) and Maná drops to 19th. The noun's first place may also be inflated, because the word was picked when it already stood out in those same 94 songs. And the other 40 aren't complete: lyrics were found for 88% of the titles searched, and for anyone with more than 250, a random 250 were used.
+
 ## Distance has no before or after
 
 An embedding takes in the whole stanza, tenses included, and turns it into a point on a map where similar things sit close together. The usual way to look for an arc on that map is to measure whether the stanzas move apart as the text goes on. In Maná they do, and the measure still misses the turn: "Te lloré un río" has the second-strongest turn of the 90 lyrics and, by distance, ranks 72nd of 94.

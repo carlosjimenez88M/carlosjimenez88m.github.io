@@ -72,6 +72,8 @@ Con [tidygraph](https://tidygraph.data-imaginist.com/) se puede armar otra red, 
 
 A las dos redes les falta además lo único que aquí importaba, y les falta desde antes de empezar. Para contar *lloré* y *llórame* como la misma palabra, cada una se reduce a su forma de diccionario, *llorar*. Es un paso de rutina. Con él, los dos versos del comienzo pasan a decir casi lo mismo: se conserva de qué habla la letra y se borra quién habla, a quién y cuándo.
 
+Con *olvido* también importa qué forma se cuenta. El sustantivo sale en 12 de las 94 canciones de Maná, el 12,8 %, la proporción más alta entre los 41 intérpretes de rock, pop y ranchera en español que se compararon. José Alfredo Jiménez queda muy cerca, con 19 de 186 (10,2 %), y la diferencia entre los dos puede ser azar. Con las formas del verbo *olvidar*, Maná baja al puesto 19. El primer lugar del sustantivo puede venir inflado, porque la palabra se eligió cuando ya destacaba en esas mismas 94 canciones. A los otros 40, además, les faltan canciones: apareció la letra del 88 % de los títulos buscados, y de quienes tenían más de 250 se sortearon 250.
+
 ## La distancia no tiene antes ni después
 
 Un embedding recibe la estrofa entera, con sus tiempos verbales, y la convierte en un punto de un mapa donde lo parecido queda cerca. Para buscar un arco en ese mapa se suele medir si las estrofas se alejan unas de otras conforme avanza el texto. En Maná se alejan, y aun así la medida no encuentra el giro: *Te lloré un río* tiene el segundo giro más fuerte de las 90 letras y, por distancia, queda en el puesto 72 de 94.
