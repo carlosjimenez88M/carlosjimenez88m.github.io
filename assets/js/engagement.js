@@ -1,11 +1,16 @@
-/* Loaded only in production when a real GA measurement ID is configured.
+/* Loaded only in production when GoatCounter or Google Analytics is configured.
    These events record intent, never confirmation of signup or a sale. */
 (() => {
   "use strict";
   const track = (name, details) => {
     if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
-    if (typeof window.gtag !== "function") return;
-    window.gtag("event", name, { page_path: window.location.pathname, ...details });
+    const page = window.location.pathname;
+    if (typeof window.goatcounter?.count === "function") {
+      window.goatcounter.count({ path: `${name}:${page}`, title: name, event: true });
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, { page_path: page, ...details });
+    }
   };
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
