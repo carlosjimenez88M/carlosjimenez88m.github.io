@@ -4,7 +4,7 @@ date: 2026-10-12T11:45:00-06:00
 title: "The Evolution of Songs About Fear: A Reading Through Embeddings"
 description: "A sample of 120 songs from 1980 to 2026, read by a language model and measured with embeddings: the threat moves from the street into one's own mind, fear shifts to first-person confession, and there are weaker signs that more songs work through it."
 categories: ["Music Analysis", "Engineering"]
-tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "UMAP", "BERTopic", "evaluation"]
+tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]
 draft: false
 images: ["/research/fear-lyrics/story/en/fear-locus-periods.png"]
 socialImageAlt: "Composition of fear songs by period: the collective threat dominates the eighties and one's own mind grows through 2020–26"
@@ -24,7 +24,7 @@ Two well-chosen songs can prove anything, so I looked for that change in 120 of 
 
 Rather than criticize or praise any particular era, I want to see which feelings last from one decade to the next and which change shape. That's part of what draws me to following a band's evolution when I listen to its albums. Fear, as in the movies, first lived outside our doors and ended up as a mantra repeating inside. Here I try to turn that impression into something we can test.
 
-The test runs two ways: a language model reads every lyric, and an embedding model gives us a geometry of the same words. The geometry does see the move, but it sees something else first, which is the language. If you came for the engineering, you can go straight to [what embeddings see and what they miss](#what-embeddings-see-and-what-they-miss).
+The test runs two ways: a language model reads every lyric, and an embedding model gives us a geometry of the same words. The geometry does see the move, but it sees something else first, which is the language. If you came for the engineering, that part has [a post of its own](/post/2026-12-29-ask-the-embedding-before-the-map/).
 
 ## The reader can't see the title, but it almost always knows the song
 
@@ -104,61 +104,29 @@ Episodic fear, which shows up once and doesn't develop, has better support. It r
 
 What stays is the loop. It's the shape of 48% of the fear songs in the eighties (6.5 of 13.5) and of around 30% in every decade after that. A chorus can also be a way of staying stuck.
 
-## An embedding sees the language first, and the fear only if you ask {#what-embeddings-see-and-what-they-miss}
+## Asked where the threat is, an embedding sees part of the move too {#what-embeddings-see-and-what-they-miss}
 
-Everything so far came from a reader that recognizes 92% of the songs. Did it find the move in the lyrics, or did it already know about it? The embedding model, which has nothing but the text, can help us find out, though not on the first try.
-
-The most natural attempt is to let the subtopics come out on their own, with BERTopic over the embeddings. When I tried it, the groups turned out to be mostly language and vocabulary.
-
-{{< figure class="wide" link="/research/fear-lyrics/story/en/fear-language-geometry.svg" src="/research/fear-lyrics/story/en/fear-language-geometry.svg" alt="Three UMAP projections of the same blocks: with E5 small and E5 large two islands appear by language; removing each language's mean mixes them" caption="Uncorrected, the five nearest neighbors of every song are in its own language. Removing each language's mean brings that share back to chance." >}}
-
-With E5 small and with E5 large, **100%** of each song's five nearest neighbors are in its own language. The model also takes an instruction, *represent what the speaker fears, where the threat comes from, and how they respond*, and that alone doesn't fix it. What works is removing each language's mean, as [Libovický, Rosa, and Fraser](https://aclanthology.org/2020.findings-emnlp.150/) propose: the share drops to 51%, which is chance (E5 small stays at 57%). Any analysis of bilingual lyrics that skips this step will discover, with great confidence, that English and Spanish are different.
-
-### Without the language, the map gathers scenes and choruses
-
-{{< figure class="wide" link="/research/fear-lyrics/story/en/fear-map-vs-question.svg" src="/research/fear-lyrics/story/en/fear-map-vs-question.svg" alt="Left: UMAP of 320 fear passages colored by where the threat sits, mixed. Right: the songs on the outside-inside axis, ordered by zone" caption="The same fear passages, without the language signal. The free map shows tendencies without borders; the axis separates the zones the readers marked." >}}
-
-Taking the language out doesn't make the fear appear. Free clustering of the songs becomes unstable (bootstrap ARI ≈ 0.4) and hardly resembles the readers' categories (NMI ≈ 0.3). A passage's neighbors share a scene, a vocabulary, or a chorus, but not the place of the threat: a 10-nearest-neighbor classifier gets the zone right in 59% of the passages, and always answering "outside" gets 65%. UMAP and BERTopic are still good for exploring. Nobody asked them where the threat was.
-
-### With two poles written by hand, the axis tells outside from inside
-
-Asking an embedding space a question means writing examples of both answers. For each dimension I wrote two poles of anchor sentences, half in English and half in Spanish, as parallel translations: 16 per pole for where the threat is and for how the voice responds, 12 for whether the fear belongs to an "I" or a "we." *I'm afraid of the stranger who keeps spying on my house* is at one pole and *I'm scared of my own thoughts; I can't trust myself* at the other. In the second dimension, it's *I'm scared, so I hide and wait for it to pass* against *I'm scared, but I stand up and face it*: the fear is the same, and only the answer changes. The axis is the difference between the poles, an idea that comes from [Kozlowski, Taddy, and Evans's geometry of culture](https://arxiv.org/abs/1803.09288) and from [SemAxis](https://arxiv.org/abs/1806.05521), and every lyric gets projected onto it. The table says how often the axis correctly orders a pair of songs that the readers had separated; 0.5 is chance. The second column tests the axis of "I" against "we" on the songs whose threat is collective. In the third, confronting includes deciding to act, and fleeing includes freezing, pleading, and giving up.
-
-| AUC against the readings [90% interval] | Outside → inside | Collective threat | Flee → confront |
-| --- | ---: | ---: | ---: |
-| Multilingual MiniLM | 0.77 [0.61–0.91] | 0.77 [0.65–0.88] | 0.54 [0.38–0.70] |
-| E5 small | 0.79 [0.64–0.92] | 0.73 [0.61–0.84] | 0.69 [0.55–0.83] |
-| E5 large instruct, no instruction | 0.85 [0.74–0.94] | 0.80 [0.69–0.89] | 0.69 [0.54–0.84] |
-| **E5 large instruct, with fear instruction** | **0.89 [0.79–0.96]** | **0.85 [0.74–0.93]** | **0.72 [0.57–0.85]** |
-| Songs compared | 10 inside vs 34 outside | 22 collective vs 34 other | 22 confront vs 17 flee |
-
-The outside-to-inside axis gets 100% of the anchor sentences held out while building it, and with the songs it reaches **0.89**. The intervals are wide because there are 56 songs. In paired bootstrap comparisons, the large model with the instruction beats MiniLM on all three axes and E5 small on two. Against the same model without the instruction it gains between 0.02 and 0.05, and the intervals for that difference include zero (+0.035 [−0.012, +0.085] on the outside-to-inside axis), so I can't claim the instruction helps.
+Everything so far came from a reader that recognizes 92% of the songs. Did it find the move in the lyrics, or did it already know about it? The embedding model, which has nothing but the text, can help us find out, though not on the first try. Left alone, it separates the songs by language; with the language removed, what ends up close together are passages that share a scene or a chorus. You have to ask it, with example sentences for both answers: a threat outside or inside, a voice that flees or one that confronts. How to ask, and how far to trust the answer, has [a post of its own](/post/2026-12-29-ask-the-embedding-before-the-map/). What matters here is that the question works: given a song the readers heard as inside and one they heard as outside, the axis puts them in the right order 89% of the time (AUC 0.89, 90% interval from 0.79 to 0.96).
 
 {{< figure class="wide" link="/research/fear-lyrics/story/en/fear-compass.svg" src="/research/fear-lyrics/story/en/fear-compass.svg" alt="Scatter of the 56 fear songs on two semantic axes, colored by where the threat sits, and period means with intervals" caption="The axes were built without knowing where the readers put the threat; the colors show it. Songs the readers read as inside tend to sit on the right. On the right of the figure, period means: the outside→inside shift, with the street returning in the 2010s." >}}
 
-That gives us a partial answer about the reader. Without knowing where the readers put the threat, the axis moves inward by **+0.23 standard deviations per decade** (p = 0.01; q = 0.065). All four encoders go the same way, between +0.20 and +0.27 (p ≤ 0.024), and the path repeats the zigzag of the readings: forward in the 2000s, back in the 2010s, forward again. That suggests the move is in the text, and not only in what the reader already knew. The axis for fleeing or confronting barely moves (p = 0.21).
+That gives us a partial answer about the reader. Without knowing where the readers put the threat, the axis moves inward by **+0.23 standard deviations per decade** (p = 0.01; q = 0.065). All four encoders (three models, one of them with and without an instruction) go the same way, between +0.20 and +0.27 (p ≤ 0.024), and the path repeats the zigzag of the readings: forward in the 2000s, back in the 2010s, forward again. That suggests the move is in the text, and not only in what the reader already knew. The axis for fleeing or confronting barely moves (p = 0.21).
 
-What the model recognizes best is scenes. In the right-hand column of the subtopic heatmap, it can tell war (AUC 0.99, with only 4 songs), control in a relationship (0.82), street and crime (0.81), and monsters (0.80). With poverty (0.50), fame (0.53), and family (0.54) it's close to guessing. You recognize a war by what it names. Poverty, in a song, is often the background of another story, and that may be why it slips past; one way to check would be to write poverty anchors as concrete scenes, like an eviction or a layoff.
-
-### The vector places a lyric but doesn't follow it
-
-That leaves the arc, and there embeddings get only halfway. The correlation between the state readers give each block and its position on the agency axis is 0.32 overall. Within a single song it falls, on average, to **0.15**, over the 116 songs that allow the comparison. The vector places a lyric and hardly notices when the voice changes state, which is what separates *Ansiedad* from *Anti-Hero*: both are afraid of their own head, and only in the first does the voice come to decide something. For that, someone still has to read.
+Inside a song it's much less help. There, that second axis has an average correlation of 0.15 with the state the readers gave the voice, over 116 songs, so what this essay says about arcs rests on the readings alone.
 
 ## Part of the contrast is mine, from choosing the songs
 
-Of the 56 fear songs, 24 are in the corpus because I picked them for their fear. Without them, 32 are left. The inner threat then rises 3.5 points per decade instead of 8.2, the collective one falls 10.9, and the axis moves +0.20 standard deviations. The direction is the same, but the p-values land between 0.07 and 0.37. Part of the contrast came from my selection, and what I stand behind is the direction of the change, not its size. The studies with thousands of lyrics support that direction in what they measure, which is the first person and the mood rather than where the threat is.
+Of the 56 fear songs, 24 are in the corpus because I picked them for their fear. Without them, 32 are left. The inner threat then rises 3.5 points per decade instead of 8.2, the collective one falls 10.9, and the outside-to-inside axis moves +0.20 standard deviations. The direction is the same, but the p-values land between 0.07 and 0.37. Part of the contrast came from my selection, and what I stand behind is the direction of the change, not its size. The studies with thousands of lyrics support that direction in what they measure, which is the first person and the mood rather than where the threat is.
 
 Other checks come out better. With only the 50 songs where both readings see fear, the trends hold or get stronger: +9.2 points per decade for the inner threat (p = 0.01) and −13.5 for the collective one (p = 0.008). With the Benjamini–Hochberg correction over the 18 slopes, the five strongest results (the first person, the collective threat, the outside-to-inside axis, episodic fear, and the inner threat) end up with q between 0.065 and 0.084, which passes a false discovery rate of 10% but not one of 5%. Escalation, the turn to agency, and confronting or deciding as a response have p > 0.05 and are only suggestive.
 
 And all of this is lyrics. There's no audio here, no performance, no audience, and the year a song comes out isn't the year people listen to it. To know the size of the change, we'd need songs drawn from the charts without looking at what they're about, and people reading at least some of them.
 
-## Remove the language, ask, and go back to reading
+## Fear moved inside, and love stayed
 
 In this sample's eighties, fear usually happened outside and the song told us about it. In the 2020s the most frequent place is inside, and the song confesses it, sometimes to get out of it. What lasts is love, as the thing we're afraid to lose, and the chorus that keeps circling without settling anything.
 
-To see something like this with embeddings, I propose this order. First remove the language, because while it's there the neighbors mostly tell you what language the text is in. Then write the question, with anchor sentences at both poles, and check the axis against a reading done separately. And when what matters is a movement inside the text, go back and read it. If the reader is a language model, find out how many of those texts it recognizes before you believe it.
-
-The second step is where it costs you. A free map doesn't make you decide anything; an axis makes you write down in advance what counts as "outside" and what counts as "inside," and anyone reading the result is entitled to argue with those sentences. You also have to accept that the reader wasn't blind, and say by how much. In this sample, only four fear songs are left that the model couldn't name. One is *Ansiedad*, and both readings placed the threat in her own mind.
+If you give this kind of reading to a language model, find out how many of the texts it recognizes before you believe it, and set it beside a second measurement that isn't told the answer you want to check. The price is admitting that the reader wasn't blind, and saying by how much. In this sample, only four fear songs are left that the model couldn't name. One is *Ansiedad*, and both readings placed the threat in her own mind.
 
 <details>
 <summary><strong>Method, data, and reproduction</strong></summary>

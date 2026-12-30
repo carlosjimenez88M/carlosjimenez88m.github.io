@@ -39,6 +39,7 @@ essays:
   2026-10-19-statistical-luck-winners: { line: ai-engineering, next: 2026-10-26-statistical-luck-ai-evaluation }
   2026-10-26-statistical-luck-ai-evaluation: { line: ai-engineering }
   2026-12-22-four-tests-before-trusting-a-retriever: { line: ai-engineering }
+  2026-12-29-ask-the-embedding-before-the-map: { line: ai-engineering, bridge: narrative-arcs, next: 2026-10-11-fear-songs-embeddings }
 
   edge-computing: { line: edge-ai }
   mlops_raspberrypi5: { line: edge-ai }
