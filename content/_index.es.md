@@ -15,7 +15,7 @@ home:
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
     - value: "20,40 % → 107,01 %"
       origin: "Proyecto propio, con precios de vivienda"
-      text: "es el error medio de un mismo modelo con los datos preparados como en el entrenamiento, y como los prepara su API. La API responde sin errores en los dos casos."
+      text: "fue el error medio de un mismo modelo con los datos preparados como en el entrenamiento, y como los preparaba su API. Nada lanzaba un error. Ya está corregido."
       link: "MLOps, parte 3"
       essay: anatomia-pipeline-mlops-parte-3
     - value: "35 % → 17 %"

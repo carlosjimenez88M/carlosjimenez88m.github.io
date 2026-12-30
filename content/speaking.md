@@ -18,7 +18,7 @@ In 8 of 16 answers written from passages picked by similarity, the model cited a
 
 ### Same model, five times the error
 
-An API prepares the data differently from training, and the same model's average error is 107.01% through the API, against 20.40% with the training preprocessing, while the API answers without errors. The audience leaves with a parity test that catches it. [Read the essay](/post/anatomia-pipeline-mlops-part-3-en/).
+In a project of my own, the API prepared the data differently from training. The same model's average error was 107.01%, against 20.40% with the right preprocessing, and nothing raised an error. The audience leaves with a parity test that catches it. [Read the essay](/post/anatomia-pipeline-mlops-part-3-en/).
 
 ### Read it backwards
 

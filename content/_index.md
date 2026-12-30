@@ -15,7 +15,7 @@ home:
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
     - value: "20.40% → 107.01%"
       origin: "Project of my own, with house prices"
-      text: "is the average error of one model with the data prepared as in training, and as its API prepares it. The API answers without errors either way."
+      text: "was the average error of one model with the data prepared as in training, and as its API prepared it. Nothing raised an error. It has since been fixed."
       link: "MLOps, part 3"
       essay: anatomia-pipeline-mlops-part-3-en
     - value: "35% → 17%"

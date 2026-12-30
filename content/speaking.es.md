@@ -18,7 +18,7 @@ En 8 de 16 respuestas con pasajes elegidos por similitud, el modelo citó otro c
 
 ### El mismo modelo, cinco veces el error
 
-Una API prepara los datos de otra forma que el entrenamiento, y con ellos el error medio del mismo modelo es del 107,01 %, frente al 20,40 % con el preprocesamiento del entrenamiento. La API responde sin errores. El público se lleva una prueba de paridad que lo detecta. [Lee el ensayo](/es/post/anatomia-pipeline-mlops-parte-3/).
+En un proyecto propio, la API preparaba los datos de otra forma que el entrenamiento. El error medio del mismo modelo era del 107,01 %, frente al 20,40 % con el preprocesamiento correcto, y nada lanzaba un error. El público se lleva una prueba de paridad que lo detecta. [Lee el ensayo](/es/post/anatomia-pipeline-mlops-parte-3/).
 
 ### Léelo al revés
 
