@@ -4,7 +4,7 @@ Uso: remate.py verbo   -> out/remate_verbo.json     solo necesita lyrics.json y 
      remate.py temas   -> out/remate_temas.json     necesita coder2.json de ref (segundo codificador)
      remate.py carrera -> out/remate_carrera.json
 """
-import json, re, sys
+import csv, json, re, sys
 sys.path.insert(0, 'src')
 import numpy as np, pandas as pd
 from scipy import stats as st
@@ -52,7 +52,7 @@ def verbo():
     R['artista_como_unidad'] = {f'{m} frente a {o}': {k: pred(z[k], Z[m][k]) for k in K3} for m in ('todas', 'nuevas') for o, z in (('bandas', Z['bandas']), ('pop', Z['pop']), ('los 32', otros))}
     top = {k: Z['todas'][k].reindex(TOP).dropna() for k in K3}
     R['misma_regla_que_las_bandas'] = {k: dict(n=len(v), media=r3(v.mean()), por_cancion={s: r3(x) for s, x in v.items()},
-                                                 puesto_entre_33=int((otros[k].groupby(otros[k].index.str[:3]).mean() < v.mean()).sum()) + 1) for k, v in top.items()}
+                                                 puesto_entre_33=int(((otros[k].groupby(otros[k].index.str[:3]).mean() - v.mean()) * (-1 if k == 'pasado' else 1) > 0).sum()) + 1) for k, v in top.items()}      # 1 = el que más gira
     # la z crece con la raíz del número de bloques: se repite con r y con la longitud como covariable
     R['longitud'] = {}
     for k in K3:
@@ -64,15 +64,8 @@ def verbo():
         s = np.sqrt(((y - X @ b) ** 2).sum() / (len(y) - 3) * np.linalg.inv(X.T @ X)[1, 1])
         R['longitud'][k] = dict(r_media={g: r3(v.mean()) for g, v in r.items()}, mana_ajustado_por_bloques=r3(b[1]), ee=r3(s), p=r3(2 * st.t.sf(abs(b[1] / s), len(y) - 3)))
     # quién firma la letra
-    c = json.load(open('private/cobertura.json'))['tracks']
     S = G['todas'][0]
-    nm = lambda s: re.sub(r'[^a-z0-9]', '', C.strip(re.sub(r'\s*[\(\[].*?[\)\]]', '', s)))
-    firma = {}
-    for x in c:
-        if x['kind'] != 'song' or not x['songwriter']: continue
-        l = x['songwriter'].split(';')[0].replace('letra:', '').strip()
-        for s in S:
-            if C.YEAR[s[:3]] == x['year'] and nm(S[s]['title']) == nm(x['title']): firma[s] = l
+    firma = {x['id']: x['letra'] or x['autores'] for x in csv.DictReader(open('sources/credits.csv')) if x['en_el_estudio'] == 'sí'}
     F_ = {'Fher solo': [s for s, l in firma.items() if l == 'Fher Olvera'], 'otra pluma': [s for s, l in firma.items() if l in OTRA_PLUMA], 'Fher y Álex sin separar letra': [s for s, l in firma.items() if '·' in l]}
     R['firma'] = {g: dict(canciones=len(v), **{k: T.pendiente({s: B['todas'][s] for s in v if s in B['todas']}, k, rng) for k in K3}) for g, v in F_.items()} | dict(sin_dato=len(S) - sum(map(len, F_.values())))
     tm = json.load(open('out/temas_94.json'))

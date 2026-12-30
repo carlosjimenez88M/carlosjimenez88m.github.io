@@ -10,6 +10,7 @@ confection==0.1.5
 curated-tokenizers==0.0.10
 curated-transformers==0.1.1
 cymem==2.0.16
+es-core-news-md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl
 es-dep-news-trf @ https://github.com/explosion/spacy-models/releases/download/es_dep_news_trf-3.8.0/es_dep_news_trf-3.8.0-py3-none-any.whl
 filelock==4.7.0
 fsspec==2026.9.0

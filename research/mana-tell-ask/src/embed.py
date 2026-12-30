@@ -5,11 +5,16 @@ sys.path.insert(0, 'src')
 import numpy as np, torch; torch.set_num_threads(4)
 import corpus as C
 H = os.path.expanduser('~/.cache/huggingface/hub/')
+# Carpeta y prefijo de cada modelo. La carpeta se busca al codificar, para que importar este archivo no exija tener los cuatro.
 MODELS = {
- 'bge': (glob.glob(H + 'models--BAAI--bge-m3/snapshots/5617a9f*')[0], ''),
- 'e5': (glob.glob(os.environ.get('E5_HUB', H) + 'models--intfloat--multilingual-e5-large-instruct/snapshots/*')[0], 'Instruct: Retrieve semantically similar text\nQuery: '),
- 'qwen': (glob.glob('hf/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/*')[0], ''),
- 'minilm': (glob.glob(H + 'models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c21*')[0], '')}
+ 'bge': (H + 'models--BAAI--bge-m3/snapshots/5617a9f*', ''),
+ 'e5': (os.environ.get('E5_HUB', H) + 'models--intfloat--multilingual-e5-large-instruct/snapshots/*', 'Instruct: Retrieve semantically similar text\nQuery: '),
+ 'qwen': ('hf/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/*', ''),
+ 'minilm': (H + 'models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c21*', '')}
+def carpeta(name):
+    d = glob.glob(MODELS[name][0]) or glob.glob(MODELS[name][0].replace(H, 'hf/hub/'))
+    if not d: raise SystemExit(f'falta el modelo {name}: {MODELS[name][0]} (paso 1 del README)')
+    return d[0]
 VIEWS, SEGS = ('cantada', 'sinrep', 'versos', 'coro'), ('estrofa', 'win4', 'pausa')
 h = lambda t: hashlib.sha1(t.encode()).hexdigest()[:16]
 def texts_of(songs):
@@ -29,7 +34,7 @@ def encode(T, name, path):
     todo = [k for k in T if k not in old]
     if todo:
         from sentence_transformers import SentenceTransformer
-        p, pre = MODELS[name]; m = SentenceTransformer(p, device='mps', local_files_only=True); m.max_seq_length = 512; t0 = time.time()
+        pre = MODELS[name][1]; m = SentenceTransformer(carpeta(name), device='mps', local_files_only=True); m.max_seq_length = 512; t0 = time.time()
         E = m.encode([pre + T[k] for k in todo], batch_size=16, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True).astype(np.float32)
         old.update(dict(zip(todo, E))); np.savez(f, **old); print(name, len(todo), E.shape, round(time.time() - t0), 's', 'nan', int(np.isnan(E).sum()), flush=True)
         del m; torch.mps.empty_cache()

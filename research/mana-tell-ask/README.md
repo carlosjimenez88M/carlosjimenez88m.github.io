@@ -14,6 +14,7 @@ Lo corrieron agentes de IA, sin llamadas de pago. Las medidas nuevas usan modelo
 | `figures.py` | Dibuja las ocho figuras, en los dos idiomas y con versión para teléfono. Solo usa la biblioteca estándar. |
 | `out/` | Los resultados que cita el artículo, tal como los escribió cada script. |
 | `src/` | El análisis de las letras (Python y R) y `src/sound/`, el del audio. |
+| `sources/` | De dónde salió cada letra (id de LRCLIB y huella SHA-256) y quién la firma. |
 | `hypotheses/` | Las hipótesis escritas antes de medir y diez candados con fecha, nueve de ellos con la huella SHA-256 del código (al cuarto le falta). |
 
 ## Comprobar sin las letras
@@ -63,7 +64,7 @@ No estaba previsto y es exploratorio: el corte entre 2006 y 2011, cómo piden la
 
 La primera versión citaba una revisión de 243 verbos, ninguno de los discos de 1990 a 1995. La reemplaza `data/verb_audit.csv`: la canción, el número de verso, la clase que puso el programa y la que puso un modelo al releer sin verla. `program` queda vacío donde el programa no vio el verbo.
 
-Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la hora y la huella las puso el mismo agente que hizo el análisis. `embed.py` y `lexicon.py` no coinciden con su huella: al publicarlos se cambió en cada uno la línea con la ruta de una carpeta local. Todo lo demás coincide.
+Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la hora y la huella las puso el mismo agente que hizo el análisis. `embed.py` y `lexicon.py` no coinciden con su huella: al publicarlos se cambió en cada uno la línea con la ruta de una carpeta local, y `embed.py` busca ahora cada modelo al usarlo y dice cuál falta. Todo lo demás coincide.
 
 ## Columnas de `songs.csv`
 
@@ -79,13 +80,65 @@ Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la
 | `deriva_sin_repetir`, `deriva_cantada` | Si las estrofas se alejan al avanzar, sin líneas repetidas y tal como se canta |
 | `verbos_nosotros` | Verbos en primera persona del plural |
 
+## Las tablas de `sources/`
+
+`transcriptions.csv` tiene una fila por letra. `conjunto` dice para qué se usó: `base`, las 35 canciones de 1990, 1992 y 1995; `ext`, las 59 de 1997 a 2015; `alt`, otra transcripción de esas 94; `tem`, quince de los ochenta; `noc`, nueve regrabaciones de 2025; `ref`, rock; y `pop`. En el rock, `anio` es el que daba iTunes.
+
+`credits.csv` tiene los autores de las 94 canciones, con el enlace a la revisión de Wikipedia que los da. `letra` y `musica` van separadas cuando la página las separa, y si no, en `autores`. `en_el_estudio` marca los 80 créditos que usó `remate.py`. Quedaron fuera los 13 de 2011, que no se habían comprobado, y «Somos más americanos», que es una versión.
+
 ## Repetir el análisis
 
-Hacen falta las letras y dos entornos de Python 3.12 (`requirements.txt` y, para la morfología, `requirements-ud.txt`), R 4.6 con `widyr`, `tidygraph` y `ggraph`, y los modelos BGE-M3, multilingual-e5-large-instruct, Qwen3-Embedding-0.6B y MiniLM en `hf/`. Todo se corre desde esta carpeta.
+Todo corre en local, sin API de pago. Hace falta un Mac con chip de Apple, porque los embeddings usan su GPU y el segundo modelo de temas usa MLX; [uv](https://docs.astral.sh/uv/); y R 4.6 con `dplyr`, `tidyr`, `readr`, `igraph`, `widyr`, `tidygraph`, `ggraph` y `jsonlite`. Los comandos se corren en zsh, desde esta carpeta.
 
-1. `private/base/lyrics.json` son las letras de 1990, 1992 y 1995, que baja [`collect_lyrics.py`](../mana-angeles/collect_lyrics.py). Las demás las bajan `collect_ext.py`, `collect_ref.py`, `collect_pop.py`, `collect_poe.py`, `vecinos.py bajar` y `vecinos2.py bajar`, cada una a su carpeta de `private/`.
-2. `.venv-ud/bin/python src/dump_verbs.py` guarda en `private/` los infinitivos que lee `features.py`. También hace falta WordNet en español, que se baja con `.venv/bin/python -m nltk.downloader -d nltk wordnet omw-2.0`; sin él, `features.py` imprime «falta…» y sigue con cero palabras de daño.
-3. `src/run_set.sh private/base private/ext …` anota los verbos y calcula los embeddings; `src/run_vecinos.sh` hace lo mismo con la prosa.
-4. Cada script dice en su primera línea qué lee y qué escribe. `export_public.py` arma `data/` y `figures.py` dibuja.
+**1. Entornos y modelos.** El código busca BGE-M3, E5 y MiniLM en la carpeta habitual de Hugging Face, y los dos modelos de Qwen en `hf/`.
 
-El audio de 1995 (cinco pistas) tampoco se publica. `src/sound/` contiene los scripts que lo midieron y los tiempos de cada estrofa.
+```bash
+uv venv .venv --python 3.12 && uv pip install --python .venv -r requirements.txt
+uv venv .venv-ud --python 3.12 && uv pip install --python .venv-ud -r requirements-ud.txt
+source .venv/bin/activate
+python -m nltk.downloader -d nltk wordnet omw-2.0
+hf download BAAI/bge-m3 --revision 5617a9f61b028005a4858fdac845db406aefb181 --exclude 'onnx/*'
+hf download intfloat/multilingual-e5-large-instruct --revision 274baa43b0e13e37fafa6428dbc7938e62e5c439 --exclude 'onnx/*'
+hf download sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 --revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42 --exclude 'onnx/*' --exclude 'openvino/*' --exclude '*.h5' --exclude '*.bin'
+export HF_HOME=$PWD/hf OMP_NUM_THREADS=4
+hf download Qwen/Qwen3-Embedding-0.6B --revision 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+hf download mlx-community/Qwen2.5-7B-Instruct-4bit
+```
+
+Sin WordNet, `features.py` imprime «falta…» y sigue con cero palabras de daño. `coder2.py` carga la última revisión de Qwen2.5-7B; la del estudio es `c26a38f`.
+
+**2. Letras y textos.** Todo queda en `private/`, que Git ignora.
+
+```bash
+python src/collect_ids.py
+.venv-ud/bin/python src/base.py
+.venv-ud/bin/python src/dump_verbs.py
+mkdir -p private/poe && python src/collect_poe.py && python src/poe_build.py
+python src/vecinos.py bajar && python src/vecinos2.py bajar
+```
+
+`collect_ids.py` baja las transcripciones que usó el estudio, por el id de LRCLIB que guarda `sources/transcriptions.csv`, y avisa si alguna cambió. Las encontraron `collect_ext.py`, `collect_ref.py`, `collect_pop.py` y `local_sets.py`, que buscan por título: hoy podrían traer otras.
+
+**3. Verbos, embeddings y temas del segundo modelo.** `--lector` le pide a Qwen2.5-7B el tema de cada canción. `juntar.py` une las 35 canciones de 1990 a 1995 con las 59 nuevas.
+
+```bash
+src/run_set.sh --lector private/base private/ext private/ref
+src/run_set.sh private/alt private/tem private/noc private/pop private/poe
+src/run_vecinos.sh private/vec private/car private/dis private/art
+python src/juntar.py private/m94 private/base private/ext
+```
+
+**4. Los análisis.** `run_all.sh` corre cada script con los argumentos del estudio y vuelve a escribir `out/`, `data/` y las figuras. Después, Git dice qué salió distinto.
+
+```bash
+src/run_all.sh
+git diff --stat . ../../static
+```
+
+## Qué se comprobó y qué no se puede repetir
+
+El 29 de diciembre de 2026 se siguieron estos pasos en una copia limpia del repositorio, con entornos y modelos recién bajados, en el mismo Mac del estudio. Las 468 transcripciones coincidieron con su huella. De los 48 archivos de resultados se volvieron a escribir 45, y salieron idénticos a los publicados. `revision.py` se añadió después y se corrió sobre esa misma copia.
+
+Los otros tres son los del sonido: `acople_control.json`, `acople_umbral.json` y `voz_giro.json`. Hacen falta las cinco pistas de 1995, que no se publican, y los embeddings de OpenAI del estudio anterior. Por eso la figura de letra y música solo se puede volver a dibujar con `data/coupling.json`. `src/sound/` contiene los scripts que midieron las pistas y los tiempos de cada estrofa.
+
+Tampoco hay un script para dos lecturas que hizo un modelo: los temas del primer codificador (`src/coding.py`) y la relectura de los verbos (`data/verb_audit.csv`). Se publican tal como quedaron. Las biografías, las cartas y los discursos se bajan de Wikipedia y Wikisource como estén ese día, y una edición puede mover sus cifras.
