@@ -17,7 +17,7 @@ readerGuide:
   scope: "Un solo proyecto, con el dataset público de viviendas de California y el repositorio como estaba en febrero de 2026 (commit 22f75b5). Las métricas de los sweeps son algo optimistas, porque sus hiperparámetros se eligieron mirando el test. El API y los tests se tratan en las otras dos partes."
 ---
 
-> **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: del precio a los datos →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)
+> **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: del precio a los datos →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: Drift y monitoreo →](/es/post/anatomia-pipeline-mlops-parte-4/)
 
 Este pipeline comparó cinco algoritmos para predecir el valor mediano de las viviendas de un distrito, y ganó gradient boosting, con un error porcentual absoluto medio (MAPE) de 16,98 %. El modelo que quedó en el registro, en enero, es un random forest, y el suyo es de 20,40 %.
 
@@ -53,6 +53,12 @@ En la [Parte 3: Producción](/es/post/anatomia-pipeline-mlops-parte-3/):
 - [Los tests: fixtures, mocks y cobertura](/es/post/anatomia-pipeline-mlops-parte-3/#testing)
 - [Patrones de producción](/es/post/anatomia-pipeline-mlops-parte-3/#production-patterns)
 - [Conclusiones de la serie](/es/post/anatomia-pipeline-mlops-parte-3/#conclusiones)
+
+En la [Parte 4: Drift y monitoreo](/es/post/anatomia-pipeline-mlops-parte-4/):
+
+- [Qué compara el chequeo de drift](/es/post/anatomia-pipeline-mlops-parte-4/#drift)
+- [El error, segmento por segmento](/es/post/anatomia-pipeline-mlops-parte-4/#segments)
+- [Cómo arranca el API sin MLflow](/es/post/anatomia-pipeline-mlops-parte-4/#fallback)
 
 <a name="filosofía"></a>
 ## Ser ordenado importa más que ser inteligente

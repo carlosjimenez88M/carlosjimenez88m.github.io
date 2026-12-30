@@ -29,10 +29,12 @@ essays:
   mlflow_genai: { line: ai-engineering }
   anatomia-pipeline-mlops-part-1-en: { line: ai-engineering, next: anatomia-pipeline-mlops-part-2-en }
   anatomia-pipeline-mlops-part-2-en: { line: ai-engineering, next: anatomia-pipeline-mlops-part-3-en }
-  anatomia-pipeline-mlops-part-3-en: { line: ai-engineering }
+  anatomia-pipeline-mlops-part-3-en: { line: ai-engineering, next: anatomia-pipeline-mlops-part-4-en }
+  anatomia-pipeline-mlops-part-4-en: { line: ai-engineering }
   anatomia-pipeline-mlops-parte-1: { line: ai-engineering, next: anatomia-pipeline-mlops-parte-2 }
   anatomia-pipeline-mlops-parte-2: { line: ai-engineering, next: anatomia-pipeline-mlops-parte-3 }
-  anatomia-pipeline-mlops-parte-3: { line: ai-engineering }
+  anatomia-pipeline-mlops-parte-3: { line: ai-engineering, next: anatomia-pipeline-mlops-parte-4 }
+  anatomia-pipeline-mlops-parte-4: { line: ai-engineering }
   2026-09-08-mlflow-prompt-engineering: { line: ai-engineering }
   2026-09-11-memory-is-not-context: { line: ai-engineering }
   2026-10-12-statistical-luck-reference: { line: ai-engineering, next: 2026-10-19-statistical-luck-winners }
