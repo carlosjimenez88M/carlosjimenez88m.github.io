@@ -11,7 +11,7 @@ def main():
     image = Image.new('RGB', (1200, 630), '#f6f4ee')
     draw = ImageDraw.Draw(image)
     draw.rectangle((0, 0, 12, 630), fill='#2465a4')
-    draw.text((66, 43), 'THE PROBABILITY ENGINE', fill='#242424', font=font(24))
+    draw.text((66, 43), 'CARLOS DANIEL JIMÉNEZ', fill='#242424', font=font(24))
     draw.line((66, 96, 1134, 96), fill='#cdd0cc', width=2)
     draw.text((66, 131), 'MUSIC · EMBEDDINGS · RAG', fill='#2465a4', font=font(22))
     title = ['When the motif returns,', 'does its meaning', 'return too?']
