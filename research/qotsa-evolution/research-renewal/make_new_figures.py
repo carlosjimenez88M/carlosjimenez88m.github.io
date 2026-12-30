@@ -1,6 +1,7 @@
-"""Generate EN and ES (desktop + mobile) SVG figures for the revised QOTSA essay:
+"""Generate EN and ES (desktop + mobile) SVG figures for the QOTSA essay and the essay on its sentence test:
   1. relational-benchmark*.svg   (the 70 confirmed pairs, all 210 behind them, and the surface-order gap)
-  2. directional-axis-check*.svg (synthetic reversal-invariance proof + 6 closely read songs, each on its own axis)
+  2. same-answer*.svg            (what each model does with the four queries of a pair, over all 210)
+  3. directional-axis-check*.svg (synthetic reversal-invariance proof + 6 closely read songs, each on its own axis)
 
 Matches the exact visual language of existing QOTSA SVGs (#fbfaf6 canvas, #24343a ink,
 #52666e muted, #008f83 teal, #5b5bd0 indigo, #c25e22 terracotta).
@@ -199,6 +200,99 @@ def build_relational_svg(rel, checks, lang="en", mobile=False):
     return svg_wrap(W, H, m_title, m_sub, "\n".join(lines))
 
 
+def build_same_answer_svg(rel, lang="en", mobile=False):
+    """The four outcomes of a pair, as bars over the 70 pairs of each kind. A coin is the reference."""
+    en = lang == "en"
+    teal, rust, indigo, rest, ink, muted = "#008f83", "#c25e22", "#5b5bd0", "#dfe5e2", "#24343a", "#52666e"
+    models = [("e5_small", "E5 small"), ("minilm", "MiniLM"), ("bge_m3", "BGE-M3"), ("e5_large", "E5 large"),
+              ("ms_marco_minilm_l6", "MS MARCO MiniLM ★"), ("bge_reranker_v2_m3", "BGE reranker ★" if en else "Reranker de BGE ★")]
+    kinds = ("order", "roles", "condition")
+    n = {k: rel["models"]["bge_m3"]["all_pairs"]["by_category"][k]["n_items"] for k in kinds}
+    n_all, n_ok = rel["n_items"], rel["n_confirmed_items"]
+
+    def outcomes(key, kind):
+        f = rel["models"][key]["all_pairs"]["by_category"][kind]
+        right = round(f["every_comparison_right"] * f["n_items"])
+        same, order = f["same_answer_to_every_query"]["pairs"], f["follows_word_order"]["pairs"]
+        return right, same, order, f["n_items"] - right - same - order
+
+    colors = (teal, rust, indigo, rest)
+    if en:
+        title = "On order, the same answer; on roles, it depends on the model"
+        sub1 = f"In each pair, two queries ask for one sentence and two for the other. Bars: all {n_all} pairs, {n['order']} of each kind."
+        sub2 = f"A language model wrote them and another confirmed {n_ok}. No person has validated them yet."
+        heads = {"order": "Order: what happened first", "roles": "Roles: who does what to whom", "condition": "Condition: if, only if"}
+        legend = ("All four right", "Same sentence for all four", "Follows the query’s word order", "Anything else")
+        coin = "A coin, on average"
+        m_title, m_sub = "Same sentence for all four queries", f"All {n_all} pairs, not yet validated by people. ★ Reranker."
+        foot = "★ Reranker. Each number is a count of pairs."
+    else:
+        title = "Con el orden, la misma respuesta; con los papeles, depende del modelo"
+        sub1 = f"En cada par, dos consultas piden una frase y dos piden la otra. Barras: los {n_all} pares, {n['order']} de cada clase."
+        sub2 = f"Los escribió un modelo de lenguaje y otro confirmó {n_ok}. Ninguna persona los ha validado todavía."
+        heads = {"order": "Orden: qué pasó primero", "roles": "Papeles: quién le hace qué a quién", "condition": "Condición: if, only if"}
+        legend = ("Acierta las cuatro", "La misma frase para las cuatro", "Sigue el orden de la consulta", "Otra combinación")
+        coin = "Una moneda, en promedio"
+        m_title, m_sub = "La misma frase para las cuatro", f"Los {n_all} pares, sin validar por personas. ★ Reranker."
+        foot = "★ Reranker. Cada número cuenta pares."
+
+    def bar(x0, width, y, height, counts, total, size):
+        out, x = [], x0
+        for count, color in zip(counts, colors):
+            w = width * count / total
+            if w:
+                out.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{height}" fill="{color}"/>')
+            if color != rest and w >= 14:
+                out.append(f'<text x="{x + w / 2:.1f}" y="{y + height / 2 + size * 0.36:.1f}" font-size="{size}" font-weight="700" fill="#ffffff" text-anchor="middle">{count}</text>')
+            x += w
+        return out
+
+    def coin_bar(x0, width, y, height, total):
+        return [part.replace("<rect ", '<rect fill-opacity="0.55" ') for part in bar(x0, width, y, height, (total / 16, total / 8, total / 16, total * 3 / 4), total, 0) if part.startswith("<rect")]
+
+    if not mobile:
+        W, H = 1080, 420
+        lines = [f'<text x="30" y="38" font-size="24" font-weight="700" fill="{ink}">{esc(title)}</text>',
+                 f'<text x="30" y="61" font-size="13.5" fill="{muted}">{esc(sub1)}</text>',
+                 f'<text x="30" y="79" font-size="13.5" fill="{muted}">{esc(sub2)}</text>']
+        x = 30
+        for color, label in zip(colors, legend):
+            lines.append(f'<rect x="{x}" y="99" width="13" height="13" fill="{color}"/>')
+            lines.append(f'<text x="{x + 19}" y="110" font-size="12" fill="{ink}">{esc(label)}</text>')
+            x += 44 + 6.4 * len(label)
+        row = {i: 160 + 31 * i + (10 if i >= 4 else 0) + (10 if i >= 6 else 0) for i in range(len(models) + 1)}
+        for i, (_, label) in enumerate(models):
+            lines.append(f'<text x="30" y="{row[i] + 15}" font-size="12" font-weight="700" fill="{ink}">{esc(label)}</text>')
+        lines.append(f'<text x="30" y="{row[len(models)] + 15}" font-size="12" fill="{muted}">{esc(coin)}</text>')
+        for j, kind in enumerate(kinds):
+            x0, width = 196 + 292 * j, 262
+            lines.append(f'<text x="{x0}" y="146" font-size="12.5" font-weight="700" fill="{ink}">{esc(heads[kind])}</text>')
+            for i, (key, _) in enumerate(models):
+                lines += bar(x0, width, row[i], 22, outcomes(key, kind), n[kind], 11)
+            lines += coin_bar(x0, width, row[len(models)], 22, n[kind])
+        lines.append(f'<text x="30" y="{H - 14}" font-size="11.5" fill="{muted}">{esc(foot)}</text>')
+        return svg_wrap(W, H, title, f"{sub1} {sub2}", "\n".join(lines))
+
+    W, H = 380, 772
+    lines = [f'<text x="16" y="30" font-size="17" font-weight="700" fill="{ink}">{esc(m_title)}</text>',
+             f'<text x="16" y="48" font-size="11" fill="{muted}">{esc(m_sub)}</text>']
+    for i, (color, label) in enumerate(zip(colors, legend)):
+        lines.append(f'<rect x="16" y="{62 + 18 * i}" width="12" height="12" fill="{color}"/>')
+        lines.append(f'<text x="34" y="{72 + 18 * i}" font-size="11.5" fill="{ink}">{esc(label)}</text>')
+    top = 160
+    for kind in kinds:
+        lines.append(f'<text x="16" y="{top}" font-size="12" font-weight="700" fill="{ink}">{esc(heads[kind])}</text>')
+        for i, (key, label) in enumerate(models):
+            y = top + 10 + 24 * i
+            lines.append(f'<text x="16" y="{y + 13}" font-size="10.8" fill="{ink}">{esc(label)}</text>')
+            lines += bar(150, 214, y, 18, outcomes(key, kind), n[kind], 10)
+        y = top + 10 + 24 * len(models)
+        lines.append(f'<text x="16" y="{y + 13}" font-size="10.8" fill="{muted}">{esc(coin)}</text>')
+        lines += coin_bar(150, 214, y, 18, n[kind])
+        top += 206
+    return svg_wrap(W, H, m_title, m_sub, "\n".join(lines))
+
+
 def build_directional_svg(d, checks, lang="en", mobile=False):
     axes = checks["song_axes"]
     # One-sided for the three expected turns, two-sided for the controls: only the two-sided p makes a four-stanza song unable to reach 0.05.
@@ -369,9 +463,11 @@ def main():
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "relational-benchmark.svg").write_text(build_relational_svg(rel, checks, lang=lang, mobile=False))
         (out_dir / "relational-benchmark-mobile.svg").write_text(build_relational_svg(rel, checks, lang=lang, mobile=True))
+        (out_dir / "same-answer.svg").write_text(build_same_answer_svg(rel, lang=lang, mobile=False))
+        (out_dir / "same-answer-mobile.svg").write_text(build_same_answer_svg(rel, lang=lang, mobile=True))
         (out_dir / "directional-axis-check.svg").write_text(build_directional_svg(d, checks, lang=lang, mobile=False))
         (out_dir / "directional-axis-check-mobile.svg").write_text(build_directional_svg(d, checks, lang=lang, mobile=True))
-    print("Generated 8 new SVG figures in static/img/qotsa-evolution/{,es/}.")
+    print("Generated 12 SVG figures in static/img/qotsa-evolution/{,es/}.")
 
 
 if __name__ == "__main__":

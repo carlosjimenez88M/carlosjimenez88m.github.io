@@ -44,7 +44,23 @@
           "surface_bias_gap_ci95": [
             0.0,
             0.0
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.052
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.052
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -78,7 +94,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.07
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.07
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -111,7 +143,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -144,7 +192,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -179,7 +243,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -212,7 +292,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -245,7 +341,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -278,7 +390,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -311,7 +439,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -344,7 +488,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -380,7 +540,23 @@
           "surface_bias_gap_ci95": [
             0.0,
             0.0
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.018
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.018
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -414,7 +590,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -447,7 +639,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -480,7 +688,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -515,7 +739,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -548,7 +788,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -581,7 +837,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -614,7 +886,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -647,7 +935,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -680,7 +984,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -713,7 +1033,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           }
         }
       }
@@ -752,7 +1088,23 @@
           "surface_bias_gap_ci95": [
             0.0714,
             0.2
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 4,
+            "share": 0.0571,
+            "wilson_ci95": [
+              0.0224,
+              0.1379
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 7,
+            "share": 0.1,
+            "wilson_ci95": [
+              0.0493,
+              0.1923
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -786,7 +1138,23 @@
             "surface_bias_gap_ci95": [
               0.098,
               0.2647
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.0784,
+              "wilson_ci95": [
+                0.0309,
+                0.185
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.0588,
+              "wilson_ci95": [
+                0.0202,
+                0.1592
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -819,7 +1187,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0401,
+                0.3994
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -852,7 +1236,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.1176,
+                0.7693
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -887,7 +1287,23 @@
             "surface_bias_gap_ci95": [
               0.037,
               0.2407
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0741,
+              "wilson_ci95": [
+                0.0206,
+                0.2337
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.037,
+              "wilson_ci95": [
+                0.0066,
+                0.1828
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -920,7 +1336,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.375
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -953,7 +1385,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.4167
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.047,
+                0.448
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.047,
+                0.448
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -986,7 +1434,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0401,
+                0.3994
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -1019,7 +1483,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.25,
+              "wilson_ci95": [
+                0.0456,
+                0.6994
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -1052,7 +1532,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.2065,
+                1.0
+              ]
+            }
           }
         }
       },
@@ -1088,7 +1584,23 @@
           "surface_bias_gap_ci95": [
             0.031,
             0.081
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 4,
+            "share": 0.019,
+            "wilson_ci95": [
+              0.0074,
+              0.0479
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 46,
+            "share": 0.219,
+            "wilson_ci95": [
+              0.1684,
+              0.2798
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -1122,7 +1634,23 @@
             "surface_bias_gap_ci95": [
               0.1,
               0.2357
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.0571,
+              "wilson_ci95": [
+                0.0224,
+                0.1379
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.0571,
+              "wilson_ci95": [
+                0.0224,
+                0.1379
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -1155,7 +1683,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 16,
+              "share": 0.2286,
+              "wilson_ci95": [
+                0.1459,
+                0.3395
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -1188,7 +1732,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 26,
+              "share": 0.3714,
+              "wilson_ci95": [
+                0.2677,
+                0.4885
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -1223,7 +1783,23 @@
             "surface_bias_gap_ci95": [
               0.0333,
               0.2333
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0667,
+              "wilson_ci95": [
+                0.0185,
+                0.2132
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0333,
+              "wilson_ci95": [
+                0.0059,
+                0.1667
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -1256,7 +1832,23 @@
             "surface_bias_gap_ci95": [
               0.15,
               0.35
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -1289,7 +1881,23 @@
             "surface_bias_gap_ci95": [
               0.025,
               0.3
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.15,
+              "wilson_ci95": [
+                0.0524,
+                0.3604
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -1322,7 +1930,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 5,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0626,
+                0.2938
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -1355,7 +1979,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.3143,
+              "wilson_ci95": [
+                0.1855,
+                0.4798
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -1388,7 +2028,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 13,
+              "share": 0.3714,
+              "wilson_ci95": [
+                0.2317,
+                0.5366
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -1421,7 +2077,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 13,
+              "share": 0.3714,
+              "wilson_ci95": [
+                0.2317,
+                0.5366
+              ]
+            }
           }
         }
       }
@@ -1460,7 +2132,23 @@
           "surface_bias_gap_ci95": [
             1.0,
             1.0
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 70,
+            "share": 1.0,
+            "wilson_ci95": [
+              0.948,
+              1.0
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.052
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -1494,7 +2182,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 51,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.93,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.07
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -1527,7 +2231,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 14,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.7847,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -1560,7 +2280,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 5,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.5655,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -1595,7 +2331,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 27,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.8754,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -1628,7 +2380,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 12,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.7575,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -1661,7 +2429,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 12,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.7575,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -1694,7 +2478,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 14,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.7847,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -1727,7 +2527,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.5101,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -1760,7 +2576,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.2065,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -1796,7 +2628,23 @@
           "surface_bias_gap_ci95": [
             1.0,
             1.0
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 210,
+            "share": 1.0,
+            "wilson_ci95": [
+              0.982,
+              1.0
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.018
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -1830,7 +2678,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 70,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.948,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -1863,7 +2727,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 70,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.948,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -1896,7 +2776,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 70,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.948,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -1931,7 +2827,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 30,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.8865,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -1964,7 +2876,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 20,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.8389,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -1997,7 +2925,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 20,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.8389,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -2030,7 +2974,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 35,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.9011,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -2063,7 +3023,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 35,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.9011,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -2096,7 +3072,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 35,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.9011,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -2129,7 +3121,23 @@
             "surface_bias_gap_ci95": [
               1.0,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 35,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.9011,
+                1.0
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            }
           }
         }
       }
@@ -2173,7 +3181,23 @@
           "surface_bias_gap_ci95": [
             0.3857,
             0.6
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 26,
+            "share": 0.3714,
+            "wilson_ci95": [
+              0.2677,
+              0.4885
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 11,
+            "share": 0.1571,
+            "wilson_ci95": [
+              0.0901,
+              0.2599
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -2207,7 +3231,23 @@
             "surface_bias_gap_ci95": [
               0.549,
               0.7647
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 26,
+              "share": 0.5098,
+              "wilson_ci95": [
+                0.3768,
+                0.6414
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.0588,
+              "wilson_ci95": [
+                0.0202,
+                0.1592
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -2240,7 +3280,23 @@
             "surface_bias_gap_ci95": [
               -0.0714,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.4286,
+              "wilson_ci95": [
+                0.2138,
+                0.6741
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -2273,7 +3329,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.1176,
+                0.7693
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -2308,7 +3380,23 @@
             "surface_bias_gap_ci95": [
               0.3704,
               0.6667
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 9,
+              "share": 0.3333,
+              "wilson_ci95": [
+                0.1864,
+                0.5218
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.037,
+              "wilson_ci95": [
+                0.0066,
+                0.1828
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -2341,7 +3429,23 @@
             "surface_bias_gap_ci95": [
               0.75,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 11,
+              "share": 0.9167,
+              "wilson_ci95": [
+                0.6461,
+                0.9851
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -2374,7 +3478,23 @@
             "surface_bias_gap_ci95": [
               0.5417,
               0.875
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 6,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.2538,
+                0.7462
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -2407,7 +3527,23 @@
             "surface_bias_gap_ci95": [
               -0.0714,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.4286,
+              "wilson_ci95": [
+                0.2138,
+                0.6741
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -2440,7 +3576,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.25,
+              "wilson_ci95": [
+                0.0456,
+                0.6994
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -2473,7 +3625,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.2065,
+                1.0
+              ]
+            }
           }
         }
       },
@@ -2509,7 +3677,23 @@
           "surface_bias_gap_ci95": [
             0.231,
             0.3405
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 38,
+            "share": 0.181,
+            "wilson_ci95": [
+              0.1348,
+              0.2386
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 71,
+            "share": 0.3381,
+            "wilson_ci95": [
+              0.2775,
+              0.4045
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -2543,7 +3727,23 @@
             "surface_bias_gap_ci95": [
               0.5857,
               0.7643
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 37,
+              "share": 0.5286,
+              "wilson_ci95": [
+                0.4132,
+                0.641
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 5,
+              "share": 0.0714,
+              "wilson_ci95": [
+                0.0309,
+                0.1566
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -2576,7 +3776,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.1429
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0143,
+              "wilson_ci95": [
+                0.0025,
+                0.0766
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 36,
+              "share": 0.5143,
+              "wilson_ci95": [
+                0.3995,
+                0.6275
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -2609,7 +3825,23 @@
             "surface_bias_gap_ci95": [
               0.0643,
               0.1571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 30,
+              "share": 0.4286,
+              "wilson_ci95": [
+                0.3194,
+                0.5452
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -2644,7 +3876,23 @@
             "surface_bias_gap_ci95": [
               0.4,
               0.6667
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 10,
+              "share": 0.3333,
+              "wilson_ci95": [
+                0.1923,
+                0.5122
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0333,
+              "wilson_ci95": [
+                0.0059,
+                0.1667
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -2677,7 +3925,23 @@
             "surface_bias_gap_ci95": [
               0.725,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 17,
+              "share": 0.85,
+              "wilson_ci95": [
+                0.6396,
+                0.9476
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -2710,7 +3974,23 @@
             "surface_bias_gap_ci95": [
               0.55,
               0.85
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 10,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.2993,
+                0.7007
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -2743,7 +4023,23 @@
             "surface_bias_gap_ci95": [
               -0.1,
               0.1
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 14,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.2555,
+                0.5643
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -2776,7 +4072,23 @@
             "surface_bias_gap_ci95": [
               0.0571,
               0.2429
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0286,
+              "wilson_ci95": [
+                0.0051,
+                0.1453
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 22,
+              "share": 0.6286,
+              "wilson_ci95": [
+                0.4634,
+                0.7683
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -2809,7 +4121,23 @@
             "surface_bias_gap_ci95": [
               0.0286,
               0.1571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.1143,
+              "wilson_ci95": [
+                0.0454,
+                0.2595
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -2842,7 +4170,23 @@
             "surface_bias_gap_ci95": [
               0.0571,
               0.2
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 26,
+              "share": 0.7429,
+              "wilson_ci95": [
+                0.5793,
+                0.8584
+              ]
+            }
           }
         }
       }
@@ -2886,7 +4230,23 @@
           "surface_bias_gap_ci95": [
             0.1786,
             0.3214
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 3,
+            "share": 0.0429,
+            "wilson_ci95": [
+              0.0147,
+              0.1186
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 13,
+            "share": 0.1857,
+            "wilson_ci95": [
+              0.1119,
+              0.2923
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -2920,7 +4280,23 @@
             "surface_bias_gap_ci95": [
               0.2353,
               0.3922
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0588,
+              "wilson_ci95": [
+                0.0202,
+                0.1592
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.0784,
+              "wilson_ci95": [
+                0.0309,
+                0.185
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -2953,7 +4329,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 9,
+              "share": 0.6429,
+              "wilson_ci95": [
+                0.3876,
+                0.8366
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -2986,7 +4378,23 @@
             "surface_bias_gap_ci95": [
               -0.3,
               0.3
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -3021,7 +4429,23 @@
             "surface_bias_gap_ci95": [
               0.1667,
               0.3889
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.037,
+              "wilson_ci95": [
+                0.0066,
+                0.1828
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -3054,7 +4478,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.4594
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.25,
+              "wilson_ci95": [
+                0.0889,
+                0.5323
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -3087,7 +4527,23 @@
             "surface_bias_gap_ci95": [
               0.25,
               0.5833
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -3120,7 +4576,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 9,
+              "share": 0.6429,
+              "wilson_ci95": [
+                0.3876,
+                0.8366
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -3153,7 +4625,23 @@
             "surface_bias_gap_ci95": [
               -0.375,
               0.375
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -3186,7 +4674,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -3222,7 +4726,23 @@
           "surface_bias_gap_ci95": [
             0.1262,
             0.2071
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 9,
+            "share": 0.0429,
+            "wilson_ci95": [
+              0.0227,
+              0.0794
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 89,
+            "share": 0.4238,
+            "wilson_ci95": [
+              0.3589,
+              0.4914
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -3256,7 +4776,23 @@
             "surface_bias_gap_ci95": [
               0.25,
               0.4
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 6,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0399,
+                0.1747
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 10,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0795,
+                0.2434
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -3289,7 +4825,23 @@
             "surface_bias_gap_ci95": [
               0.0571,
               0.1929
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0429,
+              "wilson_ci95": [
+                0.0147,
+                0.1186
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 48,
+              "share": 0.6857,
+              "wilson_ci95": [
+                0.5697,
+                0.7824
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -3322,7 +4874,23 @@
             "surface_bias_gap_ci95": [
               0.0071,
               0.1071
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 31,
+              "share": 0.4429,
+              "wilson_ci95": [
+                0.3325,
+                0.5592
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -3357,7 +4925,23 @@
             "surface_bias_gap_ci95": [
               0.1833,
               0.3833
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0333,
+              "wilson_ci95": [
+                0.0059,
+                0.1667
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -3390,7 +4974,23 @@
             "surface_bias_gap_ci95": [
               0.15,
               0.475
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.15,
+              "wilson_ci95": [
+                0.0524,
+                0.3604
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.3,
+              "wilson_ci95": [
+                0.1455,
+                0.519
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -3423,7 +5023,23 @@
             "surface_bias_gap_ci95": [
               0.275,
               0.525
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.2,
+              "wilson_ci95": [
+                0.0807,
+                0.416
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -3456,7 +5072,23 @@
             "surface_bias_gap_ci95": [
               -0.0429,
               0.1
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 27,
+              "share": 0.7714,
+              "wilson_ci95": [
+                0.6098,
+                0.8793
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -3489,7 +5121,23 @@
             "surface_bias_gap_ci95": [
               0.1143,
               0.3286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0296,
+                0.2238
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 21,
+              "share": 0.6,
+              "wilson_ci95": [
+                0.4357,
+                0.7445
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -3522,7 +5170,23 @@
             "surface_bias_gap_ci95": [
               -0.0571,
               0.0857
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.1714,
+              "wilson_ci95": [
+                0.081,
+                0.3268
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -3555,7 +5219,23 @@
             "surface_bias_gap_ci95": [
               0.0429,
               0.1714
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 25,
+              "share": 0.7143,
+              "wilson_ci95": [
+                0.5495,
+                0.8367
+              ]
+            }
           }
         }
       }
@@ -3599,7 +5279,23 @@
           "surface_bias_gap_ci95": [
             -0.0714,
             0.0286
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.052
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 49,
+            "share": 0.7,
+            "wilson_ci95": [
+              0.5846,
+              0.7946
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -3633,7 +5329,23 @@
             "surface_bias_gap_ci95": [
               -0.1176,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.07
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 35,
+              "share": 0.6863,
+              "wilson_ci95": [
+                0.5497,
+                0.7967
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -3666,7 +5378,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.7857,
+              "wilson_ci95": [
+                0.5241,
+                0.9243
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -3699,7 +5427,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.6,
+              "wilson_ci95": [
+                0.2307,
+                0.8824
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -3734,7 +5478,23 @@
             "surface_bias_gap_ci95": [
               -0.1111,
               0.037
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 18,
+              "share": 0.6667,
+              "wilson_ci95": [
+                0.4782,
+                0.8136
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -3767,7 +5527,23 @@
             "surface_bias_gap_ci95": [
               -0.2917,
               0.0417
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.2538,
+                0.7462
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -3800,7 +5576,23 @@
             "surface_bias_gap_ci95": [
               -0.125,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.9167,
+              "wilson_ci95": [
+                0.6461,
+                0.9851
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -3833,7 +5625,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.7857,
+              "wilson_ci95": [
+                0.5241,
+                0.9243
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -3866,7 +5674,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.15,
+                0.85
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -3899,7 +5723,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 1.0,
+              "wilson_ci95": [
+                0.2065,
+                1.0
+              ]
+            }
           }
         }
       },
@@ -3935,7 +5775,23 @@
           "surface_bias_gap_ci95": [
             -0.019,
             0.0381
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 3,
+            "share": 0.0143,
+            "wilson_ci95": [
+              0.0049,
+              0.0412
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 166,
+            "share": 0.7905,
+            "wilson_ci95": [
+              0.7305,
+              0.8401
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -3969,7 +5825,23 @@
             "surface_bias_gap_ci95": [
               -0.0929,
               0.0286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0143,
+              "wilson_ci95": [
+                0.0025,
+                0.0766
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 48,
+              "share": 0.6857,
+              "wilson_ci95": [
+                0.5697,
+                0.7824
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -4002,7 +5874,23 @@
             "surface_bias_gap_ci95": [
               0.0143,
               0.1214
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0286,
+              "wilson_ci95": [
+                0.0079,
+                0.0983
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 59,
+              "share": 0.8429,
+              "wilson_ci95": [
+                0.7401,
+                0.9099
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -4035,7 +5923,23 @@
             "surface_bias_gap_ci95": [
               -0.0286,
               0.0286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 59,
+              "share": 0.8429,
+              "wilson_ci95": [
+                0.7401,
+                0.9099
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -4070,7 +5974,23 @@
             "surface_bias_gap_ci95": [
               -0.1167,
               0.05
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 19,
+              "share": 0.6333,
+              "wilson_ci95": [
+                0.4551,
+                0.7813
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -4103,7 +6023,23 @@
             "surface_bias_gap_ci95": [
               -0.225,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 13,
+              "share": 0.65,
+              "wilson_ci95": [
+                0.4329,
+                0.8188
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -4136,7 +6072,23 @@
             "surface_bias_gap_ci95": [
               -0.1,
               0.15
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.05,
+              "wilson_ci95": [
+                0.0089,
+                0.2361
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 16,
+              "share": 0.8,
+              "wilson_ci95": [
+                0.584,
+                0.9193
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -4169,7 +6121,23 @@
             "surface_bias_gap_ci95": [
               -0.0286,
               0.0857
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 30,
+              "share": 0.8571,
+              "wilson_ci95": [
+                0.7062,
+                0.9374
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -4202,7 +6170,23 @@
             "surface_bias_gap_ci95": [
               0.0286,
               0.2
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0571,
+              "wilson_ci95": [
+                0.0158,
+                0.1861
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 29,
+              "share": 0.8286,
+              "wilson_ci95": [
+                0.6732,
+                0.919
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -4235,7 +6219,23 @@
             "surface_bias_gap_ci95": [
               -0.0286,
               0.0714
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 25,
+              "share": 0.7143,
+              "wilson_ci95": [
+                0.5495,
+                0.8367
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -4268,7 +6268,23 @@
             "surface_bias_gap_ci95": [
               -0.0429,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 34,
+              "share": 0.9714,
+              "wilson_ci95": [
+                0.8547,
+                0.9949
+              ]
+            }
           }
         }
       }
@@ -4312,7 +6328,23 @@
           "surface_bias_gap_ci95": [
             0.1786,
             0.3357
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 5,
+            "share": 0.0714,
+            "wilson_ci95": [
+              0.0309,
+              0.1566
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 31,
+            "share": 0.4429,
+            "wilson_ci95": [
+              0.3325,
+              0.5592
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -4346,7 +6378,23 @@
             "surface_bias_gap_ci95": [
               0.2059,
               0.402
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 5,
+              "share": 0.098,
+              "wilson_ci95": [
+                0.0426,
+                0.2098
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 20,
+              "share": 0.3922,
+              "wilson_ci95": [
+                0.2703,
+                0.5291
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -4379,7 +6427,23 @@
             "surface_bias_gap_ci95": [
               0.0714,
               0.3214
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 9,
+              "share": 0.6429,
+              "wilson_ci95": [
+                0.3876,
+                0.8366
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -4412,7 +6476,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.1176,
+                0.7693
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -4447,7 +6527,23 @@
             "surface_bias_gap_ci95": [
               0.1481,
               0.4444
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0741,
+              "wilson_ci95": [
+                0.0206,
+                0.2337
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 8,
+              "share": 0.2963,
+              "wilson_ci95": [
+                0.1585,
+                0.4848
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -4480,7 +6576,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.5417
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.047,
+                0.448
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.2538,
+                0.7462
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -4513,7 +6625,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.4583
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.2538,
+                0.7462
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -4546,7 +6674,23 @@
             "surface_bias_gap_ci95": [
               0.0714,
               0.3214
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 9,
+              "share": 0.6429,
+              "wilson_ci95": [
+                0.3876,
+                0.8366
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -4579,7 +6723,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.15,
+                0.85
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -4612,7 +6772,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -4648,7 +6824,23 @@
           "surface_bias_gap_ci95": [
             0.119,
             0.2071
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 15,
+            "share": 0.0714,
+            "wilson_ci95": [
+              0.0438,
+              0.1145
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 113,
+            "share": 0.5381,
+            "wilson_ci95": [
+              0.4706,
+              0.6042
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -4682,7 +6874,23 @@
             "surface_bias_gap_ci95": [
               0.2429,
               0.4286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 10,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0795,
+                0.2434
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 27,
+              "share": 0.3857,
+              "wilson_ci95": [
+                0.2805,
+                0.5028
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -4715,7 +6923,23 @@
             "surface_bias_gap_ci95": [
               0.1071,
               0.2429
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 5,
+              "share": 0.0714,
+              "wilson_ci95": [
+                0.0309,
+                0.1566
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 51,
+              "share": 0.7286,
+              "wilson_ci95": [
+                0.6146,
+                0.8188
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -4748,7 +6972,23 @@
             "surface_bias_gap_ci95": [
               -0.05,
               0.0071
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 35,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.386,
+                0.614
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -4783,7 +7023,23 @@
             "surface_bias_gap_ci95": [
               0.1833,
               0.4833
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.1333,
+              "wilson_ci95": [
+                0.0531,
+                0.2968
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 9,
+              "share": 0.3,
+              "wilson_ci95": [
+                0.1666,
+                0.4788
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -4816,7 +7072,23 @@
             "surface_bias_gap_ci95": [
               0.25,
               0.575
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.2,
+              "wilson_ci95": [
+                0.0807,
+                0.416
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 7,
+              "share": 0.35,
+              "wilson_ci95": [
+                0.1812,
+                0.5671
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -4849,7 +7121,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.425
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.55,
+              "wilson_ci95": [
+                0.3421,
+                0.7418
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -4882,7 +7170,23 @@
             "surface_bias_gap_ci95": [
               0.1,
               0.2714
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0286,
+              "wilson_ci95": [
+                0.0051,
+                0.1453
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 23,
+              "share": 0.6571,
+              "wilson_ci95": [
+                0.4915,
+                0.7917
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -4915,7 +7219,23 @@
             "surface_bias_gap_ci95": [
               0.0571,
               0.2714
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.1143,
+              "wilson_ci95": [
+                0.0454,
+                0.2595
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 28,
+              "share": 0.8,
+              "wilson_ci95": [
+                0.6411,
+                0.8996
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -4948,7 +7268,23 @@
             "surface_bias_gap_ci95": [
               -0.0714,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 13,
+              "share": 0.3714,
+              "wilson_ci95": [
+                0.2317,
+                0.5366
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -4981,7 +7317,23 @@
             "surface_bias_gap_ci95": [
               -0.0571,
               0.0286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 22,
+              "share": 0.6286,
+              "wilson_ci95": [
+                0.4634,
+                0.7683
+              ]
+            }
           }
         }
       }
@@ -5023,7 +7375,23 @@
           "surface_bias_gap_ci95": [
             0.0143,
             0.15
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 3,
+            "share": 0.0429,
+            "wilson_ci95": [
+              0.0147,
+              0.1186
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.052
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -5057,7 +7425,23 @@
             "surface_bias_gap_ci95": [
               0.0784,
               0.2255
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0588,
+              "wilson_ci95": [
+                0.0202,
+                0.1592
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.07
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -5090,7 +7474,23 @@
             "surface_bias_gap_ci95": [
               -0.25,
               -0.0357
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -5123,7 +7523,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -5158,7 +7574,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0926
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -5191,7 +7623,23 @@
             "surface_bias_gap_ci95": [
               0.0417,
               0.4167
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -5224,7 +7672,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.5417
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.047,
+                0.448
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -5257,7 +7721,23 @@
             "surface_bias_gap_ci95": [
               -0.25,
               -0.0357
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -5290,7 +7770,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -5323,7 +7819,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -5359,7 +7871,23 @@
           "surface_bias_gap_ci95": [
             0.1024,
             0.1929
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 10,
+            "share": 0.0476,
+            "wilson_ci95": [
+              0.0261,
+              0.0854
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 30,
+            "share": 0.1429,
+            "wilson_ci95": [
+              0.1019,
+              0.1966
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -5393,7 +7921,23 @@
             "surface_bias_gap_ci95": [
               0.1143,
               0.2643
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 6,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0399,
+                0.1747
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -5426,7 +7970,23 @@
             "surface_bias_gap_ci95": [
               0.05,
               0.25
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.0571,
+              "wilson_ci95": [
+                0.0224,
+                0.1379
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.1571,
+              "wilson_ci95": [
+                0.0901,
+                0.2599
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -5459,7 +8019,23 @@
             "surface_bias_gap_ci95": [
               0.0643,
               0.1571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 19,
+              "share": 0.2714,
+              "wilson_ci95": [
+                0.1812,
+                0.3854
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -5494,7 +8070,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0833
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -5527,7 +8119,23 @@
             "surface_bias_gap_ci95": [
               0.125,
               0.45
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.15,
+              "wilson_ci95": [
+                0.0524,
+                0.3604
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -5560,7 +8168,23 @@
             "surface_bias_gap_ci95": [
               0.175,
               0.5
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.15,
+              "wilson_ci95": [
+                0.0524,
+                0.3604
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -5593,7 +8217,23 @@
             "surface_bias_gap_ci95": [
               -0.2286,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.1143,
+              "wilson_ci95": [
+                0.0454,
+                0.2595
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -5626,7 +8266,23 @@
             "surface_bias_gap_ci95": [
               0.3143,
               0.5143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.1143,
+              "wilson_ci95": [
+                0.0454,
+                0.2595
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 7,
+              "share": 0.2,
+              "wilson_ci95": [
+                0.1004,
+                0.3589
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -5659,7 +8315,23 @@
             "surface_bias_gap_ci95": [
               0.0143,
               0.1286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0296,
+                0.2238
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -5692,7 +8364,23 @@
             "surface_bias_gap_ci95": [
               0.0714,
               0.2143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 16,
+              "share": 0.4571,
+              "wilson_ci95": [
+                0.3047,
+                0.6181
+              ]
+            }
           }
         }
       }
@@ -5735,7 +8423,23 @@
           "surface_bias_gap_ci95": [
             0.0,
             0.1143
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 3,
+            "share": 0.0429,
+            "wilson_ci95": [
+              0.0147,
+              0.1186
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 0,
+            "share": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.052
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -5769,7 +8473,23 @@
             "surface_bias_gap_ci95": [
               0.0294,
               0.1667
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0588,
+              "wilson_ci95": [
+                0.0202,
+                0.1592
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.07
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -5802,7 +8522,23 @@
             "surface_bias_gap_ci95": [
               -0.1786,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -5835,7 +8571,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -5870,7 +8622,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0556
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1246
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -5903,7 +8671,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.25
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -5936,7 +8720,23 @@
             "surface_bias_gap_ci95": [
               0.0417,
               0.5
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.047,
+                0.448
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -5969,7 +8769,23 @@
             "surface_bias_gap_ci95": [
               -0.1786,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2153
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -6002,7 +8818,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -6035,7 +8867,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -6071,7 +8919,23 @@
           "surface_bias_gap_ci95": [
             0.0881,
             0.1714
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 7,
+            "share": 0.0333,
+            "wilson_ci95": [
+              0.0162,
+              0.0672
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 25,
+            "share": 0.119,
+            "wilson_ci95": [
+              0.0819,
+              0.1698
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -6105,7 +8969,23 @@
             "surface_bias_gap_ci95": [
               0.0143,
               0.15
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 4,
+              "share": 0.0571,
+              "wilson_ci95": [
+                0.0224,
+                0.1379
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -6138,7 +9018,23 @@
             "surface_bias_gap_ci95": [
               0.1,
               0.2714
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0429,
+              "wilson_ci95": [
+                0.0147,
+                0.1186
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 8,
+              "share": 0.1143,
+              "wilson_ci95": [
+                0.0591,
+                0.2096
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -6171,7 +9067,23 @@
             "surface_bias_gap_ci95": [
               0.0714,
               0.1786
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 17,
+              "share": 0.2429,
+              "wilson_ci95": [
+                0.1575,
+                0.355
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -6206,7 +9118,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.05
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1135
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -6239,7 +9167,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.275
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -6272,7 +9216,23 @@
             "surface_bias_gap_ci95": [
               -0.05,
               0.3
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -6305,7 +9265,23 @@
             "surface_bias_gap_ci95": [
               -0.1571,
               0.0143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0296,
+                0.2238
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -6338,7 +9314,23 @@
             "surface_bias_gap_ci95": [
               0.3571,
               0.5286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0296,
+                0.2238
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 5,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0626,
+                0.2938
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -6371,7 +9363,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.1
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0296,
+                0.2238
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -6404,7 +9412,23 @@
             "surface_bias_gap_ci95": [
               0.1143,
               0.2857
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 14,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.2555,
+                0.5643
+              ]
+            }
           }
         }
       }
@@ -6446,7 +9470,23 @@
           "surface_bias_gap_ci95": [
             0.4714,
             0.6357
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 21,
+            "share": 0.3,
+            "wilson_ci95": [
+              0.2054,
+              0.4154
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 8,
+            "share": 0.1143,
+            "wilson_ci95": [
+              0.0591,
+              0.2096
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -6480,7 +9520,23 @@
             "surface_bias_gap_ci95": [
               0.5098,
               0.7059
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 19,
+              "share": 0.3725,
+              "wilson_ci95": [
+                0.2532,
+                0.5097
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.1176,
+              "wilson_ci95": [
+                0.0551,
+                0.2338
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -6513,7 +9569,23 @@
             "surface_bias_gap_ci95": [
               0.3571,
               0.6429
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0401,
+                0.3994
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0714,
+              "wilson_ci95": [
+                0.0127,
+                0.3147
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -6546,7 +9618,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.3
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.2,
+              "wilson_ci95": [
+                0.0362,
+                0.6245
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -6581,7 +9669,23 @@
             "surface_bias_gap_ci95": [
               0.3704,
               0.6296
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 6,
+              "share": 0.2222,
+              "wilson_ci95": [
+                0.1061,
+                0.4076
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.1481,
+              "wilson_ci95": [
+                0.0592,
+                0.3248
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -6614,7 +9718,23 @@
             "surface_bias_gap_ci95": [
               0.7917,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 10,
+              "share": 0.8333,
+              "wilson_ci95": [
+                0.552,
+                0.953
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -6647,7 +9767,23 @@
             "surface_bias_gap_ci95": [
               0.375,
               0.7083
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 3,
+              "share": 0.25,
+              "wilson_ci95": [
+                0.0889,
+                0.5323
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.047,
+                0.448
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -6680,7 +9816,23 @@
             "surface_bias_gap_ci95": [
               0.3571,
               0.6429
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0401,
+                0.3994
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0714,
+              "wilson_ci95": [
+                0.0127,
+                0.3147
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -6713,7 +9865,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.375
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.25,
+              "wilson_ci95": [
+                0.0456,
+                0.6994
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -6746,7 +9914,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -6782,7 +9966,23 @@
           "surface_bias_gap_ci95": [
             0.3714,
             0.4786
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 49,
+            "share": 0.2333,
+            "wilson_ci95": [
+              0.1812,
+              0.295
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 54,
+            "share": 0.2571,
+            "wilson_ci95": [
+              0.2028,
+              0.3202
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -6816,7 +10016,23 @@
             "surface_bias_gap_ci95": [
               0.5857,
               0.7429
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 31,
+              "share": 0.4429,
+              "wilson_ci95": [
+                0.3325,
+                0.5592
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 6,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0399,
+                0.1747
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -6849,7 +10065,23 @@
             "surface_bias_gap_ci95": [
               0.4429,
               0.6
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 18,
+              "share": 0.2571,
+              "wilson_ci95": [
+                0.1693,
+                0.3703
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 14,
+              "share": 0.2,
+              "wilson_ci95": [
+                0.123,
+                0.3082
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -6882,7 +10114,23 @@
             "surface_bias_gap_ci95": [
               0.0357,
               0.15
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.052
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 34,
+              "share": 0.4857,
+              "wilson_ci95": [
+                0.3725,
+                0.6005
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -6917,7 +10165,23 @@
             "surface_bias_gap_ci95": [
               0.4,
               0.6333
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 7,
+              "share": 0.2333,
+              "wilson_ci95": [
+                0.1179,
+                0.4093
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.1333,
+              "wilson_ci95": [
+                0.0531,
+                0.2968
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -6950,7 +10214,23 @@
             "surface_bias_gap_ci95": [
               0.85,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 17,
+              "share": 0.85,
+              "wilson_ci95": [
+                0.6396,
+                0.9476
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -6983,7 +10263,23 @@
             "surface_bias_gap_ci95": [
               0.5,
               0.75
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 7,
+              "share": 0.35,
+              "wilson_ci95": [
+                0.1812,
+                0.5671
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -7016,7 +10312,23 @@
             "surface_bias_gap_ci95": [
               0.4571,
               0.6571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 8,
+              "share": 0.2286,
+              "wilson_ci95": [
+                0.1207,
+                0.3902
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.0857,
+              "wilson_ci95": [
+                0.0296,
+                0.2238
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -7049,7 +10361,23 @@
             "surface_bias_gap_ci95": [
               0.3571,
               0.6143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 10,
+              "share": 0.2857,
+              "wilson_ci95": [
+                0.1633,
+                0.4505
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.3143,
+              "wilson_ci95": [
+                0.1855,
+                0.4798
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -7082,7 +10410,23 @@
             "surface_bias_gap_ci95": [
               -0.0429,
               0.1143
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 12,
+              "share": 0.3429,
+              "wilson_ci95": [
+                0.2083,
+                0.5085
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -7115,7 +10459,23 @@
             "surface_bias_gap_ci95": [
               0.0857,
               0.2286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 22,
+              "share": 0.6286,
+              "wilson_ci95": [
+                0.4634,
+                0.7683
+              ]
+            }
           }
         }
       }
@@ -7158,7 +10518,23 @@
           "surface_bias_gap_ci95": [
             0.5286,
             0.7
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 27,
+            "share": 0.3857,
+            "wilson_ci95": [
+              0.2805,
+              0.5028
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 8,
+            "share": 0.1143,
+            "wilson_ci95": [
+              0.0591,
+              0.2096
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -7192,7 +10568,23 @@
             "surface_bias_gap_ci95": [
               0.5686,
               0.7451
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 21,
+              "share": 0.4118,
+              "wilson_ci95": [
+                0.2875,
+                0.5483
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 4,
+              "share": 0.0784,
+              "wilson_ci95": [
+                0.0309,
+                0.185
+              ]
+            }
           },
           "order": {
             "n_items": 14,
@@ -7225,7 +10617,23 @@
             "surface_bias_gap_ci95": [
               0.4643,
               0.8214
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 6,
+              "share": 0.4286,
+              "wilson_ci95": [
+                0.2138,
+                0.6741
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0401,
+                0.3994
+              ]
+            }
           },
           "condition": {
             "n_items": 5,
@@ -7258,7 +10666,23 @@
             "surface_bias_gap_ci95": [
               -0.2,
               0.4
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4345
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.1176,
+                0.7693
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -7293,7 +10717,23 @@
             "surface_bias_gap_ci95": [
               0.4074,
               0.6296
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 5,
+              "share": 0.1852,
+              "wilson_ci95": [
+                0.0818,
+                0.367
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.1111,
+              "wilson_ci95": [
+                0.0385,
+                0.2806
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 12,
@@ -7326,7 +10766,23 @@
             "surface_bias_gap_ci95": [
               0.875,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 11,
+              "share": 0.9167,
+              "wilson_ci95": [
+                0.6461,
+                0.9851
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.2425
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 12,
@@ -7359,7 +10815,23 @@
             "surface_bias_gap_ci95": [
               0.5,
               0.8333
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 5,
+              "share": 0.4167,
+              "wilson_ci95": [
+                0.1933,
+                0.6805
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 1,
+              "share": 0.0833,
+              "wilson_ci95": [
+                0.0149,
+                0.3539
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 14,
@@ -7392,7 +10864,23 @@
             "surface_bias_gap_ci95": [
               0.4643,
               0.8214
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 6,
+              "share": 0.4286,
+              "wilson_ci95": [
+                0.2138,
+                0.6741
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0401,
+                0.3994
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 4,
@@ -7425,7 +10913,23 @@
             "surface_bias_gap_ci95": [
               0.0,
               0.5
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.4899
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.15,
+                0.85
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 1,
@@ -7458,7 +10962,23 @@
             "surface_bias_gap_ci95": [
               -0.5,
               -0.5
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.7935
+              ]
+            }
           }
         }
       },
@@ -7494,7 +11014,23 @@
           "surface_bias_gap_ci95": [
             0.4,
             0.5095
-          ]
+          ],
+          "follows_word_order": {
+            "pairs": 58,
+            "share": 0.2762,
+            "wilson_ci95": [
+              0.2201,
+              0.3403
+            ]
+          },
+          "same_answer_to_every_query": {
+            "pairs": 56,
+            "share": 0.2667,
+            "wilson_ci95": [
+              0.2114,
+              0.3303
+            ]
+          }
         },
         "by_category": {
           "roles": {
@@ -7528,7 +11064,23 @@
             "surface_bias_gap_ci95": [
               0.6071,
               0.7571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 32,
+              "share": 0.4571,
+              "wilson_ci95": [
+                0.3457,
+                0.573
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 5,
+              "share": 0.0714,
+              "wilson_ci95": [
+                0.0309,
+                0.1566
+              ]
+            }
           },
           "order": {
             "n_items": 70,
@@ -7561,7 +11113,23 @@
             "surface_bias_gap_ci95": [
               0.4429,
               0.6286
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 24,
+              "share": 0.3429,
+              "wilson_ci95": [
+                0.2425,
+                0.4596
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 19,
+              "share": 0.2714,
+              "wilson_ci95": [
+                0.1812,
+                0.3854
+              ]
+            }
           },
           "condition": {
             "n_items": 70,
@@ -7594,7 +11162,23 @@
             "surface_bias_gap_ci95": [
               0.0786,
               0.2071
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0286,
+              "wilson_ci95": [
+                0.0079,
+                0.0983
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 32,
+              "share": 0.4571,
+              "wilson_ci95": [
+                0.3457,
+                0.573
+              ]
+            }
           }
         },
         "by_subcategory": {
@@ -7629,7 +11213,23 @@
             "surface_bias_gap_ci95": [
               0.4167,
               0.6167
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 5,
+              "share": 0.1667,
+              "wilson_ci95": [
+                0.0734,
+                0.3356
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 3,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0346,
+                0.2562
+              ]
+            }
           },
           "dative_transfer": {
             "n_items": 20,
@@ -7662,7 +11262,23 @@
             "surface_bias_gap_ci95": [
               0.85,
               1.0
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 17,
+              "share": 0.85,
+              "wilson_ci95": [
+                0.6396,
+                0.9476
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.1611
+              ]
+            }
           },
           "asymmetric_social": {
             "n_items": 20,
@@ -7695,7 +11311,23 @@
             "surface_bias_gap_ci95": [
               0.55,
               0.85
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 10,
+              "share": 0.5,
+              "wilson_ci95": [
+                0.2993,
+                0.7007
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 2,
+              "share": 0.1,
+              "wilson_ci95": [
+                0.0279,
+                0.301
+              ]
+            }
           },
           "temporal_before_after": {
             "n_items": 35,
@@ -7728,7 +11360,23 @@
             "surface_bias_gap_ci95": [
               0.5286,
               0.7571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 15,
+              "share": 0.4286,
+              "wilson_ci95": [
+                0.2798,
+                0.5914
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 5,
+              "share": 0.1429,
+              "wilson_ci95": [
+                0.0626,
+                0.2938
+              ]
+            }
           },
           "causal_chain": {
             "n_items": 35,
@@ -7761,7 +11409,23 @@
             "surface_bias_gap_ci95": [
               0.3,
               0.5571
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 9,
+              "share": 0.2571,
+              "wilson_ci95": [
+                0.1416,
+                0.4207
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 14,
+              "share": 0.4,
+              "wilson_ci95": [
+                0.2555,
+                0.5643
+              ]
+            }
           },
           "if_then_converse": {
             "n_items": 35,
@@ -7794,7 +11458,23 @@
             "surface_bias_gap_ci95": [
               0.0429,
               0.2
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 0,
+              "share": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.0989
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 11,
+              "share": 0.3143,
+              "wilson_ci95": [
+                0.1855,
+                0.4798
+              ]
+            }
           },
           "only_if_converse": {
             "n_items": 35,
@@ -7827,7 +11507,23 @@
             "surface_bias_gap_ci95": [
               0.0714,
               0.2714
-            ]
+            ],
+            "follows_word_order": {
+              "pairs": 2,
+              "share": 0.0571,
+              "wilson_ci95": [
+                0.0158,
+                0.1861
+              ]
+            },
+            "same_answer_to_every_query": {
+              "pairs": 21,
+              "share": 0.6,
+              "wilson_ci95": [
+                0.4357,
+                0.7445
+              ]
+            }
           }
         }
       }
