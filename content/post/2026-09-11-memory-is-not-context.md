@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
-lastmod: 2026-09-11T11:02:07-05:00
+lastmod: 2026-12-29
 title: "Memory Is Not Context: Token Budgets, Narrative Relations, and Agent Economics"
 description: "Context optimization is not agent optimization: a critical four-album study of retrieval, verifier failures, and whole-trajectory accounting with LangGraph and MLflow."
 categories: ["Engineering", "Music Analysis"]
@@ -116,6 +116,8 @@ For the transformation question on *Abbey Road*, the reference answer compares t
 
 The contrast between the two songs is legitimate, and the question allowed it. What the album doesn't support is the order. Correcting the answers alone would leave the reference as it is, along with a question that says "transformation" and so invites you to assume a direction. The next evaluation should name **contrast**, **ordered change**, and **continuity of a voice** separately.
 
+It wasn't the only faulty reference. Across six of the 20 positive questions, seven IDs belonged to the song just before the one the reference describes. The verifier never saw the references, so the accepted answers and the tokens are the same. What was off, in the [complete results table](/examples/album-memory-v2/policy_means.csv), is how much of the evidence named in the references each policy retrieved and cited. With the IDs corrected, the full-context answers cite 61.4% of it, where the table said 68.2%. The whole drop comes from three questions about distant songs. In all three, the full-context answer cited the song with the original ID, which also fits the question. Two of them ask about something the card of the described song never mentions: mortality in one, repetition in the other. One more question, on *Californication*, asks for two songs next to each other, and its reference describes the fifth and the seventh.
+
 ### Three roles spread over four songs
 
 On the three-song question about *Californication*, full context and embeddings describe a beginning, a middle, and an end, but cite four songs. The middle combines identity from T02 with societal pressure from T07. Each citation can be true on its own. The gate asks for at least three positions and some distance between the ends, and it has no way of knowing which song is the middle one, or whether the prose follows the order of the citations. A better contract would make the answer name the song for each role and check the sources against that role.
@@ -146,10 +148,12 @@ I would stop this experiment here. Adding another policy would call for a new co
 
 ## Data, code, and revision record
 
-The [experiment package](/examples/album-memory-v2-study.zip) contains the cards, relations, questions, all 504 trajectories, the 32 conversation turns, the usage reported by the provider, the analysis scripts, the figures, and the review materials, and it keeps offline analysis separate from paid API runs. The [complete results table](/examples/album-memory-v2/policy_means.csv) keeps the original acceptance and the ID filter; the [task table](/examples/album-memory-v2/revision_task_table.csv) supports the heatmap.
+The [experiment package](/examples/album-memory-v2-study.zip) contains the cards, relations, questions, all 504 trajectories, the 32 conversation turns, the usage reported by the provider, the analysis scripts, the figures, and the review materials, and it keeps offline analysis separate from paid API runs. The [complete results table](/examples/album-memory-v2/policy_means.csv) keeps the original acceptance and the ID filter, and gives the evidence columns with the corrected IDs next to the original ones; the [task table](/examples/album-memory-v2/revision_task_table.csv) supports the heatmap.
 
 The environment is pinned to MLflow 3.16.0 and LangGraph 1.2.11. Answers come from `gpt-4o-mini`; preparation, sufficiency, and verification use `gpt-4.1-mini`. Retrieval uses `text-embedding-3-small` on LangGraph's `InMemoryStore`, with separate namespaces for cards and relations. The relation ranking has a fixed preference for the types that suit each task, and no retriever receives the IDs in the reference answer. In MLflow, the [assessment API](https://mlflow.org/docs/latest/genai/assessments/feedback/) distinguishes whether a judgment comes from a model, from code, or from a person. The Codex audit comes from a model, not `HUMAN`, and it was kept in a separate file, leaving the original traces and scores untouched.
 
 The complete table includes two controls that the one at the start leaves out. With the three most recent cards, 4/20 positive answers were accepted; with the original summary, none, because it doesn't keep addressable claims. That zero doesn't show that a summary that did keep them would fail. When the threshold is chosen by leaving one album out, adaptive memory reaches 18/20 at about 10,905 tokens per query, and 85% after the ID filter. That test only chooses thresholds; the corpus was already known and the embedding budget already picked.
 
 **Revision, September 11, 2026:** the argument was reorganized around trajectory cost and evaluator validity. That version added the AI audit of 72 responses, the task-level and conversation figures, and a screenshot of the original *Infest* trace in MLflow. It didn't change any model outputs or include human judgments, and the proposed ablations haven't been run. Full lyrics, credentials, private trace databases, and the blind-review policy key remain excluded.
+
+**Correction, December 29, 2026:** seven IDs, in six questions, pointed to the song before the one their reference describes. How much of that evidence reached the agent, and how much it cited, was recounted from the saved runs. No answer was generated or verified again. The original values stay in the table, in the `_as_run` columns. The package explains why each ID changed and shows how the results move under several alternatives.

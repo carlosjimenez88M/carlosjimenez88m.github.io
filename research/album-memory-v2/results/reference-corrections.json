@@ -1,0 +1,99 @@
+{
+  "corrected_on": "2026-12-29",
+  "rule": "A designated ID names the song whose card the written reference describes.",
+  "scope": "Applied by analyze.py to availability, utilization and target_recall, and by figures.py to the track distance. Questions, references, answers and verifier decisions stay as recorded in runs.json and questions-*.json.",
+  "corrections": [
+    {
+      "album": "rhcp",
+      "task": "local",
+      "original_target_ids": ["T05", "T06"],
+      "corrected_target_ids": ["T05", "T07"],
+      "evidence": {
+        "reference": "Describes the second track as questioning the meaning of struggles, balancing a desire for freedom with societal expectations, and reflecting on material burdens.",
+        "published_card": "T06 (Californication) criticizes the appeal of a superficial lifestyle, Hollywood and fame. It has none of the three points.",
+        "corrected_card": "T07 (Easily) makes the three points, one per claim."
+      }
+    },
+    {
+      "album": "roach",
+      "task": "distant",
+      "original_target_ids": ["T04", "T11"],
+      "corrected_target_ids": ["T04", "T12"],
+      "evidence": {
+        "reference": "Describes the second track as chaotic struggles with morality and identity, instability and an unresolved fate.",
+        "published_card": "T11 (Thrown Away) describes internal chaos, a struggle for control over one's life, pain and a desire to escape. It mentions neither morality nor fate.",
+        "corrected_card": "T12 (Tightrope) describes a chaotic struggle with morality and identity, a constant struggle between good and evil, an unstable life and an uncertain fate."
+      }
+    },
+    {
+      "album": "roach",
+      "task": "multi_hop",
+      "original_target_ids": ["T04", "T08", "T11"],
+      "corrected_target_ids": ["T04", "T09", "T12"],
+      "evidence": {
+        "reference": "Describes the middle track as feeling overwhelmed and trapped by choices, with a desire for change and persistent inadequacy, and the last as chaotic moral and identity struggles with an unresolved fate.",
+        "published_card": "T08 (Snakes) covers distrust and anger at betrayal, with no inadequacy or self-doubt. T11 (Thrown Away) describes internal chaos, a struggle for control over one's life, pain and a desire to escape. It mentions neither morality nor fate.",
+        "corrected_card": "T09 (Never Enough) describes a narrator overwhelmed and trapped by their own choices, who feels inadequate and wants to change. T12 (Tightrope) describes a chaotic struggle with morality and identity, a constant struggle between good and evil, an unstable life and an uncertain fate."
+      }
+    },
+    {
+      "album": "beatles",
+      "task": "distant",
+      "original_target_ids": ["T02", "T16"],
+      "corrected_target_ids": ["T02", "T17"],
+      "evidence": {
+        "reference": "Describes the second track as repeating love and longing but centered on hesitation and unpredictability in expressing feelings, with unfulfilled intentions.",
+        "published_card": "T16 (The End) describes a longing for love and stresses its repetition; what it leaves uncertain is whether love is returned. The repetition and the longing in the reference come from this card, and they are what the question asks about.",
+        "corrected_card": "T17 (Her Majesty) describes uncertainty about expressing feelings, a woman whose unpredictable nature complicates them, and intentions that stay unfulfilled. The reference mixes both cards; what it names as the center of the track is here."
+      }
+    },
+    {
+      "album": "natalia",
+      "task": "distant",
+      "original_target_ids": ["T05", "T10"],
+      "corrected_target_ids": ["T05", "T11"],
+      "evidence": {
+        "reference": "Describes the second track as enchantment with nature and love, with longing amid natural imagery and little direct confrontation of mortality.",
+        "published_card": "T10 (Muerte) covers gratitude toward death and the lessons it leaves about living. It mentions neither nature nor longing.",
+        "corrected_card": "T11 (Canta la arena) connects nature with love and moves between enchantment and longing, with a desire that stays unfulfilled."
+      }
+    },
+    {
+      "album": "natalia",
+      "task": "multi_hop",
+      "original_target_ids": ["T01", "T05", "T10"],
+      "corrected_target_ids": ["T01", "T05", "T11"],
+      "evidence": {
+        "reference": "Describes the last track as longing and enchantment with nature and love, ending in persistent longing.",
+        "published_card": "T10 (Muerte) covers gratitude toward death and the lessons it leaves about living. It mentions neither nature nor longing.",
+        "corrected_card": "T11 (Canta la arena) connects nature with love and moves between enchantment and longing, with a desire that stays unfulfilled."
+      }
+    }
+  ],
+  "questions_still_flawed": [
+    {
+      "album": "rhcp",
+      "task": "local",
+      "reason": "The question asks for two adjacent songs, and T05 and T07 are not adjacent. The corrected pair follows the reference, but no pair satisfies both the question and the reference. reference_sensitivity.csv gives the metrics without this question."
+    },
+    {
+      "album": "natalia",
+      "task": "distant",
+      "reason": "The question asks how two songs frame mortality, and the card of T11 does not address it (theme score 0). The reference itself says that its second track confronts mortality less directly."
+    },
+    {
+      "album": "beatles",
+      "task": "distant",
+      "reason": "The question asks for two songs that use repetition to stress longing. The card of T16 does; the card of T17, which the reference mostly describes, does not mention repetition."
+    }
+  ],
+  "undecided": [
+    {
+      "album": "beatles",
+      "task": "multi_hop",
+      "published_target_ids": ["T02", "T06", "T16"],
+      "alternative_target_ids": ["T02", "T06", "T17"],
+      "reason": "The reference divides its description of the last track evenly: longing and repeated expressions of love match T16, hesitation and unpredictability match T17. The blind reader chose T16 with low confidence. The published ID stays because the text does not clearly describe another card. reference_sensitivity.csv gives the metrics with T17."
+    }
+  ]
+}
