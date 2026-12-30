@@ -47,7 +47,9 @@ The test is 210 pairs like the one about the hatch, synthetic and in English. In
 
 A language model wrote the sentences, and one from another family checked whether each query says the same thing as its own sentence and not the same as the opposite one. It accepted all four comparisons in 70 of the 210 pairs: 51 about roles, 14 about order, and 5 about condition. Of the 35 about cause and effect, it accepted none. The auditor slips too. *Tessa offered shelter to Devon during the blackout* was left out, along with its reverse, because with the query in the passive it made no difference to the auditor who was sheltering whom.
 
-**No person has validated the pairs yet**, neither the 70 nor the rest. The review still to come, by two people, covers the 140 that the auditor didn't confirm. Until then, the main results come twice: on the 70 confirmed pairs, which the test's design puts first, and on all 210.
+**No person has validated the pairs yet**, neither the 70 nor the rest. Four language models from different families (Gemini, Grok, Muse, and Claude) [reviewed all 210](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review) after the results were published, without seeing the expected answer or the auditor's verdict. When they picked one of the two sentences, it was almost always the expected one: 2,734 times out of 2,736. But they agreed barely more than chance would on which queries are bad paraphrases (Krippendorff's alpha of 0.04, where 0 is chance and 1 is full agreement). All four accepted 64 complete pairs. Another 112 got a majority, and in 109 of those only Grok objected. There's no record of which model wrote the sentences, so it may be from the same family as one of the four.
+
+Two people still have to review the 140 the auditor didn't confirm. Until then, the main results come twice: on the 70 confirmed pairs, which the test's design puts first, and on all 210.
 
 ## When the order changes, all four often repeat the answer
 
@@ -55,7 +57,9 @@ A coin would pick the same sentence for all four queries in one pair out of eigh
 
 {{< figure class="wide" link="/img/qotsa-evolution/same-answer.svg" src="/img/qotsa-evolution/same-answer.svg" alt="Bars showing what each model does on the 70 order pairs, the 70 role pairs, and the 70 condition pairs: all four queries right, the same sentence for all four, following the word order, or any other combination" caption="All 210 pairs. Gray is any other combination; for the BGE reranker, that almost always means three of the four right." >}}
 
-Order is where it happens most, tied with condition in E5 small. This table counts the order pairs where each model repeats its answer, with its 95% interval:
+Over all 210 pairs, order is where it happens most, tied with condition in E5 small. The same can't be said of the 64 that Gemini, Grok, Muse, and Claude all accepted. BGE-M3 repeats its answer in 6 of 12 order pairs and in 14 of 24 condition pairs, and E5 small in 9 of 12 and in 22 of 24. That's too few to know where it happens most, though the four embedding models still repeat it often on order, in 6 to 10 of the 12.
+
+This table counts the order pairs where each model repeats its answer, with its 95% interval:
 
 | Model | The 14 the auditor confirmed | All 70 |
 | --- | :---: | :---: |
@@ -81,7 +85,7 @@ With conditions, how you say it seems to matter. On the 35 pairs with *if*, like
 
 ## Reading the query and the sentence together helped one reranker and not the other
 
-An embedding model encodes each text on its own. A *reranker* gets the query and the sentence at the same time and scores the two as a unit. BGE's, built on the same base as BGE-M3, gets all four queries right in 105 of the 210 pairs; BGE-M3 does in 33. Accuracy goes from 0.611 to 0.932 on the 70 confirmed pairs, and from 0.610 to 0.826 on all 210. The first figure may be generous, because the auditor reads both sentences together too, and it may have confirmed the pairs that are easiest for a reranker. On the 140 it didn't confirm, the lead is half as large but still there: 0.773 against 0.609.
+An embedding model encodes each text on its own. A *reranker* gets the query and the sentence at the same time and scores the two as a unit. BGE's, built on the same base as BGE-M3, gets all four queries right in 105 of the 210 pairs; BGE-M3 does in 33. Accuracy goes from 0.611 to 0.932 on the 70 confirmed pairs, and from 0.610 to 0.826 on all 210. The first figure may be generous, because the auditor reads both sentences together too, and it may have confirmed the pairs that are easiest for a reranker. On the 140 it didn't confirm, the lead is half as large but still there: 0.773 against 0.609. On the 64 that Gemini, Grok, Muse, and Claude all accepted, it's 0.852 against 0.621.
 
 Reading them together guarantees nothing. MS MARCO MiniLM, a light reranker widely used in production, stays at 0.561 on the 70 pairs and 0.556 on the 210. On the confirmed ones, it's right 84% of the time when word order helps and 29% when it gets in the way. Its average is almost the same as that of MiniLM, the embedding model, and they fail for different reasons: MiniLM repeats its answer in 113 pairs, while MS MARCO repeats it in 54 and follows the query's word order in 49.
 

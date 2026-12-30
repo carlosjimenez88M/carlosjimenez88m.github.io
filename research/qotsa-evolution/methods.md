@@ -201,6 +201,59 @@ The 140 order and condition pairs are always queried with the same templates, tw
 
 Other wordings might change the counts. And in those pairs the congruent query always uses the first template and the incongruent one the second, so the gap between the two mixes word order with the way the question is put.
 
+#### Blind review by four models
+
+This isn't human validation: no person has validated any pair. On December 29, 2026, with the results already published, four language models from different families (`gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0`, and Claude Opus) judged the 840 comparisons. They saw the query and the two sentences, in an order drawn at random, and not the type of pair, the expected answer, the scores, or the auditor's verdict. They could pick one sentence, both, or neither. The criteria, the sheets, the answers, and the recount are in [blind-review](synthetic-relational-benchmark/blind-review/README.md).
+
+Of the 3,360 judgments, 2,736 picked a sentence, and 2,734 times it was the expected one. In the other 624 they answered that neither would do (621) or that both would (3), and in 617 the reason was that the query added, left out, or changed something. A pair passes unanimously if all four models pick the expected sentence for its four queries, and by majority if at least three do for each query:
+
+| Pairs | Unanimously | By majority | Don't pass |
+| --- | :---: | :---: | :---: |
+| All 210 | 64 | 112 | 34 |
+| The 70 the auditor confirmed | 30 | 36 | 4 |
+| The 140 it didn't confirm | 34 | 76 | 30 |
+
+The rule written beforehand used only three families, without Claude, because a commit from the day the pairs were written has it as co-author. With three or with four, the same pairs pass. There is no record of which model wrote them, so the other families can't be ruled out either.
+
+Agreement on which paraphrases fail is close to chance. By query, Krippendorff's alpha is 0.04 with the four families and −0.04 without Claude; by pair, 0.04 and −0.10. Gwet's AC1 comes out higher (0.68 by query) because almost every answer is the expected one, and it doesn't say that they agree on which ones aren't. Gemini and Claude are the only two that agree much (κ of 0.67 by pair). The other pairings run from 0.00 to 0.16, and each model against the auditor, from 0.02 to 0.20.
+
+Almost all the disputes come from Grok. It accepted 66 pairs, against 174 for Gemini, 190 for Claude, and 206 for Muse, and in 109 of the 112 that pass by majority it's the only one to object. Without it, alpha rises to 0.25 by query and 0.36 by pair. It also changed how strict it was between sessions: it didn't accept 74% of the queries on sheets 1 to 4, 46% on 5 to 8, and 44% on 9 to 12, although the order was random. In practice, the 64 are nearly all the pairs Grok accepted. The pair about the hatch, which opens the essay, passes by majority: Grok objects that shutting a hatch isn't sealing it. The other three the essay quotes pass unanimously, including the one about Tessa and Devon, which the auditor had left out.
+
+Accuracy on the pairs that pass, and the points lost when the query tells things in the order of the wrong sentence:
+
+| Model | 64 unanimous [95% CI] | 176 by majority [95% CI] | Auditor's 70 | All 210 | Drop on the 64 | Drop on the 176 | Drop on the 70 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| E5 small | 0.543 [0.500, 0.586] | 0.544 [0.523, 0.567] | 0.582 | 0.538 | −1 | 1 | −2 |
+| MiniLM | 0.570 [0.512, 0.629] | 0.551 [0.518, 0.584] | 0.571 | 0.550 | 17 | 18 | 26 |
+| BGE-M3 | 0.621 [0.570, 0.672] | 0.611 [0.580, 0.642] | 0.611 | 0.610 | 34 | 30 | 49 |
+| E5 large | 0.707 [0.648, 0.762] | 0.675 [0.642, 0.707] | 0.732 | 0.671 | 18 | 17 | 25 |
+| MS MARCO MiniLM | 0.578 [0.527, 0.633] | 0.547 [0.516, 0.580] | 0.561 | 0.556 | 44 | 43 | 55 |
+| BGE reranker | 0.852 [0.805, 0.898] | 0.849 [0.821, 0.876] | 0.932 | 0.826 | 13 | 13 | 8 |
+
+BGE's reranker beats BGE-M3 by 0.230 on the 64 ([0.176, 0.285]) and by 0.239 on the 176 ([0.204, 0.273]), against 0.321 on the auditor's 70. On the 64, E5 small's interval starts at 0.500, so it can't be clearly told apart from a coin.
+
+The pairs in which each model gives all four queries the same answer:
+
+| Model | 64, order (12) | 64, condition (24) | 64, roles (28) | 176, order (48) | 176, condition (62) | 176, roles (66) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| E5 small | 9 | 22 | 17 | 40 | 52 | 46 |
+| MiniLM | 6 | 10 | 13 | 32 | 32 | 25 |
+| BGE-M3 | 6 | 14 | 1 | 23 | 29 | 5 |
+| E5 large | 10 | 9 | 2 | 35 | 28 | 9 |
+| MS MARCO MiniLM | 2 | 13 | 2 | 8 | 31 | 6 |
+| BGE reranker | 2 | 5 | 0 | 5 | 15 | 0 |
+
+Over all 210, order is where the answer repeats most, tied with condition in E5 small. On the 64 that only shows clearly in E5 large. BGE-M3 and E5 small repeat more on condition, and MiniLM about equally on both. With 12 order pairs, neither can be claimed. On the 176, order is ahead in MiniLM and E5 large, and the two types are level in BGE-M3 and E5 small.
+
+Whoever wrote the criteria already knew the essay and its results. Gemini, Grok, and Muse worked on the same machine as the repository, with instructions to read only the criteria and the sheets and nothing to stop them reading more; Claude ran with no tools. The intervals don't account for the disagreement over which pairs are valid.
+
+#### Known errors in the pairs
+
+- **COND_028.** The sentence says the soil's acidity drops too low (*the soil acidity drops too low*), and the four queries say the earth becomes too acidic (*earth becomes overly acidic*), which is the opposite.
+- **ORDER_057.** The sentence is about an overload of the gateway (*the gateway overload*), and the four queries are about the billing service being overwhelmed (*the billing service getting overwhelmed*), which is a different component.
+
+Neither is among the 70 the auditor confirmed, and neither passed the review. They stay in `items.json` uncorrected, so the published figures can be reproduced. Without them, the accuracy that changes most over the other 208 is the BGE reranker's, from 0.826 to 0.829.
+
 ### Probes
 
 They were designed after seeing the results, and they use all 210 pairs. They're trained with five folds grouped by pair, with scalers and regularization fitted on training data only, and a control that never sees the query scores exactly 0.500 in all four models.

@@ -498,6 +498,59 @@ Los 140 pares de orden y de condición se preguntan siempre con las mismas fórm
 
 Con otras fórmulas los recuentos podrían cambiar. Además, en esos pares la consulta congruente usa siempre la primera y la incongruente la segunda, así que la brecha entre las dos mezcla el orden de las palabras con la manera de preguntar.
 
+#### Revisión a ciegas por cuatro modelos
+
+Esto no es validación humana: ninguna persona ha validado ningún par. El 29 de diciembre de 2026, con los resultados ya publicados, cuatro modelos de lenguaje de familias distintas (`gemini-4-neon`, `grok-4.7`, `muse-wonder-1.0` y Claude Opus) juzgaron las 840 comparaciones. Veían la consulta y las dos frases, en un orden sorteado, y no el tipo de par, la respuesta esperada, los puntajes ni el veredicto del auditor. Podían elegir una frase, las dos o ninguna. Los criterios, las hojas, las respuestas y el recuento están en [blind-review](synthetic-relational-benchmark/blind-review/README.md).
+
+De los 3.360 juicios, 2.736 eligieron una frase, y 2.734 veces fue la esperada. En los otros 624 respondieron que no servía ninguna (621) o que servían las dos (3), y en 617 el motivo fue que la consulta añadía, omitía o cambiaba algo. Un par pasa por unanimidad si los cuatro modelos eligen la frase esperada en sus cuatro consultas, y por mayoría si en cada consulta la eligen al menos tres:
+
+| Pares | Por unanimidad | Por mayoría | No pasan |
+| --- | :---: | :---: | :---: |
+| Los 210 | 64 | 112 | 34 |
+| Los 70 que confirmó el auditor | 30 | 36 | 4 |
+| Los 140 que no confirmó | 34 | 76 | 30 |
+
+La regla escrita antes de empezar usaba solo tres familias, sin Claude, porque un commit del día en que se escribieron los pares lo lleva como coautor. Con tres o con cuatro pasan los mismos pares. No consta qué modelo los escribió, así que las otras familias tampoco se pueden descartar.
+
+El acuerdo sobre qué paráfrasis fallan es casi el del azar. Por consulta, el alfa de Krippendorff es de 0,04 con las cuatro familias y de −0,04 sin Claude; por par, de 0,04 y −0,10. El AC1 de Gwet sale más alto (0,68 por consulta), porque casi todas las respuestas son la esperada, y no dice que coincidan en cuáles no lo son. Gemini y Claude son los únicos que coinciden bastante (κ de 0,67 por par). Las demás parejas van de 0,00 a 0,16, y cada modelo con el auditor, de 0,02 a 0,20.
+
+Casi todas las disputas vienen de Grok. Aprobó 66 pares, frente a 174 de Gemini, 190 de Claude y 206 de Muse, y en 109 de los 112 que pasan por mayoría es el único que objeta. Sin él, el alfa sube a 0,25 por consulta y a 0,36 por par. Además cambió de exigencia entre sesiones: no aceptó el 74 % de las consultas en las hojas 1 a 4, el 46 % en las 5 a 8 y el 44 % en las 9 a 12, aunque el orden era aleatorio. Los 64 son, en la práctica, casi todos los que aprobó Grok. El par de la escotilla, con el que abre el ensayo, pasa por mayoría: Grok objeta que cerrarla (*shut*) no es sellarla (*sealed*). Los otros tres que cita el ensayo pasan por unanimidad, también el de Tessa y Devon, que el auditor había dejado fuera.
+
+La exactitud en los pares que pasan, y los puntos que se pierden cuando la consulta cuenta las cosas en el orden de la frase falsa:
+
+| Modelo | 64 por unanimidad [IC 95 %] | 176 con mayoría [IC 95 %] | 70 del auditor | Los 210 | Caída en los 64 | Caída en los 176 | Caída en los 70 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| E5 small | 0,543 [0,500, 0,586] | 0,544 [0,523, 0,567] | 0,582 | 0,538 | −1 | 1 | −2 |
+| MiniLM | 0,570 [0,512, 0,629] | 0,551 [0,518, 0,584] | 0,571 | 0,550 | 17 | 18 | 26 |
+| BGE-M3 | 0,621 [0,570, 0,672] | 0,611 [0,580, 0,642] | 0,611 | 0,610 | 34 | 30 | 49 |
+| E5 large | 0,707 [0,648, 0,762] | 0,675 [0,642, 0,707] | 0,732 | 0,671 | 18 | 17 | 25 |
+| MS MARCO MiniLM | 0,578 [0,527, 0,633] | 0,547 [0,516, 0,580] | 0,561 | 0,556 | 44 | 43 | 55 |
+| Reranker de BGE | 0,852 [0,805, 0,898] | 0,849 [0,821, 0,876] | 0,932 | 0,826 | 13 | 13 | 8 |
+
+El reranker de BGE le saca 0,230 a BGE-M3 en los 64 ([0,176, 0,285]) y 0,239 en los 176 ([0,204, 0,273]), frente a 0,321 en los 70 del auditor. En los 64, el intervalo de E5 small empieza en 0,500, así que no se distingue con claridad de una moneda.
+
+Los pares en que cada modelo da la misma respuesta a las cuatro consultas:
+
+| Modelo | 64, orden (12) | 64, condición (24) | 64, papeles (28) | 176, orden (48) | 176, condición (62) | 176, papeles (66) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| E5 small | 9 | 22 | 17 | 40 | 52 | 46 |
+| MiniLM | 6 | 10 | 13 | 32 | 32 | 25 |
+| BGE-M3 | 6 | 14 | 1 | 23 | 29 | 5 |
+| E5 large | 10 | 9 | 2 | 35 | 28 | 9 |
+| MS MARCO MiniLM | 2 | 13 | 2 | 8 | 31 | 6 |
+| Reranker de BGE | 2 | 5 | 0 | 5 | 15 | 0 |
+
+En los 210, el orden es donde más se repite la respuesta, en E5 small a la par de la condición. En los 64 solo se ve con claridad en E5 large. BGE-M3 y E5 small repiten más con la condición, y MiniLM, casi igual en las dos. Con 12 pares de orden no se puede afirmar ni una cosa ni la otra. En los 176, el orden va por delante en MiniLM y E5 large, y las dos clases quedan a la par en BGE-M3 y E5 small.
+
+Quien escribió los criterios ya conocía el ensayo y sus resultados. Gemini, Grok y Muse trabajaron en la misma máquina que el repositorio, con la instrucción de leer solo los criterios y las hojas y sin un bloqueo que lo impidiera; Claude corrió sin herramientas. Los intervalos no cuentan el desacuerdo sobre qué pares son válidos.
+
+#### Errores conocidos en los pares
+
+- **COND_028.** La frase dice que la acidez del suelo baja demasiado (*the soil acidity drops too low*), y las cuatro consultas, que la tierra se vuelve demasiado ácida (*earth becomes overly acidic*), que es lo contrario.
+- **ORDER_057.** La frase habla de una sobrecarga del gateway (*the gateway overload*), y las cuatro consultas, de que se satura el servicio de facturación (*the billing service getting overwhelmed*), que es otro componente.
+
+Ninguno está entre los 70 que confirmó el auditor, y ninguno pasó la revisión. Siguen en `items.json` sin corregir, para que las cifras publicadas se puedan reproducir. Sin ellos, la exactitud que más cambia en los 208 restantes es la del reranker de BGE, de 0,826 a 0,829.
+
 ### Sondas
 
 Se diseñaron después de ver los resultados y usan los 210 pares. Se entrenan con cinco particiones agrupadas por par, con los escaladores y la regularización ajustados solo en entrenamiento, y un control que no recibe la consulta da 0,500 exacto en los cuatro modelos.
