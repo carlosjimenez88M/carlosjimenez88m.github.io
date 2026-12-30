@@ -13,7 +13,7 @@ home:
       - { label: "Se busca lo contrario", text: "Primero bajó la presión y después la tripulación cerró la escotilla.", verdict: "Acierta", right: true }
     answerLabel: "El modelo BGE-M3 devuelve las dos veces"
     answer: "La presión bajó antes de que la tripulación cerrara la escotilla."
-    caption: "Le pasó en 36 de 70 pares; al azar serían unos 9. Frases sintéticas, sin validación humana."
+    caption: "36 de 70 pares sintéticos, sin validación humana (azar: ~9). Prueba en inglés, frases traducidas."
     link: "Lee la prueba"
     essay: 2026-12-29-two-opposite-queries-one-answer
   resultsTitle: "Tres resultados"
