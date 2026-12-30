@@ -3,7 +3,7 @@
        hold its text and choose this template with "layout: front". */ -}}
 {{- $t := .Params.home }}
 {{- $start := partial "essay_ref.html" .Params.featured }}
-{{- $shown := slice $start }}
+{{- $shown := slice $start (partial "essay_ref.html" $t.figure.essay) }}
 {{- range $t.results }}{{ $shown = $shown | append (partial "essay_ref.html" .essay) }}{{ end }}
 <div class="home">
   <section class="hero">
@@ -18,7 +18,7 @@
         <a class="link-quiet" href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a>
       </p>
     </div>
-    {{ partial "figures/album-scores.html" . }}
+    {{ partial "figures/opposite-queries.html" $t.figure }}
   </section>
 
   <section class="home-block" aria-labelledby="results">
@@ -79,7 +79,7 @@
     </div>
     <p class="hero-actions">
       <a class="btn-outline" href="mailto:danieljimenez88m@gmail.com">{{ $t.email }}</a>
-      <a class="link-quiet" href="{{ "work-with-me/" | relLangURL }}">{{ $t.work }}</a>
+      <a class="link-quiet" href="https://www.linkedin.com/in/djimenezm">LinkedIn</a>
     </p>
   </section>
 </div>

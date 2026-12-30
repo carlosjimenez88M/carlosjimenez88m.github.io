@@ -1,0 +1,14 @@
+{{- /* Two opposite searches and the one sentence both get back. Context: the
+       "figure" block of the home page. */ -}}
+{{- $essay := partial "essay_ref.html" .essay }}
+<figure class="pair-figure">
+  <p class="pair-title">{{ .title }}</p>
+  <ul class="pair-queries">
+    {{- range .queries }}
+    <li><span class="pair-label">{{ .label }}</span><span>{{ .text }}</span> <span class="pair-verdict{{ if not .right }} is-wrong{{ end }}">{{ .verdict }}</span></li>
+    {{- end }}
+  </ul>
+  <p class="pair-answer"><span class="pair-label">{{ .answerLabel }}</span> {{ .answer }}</p>
+  <figcaption>{{ .caption }}</figcaption>
+  <a class="link-quiet" href="{{ $essay.RelPermalink }}">{{ .link }} · {{ partial "reading_time.html" $essay }} min</a>
+</figure>

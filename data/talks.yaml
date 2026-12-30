@@ -1,6 +1,7 @@
 # Talks from github.com/carlosjimenez88M/talks whose link opens their slides or
 # code. Every link was opened on 2026-12-29. Two entries of that list have no
 # link, one repository returns 404, and one Notion page is private.
+# TidyTuesday is on that list too, but it was not a talk.
 - year: 2024
   title: { en: "Artificial Intelligence: Prompt Design", es: "Inteligencia artificial: diseño de prompts" }
   about:
@@ -15,13 +16,6 @@
     es: "Seguir los modelos con Weights & Biases mientras MLflow ejecuta el pipeline, un script por paso."
   material: { en: "Slides and code", es: "Diapositivas en inglés y código" }
   url: https://github.com/carlosjimenez88M/talks/tree/master/MLops-wandb
-- year: 2022
-  title: { en: "TidyTuesday: R for Data Science", es: "TidyTuesday: R para ciencia de datos" }
-  about:
-    en: "Weekly datasets worked through in R, from exploration to models."
-    es: "Conjuntos de datos semanales resueltos en R, desde la exploración hasta los modelos."
-  material: { en: "Code", es: "Código" }
-  url: https://github.com/carlosjimenez88M/Tidy-tuesday
 - year: 2020
   title: { en: "An Application of Empirical Bayes", es: "Una aplicación de Bayes empírico" }
   about:

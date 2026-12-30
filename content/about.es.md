@@ -26,7 +26,7 @@ En El Salvador diseñé así la arquitectura de un asistente que guía a los ciu
 - **Mercado Libre** (2020–2021). Lideré los sistemas de precios, pronóstico de demanda y detección de fraude.
 - **Antes.** Chiper, la Secretaría de Educación de Bogotá, donde desarrollé modelos para medir la calidad de la educación, y Naciones Unidas, donde empecé en 2013.
 
-Estudié Economía y Filosofía, y curso una maestría en inteligencia artificial. He sido docente en la Universidad Nacional de Colombia y en Henry.
+Estudié Economía y Filosofía, y curso una maestría en inteligencia artificial. He sido docente en la Universidad Nacional de Colombia y en Henry. También participé en [TidyTuesday](https://github.com/carlosjimenez88M/Tidy-tuesday), haciendo código en R sobre distintos conjuntos de datos y aplicando modelos de machine learning.
 
 ## Lo que investigo aquí
 
@@ -48,7 +48,7 @@ Vivo entre Suecia y El Salvador, y también he vivido en Colombia, Estados Unido
 
 ## Hablemos
 
-Para invitarme a una charla, [estos son mis temas](/es/speaking/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
+Para invitarme a una charla, [estos son mis temas](/es/speaking/). Si tienes un proyecto, [así trabajo](/es/work-with-me/). Para cualquier otra cosa, café incluido, [escríbeme](mailto:danieljimenez88m@gmail.com). Para leer lo que venga, [suscríbete](/es/follow/).
 
 ## Bio corta
 

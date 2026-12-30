@@ -6,6 +6,16 @@ home:
   title: "Pongo a prueba la IA con canciones y con mi propio código, para ver dónde pierde el hilo."
   who: "Soy Carlos Daniel Jiménez, ingeniero de software de IA en el Gobierno de El Salvador. Antes lideré en Globant la unidad de diseño e ingeniería de software con IA. [Más sobre mí](/es/about/)"
   start: "Empieza por cuatro pruebas"
+  figure:
+    title: "Dos búsquedas opuestas, y la IA devuelve la misma frase"
+    queries:
+      - { label: "Se busca", text: "Primero la tripulación cerró la escotilla y después bajó la presión.", verdict: "Falla", right: false }
+      - { label: "Se busca lo contrario", text: "Primero bajó la presión y después la tripulación cerró la escotilla.", verdict: "Acierta", right: true }
+    answerLabel: "El modelo BGE-M3 devuelve las dos veces"
+    answer: "La presión bajó antes de que la tripulación cerrara la escotilla."
+    caption: "Le pasó en 36 de 70 pares; al azar serían unos 9. Frases sintéticas, sin validación humana."
+    link: "Lee la prueba"
+    essay: 2026-12-29-two-opposite-queries-one-answer
   resultsTitle: "Tres resultados"
   results:
     - value: "8 de 16"
@@ -34,5 +44,4 @@ home:
   contactTitle: "Escríbeme"
   contactText: "Para invitarme a una charla, comentar un ensayo o contarme un proyecto."
   email: "Enviar un correo"
-  work: "Trabaja conmigo"
 ---

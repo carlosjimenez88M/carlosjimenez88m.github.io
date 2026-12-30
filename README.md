@@ -31,7 +31,6 @@ theme, deployed to GitHub Pages.
 │   └── edge-ai.md
 ├── data/lines.yaml         # The sections and the section of each earlier essay
 ├── data/talks.yaml         # Talks with open slides or code, for the home page and /speaking/
-├── data/album_scores.yaml  # Numbers of the home page figure
 ├── layouts/                # Theme overrides
 │   ├── post/list.html      # Complete archive, with a filter by line
 │   ├── _default/           # front (home page of both languages), single, hub, work, and the image hook

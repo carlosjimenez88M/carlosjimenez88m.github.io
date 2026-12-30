@@ -6,6 +6,16 @@ home:
   title: "I test AI with songs and with my own code, to find where it loses the thread."
   who: "I'm Carlos Daniel Jiménez, an AI software engineer for the Government of El Salvador. Before that, I led Globant's AI-powered software design and engineering unit. [More about me](/about/)"
   start: "Start with four tests"
+  figure:
+    title: "Two opposite searches, and the AI returns the same sentence"
+    queries:
+      - { label: "Search", text: "First the crew shut the hatch, and afterward the pressure fell.", verdict: "Wrong", right: false }
+      - { label: "Opposite search", text: "First the pressure fell, and afterward the crew shut the hatch.", verdict: "Right", right: true }
+    answerLabel: "The BGE-M3 model returns, both times"
+    answer: "The pressure dropped before the crew sealed the hatch."
+    caption: "It did so in 36 of 70 pairs; chance gives about 9. Synthetic sentences, no human validation."
+    link: "Read the test"
+    essay: 2026-12-29-two-opposite-queries-one-answer
   resultsTitle: "Three results"
   results:
     - value: "8 of 16"
@@ -34,5 +44,4 @@ home:
   contactTitle: "Write to me"
   contactText: "To invite me to a talk, discuss an essay, or tell me about a project."
   email: "Send an email"
-  work: "Work with me"
 ---

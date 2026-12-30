@@ -26,7 +26,7 @@ That's how, in El Salvador, I designed the architecture of an assistant that gui
 - **Mercado Libre** (2020–2021). I led the pricing, demand-forecasting, and fraud-detection systems.
 - **Before that.** Chiper; Bogotá's Department of Education, where I developed models to measure the quality of education; and the United Nations, where I started in 2013.
 
-I studied economics and philosophy, and I'm working on a master's in artificial intelligence. I've taught at Universidad Nacional de Colombia and at Henry.
+I studied economics and philosophy, and I'm working on a master's in artificial intelligence. I've taught at Universidad Nacional de Colombia and at Henry. I also took part in [TidyTuesday](https://github.com/carlosjimenez88M/Tidy-tuesday), writing R code on different datasets and applying machine learning models.
 
 ## What I research here
 
@@ -48,7 +48,7 @@ I live between Sweden and El Salvador, and I've also lived in Colombia, the Unit
 
 ## Let's talk
 
-To invite me to a talk, [these are my topics](/speaking/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
+To invite me to a talk, [these are my topics](/speaking/). If you have a project, [this is how I work](/work-with-me/). For anything else, including coffee, [write to me](mailto:danieljimenez88m@gmail.com). To read what comes next, [subscribe](/follow/).
 
 ## Short bio
 
