@@ -230,7 +230,7 @@ Accuracy on the 64, and on the 176 you get by adding the 112, with the points lo
 | MS MARCO MiniLM | 0.578 [0.527, 0.633] | 0.547 [0.516, 0.580] | 0.561 | 0.556 | 44 | 43 | 55 |
 | BGE reranker | 0.852 [0.805, 0.898] | 0.849 [0.821, 0.876] | 0.932 | 0.826 | 13 | 13 | 8 |
 
-BGE's reranker beats BGE-M3 by 0.230 on the 64 ([0.176, 0.285]) and by 0.239 on the 176 ([0.204, 0.273]), against 0.321 on the auditor's 70. On the 64, E5 small's interval starts at 0.500, so it can't be clearly told apart from a coin.
+BGE's reranker beats BGE-M3 by 0.230 on the 64 ([0.176, 0.285]) and by 0.239 on the 176 ([0.205, 0.273]), against 0.321 on the auditor's 70. On the 64, E5 small's interval starts at 0.500, so it can't be clearly told apart from a coin.
 
 The pairs in which each model gives all four queries the same answer:
 

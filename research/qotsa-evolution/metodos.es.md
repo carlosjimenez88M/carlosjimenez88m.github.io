@@ -527,7 +527,7 @@ La exactitud en los 64, y en los 176 que resultan de sumarles los 112, con los p
 | MS MARCO MiniLM | 0,578 [0,527, 0,633] | 0,547 [0,516, 0,580] | 0,561 | 0,556 | 44 | 43 | 55 |
 | Reranker de BGE | 0,852 [0,805, 0,898] | 0,849 [0,821, 0,876] | 0,932 | 0,826 | 13 | 13 | 8 |
 
-El reranker de BGE le saca 0,230 a BGE-M3 en los 64 ([0,176, 0,285]) y 0,239 en los 176 ([0,204, 0,273]), frente a 0,321 en los 70 del auditor. En los 64, el intervalo de E5 small empieza en 0,500, así que no se distingue con claridad de una moneda.
+El reranker de BGE le saca 0,230 a BGE-M3 en los 64 ([0,176, 0,285]) y 0,239 en los 176 ([0,205, 0,273]), frente a 0,321 en los 70 del auditor. En los 64, el intervalo de E5 small empieza en 0,500, así que no se distingue con claridad de una moneda.
 
 Los pares en que cada modelo da la misma respuesta a las cuatro consultas:
 

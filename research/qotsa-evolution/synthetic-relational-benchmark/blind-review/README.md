@@ -23,11 +23,11 @@ python recount.py --out results.json
 
 ## Files
 
-- `criteria.es.md` is what the reviewers were told, in Spanish. It was written before any of them answered, by a model that already knew the essay and its results. Only an internal header has been removed.
+- `criteria.es.md` is what the reviewers were told, in Spanish. It was written before any of them answered, by a model that already knew the essay and its results. Only an internal header has been removed. The file names it mentions are the ones used during the review; here they are `sheets.jsonl`, `answers/` and `key.csv`.
 - `sheets.jsonl` is what they saw: 840 rows, in twelve sheets of 70, shuffled with seed 20261229. Which sentence is A was drawn separately for each row.
 - `answers/` has one file per reviewer, in the same order. `defect` and `note` say why it picked neither or both.
 - `key.csv` says which comparison each row is, its sheet, which sentence is A and which answer was expected. The reviewers didn't have it.
-- `recount.py` writes `results.json`: the verdict on each pair, the agreement, and the scores of the six models on the pairs that pass.
+- `recount.py` writes `results.json`: the verdict on each pair, the agreement, and the scores of the six models on the pairs that pass. It marks the other 34 as `rejected`, as the rule for three families does. With four, the criteria would call 15 of them disputed, because the reviewers split two and two on at least one query and no query did worse.
 
 ## What to keep in mind
 
