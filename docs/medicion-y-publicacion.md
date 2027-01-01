@@ -1,21 +1,26 @@
 **Medición y publicación del blog**
 
-La integración de Google Analytics queda preparada y desactivada: `services.googleAnalytics.id` sigue vacío. La compilación actual no carga Google Analytics ni el script de eventos opcionales.
+El sitio mide visitas con GoatCounter desde el 29 de diciembre de 2026, sin cookies. El panel está en https://carlosjimenez-aiscientist.goatcounter.com/ y pide tu cuenta. El 1 de enero de 2027 se comprobó en el navegador que una visita al sitio publicado se envía y se acepta (respuesta 200).
 
-**Cuando tengas una propiedad GA4**
+El panel muestra páginas, procedencia, país e idioma del navegador. Los bloqueadores de anuncios impiden contar a parte de los lectores, así que las cifras son un mínimo. Las vistas previas locales no se cuentan.
 
-Configura el flujo web de tu propiedad y utiliza su ID de medición `G-…`. Puedes completar `id` bajo `[services.googleAnalytics]` en `hugo.toml`, o proporcionar la variable de entorno `HUGO_SERVICES_GOOGLEANALYTICS_ID` en tu proceso de construcción. El ID identifica la propiedad; no es una clave secreta. No publiques un identificador de ejemplo.
+Google Analytics sigue desactivado (`services.googleAnalytics.id` está vacío) y no hace falta.
 
-Construye de nuevo en modo producción y verifica en GA4 que llega una visita y que funcionan los eventos esperados. Revisa la configuración de privacidad y consentimiento que corresponda a tu sitio antes de activar un servicio de medición.
+**Qué mirar para llegar a los países nórdicos**
+
+1. Visitas desde Suecia, Dinamarca, Noruega y Finlandia, y qué ensayo las trajo.
+2. De esas páginas, cuáles llevan a `linkedin_visit`, `consultation_contact` o `email_contact`.
+3. Al compartir un enlace, añade `?utm_source=linkedin&utm_campaign=nombre` para saber qué publicación funcionó.
 
 | Evento preparado | Cuándo se emite | Qué no demuestra |
 |---|---|---|
 | `consultation_contact` | Clic en un enlace de email desde Work with me, en los dos idiomas | Que se envió un correo o existe una venta |
 | `email_contact` | Clic en email desde otra página | Que se recibió un mensaje |
 | `study_download` | Clic en un ZIP o una lista `.md` del mismo sitio | Que finalizó la descarga o se usó el material |
+| `linkedin_visit` | Clic hacia LinkedIn | Que alguien escribió o guardó el perfil |
 | `newsletter_submit` | Envío válido del formulario de Buttondown | Que se confirmó la suscripción |
 
-Los eventos personalizados no leen ni envían el email escrito por el visitante; incluyen la ruta de la página y, cuando corresponde, la ruta del recurso o ubicación del formulario. Respetan Do Not Track y Global Privacy Control. Son adicionales al comportamiento del proveedor GA4, que debe configurarse por separado.
+Los eventos personalizados no leen ni envían el email escrito por el visitante; incluyen la ruta de la página y, cuando corresponde, la ruta del recurso o ubicación del formulario. Respetan Do Not Track y Global Privacy Control. 
 
 Comprueba altas reales en Buttondown. No envíes promociones de cursos a una lista cuya promesa sigue siendo recibir ensayos sin promociones. Las consultas profesionales utilizan la página Work with me.
 

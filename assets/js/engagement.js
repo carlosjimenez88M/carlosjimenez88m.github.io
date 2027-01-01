@@ -19,6 +19,8 @@
     const url = new URL(link.href, window.location.href);
     if (url.protocol === "mailto:") {
       track(window.location.pathname.endsWith("/work-with-me/") ? "consultation_contact" : "email_contact", {});
+    } else if (/(^|\.)linkedin\.com$/.test(url.hostname)) {
+      track("linkedin_visit", {});
     } else if (url.origin === window.location.origin && /\.(zip|md)$/.test(url.pathname)) {
       track("study_download", { resource_path: url.pathname });
     }
