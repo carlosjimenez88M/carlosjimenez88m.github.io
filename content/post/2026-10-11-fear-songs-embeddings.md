@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-12T11:45:00-06:00
 title: "The Evolution of Songs About Fear: A Reading Through Embeddings"
-description: "A sample of 120 songs from 1980 to 2026, read by a language model and measured with embeddings: the threat moves from the street into one's own mind, fear shifts to first-person confession, and there are weaker signs that more songs work through it."
+description: "Of the eighties songs that carry fear in this hand-picked sample, seven in ten put it in the street, the state, or a war. By the 2020s its most common place is the mind."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]
 draft: false

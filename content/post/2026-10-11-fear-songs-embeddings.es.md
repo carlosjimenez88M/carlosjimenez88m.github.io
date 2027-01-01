@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-12T11:45:00-06:00
 title: "La evolución de las canciones sobre el miedo: una lectura con embeddings"
-description: "Una muestra de 120 canciones de 1980 a 2026, leídas por un modelo de lenguaje y medidas con embeddings: la amenaza se muda de la calle a la propia mente, el miedo pasa a confesarse en primera persona y hay indicios, más débiles, de que más canciones logran atravesarlo."
+description: "De las canciones de los ochenta con miedo en esta muestra, siete de cada diez lo ponen en la calle, el Estado o una guerra. En los 2020, el lugar más frecuente es la mente."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]
 draft: false

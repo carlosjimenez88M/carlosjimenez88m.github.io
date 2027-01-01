@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-05-20
 lastmod: 2026-12-29
 title: "When Lyrics Change Language: An Embedding Study of Aquamosh"
-description: "An exploratory comparison of embedding thresholds and a model judge in multilingual lyrics, with explicit limits on what their disagreement establishes."
+description: "In Plastilina Mosh's Aquamosh, OpenAI's embeddings see a break in 36% of line pairs in one language, and in 70% when the language changes."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "OpenAI", "google-clap"]
 series: ["NLP", "LLMs", "Embeddings", "Computational Musicology"]

@@ -1,12 +1,12 @@
 ---
-title: "Experimentos y materiales"
+title: "Experimentos y datos"
 description: "Revisa las preguntas, el código, los resultados guardados y las limitaciones que hay detrás de los textos."
 layout: "page"
 hideMeta: true
 ShowToc: false
 ---
 
-Un resultado es más fácil de juzgar cuando puedes revisar qué lo produjo. Estas entradas conectan cada pregunta con los materiales de su estudio y explican qué tipo de evidencia hay disponible. Empieza por los ensayos para seguir el argumento y después usa los materiales para examinarlo.
+La pregunta, el estado de la evidencia y los archivos de cada estudio. La mayoría trabaja con letras de canciones, y donde ninguna persona ha validado un resultado, se dice.
 
 ## ¿Qué debería recordar un agente?
 
@@ -107,7 +107,3 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 **Estado:** recorrido educativo con documentación de soporte sintética. Propone un flujo de trabajo de ingeniería; no reporta resultados de clientes ni mejoras medidas en producción.
 
 [Lee el recorrido con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/) · [Revisa el código de ejemplo](/examples/mlflow_prompt_workflow.py)
-
-## Aplica la misma disciplina a tu aplicación
-
-Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema.

@@ -7,7 +7,7 @@ draft: false
 tags: ["mlops", "machine-learning", "python", "gcp", "mlflow", "wandb"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Parte 1: Filosofía, arquitectura del proyecto y orquestación con Hydra + MLflow. Steps de preprocessing, feature engineering, hyperparameter tuning y model registry."
+description: "Ganó gradient boosting, con un error del 16,98 %, y se registró un random forest, con 20,40 %, porque un paso nunca leyó lo que decidió el anterior."
 series: ["Anatomía de un Pipeline MLOps"]
 editorialNote:
   date: "29 de diciembre de 2026"
@@ -16,7 +16,7 @@ images: ["/img/social/mlops-part-1.png"]
 socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 1: Pipeline y Orquestación"
 readerGuide:
   summary: "Un pipeline de siete pasos recuerda el orden que un notebook olvida, y cada paso deja por escrito lo que decidió. Gradient boosting ganó la comparación, con un MAPE de 16,98 %, y en enero se registró un random forest, con 20,40 %, sin que el sweep leyera al ganador. En febrero el orquestador empezó a leerlo, y el siguiente sweep llegó a 16,55 %."
-  scope: "Un solo proyecto, con el dataset público de viviendas de California y el repositorio como estaba en febrero de 2026 (commit 22f75b5). Las métricas de los sweeps son algo optimistas, porque sus hiperparámetros se eligieron mirando el test. El API y los tests se tratan en las otras dos partes."
+  scope: "Un solo proyecto, con el dataset público de viviendas de California y el repositorio como estaba en febrero de 2026 (commit 22f75b5). Las métricas de los sweeps son algo optimistas, porque sus hiperparámetros se eligieron mirando el test. El API y los tests se tratan en las partes 2 y 3, y el monitoreo en la 4."
 ---
 
 > **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: del precio a los datos →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: Drift y monitoreo →](/es/post/anatomia-pipeline-mlops-parte-4/)

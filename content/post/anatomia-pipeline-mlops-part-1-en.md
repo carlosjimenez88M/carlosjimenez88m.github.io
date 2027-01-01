@@ -7,7 +7,7 @@ draft: false
 tags: ["mlops", "machine-learning", "python", "gcp", "mlflow", "wandb"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Part 1: Philosophy, project architecture and orchestration with Hydra + MLflow. Steps for preprocessing, feature engineering, hyperparameter tuning and model registry."
+description: "Gradient boosting won with a 16.98% error and a random forest was registered at 20.40%, because one step never read what the previous one had decided."
 series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-1-en/
@@ -18,7 +18,7 @@ images: ["/img/social/mlops-part-1.png"]
 socialImageAlt: "Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration"
 readerGuide:
   summary: "A seven-step pipeline remembers the order a notebook forgets, and each step writes down what it decided. Gradient boosting won the comparison, with a MAPE of 16.98%, and in January a random forest was registered, at 20.40%, without the sweep ever reading the winner. In February the orchestrator started reading it, and the next sweep reached 16.55%."
-  scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in the other two parts."
+  scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in Parts 2 and 3, and monitoring in Part 4."
 ---
 
 > **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: From a Price Back to Its Data →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: Drift and Monitoring →](/post/anatomia-pipeline-mlops-part-4-en/)

@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2026-12-29
 title: "What Should an Agent Remember? Album Narratives with LangGraph and MLflow"
-description: "An empirical study of bounded memory, distant lyrical evidence, and token use across four albums."
+description: "With only an album's last three songs, an agent got 3.22 out of 4 for coverage from a model judge; with all of it, 3.28. No answer cited the first half."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false

@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-12T08:00:00-05:00
 publishDate: 2026-10-12T08:00:00-05:00
 title: "Por qué los ganadores pueden parecer más hábiles de lo que son"
-description: "La selección, la supervivencia y el refuerzo cambian lo que el éxito puede decirnos. Demostraciones sintéticas y evidencia experimental muestran los límites de aprender de los ganadores."
+description: "En una simulación, el mejor de cien candidatos promedió 88,1 en la primera prueba y 75,6 en la segunda. Nadie empeoró: habíamos elegido el buen día."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "selection-bias", "machine-learning", "evaluation"]
 series: ["Una explicación estadística de la suerte"]

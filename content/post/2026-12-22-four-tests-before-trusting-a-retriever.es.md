@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-22T08:00:00-06:00
 title: "Cuatro pruebas antes de confiar en un retriever"
-description: "Cuatro comprobaciones, sacadas de dos estudios sobre letras de canciones, que detectan fallos de recuperación que un puntaje promedio de relevancia no está hecho para mostrar."
+description: "En 8 de 16 respuestas, un modelo citó un pasaje que nunca recibió, y todos los ID existían. Cuatro pruebas para lo que un puntaje promedio esconde."
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false

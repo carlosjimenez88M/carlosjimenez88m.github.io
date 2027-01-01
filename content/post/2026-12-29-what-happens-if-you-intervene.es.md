@@ -4,13 +4,13 @@ author: Carlos Daniel Jiménez
 date: 2026-12-29T06:00:00-06:00
 title: "Predecir bien no dice qué pasa si intervienes"
 draft: false
-description: "Una regresión que explica el 89,7 % de la varianza de las ventas no le dice a un gerente si debe seguir pagando anuncios en periódicos. Para eso hace falta un experimento, o unos supuestos que alguien defienda. Con código en Python y el dataset Advertising."
+description: "Una regresión que explica el 89,7 % de la varianza de las ventas no le dice a un gerente si debe seguir pagando anuncios en periódicos."
 categories: ["Statistical Learning"]
 tags: ["causal-inference", "statistical-learning", "linear-regression", "islp", "sklearn"]
 series:
   - Statistical Learning
   - Machine Learning
-primary_line: archive
+primary_line: ai-engineering
 images: ["/img/social/what-happens-if-you-intervene.png"]
 socialImageAlt: "Predecir bien no dice qué pasa si intervienes."
 readerGuide:

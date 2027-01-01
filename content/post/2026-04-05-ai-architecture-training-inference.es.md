@@ -7,7 +7,7 @@ editorialNote:
   text: "Las cifras de Midjourney con TPU ahora se atribuyen a reportes de prensa en lugar de presentarse como hechos, se eliminaron los detalles que no se pudieron rastrear hasta una fuente primaria, y la afirmación sobre el precio de la H100 ahora cita sus fuentes y menciona el repunte de 2026."
 title: "Cómo elegir hardware para inferencia de IA: CPU, GPU, TPU o edge"
 draft: false
-description: "Un análisis técnico de las ventajas y los costos de CPU, GPU, TPU y hardware de Edge AI para cargas de entrenamiento e inferencia, con datos de costos reales y una mirada a fondo a la Raspberry Pi 5 + Hailo-10H."
+description: "En una Raspberry Pi 5, un acelerador de 40 TOPS escribió más despacio que la CPU en un estudio independiente. Cómo comparar chips si el límite es la memoria."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
 images: ["/img/social/inference-hardware.png"]

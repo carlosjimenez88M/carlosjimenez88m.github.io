@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T00:00:00-06:00
 title: "En las canciones de Maná, el pasado se retira"
-description: "En las letras de Maná, en promedio, los verbos en pasado pierden sitio conforme avanza la canción. También pasa en el pop y en las biografías de Wikipedia. Una red de palabras y la distancia entre embeddings no podían verlo, y de ahí sale una propuesta: probar cada medida con una copia, con el texto al revés y con un vecino que debería decir que no."
+description: "En 94 letras de Maná, los verbos en pasado bajan en promedio del 27 % al principio al 9 % al final. La distancia entre embeddings no puede verlo."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Maná", "lyrics", "narrative", "embeddings", "widyr", "tidygraph", "evaluation", "MIR"]
 draft: false

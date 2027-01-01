@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
 title: "Un marco estadístico para la suerte en la evaluación de la IA"
-description: "Una síntesis práctica para separar las ejecuciones favorables, las mejoras causales, la exposición desigual y el riesgo de despliegue, con un ejemplo reproducible de evaluación agrupada."
+description: "En una simulación, contar cada respuesta como independiente hace que un intervalo del 95 % acierte solo el 50 % de las veces. Promediar por usuario lo corrige."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]
 series: ["Una explicación estadística de la suerte"]

@@ -4,7 +4,7 @@ author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2026-12-29
 title: "The Threshold Sets the Number: Embedding Similarity in the Beatles and Pink Floyd"
-description: "An exploratory reading of lyrical similarity: the same two albums, two embedding models, a threshold that moves every number, and the limits of interpreting a metric as attention."
+description: "On Abbey Road, similar lines run for about nine lines at a 0.75 threshold and less than one at 0.85. Same lyrics, same model."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology"]
 series: ["NLP", "LLMs", "Embeddings", "Computational Musicology"]

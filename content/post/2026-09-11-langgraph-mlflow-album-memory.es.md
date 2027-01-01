@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2026-12-29
 title: "¿Qué debería recordar un agente? Narrativas de álbumes con LangGraph y MLflow"
-description: "Un estudio empírico sobre memoria acotada, evidencia distante en las letras y uso de tokens en cuatro álbumes."
+description: "Con solo las tres últimas canciones de un álbum, un modelo juez le dio a un agente 3,22 de 4 en cobertura; con todas, 3,28. Ninguna respuesta citó la primera mitad."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false

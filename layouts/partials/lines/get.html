@@ -8,7 +8,6 @@
 {{- if not $line }}
   {{- $categories := .Params.categories | default slice }}
   {{- if intersect $categories (slice "Music Analysis" "Literary Analysis") }}{{ $line = "narrative-arcs" }}
-  {{- else if in $categories "Edge Computing" }}{{ $line = "edge-ai" }}
   {{- else }}{{ $line = "ai-engineering" }}{{ end }}
 {{- end }}
 {{- if not (index hugo.Data.lines.lines $line) }}

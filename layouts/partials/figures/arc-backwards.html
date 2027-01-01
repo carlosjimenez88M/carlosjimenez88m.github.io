@@ -1,0 +1,35 @@
+{{- /* One arc as sung and read backwards. Context: the "figure" block of the
+       home page. The shares come from static/research/mana-tell-ask/profiles.json. */ -}}
+{{- $f := . }}
+{{- $pct := cond (eq site.Language.Lang "es") " %" "%" }}
+<figure class="pair-figure arc-figure">
+  <p class="pair-title">{{ .title }}</p>
+  <p class="arc-key"><span class="is-past">{{ .pastLabel }}</span> <span class="is-forward">{{ .forwardLabel }}</span></p>
+  <div class="arc-panels">
+    {{- range $i, $name := .panels }}
+    {{- $past := $f.past }}{{ $forward := $f.forward }}
+    {{- if $i }}{{ $past = collections.Reverse $past }}{{ $forward = collections.Reverse $forward }}{{ end }}
+    <div>
+      <p class="pair-label">{{ $name }}</p>
+      <svg viewBox="0 0 160 118" role="img" aria-label="{{ index $f.alts $i }}">
+        <line x1="8" y1="104" x2="152" y2="104" class="arc-base"/>
+        {{- range $k, $series := slice $forward $past }}
+        {{- $points := slice }}
+        {{- range $j, $v := $series }}{{ $points = $points | append (printf "%d,%.1f" (add 12 (mul $j 34)) (sub 104 (mul $v 310.0))) }}{{ end }}
+        <g class="{{ if $k }}is-past{{ else }}is-forward{{ end }}">
+          <polyline points="{{ delimit $points " " }}"/>
+          {{- range $points }}{{ $p := split . "," }}<circle cx="{{ index $p 0 }}" cy="{{ index $p 1 }}" r="{{ if $k }}3.2{{ else }}2.4{{ end }}"/>{{ end }}
+          {{- range $j := slice 0 4 }}
+          {{- $v := index $series $j }}
+          <text x="{{ if $j }}154{{ else }}6{{ end }}" y="{{ printf "%.1f" (add (sub 104 (mul $v 310.0)) (cond (gt $v 0.2) -8.0 18.0)) }}"{{ if $j }} text-anchor="end"{{ end }}>{{ printf "%.0f" (mul $v 100.0) }}{{ $pct }}</text>
+          {{- end }}
+        </g>
+        {{- end }}
+      </svg>
+      <p class="arc-ends"><span>{{ index $f.ends 0 }}</span><span>{{ index $f.ends 1 }}</span></p>
+    </div>
+    {{- end }}
+  </div>
+  <p class="arc-rule">{{ .rule }}</p>
+  <figcaption>{{ .caption }}</figcaption>
+</figure>

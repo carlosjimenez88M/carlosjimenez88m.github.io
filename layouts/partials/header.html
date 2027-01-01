@@ -5,7 +5,7 @@
 {{- end }}
 <header class="header">
   <nav class="nav" aria-label="{{ i18n "main_nav" }}">
-    <a class="brand" href="{{ "" | relLangURL }}" accesskey="h"><span class="brand-mark" aria-hidden="true"></span>{{ site.Title }}</a>
+    <a class="brand" href="{{ "" | relLangURL }}" accesskey="h"><span class="brand-mark" aria-hidden="true"></span>{{ with site.Params.publication }}<span class="brand-text">{{ . }}<small class="brand-author">{{ site.Title }}</small></span>{{ else }}{{ site.Title }}{{ end }}</a>
     <ul id="menu">
       {{- range site.Menus.main }}
       {{- $url := .URL | relLangURL }}

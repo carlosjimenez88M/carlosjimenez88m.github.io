@@ -4,7 +4,7 @@ author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2026-12-29
 title: "El umbral pone el número: similitud entre embeddings en los Beatles y Pink Floyd"
-description: "Una lectura exploratoria de la similitud entre letras: los mismos dos álbumes, dos modelos de embeddings, un umbral que mueve todos los números y los límites de interpretar una métrica como atención."
+description: "En Abbey Road, las líneas parecidas se extienden unas nueve líneas con un umbral de 0,75 y menos de una con 0,85. Misma letra, mismo modelo."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology"]
 series: ["NLP", "LLMs", "Embeddings", "Musicología computacional"]

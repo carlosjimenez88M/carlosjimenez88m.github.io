@@ -4,7 +4,7 @@ date: 2026-10-05T09:00:00-05:00
 publishDate: 2026-10-05T09:00:00-05:00
 lastmod: 2026-10-05T10:29:17-05:00
 title: "¿Qué puede entender la estadística por suerte?"
-description: "Que algo sorprenda y que sea afortunado son juicios distintos. Una explicación estadística de la suerte debe examinar la distribución de referencia, las oportunidades observadas y el límite de lo que se controla."
+description: "Acertar quince de veinte tiene un 2 % de probabilidad si lo habitual es la mitad, y un 42 % si es siete de cada diez. La suerte depende de cuál elijas."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "uncertainty", "evaluation"]
 series: ["Una explicación estadística de la suerte"]

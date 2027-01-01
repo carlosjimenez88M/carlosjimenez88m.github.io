@@ -7,7 +7,7 @@ draft: false
 tags: ["mlops", "testing", "production"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Parte 3: Training/serving skew medido y corregido, la prueba que lo habría detectado, selección de modelos y checklist de producción."
+description: "El mismo modelo falló un 20,40 % en las pruebas y un 107,01 % cuando su API preparó los datos de otra manera. Una prueba de paridad lo habría detectado."
 series: ["Anatomía de un Pipeline MLOps"]
 editorialNote:
   date: "29 de diciembre de 2026"

@@ -22,7 +22,7 @@ readerGuide:
       url: "/research/mlops-part-2/runs.json"
 ---
 
-> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | **Parte 2 (actual)** | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/)
+> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | **Parte 2 (actual)** | [Parte 3: Producción →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: Drift y monitoreo →](/es/post/anatomia-pipeline-mlops-parte-4/)
 
 Un distrito junto a la bahía de San Francisco entra por el API de este proyecto y sale convertido en 445.521,63 dólares. El valor que trae el dataset es 452.600. Junto al precio viene una línea más:
 

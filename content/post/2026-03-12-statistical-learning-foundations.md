@@ -4,7 +4,7 @@ author: Carlos Daniel Jiménez
 date: 2026-03-12
 title: "Statistical Learning: Foundations, Bias-Variance and the Art of Estimation"
 draft: false
-description: "What a model's error is made of and how to fix it: a more flexible model doesn't help with BMI, it does in Advertising, and Iris needed the petal measurements. With Python code and chapter 2 of ISLP."
+description: "Predicting diabetes progression from BMI with a straight line, only 0.6% of the test error was the part that more data can shrink."
 categories: ["Statistical Learning"]
 tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "islp", "sklearn", "stratified-sampling"]
 series:

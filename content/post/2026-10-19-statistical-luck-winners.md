@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-12T08:00:00-05:00
 publishDate: 2026-10-12T08:00:00-05:00
 title: "Why Winners Can Look More Skilled Than They Are"
-description: "Selection, survival, and reinforcement change what success can tell us. Synthetic demonstrations and experimental evidence expose the limits of learning from winners."
+description: "In a simulation, the best of a hundred candidates averaged 88.1 on the first test and 75.6 on the second. Nobody got worse: we had picked the good day."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "selection-bias", "machine-learning", "evaluation"]
 series: ["A Statistical Account of Luck"]

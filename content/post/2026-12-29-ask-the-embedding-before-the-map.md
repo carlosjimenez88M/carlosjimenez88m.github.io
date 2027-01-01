@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T07:00:00-06:00
 title: "With Bilingual Text, Ask the Embedding Before You Trust the Map"
-description: "In 120 lyrics, half in English and half in Spanish, the map of embeddings was showing the language. Without the language it showed scenes and choruses. Whether the threat is outside or inside only came through when we asked, with example sentences written by hand."
+description: "The map of 120 bilingual lyrics was showing their language. An axis built from example sentences showed what it hid: where each song puts the threat."
 categories: ["Engineering", "Music Analysis"]
 tags: ["embeddings", "multilingual", "semantic-axes", "UMAP", "BERTopic", "evaluation", "lyrics"]
 draft: false

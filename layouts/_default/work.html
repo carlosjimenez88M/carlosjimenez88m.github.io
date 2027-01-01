@@ -1,14 +1,11 @@
 {{ define "main" }}
 <article class="consulting-page">
   <header class="consulting-hero">
-    <p class="eyebrow">{{ i18n "work_eyebrow" }}</p>
     <h1>{{ .Params.heroTitle }}</h1>
     <p class="consulting-lead">{{ .Params.heroLead }}</p>
     <div class="consulting-actions">
       <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }} <span aria-hidden="true">→</span></a>
-      <a href="#ways-to-work">{{ i18n "work_explore" }} <span aria-hidden="true">↓</span></a>
     </div>
-    <p class="consulting-note">{{ .Params.contactNote }}</p>
   </header>
 
   <aside class="consulting-background" aria-label="{{ i18n "work_background_label" }}">
@@ -20,55 +17,22 @@
     </div>
   </aside>
 
-  <section class="consulting-section" id="ways-to-work" aria-labelledby="services-title">
-    <p class="eyebrow">{{ i18n "work_choose" }}</p>
+  <section class="consulting-section" aria-labelledby="services-title">
     <h2 id="services-title">{{ i18n "work_three_ways" }}</h2>
     <div class="consulting-services">
       {{ range .Params.services }}
       <article class="consulting-card">
-        <p class="consulting-label">{{ .label }}</p>
         <h3>{{ .title }}</h3>
-        <p>{{ .situation }}</p>
+        <p>{{ .situation | markdownify }}</p>
         <p class="consulting-deliverable-label">{{ i18n "work_receive" }}</p>
         <ul>
           {{ range .deliverables }}<li>{{ . }}</li>{{ end }}
         </ul>
         <p class="consulting-scope">{{ .scope }}</p>
-        <a class="consulting-card-link" href="{{ .url | safeURL }}">{{ .cta }} <span aria-hidden="true">→</span></a>
       </article>
       {{ end }}
     </div>
-  </section>
-
-  <section class="consulting-section" aria-labelledby="process-title">
-    <p class="eyebrow">{{ i18n "work_process_eyebrow" }}</p>
-    <h2 id="process-title">{{ i18n "work_process_title" }}</h2>
-    <ol class="consulting-process">
-      {{ range $index, $step := .Params.process }}
-      <li>
-        <span class="consulting-step" aria-hidden="true">{{ add $index 1 }}</span>
-        <div><h3>{{ $step.title }}</h3><p>{{ $step.text }}</p></div>
-      </li>
-      {{ end }}
-    </ol>
-  </section>
-
-  <section class="consulting-section" aria-labelledby="work-title">
-    <p class="eyebrow">{{ i18n "work_examine" }}</p>
-    <h2 id="work-title">{{ i18n "work_public" }}</h2>
-    <div class="consulting-work">
-      {{ range .Params.selectedWork }}
-      <article>
-        <p class="consulting-label">{{ .label }}</p>
-        <h3><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a></h3>
-        <p>{{ .text }}</p>
-      </article>
-      {{ end }}
-    </div>
-  </section>
-
-  <section class="consulting-research post-content" aria-label="{{ i18n "work_research_label" }}">
-    {{ .Content }}
+    <div class="consulting-after">{{ .Content }}</div>
   </section>
 
   <section class="consulting-section consulting-faq" aria-labelledby="faq-title">
@@ -82,7 +46,6 @@
   </section>
 
   <footer class="consulting-contact">
-    <p class="eyebrow">{{ i18n "work_start" }}</p>
     <h2>{{ .Params.contactTitle }}</h2>
     <p>{{ .Params.contactText }}</p>
     <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }} <span aria-hidden="true">→</span></a>

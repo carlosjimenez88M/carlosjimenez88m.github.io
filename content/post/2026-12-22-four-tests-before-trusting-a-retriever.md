@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-22T08:00:00-06:00
 title: "Four Tests Before You Trust a Retriever"
-description: "Four checks, drawn from two lyric studies, that catch retrieval failures an average relevance score is not built to show."
+description: "In 8 of 16 answers, a model cited a passage it had never been given, and every ID was real. Four checks that catch what an average score hides."
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false

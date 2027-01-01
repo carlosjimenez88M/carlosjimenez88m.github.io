@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-05-20
 lastmod: 2026-12-29
 title: "Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings"
-description: "Una comparación exploratoria entre umbrales de embeddings y un modelo juez en letras multilingües, con límites explícitos sobre lo que establece su desacuerdo."
+description: "En Aquamosh, de Plastilina Mosh, los embeddings de OpenAI ven una ruptura en el 36 % de los pares de líneas de un mismo idioma y en el 70 % si cambia."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "OpenAI", "google-clap"]
 series: ["NLP", "LLMs", "Embeddings", "Musicología computacional"]

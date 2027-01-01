@@ -28,7 +28,7 @@ def main():
     cards = {
         "mlops-drift-check": ("MLOPS · MONITORING", ["A drift check that", "never sees production."], "It compares the dataset with itself. The requests never get saved."),
         "memory-is-not-context": ("AGENT MEMORY · EVALUATION", ["Memory is not", "context."], "Follow the evidence. Account for the whole trajectory."),
-        "carlos-daniel-jimenez": ("AI ENGINEERING · MUSIC · TALKS", ["I test AI with songs", "and with my own code."], "To find where it loses the thread."),
+        "carlos-daniel-jimenez": ("MUSIC · LITERATURE · AI", ["I look for the idea", "that carries a song."], "And test whether AI can find it."),
         "album-memory": ("MUSIC · AGENT MEMORY", ["What should an", "agent remember?"], "An experiment across four album narratives."),
         "prompts-release-artifacts": ("AI ENGINEERING · EVALUATION", ["Prompts are", "release artifacts."], "From an observed failure to a controlled change."),
         "what-happens-if-you-intervene": ("STATISTICS · CAUSAL INFERENCE", ["Predicting well doesn't", "say what to change."], "200 markets, two regressions, and the question neither one answers."),

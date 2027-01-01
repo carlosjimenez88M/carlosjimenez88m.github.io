@@ -2,7 +2,7 @@
 title: "Why TensorFlow Lost Ground to PyTorch"
 date: 2025-05-12
 draft: false
-description: "Reflections on TensorFlow in the context of the modern AI engine and the evolving role of Data Scientists"
+description: "By 2022, almost 92% of the Hugging Face models available in only one of the two frameworks were in PyTorch. Why, and what to ask before choosing."
 categories: ["MLOps", "Edge Computing"]
 tags: ["tensorflow", "pytorch", "mlflow", "edge-ai", "deep-learning"]
 images: ["/img/social/tensorflow-pytorch.png"]
@@ -56,5 +56,3 @@ TensorFlow, in blue, still leads the searches in most of Latin America, in the A
 As in all things, there was some technological Darwinism here. TensorFlow didn't lack potential; the needs of the ecosystem changed faster than the framework did, and with LLMs, agentic systems, and RAG, being able to experiment quickly is worth even more. Its future might lie in niche areas like home automation and edge AI.
 
 So before choosing a framework for a team, I'd ask two things: how long it takes that team to get from an idea to a running experiment, and what stack it already shares. I may personally enjoy working with TensorFlow, but in production environments, that choice could come at a cost if it's not aligned with the team's common stack. Following this rule has a cost of its own: sometimes you have to give up the tool you like best.
-
-That's all for this entry. I hope you enjoyed these reflections!

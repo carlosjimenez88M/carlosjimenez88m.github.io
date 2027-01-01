@@ -1,25 +1,18 @@
 ---
-title: "AI Software Engineering"
+title: "AI Engineering"
 layout: "hub"
 line: ai-engineering
-description: "Building AI systems that can be evaluated, understood, and operated in production."
+description: "Where AI systems fail without raising an error, and the tests that catch it."
 hubDescription: "Evaluation, retrieval, agent memory, prompts, and MLOps."
+groups:
+  - title: "Retrieval and memory"
+    essays: [2026-12-22-four-tests-before-trusting-a-retriever, 2026-12-29-two-opposite-queries-one-answer, 2026-09-11-memory-is-not-context]
+  - title: "Is the improvement real?"
+    essays: [2026-10-26-statistical-luck-ai-evaluation, 2026-10-19-statistical-luck-winners, 2026-10-12-statistical-luck-reference, 2026-12-29-what-happens-if-you-intervene, 2026-03-12-statistical-learning-foundations]
+  - title: "From the notebook to production"
+    essays: [anatomia-pipeline-mlops-part-1-en, anatomia-pipeline-mlops-part-2-en, anatomia-pipeline-mlops-part-3-en, anatomia-pipeline-mlops-part-4-en, 2026-09-08-mlflow-prompt-engineering, 2026-04-05-ai-architecture-training-inference]
 ---
 
 Here I measure where AI systems fail: a retriever that didn't deliver the passages an answer needed, an agent that didn't abstain, an API that served the same model at five times the error.
 
-## Suggested starting points
-
-- [Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/): four checks for retrieval failures that an average score hides.
-- [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/): four embedding models and two rerankers on 210 pairs of sentences with the same words and the relation reversed, and how to run the test on your own model.
-- [When the Refrain Drops Out](/post/2026-11-03-qotsa-from-loop-to-arc/): auditing vector metrics across 25 years of Queens of the Stone Age, including one that gives the same number when a song is read backwards.
-- [A Statistical Framework for Luck in AI Evaluation](/post/statistical-luck-ai-evaluation/): pass@k, sampling units, and separating a favorable run from a real improvement.
-- [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) — distinguish the final prompt from the complete agent trajectory, and verifier acceptance from independently supported answers.
-- [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) — version prompts, evaluate changes, inspect traces, and make controlled releases.
-- [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/) — orchestration and reproducible pipelines; continue with [tracing a prediction back to its data](/post/anatomia-pipeline-mlops-part-2-en/), [testing and production readiness](/post/anatomia-pipeline-mlops-part-3-en/), and [what to watch once it's deployed](/post/anatomia-pipeline-mlops-part-4-en/).
-- [Choosing Hardware for AI Inference](/post/2026-04-05-ai-architecture-training-inference/) — hardware and the operational constraints around inference.
-- [Statistical Learning: Foundations](/post/2026-03-12-statistical-learning-foundations/) — estimation, bias, and variance behind the evaluation work.
-
-For constrained hardware and autonomous workflows, see [Edge AI & Raspberry Pi](/edge-ai/). The other half of the blog is [music and text](/narrative-arcs/): how songs and albums develop ideas, and what computational methods can tell us about that structure.
-
-For code, recorded outputs, and scope notes, visit [Experiments & materials](/experiments/).
+Several of the tests began with a song. The code and recorded outputs are in [Experiments & data](/experiments/).

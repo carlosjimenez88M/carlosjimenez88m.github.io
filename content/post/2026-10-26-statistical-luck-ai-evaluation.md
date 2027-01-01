@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
 title: "A Statistical Framework for Luck in AI Evaluation"
-description: "A practical synthesis for separating favorable runs, causal improvements, unequal exposure, and deployment risk—with a reproducible clustered-evaluation example."
+description: "In a simulation, counting every answer as independent makes a 95% interval contain the truth only 50% of the time. Averaging by user fixes it."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]
 series: ["A Statistical Account of Luck"]

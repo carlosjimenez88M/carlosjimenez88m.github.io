@@ -6,7 +6,7 @@ hideMeta: true
 ShowToc: false
 ---
 
-Esta publicación reúne interpretación y experimentos. Una lectura musical es un argumento que hay que sostener; el puntaje de un modelo es una medición cuyo significado hay que comprobar. Esta página deja registro de cómo leer la evidencia y de dónde han cambiado las afirmaciones publicadas.
+Cuando me equivoco, lo corrijo aquí con fecha y enlazo el ensayo que cambia. Primero, cómo leo la evidencia.
 
 ## Cómo leer la evidencia
 
@@ -16,7 +16,7 @@ Esta publicación reúne interpretación y experimentos. Una lectura musical es 
 - **Alcance:** un análisis basado en letras no observa la armonía, el timbre, la interpretación ni lo que ocurre en la mente de quien escucha. Un corpus pequeño y seleccionado no puede establecer una limitación universal de una arquitectura.
 - **Reproducción:** revisar un resultado guardado, recalcular sus agregados y volver a ejecutar el modelo son acciones distintas. Las instrucciones de cada experimento indican cuál es posible y cuándo hay costos de API.
 
-El [índice de experimentos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
+[Experimentos y datos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
 ## 29 de diciembre de 2026: los pares de frases, revisados por cuatro modelos
 

@@ -4,7 +4,7 @@ author: Carlos Daniel Jiménez
 date: 2026-03-12
 title: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
 draft: false
-description: "De qué está hecho el error de un modelo y cómo se arregla: con el BMI no ayuda un modelo más flexible, en Advertising sí, y en Iris faltaba medir los pétalos. Con código en Python y el capítulo 2 de ISLP."
+description: "Al predecir con una recta el avance de la diabetes a partir del IMC, solo el 0,6 % del error de prueba era la parte que más datos pueden reducir."
 categories: ["Statistical Learning"]
 tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "islp", "sklearn", "stratified-sampling"]
 series:

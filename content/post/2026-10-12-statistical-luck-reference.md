@@ -4,7 +4,7 @@ date: 2026-10-05T09:00:00-05:00
 publishDate: 2026-10-05T09:00:00-05:00
 lastmod: 2026-10-05T10:29:17-05:00
 title: "What Can Statistics Mean by Luck?"
-description: "Being surprised and being fortunate are different judgments. A statistical account of luck must examine the reference distribution, the opportunities observed, and the boundary around control."
+description: "Fifteen right out of twenty is a 2% event if the usual rate is one half, and a 42% event if it is seven in ten. Luck depends on which you pick."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "uncertainty", "evaluation"]
 series: ["A Statistical Account of Luck"]

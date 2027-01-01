@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T00:00:00-06:00
 title: "In Maná's Songs, the Past Recedes"
-description: "In Maná's lyrics, on average, past-tense verbs lose ground as the song goes on. It happens in pop and in Wikipedia biographies too. A word network and the distance between embeddings couldn't see it, which leads to a proposal: test every measure of text with a copy, with the same text backwards and with a neighbor that should say no."
+description: "Across 94 Maná lyrics, past-tense verbs fall on average from 27% at the start to 9% at the end. The distance between embeddings can't see it."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Maná", "lyrics", "narrative", "embeddings", "widyr", "tidygraph", "evaluation", "MIR"]
 draft: false

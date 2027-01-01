@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T07:00:00-06:00
 title: "Con textos bilingües, pregúntale al embedding antes de creerle al mapa"
-description: "En 120 letras, la mitad en inglés y la mitad en español, el mapa de los embeddings mostraba el idioma. Sin el idioma, mostró escenas y estribillos. Si la amenaza está afuera o adentro solo se notó al preguntarlo, con frases de ejemplo escritas a mano."
+description: "El mapa de 120 letras bilingües mostraba el idioma. Un eje hecho con frases de ejemplo mostró lo que tapaba: dónde pone la amenaza cada canción."
 categories: ["Engineering", "Music Analysis"]
 tags: ["embeddings", "multilingual", "semantic-axes", "UMAP", "BERTopic", "evaluation", "lyrics"]
 draft: false

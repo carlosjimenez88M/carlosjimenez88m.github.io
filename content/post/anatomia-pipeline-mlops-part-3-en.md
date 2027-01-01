@@ -7,7 +7,7 @@ draft: false
 tags: ["mlops", "testing", "production"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Part 3: Training/serving skew measured and fixed, the test that would have caught it, model selection, and a production readiness checklist."
+description: "The same model missed by 20.40% in testing and by 107.01% when its API prepared the data differently. One parity test would have caught it."
 series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-3-en/

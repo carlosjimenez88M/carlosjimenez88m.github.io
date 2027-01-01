@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
 title: "MLflow para AI Engineering: los prompts son artefactos de release"
-description: "Versionado de prompts, evaluación, GEPA, AI Gateway y una arquitectura en GCP para operar aplicaciones de IA con MLflow 3.16.0."
+description: "Tres respuestas que escribí a mano sacaron 1,0 en todas las comprobaciones, y una decía 90 segundos en vez de 30. Qué leer antes de publicar un prompt."
 lastmod: 2026-12-29
 categories: ["Engineering", "LLMOps"]
 tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "testing", "gcp", "gemini", "cloud-run"]

@@ -24,7 +24,7 @@ readerGuide:
       url: "/research/mlops-part-2/runs.json"
 ---
 
-> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
+> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: Drift and Monitoring →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 A district by San Francisco Bay goes into this project's API and comes out as 445,521.63 dollars. The value in the dataset is 452,600. Next to the price there's one more line:
 

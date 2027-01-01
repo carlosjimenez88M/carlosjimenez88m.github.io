@@ -4,13 +4,13 @@ author: Carlos Daniel Jiménez
 date: 2026-12-29T06:00:00-06:00
 title: "Predicting Well Doesn't Tell You What Happens If You Intervene"
 draft: false
-description: "A regression that explains 89.7% of the variance in sales can't tell a manager whether to keep paying for newspaper ads. That takes an experiment, or assumptions someone will defend. With Python code and the Advertising dataset."
+description: "A regression that explains 89.7% of the variance in sales can't tell a manager whether to keep paying for newspaper ads."
 categories: ["Statistical Learning"]
 tags: ["causal-inference", "statistical-learning", "linear-regression", "islp", "sklearn"]
 series:
   - Statistical Learning
   - Machine Learning
-primary_line: archive
+primary_line: ai-engineering
 images: ["/img/social/what-happens-if-you-intervene.png"]
 socialImageAlt: "Predicting well doesn't tell you what happens if you intervene."
 readerGuide:

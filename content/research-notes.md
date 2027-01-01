@@ -6,7 +6,7 @@ hideMeta: true
 ShowToc: false
 ---
 
-This publication brings interpretation and experiments together. A musical reading is an argument to support; a model score is a measurement whose meaning needs to be checked. This page records how to read the evidence and where published claims have changed.
+When I get something wrong, I correct it here with a date and link the essay it changes. First, how I read the evidence.
 
 ## Reading the evidence
 
@@ -16,7 +16,7 @@ This publication brings interpretation and experiments together. A musical readi
 - **Scope:** a lyric-based analysis does not observe harmony, timbre, performance, or listener cognition. A small selected corpus cannot establish a universal limitation of an architecture.
 - **Reproduction:** inspecting a saved result, recomputing its aggregates, and rerunning the model are different actions. The experiment instructions specify which is possible and when API costs apply.
 
-The [experiment index](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
+[Experiments & data](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
 ## December 29, 2026 — The Sentence Pairs, Reviewed by Four Models
 

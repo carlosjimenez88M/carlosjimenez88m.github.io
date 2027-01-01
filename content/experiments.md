@@ -1,12 +1,12 @@
 ---
-title: "Experiments & materials"
+title: "Experiments & data"
 description: "Inspect the questions, code, recorded results, and limitations behind the writing."
 layout: "page"
 hideMeta: true
 ShowToc: false
 ---
 
-A result is easier to assess when you can inspect what produced it. These entries connect each question to its study materials and explain what kind of evidence is available. Start with the essays for the argument, then use the materials to examine it.
+The question, the state of the evidence, and the files behind each study. Most of them work with lyrics, and where no person has validated a result, it says so.
 
 ## What should an agent remember?
 
@@ -107,7 +107,3 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 **Status:** Educational walkthrough using synthetic support documentation. It proposes an engineering workflow; it does not report client results or measured production improvements.
 
 [Read the MLflow walkthrough](/post/2026-09-08-mlflow-prompt-engineering/) · [Inspect the example code](/examples/mlflow_prompt_workflow.py)
-
-## Use the same discipline on your application
-
-A musical example can suggest a failure mode. It cannot establish how often that failure occurs in your system.
