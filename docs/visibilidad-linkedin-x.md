@@ -9,8 +9,8 @@ Las frecuencias de este plan son una propuesta de trabajo, no reglas del algorit
 **Antes de la primera publicación**
 
 1. Publicar y comprobar los cambios del blog. Los nuevos enlaces a `/work-with-me/`, `/experiments/` y `/research-notes/` requieren que la versión actualizada esté desplegada.
-2. En LinkedIn, actualizar el titular y colocar en Destacados tres enlaces: Start Here, Memory Is Not Context y Work with me. LinkedIn permite destacar enlaces y otras muestras de trabajo en perfiles personales. [Ayuda oficial](https://www.linkedin.com/help/lms/answer/a552452).
-3. En X, usar una biografía breve, el enlace a Start Here y una publicación fijada que explique el proyecto. Si tu perfil ya tiene una publicación fijada importante, valorar primero qué función cumple.
+2. En LinkedIn, actualizar el titular y colocar en Destacados tres enlaces: Cuatro pruebas, Memory Is Not Context y Work with me. LinkedIn permite destacar enlaces y otras muestras de trabajo en perfiles personales. [Ayuda oficial](https://www.linkedin.com/help/lms/answer/a552452).
+3. En X, usar una biografía breve, el enlace a Cuatro pruebas y una publicación fijada que explique el proyecto. Si tu perfil ya tiene una publicación fijada importante, valorar primero qué función cumple.
 4. Comprobar la tarjeta al pegar cada enlace. El sitio incluye imágenes PNG de 1200 × 630, descripción y metadatos Open Graph/Twitter. LinkedIn utiliza esos metadatos y puede conservar una vista previa antigua en caché. [Ayuda oficial](https://www.linkedin.com/help/linkedin/answer/a525063).
 5. Reservar aproximadamente dos horas semanales para adaptar, publicar, conversar y revisar resultados. Si esto compite con la investigación, reducir frecuencia antes de bajar el rigor.
 
@@ -67,7 +67,7 @@ A — Presentación
 > En The Probability Engine investigo memoria, recuperación y evaluación mediante experimentos que se pueden examinar. He reorganizado el blog para facilitar tres recorridos: entender la pregunta, revisar los materiales y aplicar el método a un problema de ingeniería.
 >
 > Si trabajas con agentes o te interesa la narrativa musical, puedes empezar aquí. Los ensayos están en inglés:
-> https://carlosdanieljimenez.com/start-here/?utm_source=linkedin&utm_medium=social&utm_campaign=blog-positioning-2026&utm_content=li-a
+> https://carlosdanieljimenez.com/post/2026-12-22-four-tests-before-trusting-a-retriever/?utm_source=linkedin&utm_medium=social&utm_campaign=blog-positioning-2026&utm_content=li-a
 
 B — Coste total
 
@@ -156,7 +156,7 @@ Publicación fijada:
 
 > Investigo cómo la IA interpreta significado y recuerda evidencia, usando la música como un caso exigente. En The Probability Engine publico ensayos, experimentos y sus límites.
 >
-> Empieza aquí: https://carlosdanieljimenez.com/start-here/?utm_source=x&utm_medium=social&utm_campaign=blog-positioning-2026&utm_content=x-pinned
+> Empieza aquí: https://carlosdanieljimenez.com/post/2026-12-22-four-tests-before-trusting-a-retriever/?utm_source=x&utm_medium=social&utm_campaign=blog-positioning-2026&utm_content=x-pinned
 
 Hilo, publicación 1:
 

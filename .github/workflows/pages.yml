@@ -1,8 +1,7 @@
 # Build the Hugo site and its search index, and deploy them to GitHub Pages.
 # Pull requests run the build only.
-# Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
-# Until that switch is made, the deploy job fails harmlessly and Pages keeps
-# serving the committed root of master (the legacy deploy.sh flow).
+# Settings → Pages → Source is "GitHub Actions": only the output of this build
+# is served, so compiled files are never committed.
 name: Deploy site
 
 on:

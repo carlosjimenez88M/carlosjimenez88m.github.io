@@ -23,7 +23,6 @@ enableRobotsTXT = true
     "2026-06-16-beatles-evolution/beatles_song_graph.html"
   ]
 
-# data/ also holds the music database and its SQL, which Hugo cannot parse.
 [[module.mounts]]
   source = "data"
   target = "data"
