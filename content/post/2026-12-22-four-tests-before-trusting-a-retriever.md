@@ -6,6 +6,8 @@ description: "Four checks, drawn from two lyric studies, that catch retrieval fa
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false
+images: ["/img/social/four-tests-retriever.png"]
+socialImageAlt: "Four Tests Before You Trust a Retriever"
 readerGuide:
   summary: "Four tests for a retriever, each one prompted by a failure in two studies of song lyrics: passages that never arrived, citations of text the model wasn't given, vectors that put \"might accept\" closer to \"accepts\" than a faithful paraphrase, and a model that accepted a reading its lines don't support."
   scope: "The evidence comes from small, hand-picked corpora (88 Queens of the Stone Age lyrics and eight recurrence cases across four albums) and from a synthetic test in English, run on local models only: 210 pairs, of which an automated auditor confirmed 70 and no person has validated any yet. The tests transfer to other systems; the failure rates don't."

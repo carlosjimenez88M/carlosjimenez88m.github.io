@@ -5,6 +5,8 @@ draft: false
 description: "Una guía para configurar una Raspberry Pi 5 como equipo de desarrollo de MLOps y usarla desde un iPad."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "vscode"]
+images: ["/img/social/mlops-raspberry-pi.png"]
+socialImageAlt: "MLOps en una Raspberry Pi 5: MLflow, Docker y VS Code desde un iPad"
 ---
 
 Hoy pasé varias horas intentando instalar Visual Studio Code en la Raspberry Pi, para complementar mi iPad Pro como herramienta de desarrollo. La Pi es una de las herramientas que más uso para practicar MLOps, tanto para diseñar pipelines como para las API de inferencia.

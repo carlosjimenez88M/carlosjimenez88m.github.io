@@ -12,6 +12,8 @@ series: ["Anatomía de un Pipeline MLOps"]
 editorialNote:
   date: "29 de diciembre de 2026"
   text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases. Desde entonces todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva."
+images: ["/img/social/mlops-part-1.png"]
+socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 1: Pipeline y Orquestación"
 readerGuide:
   summary: "Un pipeline de siete pasos recuerda el orden que un notebook olvida, y cada paso deja por escrito lo que decidió. Gradient boosting ganó la comparación, con un MAPE de 16,98 %, y en enero se registró un random forest, con 20,40 %, sin que el sweep leyera al ganador. En febrero el orquestador empezó a leerlo, y el siguiente sweep llegó a 16,55 %."
   scope: "Un solo proyecto, con el dataset público de viviendas de California y el repositorio como estaba en febrero de 2026 (commit 22f75b5). Las métricas de los sweeps son algo optimistas, porque sus hiperparámetros se eligieron mirando el test. El API y los tests se tratan en las otras dos partes."

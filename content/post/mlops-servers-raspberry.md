@@ -5,6 +5,8 @@ draft: false
 description: "A setup guide for a Raspberry Pi 5 with 16 GB as a home server for MLOps and local language models."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
+images: ["/img/social/raspberry-pi-server.png"]
+socialImageAlt: "Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs"
 ---
 
 About two months ago, the Raspberry Pi 5 with the most memory hit the market: 16 GB of RAM, for $120. That's enough memory to load a quantized Llama 2 13B. On an 8 GB Pi, the model file alone, at 7.9 GB, would take nearly all of it. Fitting doesn't make it fast, though: the larger the model, the slower it writes on the Pi's CPU.

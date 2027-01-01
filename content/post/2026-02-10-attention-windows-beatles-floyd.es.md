@@ -11,6 +11,8 @@ series: ["NLP", "LLMs", "Embeddings", "Musicología computacional"]
 editorialNote:
   date: "29 de diciembre de 2026"
   text: "La procedencia de los dos conjuntos de medias está resuelta: vienen de dos configuraciones de modelo y umbral. La inferencia que antes encabezaba el artículo, sobre coherencia temática, sigue retirada. Las cifras se leen de exportaciones guardadas; no hay una nueva ejecución del modelo ni una validación independiente."
+images: ["/img/social/threshold-sets-number.png"]
+socialImageAlt: "El umbral pone el número: similitud entre embeddings en los Beatles y Pink Floyd"
 readerGuide:
   summary: "Con un umbral de 0,75, las ventanas de similitud miden unas nueve líneas en los dos álbumes; con 0,85, menos de una. El umbral decide el tamaño del número y unas pocas canciones ponen buena parte de él. Lo que vale la pena publicar es la curva completa, con esas canciones al lado."
   scope: "Un álbum de los Beatles y uno de Pink Floyd, solo las letras, con cifras leídas de resultados guardados. No se midió la atención de nadie, y la conclusión sobre coherencia temática que encabezaba la versión anterior sigue retirada."

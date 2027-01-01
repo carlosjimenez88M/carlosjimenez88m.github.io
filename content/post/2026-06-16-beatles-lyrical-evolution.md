@@ -12,6 +12,8 @@ series:
   - Computational Musicology
 aliases:
   - /tidytuesday/2026-06-16-beatles-evolution/
+images: ["/img/social/beatles-detectable.png"]
+socialImageAlt: "Detectable, Not Separable: Four Beatles Albums in Embedding Space (1965–1969)"
 readerGuide:
   summary: "The lyrics on four Beatles records carry a trace of the album they belong to, stronger than chance would give and too weak for the songs to group by record. Almost seven in ten links between similar songs cross from one album to another, and the songs that act as bridges change with the embedding model."
   scope: "58 songs from four albums, lyrics only. The figures, the communities, and the per-album geometry come from one embedding model; the conclusions about the albums were repeated with two more. None of this measures the music."

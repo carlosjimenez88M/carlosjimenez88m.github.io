@@ -37,6 +37,22 @@ def main():
         "mana-tell-ask": ("MUSIC · LYRICS · EMBEDDINGS", ["In Maná's songs,", "the past recedes."], "94 songs, verb by verb, and what embeddings miss."),
         "qotsa-loop-to-arc": ("MUSIC · LYRICS · EMBEDDINGS", ["When the refrain", "drops out."], "25 years of Queens of the Stone Age, in 88 lyrics."),
         "two-opposite-queries": ("EMBEDDINGS · RERANKERS · EVALUATION", ["Two opposite queries,", "one answer."], "210 pairs of sentences with the same words, and a test for your own model."),
+        "four-tests-retriever": ("RAG · RETRIEVAL · EVALUATION", ["Four tests before you", "trust a retriever."], "Checks an average relevance score is not built to show."),
+        "literary-mapping": ("LITERATURE · EMBEDDINGS", ["A map that tells you", "where to read."], "Christmas novels in embedding space: books, not themes."),
+        "threshold-sets-number": ("MUSIC · EMBEDDINGS", ["The threshold", "sets the number."], "The Beatles, Pink Floyd, and two embedding models."),
+        "statistical-learning": ("STATISTICS · MACHINE LEARNING", ["What a model's error", "is made of."], "Bias, variance, and the art of estimation, with Python."),
+        "inference-hardware": ("AI ENGINEERING · HARDWARE", ["Choosing hardware", "for AI inference."], "CPU, GPU, TPU, or edge."),
+        "beatles-detectable": ("MUSIC · LYRICS · EMBEDDINGS", ["Detectable,", "not separable."], "Four Beatles albums in embedding space, 1965–1969."),
+        "mlops-part-1": ("ANATOMY OF AN MLOPS PIPELINE · PART 1", ["Pipeline and", "orchestration."], "Seven steps, and what each one leaves in writing."),
+        "mlops-part-2": ("ANATOMY OF AN MLOPS PIPELINE · PART 2", ["From a price", "back to its data."], "Following an API response back through MLflow."),
+        "mlops-part-3": ("ANATOMY OF AN MLOPS PIPELINE · PART 3", ["Same model, five", "times the error."], "Training/serving skew, and the test that would have caught it."),
+        "mlflow-projects": ("MLOPS · MLFLOW", ["Artifacts and", "pipelines."], "An introduction to MLflow Projects."),
+        "edge-computing": ("EDGE AI · HARDWARE", ["Raspberry Pi 5", "or Jetson Nano?"], "A brief introduction to edge computing and edge ML."),
+        "mlflow-genai": ("LLMOPS · MLFLOW", ["MLflow for generative", "AI systems."], "Tracing, evaluation, and versioning: an earlier overview."),
+        "mlops-raspberry-pi": ("EDGE AI · MLOPS", ["MLOps on a", "Raspberry Pi 5."], "MLflow, Docker, and VS Code from an iPad."),
+        "mlops-guide": ("MLOPS · GUIDES", ["MLOps guides:", "where to start."], "Pipelines, MLflow, and Raspberry Pi."),
+        "raspberry-pi-server": ("EDGE AI · LOCAL LLMS", ["A Raspberry Pi 5", "as a home server."], "16 GB for MLOps and local language models."),
+        "tensorflow-pytorch": ("MACHINE LEARNING · FRAMEWORKS", ["Why TensorFlow lost", "ground to PyTorch."], "Two frameworks, 2020 to 2025."),
     }
     for name, (label, lines, subtitle) in cards.items():
         image = Image.new("RGB", (1200, 630), "#f6f4ee")

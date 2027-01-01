@@ -12,6 +12,8 @@ series: ["Anatomía de un Pipeline MLOps"]
 editorialNote:
   date: "29 de diciembre de 2026"
   text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases y el error del API sin corregir. Ese error ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): el preprocesamiento se registra junto con el modelo, una prueba de paridad corre en el CI y `schemas.py` está en git. Ahora todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva."
+images: ["/img/social/mlops-part-3.png"]
+socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 3: Testing, Training/Serving Skew y Preparación para Producción"
 readerGuide:
   summary: "En este proyecto, dos corridas guardadas con algoritmos distintos se llevan 3,4 puntos de MAPE, y que el API prepare los datos de otra manera que el entrenamiento cuesta casi 87. De ahí sale una prueba de paridad que va antes de discutir qué modelo es mejor, y desde ahí se miran los tests y la selección de modelos."
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real. Las cifras vienen de la corrida guardada y de mediciones locales que la reproducen. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), con el error en su API."

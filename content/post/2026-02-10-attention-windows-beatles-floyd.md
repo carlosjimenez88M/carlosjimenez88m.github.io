@@ -11,6 +11,8 @@ series: ["NLP", "LLMs", "Embeddings", "Computational Musicology"]
 editorialNote:
   date: "December 29, 2026"
   text: "The provenance of the two sets of means is resolved: they come from two model and threshold configurations. The earlier headline inference about thematic coherence stays withdrawn. The figures are read from saved exports; there is no new model run or independent validation."
+images: ["/img/social/threshold-sets-number.png"]
+socialImageAlt: "The Threshold Sets the Number: Embedding Similarity in the Beatles and Pink Floyd"
 readerGuide:
   summary: "At a threshold of 0.75, similarity windows run about nine lines on both albums; at 0.85, less than one. The threshold sets the size of the number, and a few songs supply much of it. What's worth publishing is the whole curve, with those songs next to it."
   scope: "One Beatles album and one Pink Floyd album, lyrics only, with figures read from saved results. Nobody's attention was measured, and the conclusion about thematic coherence that led the earlier version stays withdrawn."

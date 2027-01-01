@@ -8,6 +8,8 @@ tags: ["mlflow", "genai", "llms", "tracing", "evaluation"]
 series:
   - mlops
   - genai
+images: ["/img/social/mlflow-genai.png"]
+socialImageAlt: "MLflow for Generative AI Systems"
 ---
 
 > **September 2026 update:** This article is retained as an earlier overview of the ideas, with short snippets. For a complete example and the prompt lifecycle, read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/).

@@ -6,6 +6,8 @@ description: "Cuatro comprobaciones, sacadas de dos estudios sobre letras de can
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false
+images: ["/img/social/four-tests-retriever.png"]
+socialImageAlt: "Cuatro pruebas antes de confiar en un retriever"
 readerGuide:
   summary: "Cuatro pruebas para un retriever, cada una nacida de un fallo en dos estudios sobre letras de canciones: pasajes que no llegaron, citas de textos que el modelo no recibió, vectores que pusieron «podría aceptar» más cerca de «acepta» que una paráfrasis fiel y un modelo que aceptó una lectura que sus líneas no respaldan."
   scope: "La evidencia viene de corpus pequeños y elegidos a mano (88 letras de Queens of the Stone Age y ocho casos de recurrencia en cuatro álbumes) y de una prueba sintética en inglés, hecha solo con modelos locales: 210 pares, de los que un auditor automático confirmó 70 y que ninguna persona ha validado todavía. Las pruebas se pueden llevar a otros sistemas; las tasas de fallo, no."

@@ -12,6 +12,8 @@ series:
   - Embeddings
 aliases:
   - /tidytuesday/2026-01-07-literary_mapping/
+images: ["/img/social/literary-mapping.png"]
+socialImageAlt: "Christmas Novels in Embedding Space: A Map That Tells You Where to Read"
 readerGuide:
   summary: "An embedding map made from 39 Christmas texts, some of them repeated. What you can recognize on it is particular books rather than themes, and the closest match among the five authors with the most fragments looks like publishers' material. It's good for deciding which passages are worth opening."
   scope: "An exploratory analysis of a small corpus with repeated books, run in January 2026 with a model the Gemini API no longer offers. Distance and projected variance need interpretation; they don't measure emotion or plot."

@@ -10,6 +10,8 @@ series:
   - LLMs
   - Embeddings
   - Musicología computacional
+images: ["/img/social/beatles-detectable.png"]
+socialImageAlt: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
 readerGuide:
   summary: "Las letras de cuatro discos de los Beatles guardan una huella del álbum al que pertenecen, más fuerte de lo que daría el azar y demasiado débil para que las canciones se agrupen por disco. Casi siete de cada diez enlaces entre canciones parecidas cruzan de un álbum a otro, y las canciones que hacen de puente cambian con el modelo de embeddings."
   scope: "58 canciones de cuatro álbumes, solo las letras. Las figuras, las comunidades y la geometría por disco salen de un modelo de embeddings; las conclusiones sobre los álbumes se repitieron con otros dos. Nada de esto mide la música."

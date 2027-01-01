@@ -7,6 +7,8 @@ categories: ["MLOps"]
 tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
+images: ["/img/social/mlflow-projects.png"]
+socialImageAlt: "Artefactos y pipelines en MLOps con MLflow Projects"
 ---
 
 El script de este post entrena un clasificador con el dataset Iris y acierta las 45 flores de prueba. Para repetir esa corrida tal cual hay que saber tres números: qué fracción de los datos se apartó para probar, con qué semilla se repartieron y cuántas iteraciones se le permitieron al modelo. También hay que saber con qué librerías corrió. ¿Dónde queda escrito todo eso?
