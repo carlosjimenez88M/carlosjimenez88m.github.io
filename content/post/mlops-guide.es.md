@@ -5,6 +5,8 @@ draft: false
 description: "Un índice de los posts de MLOps del blog: pipelines, MLflow y Raspberry Pi, con una línea sobre lo que cubre cada uno."
 categories: ["MLOps"]
 tags: ["mlops", "machine-learning", "deployment", "mlflow"]
+images: ["/img/social/mlops-guide.png"]
+socialImageAlt: "Guías de MLOps: por dónde empezar"
 ---
 
 Un mismo modelo, probado con los mismos 4.128 distritos, se equivoca en promedio un 20,40 % si recibe los datos preparados como en el entrenamiento, y un 107,01 % si se los prepara el API a su manera. En el camino no salta ningún error. El trabajo de MLOps está en ese tramo, y casi todos los posts de esta página se ocupan de alguna parte de él.

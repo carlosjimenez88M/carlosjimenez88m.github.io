@@ -7,6 +7,8 @@ categories: ["Edge Computing"]
 tags: ["raspberry-pi", "jetson-nano", "edge-ai", "iot"]
 series:
   - edge computing
+images: ["/img/social/edge-computing.png"]
+socialImageAlt: "Edge Computing and Edge ML: Raspberry Pi 5 or Jetson Nano?"
 ---
 
 Push a Raspberry Pi 5's CPU hard and the board draws about 10 W. NVIDIA specifies 5 to 10 W for the Jetson Nano. With numbers that close, you might expect to be able to swap one for the other, but each has its strength in a different place: the Pi in a fast CPU, the Nano in a GPU with 128 CUDA cores and an older CPU beside it.

@@ -14,6 +14,8 @@ aliases:
 editorialNote:
   date: "December 29, 2026"
   text: "This article was rewritten. The earlier version described the project in February 2026, with the search in Weights & Biases and an API that prepared the data wrongly. Everything is now in MLflow, the API is fixed, and the figures come from a new run. Parts 1 and 3 still describe the February repository."
+images: ["/img/social/mlops-part-2.png"]
+socialImageAlt: "Anatomy of an MLOps Pipeline - Part 2: From a Price Back to Its Data with MLflow"
 readerGuide:
   summary: "Starting from a price the API returns, you can reach the model version, the 60 trials it was chosen from, and the data it was trained on. The first time I walked that path, the last link didn't match, and with a server in the middle, the API wouldn't start. Neither of them made the pipeline fail."
   scope: "One project, the California Housing one from this series, with one complete run on December 29, 2026, on a laptop and with a Google Cloud Storage emulator. The API has no real traffic and no load test, and the Cloud Run deployment wasn't tested."

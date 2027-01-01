@@ -7,6 +7,8 @@ categories: ["MLOps"]
 tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
+images: ["/img/social/mlflow-projects.png"]
+socialImageAlt: "Artifacts and Pipelines in MLOps with MLflow Projects"
 ---
 
 The script in this post trains a classifier on the Iris dataset and gets all 45 test flowers right. To repeat that exact run you need three numbers: how much of the data was held back for testing, which seed split it, and how many iterations the model was allowed. You also need to know which libraries it ran on. Where does all of that get written down?

@@ -5,6 +5,8 @@ draft: false
 description: "Reflexiones sobre TensorFlow en el contexto del motor de la IA moderna y del rol cambiante de los científicos de datos"
 categories: ["MLOps", "Edge Computing"]
 tags: ["tensorflow", "pytorch", "mlflow", "edge-ai", "deep-learning"]
+images: ["/img/social/tensorflow-pytorch.png"]
+socialImageAlt: "Por qué TensorFlow perdió terreno frente a PyTorch"
 ---
 
 Tengo las tres ediciones de *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow*, de Aurélien Géron, y vuelvo a ellas con frecuencia, en mi trabajo como MLOps engineer, cuando optimizo modelos, y también cuando enseño. De ese libro me quedaron dos preguntas. ¿Cómo sabes cuándo un modelo llegó a su techo de rendimiento? ¿Y cómo lo actualizas cuando cambia la distribución de los datos? Ahí conocí también TensorFlow, que me acompañó en mis primeros proyectos de edge machine learning, un área que me sigue apasionando.
