@@ -4,7 +4,6 @@ description: "Un correo por cada ensayo nuevo, en español o en inglés."
 layout: "page"
 hideMeta: true
 ShowToc: false
-hideNewsletter: true
 ---
 
 Un correo por cada ensayo nuevo, en español: qué pregunté, qué encontré y qué sigue sin resolver. [Aquí tienes un ejemplo](/es/post/2026-09-11-langgraph-mlflow-album-memory/). Si lo prefieres en inglés, suscríbete desde la [página en inglés](/follow/). Si ya los recibías en inglés, suscríbete aquí con el mismo correo para pasar al español. Cada correo trae un enlace para darte de baja.

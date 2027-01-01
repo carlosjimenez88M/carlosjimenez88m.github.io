@@ -4,7 +4,6 @@ description: "One email per new essay, in English or Spanish."
 layout: "page"
 hideMeta: true
 ShowToc: false
-hideNewsletter: true
 ---
 
 One email per new essay, in English: what I asked, what I found, and what is still unresolved. [Here is an example](/post/2026-09-11-langgraph-mlflow-album-memory/). For Spanish, subscribe from the [Spanish page](/es/follow/). Every email has an unsubscribe link.

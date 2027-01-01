@@ -249,6 +249,8 @@ button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
 
 /* Email signup (Buttondown): a band above the footer links and a card on /follow/ */
 .newsletter-band { border-bottom: 1px solid var(--border); }
+/* The follow page has its own form; the footer is cached, so hide the second one here. */
+body:has(.newsletter-signup-form) .newsletter-band { display: none; }
 .newsletter-band__inner { max-width: calc(var(--post-width) + 2 * var(--gap)); margin: 0 auto; padding: 28px var(--gap); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .newsletter-band__line { margin: 0; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--primary); }
 .newsletter-band__note { margin: 4px 0 0; font-size: .82rem; line-height: 1.6; color: var(--secondary); }
