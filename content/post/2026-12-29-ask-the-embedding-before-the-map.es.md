@@ -14,13 +14,13 @@ readerGuide:
   resources:
     - label: "Código y resultados públicos"
       url: "/examples/fear-lyrics-study.zip"
-    - label: "El ensayo de donde sale: La evolución de las canciones sobre el miedo"
+    - label: "El ensayo de donde sale: De la calle a la mente"
       url: "/es/post/2026-10-11-fear-songs-embeddings/"
 ---
 
 Toma 120 canciones, la mitad en inglés y la mitad en español, conviértelas en vectores con un modelo multilingüe y busca las cinco más cercanas a cada una. Con los dos modelos E5 de esta prueba, todas esas vecinas, el 100 %, están en el mismo idioma que la canción. Una canción en inglés sobre una guerra no tiene entre sus cinco ni una sola en español, traten de lo que traten las que hay en español.
 
-Estos vectores eran para otra cosa: averiguar dónde pone la amenaza cada letra, en la calle o en la cabeza de quien canta. Es la pregunta de [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/), donde un modelo de lenguaje lee las letras y los embeddings ayudan a comprobar lo que encontró. Hasta el 29 de diciembre de 2026, esto era una sección de ese ensayo. Tiene su propio post porque lo mismo te puede pasar con textos donde no hay ningún miedo: sale un mapa con dos islas bien separadas, y las islas son los dos idiomas.
+Estos vectores eran para otra cosa: averiguar dónde pone la amenaza cada letra, en la calle o en la cabeza de quien canta. Es la pregunta de [De la calle a la mente](/es/post/2026-10-11-fear-songs-embeddings/), donde un modelo de lenguaje lee las letras y los embeddings ayudan a comprobar lo que encontró. Hasta el 29 de diciembre de 2026, esto era una sección de ese ensayo. Tiene su propio post porque lo mismo te puede pasar con textos donde no hay ningún miedo: sale un mapa con dos islas bien separadas, y las islas son los dos idiomas.
 
 ## Las dos islas son los dos idiomas
 

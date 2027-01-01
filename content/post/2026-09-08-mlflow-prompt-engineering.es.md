@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
-title: "MLflow para AI Engineering: los prompts son artefactos de release"
+title: "Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow"
 description: "Tres respuestas que escribí a mano sacaron 1,0 en todas las comprobaciones, y una decía 90 segundos en vez de 30. Qué leer antes de publicar un prompt."
 lastmod: 2026-12-29
 categories: ["Engineering", "LLMOps"]
@@ -9,7 +9,7 @@ tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "tes
 series: ["genai"]
 draft: false
 images: ["/img/social/prompts-release-artifacts.png"]
-socialImageAlt: "Un cambio en un prompt puede alterar una aplicación tanto como un cambio en el código"
+socialImageAlt: "Nota perfecta y una de tres respuestas mal (texto en inglés)."
 readerGuide:
   summary: "Un prompt candidato pasó con nota perfecta tres comprobaciones automáticas, y una de sus tres respuestas estaba mal. A partir de ese ejemplo, el recorrido propone qué hay que guardar, qué hay que leer y quién decide antes de que un cambio en un prompt llegue a producción."
   scope: "Un flujo de trabajo para MLflow 3.16.0 con documentación de soporte sintética y respuestas escritas a mano en lugar de un modelo real. No mide la calidad de ningún prompt, y la arquitectura en Google Cloud es una referencia que no se desplegó."

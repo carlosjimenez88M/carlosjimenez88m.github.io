@@ -30,7 +30,7 @@ Si ya tienes un modelo detrás de un API, ve directo a la Parte 3 y compara cóm
 
 ## Tu modelo es un LLM y lo que cambia es el prompt
 
-Lee primero [MLflow para AI Engineering: los prompts son artefactos de release](/es/post/2026-09-08-mlflow-prompt-engineering/). Trata de cómo versionar un prompt, evaluarlo y decidir qué evidencia necesita antes de publicarse. Usa MLflow 3.16.0 y documentación sintética, así que enseña un flujo de trabajo y no reporta mejoras medidas en producción.
+Lee primero [Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/). Trata de cómo versionar un prompt, evaluarlo y decidir qué evidencia necesita antes de publicarse. Usa MLflow 3.16.0 y documentación sintética, así que enseña un flujo de trabajo y no reporta mejoras medidas en producción.
 
 Los dos posts más recientes que usan MLflow lo aplican a un experimento con agentes, y van juntos. [¿Qué debería recordar un agente?](/es/post/2026-09-11-langgraph-mlflow-album-memory/) compara cuatro formas de darle memoria a un agente en 144 respuestas sobre álbumes de música. [La memoria no es contexto](/es/post/2026-09-11-memory-is-not-context/) es la segunda parte y sigue el costo completo de una respuesta: 2.326 tokens de memoria en el contexto final, de un total de 19.831 en trece llamadas.
 

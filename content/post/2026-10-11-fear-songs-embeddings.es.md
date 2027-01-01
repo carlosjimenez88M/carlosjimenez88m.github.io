@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-10-12T11:45:00-06:00
-title: "La evolución de las canciones sobre el miedo: una lectura con embeddings"
+title: "De la calle a la mente: en busca del miedo en 120 canciones, 1980–2026"
 description: "De las canciones de los ochenta con miedo en esta muestra, siete de cada diez lo ponen en la calle, el Estado o una guerra. En los 2020, el lugar más frecuente es la mente."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]

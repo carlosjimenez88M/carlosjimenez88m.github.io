@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-10-16T00:00:00-06:00
-title: "When the Motif Returns, Does Its Meaning Return Too? Close Readings, Embeddings, and a RAG Experiment"
+title: "When the Motif Returns, Does Its Meaning Return Too?"
 description: "Of eight passages that return in the Beatles, Metallica, and Maluma, the pair two embedding models find most alike holds a promise and its rejection."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evaluation"]

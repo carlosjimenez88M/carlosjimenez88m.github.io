@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
-title: "A Statistical Framework for Luck in AI Evaluation"
+title: "480 Answers, Forty Users: Telling a Lucky AI Run from a Real Improvement"
 description: "In a simulation, counting every answer as independent makes a 95% interval contain the truth only 50% of the time. Averaging by user fixes it."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]

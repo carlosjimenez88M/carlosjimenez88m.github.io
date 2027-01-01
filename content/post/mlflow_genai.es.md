@@ -12,7 +12,7 @@ images: ["/img/social/mlflow-genai.png"]
 socialImageAlt: "MLflow para sistemas de IA generativa"
 ---
 
-> **Actualización de septiembre de 2026:** conservo este artículo como una visión general anterior de las ideas, con fragmentos cortos de código. Para un ejemplo completo y el ciclo de vida de los prompts, lee [MLflow para AI Engineering: los prompts son artefactos de release](/es/post/2026-09-08-mlflow-prompt-engineering/).
+> **Actualización de septiembre de 2026:** conservo este artículo como una visión general anterior de las ideas, con fragmentos cortos de código. Para un ejemplo completo y el ciclo de vida de los prompts, lee [Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/).
 
 Una evaluación en MLflow dio 1,0 en corrección y 1,0 en relevancia, la nota perfecta. El juez era un simulador que responde «yes» a todo.
 

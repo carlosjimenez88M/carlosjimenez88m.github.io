@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-10-16T00:00:00-06:00
-title: "Cuando vuelve el motivo, ¿vuelve también su significado? Lecturas cercanas, embeddings y un experimento de RAG"
+title: "Cuando vuelve el motivo, ¿vuelve también su significado?"
 description: "De ocho pasajes que regresan en los Beatles, Metallica y Maluma, el par que dos modelos de embeddings ven más parecido contiene una promesa y su rechazo."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evaluation"]

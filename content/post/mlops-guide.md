@@ -32,7 +32,7 @@ If you already have a model behind an API, go straight to Part 3 and compare how
 
 ## Your model is an LLM and what changes is the prompt
 
-Read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) first. It covers versioning a prompt, evaluating it, and deciding what evidence it needs before it's released. It uses MLflow 3.16.0 and synthetic documentation, so it teaches a workflow and doesn't report improvements measured in production.
+Read [A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow](/post/2026-09-08-mlflow-prompt-engineering/) first. It covers versioning a prompt, evaluating it, and deciding what evidence it needs before it's released. It uses MLflow 3.16.0 and synthetic documentation, so it teaches a workflow and doesn't report improvements measured in production.
 
 The two most recent posts that use MLflow apply it to an experiment with agents, and they go together. [What Should an Agent Remember?](/post/2026-09-11-langgraph-mlflow-album-memory/) compares four ways of giving an agent memory across 144 answers about music albums. [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) is the second part, and it follows the full cost of an answer: 2,326 tokens of memory in the final context, out of 19,831 across thirteen calls.
 

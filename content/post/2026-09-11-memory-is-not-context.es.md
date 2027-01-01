@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2026-12-29
-title: "La memoria no es contexto: presupuestos de tokens, relaciones narrativas y economía de los agentes"
+title: "La memoria no es contexto: el mismo puntaje con 3,8 veces los tokens"
 description: "La memoria adaptativa y una búsqueda simple por embeddings empataron: un modelo aceptó 18 de 20. La memoria gastó 3,8 veces los tokens, y hubo errores en ambas."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]

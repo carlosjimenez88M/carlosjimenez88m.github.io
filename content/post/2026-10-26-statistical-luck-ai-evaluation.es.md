@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
-title: "Un marco estadístico para la suerte en la evaluación de la IA"
+title: "480 respuestas, cuarenta usuarios: cómo distinguir una mejora real de una ejecución con suerte"
 description: "En una simulación, contar cada respuesta como independiente hace que un intervalo del 95 % acierte solo el 50 % de las veces. Promediar por usuario lo corrige."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]

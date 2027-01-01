@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-1"
-title: "Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration"
+title: "Anatomy of an MLOps Pipeline - Part 1: The Model That Won Wasn't the One Registered"
 date: 2026-01-13
 lastmod: 2026-12-29
 draft: false
@@ -15,7 +15,7 @@ editorialNote:
   date: "December 29, 2026"
   text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases. Since then everything is recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
 images: ["/img/social/mlops-part-1.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration"
+socialImageAlt: "Anatomy of an MLOps Pipeline - Part 1: The Model That Won Wasn't the One Registered"
 readerGuide:
   summary: "A seven-step pipeline remembers the order a notebook forgets, and each step writes down what it decided. Gradient boosting won the comparison, with a MAPE of 16.98%, and in January a random forest was registered, at 20.40%, without the sweep ever reading the winner. In February the orchestrator started reading it, and the next sweep reached 16.55%."
   scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in Parts 2 and 3, and monitoring in Part 4."

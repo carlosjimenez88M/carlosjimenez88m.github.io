@@ -22,7 +22,7 @@ En 200 mercados, las ventas suben con el gasto en anuncios de periódico: unas 5
 
 ¿Debería un gerente seguir pagando esos anuncios? El segundo modelo explica el 89,7 % de la varianza de las ventas y aun así no puede contestarle. Describe qué cosas van juntas, y el gerente quiere saber qué pasaría si cambiara el presupuesto.
 
-Hasta el 29 de diciembre de 2026, esto era una sección de [Aprendizaje estadístico: fundamentos](/es/post/2026-03-12-statistical-learning-foundations/), un post sobre cuánto se equivoca un modelo y cómo se arregla.
+Hasta el 29 de diciembre de 2026, esto era una sección de [Antes de pedir más datos, averigua qué error tienes](/es/post/2026-03-12-statistical-learning-foundations/), un post sobre cuánto se equivoca un modelo y cómo se arregla.
 
 ## Con la TV y la radio en el modelo, el coeficiente de los periódicos queda casi en cero
 

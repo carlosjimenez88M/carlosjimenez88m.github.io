@@ -34,7 +34,7 @@ En este blog busco la idea que sostiene una canción, un álbum o una novela, y 
 
 - **Un mapa del significado puede ser el mapa de otra cosa.** Con dos modelos multilingües, las cinco vecinas más cercanas de cada una de las 120 canciones compartían su idioma. Dónde pone la amenaza cada canción solo apareció al preguntarlo con frases de ejemplo. [Pregúntale al embedding antes de creerle al mapa](/es/post/2026-12-29-ask-the-embedding-before-the-map/).
 - **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta: entre 25 y 49 puntos en los 70 pares de frases que confirmó un auditor automático, y entre 16 y 29 en los 210. [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/).
-- **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [La evolución de las canciones sobre el miedo](/es/post/2026-10-11-fear-songs-embeddings/).
+- **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [De la calle a la mente](/es/post/2026-10-11-fear-songs-embeddings/).
 
 Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/). Hasta diciembre de 2026 este blog se llamó The Probability Engine. Ahora se llama Arc & Vector.
 

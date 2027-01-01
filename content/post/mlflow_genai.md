@@ -12,7 +12,7 @@ images: ["/img/social/mlflow-genai.png"]
 socialImageAlt: "MLflow for Generative AI Systems"
 ---
 
-> **September 2026 update:** This article is retained as an earlier overview of the ideas, with short snippets. For a complete example and the prompt lifecycle, read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/).
+> **September 2026 update:** This article is retained as an earlier overview of the ideas, with short snippets. For a complete example and the prompt lifecycle, read [A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow](/post/2026-09-08-mlflow-prompt-engineering/).
 
 An evaluation in MLflow came back with 1.0 for correctness and 1.0 for relevance, a perfect grade. The judge was a simulator that answers "yes" to everything.
 

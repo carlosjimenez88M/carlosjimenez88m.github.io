@@ -2,7 +2,7 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
-title: "Statistical Learning: Foundations, Bias-Variance and the Art of Estimation"
+title: "Before You Ask for More Data, Find Out Which Error You Have"
 draft: false
 description: "Predicting diabetes progression from BMI with a straight line, only 0.6% of the test error was the part that more data can shrink."
 categories: ["Statistical Learning"]
@@ -11,7 +11,7 @@ series:
   - Statistical Learning
   - Machine Learning
 images: ["/img/social/statistical-learning.png"]
-socialImageAlt: "Statistical Learning: Foundations, Bias-Variance and the Art of Estimation"
+socialImageAlt: "Before You Ask for More Data, Find Out Which Error You Have"
 readerGuide:
   summary: "With a fixed model, collecting more data only shrinks one part of the error. No curve beat a straight line at predicting how diabetes progresses from BMI; Advertising needed a more flexible model, and Iris needed the petals measured too. The walkthrough follows Chapter 2 of ISLP, with formulas and code."
   scope: "A teaching essay built on small, well-known datasets. Some results change with the random seed, and the KNN errors are slightly optimistic because they come from the same folds used to choose K."

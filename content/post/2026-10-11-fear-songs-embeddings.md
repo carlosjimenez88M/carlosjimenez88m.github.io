@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-10-12T11:45:00-06:00
-title: "The Evolution of Songs About Fear: A Reading Through Embeddings"
+title: "From the Street to the Mind: Looking for Fear in 120 Songs, 1980–2026"
 description: "Of the eighties songs that carry fear in this hand-picked sample, seven in ten put it in the street, the state, or a war. By the 2020s its most common place is the mind."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]

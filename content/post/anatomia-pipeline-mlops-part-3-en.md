@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-3"
-title: "Anatomy of an MLOps Pipeline - Part 3: Testing, Serving Skew, and Production Readiness"
+title: "Anatomy of an MLOps Pipeline - Part 3: The Same Model at Five Times the Error"
 date: 2026-01-13
 lastmod: 2026-12-29
 draft: false
@@ -15,7 +15,7 @@ editorialNote:
   date: "December 29, 2026"
   text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases and the API bug still in place. That bug has since been fixed ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): the preprocessing is registered together with the model, a parity test runs in CI, and `schemas.py` is in git. Everything is now recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
 images: ["/img/social/mlops-part-3.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 3: Testing, Serving Skew, and Production Readiness"
+socialImageAlt: "Anatomy of an MLOps Pipeline - Part 3: The Same Model at Five Times the Error"
 readerGuide:
   summary: "In this project, two saved runs with different algorithms are 3.4 points of MAPE apart, while an API that prepares the data differently from training costs almost 87. That leads to a parity test, run before anyone argues about which model is better, and to a second look at the tests and the model selection."
   scope: "One project, on the California Housing dataset, with no real traffic. The figures come from the saved run and from local measurements that reproduce it. The repository is described as of February 2026 (commit 22f75b5), with the bug in its API."

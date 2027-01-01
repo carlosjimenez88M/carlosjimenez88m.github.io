@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2026-12-29
-title: "Memory Is Not Context: Token Budgets, Narrative Relations, and Agent Economics"
+title: "Memory Is Not Context: The Same Score for 3.8 Times the Tokens"
 description: "Adaptive memory and a plain embedding search tied at 18 of 20 answers accepted by a model. The memory used 3.8 times the tokens, and both had errors it missed."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]

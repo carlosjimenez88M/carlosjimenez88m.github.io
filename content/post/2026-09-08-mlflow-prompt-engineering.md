@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
-title: "MLflow for AI Engineering: Prompts Are Release Artifacts"
+title: "A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow"
 description: "Three replies I wrote by hand scored 1.0 on every automated check, and one said 90 seconds instead of 30. What to read before a prompt ships."
 lastmod: 2026-12-29
 categories: ["Engineering", "LLMOps"]
@@ -9,7 +9,7 @@ tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "tes
 series: ["genai"]
 draft: false
 images: ["/img/social/prompts-release-artifacts.png"]
-socialImageAlt: "A prompt change can alter an application just as a code change can"
+socialImageAlt: "A perfect score, one wrong answer in three."
 readerGuide:
   summary: "A candidate prompt got a perfect score on three automated checks, and one of its three answers was wrong. Starting from that example, this walkthrough proposes what to record, what to read, and who decides before a prompt change reaches production."
   scope: "A workflow for MLflow 3.16.0, with synthetic support documentation and replies written by hand in place of a real model. It doesn't measure the quality of any prompt, and the Google Cloud architecture is a reference that wasn't deployed."

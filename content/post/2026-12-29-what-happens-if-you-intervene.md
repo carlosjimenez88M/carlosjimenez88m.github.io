@@ -22,7 +22,7 @@ Across 200 markets, sales go up with spending on newspaper ads: about 55 more un
 
 Should a manager go on paying for those ads? The second model explains 89.7% of the variance in sales, and it still can't say. It describes what goes together, and the manager wants to know what would happen if the budget changed.
 
-Until December 29, 2026, this was a section of [Statistical Learning: Foundations](/post/2026-03-12-statistical-learning-foundations/), a post about how wrong a model is and what would fix it.
+Until December 29, 2026, this was a section of [Before You Ask for More Data, Find Out Which Error You Have](/post/2026-03-12-statistical-learning-foundations/), a post about how wrong a model is and what would fix it.
 
 ## With TV and radio in the model, the newspaper coefficient drops to almost zero
 

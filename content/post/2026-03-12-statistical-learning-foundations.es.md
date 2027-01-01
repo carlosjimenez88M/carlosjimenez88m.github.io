@@ -2,7 +2,7 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
-title: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
+title: "Antes de pedir más datos, averigua qué error tienes"
 draft: false
 description: "Al predecir con una recta el avance de la diabetes a partir del IMC, solo el 0,6 % del error de prueba era la parte que más datos pueden reducir."
 categories: ["Statistical Learning"]
@@ -11,7 +11,7 @@ series:
   - Statistical Learning
   - Machine Learning
 images: ["/img/social/statistical-learning.png"]
-socialImageAlt: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
+socialImageAlt: "Antes de pedir más datos, averigua qué error tienes"
 readerGuide:
   summary: "Con un modelo fijo, juntar más datos solo reduce una parte del error. Para predecir el avance de la diabetes con el BMI, ninguna curva le ganó a una recta; en Advertising hizo falta un modelo más flexible, y en Iris, medir también los pétalos. El recorrido sigue el capítulo 2 de ISLP, con fórmulas y código."
   scope: "Un ensayo didáctico con datasets pequeños y conocidos. Algunos resultados cambian con la semilla, y los errores de KNN son algo optimistas porque salen de los mismos folds con los que se eligió K."

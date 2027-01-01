@@ -14,13 +14,13 @@ readerGuide:
   resources:
     - label: "Code and public results"
       url: "/examples/fear-lyrics-study.zip"
-    - label: "The essay this comes from: The Evolution of Songs About Fear"
+    - label: "The essay this comes from: From the Street to the Mind"
       url: "/post/2026-10-11-fear-songs-embeddings/"
 ---
 
 Take 120 songs, half in English and half in Spanish, turn them into vectors with a multilingual model, and look up the five closest to each one. With the two E5 models tested here, all of those neighbors, 100%, are in the same language as the song. An English song about a war doesn't have a single Spanish one among its five, whatever the Spanish ones are about.
 
-These vectors were meant for something else: finding out where each lyric puts the threat, out in the street or in the singer's own head. That's the question in [The Evolution of Songs About Fear](/post/2026-10-11-fear-songs-embeddings/), where a language model reads the lyrics and the embeddings help check what it found. Until December 29, 2026, this was a section of that essay. It has its own post because the same thing can happen with texts that have no fear in them: you get a map with two clean islands, and the islands are the two languages.
+These vectors were meant for something else: finding out where each lyric puts the threat, out in the street or in the singer's own head. That's the question in [From the Street to the Mind](/post/2026-10-11-fear-songs-embeddings/), where a language model reads the lyrics and the embeddings help check what it found. Until December 29, 2026, this was a section of that essay. It has its own post because the same thing can happen with texts that have no fear in them: you get a map with two clean islands, and the islands are the two languages.
 
 ## The two islands are the two languages
 
