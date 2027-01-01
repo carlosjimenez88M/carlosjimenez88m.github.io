@@ -5,6 +5,7 @@ featured: 2026-12-22-four-tests-before-trusting-a-retriever
 home:
   title: "I test AI with songs and with my own code, to find where it loses the thread."
   who: "I'm Carlos Daniel Jiménez, an AI software engineer for the Government of El Salvador. Before that, I led Globant's AI-powered software design and engineering unit. [More about me](/about/)"
+  audience: "If your team runs RAG or agents, these are tests you can use to find where your system fails. I can also [review it with you](/work-with-me/)."
   start: "Start with four tests"
   figure:
     title: "Two opposite searches, and the AI returns the same sentence"

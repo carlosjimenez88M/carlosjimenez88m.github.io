@@ -10,6 +10,8 @@ series:
   - NLP
   - LLMs
   - Embeddings
+images: ["/img/social/literary-mapping.png"]
+socialImageAlt: "Novelas navideñas en el espacio de los embeddings: un mapa que dice dónde leer"
 readerGuide:
   summary: "Un mapa de embeddings hecho con 39 textos navideños, algunos repetidos. Lo que se reconoce en él son libros concretos antes que temas, y el parecido más alto entre los cinco autores con más fragmentos parece material de editorial. Sirve para saber qué pasajes vale la pena abrir."
   scope: "Análisis exploratorio de un corpus pequeño y con libros repetidos, ejecutado en enero de 2026 con un modelo que la API de Gemini ya no ofrece. La distancia y la varianza proyectada piden interpretación; no miden la emoción ni la trama."

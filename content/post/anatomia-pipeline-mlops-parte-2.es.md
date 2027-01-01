@@ -12,6 +12,8 @@ series: ["Anatomía de un Pipeline MLOps"]
 editorialNote:
   date: "29 de diciembre de 2026"
   text: "Este artículo se reescribió. La versión anterior describía el proyecto en febrero de 2026, con la búsqueda en Weights & Biases y un API que preparaba mal los datos. Ahora todo queda en MLflow, el API está corregido y las cifras vienen de una corrida nueva. Las Partes 1 y 3 siguen describiendo el repositorio de febrero."
+images: ["/img/social/mlops-part-2.png"]
+socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 2: del precio a los datos con MLflow"
 readerGuide:
   summary: "A partir de un precio que devuelve el API se puede llegar a la versión del modelo, a las 60 pruebas entre las que se eligió y a los datos con los que se entrenó. Al recorrer ese camino por primera vez, el último eslabón no coincidía, y al poner un servidor de por medio, el API no arrancaba. Ninguna de las dos cosas hizo fallar el pipeline."
   scope: "Un solo proyecto, el de California Housing de esta serie, con una corrida completa del 29 de diciembre de 2026 en un portátil y con un emulador de Google Cloud Storage. El API no tiene tráfico real ni prueba de carga, y el despliegue en Cloud Run no se probó."

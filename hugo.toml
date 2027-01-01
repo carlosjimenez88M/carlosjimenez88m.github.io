@@ -137,6 +137,11 @@ defaultContentLanguageInSubdir = false
       name = "About"
       url = "/about/"
       weight = 40
+    [[languages.en.menus.main]]
+      identifier = "work"
+      name = "Work with me"
+      url = "/work-with-me/"
+      weight = 50
 
   [languages.es]
     label = "Español"
@@ -167,6 +172,11 @@ defaultContentLanguageInSubdir = false
       name = "Sobre mí"
       url = "/about/"
       weight = 40
+    [[languages.es.menus.main]]
+      identifier = "work"
+      name = "Trabaja conmigo"
+      url = "/work-with-me/"
+      weight = 50
 
 # Markup configuration
 [markup]

@@ -10,6 +10,8 @@ draft: false
 description: "A technical breakdown of CPU, GPU, TPU, and Edge AI hardware tradeoffs for training and inference workloads — with real-world cost data and a deep dive into Raspberry Pi 5 + Hailo-10H."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
+images: ["/img/social/inference-hardware.png"]
+socialImageAlt: "Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge"
 readerGuide:
   summary: "An accelerator can out-calculate a CPU many times over and still write more slowly, because generating text usually runs into the limits of memory. This tour of CPUs, GPUs, TPUs, and edge devices looks at where the time and the money go in each."
   scope: "Published in April 2026 and revised in December, with vendor data, press reports, and published studies. Check current prices and spec sheets, and measure your own workload, before you buy."

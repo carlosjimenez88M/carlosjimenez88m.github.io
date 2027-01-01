@@ -10,6 +10,8 @@ tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "isl
 series:
   - Statistical Learning
   - Machine Learning
+images: ["/img/social/statistical-learning.png"]
+socialImageAlt: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
 readerGuide:
   summary: "Con un modelo fijo, juntar más datos solo reduce una parte del error. Para predecir el avance de la diabetes con el BMI, ninguna curva le ganó a una recta; en Advertising hizo falta un modelo más flexible, y en Iris, medir también los pétalos. El recorrido sigue el capítulo 2 de ISLP, con fórmulas y código."
   scope: "Un ensayo didáctico con datasets pequeños y conocidos. Algunos resultados cambian con la semilla, y los errores de KNN son algo optimistas porque salen de los mismos folds con los que se eligió K."

@@ -6,9 +6,14 @@ description: "Cuatro comprobaciones, sacadas de dos estudios sobre letras de can
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false
+images: ["/img/social/four-tests-retriever.png"]
+socialImageAlt: "Cuatro pruebas antes de confiar en un retriever"
 readerGuide:
   summary: "Cuatro pruebas para un retriever, cada una nacida de un fallo en dos estudios sobre letras de canciones: pasajes que no llegaron, citas de textos que el modelo no recibió, vectores que pusieron «podría aceptar» más cerca de «acepta» que una paráfrasis fiel y un modelo que aceptó una lectura que sus líneas no respaldan."
   scope: "La evidencia viene de corpus pequeños y elegidos a mano (88 letras de Queens of the Stone Age y ocho casos de recurrencia en cuatro álbumes) y de una prueba sintética en inglés, hecha solo con modelos locales: 210 pares, de los que un auditor automático confirmó 70 y que ninguna persona ha validado todavía. Las pruebas se pueden llevar a otros sistemas; las tasas de fallo, no."
+  resources:
+    - label: "Lista de comprobación para tu sistema (Markdown)"
+      url: "/examples/lista-retriever.md"
 ---
 
 En mi [estudio sobre motivos](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/), el modelo recibió los ID de los dos pasajes que tenía que relacionar. El retriever que debía encontrarlos no los conocía. En ocho de dieciséis respuestas con recuperación densa, el modelo citó un ID cuyo texto nunca le llegó. Todas esas citas apuntaban a un pasaje real del corpus, así que una comprobación que solo mirara si el ID existe las habría aprobado todas.
@@ -56,3 +61,5 @@ Un umbral de similitud tampoco reemplaza ese juicio. En el estudio sobre motivos
 ## Empieza por la segunda, que es la más barata
 
 Comparar las citas solo pide guardar lo que entró en cada prompt, y el resto lo hace el código. Las otras tres necesitan a alguien que conozca los documentos: tiene que decidir qué pasajes son indispensables, escribir los pares y juzgar si una afirmación se sostiene. Las tasas de fallo de estos estudios no te dicen con qué frecuencia pasa esto en tu sistema. Sí te dicen dónde mirar.
+
+Para correrlas en tu sistema, <a href="/examples/lista-retriever.md" download>descarga la lista de comprobación</a>: las cuatro pruebas en el orden en que yo las haría, con la comparación de citas en código y espacio para tus resultados. Si prefieres hacerlas con alguien, eso es lo que hago en un [diagnóstico de fiabilidad de IA](/es/work-with-me/).

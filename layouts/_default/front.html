@@ -13,6 +13,7 @@
         <img src="/img/perfil.jpg" alt="" width="72" height="72">
         <p>{{ $t.who | markdownify }}</p>
       </div>
+      <p class="hero-audience">{{ $t.audience | markdownify }}</p>
       <p class="hero-actions">
         <a class="btn-primary" href="{{ $start.RelPermalink }}">{{ $t.start }} · {{ partial "reading_time.html" $start }} min</a>
         <a class="link-quiet" href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a>
@@ -79,6 +80,7 @@
     </div>
     <p class="hero-actions">
       <a class="btn-outline" href="mailto:danieljimenez88m@gmail.com">{{ $t.email }}</a>
+      <a class="link-quiet" href="{{ "work-with-me/" | relLangURL }}">{{ i18n "work_with_me" }}</a>
       <a class="link-quiet" href="https://www.linkedin.com/in/djimenezm">LinkedIn</a>
     </p>
   </section>

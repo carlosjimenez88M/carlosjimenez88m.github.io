@@ -10,6 +10,8 @@ tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "isl
 series:
   - Statistical Learning
   - Machine Learning
+images: ["/img/social/statistical-learning.png"]
+socialImageAlt: "Statistical Learning: Foundations, Bias-Variance and the Art of Estimation"
 readerGuide:
   summary: "With a fixed model, collecting more data only shrinks one part of the error. No curve beat a straight line at predicting how diabetes progresses from BMI; Advertising needed a more flexible model, and Iris needed the petals measured too. The walkthrough follows Chapter 2 of ISLP, with formulas and code."
   scope: "A teaching essay built on small, well-known datasets. Some results change with the random seed, and the KNN errors are slightly optimistic because they come from the same folds used to choose K."

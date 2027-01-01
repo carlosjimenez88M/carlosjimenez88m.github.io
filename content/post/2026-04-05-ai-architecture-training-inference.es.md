@@ -10,6 +10,8 @@ draft: false
 description: "Un análisis técnico de las ventajas y los costos de CPU, GPU, TPU y hardware de Edge AI para cargas de entrenamiento e inferencia, con datos de costos reales y una mirada a fondo a la Raspberry Pi 5 + Hailo-10H."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
+images: ["/img/social/inference-hardware.png"]
+socialImageAlt: "Cómo elegir hardware para inferencia de IA: CPU, GPU, TPU o edge"
 readerGuide:
   summary: "Un acelerador puede calcular mucho más que la CPU y aun así escribir más despacio, porque al generar texto el límite suele ponerlo la memoria. Este recorrido por CPU, GPU, TPU y dispositivos edge mira en qué se le van el tiempo y el dinero a cada uno."
   scope: "Publicado en abril de 2026 y revisado en diciembre, con datos de fabricantes, prensa y estudios. Antes de comprar, verifica los precios y las fichas técnicas, y mide tu propia carga de trabajo."

@@ -5,6 +5,8 @@ draft: false
 description: "Una guía para configurar una Raspberry Pi 5 de 16 GB como servidor casero para MLOps y modelos de lenguaje locales."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
+images: ["/img/social/raspberry-pi-server.png"]
+socialImageAlt: "La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales"
 ---
 
 Hace unos dos meses llegó al mercado la Raspberry Pi 5 con más memoria, la de 16 GB de RAM, a 120 USD. Con esa memoria puedes cargar un Llama 2 13B cuantizado. En una Pi de 8 GB, el archivo del modelo, de 7,9 GB, se la llevaría casi toda. Que quepa, eso sí, no lo hace rápido: cuanto más grande es el modelo, más despacio escribe en la CPU de la Pi.

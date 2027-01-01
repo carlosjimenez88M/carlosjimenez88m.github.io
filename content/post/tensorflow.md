@@ -5,6 +5,8 @@ draft: false
 description: "Reflections on TensorFlow in the context of the modern AI engine and the evolving role of Data Scientists"
 categories: ["MLOps", "Edge Computing"]
 tags: ["tensorflow", "pytorch", "mlflow", "edge-ai", "deep-learning"]
+images: ["/img/social/tensorflow-pytorch.png"]
+socialImageAlt: "Why TensorFlow Lost Ground to PyTorch"
 ---
 
 I own all three editions of *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow*, by Aurélien Géron, and I go back to them often, both as an MLOps engineer, when I'm optimizing models, and as an educator. Two questions from that book have stayed with me. How do you know when a model has reached its performance ceiling? And how do you update it when the data distribution shifts? It's also where I met TensorFlow, which I went on to use in my first edge machine learning projects, an area I'm still passionate about.

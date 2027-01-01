@@ -7,6 +7,8 @@ categories: ["Edge Computing"]
 tags: ["raspberry-pi", "jetson-nano", "edge-ai", "iot"]
 series:
   - edge computing
+images: ["/img/social/edge-computing.png"]
+socialImageAlt: "Edge computing y edge ML: ¿Raspberry Pi 5 o Jetson Nano?"
 ---
 
 Una Raspberry Pi 5 gasta unos 10 W cuando su CPU trabaja a fondo. Para la Jetson Nano, NVIDIA especifica entre 5 y 10. Uno esperaría que dos placas con un consumo tan parecido fueran intercambiables, pero cada una tiene su fuerte en un lugar distinto: la Pi, en una CPU rápida; la Nano, en una GPU de 128 núcleos CUDA que acompaña a una CPU más antigua.

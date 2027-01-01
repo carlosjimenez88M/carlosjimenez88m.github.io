@@ -7,6 +7,8 @@ categories: ["MLOps"]
 tags: ["mlops", "machine-learning", "deployment", "mlflow"]
 aliases:
   - /mlops/
+images: ["/img/social/mlops-guide.png"]
+socialImageAlt: "MLOps Guides: Where to Start"
 ---
 
 The same model, tested on the same 4,128 districts, is off by 20.40% on average when the data is prepared the way it was in training, and by 107.01% when the API prepares it its own way. Both runs finish without an error. MLOps lives in the stretch between those two numbers, and most of the posts on this page deal with some part of it.
