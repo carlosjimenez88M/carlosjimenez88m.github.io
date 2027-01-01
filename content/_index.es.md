@@ -5,6 +5,7 @@ featured: 2026-12-22-four-tests-before-trusting-a-retriever
 home:
   title: "Pongo a prueba la IA con canciones y con mi propio código, para ver dónde pierde el hilo."
   who: "Soy Carlos Daniel Jiménez, ingeniero de software de IA en el Gobierno de El Salvador. Antes lideré en Globant la unidad de diseño e ingeniería de software con IA. [Más sobre mí](/es/about/)"
+  audience: "Si tu equipo usa RAG o agentes, aquí tienes pruebas para encontrar dónde falla tu sistema. También puedo [revisarlo contigo](/es/work-with-me/)."
   start: "Empieza por cuatro pruebas"
   figure:
     title: "Dos búsquedas opuestas, y la IA devuelve la misma frase"
