@@ -9,6 +9,9 @@ draft: false
 readerGuide:
   summary: "Four tests for a retriever, each one prompted by a failure in two studies of song lyrics: passages that never arrived, citations of text the model wasn't given, vectors that put \"might accept\" closer to \"accepts\" than a faithful paraphrase, and a model that accepted a reading its lines don't support."
   scope: "The evidence comes from small, hand-picked corpora (88 Queens of the Stone Age lyrics and eight recurrence cases across four albums) and from a synthetic test in English, run on local models only: 210 pairs, of which an automated auditor confirmed 70 and no person has validated any yet. The tests transfer to other systems; the failure rates don't."
+  resources:
+    - label: "Checklist for your own system (Markdown)"
+      url: "/examples/retriever-checklist.md"
 ---
 
 In my [motif study](/post/2026-10-16-when-a-motif-returns-embeddings-rag/), the model was told the IDs of the two passages it had to relate. The retriever that had to find them wasn't. In eight of sixteen dense-retrieval responses, the model cited an ID whose text it had never been given. Every one of those citations pointed to a real passage in the corpus, so a check that only confirmed the IDs existed would have passed them all.
@@ -56,3 +59,5 @@ A similarity threshold can't stand in for that judgment, either. In the motif st
 ## Start with the second one, which is the cheapest
 
 Checking citations only takes a log of what went into each prompt, and code does the rest. The other three need someone who knows the documents, to decide which passages are indispensable, write the pairs, and judge whether a claim holds up. The failure rates in these studies can't tell you how often this happens in your system. They do tell you where to look.
+
+To run them on your own system, <a href="/examples/retriever-checklist.md" download>download the checklist</a>: the four tests in the order I'd do them, with the citation check in code and room for your results. If you'd rather go through them with someone, that's what I do in an [AI reliability diagnostic](/work-with-me/).
