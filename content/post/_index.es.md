@@ -1,6 +1,6 @@
 ---
 title: "Archivo"
-aliases: ["/archive/"]
+aliases: ["/archive/", "/start-here/"]
 description: "Todos los ensayos sobre música y arcos argumentales, evaluación y memoria de agentes, estadística aplicada, MLOps y sistemas edge."
 ---
 

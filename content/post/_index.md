@@ -1,6 +1,6 @@
 ---
 title: "Archive"
-aliases: ["/archive/"]
+aliases: ["/archive/", "/start-here/"]
 description: "Every essay on music and narrative arcs, AI evaluation and agent memory, applied statistics, MLOps, and edge systems."
 ---
 

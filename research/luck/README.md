@@ -60,11 +60,6 @@ paired differences, so its components represent variability of those differences
 The user-level t interval is justified here by iid normal user means. These
 conditions must be re-examined for any real application.
 
-With the full repository, `python3 research/luck/verify_release_workflow.py`
-also exercises publication in a temporary checkout and a local bare remote:
-due-only release, idempotent reruns, generated-file staging, stale-output removal,
-recalculation after synchronization, source-collision protection,
-and rejection of unrelated unfinished changes. It does not push to production.
 `python3 research/luck/verify_newsletter_workflow.py` uses mocked API responses to
 check rescheduling, edited bodies, public-page verification, duplicate prevention,
 and recovery from ambiguous requests; it does not contact Buttondown.
@@ -87,9 +82,9 @@ Future installments are described by date until their release, so early emails
 do not link to unavailable pages.
 
 Hugo is a static generator. A future date alone cannot update the deployed site.
-The scheduled Codex follow-up runs `scripts/publish_luck_series.py` to rebuild and
-push due articles. Local scheduled work requires the machine and Codex app to be
-running. Buttondown's scheduled delivery is hosted independently. The publication
+All three essays are published. The script that released them was retired when
+GitHub Actions took over publishing; its daily rebuild covers future dates.
+Buttondown's scheduled delivery is hosted independently. The publication
 manifest records the exact three releases. `canonical_url` is the public URL;
 `slug` is the original source filename and stable Buttondown identity. The Hugo
 slugs omit dates and preserve the original paths as aliases; newsletter API receipts are local and
