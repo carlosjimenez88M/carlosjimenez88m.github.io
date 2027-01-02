@@ -38,7 +38,7 @@ faq:
   - question: "What can 30 cases tell you?"
     answer: "Which failures appear and where they start, not how often. Even 30 out of 30 on random cases can't rule out a 9% failure rate (95% confidence). Hand-picked cases tell you even less."
   - question: "What happens to my data?"
-    answer: "Before I see any material, we agree on access and whether an external model may process it. At Yale I built a system that transcribed medical consultations without the audio leaving the room."
+    answer: "We sign a data processing agreement before the first file. Only I read it, I send nothing to an external model without your written approval, and I delete my copies within 30 days of delivery. [How I handle your data](/data-handling/). At Yale I built a system that transcribed medical consultations without the audio leaving the room."
 contactTitle: "Send me one answer you don't trust"
 contactText: "Something like: “We asked the assistant whether unused vacation carries over. It said yes and cited the travel policy. In March we decide whether to open it company-wide.” Leave out names and sensitive data. I'll tell you whether I can help."
 ---
