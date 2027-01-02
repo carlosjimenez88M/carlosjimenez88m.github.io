@@ -38,7 +38,7 @@ faq:
   - question: "¿Qué se puede concluir con 30 casos?"
     answer: "Qué fallos aparecen y dónde nacen, no con qué frecuencia. Ni 30 aciertos en 30 casos al azar descartan una tasa de fallo del 9 % (95 % de confianza). Si los casos se eligen a mano, dicen todavía menos."
   - question: "¿Qué pasa con mis datos?"
-    answer: "Firmamos un acuerdo de tratamiento de datos antes del primer archivo. Solo los leo yo, no los envío a ningún modelo externo sin tu autorización escrita y borro mis copias en los 30 días siguientes a la entrega. [Cómo trato tus datos](/es/data-handling/). En Yale construí un sistema que transcribía consultas médicas sin que el audio saliera del consultorio."
+    answer: "Firmamos un acuerdo de tratamiento de datos antes del primer archivo. Solo los leo yo, no los envío a ningún modelo externo sin tu autorización escrita y borro mis copias en los 30 días siguientes a la entrega. El detalle está en [Cómo trato tus datos](/es/data-handling/). En Yale construí un sistema que transcribía consultas médicas sin que el audio saliera del consultorio."
 contactTitle: "Mándame una respuesta de la que desconfíes"
 contactText: "Algo así: «Le preguntamos al asistente si las vacaciones se acumulan. Dijo que sí y citó la política de viajes. En marzo decidimos si lo abrimos a toda la empresa». Quita nombres y datos sensibles. Te diré si puedo ayudarte."
 ---

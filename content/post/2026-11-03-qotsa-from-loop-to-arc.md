@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
 lastmod: 2027-01-01
 title: "The Refrain Loses Ground: 25 Years of Queens of the Stone Age Lyrics"
-description: "Across 88 Queens of the Stone Age lyrics, repeated lines fall from 35% on the first three albums to 21% on the last three. But the score I used to ask whether the songs move forward gives the same number when they're read backwards."
+description: "Across 88 Queens of the Stone Age lyrics, repeated lines fall from 35% on the first three albums to 21% on the last three. But the score I used to ask whether the songs move forward is the same backwards."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Queens of the Stone Age", "lyrics", "narrative", "embeddings", "evaluation"]
 draft: false

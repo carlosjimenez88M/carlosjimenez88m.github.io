@@ -23,7 +23,7 @@ home:
   results:
     - value: "100 % → 51 %"
       origin: "120 letras, en español y en inglés"
-      text: "de las canciones más cercanas en el mapa estaban en el mismo idioma. Buscábamos dónde pone cada canción la amenaza, y el mapa ordenaba por lengua. Al descontar el idioma, la cifra bajó a lo que daría el azar, y la amenaza siguió sin verse hasta que preguntamos por ella."
+      text: "de las canciones más cercanas en el mapa estaban en el mismo idioma. Yo buscaba dónde pone cada canción la amenaza, y el mapa ordenaba por lengua. Al descontar el idioma, la cifra bajó a lo que daría el azar, y la amenaza siguió sin verse hasta que pregunté por ella."
       link: "Pregúntale al embedding antes de creerle al mapa"
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 de 70"
@@ -36,7 +36,7 @@ home:
       text: "respuestas citaron un pasaje que el modelo nunca había leído. La cita era real, porque la pregunta nombraba ese pasaje. Comprobar solo que existe no lo habría detectado."
       link: "Cuando vuelve el motivo"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
-  latestTitle: "Últimos ensayos"
+  latestTitle: "Más ensayos"
   contactTitle: "Escríbeme"
   contactText: "Sobre un ensayo, [una charla](/es/speaking/) o [un sistema que quieras poner a prueba](/es/work-with-me/)."
   email: "Enviar un correo"

@@ -23,7 +23,7 @@ home:
   results:
     - value: "100% → 51%"
       origin: "120 lyrics, in English and Spanish"
-      text: "of the songs closest together on the map were in the same language. We were looking for where each song puts the threat, and the map was sorting by language. With language discounted, the figure fell to what chance would give, and the threat still didn't show until we asked about it."
+      text: "of the songs closest together on the map were in the same language. I was looking for where each song puts the threat, and the map was sorting by language. With language discounted, the figure fell to what chance would give, and the threat still didn't show until I asked about it."
       link: "Ask the embedding before you trust the map"
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 of 70"
@@ -36,7 +36,7 @@ home:
       text: "answers cited a passage the model had never read. The citation was real, because the question named that passage. Checking only that it exists wouldn't have caught it."
       link: "When a motif returns"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
-  latestTitle: "Latest essays"
+  latestTitle: "More essays"
   contactTitle: "Write to me"
   contactText: "About an essay, [a talk](/speaking/), or [a system you want tested](/work-with-me/)."
   email: "Send an email"

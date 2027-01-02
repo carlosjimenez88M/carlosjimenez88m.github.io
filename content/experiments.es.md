@@ -100,6 +100,22 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 
 [Lee el ensayo](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Código y resultados](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/attention-windows) · [Registro de correcciones](/es/research-notes/)
 
+## ¿Las letras de los Beatles guardan una huella de su álbum?
+
+**Pregunta:** ¿las canciones de un mismo disco se parecen más de lo que daría el azar?
+
+**Estado:** 58 canciones de cuatro álbumes, solo letras. En enero de 2027 un agente de IA repitió la prueba por álbum con los vectores guardados, 20.000 repartos al azar y tres modelos de embeddings. La huella es clara en dos y dudosa en el tercero.
+
+[Lee el ensayo](/es/post/2026-06-16-beatles-lyrical-evolution/) · [Código, vectores y resultados, sin letras](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/tidytuesday/beatles-evolution-analysis)
+
+## ¿Qué pasajes junta un mapa de novelas navideñas?
+
+**Pregunta:** ¿qué fragmentos de autores distintos quedan más cerca, y por qué?
+
+**Estado:** ejercicio de enero de 2026 con novelas en inglés de dominio público. En enero de 2027 un agente de IA reconstruyó los 1.867 fragmentos y leyó seis. El par más cercano son dos listas de precios de editorial.
+
+[Lee el ensayo](/es/post/2026-01-07-literary_mapping/) · [Script y datos de los gráficos](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/literary-mapping)
+
 ## ¿Por qué el mismo modelo se equivocaba cinco veces más en la API?
 
 **Pregunta:** ¿qué se rompe entre un notebook que funciona y un servicio que responde, y qué prueba lo habría avisado?

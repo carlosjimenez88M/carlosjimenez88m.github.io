@@ -11,7 +11,7 @@
   <div class="figure-scroll{{ if and $wide (not $hasMobile) }} scrolls{{ end }}">
     {{- with .Get "link" }}<a href="{{ . }}"{{ with $.Get "target" }} target="{{ . }}"{{ end }}{{ with $.Get "rel" }} rel="{{ . }}"{{ end }}>{{ end }}
     <picture>
-      {{- if $hasMobile }}<source media="(max-width: 600px)" srcset="{{ $mobile }}">{{ end }}
+      {{- if $hasMobile }}<source media="(max-width: 800px)" srcset="{{ $mobile }}">{{ end }}
       <img loading="lazy" src="{{ $src }}" alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"
         {{- with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }}>
     </picture>

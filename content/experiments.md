@@ -100,6 +100,22 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 
 [Read the essay](/post/2026-02-10-attention-windows-beatles-floyd/) · [Code and results](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/attention-windows) · [Correction log](/research-notes/)
 
+## Do the Beatles' lyrics keep a trace of their album?
+
+**Question:** Are songs from the same record more alike than chance would make them?
+
+**Status:** 58 songs from four albums, lyrics only. In January 2027 an AI agent ran the album test again on the saved vectors, with 20,000 shuffles and three embedding models. The trace is clear in two and marginal in the third.
+
+[Read the essay](/post/2026-06-16-beatles-lyrical-evolution/) · [Code, vectors, and results, without lyrics](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/tidytuesday/beatles-evolution-analysis)
+
+## Which passages does a map of Christmas novels bring together?
+
+**Question:** Which fragments by different authors come closest, and why?
+
+**Status:** An exercise from January 2026 with public-domain novels in English. In January 2027 an AI agent rebuilt the 1,867 fragments and read six. The closest pair is two publishers' price lists.
+
+[Read the essay](/post/2026-01-07-literary_mapping/) · [Script and chart data](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/literary-mapping)
+
 ## Why was the same model five times more wrong in the API?
 
 **Question:** What breaks between a notebook that works and a service that answers, and which test would have warned us?

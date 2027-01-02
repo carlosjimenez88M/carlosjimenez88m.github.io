@@ -4,7 +4,7 @@
     <h1>{{ .Params.heroTitle }}</h1>
     <p class="consulting-lead">{{ .Params.heroLead }}</p>
     <div class="consulting-actions">
-      <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }} <span aria-hidden="true">→</span></a>
+      <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }}</a>
     </div>
   </header>
 
@@ -63,7 +63,7 @@
   <footer class="consulting-contact">
     <h2>{{ .Params.contactTitle }}</h2>
     <p>{{ .Params.contactText }}</p>
-    <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }} <span aria-hidden="true">→</span></a>
+    <a class="consulting-button" href="{{ .Params.contactUrl | safeURL }}">{{ i18n "work_discuss" }}</a>
     <a class="consulting-email" href="mailto:danieljimenez88m@gmail.com">danieljimenez88m@gmail.com</a>
   </footer>
 </article>

@@ -7,7 +7,7 @@ import ast, csv, json, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parents[1]; P = R.parents[1] / 'content/post'
 J = lambda f: json.loads((R / 'out' / f'{f}.json').read_text())
 A = lambda f: json.loads((R.parent / 'mana-angeles/agents' / f).read_text())
-es, en = ((P / f'2026-12-29-mana-first-tell-then-ask{x}.md').read_text() for x in ('.es', ''))
+es, en = ((P / f'2026-12-29-mana-first-tell-then-ask{x}.md').read_text().replace('\u202f%', ' %') for x in ('.es', ''))
 O, V, W, N, B = J('ocupa'), J('vecinos'), J('vecinos2'), J('redes_post'), J('remate_verbo')['grupos']
 M, M35, M59, BIO = O['Maná'], O['Maná primeras (35)'], O['Maná nuevas (59)'], O['biografías (artículo)']
 q = lambda o, k, i: 100 * sum(o['quintos'][c][i] for c in (('orden', 'futuro') if k == 'adelante' else (k,)))

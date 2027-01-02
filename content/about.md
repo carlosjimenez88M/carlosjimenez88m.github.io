@@ -52,4 +52,4 @@ To invite me to a talk, [these are my topics](/speaking/). If you have a project
 
 To introduce me at a talk or credit an article:
 
-> Carlos Daniel Jiménez is a forward deployed engineer and AI software engineer for the Government of El Salvador, and writes at carlosdanieljimenez.com about the ideas that carry songs and novels, and whether AI can find them. Previous work includes Globant, Yale School of Medicine, Mercado Libre, the Inter-American Development Bank, and the United Nations. A café for manual-brew coffee, vinyl, and books is in preparation in Täby, Sweden.
+> Carlos Daniel Jiménez is a forward deployed engineer and AI software engineer for the Government of El Salvador, and writes the blog Reading Distance (carlosdanieljimenez.com), about the ideas that carry songs and novels, and whether AI can find them. Previous work includes Globant, Yale School of Medicine, Mercado Libre, the Inter-American Development Bank, and the United Nations. A café for manual-brew coffee, vinyl, and books is in preparation in Täby, Sweden.

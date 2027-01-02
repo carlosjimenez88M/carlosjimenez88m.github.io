@@ -37,7 +37,7 @@ def main():
         "qotsa-loop-to-arc": ("MUSIC · LYRICS · EMBEDDINGS", ["The refrain", "loses ground."], "25 years of Queens of the Stone Age, in 88 lyrics."),
         "two-opposite-queries": ("EMBEDDINGS · RERANKERS · EVALUATION", ["Two opposite queries,", "one answer."], "210 pairs of sentences with the same words, and a test for your own model."),
         "four-tests-retriever": ("RAG · RETRIEVAL · EVALUATION", ["Four tests before you", "trust a retriever."], "Checks an average relevance score is not built to show."),
-        "literary-mapping": ("LITERATURE · EMBEDDINGS", ["The closest pair", "looks like advertising."], "Five authors on an embedding map, and what it can't say."),
+        "literary-mapping": ("LITERATURE · EMBEDDINGS", ["The closest pair", "is advertising."], "Five authors on an embedding map, and what it can't say."),
         "threshold-sets-number": ("MUSIC · EMBEDDINGS", ["Remove the repeats and", "the winner changes."], "Abbey Road, The Dark Side of the Moon, and one song."),
         "statistical-learning": ("STATISTICS · MACHINE LEARNING", ["What a model's error", "is made of."], "Before you ask for more data, find out which error you have."),
         "inference-hardware": ("AI ENGINEERING · HARDWARE", ["Choosing hardware", "for AI inference."], "CPU, GPU, TPU, or edge."),

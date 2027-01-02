@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
 lastmod: 2027-01-01
 title: "El estribillo pierde terreno: 25 años de letras de Queens of the Stone Age"
-description: "En 88 letras de Queens of the Stone Age, las líneas repetidas bajan del 35 % en los tres primeros discos al 21 % en los tres últimos. La medida que usé para saber si las canciones avanzan, en cambio, da el mismo número cuando se leen al revés."
+description: "En 88 letras de Queens of the Stone Age, las líneas repetidas bajan del 35 % en los tres primeros discos al 21 % en los tres últimos. La medida que usé para saber si las canciones avanzan, en cambio, da lo mismo al revés."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Queens of the Stone Age", "lyrics", "narrative", "embeddings", "evaluation"]
 draft: false

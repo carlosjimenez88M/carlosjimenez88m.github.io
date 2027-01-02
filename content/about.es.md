@@ -52,4 +52,4 @@ Para invitarme a una charla, [estos son mis temas](/es/speaking/). Si tienes un 
 
 Para presentarme en una charla o firmar un artículo:
 
-> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe en carlosdanieljimenez.com sobre las ideas que sostienen canciones y novelas, y sobre si la IA puede encontrarlas. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.
+> Carlos Daniel Jiménez es forward deployed engineer e ingeniero de software de IA en el Gobierno de El Salvador. Escribe el blog Reading Distance (carlosdanieljimenez.com), sobre las ideas que sostienen canciones y novelas, y sobre si la IA puede encontrarlas. Antes trabajó en Globant, la Escuela de Medicina de Yale, Mercado Libre, el Banco Interamericano de Desarrollo y Naciones Unidas. En Täby, Suecia, prepara una cafetería de café de método, vinilos y libros.

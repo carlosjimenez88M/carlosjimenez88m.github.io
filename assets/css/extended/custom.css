@@ -112,7 +112,7 @@ button#theme-toggle { margin: 0; font-size: .73rem; padding: 3px 8px; }
 .hero-name strong { display: block; color: var(--arc); font-weight: 600; }
 .hero-who { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 26px; font-size: 1rem; line-height: 1.6; }
 .hero-who img, .author-card img { flex: none; border-radius: 50%; object-fit: cover; }
-.hero-who a, .author-card a, .talk-list div > a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--secondary); text-underline-offset: 3px; }
+.hero-who a, .home-contact p:not(.hero-actions) a, .author-card a, .talk-list div > a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--secondary); text-underline-offset: 3px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .pair-figure { background: var(--entry); border: 1px solid var(--border); border-radius: 6px; padding: 22px 24px; margin: 0; font-size: 1rem; line-height: 1.45; }
 .pair-title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.25; letter-spacing: -.01em; color: var(--primary); margin-bottom: 18px; text-wrap: balance; }

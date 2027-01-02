@@ -23,14 +23,21 @@ When I get something wrong, I correct it here with a date and link the essay it 
 - **The Beatles and Pink Floyd, measured again.** [The essay](/post/2026-02-10-attention-windows-beatles-floyd/) relied on saved figures from 2026 and warned of an earlier draft with invented ones. That draft can't be reconstructed, so the measurement was made from scratch, with two other models and a [protocol written beforehand](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/attention-windows/protocol.md). The album with the longer mean changes when repeated lines are removed, and again when *Eclipse* is. It isn't a replication of 2026, and the conclusion about thematic coherence is still withdrawn.
 - **Queens of the Stone Age.** [The title](/post/2026-11-03-qotsa-from-loop-to-arc/) said the refrain disappears. On average it falls from 35% to 21% of the lyric, and the title now says it loses ground. One figure said open arcs predominate; there are six, and now it says so.
 - **Christmas novels.** [Two charts](/post/2026-01-07-literary_mapping/) had false labels: one said "emotional state" and the other, "inspiration map." Neither measured that. The labels were corrected. An AI agent also rebuilt the fragments, and two errors came out: the code had dropped three books without warning, and the climb at the end of *A Christmas Carol* came from how the curve was smoothed. Corrected, the climb is gone. The closest pair is two publishers' price lists.
-- **Lyrics about fear.** [A legend](/post/2026-10-11-fear-songs-embeddings/) had two colors wrong, and several labels in the English version were still in Spanish or missing. The data didn't change.
+- **Lyrics about fear.** [A legend](/post/2026-10-11-fear-songs-embeddings/) had two colors wrong, and several labels in the English version were still in Spanish or missing. The essay also said that fear came to be confessed in the first person. The readings support that the singer is more often the one who feels it, not that it's confessed: confession shows no clear trend (p = 0.29). The data didn't change.
 - **Memory is not context.** [The essay](/post/2026-09-11-memory-is-not-context/) didn't say that a word-based search also had 18 of 20 answers accepted by the model, at a similar cost. Now it does.
 - **Aquamosh.** [The essay](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) said all five embedding models break more where the language changes. In 44 same-language pairs the two lines are identical, and those never count as a break. Without them the gap shrinks in all five models and disappears in E5. The model judge's falls too, from 21.5 points to 9.
 - **Four Beatles albums.** [The essay](/post/2026-06-16-beatles-lyrical-evolution/) didn't say that with Gemini two of its three album measures can't be told from chance. And *Abbey Road* came first in similarity between consecutive lines because of its repeated lines.
+- **Songs about fear, two more claims.** War, police, the street, poverty, and horror don't simply vanish after the nineties: all but war come back in the 2010s, and none appears in the 6.5 songs of 2020–26. And the loop lasts through the decades mostly in English.
+- **Maná.** [The essay](/post/2026-12-29-mana-first-tell-then-ask/) said the fall of the past survives every correction. It survives correcting for the number of tests, but in the 59 test songs, without the last four distinct lines, it could be chance. It also compared "olvido" across 41 artists without saying that their list and code aren't in the repository.
+- **Returning motifs.** [The essay](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) said the two models broadly see the same thing. They share 54 of the 138 song-motif pairs that at least one of them picked, 39%.
+- **Four tests for a retriever.** [The essay](/post/2026-12-22-four-tests-before-trusting-a-retriever/) said four embedding models fell below chance on 14 pairs about order. They scored between 0.411 and 0.482, and 14 pairs aren't enough to say that. It also said the evidence lines were marked beforehand, which the history can't show.
+- **Statistical learning.** [The essay](/post/2026-03-12-statistical-learning-foundations/) gave a 16-point gain from measuring the petals by comparing two different splits. On identical folds it's 15.3 points, or 18 with shuffling.
 - **MLOps, Part 1.** [The essay](/post/anatomia-pipeline-mlops-part-1-en/) placed the 16.98% in January. It was saved in February, and the registered model's run isn't in the W&B chart.
+- **MLOps, Part 4.** [The essay](/post/anatomia-pipeline-mlops-part-4-en/) showed averages for the whole dataset as training data. The training ones are 3.88 and 207,195.
+- **Edge computing.** [The article](/post/edge-computing/) recommended starting with the Jetson Nano, a kit NVIDIA has retired.
 - **Who did what.** The essays on lyrics and novels open with what holds, what doesn't, and who did each part. The Maná essay didn't say clearly that AI agents ran the counts.
 
-## December 29, 2026 — The Sentence Pairs, Reviewed by Four Models
+## December 29, 2026: the sentence pairs, reviewed by four models {#december-29-2026--the-sentence-pairs-reviewed-by-four-models}
 
 Four language models from different families (Gemini, Grok, Muse, and Claude) reviewed blind the 210 pairs in [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/). That isn't human validation, which is still pending. The sheets, the answers, and the recount are in [the repository](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review). No published figure changes.
 
@@ -39,7 +46,7 @@ Four language models from different families (Gemini, Grok, Muse, and Claude) re
 - **On those 64, BGE's reranker scores lower than on the auditor's 70:** 0.852 against 0.932. Over all 210 it scores 0.826.
 - **Two pairs are badly written.** COND_028 and ORDER_057 stay in the data, so the figures can be reproduced, and are noted in [the methods](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/methods.md#known-errors-in-the-pairs). Neither is among the 70.
 
-## December 29, 2026 — Queens of the Stone Age: One Essay Becomes Two
+## December 29, 2026: Queens of the Stone Age, one essay becomes two {#december-29-2026--queens-of-the-stone-age-one-essay-becomes-two}
 
 The [essay](/post/2026-11-03-qotsa-from-loop-to-arc/) was about two things at once. Now it's only about the band's lyrics, at the same address and with the same date, and the test with pairs of sentences has its own essay, [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/). The record that was folded at the end, along with the passages that fit in neither, is in [the study's methods](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/methods.md). No result changed, and no other conclusion is withdrawn.
 
@@ -48,7 +55,7 @@ The [essay](/post/2026-11-03-qotsa-from-loop-to-arc/) was about two things at on
 - **A limit that hadn't been stated.** The 140 pairs about order and condition always use the same query templates, two for each type of pair. With other wordings the results might be different.
 - **Still pending.** No person has validated the pairs.
 
-## December 29, 2026 — Maná: the past recedes, and the request doesn't always arrive
+## December 29, 2026: Maná, the past recedes and the request doesn't always arrive {#december-29-2026--maná-the-past-recedes-and-the-request-doesnt-always-arrive}
 
 The [essay](/post/2026-12-29-mana-first-tell-then-ask/) was titled "First They Tell, Then They Ask," and said that the past opens the lyric and the request closes it. Four models from different families reviewed it, and their criticisms were checked against the study's data. That claim doesn't hold in full, so the title, the summary and the first figure change. The counts are in [this JSON](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/mana-tell-ask/out/revision.json).
 
@@ -59,11 +66,11 @@ The [essay](/post/2026-12-29-mana-first-tell-then-ask/) was titled "First They T
 - **Other claims are withdrawn.** The forest and the break-up don't ask for the same thing: between 1990 and 1997 the social songs announce and the love songs give orders, and after that the difference disappears. "El reloj cucú" alternates plea and story, and "Selva negra" ends with "dime qué pasó" only as sung. The relation between words and chords without the variants of the refrain isn't firm. The coincidence about "Como un perro enloquecido" is gone too.
 - **The verbs were reread.** The check of 243 verbs the essay cited had none from the 1990 to 1995 albums. A model reread blind the 915 in the first and last fifths and changed the class of 2.5%, which leaves the result as it was. No person has reviewed them yet.
 
-## December 29, 2026 — MLOps Pipeline, Part 2
+## December 29, 2026: MLOps pipeline, Part 2 {#december-29-2026--mlops-pipeline-part-2}
 
 [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) of the series was rewritten after a new run of the seven steps. The project no longer uses Weights & Biases, and the API's preprocessing error is fixed. The tuned model's MAPE is now 16.64%, against 16.55% in February. The earlier figure came from a search that chose its winner on the test data; the new search uses cross-validation on the training data. The algorithm is still chosen on the test data, so the new figure remains somewhat optimistic. Parts 1 and 3 keep the February results, with a note.
 
-## December 29, 2026 — Queens of the Stone Age: How Far Each Result Holds
+## December 29, 2026: Queens of the Stone Age, how far each result holds {#december-29-2026--queens-of-the-stone-age-how-far-each-result-holds}
 
 The [article](/post/2026-11-03-qotsa-from-loop-to-arc/) was revised a second time the same day, to check how far each conclusion holds. The checks are in [this JSON](/research/qotsa-evolution/robustness-checks.json).
 
@@ -72,7 +79,7 @@ The [article](/post/2026-11-03-qotsa-from-loop-to-arc/) was revised a second tim
 - **The sentence test leads with the 70 pairs the auditor confirmed.** Its protocol asks for that, and the article put all 210 first. On the 70, the four embedding models score between 0.571 and 0.732, and BGE's reranker 0.932. They are 51 pairs about roles, 14 about order, and 5 about condition, with no causal ones. The article also didn't say that `e5-large` was given an instruction written for this test. With two others, or with none, its score barely changes.
 - **Other corrections.** The article no longer draws any conclusion from OpenAI's small model getting nine of the twelve sentence triplets right and the large one seven, because the difference comes from two of them, by margins under 0.002. On two of the three catalog axes, the lyrics with an arc advance less than the rest in all four models, the opposite of what was predicted, although only one of those eight differences survives correction. Neither reader had marked the two songs it gave as examples of a failed remedy that way. And in the repository's history no design appears before its results, so it can't prove that any was fixed beforehand.
 
-## December 29, 2026 — Queens of the Stone Age: How the Lyrics Were Cut
+## December 29, 2026: Queens of the Stone Age, how the lyrics were cut {#december-29-2026--queens-of-the-stone-age-how-the-lyrics-were-cut}
 
 The [article](/post/2026-11-03-qotsa-from-loop-to-arc/) was rewritten. Until now it said the lyrics had been split at their blank lines. The code cuts every six lines, and only 22 of the 513 blocks match a stanza in the transcription. The comparison between early and late albums was therefore repeated with thirteen other cuts, in four of the six representations; OpenAI's two were not retested. The results are in [this JSON](/research/qotsa-evolution/cut-sensitivity.json).
 
@@ -80,7 +87,7 @@ The [article](/post/2026-11-03-qotsa-from-loop-to-arc/) was rewritten. Until now
 - **One claim is withdrawn.** The article said that in every era neighboring stanzas resemble each other more than distant ones. That is true of the six-line blocks. With the transcription's stanzas, the median lyric is near or below what chance would give.
 - **Other corrections.** The semantic axes were called preregistered, and they were never registered. The protocol's primary set for the sentence test was the 70 pairs confirmed by the auditing model, and the article reported them as a side check. It also blamed promises and offers for the split between "kept" and "attempted," and only 5 of those 16 disagreements concern one. The best probe gains 0.024, not 0.023, and `e5-large` scores 0.732 on the 70 pairs, not 0.729.
 
-## December 29, 2026 — English and Spanish Versions Compared
+## December 29, 2026: English and Spanish versions compared {#december-29-2026--english-and-spanish-versions-compared}
 
 Every pair of pages was read side by side, except Part 2 of the MLOps series, and disputed figures were checked against the saved data. No experiment was rerun. Most changes bring one translation back in line with the other. These correct something both versions said:
 
@@ -88,7 +95,7 @@ Every pair of pages was read side by side, except Part 2 of the MLOps series, an
 - **Songs about fear.** The [article](/post/2026-10-11-fear-songs-embeddings/) didn't say that a fear named only to be denied also counts. That happens in four of the 56 songs, according to both readings. One of them, *Algo tú*, was described as if the fear were felt. The article also said that only one reading places the threat of *Hurt* inside the self. Both do; what one of them doubts is whether there is fear.
 - **MLOps pipeline.** [Part 3](/post/anatomia-pipeline-mlops-part-3-en/) said the January winner stayed in a file, and that the sweep took its algorithm from the configuration. That file didn't exist until February, and the January sweep always tuned a random forest.
 
-## December 29, 2026 — Editorial Revision of the Posts
+## December 29, 2026: editorial revision of the posts {#december-29-2026--editorial-revision-of-the-posts}
 
 Twenty-five articles were rewritten, in English and Spanish. No experiment was rerun. Only the two album memory studies had results recomputed, from their saved runs: the evidence counts and, in the second, the breakdown by track distance. Checking the prose against the data files and the code turned up claims that were wrong or went further than the evidence. These corrections change how a result should be read:
 
@@ -106,11 +113,11 @@ The Raspberry Pi and MLflow guides also correct setup details, each in its own t
 
 The September 27 entry on Attention Windows left two pairs of means unreconciled. The article now identifies both: 0.57 and 0.25 come from OpenAI `text-embedding-ada-002` at a threshold of 0.85, and 0.412 and 0.053 from Gemini `text-embedding-004` at 0.70. The withdrawn conclusion stays withdrawn.
 
-## December 22, 2026 — AI Architecture: Training and Inference
+## December 22, 2026: AI architecture, training and inference {#december-22-2026--ai-architecture-training-and-inference}
 
 The [article](/post/2026-04-05-ai-architecture-training-inference/) previously stated Midjourney's TPU migration figures as fact and called the case one that "settled the debate." Those figures come from press reports, first attributed to The Information, and Midjourney and Google have not confirmed them. The article now attributes them as reported and removes the details that could not be traced to a primary source: an 11-day payback, zero downtime, a 4.7× price-performance gain, and a 67% energy reduction. The H100 rental-price claim now cites its sources and notes the partial rebound in rental rates in late 2025 and early 2026. Dollar amounts on that page no longer render as math.
 
-## October 5, 2026 — A Statistical Account of Luck
+## October 5, 2026: a statistical account of luck {#october-5-2026--a-statistical-account-of-luck}
 
 The [expanded first essay](/post/statistical-luck-reference/) names the reference-class problem, distinguishes modal fragility from probabilistic rarity, and locates the disagreement between modal and control accounts of luck. It adds a descriptive reanalysis of the public Berkeley admissions table: changing the declared department composition changes the comparison from −14.16 to +4.26 percentage points (Female minus Male). This is a change of estimand, not a causal estimate of discrimination or luck.
 
@@ -118,7 +125,7 @@ The series now specifies the repeated-batch design needed to estimate environmen
 
 The study package contains source-reading scopes, the twelve public aggregate rows, exact calculations, and the revised critical-review record. Public URLs now omit date prefixes; the original URLs redirect to the same essays. The first newsletter was sent before this expansion. Its online archived edition can be revised; messages already delivered to subscribers retain their original content. No second email was sent for this revision.
 
-## September 27, 2026 — Attention Windows
+## September 27, 2026: attention windows {#september-27-2026--attention-windows}
 
 The [revised article](/post/2026-02-10-attention-windows-beatles-floyd/) (titled "The Threshold Sets the Number" until January 1, 2027) replaces the title's cognitive-load claim with a question about embedding similarity. It withdraws claims of structural impossibility, universal embedding failure, and effects on commercial recommendation systems that were not tested.
 
@@ -128,7 +135,7 @@ A direct inspection of the existing `attention_windows_results.csv` found means 
 
 The revised article links a summary with the inspected file's SHA-256 and the calculation. Model runs, human evaluation, and a reconciled inferential analysis remain outstanding.
 
-## September 27, 2026 — Aquamosh
+## September 27, 2026: Aquamosh {#september-27-2026--aquamosh}
 
 The [revised article](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) narrows the claim to associations in the studied album and configurations. It retains descriptive break rates from the existing exports and identifies the comparison judge as GPT-4o-mini, not a human-equivalent reference.
 

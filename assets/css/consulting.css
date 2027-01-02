@@ -5,7 +5,7 @@
 .consulting-hero h1 { max-width: 19ch; font-size: clamp(2.25rem, 5.5vw, 3.5rem); font-weight: 500; margin: .7rem 0 1.2rem; }
 .consulting-lead { max-width: 62ch; font-size: 1.12rem; }
 .consulting-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.5rem; font-size: .95rem; }
-.consulting-button { display: inline-flex; align-items: center; gap: .65rem; background: var(--primary); color: var(--theme); border: 1px solid var(--primary); border-radius: var(--radius); padding: .7rem 1.1rem; font-weight: 600; text-decoration: none; }
+.consulting-button { display: inline-flex; align-items: center; gap: .65rem; background: var(--primary); color: var(--theme); border: 1px solid var(--primary); border-radius: var(--radius); padding: 10px 17px; font-size: .88rem; font-weight: 500; text-decoration: none; }
 .consulting-button:hover { text-decoration: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .consulting-background { display: flex; align-items: center; gap: 1rem; border-block: 1px solid var(--border); padding: 1.35rem 0; font-size: .87rem; color: var(--secondary); }
 .consulting-background img { border-radius: 50%; object-fit: cover; flex: 0 0 64px; }
@@ -24,7 +24,7 @@
 .consulting-card li + li { margin-top: .35rem; }
 .consulting-card .consulting-scope { color: var(--secondary); font-size: .8rem; border-top: 1px solid var(--border); padding-top: .85rem; margin-top: auto; }
 .consulting-after { margin-top: 1.5rem; max-width: 66ch; }
-.consulting-after a, .consulting-card p a { text-decoration: underline; text-underline-offset: 3px; }
+.consulting-after a, .consulting-card p a, .consulting-background a, .consulting-faq details p a { text-decoration: underline; text-underline-offset: 3px; }
 .consulting-faq details { padding: 1rem 0; border-bottom: 1px solid var(--border); }
 .consulting-faq summary { cursor: pointer; color: var(--primary); font-size: 1rem; font-weight: 500; }
 .consulting-faq details p { color: var(--secondary); font-size: .93rem; margin-top: .8rem; max-width: 64ch; }
