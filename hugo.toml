@@ -147,7 +147,7 @@ defaultContentLanguageInSubdir = false
     weight = 2
     [languages.es.params]
       languageAltTitle = "Español"
-      tagline = "Arcos argumentales y embeddings, desde la interpretación"
+      tagline = "Narrative arcs and embeddings, through interpretation"
       description = "Carlos Daniel Jiménez, ingeniero de software de IA, busca la idea que sostiene una canción y prueba si la IA la encuentra."
       socialImageAlt = "Carlos Daniel Jiménez. I look for the idea that carries a song, and test whether AI can find it. (texto en inglés)"
       DateFormat = "2 de January de 2006"
