@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-1"
-title: "Anatomy of an MLOps Pipeline - Part 1: The Model That Won Wasn't the One Registered"
+title: "Gradient Boosting Won and a Random Forest Got Registered"
 date: 2026-01-13
 lastmod: 2027-01-01
 draft: false
@@ -15,7 +15,7 @@ editorialNote:
   date: "January 1, 2027"
   text: "An AI agent (Claude) corrected which run each figure comes from: the 16.98% was saved in February, not January, and the registered model's run isn't in the W&B chart. The article describes the project in February 2026, with the hyperparameter search in Weights & Biases. Since then everything is recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
 images: ["/img/social/mlops-part-1.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 1: The Model That Won Wasn't the One Registered"
+socialImageAlt: "Gradient Boosting Won and a Random Forest Got Registered"
 gist:
   holds: "On the same 4,128 test districts, the winner of the saved comparison misses by 16.98% on average and the registered random forest by 20.40%. January's tuning step trained a random forest without reading which algorithm had won."
   fails: "That 3.4 points separate the two algorithms. In the December comparison, with the same data, the random forest got 17.59%. January's own comparison left a model file but no error figure."
@@ -25,7 +25,7 @@ readerGuide:
   scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in Parts 2 and 3, and monitoring in Part 4."
 ---
 
-> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: From a Price Back to Its Data →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Five Times the Error →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)
+> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: the last link between a price and its data didn't match →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: the same price for 880 rooms as for 80 →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: the drift check compares the dataset with itself →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 This pipeline compares five algorithms for predicting the median house value in a district. In the saved comparison gradient boosting won, with a mean absolute percentage error (MAPE) of 16.98%. The model that ended up in the registry, in January, is a random forest, and its error is 20.40%.
 
@@ -47,7 +47,7 @@ In this one:
 - [Step 06: which model won, and which one was registered](#step-06)
 - [Step 07: what a model registry can answer](#step-07)
 
-In [Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/):
+In [Part 2: the last link between a price and its data didn't match](/post/anatomia-pipeline-mlops-part-2-en/):
 
 - [What GitHub Actions doesn't check](/post/anatomia-pipeline-mlops-part-2-en/#github-actions)
 - [How to get from a price to its data](/post/anatomia-pipeline-mlops-part-2-en/#mlops-value-proposition)
@@ -55,14 +55,14 @@ In [Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-
 - [An MLflow server and a single `uv.lock`](/post/anatomia-pipeline-mlops-part-2-en/#docker-mlflow)
 - [The API that serves the model](/post/anatomia-pipeline-mlops-part-2-en/#api-architecture)
 
-In [Part 3: The Same Model at Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/):
+In [Part 3: the same price for 880 rooms as for 80](/post/anatomia-pipeline-mlops-part-3-en/):
 
 - [How the model and its parameters get chosen](/post/anatomia-pipeline-mlops-part-3-en/#model-strategies)
 - [The tests: fixtures, mocks, and coverage](/post/anatomia-pipeline-mlops-part-3-en/#testing)
 - [Production patterns](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns)
 - [Conclusions for the series](/post/anatomia-pipeline-mlops-part-3-en/#conclusions)
 
-In [Part 4: A Drift Check That Never Sees Production](/post/anatomia-pipeline-mlops-part-4-en/):
+In [Part 4: the drift check compares the dataset with itself](/post/anatomia-pipeline-mlops-part-4-en/):
 
 - [What the drift check compares](/post/anatomia-pipeline-mlops-part-4-en/#drift)
 - [The error, segment by segment](/post/anatomia-pipeline-mlops-part-4-en/#segments)
@@ -997,12 +997,14 @@ MlflowClient().set_registered_model_alias(
 )
 ```
 
-## Let each step read what the last one decided
+## The order was written down; the reason wasn't {#let-each-step-read-what-the-last-one-decided}
 
-At three in the morning, nobody has to remember the order of the cells anymore, because it's in `main.py`. What got lost along the way is what one step decided or learned and another one needed later. In January, the sweep tuned a random forest without asking which algorithm had won. In February, `main.py` started reading the winner, and the next sweep reached 16.55%. The other handoff was still open in that version: Steps 02 and 03 fit an imputer and a preprocessing pipeline and don't save them, so the API rebuilds the preprocessing on its own, with the 14 columns copied by hand.
+At three in the morning, nobody has to remember the order of the cells anymore, because it's in `main.py`. This pipeline had what I asked for at the beginning, everything in its place. The comparison left its winner in the bucket, and the registry kept the model with its parameters and the search it came from. Even so, in January a random forest got registered without anyone asking which algorithm had won. No step compared one record with the other, and good order didn't make up for that.
 
-I'd do with every handoff what the repository has already done with the first one. The step that decides something writes it to a file, the next one reads it from there, and anything fitted on the data travels with the model. If one day you want to overrule a step, and tune a random forest even though something else won, you should be able to, but with the reason written next to it.
+Comparing turned up two other results that no step had flagged. The number of clusters the silhouette chose, 2, was the worst of the nineteen for the model, though by less than two tenths of a point. And with the random forest, January's Bayesian search did worse than the simpler one in the December comparison: 20.40% against 17.59%.
 
-It also makes the steps less independent: if Step 06 can't read the file from 05, it goes back to the random forest in `config.yaml`, and only a line in the console says so. And an old winner reads just like a new one: if you change the features and don't repeat the comparison, the sweep will follow a decision that has already expired. In exchange, when someone finds a random forest where another algorithm had won, they'll be able to read why.
+In February, `main.py` started reading the winner, and the next sweep reached 16.55%. That handoff is still fragile. If Step 06 can't read the file from 05, it goes back to the random forest in `config.yaml`, and only a line in the console says so. An old winner also reads just like a new one. The other handoff was still missing in that version: Steps 02 and 03 fit an imputer and a preprocessing pipeline and don't save them, so the API rebuilds the preprocessing on its own, with the 14 columns copied by hand.
 
-[Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/) starts from an API response and goes back to the model, the search, and the data. The other essays are in [the full list](/post/).
+The repository still can't say why January stayed with the random forest. Overruling a step is fine, as long as the reason is written next to it.
+
+[Part 2: the last link between a price and its data didn't match](/post/anatomia-pipeline-mlops-part-2-en/) starts from an API response and goes back to the model, the search, and the data. The other essays are in [the full list](/post/).

@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T18:00:00-06:00
 lastmod: 2027-01-01
-title: "Dos consultas opuestas, la misma respuesta: una prueba para embeddings y rerankers"
+title: "Dos consultas opuestas, la misma respuesta"
 description: "Con frases que solo se distinguen en qué pasó primero, cuatro modelos de embeddings contestan a menudo lo mismo a consultas opuestas. Un reranker mejora mucho, otro casi nada, y la prueba corre con el tuyo."
 categories: ["Engineering"]
 tags: ["embeddings", "rerankers", "RAG", "evaluation", "retrieval", "testing"]
@@ -10,7 +10,7 @@ draft: false
 primary_line: ai-engineering
 bridge_line: narrative-arcs
 images: ["/img/social/two-opposite-queries.png"]
-socialImageAlt: "Dos consultas opuestas, la misma respuesta: una prueba para embeddings y rerankers."
+socialImageAlt: "Dos consultas opuestas, la misma respuesta"
 gist:
   holds: "Entre dos frases con las mismas palabras, cuatro modelos de embeddings eligieron a menudo la misma para consultas opuestas. Un reranker, que lee juntas la consulta y la frase, ayudó mucho; el otro, casi nada."
   fails: "Una tasa que puedas aplicar a tus documentos. Hay que correr la prueba con tus frases."
@@ -156,10 +156,12 @@ python run_benchmark.py --models ./mi-modelo --items mis-pares.json --min-acc 0.
 
 Esa orden falla si tu modelo baja de 0,85 en tus pares. El 0,85 es un ejemplo: nadie fijó de antemano cuánto es suficiente, y el tuyo depende de lo que te cueste un error.
 
-## Esta prueba elige una pieza; «Cuatro pruebas» revisa el sistema
+## El promedio escondía dos fallos distintos {#esta-prueba-elige-una-pieza-cuatro-pruebas-revisa-el-sistema}
 
-[Cuatro pruebas antes de confiar en un retriever](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/) recorre el sistema completo: si llegaron los pasajes que la respuesta necesita, si las citas corresponden a algo que el modelo recibió, si la evidencia sostiene lo que se afirma. La tercera usa pares como estos, y aquí está desarrollada. Esta solo mira la pieza que ordena los pasajes, y sirve para elegirla o para decidir si hace falta un reranker. Un modelo puede pasarla entera y el sistema seguir fallando, porque el pasaje nunca llegó.
+En los 210 pares BGE-M3 saca 0,610, y esa cifra esconde dos maneras de fallar. Cuando cambia el orden, da la misma respuesta a las cuatro consultas en 36 de 70 pares. Cuando cambian los papeles, sigue al que se nombra primero en 37 de 70. El reranker construido sobre la misma base sube a 0,826, y acierta las cuatro consultas sobre la escotilla. El otro reranker se queda en 0,556, así que leer juntas la consulta y la frase no basta por sí solo.
 
-En las cuatro consultas sobre la escotilla, los cuatro modelos de *embeddings* ponen delante la misma frase, diga la consulta que se cerró antes de que bajara la presión o que se cerró después. El reranker de BGE acierta las cuatro. Para saber a cuál de los dos casos se parece el modelo que tienes en producción bastan cuatro consultas por par. Lo caro es escribirlas: piden tiempo de alguien que conozca los documentos, y al final puede tocarte cambiar de modelo o pagar un paso más en cada búsqueda.
+Un modelo puede pasar esta prueba entera y el sistema seguir fallando, porque el pasaje nunca llegó. [Cuatro pruebas para un RAG que cita lo que no ha leído](/es/post/2026-12-22-four-tests-before-trusting-a-retriever/) recorre lo demás: si llegaron los pasajes que la respuesta necesita, si las citas corresponden a algo que el modelo recibió, si la evidencia sostiene lo que se afirma. La tercera usa pares como estos, y aquí está desarrollada.
+
+Ninguna persona ha validado los pares todavía. La relación aún puede estar en el vector: el mejor clasificador sumó solo 0,024, pero tenía apenas 168 pares para entrenar. Y la pregunta salió de letras de canciones, donde las palabras, el largo y el tema cambian junto con la relación. Estas frases no dicen cuánto de eso se le escapa a un buscador en una canción.
 
 *Las tablas por clase de par, los intervalos, los clasificadores, las versiones de los modelos y lo que el historial de git no puede probar están en [los métodos del estudio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md#prueba-de-frases).*

@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-12-29T06:00:00-06:00
 lastmod: 2027-01-01
-title: "Predicting Well Doesn't Tell You What Happens If You Intervene"
+title: "Predicting Sales Doesn't Tell You Whether to Cut the Ads"
 draft: false
 description: "A regression that explains 89.7% of the variance in sales can't tell a manager whether to keep paying for newspaper ads."
 categories: ["Statistical Learning"]
@@ -13,7 +13,7 @@ series:
   - Machine Learning
 primary_line: ai-engineering
 images: ["/img/social/what-happens-if-you-intervene.png"]
-socialImageAlt: "Predicting well doesn't tell you what happens if you intervene."
+socialImageAlt: "Predicting Sales Doesn't Tell You Whether to Cut the Ads"
 readerGuide:
   summary: "With TV and radio in the model, newspaper ads go from about 55 more units per extra thousand dollars to about one fewer, and the model explains 89.7% of the variance in sales. It still can't say what would happen if that budget were cut. For that, the cut has to be assigned to markets at random, or someone who knows the business has to defend a list of controls."
   scope: "A teaching essay with one small, well-known dataset and an invented simulation: the code shows one run, and the text says what happens in a thousand. No experiment was done with the advertising data, so it doesn't say whether the newspaper ads work."
@@ -23,7 +23,7 @@ Across 200 markets, sales go up with spending on newspaper ads: about 55 more un
 
 Should a manager go on paying for those ads? The second model explains 89.7% of the variance in sales, and it still can't say. It describes what goes together, and the manager wants to know what would happen if the budget changed.
 
-Until December 29, 2026, this was a section of [Before You Ask for More Data, Find Out Which Error You Have](/post/2026-03-12-statistical-learning-foundations/), a post about how wrong a model is and what would fix it.
+Until December 29, 2026, this was a section of [Asking for More Data When the Petals Are What's Missing](/post/2026-03-12-statistical-learning-foundations/), a post about how wrong a model is and what would fix it.
 
 ## With TV and radio in the model, the newspaper coefficient drops to almost zero
 
@@ -182,13 +182,13 @@ Doubly Robust:    1.979  ← near-unbiased
 
 Comparing means gives 3.604, almost double the true effect, because units with high $X$ receive the treatment more often and also have a higher outcome. The doubly robust estimate is 1.979, and it gets there with one of its two models slightly wrong. Within each group, the average outcome does follow a straight line in $X$, as the regressions assume, but the true probability of treatment follows a cumulative normal curve and the code fits a logistic one. One run could be luck, so the same code was repeated with seeds 0 to 999. The doubly robust estimate averages 2.00, with a standard deviation of 0.12, and the naive comparison stays around 3.69. That's one invented case, and we know the confounder and measure it in all of them, which with real data is precisely what you can't take for granted.
 
-## Before you cut the ads everywhere, cut them in some markets at random
+## This dataset can't say whether the newspaper ads work {#before-you-cut-the-ads-everywhere-cut-them-in-some-markets-at-random}
 
-If all you need is to estimate what a market will sell when its budget is set the usual way, you can skip all of this. Predicting well is enough for that, and the polynomial does it better than the straight-line model.
+The 55 units from the opening were mostly radio's. With the other two channels in the model the coefficient is −0.001, and its interval, from −0.013 to 0.011, doesn't settle the sign. In the simulation the adjustment did find the effect: 2.00 on average over a thousand runs, where comparing means stayed around 3.69. It found it because we knew the confounder and had measured it. Advertising doesn't say how the budgets were set, so nobody can promise the same there.
 
-To find out what the ads do, the manager has a cleaner way out: pick at random the markets where the newspaper budget gets cut, and compare their sales with the rest. The draw gives you the independence that the observed data can't promise. If one market's newspapers aren't read in another, the difference between the two averages estimates the effect of the cut with no list of controls to defend, and the manager can set the lost sales, if there are any, against the money saved. It has a price. While the test runs, some markets keep paying for ads that may be doing nothing, and others lose ads that may have been working.
+If all you need is to estimate what a market will sell when its budget is set the usual way, predicting well is enough, and the polynomial does it better than the straight-line model. To find out what the ads do, the manager has a cleaner way out: pick at random the markets where the newspaper budget gets cut, and compare their sales with the rest. The draw gives you the independence that the observed data can't promise. If one market's newspapers aren't read in another, the difference between the two averages estimates the effect of the cut with no list of controls to defend, and the manager can set the lost sales, if there are any, against the money saved. While the test runs, some markets will keep paying for ads that may be doing nothing, and others will lose ads that may have been working.
 
-Where nobody will allow a draw, the work comes before the regression. Write down what moves both the budget and the sales, check which of those things you've measured and whether there are similar markets at both levels of spending, and ask someone who knows the business to defend the list. After that, Double Lasso or a doubly robust estimate is worth using, and neither one will warn you if something is missing.
+Where nobody will allow a draw, someone who knows the business has to defend the list of what moves both the budget and the sales, and there have to be similar markets at both levels of spending. Only then is Double Lasso or a doubly robust estimate worth using, and neither one will warn you if something is missing.
 
 ## References
 

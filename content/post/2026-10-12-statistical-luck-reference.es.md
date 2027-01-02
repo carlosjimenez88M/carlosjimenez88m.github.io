@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-05T09:00:00-05:00
 publishDate: 2026-10-05T09:00:00-05:00
 lastmod: 2027-01-01
-title: "¿Qué puede entender la estadística por suerte?"
+title: "Acertar quince de veinte puede ser una rareza o un día cualquiera"
 description: "Acertar quince de veinte tiene un 2 % de probabilidad si lo habitual es la mitad, y un 42 % si es siete de cada diez. La suerte depende de cuál elijas."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "uncertainty", "evaluation"]
@@ -12,7 +12,7 @@ slug: statistical-luck-reference
 draft: false
 math: true
 images: ["/img/luck/reference-distributions-es.png"]
-socialImageAlt: "Tres distribuciones de referencia asignan distintas probabilidades de cola superior a quince éxitos en veinte intentos"
+socialImageAlt: "Acertar quince de veinte puede ser una rareza o un día cualquiera"
 readerGuide:
   summary: "Quince aciertos en veinte intentos pueden ser una rareza o algo corriente, según con qué los compares. Este ensayo calcula cuánto mueve esa elección una probabilidad y, en un caso real, hasta el signo de una diferencia, y se pregunta qué habría que declarar antes de llamar suerte a un resultado."
   scope: "Cálculos exactos de probabilidad, lectura de fuentes primarias y un análisis reproducible de los conteos públicos de admisiones de Berkeley en 1973. Aquí no se mide la suerte de nadie. El argumento lo revisaron agentes de IA, no otra persona."
@@ -195,12 +195,12 @@ Si es para diagnosticar el modelo, la pregunta cambia un poco. [Gelman, Meng y S
 
 Una comprobación que falla da una pista de dónde seguir: quizá cambió la mezcla de tareas, los entornos varían o el pronóstico omitió una restricción conocida. Con mejor información se puede explicar más variación sin que las circunstancias cambien en nada. Eso mejora la predicción, y por sí solo no nos da más control.
 
-## Antes de decir «suerte»
+## El quince no se movió {#antes-de-decir-suerte}
 
-Volvamos al quince. Para saber si fue una rareza o algo corriente hay que decir contra qué se compara, por qué esa comparación merece guiar la decisión y entre cuántos lo encontramos. Después se mide contra una predicción hecha de antemano y se mira si aguanta perturbaciones creíbles.
+Sacar quince o más de veinte tiene una probabilidad del 2,07 % si la tasa habitual es la mitad, y del 41,64 % si es de siete en diez. Si se busca entre cien grupos con tasa de un medio, la probabilidad de que alguno llegue es del 87,65 %. No conocer la tasa también mueve la cifra: con la misma media, pasar de una probabilidad conocida a una incierta la lleva del 10,95 % al 19,09 %. Y en Berkeley la elección de la referencia cambió el signo de una diferencia, de −14,16 a +4,26 puntos, sin mover una sola solicitud.
 
-Con eso sabremos qué tan sorprendente fue, y nada todavía sobre sus causas. Para lo demás hay que repetir, y así ver qué variación persiste, y averiguar qué cambian las acciones que tenemos a mano, con una intervención siempre que se pueda.
+Por eso, antes de que alguien llame suerte a un resultado, yo pediría ver la referencia, escrita con anticipación, y en cuántos sitios buscó. Con eso sabremos qué tan sorprendente fue. De sus causas no dice nada; para eso hay que repetir, e intervenir donde se pueda.
 
-Todo esto cuesta más que admirar un número. Hay que comprometerse con una referencia antes de conocer la respuesta, y aceptar que a veces el resultado que íbamos a celebrar era corriente.
+Sorprenderse y tener el control siguen siendo preguntas distintas, y ninguna cifra de este ensayo contesta las dos. Tampoco hay acuerdo sobre qué es la suerte: Riggs la explica por el control, y Pritchard, por lo fácil que habría sido que la cosa no ocurriera. Esta serie trabaja con un significado y deja esa discusión donde estaba.
 
 El [paquete del estudio](/examples/luck-study.zip) contiene los cálculos, la tabla pública de admisiones y su procedencia, las notas sobre las fuentes y el registro de la revisión crítica, hecha por agentes de IA. El próximo ensayo pregunta cuánto de lo que vemos en un ganador es desempeño que se repite y cuánto le debe a la ocasión.

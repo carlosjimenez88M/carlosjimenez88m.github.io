@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-22T08:00:00-06:00
 lastmod: 2027-01-01
-title: "Cuatro pruebas antes de confiar en un retriever"
+title: "Cuatro pruebas para un RAG que cita lo que no ha leído"
 description: "En 8 de 16 respuestas, un modelo citó un pasaje que nunca recibió, y todos los ID existían. Cuatro pruebas para lo que un puntaje promedio esconde."
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false
 images: ["/img/social/four-tests-retriever.png"]
-socialImageAlt: "Cuatro pruebas antes de confiar en un retriever"
+socialImageAlt: "Cuatro pruebas para un RAG que cita lo que no ha leído"
 gist:
   holds: "Una cita puede apuntar a un pasaje real que el modelo nunca recibió. Pasó en 8 de 16 respuestas, y se detecta al comparar cada cita con lo que entró en el prompt."
   fails: "Las tasas de fallo como pronóstico para tu sistema: salen de estudios pequeños, con canciones elegidas a mano y frases sintéticas."
@@ -63,8 +63,8 @@ Toma una muestra de tus pasajes y escribe dos versiones de cada uno: una paráfr
 
 Un umbral de similitud tampoco reemplaza ese juicio. En el estudio sobre motivos, dos modelos coincidieron en qué regresos eran estables y cuáles estaban recontextualizados, es decir, que lo que rodeaba al motivo le había cambiado el sentido. Los rangos de coseno de los dos grupos se solapaban, y ningún umbral los separó. Anota entonces dos cosas en cada respuesta: si la evidencia necesaria estaba presente y si sostiene cada afirmación.
 
-## Empieza por la segunda, que es la más barata
+## Solo una de las cuatro se le puede dejar al código {#empieza-por-la-segunda-que-es-la-más-barata}
 
-Comparar las citas solo pide guardar lo que entró en cada prompt, y el resto lo hace el código. Las otras tres necesitan a alguien que conozca los documentos: tiene que decidir qué pasajes son indispensables, escribir los pares y juzgar si una afirmación se sostiene. Las tasas de fallo de estos estudios no te dicen con qué frecuencia pasa esto en tu sistema. Sí te dicen dónde mirar.
+Comparar las citas solo pide guardar lo que entró en cada prompt, y el resto lo hace el código, así que yo empezaría por ahí. Las otras tres necesitan a alguien que conozca los documentos: tiene que decidir qué pasajes son indispensables, escribir los pares y juzgar si una afirmación se sostiene. Para correrlas en tu sistema, <a href="/examples/lista-retriever.md" download>descarga la lista de comprobación</a>: trae las cuatro en el orden en que yo las haría, con la comparación de citas en código y espacio para tus resultados. Si prefieres hacerlas con alguien, eso es lo que hago en un [diagnóstico de fiabilidad de IA](/es/work-with-me/).
 
-Para correrlas en tu sistema, <a href="/examples/lista-retriever.md" download>descarga la lista de comprobación</a>: las cuatro pruebas en el orden en que yo las haría, con la comparación de citas en código y espacio para tus resultados. Si prefieres hacerlas con alguien, eso es lo que hago en un [diagnóstico de fiabilidad de IA](/es/work-with-me/).
+Ninguna de las cuatro reemplaza a las otras. En las ocho respuestas del principio, todos los ID eran reales y el modelo nunca había recibido el texto. En *Feel Good Hit of the Summer* sí llegaron las líneas correctas, las citas eran válidas y la afirmación seguía sin estar ahí. Con qué frecuencia pasa una cosa o la otra en tu sistema no lo pueden decir estos estudios. Sí te dicen dónde mirar.

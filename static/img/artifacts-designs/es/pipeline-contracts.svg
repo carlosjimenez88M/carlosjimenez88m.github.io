@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 350" role="img" lang="es" aria-labelledby="title description">
+<title id="title">Cada paso deja algo; el siguiente trabaja con eso</title>
+<desc id="description">Un pipeline de entrenamiento. La flecha verde es lo que un paso se compromete a entregar; la gris, lo que el siguiente da por entregado.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="350" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">Cada paso deja algo; el siguiente trabaja con eso</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Un pipeline de entrenamiento. La flecha verde es lo que un paso se compromete a entregar; la gris, lo que el siguiente da por entregado.</text>
+<text x="30.0" y="125.5" font-size="14" fill="#008f83" font-weight="700">Pasos</text>
+<text x="30.0" y="255.5" font-size="14" fill="#8a6a1f" font-weight="700">Artefactos</text>
+<rect x="126.0" y="91.5" width="132.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="192.0" y="125.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Descargar</text>
+<line x1="176.2" y1="151.5" x2="176.2" y2="218.5" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="126.0" y="221.5" width="132.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="192.0" y="255.5" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Datos crudos</text>
+<path d="M231.6 220.5V185.5H303.8V152.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="280.0" y="91.5" width="132.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="346.0" y="125.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Limpiar</text>
+<line x1="330.2" y1="151.5" x2="330.2" y2="218.5" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="280.0" y="221.5" width="132.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="346.0" y="255.5" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Datos limpios</text>
+<path d="M385.6 220.5V185.5H457.8V152.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="434.0" y="91.5" width="132.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="500.0" y="116.8" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Comprobar</text>
+<text x="500.0" y="134.3" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">y dividir</text>
+<line x1="484.2" y1="151.5" x2="484.2" y2="218.5" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="434.0" y="221.5" width="132.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="500.0" y="255.5" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Train y test</text>
+<path d="M539.6 220.5V185.5H611.8V152.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="588.0" y="91.5" width="132.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="654.0" y="125.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Entrenar</text>
+<line x1="638.2" y1="151.5" x2="638.2" y2="218.5" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="588.0" y="221.5" width="132.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="654.0" y="255.5" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Modelo</text>
+<path d="M693.6 220.5V185.5H765.8V152.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="742.0" y="91.5" width="132.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="808.0" y="125.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Evaluar</text>
+<line x1="792.2" y1="151.5" x2="792.2" y2="218.5" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="742.0" y="221.5" width="132.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="808.0" y="255.5" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Métricas</text>
+<path d="M847.6 220.5V185.5H919.8V152.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="896.0" y="91.5" width="132.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="962.0" y="125.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Registrar</text>
+<line x1="946.2" y1="151.5" x2="946.2" y2="218.5" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="896.0" y="221.5" width="132.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="962.0" y="246.8" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Versión en el</text>
+<text x="962.0" y="264.3" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">model registry</text>
+<path d="M500.0 280.5V305.5H731.0V120.5H739.0" fill="none" stroke="#c25e22" stroke-width="1.8" stroke-opacity="1" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="500.0" y="327.5" font-size="13" fill="#c25e22" font-weight="700">El test se salta el entrenamiento: espera aquí hasta la evaluación.</text>
+</g>
+</svg>

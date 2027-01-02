@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2027-01-01
-title: "What Should an Agent Remember? Album Narratives with LangGraph and MLflow"
+title: "An Agent Saw Only the End of Abbey Road and Answered Anyway"
 description: "With only an album's last three songs, an agent got 3.22 out of 4 for coverage from a model judge; with all of it, 3.28. No answer cited the first half."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false
 images: ["/img/social/album-memory.png"]
-socialImageAlt: "A fluent account of an album can lose the evidence connecting its beginning and ending"
+socialImageAlt: "An Agent Saw Only the End of Abbey Road and Answered Anyway"
 gist:
   holds: "With only the last three songs, the agent used 74.4% fewer input tokens per answer. The judge's coverage score barely moved, although no answer cited the album's first half."
   fails: "That the coverage score can tell you what an agent remembers. The judge's support score did fall, from 2.81 to 2.19 out of 4."
@@ -277,7 +277,7 @@ The next agent would leave the full archive outside the context and keep, next t
 
 That design has **not** been measured here; Part II tests one version of it, with relations and a context that can expand. To earn its place it would have to beat selective six on new questions, ideally written and judged by independent readers, with the budget fixed in advance. The questions that exposed these failures can't be the only proof that they've been fixed.
 
-The contract takes human work. Someone has to say what evidence each question needs before seeing the answers. That was possible here because the questions were built around a designated pair, and in a real application you'd seldom be handed one. It takes tokens as well: the judge consumed 482,350 of input, more than all 144 answers together. That's fine for a small comparison, but a deployed system shouldn't rerun the whole evaluation for every user's question. Keep a small set of regression cases, and look into production failures selectively.
+The judge consumed 482,350 tokens of input, more than all 144 answers together, and its coverage score came out almost the same with the whole album (3.28) as with the last three songs (3.22). Counting which half each citation came from used no tokens at all, and it did separate them: more than three quarters of the answers with the full archive cited both halves, and none of the ones with the recent three. The third clause stays open. Nobody has checked how many of the 144 answers credit one song with what another one says. And here every question came with its designated pair of songs, which a real application would seldom hand you: someone who knows the material would have to say, before seeing the answers, what evidence each one needs.
 
 ## Reproduce and inspect
 

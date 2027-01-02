@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2027-01-01
-title: "¿Qué debería recordar un agente? Narrativas de álbumes con LangGraph y MLflow"
+title: "Un agente solo vio el final de Abbey Road, y aun así contestó"
 description: "Con solo las tres últimas canciones de un álbum, un modelo juez le dio a un agente 3,22 de 4 en cobertura; con todas, 3,28. Ninguna respuesta citó la primera mitad."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false
 images: ["/img/social/album-memory.png"]
-socialImageAlt: "Un relato fluido sobre un álbum puede perder la evidencia que conecta su comienzo con su final"
+socialImageAlt: "Un agente solo vio el final de Abbey Road, y aun así contestó"
 gist:
   holds: "Con solo las tres últimas canciones, el agente gastó un 74,4 % menos de tokens de entrada por respuesta. La nota de cobertura del juez casi no se movió, aunque ninguna respuesta citó la primera mitad del álbum."
   fails: "Que la nota de cobertura diga qué recuerda un agente. La de respaldo, del mismo juez, sí bajó: de 2,81 a 2,19 sobre 4."
@@ -277,7 +277,7 @@ El próximo agente dejaría el archivo completo fuera del contexto y tendría, j
 
 Ese diseño **no** está medido aquí; la segunda parte prueba una versión, con relaciones y con un contexto que se amplía. Para adoptarlo tendría que ganarle a la selectiva de seis con preguntas nuevas, ojalá escritas y juzgadas por lectores independientes, y con el presupuesto fijado de antemano. Las preguntas que sirvieron para encontrar estos fallos no pueden ser la única prueba de que se arreglaron.
 
-El contrato cuesta trabajo humano. Alguien tiene que decir qué evidencia necesita cada pregunta antes de ver las respuestas, y aquí eso fue posible porque las preguntas se construyeron con su par designado; en una aplicación real rara vez viene hecho. También cuesta tokens: el juez consumió 482.350 de entrada, más que las 144 respuestas juntas. En una comparación pequeña es aceptable, pero un sistema en producción no debería repetir toda la evaluación por cada pregunta de un usuario. Mantén un conjunto pequeño de casos de regresión y revisa los fallos de producción de forma selectiva.
+El juez consumió 482.350 tokens de entrada, más que las 144 respuestas juntas, y su nota de cobertura salió casi igual con el álbum entero (3,28) que con las tres últimas canciones (3,22). Contar de qué mitad venía cada cita no gastó ningún token, y eso sí las separó: más de tres cuartas partes de las respuestas con el archivo completo citaron las dos mitades, y ninguna de las que solo tenían las tres recientes. La tercera cláusula queda abierta. Nadie ha revisado cuántas de las 144 respuestas le atribuyen a una canción lo que dice otra. Y aquí cada pregunta traía su par de canciones designado, que en una aplicación real rara vez viene hecho: alguien que conozca el material tendría que decir, antes de ver las respuestas, qué evidencia pide cada una.
 
 ## Para reproducirlo y revisarlo
 

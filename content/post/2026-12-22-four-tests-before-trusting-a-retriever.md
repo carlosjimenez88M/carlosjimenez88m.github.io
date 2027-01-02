@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-22T08:00:00-06:00
 lastmod: 2027-01-01
-title: "Four Tests Before You Trust a Retriever"
+title: "Four Tests for a RAG System That Cites What It Hasn't Read"
 description: "In 8 of 16 answers, a model cited a passage it had never been given, and every ID was real. Four checks that catch what an average score hides."
 categories: ["Engineering"]
 tags: ["RAG", "evaluation", "embeddings", "retrieval", "testing"]
 draft: false
 images: ["/img/social/four-tests-retriever.png"]
-socialImageAlt: "Four Tests Before You Trust a Retriever"
+socialImageAlt: "Four Tests for a RAG System That Cites What It Hasn't Read"
 gist:
   holds: "A citation can point to a real passage the model never received. It happened in 8 of 16 answers, and comparing each citation with what went into the prompt catches it."
   fails: "The failure rates as a forecast for your system: they come from small studies with hand-picked songs and synthetic sentences."
@@ -63,8 +63,8 @@ Would a larger vector be enough? These studies can't say: the sentences scored w
 
 A similarity threshold can't stand in for that judgment, either. In the motif study, two models agreed on which returns were stable and which were recontextualized, meaning that what surrounded the motif had changed its sense. The cosine ranges of the two groups overlapped, and no threshold separated them. So record two things for every answer: whether the evidence it needed was there, and whether that evidence supports each claim.
 
-## Start with the second one, which is the cheapest
+## Only one of the four can be left to code {#start-with-the-second-one-which-is-the-cheapest}
 
-Checking citations only takes a log of what went into each prompt, and code does the rest. The other three need someone who knows the documents, to decide which passages are indispensable, write the pairs, and judge whether a claim holds up. The failure rates in these studies can't tell you how often this happens in your system. They do tell you where to look.
+Checking citations only takes a log of what went into each prompt, and code does the rest, so that's where I'd start. The other three need someone who knows the documents, to decide which passages are indispensable, write the pairs, and judge whether a claim holds up. To run them on your own system, <a href="/examples/retriever-checklist.md" download>download the checklist</a>: it has the four in the order I'd do them, with the citation check in code and room for your results. If you'd rather go through them with someone, that's what I do in an [AI reliability diagnostic](/work-with-me/).
 
-To run them on your own system, <a href="/examples/retriever-checklist.md" download>download the checklist</a>: the four tests in the order I'd do them, with the citation check in code and room for your results. If you'd rather go through them with someone, that's what I do in an [AI reliability diagnostic](/work-with-me/).
+None of the four covers for the others. In the eight answers from the opening, every ID was real and the model had never been given the text. In "Feel Good Hit of the Summer" the right lines did arrive, the citations were valid, and the claim still wasn't in them. How often either one happens in your system is something these studies can't tell you. They do tell you where to look.

@@ -2,14 +2,14 @@
 author: Carlos Daniel Jiménez
 date: 2024-11-21
 lastmod: 2027-01-01
-title: "Artefactos y pipelines en MLOps con MLflow Projects"
+title: "Un artefacto es un contrato entre dos pasos"
 description: "Una introducción a los artefactos, el archivo MLproject y la forma en que se conectan los pasos de un pipeline de ML."
 categories: ["MLOps"]
 tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
 images: ["/img/social/mlflow-projects.png"]
-socialImageAlt: "Artefactos y pipelines en MLOps con MLflow Projects"
+socialImageAlt: "Un artefacto es un contrato entre dos pasos"
 readerGuide:
   summary: "Una introducción de 2024 que todavía sirve como primer ejercicio: un script, sus parámetros y el archivo que le dice a MLflow cómo ejecutarlo."
   scope: "Una introducción de noviembre de 2024, con las salidas corridas de nuevo en diciembre de 2026. Todavía sirve para escribir tu primer `MLproject` y ver qué le promete un paso al siguiente. Iris es un dataset de práctica, así que la accuracy no dice nada de un problema real. Para un pipeline completo, ve a la [serie](/es/post/anatomia-pipeline-mlops-parte-1/)."
@@ -23,11 +23,11 @@ En MLOps, el trabajo de llevar modelos a producción, buena parte de la atenció
 
 En Data Science, un pipeline suele dibujarse así:
 
-{{< figure class="wide" src="/img/legacy/artifacts-pipeline.png" alt="Pipeline de ML: desde obtener y limpiar los datos hasta las comprobaciones de datos, la división en train y test, el entrenamiento, la prueba y el model registry" caption="Las cajas redondeadas son pasos y las rectangulares, artefactos. Los nombres están en inglés." >}}
+{{< figure class="wide" link="/img/artifacts-designs/es/pipeline-contracts.svg" src="/img/artifacts-designs/es/pipeline-contracts.svg" alt="Seis pasos con el artefacto que deja cada uno: descargar deja datos crudos; limpiar, datos limpios; comprobar y dividir, train y test; entrenar, un modelo; evaluar, métricas; registrar, una versión en el model registry. El test va directo a la evaluación" caption="El test sale en el tercer paso y nadie lo toca hasta el quinto. Esa espera también es parte del contrato." >}}
 
-Las cajas redondeadas hacen algo; las rectangulares son lo que queda hecho. Eso que queda son los **artefactos**, en esencia contratos definidos por código. En un proceso ETL (extraer, transformar y cargar datos), por ejemplo, el artefacto podría ser una base de datos nueva: el paso que la produce se compromete a entregarla, y el que viene después trabaja a partir de ella. El segundo diagrama lo muestra de cerca, con los componentes en amarillo y los artefactos en verde:
+Las cajas redondeadas hacen algo; las rectangulares son lo que queda hecho. Eso que queda son los **artefactos**, en esencia contratos definidos por código. En un proceso ETL (extraer, transformar y cargar datos), por ejemplo, el artefacto podría ser una base de datos nueva: el paso que la produce se compromete a entregarla, y el que viene después trabaja a partir de ella. El segundo diagrama abre el paso de limpiar y muestra que por dentro también hay pasos y artefactos:
 
-![Componentes y los artefactos que producen: dataset crudo, dataset v1 y dataset limpio](/img/legacy/artifacts.png)
+{{< figure class="wide" link="/img/artifacts-designs/es/cleaning-contracts.svg" src="/img/artifacts-designs/es/cleaning-contracts.svg" alt="Tres pasos y sus artefactos: descargar deja el dataset crudo, quitar caracteres especiales deja el dataset v1 y quitar duplicados deja el dataset limpio" >}}
 
 Entre quitar los caracteres especiales y quitar los duplicados hay un dataset v1, con nombre propio. Si mañana cambia la forma de limpiar los caracteres, el segundo componente sigue esperando lo mismo. Con esos acuerdos el pipeline se mantiene modular, y se hace más fácil experimentar y reentrenar, porque puedes fijar de antemano qué reglas de entrenamiento valen cuando llega una versión nueva de los datos o cuando los datos cambiaron tanto que ya no se parecen a los que vio el modelo (*data drift*).
 
@@ -290,4 +290,8 @@ INFO: Artifact logged: housing_raw
 
 Ese `housing_raw` es el primer artefacto del proyecto. Una vez subido a W&B, otro paso puede pedirlo por su nombre.
 
-Si quieres empezar por algo tuyo, toma un paso que ya funcione, saca sus parámetros a `argparse` y escríbele el manifiesto. Cuesta dos archivos más por componente y el cuidado de mantenerlos de acuerdo con el código. Para ver varios pasos encadenados en un pipeline completo, continúa con [Anatomía de un Pipeline MLOps, Parte 1](/es/post/anatomia-pipeline-mlops-parte-1/).
+El comienzo preguntaba dónde quedan escritas las condiciones de esa corrida. Los tres números están en el `MLproject`, y la semilla viaja aunque nadie la escriba. Las librerías quedaron a medias, porque `conda.yaml` fija Python y deja abierto `scikit-learn`. La nota perfecta muestra hasta dónde llegan las promesas del manifiesto: el paso se ejecutó como decía el `MLproject`, y con 45 flores fáciles eso no dice nada del modelo.
+
+El contrato de las viviendas deja abierta otra cláusula. Su URL apunta a la rama `master` de un repositorio ajeno, así que dice de dónde salieron los datos, pero no en qué versión estaban. La copia que se puede volver a pedir es la que el paso registra como `housing_raw`.
+
+Aquí cada paso se ejecuta todavía a mano, con su propio comando. Lo que pasa cuando se encadenan siete, y uno no lee lo que decidió otro, está en [Anatomía de un Pipeline MLOps, Parte 1](/es/post/anatomia-pipeline-mlops-parte-1/).

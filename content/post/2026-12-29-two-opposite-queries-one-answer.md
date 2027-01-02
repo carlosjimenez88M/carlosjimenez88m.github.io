@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T18:00:00-06:00
 lastmod: 2027-01-01
-title: "Two Opposite Queries, One Answer: A Test for Embeddings and Rerankers"
+title: "Two Opposite Queries, One Answer"
 description: "When two sentences differ only in what happened first, four embedding models often give opposite queries the same answer. One reranker does much better, another barely does, and you can run the test on yours."
 categories: ["Engineering"]
 tags: ["embeddings", "rerankers", "RAG", "evaluation", "retrieval", "testing"]
@@ -10,7 +10,7 @@ draft: false
 primary_line: ai-engineering
 bridge_line: narrative-arcs
 images: ["/img/social/two-opposite-queries.png"]
-socialImageAlt: "Two opposite queries, one answer: a test for embeddings and rerankers."
+socialImageAlt: "Two Opposite Queries, One Answer"
 gist:
   holds: "Between two sentences with the same words, four embedding models often picked the same one for opposite queries. One reranker, a model that reads the query and the sentence together, helped a lot; the other, hardly at all."
   fails: "A rate you can apply to your documents. You have to run the test on your own sentences."
@@ -156,10 +156,12 @@ python run_benchmark.py --models ./my-model --items my-pairs.json --min-acc 0.85
 
 That command fails if your model drops below 0.85 on your pairs. The 0.85 is an example: nobody set a passing score in advance, and yours depends on what a mistake costs you.
 
-## This test picks one part; "Four Tests" checks the whole system
+## The average hid two different failures {#this-test-picks-one-part-four-tests-checks-the-whole-system}
 
-[Four Tests Before You Trust a Retriever](/post/2026-12-22-four-tests-before-trusting-a-retriever/) goes through the whole system: whether the passages an answer needs arrived, whether the citations point to something the model received, whether the evidence supports what's being claimed. Its third test uses pairs like these, and this essay is the long version of it. This one looks only at the part that ranks the passages, and it's for choosing that part, or for deciding whether you need a reranker. A model can pass all of it and the system can still fail, because the passage never arrived.
+Over all 210 pairs BGE-M3 scores 0.610, and that number hides two ways of failing. When the order changes, it gives all four queries the same answer in 36 of 70 pairs. When the roles change, it follows whoever is named first in 37 of 70. The reranker built on the same base goes up to 0.826, and it gets all four queries about the hatch right. The other reranker stays at 0.556, so reading the query and the sentence together isn't enough by itself.
 
-On the four queries about the hatch, all four embedding models put the same sentence first, whether the query says it was shut before the pressure fell or after. The BGE reranker gets all four right. Four queries per pair will show you which of the two your production model resembles. Writing them is the expensive part: it takes time from somebody who knows the documents, and in the end you may have to change models or pay for one more step in every search.
+A model can pass this whole test and the system can still fail, because the passage never arrived. [Four Tests for a RAG System That Cites What It Hasn't Read](/post/2026-12-22-four-tests-before-trusting-a-retriever/) goes through the rest: whether the passages an answer needs arrived, whether the citations point to something the model received, whether the evidence supports what's being claimed. Its third test uses pairs like these, and this essay is the long version of it.
+
+No person has validated the pairs yet. The relation may still be in the vector: the best classifier added only 0.024, but it had just 168 pairs to train on. And the question came from song lyrics, where the words, the length, and the topic change along with the relation. These sentences don't say how much of that a search engine misses in a song.
 
 *The tables by type of pair, the intervals, the classifiers, the model versions, and what the git history can't prove are in [the study's methods](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/methods.md#sentence-test).*

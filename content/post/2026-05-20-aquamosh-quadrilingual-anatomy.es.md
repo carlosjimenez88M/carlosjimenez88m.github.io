@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-05-20
 lastmod: 2027-01-01
-title: "Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings"
+title: "Plastilina Mosh cambia de idioma a mitad de verso"
 description: "En Aquamosh, de Plastilina Mosh, cuatro de cinco modelos de embeddings ven más rupturas donde cambia el idioma, aun sin contar las líneas idénticas."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "OpenAI", "google-clap"]
 series: ["NLP", "LLMs", "Embeddings", "Musicología computacional"]
 images: ["/img/social/aquamosh.png"]
-socialImageAlt: "Cuando las letras cambian de idioma. Un estudio exploratorio de Aquamosh con embeddings."
+socialImageAlt: "Plastilina Mosh cambia de idioma a mitad de verso"
 editorialNote:
   date: "1 de enero de 2027"
   text: "Esta revisión separa los 44 pares en que las dos líneas son idénticas. Sin ellos la brecha se reduce en los cinco modelos y desaparece en E5, así que «los cinco modelos rompen más» deja de ser el resultado. La revisión del 27 de septiembre de 2026 había retirado las afirmaciones de imposibilidad arquitectónica y de validación equivalente a la humana. En ninguna de las dos se volvió a llamar a un modelo ni se recogieron valoraciones humanas."
@@ -119,9 +119,9 @@ Empezaría con un conjunto de pares multilingües revisado por personas, que dis
 
 Los mismos pares servirían para examinar al juez: lectores bilingües que trabajen por separado, una rúbrica hecha para esta tarea y una forma acordada de resolver los desacuerdos. Los umbrales se fijarían antes de ver los resultados de prueba, y la regla actual se compararía con otras en la misma tarea y con la misma cuenta de costos. Para decir algo más general harían falta más canciones, más artistas y más géneros.
 
-Sale más caro que llamar a un sexto modelo, porque pide gente que lea bien en más de un idioma y acepte que algunos pares se queden en «dudoso».
+*Aquamosh* daría pocos pares limpios para eso. Solo 20 de sus 199 cambios pasan de un idioma claro a otro, y 157 tienen una línea mezclada al menos de un lado. Plastilina Mosh cambia muchas veces de idioma dentro de la línea, y una medida que compara líneas enteras no lo ve pasar.
 
-Si trabajas en una aplicación multilingüe, la pregunta es la misma con otros textos: ¿tu sistema de recuperación conserva las relaciones que tus usuarios necesitan cuando cambia el idioma? Los fallos tendrás que medirlos con tus casos. Este álbum solo da desacuerdos, y nadie ha resuelto quién tenía razón en cada uno.
+Lo que el álbum sí deja son 38 cambios de idioma en los que el embedding de OpenAI da el hilo por roto y el juez dice que sigue. Son pocos y se pueden leer uno por uno, si lees bien en más de un idioma y aceptas que algunos se queden en «dudoso». Nadie los ha leído todavía, así que no puedo decirte quién tenía razón.
 
 ## De dónde salen las cifras
 

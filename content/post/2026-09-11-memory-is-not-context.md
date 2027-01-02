@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2027-01-01
-title: "Memory Is Not Context: The Same Score for 3.8 Times the Tokens"
+title: "Thirteen Model Calls for One Question About Papa Roach"
 description: "Adaptive memory and a plain embedding search tied at 18 of 20 answers accepted by a model. The memory used 3.8 times the tokens, and both had errors it missed."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
 draft: false
 images: ["/img/social/memory-is-not-context.png"]
-socialImageAlt: "A smaller final context can conceal a more expensive sequence of model calls"
+socialImageAlt: "Thirteen Model Calls for One Question About Papa Roach"
 gist:
   holds: "Adaptive memory and a plain embedding search tied at 18 of 20 accepted answers. On average, the memory used 3.8 times the tokens per question."
   fails: "That 90% of either one's answers are correct. The model that graded them let errors through from both."
@@ -144,11 +144,11 @@ The rival, though, was full context. There was no conversation with embeddings, 
 
 The starting point is modest: cards chosen by embeddings, with a cap of 1,600 tokens. A more elaborate memory should beat it on the same questions by retrieving and attributing the evidence more reliably, and the count should cover the whole trajectory. This controller needs two things before it can try: a limit on cumulative tokens, and a verifier that decides when to stop without also being the one that hands out the grade.
 
-The relation graph is still valuable to a researcher, because it puts a proposed return, a piece of counterevidence, or a disagreement between two readings where you can inspect it. Whether it helps an agent is a separate question. For the musical work, the most consequential failure was turning a comparison into a story, as in *Abbey Road*, where two songs became a passage from burden to hope that the album's order doesn't support. A better memory would leave room for the possibility that the arc isn't there.
-
-Measuring this way costs more than reading a score. You have to run the baseline next to every new idea, keep the receipts for every call, and find readers. The [blind-review packet](/examples/album-memory-v2/human-review.html) already has the 72 responses, 24 per policy, shuffled and stripped of labels and scores, and no person has rated them yet. Whoever does will have to review the questions as well, because generating more answers doesn't fix a wrong reference.
+How much the tie at 18 of 20 is worth is still unknown. It comes from a judge that let errors through on both sides, while the spending, 3.8 times the tokens, comes straight from the provider's receipts. The [blind-review packet](/examples/album-memory-v2/human-review.html) already has the 72 responses, 24 per policy, shuffled and stripped of labels and scores, and no person has rated them yet. Whoever does will have to review the questions as well, because generating more answers doesn't fix a wrong reference.
 
 I would stop this experiment here. Adding another policy would call for a new comparison, and it would be too easy to bend the question around whichever result came next. The next question is what an agent should retrieve, depending on the task, under a strict token budget. There is a plan for that Part III; as of January 1, 2027, none of it has been run.
+
+The relation graph is still valuable to a researcher, because it puts a proposed return, a piece of counterevidence, or a disagreement between two readings where you can inspect it. Whether it helps an agent is a separate question. For the musical work, the most consequential failure was turning a comparison into a story, as in *Abbey Road*, where two songs became a passage from burden to hope that the album's order doesn't support. A better memory would leave room for the possibility that the arc isn't there.
 
 ## Data, code, and revision record
 

@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-06-16
 lastmod: 2027-01-01
-title: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
+title: "¿Se notan las cuatro eras de los Beatles en sus letras? Apenas"
 description: "Comparé las letras de 58 canciones de los Beatles con tres modelos de embeddings. Guardan una huella débil de su álbum, que no alcanza para devolver cada canción a su disco."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "BERTopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
@@ -12,14 +12,14 @@ series:
   - Embeddings
   - Musicología computacional
 images: ["/img/social/beatles-detectable.png"]
-socialImageAlt: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
+socialImageAlt: "¿Se notan las cuatro eras de los Beatles en sus letras? Apenas"
 editorialNote:
   date: "1 de enero de 2027"
   text: "La prueba de los álbumes se repitió sobre los vectores guardados, con 20.000 repartos al azar y en los tres modelos. Con Gemini, dos de las tres medidas no se distinguen del azar, y este ensayo no lo decía. Los versos repetidos explican por qué Abbey Road salía primero en parecido entre líneas seguidas. Las figuras se rehicieron en cada idioma."
 gist:
   holds: "Las letras guardan una huella de su álbum, más fuerte que el azar: clara en dos de los tres modelos, marginal en el tercero."
   fails: "Que las canciones se agrupen por disco: en los tres modelos, entre el 68 % y el 73 % de los enlaces entre canciones parecidas cruza de uno a otro. El azar daría cerca del 76 %."
-  who: "Las letras escritas las compararon programas y modelos de embeddings, y la revisión de enero de 2027 la corrió un agente de IA. Lo que oigo en las canciones es lectura mía. No se midió la música."
+  who: "Las letras escritas las compararon programas y modelos de embeddings, y la revisión de enero de 2027 la corrió un agente de IA. Las lecturas de canciones concretas las redactó también una IA y las revisé yo. No se midió la música."
   listen:
     - { label: "In My Life", url: "https://music.apple.com/us/album/in-my-life-2026-mix/6790866923?i=6790867218" }
     - { label: "Eleanor Rigby", url: "https://music.apple.com/us/album/eleanor-rigby-2022-mix/1642995371?i=1642995456" }
@@ -151,11 +151,11 @@ La [versión interactiva](/tidytuesday/2026-06-16-beatles-evolution/beatles_song
 | With a Little Help from My Friends | Sgt. Pepper's | 0,054 | 0,64 |
 | You Never Give Me Your Money | Abbey Road | 0,048 | 0,73 |
 
-Es una coincidencia tentadora, porque las dos se dejan oír como bisagras. En *Got to Get You into My Life* veo el puente hacia afuera. McCartney disfraza de canción de amor una oda a la marihuana y la envuelve en metales a lo Stax y Motown. Conserva las palabras del romance pop, y por ahí se conecta con lo anterior, mientras abre la puerta a otros géneros y a un subtexto contracultural.
+Es una coincidencia tentadora, porque las dos se dejan oír como bisagras. *Got to Get You into My Life* es el puente hacia afuera. McCartney disfraza de canción de amor una oda a la marihuana y la envuelve en metales a lo Stax y Motown. Conserva las palabras del romance pop, y por ahí se conecta con lo anterior, mientras abre la puerta a otros géneros y a un subtexto contracultural.
 
-*A Day in the Life* es el puente hacia adentro, y está construida como un puente. Las estrofas de Lennon, que parten de noticias del periódico, chocan con el fragmento doméstico de McCartney, y de una parte a la otra se pasa por un crescendo orquestal de 24 compases. La oigo como la última gran colaboración entre los dos, y también como un manifiesto del collage que después, en el *White Album* y en el medley de *Abbey Road*, deja los pedazos uno al lado del otro.
+*A Day in the Life* es el puente hacia adentro, y está construida como un puente. Las estrofas de Lennon, que parten de noticias del periódico, chocan con el fragmento doméstico de McCartney, y de una parte a la otra se pasa por un crescendo orquestal de 24 compases. Se puede oír como la última gran colaboración entre los dos, y también como un manifiesto del collage que después, en el *White Album* y en el medley de *Abbey Road*, deja los pedazos uno al lado del otro.
 
-Esa lectura se apoya en la historia de las canciones. El grafo no la descubrió, y los otros modelos no la repiten. Con OpenAI las dos canciones encabezan la lista para cualquier número de vecinos entre 3 y 8, aunque los puestos de abajo se mueven. Con Gemini ninguna de las dos queda entre las cinco primeras, y las tres que mandan son *For No One*, *Here, There and Everywhere* y *You Never Give Me Your Money*. Con el modelo abierto gana *You Never Give Me Your Money*, *Got to Get You into My Life* queda cuarta y *A Day in the Life* vuelve a faltar. Esas listas usan cinco vecinos por canción, y con cinco ninguna llega a las cinco primeras en los tres modelos. La que más se acerca es *You Never Give Me Your Money*, sexta con OpenAI. Con tres vecinos o con ocho sí entra en las tres listas. *For No One* y *Here, There and Everywhere* son baladas, así que tampoco sobrevive la idea más general de que los puentes sean las canciones más eclécticas.
+Esa lectura, que redactó una IA y revisé yo, se apoya en la historia de las canciones. El grafo no la descubrió, y los otros modelos no la repiten. Con OpenAI las dos canciones encabezan la lista para cualquier número de vecinos entre 3 y 8, aunque los puestos de abajo se mueven. Con Gemini ninguna de las dos queda entre las cinco primeras, y las tres que mandan son *For No One*, *Here, There and Everywhere* y *You Never Give Me Your Money*. Con el modelo abierto gana *You Never Give Me Your Money*, *Got to Get You into My Life* queda cuarta y *A Day in the Life* vuelve a faltar. Esas listas usan cinco vecinos por canción, y con cinco ninguna llega a las cinco primeras en los tres modelos. La que más se acerca es *You Never Give Me Your Money*, sexta con OpenAI. Con tres vecinos o con ocho sí entra en las tres listas. *For No One* y *Here, There and Everywhere* son baladas, así que tampoco sobrevive la idea más general de que los puentes sean las canciones más eclécticas.
 
 ## *Sgt. Pepper's* se mantiene junto y *Abbey Road* se dispersa
 
@@ -233,14 +233,14 @@ En otras canciones lo nuevo está en el procedimiento. *Being for the Benefit of
 
 El modelo reduce cada canción a un solo punto, y ahí pueden perderse sus cortes internos. Los centroides promedian después esos puntos. Parte de la continuidad que veo entre los discos puede venir de ahí, y el caso para ponerla a prueba sería *Happiness Is a Warm Gun*, tres fragmentos soldados con cambios de compás, que quedó fuera porque pertenece al *White Album*.
 
-## Antes de hablar de una era, pregunta si se separa de las demás
+## La huella está, y no alcanza para agrupar las canciones por disco {#antes-de-hablar-de-una-era-pregunta-si-se-separa-de-las-demás}
 
-«Las canciones de un disco están más cerca de lo que daría el azar» y «las canciones se agrupan por disco» parecen la misma afirmación. Con estas 58 canciones, la primera se cumple con claridad en dos de los tres modelos, y la segunda en ninguno. Antes de decir que un disco o una época es un mundo aparte, yo haría las dos preguntas por separado y publicaría el tamaño del efecto junto al valor p. Si la tendencia aparece en cuatro cifras por álbum, hay que buscarla también en las canciones. Y si la historia descansa en una canción concreta, conviene ver si otro modelo la elige.
+«Las canciones de un disco están más cerca de lo que daría el azar» y «las canciones se agrupan por disco» parecen la misma afirmación. Con estas 58 canciones, la primera se cumple con claridad en dos de los tres modelos, y la segunda en ninguno. Lo que sí repiten los tres tiene que ver con cada disco por separado. *Sgt. Pepper's*, el disco conceptual, tiene la mayor proporción de canciones con la vecina más cercana en casa, y *Abbey Road*, con su segunda cara de retazos, la similitud media más baja.
 
-Aquí ese último paso me costó la parte más bonita. Dos canciones bisagra, una de 1966 y otra de 1967, en el centro de la red, eran el cierre perfecto, y con Gemini ninguna de las dos aparece entre las cinco primeras. Sigo oyéndolas como bisagras. Ya no puedo decir que el grafo me dé la razón.
+La parte más bonita no sobrevivió. Dos canciones bisagra, una de 1966 y otra de 1967, en el centro de la red, eran el cierre perfecto, y bastó preguntarle a otro modelo para perderlo: con Gemini ninguna de las dos aparece entre las cinco primeras. Se pueden seguir oyendo como bisagras. Ya no puedo decir que el grafo lo confirme.
 
-Las letras no traen los arreglos, la producción ni la armonía. Para hacerle a la música las mismas dos preguntas habría que comparar el audio, y eso no lo he hecho.
+La primera versión de este ensayo terminaba diciendo que la evolución es real, solo que no está donde las portadas nos dicen que miremos. Estas letras no me dejan decir tanto. Las proporciones del vocabulario, lo único que subía disco a disco, no se distinguen del ruido cuando se cuenta canción por canción. Para hacerle a la música las mismas dos preguntas habría que comparar el audio, y eso no lo he hecho. Si la evolución está en los arreglos, en la producción o en la armonía, las letras no la traen.
 
 ---
 
-*Anteriores en la serie: [Beatles contra Pink Floyd: quita los versos repetidos y cambia el ganador](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
+*Anteriores en la serie: [La ventaja de Pink Floyd sobre los Beatles cabe en «Eclipse»](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Plastilina Mosh cambia de idioma a mitad de verso](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*

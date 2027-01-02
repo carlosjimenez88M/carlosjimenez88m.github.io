@@ -1,4 +1,4 @@
-# Companion to A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow
+# Companion to A Perfect Score in MLflow with One of Three Replies Wrong
 # MLflow 3.16.0; requires MLFLOW_TRACKING_URI, GENERATION_MODEL, OPENAI_API_KEY.
 # Live model calls incur provider charges. Synthetic evaluation cases only.
 

@@ -2,30 +2,30 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T07:00:00-06:00
 lastmod: 2027-01-01
-title: "With Bilingual Text, Ask the Embedding Before You Trust the Map"
+title: "My Map of Songs Had Two Islands: English and Spanish"
 description: "The map of 120 lyrics, half in English and half in Spanish, was showing their language. An axis built from example sentences showed what it hid: where each song puts the threat."
 categories: ["Engineering", "Music Analysis"]
 tags: ["embeddings", "multilingual", "semantic-axes", "UMAP", "BERTopic", "evaluation", "lyrics"]
 draft: false
 images: ["/research/fear-lyrics/story/en/fear-language-geometry.png"]
-socialImageAlt: "Three maps of the same lyrics: two islands, one per language, that mix once each language's mean is removed"
+socialImageAlt: "My Map of Songs Had Two Islands: English and Spanish"
 gist:
   holds: "The map sorted the songs by language. Example sentences did make it possible to ask whether the threat was inside or outside."
   fails: "That the model follows what happens inside each song: from block to block it barely follows the voice."
-  who: "The reading it's compared with came from a language model, Claude Opus 5.5, that recognizes nearly all the songs. No person has reviewed it."
+  who: "An AI drafted the example sentences, and I checked them. The reading they're compared with came from a language model, Claude Opus 5.5, that recognizes nearly all the songs, and no person has reviewed it."
 readerGuide:
   summary: "With both E5 models, all 120 songs had their five nearest neighbors in their own language. Removing each language's mean brings that down to chance in the larger one, and the map still doesn't show where a song puts the threat. An axis built from example sentences does: given one song with the threat inside and one with it outside, it agrees with a separate reading 89% of the time. Inside a single song, the vector barely follows the voice."
   scope: "Lyrics only, in English and Spanish, from 120 songs chosen by hand; the tests on where the threat is use the 56 that carry fear, and the one that goes block by block uses 116. The reading used as a reference comes from a language model that recognizes almost every song, with no human readers. With MiniLM the language weighed much less."
   resources:
     - label: "Code and public results"
       url: "/examples/fear-lyrics-study.zip"
-    - label: "The essay this comes from: From the Street to the Mind"
+    - label: "The essay this comes from: Fear Moves from the Street to the Mind"
       url: "/post/2026-10-11-fear-songs-embeddings/"
 ---
 
 Take 120 songs, half in English and half in Spanish, turn each one into a vector with a multilingual model, and look up the five closest to each one. With the two E5 models tested here, all of those neighbors, 100%, are in the same language as the song. An English song about a war doesn't have a single Spanish one among its five, whatever the Spanish ones are about.
 
-A vector here is a list of numbers that stands for a text, also called an embedding; the model is trained so that texts with similar meanings end up close together. These were meant for something else: finding out where each lyric puts the threat, out in the street or in the singer's own head. That's the question in [From the Street to the Mind](/post/2026-10-11-fear-songs-embeddings/), where a language model reads the lyrics and the embeddings help check what it found. Until December 29, 2026, this was a section of that essay. It has its own post because the same thing can happen with texts that have no fear in them: you get a map with two clean islands, and the islands are the two languages.
+A vector here is a list of numbers that stands for a text, also called an embedding; the model is trained so that texts with similar meanings end up close together. These were meant for something else: finding out where each lyric puts the threat, out in the street or in the singer's own head. That's the question in [Fear Moves from the Street to the Mind](/post/2026-10-11-fear-songs-embeddings/), where a language model reads the lyrics and the embeddings help check what it found. Until December 29, 2026, this was a section of that essay. It has its own post because the same thing can happen with texts that have no fear in them: you get a map with two clean islands, and the islands are the two languages.
 
 ## The two islands are the two languages
 
@@ -43,9 +43,9 @@ To know whether the map helps with the question, you need an answer to compare i
 
 Taking the language out doesn't make the fear appear. Free clustering of the songs becomes unstable: repeated on resampled songs, the groups match each other at about 0.4 on a scale where 1 is identical and 0 is chance (ARI). And they hardly resemble the readers' categories, about 0.3 where 1 would be the same classification (NMI). A passage's neighbors share a scene, a vocabulary, or a chorus, but not the place of the threat: a 10-nearest-neighbor classifier gets the zone right in 59% of the passages, and always answering "outside" gets 65%. UMAP and BERTopic are still good for exploring. Nobody asked them where the threat was.
 
-## With two poles written by hand, the axis tells outside from inside
+## With example sentences at each pole, the axis tells outside from inside {#with-two-poles-written-by-hand-the-axis-tells-outside-from-inside}
 
-Asking an embedding space a question means writing examples of both answers. For each dimension I wrote two poles of anchor sentences, half in English and half in Spanish, as parallel translations: 16 per pole for where the threat is and for how the voice responds, 12 for whether the fear belongs to an "I" or a "we." *I'm afraid of the stranger who keeps spying on my house* is at one pole and *I'm scared of my own thoughts; I can't trust myself* at the other. In the second dimension, it's *I'm scared, so I hide and wait for it to pass* against *I'm scared, but I stand up and face it*: the fear is the same, and only the answer changes. The axis is the difference between the poles, an idea that comes from [Kozlowski, Taddy, and Evans's geometry of culture](https://arxiv.org/abs/1803.09288) and from [SemAxis](https://arxiv.org/abs/1806.05521), and every lyric gets projected onto it. The table says how often the axis correctly orders a pair of songs that the readers had separated; 0.5 is chance. The second column tests whether the axis of "I" against "we" separates the songs whose threat is collective from the rest. In the third, confronting includes deciding to act, and fleeing includes freezing, pleading, and giving up.
+Asking an embedding space a question means writing examples of both answers. For each dimension there are two poles of anchor sentences, which an AI drafted and I checked, half in English and half in Spanish, as parallel translations: 16 per pole for where the threat is and for how the voice responds, 12 for whether the fear belongs to an "I" or a "we." *I'm afraid of the stranger who keeps spying on my house* is at one pole and *I'm scared of my own thoughts; I can't trust myself* at the other. In the second dimension, it's *I'm scared, so I hide and wait for it to pass* against *I'm scared, but I stand up and face it*: the fear is the same, and only the answer changes. The axis is the difference between the poles, an idea that comes from [Kozlowski, Taddy, and Evans's geometry of culture](https://arxiv.org/abs/1803.09288) and from [SemAxis](https://arxiv.org/abs/1806.05521), and every lyric gets projected onto it. The table says how often the axis correctly orders a pair of songs that the readers had separated; 0.5 is chance. The second column tests whether the axis of "I" against "we" separates the songs whose threat is collective from the rest. In the third, confronting includes deciding to act, and fleeing includes freezing, pleading, and giving up.
 
 | AUC against the readings [90% interval] | Outside → inside | Collective threat | Flee → confront |
 | --- | ---: | ---: | ---: |
@@ -57,7 +57,7 @@ Asking an embedding space a question means writing examples of both answers. For
 
 The outside-to-inside axis gets 100% of the anchor sentences held out while building it, and with the songs it reaches **0.89**. The intervals are wide because there are 56 songs, and only 10 of them have the threat inside. In paired comparisons, resampling the same songs for each model, the large model with the instruction beats MiniLM on all three axes and E5 small on two. Against the same model without the instruction it gains between 0.02 and 0.05, and the intervals for that difference include zero (+0.035 [−0.012, +0.085] on the outside-to-inside axis), so I can't claim the instruction helps.
 
-Three more things limit that 0.89. Two of those 10 songs, *Losing My Religion* and *Hurt*, have only one of their two readings counted as inside. Of the 56, 24 were picked for their fear. And I wrote the anchor sentences knowing which change I was looking for, though before projecting a single lyric.
+Three more things limit that 0.89. Two of those 10 songs, *Losing My Religion* and *Hurt*, have only one of their two readings counted as inside. Of the 56, 24 were picked for their fear. And when the anchor sentences were written I already knew which change I was looking for, though not a single lyric had been projected yet.
 
 In the fear essay, this axis is what checks the reader: over the years it moves inward, [the same way the readings do](/post/2026-10-11-fear-songs-embeddings/#what-embeddings-see-and-what-they-miss), by 0.23 standard deviations per decade (p = 0.01). On its own that looks unlikely to be chance; once you count that 18 slopes were tested, the evidence is weaker (q = 0.065).
 
@@ -73,11 +73,11 @@ What the model recognizes best is scenes. It can tell war (AUC 0.99, with only 4
 
 A song can open in fear and end in defiance. The readers noted that too, block by block, as the state of the voice from threat to control, and a vector that followed the song would move with it along the axis for fleeing or confronting. Overall, the correlation between the two is 0.32. Within a single song it falls, on average, to **0.15**, over the 116 songs that allow the comparison. The vector places a lyric and hardly notices when the voice changes state, which is what separates *Ansiedad* from *Anti-Hero*: both are afraid of their own head, and only in the first does the voice come to decide something. For that, someone still has to read.
 
-## Remove the language, ask, and go back to reading
+## The language showed up uninvited, and the threat had to be asked for {#remove-the-language-ask-and-go-back-to-reading}
 
-If you have texts in two languages, first count how many of each one's nearest neighbors share its language, and compare that with what you'd get by chance. If there are too many, remove each language's mean and count again, because while the language is there the neighbors mostly tell you what language the text is in. Then write the question, with anchor sentences at both poles, and check the axis against a reading done separately. And when what matters is a movement inside the text, go back and read it.
+Nobody asked these models about language, and with both E5 models it was the first thing the map showed. The question was where the threat is, and the map didn't answer it with the language in or with the language out. It took 32 example sentences, 16 for each answer, and anyone reading the 0.89 is entitled to argue with what they count as "outside" and "inside." If your own texts come in two languages, count how many nearest neighbors share one before you read anything into the islands.
 
-Writing the question is where it costs you. A free map doesn't make you decide anything; an axis makes you write down in advance what counts as "outside" and what counts as "inside," and anyone reading the result is entitled to argue with those sentences.
+Poverty slips past every model, and I haven't yet tried asking for it as an eviction or a layoff. About the threat, though, the large model does answer, and it recognizes what *Ansiedad* and *Anti-Hero* have in common: of the 56 songs with fear, it ranks them second and seventh for how far inside the threat is. On the axis from fleeing to confronting it has them backwards: it puts *Anti-Hero* closer to confronting, when the readers heard the voice decide something only in *Ansiedad*.
 
 <details>
 <summary><strong>Method, data, and reproduction</strong></summary>

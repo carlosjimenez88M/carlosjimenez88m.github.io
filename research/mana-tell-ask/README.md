@@ -2,7 +2,7 @@
 
 Código, hipótesis y resultados del artículo [«En las canciones de Maná, el pasado se retira»](https://carlosdanieljimenez.com/es/post/2026-12-29-mana-first-tell-then-ask/) ([en inglés](https://carlosdanieljimenez.com/post/2026-12-29-mana-first-tell-then-ask/)). Corpus: las 94 canciones de los ocho discos de estudio de 1990 a 2015, comparadas con pop, rock, fábulas, cartas, discursos y biografías en español. Fecha del estudio: 29 de diciembre de 2026. Ese mismo día se corrigió; antes se titulaba «Primero cuentan, después piden», y qué cambió está en las [notas de correcciones](https://carlosdanieljimenez.com/es/research-notes/).
 
-Lo corrieron agentes de IA, sin llamadas de pago. Las medidas nuevas usan modelos locales; la comparación entre letra y audio reutiliza los embeddings de OpenAI del [estudio anterior del disco](../mana-angeles). Ninguna persona ha revisado los verbos ni los temas.
+Lo corrieron agentes de IA, sin llamadas de pago. Las medidas nuevas usan modelos locales; la comparación entre letra y audio reutiliza los embeddings de OpenAI del [estudio anterior del disco](../mana-angeles). Carlos Daniel Jiménez revisó los verbos; de esa revisión no hay un porcentaje de acuerdo publicado. Ninguna persona ha revisado los temas ni la lectura de comienzos y finales.
 
 **Aquí no hay letras, ni cartas, ni artículos, ni audio.** Hay medidas, títulos y palabras sueltas. Las letras salen de LRCLIB y se quedan en `private/`, que Git ignora.
 
@@ -65,6 +65,8 @@ No estaba previsto y es exploratorio: el corte entre 2006 y 2011, cómo piden la
 La primera versión citaba una revisión de 243 verbos, ninguno de los discos de 1990 a 1995. La reemplaza `data/verb_audit.csv`: la canción, el número de verso, la clase que puso el programa y la que puso un modelo al releer sin verla. `program` queda vacío donde el programa no vio el verbo.
 
 Un candado documenta el orden del trabajo. No lo prueba ante terceros, porque la hora y la huella las puso el mismo agente que hizo el análisis. `embed.py` y `lexicon.py` no coinciden con su huella: al publicarlos se cambió en cada uno la línea con la ruta de una carpeta local, y `embed.py` busca ahora cada modelo al usarlo y dice cuál falta. Todo lo demás coincide.
+
+El 1 de enero de 2027 se añadió `data/open_close.csv`: qué hace la voz, sobre todo, en el primer quinto y en el último de cada letra, a quién le habla y el número del verso que lo justifica. Leyeron dos modelos, Claude Opus (A) y Claude Sonnet (B), cada extremo en una sesión distinta; el comienzo, sin título ni el resto de la letra. Las columnas `same_verb`, `past_line` y `later_line` marcan un mismo verbo que aparece primero en pasado y después como orden o futuro. Es exploratorio: se hizo con el resultado de los verbos ya conocido. Ese día salió del ensayo la comparación del sustantivo «olvido» entre 41 intérpretes, porque su lista y su código no están aquí.
 
 ## Columnas de `songs.csv`
 

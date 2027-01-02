@@ -5,13 +5,13 @@ lastmod: 2027-01-01
 editorialNote:
   date: "1 de enero de 2027"
   text: "Se agregaron otros dos estudios sobre el acelerador de la Raspberry Pi, y uno contradice el primer ejemplo del ensayo. El 22 de diciembre de 2026, las cifras de Midjourney se atribuyeron a la prensa, se quitaron los detalles sin fuente primaria y los precios de la H100 recibieron sus fuentes."
-title: "Cómo elegir hardware para inferencia de IA: CPU, GPU, TPU o edge"
+title: "CPU, GPU, TPU o edge: cuando la IA escribe, suele mandar la memoria"
 draft: false
 description: "En una Raspberry Pi 5, un acelerador de 40 TOPS escribió más despacio que la CPU en un estudio independiente y más rápido en otro. Cómo comparar chips si el límite es la memoria."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
 images: ["/img/social/inference-hardware.png"]
-socialImageAlt: "Cómo elegir hardware para inferencia de IA: CPU, GPU, TPU o edge"
+socialImageAlt: "CPU, GPU, TPU o edge: cuando la IA escribe, suele mandar la memoria"
 readerGuide:
   summary: "Un acelerador puede calcular mucho más que la CPU y aun así escribir más despacio, porque al generar texto el límite suele ponerlo la memoria. Este recorrido por CPU, GPU, TPU y dispositivos edge mira en qué se le van el tiempo y el dinero a cada uno."
   scope: "Publicado en abril de 2026 y revisado en enero de 2027, con datos de fabricantes, prensa y estudios. Antes de comprar, verifica los precios y las fichas técnicas, y mide tu propia carga de trabajo. Todas las mediciones son de otros."
@@ -126,7 +126,7 @@ Ninguna de estas arquitecturas gana siempre. Antes de comparar precios, contesta
 
 **¿Tiene que ocurrir en el dispositivo, sin nube y con la energía contada?** Un acelerador edge: una Pi 5 con Hailo-10H si el proyecto es de bajo costo y hay unos pocos vatios, un Jetson AGX Orin si CUDA es un requisito y puedes gastar hasta 60 W.
 
-Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus prompts y anota por separado cuánto tarda en leer, a qué ritmo escribe, cuánta energía gasta y cuántas horas pasa sin que nadie le pregunte nada. Da más trabajo que comparar TOPS. En la Raspberry Pi del primer estudio, comparar TOPS habría dado por ganador al que escribía más despacio.
+Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus prompts y anota por separado cuánto tarda en leer, a qué ritmo escribe, cuánta energía gasta y cuántas horas pasa sin que nadie le pregunte nada.
 
 ## Referencia rápida
 
@@ -138,3 +138,9 @@ Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus pr
 | Visión en el edge, robótica pesada, CUDA obligatorio | NVIDIA Jetson AGX Orin | 275 TOPS, ecosistema JetPack completo |
 | Edge industrial eficiente, 10–15 W | SiMa.ai MLSoC | Baja energía por inferencia en visión (MLPerf v3.0) |
 | SLM local, privacidad, prefill rápido, bajo costo | Raspberry Pi 5 + Hailo-10H | 320 ms de TTFT (reportado por Hailo), 8 GB de memoria dedicada, sin factura de nube |
+
+## La cifra de la CPU sigue sin explicación
+
+De la Raspberry Pi al centro de datos, los TOPS y los TFLOPS dijeron menos que la memoria. La H100 y la H200 empatan en unos 1.979 TFLOPS en FP8 denso, y lo que las separa es cuánto guardan y a qué velocidad lo leen. En la Pi, el primer estudio pone el techo de un modelo de 1.500 millones de parámetros en unos 22 tokens por segundo, y con más TOPS sería el mismo. Comparar TOPS habría dado por ganador al que escribía más despacio.
+
+Las cifras más altas del Hailo se parecen en los tres estudios: 7,8, 6,3 y 6,9 tokens por segundo. La CPU pasa de 12,7 en el primero a cerca de 0,3 en el segundo, y ese salto decide quién gana. El segundo estudio cuenta la espera en su promedio, pero la espera no alcanza para una diferencia de unas cuarenta veces, y el artículo no explica el resto. Todas estas mediciones son de otros, así que aquí no puedo resolverlo. Quien tenga una Pi 5 con el HAT puede ayudar si cronometra el mismo modelo en la CPU y en el Hailo y anota el montaje.

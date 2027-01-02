@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
 lastmod: 2027-01-01
-title: "El estribillo pierde terreno: 25 años de letras de Queens of the Stone Age"
+title: "Queens of the Stone Age al revés, y la medida no lo nota"
 description: "En 88 letras de Queens of the Stone Age, las líneas repetidas bajan del 35 % en los tres primeros discos al 21 % en los tres últimos. La medida que usé para saber si las canciones avanzan, en cambio, da lo mismo al revés."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Queens of the Stone Age", "lyrics", "narrative", "embeddings", "evaluation"]
 draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
-socialImageAlt: "El estribillo pierde terreno: 25 años de letras de Queens of the Stone Age."
+socialImageAlt: "Queens of the Stone Age al revés, y la medida no lo nota"
 gist:
   holds: "Las letras repiten menos líneas: del 35 % en los tres primeros discos al 21 % en los tres últimos. Se ve contando, sin IA."
   fails: "Que las canciones avancen hacia algo. La medida que usé da el mismo número con la letra al revés, y solo una canción pasa otra prueba, por muy poco."
@@ -117,10 +117,8 @@ Lee «Fortress» de la última estrofa a la primera. La voz empieza ofreciendo s
 
 Esa ceguera era de la medida, y yo se la cargué a los vectores. Con la banda, mi oído se apuró. Oí un solo cambio donde parece haber dos, separados por ocho años: desde 2005 las letras repiten menos, y los arcos en que coinciden los dos lectores no abundan hasta 2013. Todavía no sé qué trajo el segundo. Y las pruebas no confirman lo que oí en «Fortress». La deriva no podía contradecirme, y el eje que la ve avanzar se escribió después de leerla.
 
-La próxima vez que una medida te diga algo sobre un texto, pregúntate qué tendría que pasar para que dijera otra cosa. Dale el mismo texto con los pasajes en orden inverso. Si el número no se mueve, averigua si con algún texto podría moverse; con la deriva, con ninguno. Corta después el texto en fragmentos de otro tamaño y mira si el hallazgo sigue ahí. Y antes de fiarte de tu propia lectura, pide la de alguien que no sepa qué esperabas encontrar. Si vas a medir con un eje, que los polos los escriba alguien que no haya leído el texto.
+Una sola pregunta me habría ahorrado la primera versión: ¿hay alguna canción que, leída al revés, le saque a esta medida otro número? Con la deriva, ninguna. Lo que mejor aguanta en todo el estudio sigue siendo el conteo de líneas repetidas, y para eso no hace falta ningún modelo.
 
-<span id="qué-todavía-necesita-ojos-humanos"></span>A este estudio le falta justo eso: dos o tres personas que no sepan el disco, el año ni lo que dijeron los modelos. Leerían las catorce letras, «Fortress» y las ocho más largas de 2005–2007, y antes de preguntarles por un arco habría que preguntarles qué hace la voz en cada estrofa, si cuenta, pide, ofrece o promete.
-
-Darle la vuelta a un texto es una línea de código. Encontrar a esas personas lleva bastante más, y al final puede tocarte retirar algo que ya habías publicado. Este ensayo ha retirado cuatro conclusiones, y la dirección de esta página todavía lleva una de ellas: *from loop to arc*.
+<span id="qué-todavía-necesita-ojos-humanos"></span>Si hubo un segundo cambio, y si es el que yo oí, tendrán que decirlo otros lectores: dos o tres personas que no sepan el disco, el año ni lo que dijeron los modelos. Leerían las catorce letras, «Fortress» y las ocho más largas de 2005–2007, y antes de preguntarles por un arco habría que preguntarles qué hace la voz en cada estrofa, si cuenta, pide, ofrece o promete. Mientras tanto, este ensayo ha retirado cuatro conclusiones, y la dirección de esta página todavía lleva una de ellas: *from loop to arc*.
 
 *El registro completo (los cortes, los ejes, los lectores, los intervalos, los límites, las versiones y el costo) está en [los métodos del estudio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md#registro-del-estudio), y los cambios, en [Métodos y correcciones](/es/research-notes/).*

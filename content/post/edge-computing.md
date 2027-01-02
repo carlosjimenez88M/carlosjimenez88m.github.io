@@ -1,6 +1,6 @@
 ---
 author: Carlos Daniel Jiménez
-title: "Edge Computing and Edge ML: Raspberry Pi 5 or Jetson Nano?"
+title: "Raspberry Pi 5 or Jetson Nano: Similar Watts, Different Jobs"
 date: 2024-10-14
 lastmod: 2027-01-01
 description: "A 2024 comparison of two small boards. NVIDIA has retired the Jetson Nano kit; what still helps is how to choose between a fast CPU and a CUDA GPU."
@@ -9,7 +9,7 @@ tags: ["raspberry-pi", "jetson-nano", "edge-ai", "iot"]
 series:
   - edge computing
 images: ["/img/social/edge-computing.png"]
-socialImageAlt: "Edge Computing and Edge ML: Raspberry Pi 5 or Jetson Nano?"
+socialImageAlt: "Raspberry Pi 5 or Jetson Nano: Similar Watts, Different Jobs"
 editorialNote:
   date: "January 1, 2027"
   text: "NVIDIA lists the Jetson Nano Developer Kit as [end of life](https://developer.nvidia.com/embedded/lifecycle), and the module as available through January 2027. If you're buying a board today, look at the Jetson Orin family in its place. The reasoning about CPU, GPU, and memory hasn't changed."
@@ -28,7 +28,7 @@ Data scientists usually have three ways to put a product into production: the cl
 
 In a [lecture in February 1947](https://www.vordenker.de/downloads/turing-vorlesung.pdf), Alan Turing said: "What we want is a machine that can learn from experience." That learning is usually over by the time the board comes in. First an ETL process (extract, transform, load) has to produce the data the model is going to learn from. Then the model is trained. Inference comes last, when somebody uses the model to make a decision, and that's the part the edge takes out of the cloud.
 
-The cloud is the most popular choice because it saves you from buying GPUs or building a data center. It gets harder when you can't count on an internet connection, when power is scarce, or when the conditions in which you capture the information matter. **Edge computing** processes data near the device that captures it, which ties it to computer vision, language processing (NLP), audio classification, and connected devices (IoT). **Edge machine learning** is running a model there, with or without a GPU. With a GPU there are more operations per second to work with, and that's where the Jetson Nano comes in.
+The cloud is the most popular choice because it saves you from buying GPUs or building a data center. It gets harder when you can't count on an internet connection, when power is scarce, or when the conditions in which you capture the information matter. At the Yale School of Medicine, for example, I built a system that transcribed medical consultations on a local device, so the audio didn't leave the consulting room. **Edge computing** processes data near the device that captures it, which ties it to computer vision, language processing (NLP), audio classification, and connected devices (IoT). **Edge machine learning** is running a model there, with or without a GPU. With a GPU there are more operations per second to work with, and that's where the Jetson Nano comes in.
 
 ## The Raspberry Pi 5 runs the model on its CPU
 
@@ -48,10 +48,12 @@ Raspberry Pi measured [about 3 W idle and 10 W under heavy CPU load](https://www
 
 Cache, the small, fast memory a CPU keeps close at hand, comes out much the same. The Nano has 2 MB of level 2 (L2). The Pi 5 has 2 MB as well, split into 512 KB per core, plus a shared level 3 (L3). Both boards run Linux.
 
-## Start from your workload, then measure it
+## What the spec sheets left undecided {#start-from-your-workload-then-measure-it}
 
-If you're going to develop software, build something for IoT, or run a model the CPU can handle, start with the Raspberry Pi 5. If you have a small deep learning model that takes advantage of CUDA and fits in 4 GB, a Jetson Nano you already own will do. To buy one now, start with a Jetson Orin.
+Two boards with nearly the same power draw and the same 2 MB of L2 cache end up suited to different jobs, and one question separates them: where the model does its math. If the CPU can carry it, or if you're developing software or building something for IoT, that's the Raspberry Pi 5. If it's a small deep learning model that uses CUDA and fits in 4 GB, a Jetson Nano you already own will do.
 
-Then measure. How many frames per second you get depends on the model, its size, and the image resolution, and no spec sheet will list your combination. The test will cost you one board and the work of setting it up with your own model and your own images. Run it before you buy the rest.
+The comparison of the chips has aged better than my recommendations. In 2024 this post recommended the Nano for every kind of AI, language models included, and the Coral TPU to speed up the Pi. Four gigabytes are too few for those models, NVIDIA has retired the Nano's kit, and on the Pi the Coral needed a Python older than the one in the system.
+
+On speed I say less now than I did then. That first version also gave frames per second for both boards with YOLO, without saying which model size, what resolution, or where they'd been measured, so they're no longer here. No spec sheet lists your combination, and this post doesn't measure it either. If I were buying today I'd look at a Jetson Orin, and I'd get just one until my own model had run on it.
 
 Until next time!

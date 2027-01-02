@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-1"
-title: "Anatomía de un Pipeline MLOps - Parte 1: ganó un modelo y se registró otro"
+title: "Ganó gradient boosting y se registró un random forest"
 date: 2026-01-13
 lastmod: 2027-01-01
 draft: false
@@ -13,7 +13,7 @@ editorialNote:
   date: "1 de enero de 2027"
   text: "Un agente de IA (Claude) corrigió de qué corrida sale cada cifra: el 16,98 % se guardó en febrero, no en enero, y la ejecución del modelo registrado no aparece en la gráfica de W&B. El artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases. Desde entonces todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva."
 images: ["/img/social/mlops-part-1.png"]
-socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 1: ganó un modelo y se registró otro"
+socialImageAlt: "Ganó gradient boosting y se registró un random forest"
 gist:
   holds: "Con los mismos 4.128 distritos de test, el ganador de la comparación guardada se equivoca un 16,98 % en promedio, y el random forest registrado, un 20,40 %. El paso de ajuste de enero entrenó un random forest sin leer qué algoritmo había ganado."
   fails: "Que 3,4 puntos separen a los dos algoritmos. En la comparación de diciembre, con los mismos datos, el random forest obtuvo 17,59 %. De la comparación de enero quedó un archivo con el modelo, pero no su error."
@@ -23,7 +23,7 @@ readerGuide:
   scope: "Un solo proyecto, con el dataset público de viviendas de California y el repositorio como estaba en febrero de 2026 (commit 22f75b5). Las métricas de los sweeps son algo optimistas, porque sus hiperparámetros se eligieron mirando el test. La API y los tests se tratan en las partes 2 y 3, y el monitoreo en la 4."
 ---
 
-> **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: del precio a los datos →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: cinco veces el error →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)
+> **La serie:** [Parte 1 (actual)](/es/post/anatomia-pipeline-mlops-parte-1/) | [Parte 2: el último eslabón entre un precio y sus datos no coincidía →](/es/post/anatomia-pipeline-mlops-parte-2/) | [Parte 3: el mismo precio con 880 habitaciones que con 80 →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: el chequeo de drift compara el dataset consigo mismo →](/es/post/anatomia-pipeline-mlops-parte-4/)
 
 Este pipeline compara cinco algoritmos para predecir el valor mediano de las viviendas de un distrito. En la comparación guardada ganó gradient boosting, con un error porcentual absoluto medio (MAPE) de 16,98 %. El modelo que quedó en el registro, en enero, es un random forest, y el suyo es de 20,40 %.
 
@@ -45,7 +45,7 @@ En esta:
 - [Step 06: qué modelo ganó y cuál se registró](#step-06)
 - [Step 07: lo que contesta un registro de modelos](#step-07)
 
-En la [Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/):
+En la [Parte 2: el último eslabón entre un precio y sus datos no coincidía](/es/post/anatomia-pipeline-mlops-parte-2/):
 
 - [Lo que GitHub Actions no comprueba](/es/post/anatomia-pipeline-mlops-parte-2/#github-actions)
 - [Cómo ir de un precio a sus datos](/es/post/anatomia-pipeline-mlops-parte-2/#mlops-value-proposition)
@@ -53,14 +53,14 @@ En la [Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2
 - [Un servidor de MLflow y un solo `uv.lock`](/es/post/anatomia-pipeline-mlops-parte-2/#docker-mlflow)
 - [La API que sirve el modelo](/es/post/anatomia-pipeline-mlops-parte-2/#api-architecture)
 
-En la [Parte 3: el mismo modelo con cinco veces el error](/es/post/anatomia-pipeline-mlops-parte-3/):
+En la [Parte 3: el mismo precio con 880 habitaciones que con 80](/es/post/anatomia-pipeline-mlops-parte-3/):
 
 - [Cómo se eligen el modelo y sus parámetros](/es/post/anatomia-pipeline-mlops-parte-3/#model-strategies)
 - [Los tests: fixtures, mocks y cobertura](/es/post/anatomia-pipeline-mlops-parte-3/#testing)
 - [Patrones de producción](/es/post/anatomia-pipeline-mlops-parte-3/#production-patterns)
 - [Conclusiones de la serie](/es/post/anatomia-pipeline-mlops-parte-3/#conclusiones)
 
-En la [Parte 4: un chequeo de drift que nunca ve producción](/es/post/anatomia-pipeline-mlops-parte-4/):
+En la [Parte 4: el chequeo de drift compara el dataset consigo mismo](/es/post/anatomia-pipeline-mlops-parte-4/):
 
 - [Qué compara el chequeo de drift](/es/post/anatomia-pipeline-mlops-parte-4/#drift)
 - [El error, segmento por segmento](/es/post/anatomia-pipeline-mlops-parte-4/#segments)
@@ -995,12 +995,14 @@ MlflowClient().set_registered_model_alias(
 )
 ```
 
-## Que cada paso lea lo que decidió el anterior
+## El orden quedó escrito; el motivo, no {#que-cada-paso-lea-lo-que-decidió-el-anterior}
 
-A las tres de la mañana ya nadie tiene que acordarse del orden de las celdas, porque está en `main.py`. Lo que se perdió por el camino fue lo que un paso decidió o aprendió y otro necesitaba después. En enero, el sweep ajustó un random forest sin preguntar qué algoritmo había ganado. En febrero, `main.py` empezó a leer al ganador, y el siguiente sweep llegó a 16,55 %. El otro relevo seguía abierto en esa versión: los Steps 02 y 03 ajustan un imputador y un preprocesamiento y no los guardan, así que la API reconstruye el preprocesamiento por su cuenta, con las 14 columnas copiadas a mano.
+A las tres de la mañana ya nadie tiene que acordarse del orden de las celdas, porque está en `main.py`. Este pipeline tenía lo que pedí al principio, cada cosa en su lugar. La comparación dejó a su ganador en el bucket, y el registro conservó el modelo con sus parámetros y la búsqueda de la que salió. Aun así, en enero se registró un random forest sin que nadie preguntara qué algoritmo había ganado. Ningún paso comparaba un registro con el otro, y eso el orden no lo suple.
 
-Yo haría con todos los relevos lo que el repositorio ya hizo con el primero. El paso que decide algo lo escribe en un archivo, el siguiente lo lee de ahí, y todo lo que se ajustó con los datos viaja con el modelo. Si un día quieres llevarle la contraria a un paso, y ajustar un random forest aunque haya ganado otro, que se pueda, pero con el motivo escrito al lado.
+Comparar dejó ver otros dos resultados que ningún paso había señalado. El número de clusters que eligió el silhouette, 2, fue el peor de los diecinueve para el modelo, aunque por menos de dos décimas de punto. Y con el random forest, a la búsqueda bayesiana de enero le fue peor que a la de la comparación de diciembre, que era más simple: 20,40 % contra 17,59 %.
 
-Así los pasos quedan menos sueltos: si el Step 06 no puede leer el archivo del 05, vuelve al random forest de `config.yaml`, y solo lo avisa una línea en la consola. Y un ganador viejo se lee igual que uno nuevo: si cambias las features y no repites la comparación, el sweep va a obedecer a una decisión que ya caducó. A cambio, cuando alguien encuentre un random forest donde había ganado otro algoritmo, podrá leer por qué.
+En febrero, `main.py` empezó a leer al ganador, y el siguiente sweep llegó a 16,55 %. Ese relevo sigue siendo frágil. Si el Step 06 no puede leer el archivo del 05, vuelve al random forest de `config.yaml`, y solo lo avisa una línea en la consola. Un ganador viejo, además, se lee igual que uno nuevo. El otro relevo todavía faltaba en esa versión: los Steps 02 y 03 ajustan un imputador y un preprocesamiento y no los guardan, así que la API reconstruye el preprocesamiento por su cuenta, con las 14 columnas copiadas a mano.
 
-La [Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/) parte de una respuesta de la API y vuelve hasta el modelo, la búsqueda y los datos. Los demás ensayos están en [la lista completa](/es/post/).
+El repositorio sigue sin poder decir por qué enero se quedó con el random forest. Está bien llevarle la contraria a un paso, siempre que el motivo quede escrito al lado.
+
+La [Parte 2: el último eslabón entre un precio y sus datos no coincidía](/es/post/anatomia-pipeline-mlops-parte-2/) parte de una respuesta de la API y vuelve hasta el modelo, la búsqueda y los datos. Los demás ensayos están en [la lista completa](/es/post/).

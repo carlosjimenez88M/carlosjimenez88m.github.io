@@ -1,5 +1,5 @@
 ---
-title: "La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales"
+title: "Qué cabe en una Raspberry Pi 5 de 16 GB y cómo medir su velocidad"
 date: 2025-03-10
 lastmod: 2027-01-01
 draft: false
@@ -7,7 +7,7 @@ description: "Qué cabe en una Raspberry Pi 5 de 16 GB, cómo prepararla como se
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 images: ["/img/social/raspberry-pi-server.png"]
-socialImageAlt: "La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales"
+socialImageAlt: "Qué cabe en una Raspberry Pi 5 de 16 GB y cómo medir su velocidad"
 editorialNote:
   date: "1 de enero de 2027"
   text: "Este post es de marzo de 2025, cuando la placa de 16 GB costaba 120 dólares. Desde noviembre de 2026 cuesta [385 dólares](https://raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/), así que el precio ya no juega a su favor. El tamaño de los modelos y la forma de medirlos siguen valiendo."
@@ -127,9 +127,15 @@ Y haz la prueba:
 
 Verás cómo se carga el modelo, su respuesta (cortada en 50 tokens por `-n 50`) y, al final, dos velocidades en tokens por segundo (un token es un trozo de texto, a menudo más corto que una palabra): la de leer el prompt y la de escribir la respuesta. La segunda te dice si el modelo es usable en tu Pi. Aquí no hay una salida guardada para mostrarte, así que este post no da ninguna cifra.
 
-Cincuenta tokens son pocos. Si vas a atender solicitudes seguidas, sube ese número y mira si la velocidad se mantiene cuando la placa se calienta.
+Cincuenta tokens son pocos. Si vas a atender solicitudes seguidas, sube ese número y mira si la velocidad se mantiene cuando la placa se calienta, antes de planear un servicio encima.
 
-Haz esa prueba antes de planear un servicio encima. Te cuesta una descarga y una compilación, y ayuda a decidir qué hacer con la memoria. Si el de 7B ya te parece lento, el de 13B lo será más, aunque quepa. En ese caso, los 16 GB te sirven para otra cosa: tener un modelo pequeño corriendo junto a tus demás servicios.
+## Los 16 GB resuelven el espacio y dejan abierta la velocidad
+
+Quería explorar qué cambia con esa memoria, y sobre el papel cambia lo que cabe. Llama 2 13B pasa de llenar casi por completo una placa de 8 GB a dejar unos 6 GB libres en esta. La CPU es la de cualquier Pi 5, y cuanto más grande es el modelo, más despacio escribe en ella. Si el de 7B ya te parece lento, el de 13B lo será más, aunque quepa.
+
+Por eso el uso que puedo defender sin una medición es el más modesto: un modelo pequeño corriendo junto a MLflow, la API y tus demás servicios. Eso pide espacio, y espacio es lo que trajo esta placa.
+
+Falta la cifra que la prueba imprime al final. Este post da tamaños y ninguna velocidad, y desde noviembre de 2026 la placa cuesta más del triple que cuando lo escribí. Si ya tienes una, ese número te cuesta una descarga y una compilación.
 
 ## Referencias
 

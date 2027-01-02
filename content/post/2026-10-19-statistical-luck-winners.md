@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-12T08:00:00-05:00
 publishDate: 2026-10-12T08:00:00-05:00
 lastmod: 2027-01-01
-title: "Why Winners Can Look More Skilled Than They Are"
+title: "Nobody Got Worse: Why the Best of a Hundred Drops the Second Time"
 description: "In a simulation, the best of a hundred candidates averaged 88.1 on the first test and 75.6 on the second. Nobody got worse: part of the first score was a good day."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "selection-bias", "machine-learning", "evaluation"]
@@ -13,7 +13,7 @@ aliases: ["/post/2026-10-19-statistical-luck-winners/"]
 draft: false
 math: true
 images: ["/img/luck/selection-and-regression.png"]
-socialImageAlt: "Selecting the best observed result increasingly separates its score from its expected repeat performance"
+socialImageAlt: "Nobody Got Worse: Why the Best of a Hundred Drops the Second Time"
 readerGuide:
   summary: "On average, the best of a hundred isn't as good as its score. This essay measures the gap in a simulation, shows how a filter can invent a relationship between two unrelated things, and looks at studies that manage to tell a lasting advantage from a good start."
   scope: "The populations and urns are invented. The studies of cultural markets and science funding are other people's, and they hold for their own settings. Nothing here calculates how much luck there is in a real career."
@@ -131,12 +131,10 @@ The [Music Lab experiment](https://www.princeton.edu/~mjs3/salganik_dodds_watts0
 
 The simulation [*Talent versus Luck*](https://arxiv.org/html/1802.07068v3), by Pluchino, Biondo, and Rapisarda, answers a different question: how wealth ends up distributed if you stipulate certain encounters and let the rewards compound. It's a useful thought experiment, and it shows that a mechanism like that can concentrate wealth. It doesn't say whether real fortunes were made that way, because the spread of talent and the rules for accumulating money were the authors' choice.
 
-## What to ask of a winner
+## Better candidates, and better noise along with them {#what-to-ask-of-a-winner}
 
-The search at the beginning did find better candidates, and better noise along with them.
+Going from one candidate to a hundred raised the winning score by about 18 points, and fewer than 6 of them were latent performance. The rest goes away on the second test, from 88.1 to 75.6. In a real search you see that gap by testing the winner again, on something the search never touched, and the attempts that lost are the only record of how hard anyone looked.
 
-When a result impresses you, ask how many attempts there were and what rule picked this one. If you're the one searching, keep the losers too, because they're the only record of how hard you looked. Then ask the winner to do it again, on something the search never touched. The score will probably drop, the way it dropped in the simulation from 88.1 to 75.6. The second one carries noise too, but you didn't pick it for being the highest.
-
-The hardest part comes after that. If winning opened doors that stayed closed to the others, a second test can't discount them, because whoever takes it is already someone who won. To discount them you'd have to know what would have happened without that win, and a comparison like the one at the cutoff is one way to find out. Failing that, we're left admitting that we don't yet know how much the good start contributed.
+A second test doesn't catch everything. The urn that reinforces itself and the propensity settled at the start left the same trace, sequence by sequence, and what separated them was forcing the first choice: 0.6673 against 0.501. A winner whose victory opened doors that stayed closed to the others poses the same problem, because whoever takes the second test is already someone who won. To discount those doors you'd have to know what would have happened without that win, and a comparison like the one at the cutoff is one way to find out. Where there isn't one, we don't know how much the good start contributed.
 
 The [study package](/examples/luck-study.zip) has the code, the full numerical results, and the notes on sources and assumptions.

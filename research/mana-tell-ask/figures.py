@@ -473,9 +473,46 @@ def we_in_social_songs(lang, phone):
     f.save(max(ends) + 4)
 
 
+def opens_and_closes(lang, phone):
+    """What the voice mainly does in the first and last fifths, according to each of two readers."""
+    es = lang == "es"
+    readings = list(csv.DictReader(open(DATA / "open_close.csv", encoding="utf8")))
+    f = Figure("opens-and-closes", lang, phone,
+               "Al final pide el triple de canciones; pocas habían empezado contando" if es else "Three times as many songs ask by the end; few had begun by telling",
+               "Lo que la voz hace, sobre todo, en el primer quinto y en el último de las 94 letras. Cada raya es la lectura de un modelo; son dos." if es else
+               "What the voice mainly does in the first and last fifths of the 94 lyrics. Each line is one model's reading; there are two.",
+               "Según las dos lecturas, las letras que piden pasan de 10 y 11 al abrir a 30 y 31 al cerrar. Las que cuentan bajan de 17 y 19 a 7, y las que constatan, de 54 y 52 a 38 y 36." if es else
+               "In both readings, lyrics that ask go from 10 and 11 at the opening to 30 and 31 at the close. Those that tell fall from 17 and 19 to 7, and those that state how things are, from 54 and 52 to 38 and 36.")
+    acts = [("states", "Constata", "States"), ("asks", "Pide", "Asks"), ("tells", "Cuenta", "Tells"), ("wishes", "Desea", "Wishes"),
+            ("promises", "Promete", "Promises"), ("questions", "Pregunta", "Questions"), ("warns", "Advierte", "Warns")]
+    x0, x1 = (100, f.width - 26) if phone else (150, f.width - 50)
+    at = lambda n: x0 + (x1 - x0) * n / 60
+    small, step, y = 11.5 if phone else 13, 46 if phone else 50, f.y + 4
+    f.circle(f.left + 6, y, 5.5, PAPER, INK, 1.8)
+    f.text(f.left + 18, y + 4.5, "al abrir" if es else "opening", small)
+    f.circle(f.left + 96, y, 5.5, INK)
+    f.text(f.left + 108, y + 4.5, "al cerrar" if es else "close", small)
+    top = y + 24
+    for n in range(0, 61, 10):
+        f.line(at(n), top, at(n), top + step * len(acts))
+        f.text(at(n), top + step * len(acts) + 17, n, small - 1, MUTED, anchor="middle")
+    for k, (act, name_es, name_en) in enumerate(acts):
+        cy = top + step * (k + .5)
+        colour = {"asks": ASK, "tells": PAST}.get(act, MUTED)
+        f.text(f.left, cy + 5, name_es if es else name_en, 13.5 if phone else 16, colour if act in ("asks", "tells") else INK, 700 if act in ("asks", "tells") else 400)
+        for j, reader in enumerate("AB"):
+            a, b = (sum(r["reader"] == reader and r[end] == act for r in readings) for end in ("open_act", "close_act"))
+            yy = cy + (-7 if j == 0 else 7)
+            f.line(at(a), yy, at(b), yy, colour, 2.4)
+            f.circle(at(a), yy, 5, PAPER, colour, 2)
+            f.circle(at(b), yy, 5, colour)
+    f.text((x0 + x1) / 2, top + step * len(acts) + 36, "canciones, de 94" if es else "songs, out of 94", small, MUTED, anchor="middle")
+    f.save(top + step * len(acts) + 48)
+
+
 if __name__ == "__main__":
     for language in ("en", "es"):
         for small in (False, True):
-            for draw in (tell_ask_profile, what_replaces_the_past, word_network, song_network, distance_and_question, lyrics_and_music, lines_1995, we_in_social_songs):
+            for draw in (tell_ask_profile, what_replaces_the_past, word_network, song_network, distance_and_question, lyrics_and_music, lines_1995, we_in_social_songs, opens_and_closes):
                 draw(language, small)
     print("wrote", len(list(OUT.rglob("*.svg"))), "files to", OUT)

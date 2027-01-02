@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
 lastmod: 2027-01-01
-title: "Christmas Novels on an Embedding Map: The Closest Pair Is Advertising"
+title: "I Looked for the Shape of Christmas Novels and Got Price Lists"
 description: "I mapped fragments of Christmas novels to see which authors came closest. The top match turned out to be two publishers' price lists."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
@@ -14,7 +14,7 @@ series:
 aliases:
   - /tidytuesday/2026-01-07-literary_mapping/
 images: ["/img/social/literary-mapping.png"]
-socialImageAlt: "Christmas Novels on an Embedding Map: The Closest Pair Is Advertising"
+socialImageAlt: "I Looked for the Shape of Christmas Novels and Got Price Lists"
 editorialNote:
   date: "January 1, 2027"
   text: "The 1,867 fragments were rebuilt from the same public files, and the ones discussed here were opened in full. The closest pair is two publishers' catalogs, another pair shares a surname, and the code had dropped three books without warning. The charts were redrawn in each language."
@@ -600,7 +600,7 @@ These are the ten pairs, with the first 100 characters of each fragment:
 
 </details>
 
-The highest, at 0.8113, pairs McIntosh with Hale. In January 2026 I only looked at those first 100 characters. One fragment seemed to be about bindings and the other looked like a list of contributors, and I thought the format had brought them together. In January 2027 an AI agent rebuilt the fragments from the same files and opened both in full. They're the same thing: book catalogs, title after title, with the format, the binding, and the price. "Cloth, gilt leaves," says one. "Cloth, gilt," says the other. Each is followed by its price.
+The highest, at 0.8113, pairs McIntosh with Hale. In January 2026 this essay went by those first 100 characters alone. One fragment seemed to be about bindings and the other looked like a list of contributors, so it concluded that the format had brought them together. In January 2027 an AI agent rebuilt the fragments from the same files and opened both in full. They're the same thing: book catalogs, title after title, with the format, the binding, and the price. "Cloth, gilt leaves," says one. "Cloth, gilt," says the other. Each is followed by its price.
 
 The publishers printed those pages at the back of the books, and in McIntosh's also at the front, and my cleanup left them in. They fill, whole or in part, ten fragments out of 168 in McIntosh (two at the front, eight at the back) and five out of 120 in Hale, counting the press notices. The cosine was right, because nothing in these books is more like a catalog than another catalog. The mistake would be mine if I called it inspiration. Before looking for ideas that books share, take out the title pages, the tables of contents, and the catalogs.
 
@@ -610,15 +610,15 @@ The publishers printed those pages at the back of the books, and in McIntosh's a
 
 The same AI agent opened two more pairs in full. The second on the list, Finley and Hale at 0.7945, hasn't been opened, and neither have the other six. The third, Thackeray and Hale at 0.7928, doesn't look odd in the first 100 characters. Further in, Thackeray's fragment introduces "the Mulligan (of Ballymulligan)," and Hale's is about a boy named Tom Mulligan. They're two different characters by two different authors. I can't prove that the surname is what brought them together, since the model is no longer available to try without it, but it's the first thing I'd remove.
 
-Allen and Hale, at 0.7855, had tempted me more. Allen's fragment opens in the middle of a sentence about humanity's ancient romance with nature, the one behind its religion and its myths, now dying out ("that romance which for ages was…"). Hale's opens with the parable of the virgins and their lamps. From those openings I imagined a shared tone, ancient and solemn. The rest undoes it. In Allen, a brother and sister run across the fields in the cold, talking about their father. In Hale, a mother lights a lamp in a snowstorm and waits with her children for their father to come home by boat. What the two passages share is winter, children, and a father who is talked about and never seen.
+Allen and Hale, at 0.7855, were more tempting. Allen's fragment opens in the middle of a sentence about humanity's ancient romance with nature, the one behind its religion and its myths, now dying out ("that romance which for ages was…"). Hale's opens with the parable of the virgins and their lamps. From those openings, the first version of this essay heard a shared tone, ancient and solemn. The rest undoes it. In Allen, a brother and sister run across the fields in the cold, talking about their father. In Hale, a mother lights a lamp in a snowstorm and waits with her children for their father to come home by boat. What the two passages share is winter, children, and a father who is talked about and never seen.
 
 ## The map says where to read
 
-I started this exercise wanting to see the shape of stories, the way Vonnegut drew it. What I got is more modest and, I think, more useful: an index. A high cosine between two authors doesn't say that one read the other. It says "compare these two passages," and then you have to open them whole. The rest is work for a historian, with dates, letters, and records of who read what.
+The first version of this essay, from January 2026, ended with the sentence "The map finally matches the territory." It also said that we could draw the shape of a story with the same precision we measure galaxies. When the curve was checked, its final climb was made of zeros, and when the closest pair was opened, it was two publishers selling books.
 
-Using it that way takes three fixes: remove the duplicates, both the rows and the lines; clear out the catalogs; and compare the narrative axis with fragments in which several people have marked the emotion. None of the three is done.
+I still believe Vonnegut that every story has a shape, and I haven't seen one here yet. To write "emotional state" on that axis I'd have to remove the duplicates, both the rows and the lines, clear out the catalogs, and compare the curve with fragments in which several people have marked the emotion. None of the three is done.
 
-Every story has a shape, Vonnegut said, and I still believe it. Drawing a line isn't enough to find it. If the curve ever lines up with what those people marked, I'll be able to write "emotional state" on the axis.
+What the map did give me is an index. A high cosine says "compare these two passages." Whether one author read another is work for a historian, with dates, letters, and records of who read what. Seven of the ten pairs are still closed, starting with Finley and Hale, the second closest. In the three that were opened whole there was more than the first hundred characters let on: bindings and prices, a surname, a winter with children and a father nobody sees.
 
 ## Resources
 

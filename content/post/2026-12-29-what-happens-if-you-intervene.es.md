@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-12-29T06:00:00-06:00
 lastmod: 2027-01-01
-title: "Predecir bien no dice qué pasa si intervienes"
+title: "Predecir las ventas no te dice si quitar los anuncios"
 draft: false
 description: "Una regresión que explica el 89,7 % de la varianza de las ventas no le dice a un gerente si debe seguir pagando anuncios en periódicos."
 categories: ["Statistical Learning"]
@@ -13,7 +13,7 @@ series:
   - Machine Learning
 primary_line: ai-engineering
 images: ["/img/social/what-happens-if-you-intervene.png"]
-socialImageAlt: "Predecir bien no dice qué pasa si intervienes."
+socialImageAlt: "Predecir las ventas no te dice si quitar los anuncios"
 readerGuide:
   summary: "Con la TV y la radio en el modelo, los anuncios en periódicos pasan de unas 55 unidades más por cada mil dólares adicionales a cerca de una menos, y el modelo explica el 89,7 % de la varianza de las ventas. Aun así, no puede decir qué pasaría si se recortara ese presupuesto. Para eso hay que sortear en qué mercados se aplica el recorte, o que alguien que conozca el negocio defienda una lista de controles."
   scope: "Un ensayo didáctico con un dataset pequeño y conocido, más una simulación inventada: el código muestra una corrida y el texto dice qué pasa en mil. No se hizo ningún experimento con los datos de publicidad, así que no dice si los anuncios en periódicos funcionan."
@@ -23,7 +23,7 @@ En 200 mercados, las ventas suben con el gasto en anuncios de periódico: unas 5
 
 ¿Debería un gerente seguir pagando esos anuncios? El segundo modelo explica el 89,7 % de la varianza de las ventas y aun así no puede contestarle. Describe qué cosas van juntas, y el gerente quiere saber qué pasaría si cambiara el presupuesto.
 
-Hasta el 29 de diciembre de 2026, esto era una sección de [Antes de pedir más datos, averigua qué error tienes](/es/post/2026-03-12-statistical-learning-foundations/), un post sobre cuánto se equivoca un modelo y cómo se arregla.
+Hasta el 29 de diciembre de 2026, esto era una sección de [Pedir más datos cuando lo que falta son los pétalos](/es/post/2026-03-12-statistical-learning-foundations/), un post sobre cuánto se equivoca un modelo y cómo se arregla.
 
 ## Con la TV y la radio en el modelo, el coeficiente de los periódicos queda casi en cero
 
@@ -182,13 +182,13 @@ Doubly Robust:    1.979  ← near-unbiased
 
 Comparar medias da 3,604, casi el doble del efecto real, porque las unidades con $X$ alto reciben el tratamiento más a menudo y también tienen un resultado mayor. La estimación doblemente robusta da 1,979, y llega ahí con uno de sus dos modelos un poco equivocado. Dentro de cada grupo, el resultado promedio sí sigue una recta en $X$, como suponen las regresiones, pero la probabilidad real de recibir el tratamiento sigue la normal acumulada y el código ajusta una logística. Una corrida podría ser suerte, así que el mismo código se repitió con las semillas de 0 a 999. La estimación doblemente robusta promedia 2,00, con una desviación estándar de 0,12, y la comparación ingenua sigue alrededor de 3,69. Es un solo caso inventado, y en todas las corridas conocemos la variable de confusión y la medimos; con datos reales eso es precisamente lo que no puedes dar por hecho.
 
-## Antes de quitar los anuncios en todas partes, quítalos en algunos mercados al azar
+## Este dataset no puede decir si los anuncios en periódicos funcionan {#antes-de-quitar-los-anuncios-en-todas-partes-quítalos-en-algunos-mercados-al-azar}
 
-Si lo único que necesitas es calcular cuánto venderá un mercado que fija su presupuesto como siempre, puedes saltarte todo esto. Para eso basta con predecir bien, y el polinomio lo hace mejor que el modelo lineal.
+Las 55 unidades del principio eran sobre todo de la radio. Con los otros dos canales en el modelo, el coeficiente es −0,001, y su intervalo, de −0,013 a 0,011, no decide ni el signo. En la simulación el ajuste sí encontró el efecto: 2,00 en promedio en mil corridas, mientras que comparar medias se quedaba alrededor de 3,69. Lo encontró porque conocíamos la variable de confusión y la habíamos medido. Advertising no dice cómo se fijaron los presupuestos, así que ahí nadie puede prometer lo mismo.
 
-Para saber qué hacen los anuncios, el gerente tiene una salida más limpia: sortear en qué mercados se recorta el presupuesto de periódicos y comparar sus ventas con las del resto. El sorteo da la independencia que los datos observados no pueden prometer. Si los periódicos de un mercado no se leen en otro, la diferencia entre los dos promedios estima el efecto del recorte sin una lista de controles que defender, y el gerente puede poner las ventas perdidas, si las hay, al lado del dinero ahorrado. Tiene un precio. Mientras dura la prueba, unos mercados siguen pagando anuncios que quizá no hacen nada, y otros pierden anuncios que quizá funcionaban.
+Si lo único que necesitas es calcular cuánto venderá un mercado que fija su presupuesto como siempre, basta con predecir bien, y el polinomio lo hace mejor que el modelo lineal. Para saber qué hacen los anuncios, el gerente tiene una salida más limpia: sortear en qué mercados se recorta el presupuesto de periódicos y comparar sus ventas con las del resto. El sorteo da la independencia que los datos observados no pueden prometer. Si los periódicos de un mercado no se leen en otro, la diferencia entre los dos promedios estima el efecto del recorte sin una lista de controles que defender, y el gerente puede poner las ventas perdidas, si las hay, al lado del dinero ahorrado. Mientras dura la prueba, unos mercados seguirán pagando anuncios que quizá no hacen nada, y otros perderán anuncios que quizá funcionaban.
 
-Donde nadie permita un sorteo, el trabajo va antes de la regresión. Escribe qué cosas mueven a la vez el presupuesto y las ventas, revisa cuáles mediste y si hay mercados parecidos con gasto alto y con gasto bajo, y pídele a alguien que conozca el negocio que defienda esa lista. Después sí vale la pena usar Double Lasso o una estimación doblemente robusta, y ninguna de las dos te va a avisar si falta algo.
+Donde nadie permita un sorteo, alguien que conozca el negocio tiene que defender la lista de lo que mueve a la vez el presupuesto y las ventas, y tiene que haber mercados parecidos con gasto alto y con gasto bajo. Solo entonces vale la pena usar Double Lasso o una estimación doblemente robusta, y ninguna de las dos te va a avisar si falta algo.
 
 ## Referencias
 

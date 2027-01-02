@@ -1,5 +1,5 @@
 ---
-title: "Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs"
+title: "What Fits on a 16 GB Raspberry Pi 5, and How to Time It"
 date: 2025-03-10
 lastmod: 2027-01-01
 draft: false
@@ -7,7 +7,7 @@ description: "What fits in a 16 GB Raspberry Pi 5, how to set it up as a home se
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 images: ["/img/social/raspberry-pi-server.png"]
-socialImageAlt: "Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs"
+socialImageAlt: "What Fits on a 16 GB Raspberry Pi 5, and How to Time It"
 editorialNote:
   date: "January 1, 2027"
   text: "This post is from March 2025, when the 16 GB board cost 120 dollars. Since November 2026 it costs [385 dollars](https://raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/), so the price no longer argues in its favor. The sizes of the models and the way to measure them still apply."
@@ -127,9 +127,15 @@ And run the test:
 
 You'll see the model load, its reply (cut at 50 tokens by `-n 50`), and, at the end, two speeds in tokens per second (a token is a piece of text, often shorter than a word): one for reading the prompt and one for writing the reply. The second tells you whether the model is usable on your Pi. There's no saved output to show you here, so this post doesn't give a figure.
 
-Fifty tokens isn't many. If you're going to handle one request after another, raise that number and see whether the speed holds once the board heats up.
+Fifty tokens isn't many. If you're going to handle one request after another, raise that number and see whether the speed holds once the board heats up, before you plan a service on top of it.
 
-Run that test before you plan a service on top of it. It costs you a download and a build, and it helps you decide what to do with the memory. If the 7B already feels slow, the 13B will be slower, even though it fits. In that case the 16 GB are good for something else: keeping a small model running alongside the rest of your services.
+## The 16 GB settle the space and leave the speed open
+
+I wanted to explore what that memory changes, and on paper it changes what fits. Llama 2 13B goes from nearly filling an 8 GB board to leaving about 6 GB free on this one. The CPU is the one in any Pi 5, and the larger the model, the slower it writes on it. If the 7B already feels slow, the 13B will be slower, even though it fits.
+
+That's why the use I can defend without a measurement is the modest one: a small model running next to MLflow, the API, and the rest of your services. What that needs is room, and room is what this board added.
+
+What's missing is the figure the test prints at the end. This post gives sizes and no speeds, and since November 2026 the board costs more than three times what it did when I wrote it. If you already have one, a download and a build will get you that number.
 
 ## References
 

@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-05T09:00:00-05:00
 publishDate: 2026-10-05T09:00:00-05:00
 lastmod: 2027-01-01
-title: "What Can Statistics Mean by Luck?"
+title: "Scoring Fifteen out of Twenty Can Be a Rarity or an Ordinary Day"
 description: "Fifteen right out of twenty is a 2% event if the usual rate is one half, and a 42% event if it is seven in ten. Luck depends on which you pick."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "uncertainty", "evaluation"]
@@ -13,7 +13,7 @@ aliases: ["/post/2026-10-12-statistical-luck-reference/"]
 draft: false
 math: true
 images: ["/img/luck/reference-distributions.png"]
-socialImageAlt: "Three reference distributions assign different upper-tail probabilities to fifteen successes in twenty attempts"
+socialImageAlt: "Scoring Fifteen out of Twenty Can Be a Rarity or an Ordinary Day"
 readerGuide:
   summary: "Fifteen out of twenty can be a rarity or nothing special, depending on what you compare it with. This essay works out how far that choice moves a probability and, in a real case, even the sign of a difference, and asks what you'd have to declare before calling a result luck."
   scope: "Exact probability calculations, primary-source reading, and a reproducible analysis of the public Berkeley admissions counts from 1973. Nobody's luck gets measured here. The argument was reviewed by AI coding agents, not by another person."
@@ -196,12 +196,12 @@ If the point is to diagnose the model, the question shifts a little. [Gelman, Me
 
 A check that fails gives you a clue about where to look next: maybe the mix of tasks changed, the environments vary, or the forecast left out a known constraint. Better information can explain more of the variation without the circumstances changing at all. That improves the prediction; on its own, it doesn't give us more control.
 
-## Before saying "luck"
+## The fifteen never moved {#before-saying-luck}
 
-Back to the fifteen. To know whether it was a rarity or something ordinary, we have to say what it's being compared with, why that comparison deserves to guide the decision, and how many we looked through to find it. Then we measure it against a prediction made in advance, and see whether it holds up under credible perturbations.
+Getting fifteen or more out of twenty has a 2.07% chance if the usual rate is one half, and a 41.64% chance if it's seven in ten. Look through a hundred groups at one half, and the chance that at least one gets there is 87.65%. Not knowing the rate moves the figure too: with the same mean, going from a known probability to an uncertain one takes it from 10.95% to 19.09%. And at Berkeley the choice of reference changed the sign of a difference, from −14.16 to +4.26 points, without moving a single application.
 
-That tells us how surprising it was, and nothing yet about its causes. For the rest we have to repeat, to see which variation persists, and find out what the actions within our reach change, by intervening whenever we can.
+So before anyone calls a result luck, I'd ask to see the reference, written down ahead of time, and how many places they looked. That tells us how surprising it was. It says nothing about its causes; for those we have to repeat, and intervene where we can.
 
-All of this costs more than admiring a number. We have to commit to a reference before we know the answer, and accept that sometimes the result we were about to celebrate was ordinary.
+Being surprised and being in control are still separate questions, and no figure in this essay answers both. There's no agreement on what luck is, either: Riggs explains it by control, and Pritchard by how easily the thing could have failed to happen. This series works with one meaning and leaves that argument where it was.
 
 The [study package](/examples/luck-study.zip) has the calculations, the public admissions table and where it came from, the notes on sources, and the record of the critical review, done by AI agents. The next essay asks how much of what we see in a winner is performance that repeats, and how much it owes to the occasion.

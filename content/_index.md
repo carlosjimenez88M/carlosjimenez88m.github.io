@@ -18,13 +18,13 @@ home:
       - "From the first fifth of a lyric to the last, past-tense verbs fall from 27% to 9%; orders, pleas and futures rise from 13% to 28%."
       - "The same lyrics read backwards: the past rises from 9% to 27%, and orders, pleas and futures fall from 28% to 13%."
     rule: "Distance between stanzas: the same both ways, by definition."
-    caption: "Share of verbs, by fifths of the lyric. Average of 94 Maná lyrics; verbs tagged by a program, not reviewed by a person. An average isn't a song: in 42 of 88 the past is the same at both ends, and orders and pleas don't rise on the 2011 and 2015 albums."
+    caption: "Share of verbs, by fifths of the lyric. Average of 94 Maná lyrics; verbs tagged by a program and checked by me. An average isn't a song: in 42 of 88 the past is the same at both ends, and orders and pleas don't rise on the 2011 and 2015 albums."
   resultsTitle: "What the numbers caught, and what they missed"
   results:
     - value: "100% → 51%"
       origin: "120 lyrics, in English and Spanish"
       text: "of the songs closest together on the map were in the same language. I was looking for where each song puts the threat, and the map was sorting by language. With language discounted, the figure fell to what chance would give, and the threat still didn't show until I asked about it."
-      link: "Ask the embedding before you trust the map"
+      link: "My map of songs had two islands"
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 of 70"
       origin: "70 pairs of sentences about what came first"
@@ -34,7 +34,7 @@ home:
     - value: "8 of 16"
       origin: "Eight songs, an AI that searches and answers"
       text: "answers cited a passage the model had never read. The citation was real, because the question named that passage. Checking only that it exists wouldn't have caught it."
-      link: "When a motif returns"
+      link: "A promise and its rejection in Maluma"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
   latestTitle: "More essays"
   contactTitle: "Write to me"

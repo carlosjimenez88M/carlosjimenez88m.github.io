@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-4"
-title: "Anatomy of an MLOps Pipeline - Part 4: A Drift Check That Never Sees Production"
+title: "The Drift Check Compares the Dataset with Itself"
 date: 2026-12-29T08:00:00-06:00
 lastmod: 2027-01-01
 draft: false
@@ -10,7 +10,7 @@ author: "Carlos Daniel Jiménez"
 description: "Part 4: What to watch once a model is in production. Drift with PSI and Kolmogorov-Smirnov, the error by segment, how the API can start without MLflow, and why to save every request from day one."
 series: ["Anatomy of an MLOps Pipeline"]
 images: ["/img/social/mlops-drift-check.png"]
-socialImageAlt: "A drift check that never sees production."
+socialImageAlt: "The Drift Check Compares the Dataset with Itself"
 editorialNote:
   date: "December 29, 2026"
   text: "This article describes the project in February 2026, when the API logged its figures to Weights & Biases. The bug in the API has since been fixed ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)), and those figures now go to MLflow, with the model's version number when it's loaded from the registry. What this part proposes was still missing on December 29, 2026: the drift check compares the same two files, and the API doesn't store the requests. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the move to MLflow, with a new run."
@@ -23,7 +23,7 @@ readerGuide:
   scope: "One project, on the California Housing dataset, with no real traffic: the drift is simulated and the dashboard is a sketch. The figures are local measurements on the test set. The repository is described as of February 2026 (commit 22f75b5), and the alert thresholds are starting points that depend on your application."
 ---
 
-> **The series:** [← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | [← Part 3: Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/) | **Part 4 (current)**
+> **The series:** [← Part 1: gradient boosting won and a random forest got registered](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: the last link between a price and its data didn't match](/post/anatomia-pipeline-mlops-part-2-en/) | [← Part 3: the same price for 880 rooms as for 80](/post/anatomia-pipeline-mlops-part-3-en/) | **Part 4 (current)**
 
 On average, this project's model values the districts in its test set at $205,502. Prepare those same districts the way its API did and the average comes out at $313,737. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/) measures that bug and fixes it.
 
@@ -459,7 +459,7 @@ def find_production_version(model_name, tracking_uri):
 
 ## Save each request with its prediction from day 1
 
-That means the row as it came in, what the model answered, and the exact version that answered. It's cheap, and without it there'll be nothing to compare. The rest can wait for traffic, for actual prices, or for a second person on call:
+That means the row as it came in, what the model answered, and the exact version that answered. It's cheap, and without it there'll be nothing to compare. You also need a way to match that answer with the actual price, which arrives later. The rest can wait for traffic, for actual prices, or for a second person on call:
 
 | What | Why | Cost | When |
 |---|---|---|---|
@@ -470,7 +470,13 @@ That means the row as it came in, what the model answered, and the exact version
 
 `/health/deep`, the timeouts, and the retries come right after [the tests](/post/anatomia-pipeline-mlops-part-3-en/#testing). When PSI goes above 0.2, investigate first and retrain later.
 
-It does ask for two things up front: an exact version in every answer, which the API doesn't always have, and a way to match that answer with the price that arrives later. In exchange, the day the average moves you can run the saved rows through the pipeline you evaluated. If the predictions match, look at what came in: other districts, or the same columns in other units. If they don't, the API isn't serving what you evaluated, which is what happened here.
+## Watching the inputs would have missed this bug too
+
+Put real requests in the place of `test.parquet`, and a drift check on the inputs still wouldn't see the bug in Part 3. The districts reached the API intact and were spoiled inside it. With those same 4,128 districts, the PSI for income stays at 0.003, as if nothing had happened, while the average price goes from $205,502 to $313,737. What gave it away was the answer. The logger could already save that figure, and nothing compared it.
+
+With each row saved next to its prediction, the two cases can be told apart. The day the average moves, you run those rows through the pipeline you evaluated. If the predictions match, the change came from outside: other districts, or the same columns in other units. If they don't, the API isn't serving what you evaluated, which is what happened here.
+
+Two things are still open. The 0.2 threshold has only been tried on a simulated rise in income, and with a 10% rise it said nothing. And on December 29, 2026, the API still wasn't storing its requests, and the check was still comparing the same two files. The question at the beginning was who would notice. For now, not the drift check.
 
 ## References and resources
 
@@ -481,4 +487,4 @@ It does ask for two things up front: an exact version in every answer, which the
 
 ---
 
-**[← Part 3: The Same Model at Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/)** | **[Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/)**
+**[← Part 3: the same price for 880 rooms as for 80](/post/anatomia-pipeline-mlops-part-3-en/)** | **[Part 1: gradient boosting won and a random forest got registered](/post/anatomia-pipeline-mlops-part-1-en/)**

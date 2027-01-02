@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2025-10-08
 lastmod: 2027-01-01
-title: MLflow para sistemas de IA generativa
+title: "En MLflow, un juez que dice «sí» a todo también pone un 1,0"
 description: "Una visión general anterior de MLflow para aplicaciones con LLMs: tracing, evaluación y versionado, con fragmentos cortos de código."
 categories: ["LLMOps", "MLOps"]
 tags: ["mlflow", "genai", "llms", "tracing", "evaluation"]
@@ -10,13 +10,13 @@ series:
   - mlops
   - genai
 images: ["/img/social/mlflow-genai.png"]
-socialImageAlt: "MLflow para sistemas de IA generativa"
+socialImageAlt: "En MLflow, un juez que dice «sí» a todo también pone un 1,0"
 readerGuide:
   summary: "Una visión general de octubre de 2025. Todavía sirve para saber qué son el tracing, un juez y un modelo versionado en MLflow antes de pasar a un ejemplo completo."
   scope: "Una visión general de octubre de 2025, con fragmentos cortos. El único resultado impreso es de MLflow 3.19.0, en diciembre de 2026, con un juez simulado. Aquí no se evalúa ninguna aplicación real."
 ---
 
-> Para un ejemplo completo, con un prompt que se versiona, se evalúa y se publica, lee [Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/).
+> Para un ejemplo completo, con un prompt que se versiona, se evalúa y se publica, lee [Nota perfecta en MLflow, con una de tres respuestas equivocada](/es/post/2026-09-08-mlflow-prompt-engineering/).
 
 Una evaluación en MLflow dio 1,0 en corrección y 1,0 en relevancia, la nota perfecta. El juez, el programa que califica las respuestas, era un simulador que dice «yes» a todo.
 
@@ -154,15 +154,13 @@ mlflow.langchain.log_model(
 
 Dentro de `agent.py`, una llamada a `mlflow.models.set_model(agent)` le indica qué objeto es el modelo. MLflow guarda el código fuente y anota las dependencias en `conda.yaml` y `requirements.txt`. Tus propios módulos auxiliares hay que agregarlos con `code_paths`. Lo que el agente usa de fuera, como un modelo alojado, no va en el paquete y puede haber cambiado cuando lo cargues.
 
-A partir de ahí se puede automatizar. Con [los webhooks del model registry](https://mlflow.org/docs/latest/ml/webhooks/), asignarle el alias `production` a una versión puede disparar tu pipeline de deployment. Y de `MLproject`, que es un gestor de contratos, hablo en [Artefactos y pipelines en MLOps con MLflow Projects](/es/post/artifacts-designs/).
+A partir de ahí se puede automatizar. Con [los webhooks del model registry](https://mlflow.org/docs/latest/ml/webhooks/), asignarle el alias `production` a una versión puede disparar tu pipeline de deployment. Y de `MLproject`, que es un gestor de contratos, hablo en [Un artefacto es un contrato entre dos pasos](/es/post/artifacts-designs/).
 
 ## Un sistema que use todo el equipo
 
-He visto equipos construir sus propias soluciones ad hoc para estos problemas. Suelen terminar con scripts de logging que nadie más entiende, una evaluación manual que no escala y un versionado que consiste en «copiar la carpeta con un timestamp».
+He visto equipos construir sus propias soluciones ad hoc para estos problemas. Suelen terminar con scripts de logging que nadie más entiende, una evaluación manual que no escala y un versionado que consiste en «copiar la carpeta con un timestamp». MLflow tampoco es perfecto, pero prefiero un sistema imperfecto que usen todos a diez perfectos que nadie comparta.
 
-De ahí se puede salir paso a paso. Agrega el tracing a la aplicación que ya tienes y mira las trazas. Después configura una evaluación con los scorers predefinidos, y versiona el agente cuando funcione. Los jueces a medida vienen al final, cuando ya sepas qué quieres medir. Lo que vas a pagar son tokens, algo de carga y el tiempo de alguien que lea respuestas para comprobar al juez.
-
-A cambio, las trazas, las evaluaciones y las versiones quedan en un mismo sitio, y quien llegue nuevo al equipo puede consultarlas sin preguntar quién escribió el script.
+La nota perfecta de este post muestra lo que un sistema compartido no te da. MLflow imprimió el 1,0 del juez simulado igual que habría impreso el de uno real, y nada en esa línea dice quién calificaba. Las trazas enseñan qué recibió el modelo, y la versión guardada, qué código respondió. Si la respuesta le sirve a alguien es la pregunta del comienzo, y aquí sigue abierta: hubo un solo caso de prueba, el «yes» estaba escrito de antemano y ninguna aplicación real pasó por ahí. Por eso yo empezaría por el tracing, que es una línea, y dejaría los jueces a medida para cuando haya respuestas reales con las que compararlos.
 
 ## Recursos
 

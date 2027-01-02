@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-12T08:00:00-05:00
 publishDate: 2026-10-12T08:00:00-05:00
 lastmod: 2027-01-01
-title: "Por qué los ganadores pueden parecer más hábiles de lo que son"
+title: "Nadie empeoró: por qué el mejor de cien baja en la segunda prueba"
 description: "En una simulación, el mejor de cien candidatos promedió 88,1 en la primera prueba y 75,6 en la segunda. Nadie empeoró: parte de la primera puntuación era un buen día."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "selection-bias", "machine-learning", "evaluation"]
@@ -12,7 +12,7 @@ slug: statistical-luck-winners
 draft: false
 math: true
 images: ["/img/luck/selection-and-regression-es.png"]
-socialImageAlt: "Seleccionar el mejor resultado observado separa cada vez más su puntuación de su desempeño esperado al repetir"
+socialImageAlt: "Nadie empeoró: por qué el mejor de cien baja en la segunda prueba"
 readerGuide:
   summary: "En promedio, el mejor de cien no es tan bueno como su puntuación. Este ensayo mide esa distancia en una simulación, muestra cómo un filtro puede inventar una relación entre dos cosas que no la tenían y mira qué estudios consiguen separar una ventaja duradera de un buen comienzo."
   scope: "Las poblaciones y las urnas son inventadas. Los estudios sobre mercados culturales y financiamiento científico son de otros autores y valen para sus propios contextos. Nada de esto calcula cuánta suerte hay en una carrera real."
@@ -130,12 +130,10 @@ El [experimento Music Lab](https://www.princeton.edu/~mjs3/salganik_dodds_watts0
 
 La simulación [*Talent versus Luck*](https://arxiv.org/html/1802.07068v3), de Pluchino, Biondo y Rapisarda, responde otra pregunta: cómo queda repartida la riqueza si se estipulan ciertos encuentros y se deja que las recompensas se acumulen. Es un experimento mental útil, y muestra que un mecanismo así puede concentrarla. No dice si las fortunas reales se formaron de ese modo, porque el reparto del talento y las reglas para acumular los pusieron los autores.
 
-## Qué pedirle a un ganador
+## Mejores candidatos, y con ellos mejor ruido {#qué-pedirle-a-un-ganador}
 
-La búsqueda del principio encontró mejores candidatos, y con ellos mejor ruido.
+Pasar de un candidato a cien subió la puntuación ganadora unos 18 puntos, y menos de 6 eran desempeño latente. El resto se va en la segunda prueba, de 88,1 a 75,6. En una búsqueda real, esa distancia se ve cuando el ganador repite la prueba con algo que la búsqueda no haya tocado, y los intentos que perdieron son la única constancia de cuánto se buscó.
 
-Cuando un resultado te impresione, pregunta cuántos intentos hubo y qué regla eligió este. Si eres tú quien busca, guarda también los que perdieron, porque son la única constancia de cuánto buscaste. Después pídele al ganador que lo haga otra vez, con algo que la búsqueda no haya tocado. Es probable que la cifra baje, como bajó en la simulación de 88,1 a 75,6. La segunda también trae ruido, pero ya no la elegiste por ser la más alta.
-
-Queda la parte más difícil. Si ganar le abrió oportunidades que los demás no tuvieron, una segunda prueba no las descuenta, porque quien la presenta ya es alguien que ganó. Para descontarlas hay que saber qué habría pasado sin esa victoria, y una comparación como la del punto de corte es una manera de averiguarlo. Si no la hay, queda reconocer que todavía no sabemos cuánto puso el buen comienzo.
+Una segunda prueba no lo descubre todo. La urna que se refuerza sola y la propensión fijada desde el principio dejaron el mismo rastro, secuencia por secuencia, y lo que las separó fue forzar la primera elección: 0,6673 contra 0,501. Un ganador al que la victoria le abrió oportunidades que los demás no tuvieron plantea el mismo problema, porque quien presenta la segunda prueba ya es alguien que ganó. Para descontar esas oportunidades hay que saber qué habría pasado sin esa victoria, y una comparación como la del punto de corte es una manera de averiguarlo. Donde no la hay, no sabemos cuánto puso el buen comienzo.
 
 El [paquete del estudio](/examples/luck-study.zip) trae el código, los resultados numéricos completos y las notas sobre fuentes y supuestos.
