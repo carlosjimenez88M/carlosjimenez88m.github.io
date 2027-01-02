@@ -53,7 +53,7 @@ enableRobotsTXT = true
 [params]
   # Name of the blog, shown above the author's. Remove the line to use the author's name alone.
   publication = "Reading Distance"
-  tagline = "Narrative arcs and embeddings, through interpretation"
+  tagline = "How songs, novels, and history unfold, and how far AI can follow"
   defaultTheme = "light"
   # GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics.
   goatcounter = "carlosjimenez-aiscientist"
@@ -147,7 +147,7 @@ defaultContentLanguageInSubdir = false
     weight = 2
     [languages.es.params]
       languageAltTitle = "Español"
-      tagline = "Narrative arcs and embeddings, through interpretation"
+      tagline = "How songs, novels, and history unfold, and how far AI can follow"
       description = "Carlos Daniel Jiménez, ingeniero de software de IA, busca la idea que sostiene una canción y prueba si la IA la encuentra."
       socialImageAlt = "Carlos Daniel Jiménez. I look for the idea that carries a song, and test whether AI can find it. (texto en inglés)"
       DateFormat = "2 de January de 2006"

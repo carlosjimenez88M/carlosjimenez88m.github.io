@@ -34,7 +34,7 @@ On this blog I look for the idea that carries a song, an album, or a novel, and 
 - **Order gets lost easily.** Three of the four local encoders I tested lost accuracy when the query told things in the opposite order from the right answer: 25 to 49 points on the 70 sentence pairs an automated auditor confirmed, and 16 to 29 on all 210. [Two opposite queries, one answer](/post/2026-12-29-two-opposite-queries-one-answer/).
 - **Fear moved indoors.** In 120 songs from 1980 to 2026 that I chose myself, the threat tends to move from the street into one's own mind. Part of the contrast comes from that choice. [From the street to the mind](/post/2026-10-11-fear-songs-embeddings/).
 
-Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine. It is now called Reading Distance: the distance a model computes between two texts, and the distance from which a person reads them.
+Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine. It is now called Reading Distance: the distance a model computes between two texts, and the distance from which a person reads them. The first is a number, and someone still has to read it.
 
 ## Coffee, vinyl, and stories
 
