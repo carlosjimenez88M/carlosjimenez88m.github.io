@@ -32,11 +32,17 @@ Caso `dance_discovery`: hacían falta `S004:B002` y `S004:B005`, y llegaron `S00
 **4. Un control daba por buenas respuestas ilegibles: 13 de 48, en el piloto.**
 Caso `beatles1969 / motif_change / dense`, Claude Haiku 4.5: llegó al tope de 250 tokens sin dejar una respuesta legible. Sin citas que revisar, el control la aprobó. El análisis publicado ya corrige ese conteo.
 
+**5. Cuando falta un pasaje, el modelo cuenta el de al lado: 7 de 7.**
+Siete respuestas describieron el primer pasaje sin haberlo recibido. En las siete, lo que dicen sale de otro pasaje que sí les llegó. Caso `master_address`, GPT-5.4 mini: atribuye a `S032:B003` lo que está en `S032:B006`. Suena bien porque la canción repite la idea, y por eso es difícil de ver sin leer los dos.
+
+**6. De 48 afirmaciones, 15 se sostienen del todo.**
+Cada respuesta afirma tres cosas: qué dice el primer pasaje, qué hay en medio y qué dice el que vuelve. Otras 15 se sostienen solo en parte, casi siempre porque añaden algo que el texto no dice o porque hablan de un pasaje que no llegó. En 11 el modelo avisa que le falta el texto, aunque en dos de ellas lo tenía delante. En las 7 restantes los dos lectores no coincidieron.
+
 ## Qué no puede decir esta muestra
 
 - Con qué frecuencia pasaría en otro sistema: son ocho casos elegidos a mano, sin repeticiones.
-- Si las interpretaciones son correctas: solo se comprobó qué evidencia tenía cada respuesta.
-- De dónde sacó el modelo lo que afirmó sin el texto.
+- Si las etiquetas, como «estable», son buenas lecturas de la canción: se miró si el texto recibido sostiene cada afirmación, no si la interpretación convence.
+- Si el modelo reconoció la canción. Las letras son conocidas, y en estas respuestas no hay manera de separarlo.
 
 ## El cambio que probaría primero
 
@@ -46,8 +52,8 @@ Lo mediría con preguntas nuevas, con los pasajes necesarios anotados de anteman
 
 ## Quién juzgó qué
 
-El código comparó los ID. Los dos modelos pusieron las etiquetas, como «estable». Los casos y los pasajes necesarios ya venían fijados en el estudio. No hubo validación humana de las respuestas.
+El código comparó los ID. Los dos modelos pusieron las etiquetas, como «estable». Los casos y los pasajes necesarios ya venían fijados en el estudio. Las 48 afirmaciones las leyeron por separado Claude Opus y Claude Sonnet, con la misma regla y solo con el texto que recibió cada respuesta; coincidieron en 41. Es una lectura de dos modelos de la misma familia, y ninguna persona la ha revisado. En un encargo, esa parte la leo yo.
 
-[Estudio completo](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Datos](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/motif-arcs/results)
+[Estudio completo](/es/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Datos](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/motif-arcs/results) · [Lectura de las 48 afirmaciones](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/motif-arcs/results/close-reading-16.csv)
 
 [Volver a Trabaja conmigo](/es/work-with-me/)

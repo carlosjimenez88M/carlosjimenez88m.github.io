@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2027-01-01
-title: "Beatles contra Pink Floyd: quita los versos repetidos y cambia el ganador"
+title: "La ventaja de Pink Floyd sobre los Beatles cabe en «Eclipse»"
 description: "Medí cuántas líneas seguidas se parecen en Abbey Road y The Dark Side of the Moon. Ganan los Beatles, hasta que quitas las repeticiones. Sin una canción, vuelven a ganar."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology"]
@@ -12,7 +12,7 @@ editorialNote:
   date: "1 de enero de 2027"
   text: "Ensayo reescrito con una medición nueva, hecha desde cero con otros dos modelos. Las cifras de 2026 siguen al final, como historia. La conclusión que aquella versión sacaba sobre coherencia temática sigue retirada."
 images: ["/img/social/threshold-sets-number.png"]
-socialImageAlt: "Beatles contra Pink Floyd: quita los versos repetidos y cambia el ganador"
+socialImageAlt: "La ventaja de Pink Floyd sobre los Beatles cabe en «Eclipse»"
 readerGuide:
   summary: "La media de líneas seguidas parecidas es mayor en Abbey Road con todas las líneas, mayor en The Dark Side of the Moon sin las repetidas, y otra vez mayor en Abbey Road si además se quita Eclipse."
   scope: "Un álbum de cada banda, 17 canciones y 7, y solo la letra. Las preguntas y los umbrales se fijaron antes de medir; la comprobación sin Eclipse se hizo después de ver los resultados. Nadie ha anotado a mano si los versos comparten tema."
@@ -72,9 +72,11 @@ La diferencia entre los discos es otra cosa. Un verso depende de los que tiene a
 
 Para saber si una idea vuelve haría falta que varias personas leyeran los versos, cada una por su lado, y marcaran si el segundo repite, contrasta o continúa al primero. Eso sigue pendiente.
 
-## Antes de publicar una media, quita lo que más pesa
+## Cada disco se apoya en una canción {#antes-de-publicar-una-media-quita-lo-que-más-pesa}
 
-Lo que me llevo sirve para cualquier sistema que mida parecido entre textos, también para uno que busca en documentos. Si una media decide algo, calcúlala otra vez sin los duplicados y otra sin el documento que más aporta. Aquí bastaron esas dos cuentas para cambiar de ganador dos veces.
+Yo habría apostado por el tiempo, el dinero y la locura, y esos temas casi no aparecen en esta medida. Sin las repeticiones, todas las ventanas de *Time* suman 12 versos y las de *Money*, 10, contra 103 en *Eclipse* (BGE-M3). Lo que puso delante a Pink Floyd fue la lista que cierra el disco. Bastaron dos cuentas, una sin los duplicados y otra sin la canción que más pesa, para cambiar de ganador dos veces, y a cualquier promedio de parecido entre textos le puede pasar lo mismo.
+
+*The End* y *Eclipse* están, además, casi en el mismo sitio. *Eclipse* es la última canción de su disco, y después de *The End* solo queda *Her Majesty*. Una repite dos palabras y la otra empieza casi todos los versos igual. Para la medida, cada una es una sola idea larga.
 
 ## Lo que decía la versión de 2026
 

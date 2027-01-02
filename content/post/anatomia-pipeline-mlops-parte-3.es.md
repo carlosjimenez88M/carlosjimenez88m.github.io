@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-3"
-title: "Anatomía de un Pipeline MLOps - Parte 3: el mismo modelo con cinco veces el error"
+title: "La API daba el mismo precio con 880 habitaciones que con 80"
 date: 2026-01-13
 lastmod: 2027-01-01
 draft: false
@@ -13,7 +13,7 @@ editorialNote:
   date: "1 de enero de 2027"
   text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases y el error de la API sin corregir. Ese error ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): el preprocesamiento se registra junto con el modelo, una prueba de paridad corre en el CI y `schemas.py` está en git. Ahora todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva. Los 3,4 puntos entre las dos corridas guardadas se leían aquí como la distancia entre los dos algoritmos, y no lo son."
 images: ["/img/social/mlops-part-3.png"]
-socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 3: el mismo modelo con cinco veces el error"
+socialImageAlt: "La API daba el mismo precio con 880 habitaciones que con 80"
 gist:
   holds: "El mismo random forest se equivoca un 20,40 % con los datos preparados como en el entrenamiento y un 107,01 % con los datos como los preparaba su API, en 4.128 distritos."
   fails: "Que el error le haya llegado a un usuario real: la API no tiene tráfico. Pasar la prueba de paridad no dice que el modelo sea bueno, solo que es el que evaluaste."
@@ -23,7 +23,7 @@ readerGuide:
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real. Las cifras vienen de la corrida guardada y de mediciones locales que la reproducen. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), con el error en su API."
 ---
 
-> **La serie:** [← Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)** | [Parte 4: un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)
+> **La serie:** [← Parte 1: ganó gradient boosting y se registró un random forest](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: el último eslabón entre un precio y sus datos no coincidía](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)** | [Parte 4: el chequeo de drift compara el dataset consigo mismo →](/es/post/anatomia-pipeline-mlops-parte-4/)
 
 El RandomForest que este proyecto registró en enero de 2026 se equivoca, en promedio, en un 20,40 % del valor que tiene que predecir. GradientBoosting, que también se probó, se equivoca en un 16,98 %. Entre las dos corridas guardadas hay 3,4 puntos de MAPE (el error porcentual absoluto medio). Ahora toma ese mismo RandomForest y pásale el test set tal como lo prepara la API que lo sirve. El error sube a 107,01 %.
 
@@ -223,7 +223,7 @@ X_test.assign(median_house_value=y_test,
               training_prediction=pipeline.predict(X_test)).to_parquet("test_raw.parquet")
 ```
 
-Al API ya no le hace falta un preprocesador propio. Carga el archivo y le pasa la fila cruda:
+A la API ya no le hace falta un preprocesador propio. Carga el archivo y le pasa la fila cruda:
 
 ```python
 pipeline = joblib.load("housing_pipeline.joblib")
@@ -313,7 +313,7 @@ def test_serving_reproduces_training_predictions():
     np.testing.assert_allclose(served, expected, rtol=1e-6)
 ```
 
-Con el pipeline guardado, pasa. La misma comparación, hecha a través del preprocesador del propio API, falla así:
+Con el pipeline guardado, pasa. La misma comparación, hecha a través del preprocesador de la propia API, falla así:
 
 ```
 E       Not equal to tolerance rtol=1e-06, atol=0
@@ -891,6 +891,8 @@ Esta es la lista de febrero. La primera fila se hizo en diciembre, y también se
 
 Redis para guardar predicciones en caché solo hace falta si la latencia llega a ser un problema. Yo dejaría fuera también Kafka, Kubernetes y servir varios modelos a la vez: un solo servicio HTTP en Cloud Run, que agrega instancias por su cuenta, es un comienzo más simple. Este proyecto no tiene prueba de carga, así que no puedo decir hasta dónde aguantaría.
 
+También tardó meses en llegar a este estado, y no necesitas implementarlo entero el primer día. Mi regla es el sistema más simple que cumpla los requisitos, pero comprobando primero que los cumple.
+
 ### Con otro dataset, algunas decisiones cambiarían
 
 El KMeans se eligió con el silhouette y no con la validación cruzada del modelo completo, que es más rigurosa y más lenta. Aquí importa poco, porque `cluster_label` pesa 0,0048. Si el clustering es importante en tu modelo, reconsidéralo.
@@ -899,13 +901,15 @@ Los 60 runs del sweep son un presupuesto razonable para un dataset de este tama�
 
 El MAPE funciona con estos precios, que van de unos 15.000 a 500.000 dólares y nunca son cero. Con valores cercanos a cero la división se dispara, y si lo que te preocupa son los errores grandes, usa RMSE.
 
-### Lo que cuesta la prueba de paridad
+### La primera versión de esta parte elogiaba el truco {#lo-que-cuesta-la-prueba-de-paridad}
 
-La prueba cabe en pocas líneas, pero pide algo a cambio. Cada entrenamiento tiene que dejar guardadas unas filas crudas con sus predicciones, y la API tiene que cargar el mismo módulo y la misma versión de scikit-learn que las produjeron.
+Cuando salió esta parte, en enero, presentaba el KMeans sintético como un truco digno de copiar, y avisaba del riesgo: algunas etiquetas saldrían distintas y el MAPE se movería menos de un 0,3 %. Eso último se sostuvo. En el test set, los clusters equivocados cuestan 0,04 puntos.
 
-Casi todo lo demás puede esperar. Este proyecto tardó meses en llegar a este estado, y no necesitas implementarlo entero el primer día. Empieza por versionar con git y un `requirements.txt`, y escribe unos cuantos smoke tests, con esta prueba entre los primeros. Después vienen Docker, el CI, MLflow y el [monitoreo](/es/post/anatomia-pipeline-mlops-parte-4/), en ese orden. Mi regla es el sistema más simple que cumpla los requisitos, pero comprobando primero que los cumple.
+Un poco más adelante, la misma versión decía que el preprocesamiento vivía en una sola clase, compartida por el entrenamiento y la API. El ejemplo que seguía a esa frase ya mostraba dos clases, con nombres distintos. Ahí estaba el error de casi 87 puntos, descrito como la garantía contra este mismo problema. El riesgo que quedó anotado resultó inofensivo, y el que hizo el daño estaba anotado como resuelto.
 
-Con la prueba puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a poder decirle si esos puntos llegan a la API.
+La prueba de paridad no depende de que alguien dude de la frase correcta. Pide poco: que cada entrenamiento deje guardadas unas filas crudas con sus predicciones, y que la API cargue el mismo módulo y la misma versión de scikit-learn que las produjeron. Con ella puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a poder decirle si esos puntos llegan a la API.
+
+El 107,01 % no le llegó a nadie, porque la API no tiene tráfico. Los 32 tests que pasaban no tuvieron nada que ver con eso. Con tráfico, ¿quién se habría dado cuenta? Por ahí empieza la [Parte 4](/es/post/anatomia-pipeline-mlops-parte-4/).
 
 ## Referencias y recursos
 
@@ -924,5 +928,5 @@ Con la prueba puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a
 
 ---
 
-**[← Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/)** | **[Parte 4: un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)**
+**[← Parte 2: el último eslabón entre un precio y sus datos no coincidía](/es/post/anatomia-pipeline-mlops-parte-2/)** | **[Parte 4: el chequeo de drift compara el dataset consigo mismo →](/es/post/anatomia-pipeline-mlops-parte-4/)**
 

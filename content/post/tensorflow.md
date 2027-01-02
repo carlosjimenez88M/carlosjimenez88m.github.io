@@ -1,5 +1,5 @@
 ---
-title: "Why TensorFlow Lost Ground to PyTorch"
+title: "The TensorFlow I Met in Géron's Book Lost Ground to PyTorch"
 date: 2025-05-12
 lastmod: 2027-01-01
 draft: false
@@ -7,7 +7,7 @@ description: "By 2022, almost 92% of the Hugging Face models available in only o
 categories: ["MLOps", "Edge Computing"]
 tags: ["tensorflow", "pytorch", "mlflow", "edge-ai", "deep-learning"]
 images: ["/img/social/tensorflow-pytorch.png"]
-socialImageAlt: "Why TensorFlow Lost Ground to PyTorch"
+socialImageAlt: "The TensorFlow I Met in Géron's Book Lost Ground to PyTorch"
 readerGuide:
   summary: "An essay from May 2025. It still serves to understand why so much published work is in PyTorch, and what to ask before a team chooses a framework."
   scope: "An opinion essay from May 2025, with Google searches up to that month and model and paper counts from an analysis by AssemblyAI. Searches aren't usage. I haven't measured either framework here."
@@ -39,6 +39,8 @@ Those percentages tell us where people went, but not why. In at least one case, 
 
 Neither reason has to do with which framework they liked better. They also left a door open, since they'd use a different one when there was a specific technical reason to.
 
+Those two reasons, turned into questions, are what I'd ask a team that's about to choose a framework: how long it takes to get from an idea to a running experiment, and what stack it already shares.
+
 ## Google was moving to JAX, too
 
 In parallel, Google was putting more of its research into JAX, its library for numerical computing on GPUs, and Flax, which adds neural networks to it. In May 2025 JAX hadn't reached mainstream adoption. What I saw from outside were two details: the official TensorFlow YouTube channel was publishing far less often, and newer Google research releases were being built with JAX. I read that as a move away from TensorFlow. I'm not citing a statement from Google here, because I don't have one.
@@ -53,10 +55,12 @@ The map by country caught my attention even more:
 
 {{< figure class="wide" src="/img/tf2.png" alt="Google Trends map by country: TensorFlow (blue) leads in most of Latin America, India, Indonesia, Spain, Turkey, Ukraine and several African countries; PyTorch (red) leads in the United States, Canada, Russia, China and Australia. The list of regions with the most interest in TensorFlow shows Ecuador, Colombia, Iraq, Indonesia and Peru" caption="Google Trends by region, sorted by interest in TensorFlow. Part of the screenshot is in Spanish." >}}
 
-TensorFlow, in blue, still leads the searches in most of Latin America, in the African countries with data, in India, and in part of Eastern Europe, such as Ukraine. The five places with the most interest in it are Ecuador, Colombia, Iraq, Indonesia, and Peru. These are searches, not usage in industry. The map doesn't say who is still searching for it or why, and that would be worth finding out.
+TensorFlow, in blue, still leads the searches in most of Latin America, in the African countries with data, in India, and in part of Eastern Europe, such as Ukraine. The five places with the most interest in it are Ecuador, Colombia, Iraq, Indonesia, and Peru. These are searches, not usage in industry.
 
 ## On a team, taste comes later
 
-TensorFlow didn't lack potential. What people needed changed faster than the framework did. Its future might lie in areas like home automation and models that run on small devices.
+TensorFlow didn't lack potential. It had Google behind it, good documentation, and the better tools for getting to production, and it still lost ground. As I read it, the gap opened earlier, between the idea and the first experiment: what people needed changed faster than the framework did. It isn't the first tool I've seen fade. R stayed mostly with statisticians and academics, and Flask has been giving way to FastAPI. TensorFlow's future might lie in areas like home automation and models that run on small devices.
 
-So before choosing a framework for a team, I'd ask two things: how long it takes that team to get from an idea to a running experiment, and what stack it already shares. I may personally enjoy working with TensorFlow, but in production environments, that choice could come at a cost if it's not aligned with the team's common stack.
+I may personally enjoy working with TensorFlow, but in production environments, that choice could come at a cost if it's not aligned with the team's common stack.
+
+What I can't explain yet is the map. Colombia, where I'm from, ranks second in interest in TensorFlow, between Ecuador and Iraq. It could be students following a course from years ago, or teams keeping alive a system they already had, and the searches don't tell them apart.

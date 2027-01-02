@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
 lastmod: 2027-01-01
-title: "Antes de pedir más datos, averigua qué error tienes"
+title: "Pedir más datos cuando lo que falta son los pétalos"
 draft: false
 description: "Al predecir con una recta el avance de la diabetes a partir del IMC, solo el 0,6 % del error de prueba era la parte que más datos pueden reducir."
 categories: ["Statistical Learning"]
@@ -12,7 +12,7 @@ series:
   - Statistical Learning
   - Machine Learning
 images: ["/img/social/statistical-learning.png"]
-socialImageAlt: "Antes de pedir más datos, averigua qué error tienes"
+socialImageAlt: "Pedir más datos cuando lo que falta son los pétalos"
 readerGuide:
   summary: "Con un modelo fijo, juntar más datos solo reduce una parte del error. Para predecir el avance de la diabetes con el IMC, ninguna curva le ganó a una recta; en Advertising hizo falta un modelo más flexible, y en Iris, medir también los pétalos. El recorrido sigue el capítulo 2 de ISLP, con fórmulas y código."
   scope: "Un ensayo didáctico con datasets pequeños y conocidos. Algunos resultados cambian con la semilla, y los errores de KNN son algo optimistas porque salen de los mismos folds con los que se eligió K."
@@ -591,17 +591,13 @@ $$n = O\!\left(\frac{1}{\varepsilon}\left(\text{VC}(\mathcal{H}) \ln\frac{1}{\va
 
 El requisito crece más o menos en proporción a la dimensión VC. Cuando ninguna hipótesis es perfecta, que es lo habitual, $\varepsilon$ es cuánto puedes quedar por encima de la mejor hipótesis de la clase, y la dependencia empeora de $1/\varepsilon$ a $1/\varepsilon^2$. Son cotas para el peor caso, y las redes neuronales con muchos más parámetros que ejemplos generalizan bastante mejor de lo que sugieren. Belkin y sus coautores (2019) describen cómo el error puede volver a bajar pasado el punto en que el modelo memoriza la muestra, el *double descent*. Todavía se investiga por qué ocurre.
 
-## Antes de pedir más datos, averigua qué error tienes
+## A cada dataset le faltaba una cosa distinta {#antes-de-pedir-más-datos-averigua-qué-error-tienes}
 
-Imagina que administras un hospital y te ofrecen un modelo que predice qué pacientes de la UCI se van a deteriorar en las próximas seis horas. Acierta el 89 % de las veces con datos que no usó para entrenar. ¿Pagarías por ampliar la muestra?
+En Advertising faltaba la forma. Con los mismos 200 mercados, pasar de un modelo lineal a uno cúbico bajó el error de prueba de 3,07 a 0,74. En Iris faltaban los pétalos: con ellos, el error de KNN pasó del 18,7 % al 2,7 %. Juntar más filas de lo mismo habría ayudado poco a la recta del IMC y al modelo lineal de Advertising. El que sí las necesitaba era el cúbico, que con 16 mercados tenía un error de 208.
 
-Primero pide las curvas de aprendizaje. Si el error de prueba está muy por encima del de entrenamiento y sigue bajando, como el del polinomio con pocos mercados, los datos nuevos pueden servir. Si los dos ya se juntaron, prueba un modelo más flexible en las mismas particiones; si el error baja, como en Advertising, una parte era sesgo. Si no baja, como con el IMC, busca una variable que falte, como los pétalos. Puede que nada funcione y estés en el piso, pero el error de prueba no te lo va a confirmar.
+Nada de eso se ve en una sola cifra. Hicieron falta las curvas de aprendizaje y un segundo modelo probado en las mismas particiones. Piensa en un hospital al que le ofrecen un modelo que predice qué pacientes de la UCI se van a deteriorar en las próximas seis horas, y que acierta el 89 % de las veces con datos que no usó para entrenar. Ese 89 % no dice si lo mejoraría una muestra más grande, un modelo más flexible o una medida que nadie ha tomado. Tampoco dice cómo le va con los pacientes de los bordes, donde hasta la recta del IMC se movía más. Y si la pregunta es qué pasaría al cambiar un tratamiento, ningún error de prueba la contesta: [necesitas un experimento, o unos supuestos](/es/post/2026-12-29-what-happens-if-you-intervene/) que alguien del hospital esté dispuesto a defender.
 
-De paso, pide el error de los pacientes que están en los bordes. Y si lo que quieres saber es qué pasaría al cambiar un tratamiento, ninguna de estas pruebas alcanza: [necesitas un experimento, o unos supuestos](/es/post/2026-12-29-what-happens-if-you-intervene/) que alguien del hospital esté dispuesto a defender.
-
-Hay que entrenar muchas veces lo mismo, ajustar un modelo que quizá descartes y, a veces, salir a medir algo que nadie había medido, que puede ser más caro que juntar más filas de lo mismo.
-
-Si quieres seguir, el propio ISLP es el camino natural: regresión lineal en profundidad (capítulo 3), clasificación (capítulo 4), remuestreo (capítulo 5) y regularización (capítulo 6). La pregunta es la misma en todos: ¿qué estás suponiendo, y cómo se nota en el error cuando el supuesto es falso?
+En el caso del IMC seguimos sin saber qué falta. De los 3.904,16, solo 22,42 son varianza, y este experimento no puede decir cuánto del resto es sesgo y cuánto es ruido. Yo seguiría con las nueve variables que quedaron fuera y con los capítulos siguientes de ISLP: regresión lineal (3), clasificación (4), remuestreo (5) y regularización (6). Si el error baja al meter esas variables, una parte de ese resto venía de mirar solo el IMC.
 
 ## Referencias
 

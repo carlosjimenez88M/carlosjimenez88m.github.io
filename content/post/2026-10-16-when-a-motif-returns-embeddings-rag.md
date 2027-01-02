@@ -2,17 +2,17 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-16T00:00:00-06:00
 lastmod: 2027-01-01
-title: "When the Motif Returns, Does Its Meaning Return Too?"
+title: "A Promise and Its Rejection in Maluma, the Closest of Eight Pairs"
 description: "Of eight passages that return in the Beatles, Metallica, and Maluma, the pair two embedding models find most alike holds a promise and its rejection."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evaluation"]
 draft: false
 images: ["/img/social/motif-returns.png"]
-socialImageAlt: "When the motif returns, does its meaning return too? The Beatles, Metallica, and Maluma featuring Farina."
+socialImageAlt: "A Promise and Its Rejection in Maluma, the Closest of Eight Pairs"
 gist:
   holds: "Two passages being alike doesn't say whether the motif keeps its meaning: a promise and its refusal are the closest pair of the eight."
   fails: "The counts as general rules: these are eight hand-picked cases, and the failures belong to this setup."
-  who: "One OpenAI model and one Anthropic model classified the passages, and I set their labels against my own reading. No other person has reviewed either one."
+  who: "An AI drafted the close readings and the 56 test sentences, and I checked them. One OpenAI model and one Anthropic model also classified the passages. No other person has reviewed any of it."
   listen:
     - { label: "Puesto Pa' Ti", url: "https://music.apple.com/us/album/puesto-pa-ti-feat-farina/1461912465?i=1461912747" }
     - { label: "And I Love Her", url: "https://music.apple.com/us/album/and-i-love-her/1441164416?i=1441164421" }
@@ -43,17 +43,17 @@ The passages come from the original editions of four albums: [13 tracks on *A Ha
 
 I chose the eight returns after a first reading, so that they'd show different mechanisms, and counting how many of them change would mostly describe my selection. These are also lyrics read on a page. [Elizabeth Margulis](https://collaborate.princeton.edu/en/publications/repetition/) studies how a repeated sound can be perceived differently, and none of that is measured here.
 
-Besides my reading there are two others, one from an OpenAI model and one from an Anthropic model, which classify each return. They're small models, `gpt-5.4-mini` and Claude Haiku 4.5. The labels that come up most are *stable* and *recontextualized*, meaning that what surrounds the motif has changed its sense. I use them to argue with my own reading, not to settle it.
+An AI drafted the eight close readings that follow, and I checked them; when I say "my reading," that's the one I mean. There are two others, one from an OpenAI model and one from an Anthropic model, which classify each return. They're small models, `gpt-5.4-mini` and Claude Haiku 4.5. The labels that come up most are *stable* and *recontextualized*, meaning that what surrounds the motif has changed its sense. I use them to argue with my reading, not to settle it.
 
 ## In The Beatles, two returns hold still and two come back with something more
 
-"And I Love Her" resists my wish to find a drama in it, and that's why I start there. The voice offers affection and receives tenderness; later it says the bond will last, and the declaration returns alongside images of the night sky. Between one appearance and the next there's no loss, no separation, no reconciliation. The permanence is something the singer claims, not an outcome the song has demonstrated, and it comes with a condition, which is staying near the person they love. Repeating the declaration already does something: it can reassure the other person or keep up the speaker's own confidence. But calling it a turn would explain less than accepting its constancy. Both readers classify it as stable, whether they receive only the two blocks of the return or all of them.
+"And I Love Her" resists any wish to find a drama in it, and that's why it comes first. The voice offers affection and receives tenderness; later it says the bond will last, and the declaration returns alongside images of the night sky. Between one appearance and the next there's no loss, no separation, no reconciliation. The permanence is something the singer claims, not an outcome the song has demonstrated, and it comes with a condition, which is staying near the person they love. Repeating the declaration already does something: it can reassure the other person or keep up the speaker's own confidence. But calling it a turn would explain less than accepting its constancy. Both readers classify it as stable, whether they receive only the two blocks of the return or all of them.
 
-{{< figure class="wide" link="/img/motif-arcs/beatles-returns.svg" src="/img/motif-arcs/beatles-returns.svg" alt="Four Beatles close readings show stable assurance, acknowledgment of love, uncertainty about the future, and changed valuation of having no destination" caption="My readings. Each row has the first appearance, the relevant context, and the chosen return, with the number of the block they come from (B002 is the song's second block). The context can lie inside the return itself, so these aren't three successive events." >}}
+{{< figure class="wide" link="/img/motif-arcs/beatles-returns.svg" src="/img/motif-arcs/beatles-returns.svg" alt="Four Beatles close readings show stable assurance, acknowledgment of love, uncertainty about the future, and changed valuation of having no destination" caption="The close readings. Each row has the first appearance, the relevant context, and the chosen return, with the number of the block they come from (B002 is the song's second block). The context can lie inside the return itself, so these aren't three successive events." >}}
 
 In "I'm Happy Just to Dance with You," dancing is enough at first, and the voice sets limits on physical intimacy. Near the end, the line that returns arrives with love beside it. I have to be careful about calling that a discovery, because the opening already anticipates it; the ending acknowledges it out loud. The limits still stand, and the dance remains most of what it was allowed to be, except that now it's also the occasion on which someone admits what they feel. Both readers call it recontextualized, with the two blocks or with all of them.
 
-"Something" made me withdraw a reading I wanted to defend. The [lyric](https://www.thebeatles.com/something) states a wish to stay and later admits to not knowing whether love will grow. I first described that doubt as a qualification of the commitment that returns. But the commitment was about the present, and it had never promised to know the future. You can want to stay today without knowing what comes after, and the song says both things without letting one correct the other. With all the blocks, both readers call it stable. Their vote doesn't settle the interpretation, though it did give me a reason to distrust my enthusiasm for finding a turn.
+"Something" cost the essay a reading. The [lyric](https://www.thebeatles.com/something) states a wish to stay and later admits to not knowing whether love will grow. The first draft described that doubt as a qualification of the commitment that returns. But the commitment was about the present, and it had never promised to know the future. You can want to stay today without knowing what comes after, and the song says both things without letting one correct the other. With all the blocks, both readers call it stable. Their vote doesn't settle the interpretation, though it is a reason to distrust the enthusiasm for finding a turn.
 
 The clearest change of the four is in "You Never Give Me Your Money." The phrase "nowhere to go" first appears among spent money and lost work. In the next block, it's paired with a positive description of that same condition. The circumstances don't need to be any different: having nowhere to go can be a closed future, and it can be freedom from obligations. The departure scene is a tempting explanation, but when the phrase returns the song hasn't gotten to it yet. It isn't certain, either, that the montage tells one person's life. Both readers call it recontextualized with any of the three contexts they were given.
 
@@ -111,7 +111,7 @@ It's also good for finding relatives across albums. If you average the four uniq
 
 ### A possibility can land closer than a paraphrase
 
-Blocks mix voices. To look at negation by itself takes simpler sentences, and work like [SemAntoNeg](https://aclanthology.org/2022.blackboxnlp-1.20/) already poses the problem: telling a rewording from a change of meaning through negation or antonyms. I wrote four situations in English and Spanish. Before getting any vectors, I fixed for each one a base statement, a paraphrase, a negation, and changes of participant, time, modality, and topic, 56 sentences in all. "Elena wants to stay in this city this year," for example, is compared with its negation and with another way of saying the same thing. Denying it doesn't assert that Elena wants to leave.
+Blocks mix voices. To look at negation by itself takes simpler sentences, and work like [SemAntoNeg](https://aclanthology.org/2022.blackboxnlp-1.20/) already poses the problem: telling a rewording from a change of meaning through negation or antonyms. An AI drafted sentences for four situations in English and Spanish, and I checked them. Each situation has a base statement, a paraphrase, a negation, and changes of participant, time, modality, and topic, 56 sentences in all, fixed before getting any vectors. "Elena wants to stay in this city this year," for example, is compared with its negation and with another way of saying the same thing. Denying it doesn't assert that Elena wants to leave.
 
 {{< figure class="wide" link="/img/motif-arcs/en/convergence-controlled-negation.svg" src="/img/motif-arcs/en/convergence-controlled-negation.svg" alt="Eight bilingual templates compare paraphrase-to-base and negation-to-base cosine scores for small and large, with their paired margins" caption="The margin is the paraphrase's similarity minus the negation's. In small it's negative in three of the eight templates, one of them nearly a tie; in large, in none. These are four situations in two languages, not eight independent trials." >}}
 
@@ -159,7 +159,7 @@ With the whole song, the readers agree on the relation in all eight cases, one m
 
 That they agree so little on events may say more about the question than about the readers. The options were `actual`, `recalled`, `quoted`, `hypothetical`, `none`, and `unclear`, and an event that's quoted or recalled may also have happened. The category forced a choice between things that can be true together. More votes won't fix that; the question has to be rebuilt. The [evidence explorer](/research/motif-arcs/returns.html) puts the passages, the contexts, the readings, and the failed citations side by side, with paraphrases in place of lyrics.
 
-## Write down who is speaking, and check what the model was given
+## To follow a motif, you need to know who is speaking {#write-down-who-is-speaking-and-check-what-the-model-was-given}
 
 In these eight cases, the motif sometimes brings its meaning back and sometimes brings only the words. Similarity doesn't tell one from the other, and a model that cites the right passage may never have received it.
 
@@ -167,13 +167,13 @@ What I propose is to use similarity as a pointer to the passages worth opening. 
 
 {{< figure class="wide" link="/img/motif-arcs/en/convergence-argument-map.svg" src="/img/motif-arcs/en/convergence-argument-map.svg" alt="Editorial proposition maps for Something, Master of Puppets, and Puesto Pa Ti distinguish persistence, compatibility, and an objection from another role" caption="The arrows name relations I propose; they don't prove that one claim causes another. In Puesto Pa’ Ti I separated two voices that share a block. In Master of Puppets, I infer the role of whoever commands from how it addresses the person who depends on it." >}}
 
-These maps are drawn by hand; no model learned their positions. In "Something," the two claims are about different times and can hold together. In "Master of Puppets," the command persists while someone objects to its authority. In "Puesto Pa' Ti," one voice rejects what the other offers, and keeping them apart prevents us from telling that exchange as one person's emotional growth.
+These maps come from the close readings; no embedding set their positions. In "Something," the two claims are about different times and can hold together. In "Master of Puppets," the command persists while someone objects to its authority. In "Puesto Pa' Ti," one voice rejects what the other offers, and keeping them apart prevents us from telling that exchange as one person's emotional growth.
 
 The workflow that ran already checks each cited ID against the IDs of the passages the model received. Any RAG system should do that. It confirms the passage was available, not that it supports the interpretation. What's missing is to separate each speaker's turns and record their claims; when a voice it needs isn't there, to retrieve again or stop; and when the readers disagree about who's speaking, to keep both versions with their sources. That graph doesn't exist yet.
 
 Neither do the comparisons that would tell us whether it works. All of them need the same pair of passages in every condition, and the criteria fixed before looking. One is to split the same utterances by speaker instead of every six lines, single-word hooks included, and see whether the refusal is recovered. Another is to supply the same passages in order and shuffled, with the same budget. We could also remove only the passage we credit with the reason, put in another of similar size, and see whether the interpretation loses its support. The sentence control needs more paraphrases, negations with other scopes, and cases set aside before anything is tuned. And there's the singing voice, which exists here only in writing: what changes when we add the music, or when we ask the people listening?
 
-All of this costs the work that similarity promised to save. Someone has to separate by hand the voices that share a block, and we have to accept a system that will sometimes say it's missing one and leave it there. In "Puesto Pa' Ti," the voice that got lost was the one saying no.
+For now there are eight cases, and they pull in two directions. I went looking for change, and with the whole song in view both models leave four of the returns where they were. But the pair that both embedding models find closest is the one where somebody refuses. Given two similar passages from that song, both language models heard one person moving toward a reconciliation. In "Puesto Pa' Ti," the voice that got lost was the one saying no.
 
 <details>
 <summary><strong>Experiment record and practical limits</strong></summary>

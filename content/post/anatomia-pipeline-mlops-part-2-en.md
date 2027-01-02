@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-2"
-title: "Anatomy of an MLOps Pipeline - Part 2: From a Price Back to Its Data with MLflow"
+title: "The Last Link Between a Price and Its Data Didn't Match"
 date: 2026-01-13
 lastmod: 2027-01-01
 draft: false
@@ -15,7 +15,7 @@ editorialNote:
   date: "December 29, 2026"
   text: "This article was rewritten. The earlier version described the project in February 2026, with the search in Weights & Biases and an API that prepared the data wrongly. Everything is now in MLflow, the API is fixed, and the figures come from a new run. Parts 1, 3, and 4 still describe the February repository."
 images: ["/img/social/mlops-part-2.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 2: From a Price Back to Its Data with MLflow"
+socialImageAlt: "The Last Link Between a Price and Its Data Didn't Match"
 gist:
   holds: "From the `model_version` line in a response you can get back to the 60 trials and the training data, and the API gives the same 4,128 prices as training, to within a millionth of a dollar."
   fails: "That every future change will show. The data digest only looks at the first 10,000 rows, and step 5 still chooses the algorithm on the test data."
@@ -28,7 +28,7 @@ readerGuide:
       url: "/research/mlops-part-2/runs.json"
 ---
 
-> **The series:** [← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Five Times the Error →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)
+> **The series:** [← Part 1: gradient boosting won and a random forest got registered](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: the same price for 880 rooms as for 80 →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: the drift check compares the dataset with itself →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 A district by San Francisco Bay goes into this project's API and comes out as 445,521.63 dollars. The value in the dataset is 452,600. Next to the price there's one more line:
 
@@ -46,7 +46,7 @@ The answer should be written down, and that last line should be enough to find i
 <a name="wandb-vs-mlflow"></a>
 ## One place to look
 
-Until recently this project kept its history in two places. Weights & Biases had the hyperparameter search and the API logs; MLflow had the model versions. To get from a version to the search that produced it, you copied an identifier from one tool and pasted it into the other, with two sets of credentials.
+Until recently this project kept its history in two places. Weights & Biases had the hyperparameter search and the API logs; MLflow had the model versions. To get from a version to the search that produced it, you copied an identifier from one tool and pasted it into the other, with two sets of credentials. The first version of this part defended that split: W&B to experiment, MLflow to govern the models.
 
 Now everything is in MLflow. A pipeline run is a tree: one parent run, a child for each of the seven steps and, inside steps 5 and 6, a run (MLflow's record of one execution) for every model that was tried. The one from December 29 has 73 and took 57 minutes, of which 40 went into comparing algorithms and 16 into the search.
 
@@ -237,10 +237,10 @@ The fourth is fixed with one line, and the third by requiring `healthy`. The fir
 
 The two failures in this run have something in common. The pipeline finished fine, the tests were green, and the records were complete. The failures showed up when I used those records for what they're kept for: taking a price and trying to get back to the data, loading the model from another machine.
 
-One test is missing here: taking any response from the API, giving the `model_version` line to someone who wasn't involved, and seeing how far they get. If they stop before the data, that's the next thing to fix.
+But that was done knowing the project. What's still missing is to take any response from the API, give the `model_version` line to someone who wasn't involved, and see how far they get. And even if they reach the end, what's waiting there is a digest that looked at 10,000 of the 16,512 training rows.
 
 The code is on the repository's [`cap2-end_to_end` branch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end), and the two fixes are in [pull request 4](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/4).
 
 ---
 
-**[← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/)** | **[Part 3: The Same Model at Five Times the Error →](/post/anatomia-pipeline-mlops-part-3-en/)**
+**[← Part 1: gradient boosting won and a random forest got registered](/post/anatomia-pipeline-mlops-part-1-en/)** | **[Part 3: the same price for 880 rooms as for 80 →](/post/anatomia-pipeline-mlops-part-3-en/)**

@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
 lastmod: 2027-01-01
-title: "The Refrain Loses Ground: 25 Years of Queens of the Stone Age Lyrics"
+title: "Queens of the Stone Age Backwards, and the Measure Can't Tell"
 description: "Across 88 Queens of the Stone Age lyrics, repeated lines fall from 35% on the first three albums to 21% on the last three. But the score I used to ask whether the songs move forward is the same backwards."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Queens of the Stone Age", "lyrics", "narrative", "embeddings", "evaluation"]
 draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
-socialImageAlt: "The refrain loses ground: 25 years of Queens of the Stone Age lyrics."
+socialImageAlt: "Queens of the Stone Age Backwards, and the Measure Can't Tell"
 gist:
   holds: "The lyrics repeat fewer lines: from 35% on the first three albums to 21% on the last three. You can see it by counting, without AI."
   fails: "That the songs move toward something. The measure I used gives the same number with the lyric reversed, and only one song passes another test, barely."
@@ -117,10 +117,8 @@ Read "Fortress" from the last stanza to the first. The voice starts by offering 
 
 That blindness belonged to the measure, and I pinned it on the vectors. About the band, my ear was too quick. I heard one change where there seem to be two, eight years apart: from 2005 on, the lyrics repeat less, and the arcs both readers agree on don't become common until 2013. I still don't know what brought the second one. And the tests don't confirm what I heard in "Fortress." Drift had no way to contradict me, and the axis that sees the song move forward was written after reading it.
 
-The next time a measure tells you something about a text, ask what would have to happen for it to say something else. Give it the same text with the passages in reverse order. If the number doesn't move, find out whether any text could move it; with drift, none can. Then cut the text into pieces of another size and see whether the finding is still there. And before you rely on your own reading, get one from somebody who doesn't know what you were hoping to find. If you're going to measure along an axis, have somebody who hasn't read the text write its poles.
+One question would have spared me the first version: is there any song that would get a different number out of this measure when read backward? With drift, there isn't one. What stands up best in the whole study is still the count of repeated lines, and that takes no model at all.
 
-<span id="what-still-needs-human-eyes"></span>That's exactly what this study still needs: two or three people who don't know the album, the year, or what the models said. They'd read the fourteen lyrics, "Fortress," and the eight longest from 2005–2007, and before anyone asked them about an arc, they'd be asked what the voice is doing in each stanza, whether it's telling, asking, offering, or promising.
-
-Reversing a text takes one line of code. Finding those people takes a good deal longer, and at the end of it you may have to take back something you've already published. This essay has taken back four conclusions, and the address of this page still carries one of them: *from loop to arc*.
+<span id="what-still-needs-human-eyes"></span>Whether there was a second change, and whether it's the one I heard, is for other readers to say: two or three people who don't know the album, the year, or what the models said. They'd read the fourteen lyrics, "Fortress," and the eight longest from 2005–2007, and before anyone asked them about an arc, they'd be asked what the voice is doing in each stanza, whether it's telling, asking, offering, or promising. In the meantime, this essay has taken back four conclusions, and the address of this page still carries one of them: *from loop to arc*.
 
 *The full record (the cuts, the axes, the readers, the intervals, the limits, the versions, and the cost) is in [the study's methods](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/methods.md#study-record), and the changes are in [Methods and Corrections](/research-notes/).*

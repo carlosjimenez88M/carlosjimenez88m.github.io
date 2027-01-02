@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
 lastmod: 2027-01-01
-title: "Before You Ask for More Data, Find Out Which Error You Have"
+title: "Asking for More Data When the Petals Are What's Missing"
 draft: false
 description: "Predicting diabetes progression from BMI with a straight line, only 0.6% of the test error was the part that more data can shrink."
 categories: ["Statistical Learning"]
@@ -12,7 +12,7 @@ series:
   - Statistical Learning
   - Machine Learning
 images: ["/img/social/statistical-learning.png"]
-socialImageAlt: "Before You Ask for More Data, Find Out Which Error You Have"
+socialImageAlt: "Asking for More Data When the Petals Are What's Missing"
 readerGuide:
   summary: "With a fixed model, collecting more data only shrinks one part of the error. No curve beat a straight line at predicting how diabetes progresses from BMI; Advertising needed a more flexible model, and Iris needed the petals measured too. The walkthrough follows Chapter 2 of ISLP, with formulas and code."
   scope: "A teaching essay built on small, well-known datasets. Some results change with the random seed, and the KNN errors are slightly optimistic because they come from the same folds used to choose K."
@@ -591,17 +591,13 @@ $$n = O\!\left(\frac{1}{\varepsilon}\left(\text{VC}(\mathcal{H}) \ln\frac{1}{\va
 
 The requirement grows roughly in proportion to the VC dimension. When no hypothesis is perfect, which is the usual situation, $\varepsilon$ is how far you can end up above the best hypothesis in the class, and the dependence worsens from $1/\varepsilon$ to $1/\varepsilon^2$. These are worst-case bounds, and neural networks with far more parameters than examples generalize a good deal better than they suggest. Belkin and his coauthors (2019) describe how error can start falling again past the point where the model memorizes the sample, the *double descent*. Why it happens is still being studied.
 
-## Before you ask for more data, find out which error you have
+## Each dataset was missing something different {#before-you-ask-for-more-data-find-out-which-error-you-have}
 
-Imagine you're a hospital administrator and someone offers you a model that predicts which ICU patients will deteriorate in the next six hours. It's right 89% of the time on data it wasn't trained on. Would you pay for a bigger sample?
+In Advertising, what was missing was the shape. On the same 200 markets, going from a linear model to a cubic took test error from 3.07 to 0.74. In Iris it was the petals: with them, KNN's error went from 18.7% to 2.7%. More rows of the same would have done little for the straight line on BMI or for the linear model on Advertising. The model that did need them was the cubic, whose error with 16 markets was 208.
 
-Ask for the learning curves first. If test error is well above training error and still falling, like the polynomial's with only a few markets, new data may help. If the two have already met, try a more flexible model on the same splits; if the error drops, as it did in Advertising, part of it was bias. If it doesn't, as with BMI, look for a missing variable, like the petals. It may be that nothing works and you're at the floor, but the test error won't confirm it for you.
+None of that shows in a single score. It took the learning curves, and a second model tried on the same splits. Picture a hospital that's offered a model to predict which ICU patients will deteriorate in the next six hours, and it's right 89% of the time on data it wasn't trained on. That 89% doesn't say whether a bigger sample would improve it, or a more flexible model, or a measurement nobody has taken. It doesn't say how the model does on the patients at the edges, where even the straight line on BMI moved most. And if the question is what would happen if you changed a treatment, no test error can answer it: [you need an experiment, or assumptions](/post/2026-12-29-what-happens-if-you-intervene/) that someone at the hospital is willing to defend.
 
-While you're at it, ask for the error on the patients at the edges. And if what you want to know is what would happen if you changed a treatment, none of these tests will do: [you need an experiment, or assumptions](/post/2026-12-29-what-happens-if-you-intervene/) that someone at the hospital is willing to defend.
-
-You have to train the same thing many times, fit a model you may throw away, and sometimes go out and measure something nobody had measured, which can be more expensive than collecting more rows of the same.
-
-If you want to continue from here, ISLP itself is the natural path: linear regression in depth (Chapter 3), classification (Chapter 4), resampling (Chapter 5), and regularization (Chapter 6). The question is the same in all of them: what are you assuming, and what does the error look like when the assumption is wrong?
+With BMI we still don't know what's missing. Of the 3,904.16, only 22.42 is variance, and this experiment can't say how much of the rest is bias and how much is noise. I'd go on with the nine variables that were left out, and with the next chapters of ISLP: linear regression (3), classification (4), resampling (5), and regularization (6). If the error drops when those variables go in, part of that remainder came from looking at BMI alone.
 
 ## References
 

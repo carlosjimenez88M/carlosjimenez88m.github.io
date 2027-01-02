@@ -2,17 +2,17 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-16T00:00:00-06:00
 lastmod: 2027-01-01
-title: "Cuando vuelve el motivo, ¿vuelve también su significado?"
+title: "Una promesa y su rechazo en Maluma, el par más parecido de ocho"
 description: "De ocho pasajes que regresan en los Beatles, Metallica y Maluma, el par que dos modelos de embeddings ven más parecido contiene una promesa y su rechazo."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evaluation"]
 draft: false
 images: ["/img/social/motif-returns.png"]
-socialImageAlt: "Cuando vuelve el motivo, ¿vuelve también su significado? The Beatles, Metallica y Maluma con Farina."
+socialImageAlt: "Una promesa y su rechazo en Maluma, el par más parecido de ocho"
 gist:
   holds: "Que dos pasajes se parezcan no dice si el motivo conserva su sentido: una promesa y su rechazo son el par más parecido de los ocho."
   fails: "Las cuentas como reglas generales: son ocho casos elegidos a mano, y los fallos son de esta configuración."
-  who: "Un modelo de OpenAI y otro de Anthropic clasificaron los pasajes, y yo puse sus etiquetas frente a mi propia lectura. Ninguna otra persona ha revisado ni lo uno ni lo otro."
+  who: "Las lecturas de cerca y las 56 frases de prueba las redactó una IA y las revisé yo. Un modelo de OpenAI y otro de Anthropic clasificaron además los pasajes. Ninguna otra persona ha revisado nada de esto."
   listen:
     - { label: "Puesto Pa' Ti", url: "https://music.apple.com/us/album/puesto-pa-ti-feat-farina/1461912465?i=1461912747" }
     - { label: "And I Love Her", url: "https://music.apple.com/us/album/and-i-love-her/1441164416?i=1441164421" }
@@ -43,17 +43,17 @@ Los pasajes salen de las ediciones originales de cuatro discos: [13 pistas de *A
 
 Los ocho retornos los elegí después de una primera lectura, para que mostraran mecanismos distintos, y contar cuántos cambian describiría sobre todo mi selección. También es letra leída y no escuchada. [Elizabeth Margulis](https://collaborate.princeton.edu/en/publications/repetition/) estudia cómo un sonido que se repite puede percibirse de otra manera, y nada de eso se mide aquí.
 
-Además de mi lectura hay otras dos, la de un modelo de OpenAI y la de uno de Anthropic, que clasifican cada retorno. Son modelos pequeños, `gpt-5.4-mini` y Claude Haiku 4.5. Las etiquetas que más aparecen son *estable* y *recontextualizado*, que quiere decir que lo que rodea al motivo le cambió el sentido. Las uso para discutir con mi lectura, no para decidirla.
+Las ocho lecturas que siguen las redactó una IA y las revisé yo; cuando digo «mi lectura», hablo de esa. Hay otras dos, la de un modelo de OpenAI y la de uno de Anthropic, que clasifican cada retorno. Son modelos pequeños, `gpt-5.4-mini` y Claude Haiku 4.5. Las etiquetas que más aparecen son *estable* y *recontextualizado*, que quiere decir que lo que rodea al motivo le cambió el sentido. Las uso para discutir con mi lectura, no para decidirla.
 
 ## En The Beatles, dos retornos persisten y dos vuelven con algo más
 
-«And I Love Her» resiste mi deseo de encontrar un drama, y por eso empiezo por ella. La voz ofrece afecto y recibe ternura; después afirma que el vínculo durará, y la declaración regresa junto a imágenes del cielo nocturno. Entre una aparición y la otra no hay pérdida, ni separación, ni reconciliación. La permanencia es algo que afirma quien canta, no un resultado que la canción haya demostrado, y viene con una condición, que es seguir cerca de la persona amada. Repetir la declaración ya hace algo: puede tranquilizar al otro o sostener la confianza de quien habla. Pero llamarlo giro explicaría menos que aceptar su constancia. Los dos lectores lo clasifican como estable, tanto si reciben solo los dos bloques del retorno como si reciben todos.
+«And I Love Her» se resiste a que le encuentren un drama, y por eso va primero. La voz ofrece afecto y recibe ternura; después afirma que el vínculo durará, y la declaración regresa junto a imágenes del cielo nocturno. Entre una aparición y la otra no hay pérdida, ni separación, ni reconciliación. La permanencia es algo que afirma quien canta, no un resultado que la canción haya demostrado, y viene con una condición, que es seguir cerca de la persona amada. Repetir la declaración ya hace algo: puede tranquilizar al otro o sostener la confianza de quien habla. Pero llamarlo giro explicaría menos que aceptar su constancia. Los dos lectores lo clasifican como estable, tanto si reciben solo los dos bloques del retorno como si reciben todos.
 
-{{< figure class="wide" link="/img/motif-arcs/es/returns-beatles.svg" src="/img/motif-arcs/es/returns-beatles.svg" alt="Cuatro lecturas cercanas de The Beatles muestran una seguridad estable, el reconocimiento del amor, la incertidumbre sobre el futuro y un cambio en la valoración de no tener destino" caption="Son mis lecturas. Cada fila tiene la primera aparición, el contexto pertinente y el retorno elegido, con el número del bloque de donde salen (B002 es el segundo bloque de la canción). El contexto puede estar dentro del mismo retorno, así que no son tres hechos sucesivos." >}}
+{{< figure class="wide" link="/img/motif-arcs/es/returns-beatles.svg" src="/img/motif-arcs/es/returns-beatles.svg" alt="Cuatro lecturas cercanas de The Beatles muestran una seguridad estable, el reconocimiento del amor, la incertidumbre sobre el futuro y un cambio en la valoración de no tener destino" caption="Las lecturas de cerca. Cada fila tiene la primera aparición, el contexto pertinente y el retorno elegido, con el número del bloque de donde salen (B002 es el segundo bloque de la canción). El contexto puede estar dentro del mismo retorno, así que no son tres hechos sucesivos." >}}
 
 En «I’m Happy Just to Dance with You», al principio basta con bailar, y la voz pone límites a la intimidad física. Cerca del final, la frase que vuelve viene acompañada del amor. Debo tener cuidado con llamarlo descubrimiento, porque el comienzo ya lo anticipa; el final lo reconoce de forma explícita. Los límites siguen en pie y el baile conserva casi todo lo que se le permitía ser, solo que ahora es también la ocasión en que alguien admite lo que siente. Los dos lectores lo llaman recontextualizado, con los dos bloques o con todos.
 
-«Something» me hizo retirar una lectura que quería defender. La [letra](https://www.thebeatles.com/something) afirma un deseo de quedarse y más adelante admite que no sabe si el amor crecerá. Al principio describí esa duda como un matiz al compromiso que regresa. Pero el compromiso hablaba del presente, y nunca había prometido conocer el futuro. Se puede querer quedarse hoy sin saber qué pasará después, y la canción dice las dos cosas sin que una corrija a la otra. Con todos los bloques, los dos lectores lo llaman estable. Su voto no zanja la interpretación, aunque sí me dio una razón para desconfiar de mi entusiasmo por encontrar un giro.
+«Something» le costó al ensayo una lectura. La [letra](https://www.thebeatles.com/something) afirma un deseo de quedarse y más adelante admite que no sabe si el amor crecerá. El primer borrador describía esa duda como un matiz al compromiso que regresa. Pero el compromiso hablaba del presente, y nunca había prometido conocer el futuro. Se puede querer quedarse hoy sin saber qué pasará después, y la canción dice las dos cosas sin que una corrija a la otra. Con todos los bloques, los dos lectores lo llaman estable. Su voto no zanja la interpretación, aunque sí es una razón para desconfiar del entusiasmo por encontrar un giro.
 
 El cambio más claro de los cuatro está en «You Never Give Me Your Money». La frase «nowhere to go» aparece primero entre dinero agotado y trabajo perdido. En el bloque siguiente la acompaña una descripción positiva de esa misma condición. No hace falta que las circunstancias sean otras: no tener a dónde ir puede ser un futuro cerrado y puede ser estar libre de obligaciones. La escena de partida tienta como explicación, pero cuando vuelve la frase la canción todavía no ha llegado a ella; tampoco es seguro que el montaje cuente la vida de una sola persona. Los dos lectores lo llaman recontextualizado con cualquiera de los tres contextos que recibieron.
 
@@ -111,7 +111,7 @@ También sirve para encontrar parientes entre discos. Si se promedian los cuatro
 
 ### Una posibilidad puede quedar más cerca que una paráfrasis
 
-Los bloques mezclan voces. Para mirar la negación por separado hacen falta frases más simples, y trabajos como [SemAntoNeg](https://aclanthology.org/2022.blackboxnlp-1.20/) ya plantean ese problema: distinguir una reformulación de un cambio de significado por negación o por antónimos. Escribí cuatro situaciones en inglés y español. Antes de obtener los vectores fijé para cada situación una afirmación de partida, una paráfrasis, una negación y cambios de participante, tiempo, modalidad y tema, 56 frases en total. «Elena quiere quedarse en esta ciudad este año», por ejemplo, se compara con su negación y con otra manera de decir lo mismo. Negarlo no afirma que Elena quiera irse.
+Los bloques mezclan voces. Para mirar la negación por separado hacen falta frases más simples, y trabajos como [SemAntoNeg](https://aclanthology.org/2022.blackboxnlp-1.20/) ya plantean ese problema: distinguir una reformulación de un cambio de significado por negación o por antónimos. Una IA redactó frases para cuatro situaciones en inglés y español, y yo las revisé. Cada situación tiene una afirmación de partida, una paráfrasis, una negación y cambios de participante, tiempo, modalidad y tema, 56 frases en total, fijadas antes de obtener los vectores. «Elena quiere quedarse en esta ciudad este año», por ejemplo, se compara con su negación y con otra manera de decir lo mismo. Negarlo no afirma que Elena quiera irse.
 
 {{< figure class="wide" link="/img/motif-arcs/es/convergence-controlled-negation.svg" src="/img/motif-arcs/es/convergence-controlled-negation.svg" alt="Ocho plantillas bilingües comparan el coseno de la paráfrasis y el de la negación con la afirmación de partida, en small y large, con sus márgenes pareados" caption="El margen es la similitud de la paráfrasis menos la de la negación. En small es negativo en tres de las ocho plantillas, una de ellas casi un empate; en large, en ninguna. Son cuatro situaciones en dos idiomas, no ocho pruebas independientes." >}}
 
@@ -159,7 +159,7 @@ Con la canción completa, los lectores coinciden en la relación en los ocho cas
 
 Que en los sucesos coincidan tan poco quizá diga más de la pregunta que de los lectores. Las opciones eran en inglés, ocurrido (`actual`), recordado (`recalled`), citado (`quoted`), hipotético (`hypothetical`), ninguno (`none`) y poco claro (`unclear`), y un hecho citado o recordado también puede haber ocurrido. La categoría obligaba a escoger entre cosas que pueden ser ciertas a la vez. Más votos no arreglan eso; hay que rehacer la pregunta. El [explorador de evidencia](/research/motif-arcs/returns.html) (en inglés) pone lado a lado los pasajes, los contextos, las lecturas y las citas que fallaron, con paráfrasis en lugar de letras.
 
-## Anotar quién habla y comprobar qué recibió el modelo
+## Para seguir un motivo hay que saber quién habla {#anotar-quién-habla-y-comprobar-qué-recibió-el-modelo}
 
 En estos ocho casos, el motivo a veces trae de vuelta su significado y a veces trae solo las palabras. La similitud no distingue una cosa de la otra, y un modelo que cita el pasaje correcto puede no haberlo recibido.
 
@@ -167,13 +167,13 @@ Lo que propongo es usar la similitud como un puntero hacia los pasajes que hay q
 
 {{< figure class="wide" link="/img/motif-arcs/es/convergence-argument-map.svg" src="/img/motif-arcs/es/convergence-argument-map.svg" alt="Mapas editoriales de proposiciones de Something, Master of Puppets y Puesto Pa Ti distinguen la persistencia, la compatibilidad y una objeción de otro rol" caption="Las flechas nombran relaciones que propongo; no prueban que una afirmación cause otra. En Puesto Pa’ Ti separé dos voces que comparten un bloque. En Master of Puppets, infiero el papel de quien manda por la manera en que se dirige a quien depende de él." >}}
 
-Estos mapas están hechos a mano; sus posiciones no las aprendió ningún modelo. En «Something», las dos afirmaciones hablan de tiempos distintos y pueden sostenerse juntas. En «Master of Puppets», la orden persiste mientras alguien objeta su autoridad. En «Puesto Pa’ Ti», una voz rechaza lo que la otra ofrece, y tenerlas separadas impide contar ese intercambio como la evolución emocional de una sola persona.
+Estos mapas salen de las lecturas de cerca; sus posiciones no las puso ningún embedding. En «Something», las dos afirmaciones hablan de tiempos distintos y pueden sostenerse juntas. En «Master of Puppets», la orden persiste mientras alguien objeta su autoridad. En «Puesto Pa’ Ti», una voz rechaza lo que la otra ofrece, y tenerlas separadas impide contar ese intercambio como la evolución emocional de una sola persona.
 
 El flujo que se ejecutó ya comprueba que cada ID citado esté entre los de los pasajes que recibió el modelo. Cualquier RAG debería hacerlo. Confirma que el pasaje estaba disponible, no que sostenga la interpretación. Le faltaría separar los turnos de cada voz y registrar sus afirmaciones; cuando no encuentre una voz necesaria, volver a buscar o detenerse; y si los lectores discrepan sobre quién habla, guardar las dos versiones con sus fuentes. Ese grafo todavía no existe.
 
 Tampoco se han hecho las comparaciones que dirían si funciona. Todas necesitan el mismo par de pasajes en cada condición y los criterios fijados antes de mirar. Una es partir las mismas intervenciones por voz en vez de por seis líneas, con los ganchos de una palabra incluidos, y ver si la negativa se recupera. Otra es entregar los mismos pasajes en orden y permutados, con el mismo presupuesto. También se puede quitar solo el pasaje al que le atribuimos la razón, poner otro de tamaño similar y mirar si la interpretación pierde su apoyo. El control de frases pide más paráfrasis y negaciones con otros alcances, y hay que apartar casos nuevos antes de ajustar nada. Y queda la voz cantada, que aquí solo existe por escrito: qué cambia al agregar la música, o al preguntarle a quien escucha.
 
-Todo esto cuesta el trabajo que la similitud prometía ahorrar. Alguien tiene que separar a mano las voces que comparten un bloque, y hay que aceptar un sistema que a veces responda que le falta una y no conteste más. En «Puesto Pa’ Ti», la que se perdió era la que decía que no.
+Por ahora hay ocho casos, y tiran para dos lados. Yo iba buscando cambios, y con la canción completa los dos modelos dejan cuatro de los retornos donde estaban. Pero el par que los dos modelos de embeddings ven más cercano es el de la canción donde alguien se niega. Con dos pasajes parecidos de esa misma canción, los dos modelos de lenguaje oyeron a una sola persona que avanzaba hacia la reconciliación. En «Puesto Pa’ Ti», la voz que se perdió era la que decía que no.
 
 <details>
 <summary><strong>Registro del experimento y límites prácticos</strong></summary>

@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2026-06-16
 lastmod: 2027-01-01
-title: "Detectable, Not Separable: Four Beatles Albums in Embedding Space (1965–1969)"
+title: "Do the Beatles' Four Eras Show Up in Their Lyrics? Barely"
 description: "I compared the lyrics of 58 Beatles songs with three embedding models. They carry a faint trace of their album, and not enough to sort the songs back into records."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "BERTopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
@@ -14,14 +14,14 @@ series:
 aliases:
   - /tidytuesday/2026-06-16-beatles-evolution/
 images: ["/img/social/beatles-detectable.png"]
-socialImageAlt: "Detectable, Not Separable: Four Beatles Albums in Embedding Space (1965–1969)"
+socialImageAlt: "Do the Beatles' Four Eras Show Up in Their Lyrics? Barely"
 editorialNote:
   date: "January 1, 2027"
   text: "The album test was run again on the saved vectors, with 20,000 shuffles and in all three models. With Gemini, two of its three measures can't be told from chance, which this essay didn't say. Repeated lines explain why Abbey Road came first in similarity between consecutive lines. The figures were redrawn in each language."
 gist:
   holds: "The lyrics carry a trace of their album, stronger than chance: clear in two of the three models, marginal in the third."
   fails: "That the songs cluster by record: in the three models, between 68% and 73% of the links between similar songs cross from one to another. Chance would give about 76%."
-  who: "Programs and embedding models compared the written lyrics, and an AI agent ran the January 2027 recheck. What I hear in the songs is my own reading. The music wasn't measured."
+  who: "Programs and embedding models compared the written lyrics, and an AI agent ran the January 2027 recheck. An AI also drafted the readings of particular songs, and I checked them. The music wasn't measured."
   listen:
     - { label: "In My Life", url: "https://music.apple.com/us/album/in-my-life-2026-mix/6790866923?i=6790867218" }
     - { label: "Eleanor Rigby", url: "https://music.apple.com/us/album/eleanor-rigby-2022-mix/1642995371?i=1642995456" }
@@ -153,11 +153,11 @@ The [interactive version](/tidytuesday/2026-06-16-beatles-evolution/beatles_song
 | With a Little Help from My Friends | Sgt. Pepper's | 0.054 | 0.64 |
 | You Never Give Me Your Money | Abbey Road | 0.048 | 0.73 |
 
-It's a tempting coincidence, because both are easy to hear as hinges. In *Got to Get You into My Life* I see the bridge outward. McCartney disguises an ode to marijuana as a love song and wraps it in Stax and Motown brass. It keeps the words of pop romance, which tie it to the earlier songs, while it opens the door to other genres and to a countercultural subtext.
+It's a tempting coincidence, because both are easy to hear as hinges. *Got to Get You into My Life* is the bridge outward. McCartney disguises an ode to marijuana as a love song and wraps it in Stax and Motown brass. It keeps the words of pop romance, which tie it to the earlier songs, while it opens the door to other genres and to a countercultural subtext.
 
-*A Day in the Life* is the bridge inward, and it's built like one. Lennon's verses, which start from newspaper stories, collide with McCartney's domestic fragment, and what carries one into the other is a 24-bar orchestral crescendo. I hear it as the last great collaboration between the two of them, and also as a manifesto for the collage that later, on the White Album and in the *Abbey Road* medley, leaves the pieces side by side.
+*A Day in the Life* is the bridge inward, and it's built like one. Lennon's verses, which start from newspaper stories, collide with McCartney's domestic fragment, and what carries one into the other is a 24-bar orchestral crescendo. It can be heard as the last great collaboration between the two of them, and also as a manifesto for the collage that later, on the White Album and in the *Abbey Road* medley, leaves the pieces side by side.
 
-That reading rests on the history of the songs. The graph didn't discover it, and the other models don't repeat it. With OpenAI, the two songs lead the list for any number of neighbors from 3 to 8, although the lower places shift. With Gemini, neither one makes the top five, and the three in front are *For No One*, *Here, There and Everywhere*, and *You Never Give Me Your Money*. With the open model, *You Never Give Me Your Money* wins, *Got to Get You into My Life* comes fourth, and *A Day in the Life* is missing again. Those lists use five neighbors per song, and with five no song makes the top five in all three. The closest is *You Never Give Me Your Money*, sixth with OpenAI. With three neighbors or with eight, it does make all three lists. *For No One* and *Here, There and Everywhere* are ballads, so the broader idea that the bridges are the most eclectic songs doesn't survive either.
+That reading, which an AI drafted and I checked, rests on the history of the songs. The graph didn't discover it, and the other models don't repeat it. With OpenAI, the two songs lead the list for any number of neighbors from 3 to 8, although the lower places shift. With Gemini, neither one makes the top five, and the three in front are *For No One*, *Here, There and Everywhere*, and *You Never Give Me Your Money*. With the open model, *You Never Give Me Your Money* wins, *Got to Get You into My Life* comes fourth, and *A Day in the Life* is missing again. Those lists use five neighbors per song, and with five no song makes the top five in all three. The closest is *You Never Give Me Your Money*, sixth with OpenAI. With three neighbors or with eight, it does make all three lists. *For No One* and *Here, There and Everywhere* are ballads, so the broader idea that the bridges are the most eclectic songs doesn't survive either.
 
 ## *Sgt. Pepper's* holds together and *Abbey Road* scatters
 
@@ -235,14 +235,14 @@ In other songs the novelty is the procedure. *Being for the Benefit of Mr. Kite!
 
 The model reduces each song to a single point, and the breaks inside the song can get lost in it. The centroids then average those points. Part of the continuity I see between the records may come from there, and the case to test it on would be *Happiness Is a Warm Gun*, three fragments welded together across changing time signatures, which stayed out because it belongs to the White Album.
 
-## Before you call it an era, ask whether it separates from the rest
+## The trace is there, and it isn't enough to group the songs by record {#before-you-call-it-an-era-ask-whether-it-separates-from-the-rest}
 
-"Songs from the same record are closer than chance would put them" and "the songs group by record" sound like the same claim. With these 58 songs, the first holds clearly in two of the three models, and the second in none. Before saying that a record or a period is a world apart, I'd ask the two questions separately and publish the size of the effect next to the p-value. If a trend shows up in four album figures, look for it in the songs as well. And if the story rests on one particular song, check whether another model picks it.
+"Songs from the same record are closer than chance would put them" and "the songs group by record" sound like the same claim. With these 58 songs, the first holds clearly in two of the three models, and the second in none. What all three do repeat is about the records one at a time. *Sgt. Pepper's*, the concept record, has the highest share of songs whose nearest neighbor is at home, and *Abbey Road*, with its second side of scraps, has the lowest mean similarity.
 
-That last step cost me the prettiest part. Two hinge songs, one from 1966 and one from 1967, at the center of the network, made a perfect ending, and with Gemini neither one is in the top five. I still hear them as hinges. I can no longer say the graph agrees with me.
+The prettiest part didn't survive. Two hinge songs, one from 1966 and one from 1967, at the center of the network, made a perfect ending, and asking another model was enough to lose it: with Gemini neither one is in the top five. They can still be heard as hinges. I can no longer say the graph confirms it.
 
-The lyrics don't carry the arrangements, the production, or the harmony. To ask the same two questions of the music you'd need to compare the audio, and I haven't done that.
+The first version of this essay ended by saying that the evolution is real, just not where the album covers tell us to look. These lyrics don't let me say that much. The vocabulary ratios, the only thing that climbed from record to record, can't be told from noise once you count song by song. To ask the same two questions of the music you'd need to compare the audio, and I haven't done that. If the evolution is in the arrangements, the production, or the harmony, the lyrics don't carry it.
 
 ---
 
-*Previous in series: [The Beatles vs. Pink Floyd: Remove the Repeated Lines and the Winner Changes](/post/2026-02-10-attention-windows-beatles-floyd/) · [When Lyrics Change Language: An Embedding Study of Aquamosh](/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
+*Previous in series: [Pink Floyd's Lead over the Beatles Fits Inside “Eclipse”](/post/2026-02-10-attention-windows-beatles-floyd/) · [Plastilina Mosh Switches Languages Mid-Line](/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*

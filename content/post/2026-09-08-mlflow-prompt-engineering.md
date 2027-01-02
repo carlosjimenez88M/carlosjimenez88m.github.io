@@ -1,22 +1,22 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
-title: "A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow"
-description: "Three replies I wrote by hand scored 1.0 on every automated check, and one said 90 seconds instead of 30. What to read before a prompt ships."
+title: "A Perfect Score in MLflow with One of Three Replies Wrong"
+description: "Three replies scripted in advance scored 1.0 on every automated check, and one said 90 seconds instead of 30. What to read before a prompt ships."
 lastmod: 2027-01-01
 categories: ["Engineering", "LLMOps"]
 tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "testing", "gcp", "gemini", "cloud-run"]
 series: ["genai"]
 draft: false
 images: ["/img/social/prompts-release-artifacts.png"]
-socialImageAlt: "A perfect score, one wrong answer in three."
+socialImageAlt: "A Perfect Score in MLflow with One of Three Replies Wrong"
 gist:
   holds: "Automated checks see only what they look at. Three of them gave a perfect score to a set of replies in which one of three was wrong."
-  fails: "That one prompt is better than the other: I wrote the replies by hand. No real model, judge, or optimizer was measured."
-  who: "I wrote the replies, and a local stub in place of the model returned them. The code ran on MLflow 3.16.0."
+  fails: "That one prompt is better than the other: the replies were scripted. No real model, judge, or optimizer was measured."
+  who: "The replies were scripted in advance, and a local stub in place of the model returned them. The code ran on MLflow 3.16.0."
 readerGuide:
   summary: "A candidate prompt got a perfect score on three automated checks, and one of its three answers was wrong. Starting from that example, this walkthrough proposes what to record, what to read, and who decides before a prompt change reaches production."
-  scope: "A workflow for MLflow 3.16.0, with synthetic support documentation and replies written by hand in place of a real model. It doesn't measure the quality of any prompt, and the Google Cloud architecture is a reference that wasn't deployed."
+  scope: "A workflow for MLflow 3.16.0, with synthetic support documentation and scripted replies in place of a real model. It doesn't measure the quality of any prompt, and the Google Cloud architecture is a reference that wasn't deployed."
   resources:
     - label: "Inspect example code"
       url: "/examples/mlflow_prompt_workflow.py"
@@ -24,7 +24,7 @@ readerGuide:
       url: "/experiments/"
 ---
 
-The candidate prompt scored 1.0 on all three checks. Its three replies had been written by hand beforehand, and one of them said 90 seconds where the document says requests time out after 30.
+The candidate prompt scored 1.0 on all three checks. Its three replies had been scripted beforehand, and one of them said 90 seconds where the document says requests time out after 30.
 
 The idea was to see how the checks behave without paying for a model. None of them looked at the number. They asked whether the assistant abstained when it should, whether it cited the right document, and whether an answer came with text and a source, and an abstention with neither. "90 seconds," properly cited, satisfied all three.
 
@@ -222,7 +222,7 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
-MLflow calls each of these checks a *scorer*. The unchanged script ran against a **simulated provider**, a small local server (a stub) that answers the Chat Completions request with these replies, written by hand:
+MLflow calls each of these checks a *scorer*. The unchanged script ran against a **simulated provider**, a small local server (a stub) that answers the Chat Completions request with these scripted replies:
 
 | Case | Scripted reply to the baseline prompt | Scripted reply to the candidate prompt |
 | --- | --- | --- |
@@ -435,10 +435,10 @@ I'd have the candidate pipeline leave durable outputs: the release decision, the
 
 I wouldn't quote a single monthly number for all this. Part of it gets paid even on a day with no requests: the database, the stored traces and, with instance-based billing, [the container for as long as it's up](https://cloud.google.com/run/pricing). The rest grows with use, in tokens.
 
-## Start with one prompt and one kind of failure
+## The 90 seconds were in both versions {#start-with-one-prompt-and-one-kind-of-failure}
 
-If I were adding this to an existing application, I'd begin with a single prompt and one failure category. Register the prompt, trace its use, collect reviewed cases, compare a candidate against the baseline, and write down why it's allowed to ship. Automated optimization can wait until the objective is good enough to optimize.
+The perfect score didn't give the wrong answer away, and a comparison between versions wouldn't have either. From the baseline to the candidate, the only reply that changed was the one about retries. The 90 seconds were in both, so anyone who reads only what changed will miss them. With three cases you read everything. With hundreds, somebody has to read the ones that changed and also a sample of the ones that stayed the same.
 
-What it costs is reading time, even when the score is perfect. In the example, the only reply that changed was the one about retries. The 90 seconds were in both versions, so anyone who reads only what changed will miss them. With three cases you read everything. With hundreds, read the ones that changed and a sample of the ones that stayed the same.
+What I can't say is how often a real model would obey a question that tells it to say 90 seconds. The replies were scripted, and the judge I propose, which ought to notice the 90, hasn't been tried on that one.
 
-In exchange, the next time a three-paragraph prompt changes, we should be able to explain what improved, what regressed, and how to go back.
+If I were adding this to an existing application, I'd begin with one prompt and one kind of failure, and write down why each candidate is allowed to ship. Automated optimization can wait until the checks can tell a 30 from a 90.

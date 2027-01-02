@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
 lastmod: 2027-01-01
-title: "480 respuestas, cuarenta usuarios: cómo distinguir una mejora real de una ejecución con suerte"
+title: "El agente acertó a la tercera. ¿Mejora o suerte?"
 description: "En una simulación, contar cada respuesta como independiente hace que un intervalo del 95 % acierte solo el 50 % de las veces. Promediar por usuario lo corrige."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]
@@ -12,7 +12,7 @@ slug: statistical-luck-ai-evaluation
 draft: false
 math: true
 images: ["/img/luck/evaluation-units-es.png"]
-socialImageAlt: "Cuarenta promedios de usuarios independientes sustentan un intervalo más ancho que el que resulta de tratar por error 480 diferencias repetidas como independientes"
+socialImageAlt: "El agente acertó a la tercera. ¿Mejora o suerte?"
 readerGuide:
   summary: "Una evaluación puede juntar 480 respuestas y saber solo lo que cuarenta usuarios pueden decirle. Este ensayo muestra en una simulación qué pasa cuando se cuentan mal, revisa otras maneras de confundir una ejecución afortunada con una mejora y termina en siete decisiones para escribir antes de ejecutar nada."
   scope: "Una propuesta metodológica, no una métrica validada de la suerte. Las diferencias de puntuación son sintéticas y continuas, y no se ejecutó ningún benchmark con modelos alojados. El argumento lo revisaron agentes de IA, no otra persona."
@@ -174,6 +174,6 @@ De todo lo anterior salen siete cosas que el equipo puede dejar por escrito:
 
 Con ese diseño, el equipo del agente que acertó a la tercera podría decir cuánto aporta la memoria y cuánto los reintentos, qué parte de la variación se reproduce y qué fallas evita un cambio que está en sus manos. No podría decir cuánto de aquel acierto fue mérito. La confiabilidad indica qué parte de la variación persiste; llamar habilidad a esa parte, o dividir el logro de una persona en una porción merecida y otra accidental, exige otro argumento.
 
-Una ejecución afortunada muestra una posibilidad que vale la pena examinar. Para desplegar hace falta saber con qué frecuencia el procedimiento completo ayuda a los usuarios previstos, cuánto cuesta y cómo se comporta en los entornos donde falla. Y si la evidencia no alcanza, hay que mirar de dónde viene la incertidumbre antes de pedirle más generaciones al modelo. En este ejemplo, el 84 % de la varianza de la media viene de los usuarios, y sumar usuarios, aunque cueste más, es lo único que encoge los tres términos de la fórmula.
+Ese experimento es todavía una propuesta. No lo he corrido, y no sé si en un agente real los usuarios pesan tanto como en la simulación, ni con qué frecuencia un tercer intento ayuda a quienes debería ayudar, cuánto cuesta y dónde falla. Lo que la simulación sí muestra es lo poco que decían las 480 respuestas. Contadas como si fueran independientes, su intervalo contuvo la media verdadera el 50,28 % de las veces; contadas por usuario, el 94,65 %. En este ejemplo, el 84 % de la varianza de la media viene de los usuarios, así que pedirle más generaciones al modelo casi no ayuda, y sumar usuarios es lo único que encoge los tres términos de la fórmula.
 
 El [paquete del estudio](/examples/luck-study.zip) contiene todos los cálculos, los resúmenes de los datos sintéticos, las figuras, las notas sobre las fuentes y las decisiones de la revisión crítica, hecha por agentes de IA.

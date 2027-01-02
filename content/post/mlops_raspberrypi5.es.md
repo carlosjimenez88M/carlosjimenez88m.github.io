@@ -1,5 +1,5 @@
 ---
-title: "MLOps en una Raspberry Pi 5: MLflow, Docker y VS Code desde un iPad"
+title: "Una Raspberry Pi 5 detrás del iPad: VS Code, MLflow y Docker"
 date: 2025-02-23
 lastmod: 2027-01-01
 draft: false
@@ -7,7 +7,7 @@ description: "Cómo preparar una Raspberry Pi 5 con MLflow, Docker y VS Code, y 
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "vscode"]
 images: ["/img/social/mlops-raspberry-pi.png"]
-socialImageAlt: "MLOps en una Raspberry Pi 5: MLflow, Docker y VS Code desde un iPad"
+socialImageAlt: "Una Raspberry Pi 5 detrás del iPad: VS Code, MLflow y Docker"
 readerGuide:
   summary: "Una instalación de febrero de 2025, con los comandos revisados en diciembre de 2026 para el Raspberry Pi OS basado en Debian Trixie."
   scope: "Hice la instalación en febrero de 2025. Los comandos se revisaron en diciembre de 2026 para el Raspberry Pi OS basado en Debian Trixie, y este post no tiene registro de una corrida completa en una Pi desde entonces. Supone una red de casa, sin abrir nada a internet."
@@ -296,6 +296,10 @@ ssh -N -L 5000:127.0.0.1:5000 <user>@192.168.1.100
     sudo ss -tlnp | grep 8080
     ```
 
----
+## La primera versión se abría sin contraseña
 
-Con esto ya tienes la Raspberry Pi 5 como estación de trabajo de MLOps, y el iPad para usarla desde donde estés en tu red. Si algo se te resiste, escríbeme por [LinkedIn](https://www.linkedin.com/in/djimenezm) o [GitHub](https://github.com/carlosjimenez88M).
+El cambio que más importa desde febrero de 2025 está en el archivo de configuración. Entonces este post dejaba a `code-server` escuchando en `0.0.0.0` con `auth: none`, y con eso VS Code se abría en el iPad. Se habría abierto igual en cualquier otro dispositivo de la red, con una terminal que ejecuta comandos con tu usuario. Si seguiste aquella versión, cambia esas dos líneas. Una vez abierto, el editor se ve igual de las dos maneras, y nada en la pantalla te va a avisar.
+
+Después de tanto instalar, una de mis formas favoritas de programar es en la Pi con Tmux y Neovim, dentro de una sesión SSH, sin ningún puerto abierto para el editor.
+
+Queda algo pendiente. Los comandos se revisaron en diciembre de 2026, y este post no tiene registro de una corrida completa en una Pi desde entonces. Si haces una y se detiene en algún paso, cuéntame en cuál por [LinkedIn](https://www.linkedin.com/in/djimenezm) o [GitHub](https://github.com/carlosjimenez88M).

@@ -2,14 +2,14 @@
 author: Carlos Daniel Jiménez
 date: 2024-11-21
 lastmod: 2027-01-01
-title: "Artifacts and Pipelines in MLOps with MLflow Projects"
+title: "An Artifact Is a Contract Between Two Steps"
 description: "An introduction to artifacts, the MLproject file, and how the steps of an ML pipeline connect."
 categories: ["MLOps"]
 tags: ["mlflow", "artifacts", "pipeline", "mlproject", "argparse"]
 series:
   - mlops
 images: ["/img/social/mlflow-projects.png"]
-socialImageAlt: "Artifacts and Pipelines in MLOps with MLflow Projects"
+socialImageAlt: "An Artifact Is a Contract Between Two Steps"
 readerGuide:
   summary: "A 2024 introduction that still works as a first exercise: one script, its parameters, and the file that tells MLflow how to run it."
   scope: "An introduction from November 2024, with its outputs rerun in December 2026. It's still good for writing your first `MLproject` and seeing what one step promises the next. Iris is a practice dataset, so the accuracy says nothing about a real problem. For a full pipeline, go to the [series](/post/anatomia-pipeline-mlops-part-1-en/)."
@@ -23,11 +23,11 @@ In MLOps, the work of putting models into production, a lot of attention goes to
 
 In Data Science, a pipeline is usually drawn like this:
 
-{{< figure class="wide" src="/img/legacy/artifacts-pipeline.png" alt="ML pipeline from fetching and cleaning data through data checks, train/test split, training, testing, and model registry" caption="The rounded boxes are steps; the rectangles are artifacts." >}}
+{{< figure class="wide" link="/img/artifacts-designs/pipeline-contracts.svg" src="/img/artifacts-designs/pipeline-contracts.svg" alt="Six steps and the artifact each one leaves: download leaves raw data; clean, clean data; check and split, train and test sets; train, a model; evaluate, metrics; register, a version in the model registry. The test set goes straight to the evaluation" caption="The test set comes out of the third step, and nobody touches it until the fifth. That wait is part of the contract too." >}}
 
-The rounded boxes do something, and the rectangles are what's left when they finish. Those leftovers are the **artifacts**, which are essentially contracts defined by code. In an ETL process (extract, transform, and load data), for example, the artifact might be a new database: the step that produces it commits to delivering it, and the step after that works from it. The second diagram gets closer, with components in yellow and artifacts in green:
+The rounded boxes do something, and the rectangles are what's left when they finish. Those leftovers are the **artifacts**, which are essentially contracts defined by code. In an ETL process (extract, transform, and load data), for example, the artifact might be a new database: the step that produces it commits to delivering it, and the step after that works from it. The second diagram opens the cleaning step and shows that it, too, is made of steps and artifacts:
 
-![Components and the artifacts they produce: raw dataset, dataset v1, and clean dataset](/img/legacy/artifacts.png)
+{{< figure class="wide" link="/img/artifacts-designs/cleaning-contracts.svg" src="/img/artifacts-designs/cleaning-contracts.svg" alt="Three steps and their artifacts: download leaves the raw dataset, removing special characters leaves dataset v1, and removing duplicates leaves the clean dataset" >}}
 
 Between removing special characters and removing duplicates there's a dataset v1, with a name of its own. If you change how the characters get cleaned tomorrow, the second component still expects the same thing. Agreements like that keep the pipeline modular. They also make it easier to experiment and retrain, because you can decide ahead of time which training rules apply when a new version of the data arrives, or when the data has changed enough to stop looking like what the model learned from (*data drift*).
 
@@ -290,4 +290,8 @@ INFO: Artifact logged: housing_raw
 
 That `housing_raw` is the first artifact of the project. Once it's uploaded to W&B, another step can ask for it by name.
 
-To try this on something of your own, take a step that already works, move its parameters into `argparse`, and write its manifesto. It costs two more files per component, plus the care of keeping them in agreement with the code. To see several steps chained into a complete pipeline, continue with [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/).
+The opening asked where the conditions of that run get written down. The three numbers are in the `MLproject`, and the seed is passed along even when nobody types it. The libraries are only half there, because `conda.yaml` fixes Python and leaves `scikit-learn` open. The perfect score shows how far the manifesto's promises go: the step ran the way the `MLproject` said, and on 45 easy flowers that tells you nothing about the model.
+
+The housing contract leaves another clause open. Its URL points to the `master` branch of someone else's repository, so it says where the data came from and not which version it was. The copy you can ask for again is the one the step registers as `housing_raw`.
+
+Here each step still runs by hand, with its own command. What happens when seven of them are chained together, and one doesn't read what another decided, is in [Anatomy of an MLOps Pipeline, Part 1](/post/anatomia-pipeline-mlops-part-1-en/).

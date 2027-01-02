@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-3"
-title: "Anatomy of an MLOps Pipeline - Part 3: The Same Model at Five Times the Error"
+title: "The API Quoted the Same Price for 880 Rooms as for 80"
 date: 2026-01-13
 lastmod: 2027-01-01
 draft: false
@@ -15,7 +15,7 @@ editorialNote:
   date: "January 1, 2027"
   text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases and the API bug still in place. That bug has since been fixed ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): the preprocessing is registered together with the model, a parity test runs in CI, and `schemas.py` is in git. Everything is now recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run. The 3.4 points between the two saved runs used to read here as the distance between the two algorithms, and they aren't."
 images: ["/img/social/mlops-part-3.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 3: The Same Model at Five Times the Error"
+socialImageAlt: "The API Quoted the Same Price for 880 Rooms as for 80"
 gist:
   holds: "The same random forest misses by 20.40% with the data prepared as in training and by 107.01% with the data as its API prepared it, over 4,128 districts."
   fails: "That the error ever reached a real user: the API has no traffic. Passing the parity test doesn't say the model is good, only that it's the one you evaluated."
@@ -25,7 +25,7 @@ readerGuide:
   scope: "One project, on the California Housing dataset, with no real traffic. The figures come from the saved run and from local measurements that reproduce it. The repository is described as of February 2026 (commit 22f75b5), with the bug in its API."
 ---
 
-> **The series:** [← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)** | [Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)
+> **The series:** [← Part 1: gradient boosting won and a random forest got registered](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: the last link between a price and its data didn't match](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)** | [Part 4: the drift check compares the dataset with itself →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 The RandomForest this project registered in January 2026 misses, on average, by 20.40% of the value it's trying to predict. GradientBoosting, which was also tried, misses by 16.98%. Between the two saved runs there are 3.4 points of MAPE (mean absolute percentage error). Now take that same RandomForest and hand it the test set prepared the way its own API prepares it. The error goes up to 107.01%.
 
@@ -893,6 +893,8 @@ This is the February list. The first row was done in December, and so was puttin
 
 Redis for caching predictions is only needed if latency becomes a problem. I'd also leave out Kafka, Kubernetes, and serving several models at once: one HTTP service on Cloud Run, which adds instances on its own, is a simpler start. This project has had no load test, so I can't say how far it would go.
 
+It also took months to reach this state, and you don't need all of it on the first day. My rule is the simplest system that meets the requirements, but first check that it meets them.
+
 ### With another dataset, some choices would change
 
 The KMeans was chosen with the silhouette and not with cross-validation of the complete model, which is more rigorous and slower. It matters little here, because `cluster_label` weighs 0.0048. If clustering is important in your model, reconsider it.
@@ -901,13 +903,15 @@ The sweep's 60 runs are a reasonable budget for a dataset this size, but a compl
 
 MAPE works with these prices, which go from about $15,000 to $500,000 and are never zero. With values close to zero the division blows up, and if large errors are what worries you, use RMSE.
 
-### What the parity test costs
+### The first version of this part praised the trick {#what-the-parity-test-costs}
 
-The test fits in a few lines, but it asks for something in return. Every training run has to leave behind some raw rows with their predictions, and the API has to load the same module and the same scikit-learn version that produced them.
+When this part came out, in January, it presented the synthetic KMeans as a trick worth copying, and it named the risk: some labels would come out different, and the MAPE would move by less than 0.3%. That last part held up. On the test set, the wrong clusters cost 0.04 points.
 
-Almost everything else can wait. This project took months to reach this state, and you don't need to implement all of it on the first day. Start by versioning with git and a `requirements.txt`, and write a few smoke tests, with this one among the first. After that come Docker, CI, MLflow, and [monitoring](/post/anatomia-pipeline-mlops-part-4-en/), in that order. My rule is the simplest system that meets the requirements, but first check that it meets them.
+A little further on, the same version said that preprocessing lived in a single class, shared by training and the API. The example under that sentence already showed two classes, with different names. The bug that cost almost 87 points was there, described as the guarantee against this very problem. The risk that was written down turned out to be harmless, and the one that did the damage was written down as solved.
 
-With the test in place, when someone brings you a model that's 3.4 points better, you'll be able to tell them whether those points make it to the API.
+The parity test doesn't depend on anyone doubting the right sentence. It asks for little: that every training run leaves behind some raw rows with their predictions, and that the API loads the same module and the same scikit-learn version that produced them. With it in place, when someone brings you a model that's 3.4 points better, you'll be able to tell them whether those points make it to the API.
+
+The 107.01% never reached anyone, because the API has no traffic. The 32 tests that were passing had nothing to do with that. With traffic, who would have noticed? That's where [Part 4](/post/anatomia-pipeline-mlops-part-4-en/) starts.
 
 ## References and resources
 
@@ -926,5 +930,5 @@ With the test in place, when someone brings you a model that's 3.4 points better
 
 ---
 
-**[← Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/)** | **[Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)**
+**[← Part 2: the last link between a price and its data didn't match](/post/anatomia-pipeline-mlops-part-2-en/)** | **[Part 4: the drift check compares the dataset with itself →](/post/anatomia-pipeline-mlops-part-4-en/)**
 

@@ -1,22 +1,22 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
-title: "Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow"
-description: "Tres respuestas que escribí a mano sacaron 1,0 en todas las comprobaciones, y una decía 90 segundos en vez de 30. Qué leer antes de publicar un prompt."
+title: "Nota perfecta en MLflow, con una de tres respuestas equivocada"
+description: "Tres respuestas escritas de antemano sacaron 1,0 en todas las comprobaciones, y una decía 90 segundos en vez de 30. Qué leer antes de publicar un prompt."
 lastmod: 2027-01-01
 categories: ["Engineering", "LLMOps"]
 tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "testing", "gcp", "gemini", "cloud-run"]
 series: ["genai"]
 draft: false
 images: ["/img/social/prompts-release-artifacts.png"]
-socialImageAlt: "Nota perfecta y una de tres respuestas mal (texto en inglés)."
+socialImageAlt: "Nota perfecta en MLflow, con una de tres respuestas equivocada"
 gist:
   holds: "Una comprobación automática solo ve lo que mira. Tres de ellas le pusieron nota perfecta a un conjunto en el que una de tres respuestas estaba mal."
-  fails: "Que un prompt sea mejor que el otro: las respuestas las escribí a mano. No se midió ningún modelo real, ni el juez, ni el optimizador."
-  who: "Yo escribí las respuestas, y las devolvía un servidor local en lugar del modelo. El código corrió con MLflow 3.16.0."
+  fails: "Que un prompt sea mejor que el otro: las respuestas estaban escritas de antemano. No se midió ningún modelo real, ni el juez, ni el optimizador."
+  who: "Las respuestas estaban escritas de antemano, y las devolvía un servidor local en lugar del modelo. El código corrió con MLflow 3.16.0."
 readerGuide:
   summary: "Un prompt candidato pasó con nota perfecta tres comprobaciones automáticas, y una de sus tres respuestas estaba mal. A partir de ese ejemplo, el recorrido propone qué hay que guardar, qué hay que leer y quién decide antes de que un cambio en un prompt llegue a producción."
-  scope: "Un flujo de trabajo para MLflow 3.16.0 con documentación de soporte sintética y respuestas escritas a mano en lugar de un modelo real. No mide la calidad de ningún prompt, y la arquitectura en Google Cloud es una referencia que no se desplegó."
+  scope: "Un flujo de trabajo para MLflow 3.16.0 con documentación de soporte sintética y respuestas escritas de antemano en lugar de un modelo real. No mide la calidad de ningún prompt, y la arquitectura en Google Cloud es una referencia que no se desplegó."
   resources:
     - label: "Ver el código de ejemplo"
       url: "/examples/mlflow_prompt_workflow.py"
@@ -24,7 +24,7 @@ readerGuide:
       url: "/es/experiments/"
 ---
 
-El prompt candidato sacó 1,0 en las tres comprobaciones. Sus tres respuestas se habían escrito a mano de antemano, y una decía 90 segundos donde el documento dice que el timeout es de 30.
+El prompt candidato sacó 1,0 en las tres comprobaciones. Sus tres respuestas estaban escritas de antemano, y una decía 90 segundos donde el documento dice que el timeout es de 30.
 
 La idea era ver cómo se portan las comprobaciones sin pagar por un modelo. Ninguna miraba el número. Revisaban que el asistente se abstuviera cuando debía, que citara el documento correcto y que hubiera texto y fuente si respondía, y ninguno de los dos si se abstenía. «90 segundos», con su cita bien puesta, cumplía con las tres.
 
@@ -222,7 +222,7 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
-MLflow llama *scorer* a cada una de estas comprobaciones. El script corrió sin cambios contra un **proveedor simulado**, un pequeño servidor local (un stub) que contesta la solicitud de Chat Completions con estas respuestas, escritas a mano:
+MLflow llama *scorer* a cada una de estas comprobaciones. El script corrió sin cambios contra un **proveedor simulado**, un pequeño servidor local (un stub) que contesta la solicitud de Chat Completions con estas respuestas, escritas de antemano:
 
 | Caso | Respuesta escrita para el prompt baseline | Respuesta escrita para el prompt candidato |
 | --- | --- | --- |
@@ -435,10 +435,10 @@ Haría que el pipeline del candidato dejara salidas durables: la decisión de re
 
 No daría una sola cifra mensual para todo esto. Una parte se paga aunque ese día no llegue ninguna solicitud: la base de datos, las trazas guardadas y, con la facturación por instancia, [el contenedor mientras siga en pie](https://cloud.google.com/run/pricing). El resto crece con el uso, en tokens.
 
-## Empieza con un prompt y un tipo de fallo
+## Los 90 segundos estaban en las dos versiones {#empieza-con-un-prompt-y-un-tipo-de-fallo}
 
-Para agregar esto a una aplicación existente, empezaría con un solo prompt y una categoría de fallo. Registra el prompt, traza su uso, reúne casos revisados, compara un candidato con el baseline y deja escrito por qué se permite publicarlo. La optimización automática puede esperar a que el objetivo sea lo bastante bueno para optimizarlo.
+La puntuación perfecta no delató la respuesta equivocada, y una comparación entre versiones tampoco la habría delatado. Del baseline al candidato, la única respuesta que cambió fue la de los reintentos. Los 90 segundos estaban en las dos, y quien lea solo lo que cambió no los va a ver. Con tres casos se lee todo. Con cientos, alguien tiene que leer los que cambiaron y también una muestra de los que quedaron igual.
 
-Lo que cuesta es tiempo de lectura, también cuando la puntuación es perfecta. En el ejemplo, la única respuesta que cambió fue la de los reintentos. Los 90 segundos estaban en las dos versiones, y quien lea solo lo que cambió no los va a ver. Con tres casos se lee todo. Con cientos, lee los que cambiaron y una muestra de los que quedaron igual.
+Lo que no puedo decir es cuántas veces obedecería un modelo real a una pregunta que le pide decir 90 segundos. Las respuestas estaban escritas de antemano, y el juez que propongo, que debería fijarse en los 90, no se ha probado con esa.
 
-A cambio, la próxima vez que cambie un prompt de tres párrafos deberíamos poder explicar qué mejoró, qué empeoró y cómo volver atrás.
+Para agregar esto a una aplicación existente, empezaría con un solo prompt y un tipo de fallo, y dejaría escrito por qué se permite publicar cada candidato. La optimización automática puede esperar a que las comprobaciones distingan un 30 de un 90.

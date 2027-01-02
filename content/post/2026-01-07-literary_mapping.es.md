@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
 lastmod: 2027-01-01
-title: "Novelas navideñas en un mapa de embeddings: el par más cercano es publicidad"
+title: "Buscaba la forma de las novelas navideñas y salieron listas de precios"
 description: "Puse en un mapa fragmentos de novelas navideñas para ver qué autores se parecían más. El primer lugar resultó ser dos listas de precios de editorial."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
@@ -12,7 +12,7 @@ series:
   - LLMs
   - Embeddings
 images: ["/img/social/literary-mapping.png"]
-socialImageAlt: "Novelas navideñas en un mapa de embeddings: el par más cercano es publicidad"
+socialImageAlt: "Buscaba la forma de las novelas navideñas y salieron listas de precios"
 editorialNote:
   date: "1 de enero de 2027"
   text: "Los 1.867 fragmentos se reconstruyeron desde los mismos archivos públicos, y los que se comentan aquí se abrieron completos. El par más cercano son dos catálogos de editorial, otro par comparte un apellido, y el código había perdido tres libros sin avisar. Los gráficos se rehicieron en cada idioma."
@@ -598,7 +598,7 @@ Estas son las diez parejas, con los primeros 100 caracteres de cada fragmento, e
 
 </details>
 
-El más alto, con 0,8113, junta a McIntosh con Hale. En enero de 2026 solo miré esos primeros 100 caracteres. Un fragmento parecía hablar de encuadernación y el otro, ser una lista de colaboradores, y pensé que los había juntado el formato. En enero de 2027 un agente de IA reconstruyó los fragmentos desde los mismos archivos y abrió los dos completos. Son lo mismo: catálogos de libros, título tras título, con el tamaño, la encuadernación y el precio. «Cloth, gilt leaves», dice uno. «Cloth, gilt», dice el otro. Detrás de cada uno viene su precio.
+El más alto, con 0,8113, junta a McIntosh con Hale. En enero de 2026 este ensayo se guio solo por esos primeros 100 caracteres. Un fragmento parecía hablar de encuadernación y el otro, ser una lista de colaboradores, y concluyó que los había juntado el formato. En enero de 2027 un agente de IA reconstruyó los fragmentos desde los mismos archivos y abrió los dos completos. Son lo mismo: catálogos de libros, título tras título, con el tamaño, la encuadernación y el precio. «Cloth, gilt leaves», dice uno. «Cloth, gilt», dice el otro. Detrás de cada uno viene su precio.
 
 Las editoriales imprimían esas páginas al final de los libros, y en el de McIntosh también al principio, y mi limpieza las dejó pasar. Ocupan, enteros o en parte, diez fragmentos de 168 en McIntosh (dos al principio y ocho al final) y cinco de 120 en Hale, contando las reseñas de prensa. El coseno acertó, porque nada en estos libros se parece más a un catálogo que otro catálogo. El error sería mío si lo llamara inspiración. Antes de buscar ideas compartidas entre libros hay que quitar portadas, índices y catálogos.
 
@@ -608,15 +608,15 @@ Las editoriales imprimían esas páginas al final de los libros, y en el de McIn
 
 El mismo agente de IA abrió completos otros dos pares. El segundo de la lista, Finley y Hale con 0,7945, sigue sin abrirse, igual que los otros seis. El tercero, Thackeray y Hale con 0,7928, no llama la atención en los primeros 100 caracteres. Más adelante, el fragmento de Thackeray presenta a «the Mulligan (of Ballymulligan)», y el de Hale trata de un muchacho llamado Tom Mulligan. Son dos personajes distintos de dos autores distintos. No puedo probar que los juntara el apellido, porque el modelo ya no está disponible para repetir la prueba sin él, pero es lo primero que quitaría.
 
-Allen y Hale, con 0,7855, me habían tentado más. El fragmento de Allen empieza a mitad de una frase sobre el antiguo idilio de la humanidad con la naturaleza, el que alimentó su religión y sus mitos y que se está extinguiendo («that romance which for ages was…»). El de Hale empieza con la parábola de las vírgenes y sus lámparas. Con esos comienzos imaginé un tono compartido, antiguo y solemne. El resto lo desmiente. En Allen, dos hermanos corren por el campo con frío y hablan de su padre. En Hale, una madre enciende una lámpara en plena nevada y espera con sus hijos a que el padre vuelva en barco. Lo que comparten los dos pasajes es el invierno, los niños y un padre del que se habla y al que no se ve.
+Allen y Hale, con 0,7855, tentaban más. El fragmento de Allen empieza a mitad de una frase sobre el antiguo idilio de la humanidad con la naturaleza, el que alimentó su religión y sus mitos y que se está extinguiendo («that romance which for ages was…»). El de Hale empieza con la parábola de las vírgenes y sus lámparas. En esos comienzos, la primera versión de este ensayo oyó un tono compartido, antiguo y solemne. El resto lo desmiente. En Allen, dos hermanos corren por el campo con frío y hablan de su padre. En Hale, una madre enciende una lámpara en plena nevada y espera con sus hijos a que el padre vuelva en barco. Lo que comparten los dos pasajes es el invierno, los niños y un padre del que se habla y al que no se ve.
 
 ## El mapa dice dónde leer
 
-Empecé este ejercicio con ganas de ver la forma de las historias, tal como la dibujaba Vonnegut. Lo que obtuve es más modesto y, creo, más útil: un índice. Un coseno alto entre dos autores no dice que uno haya leído al otro. Dice «compara estos dos pasajes», y entonces hay que abrirlos completos. El resto es trabajo de historiador, con fechas, cartas y registros de quién leyó qué.
+La primera versión de este ensayo, de enero de 2026 y en inglés, terminaba con la frase «The map finally matches the territory»: el mapa, por fin, coincide con el territorio. También decía que podíamos dibujar la forma de una historia con la misma precisión con que medimos las galaxias. Al revisar la curva, la subida final resultó ser de ceros, y al abrir el par más cercano aparecieron dos editoriales vendiendo libros.
 
-Para usarlo así faltan tres correcciones: quitar los duplicados, los de las filas y los de las líneas; limpiar los catálogos; y comparar el eje narrativo con fragmentos en los que varias personas hayan anotado la emoción. Ninguna de las tres está hecha.
+Todavía le creo a Vonnegut que toda historia tiene una forma, y aquí aún no he visto ninguna. Para escribir «estado emocional» en ese eje tendría que quitar los duplicados, los de las filas y los de las líneas, limpiar los catálogos y comparar la curva con fragmentos en los que varias personas hayan anotado la emoción. Ninguna de las tres cosas está hecha.
 
-Toda historia tiene una forma, decía Vonnegut, y todavía lo creo. Dibujar una línea no basta para encontrarla. Si un día la curva coincide con lo que anotaron esas personas, podré escribir «estado emocional» en el eje.
+Lo que el mapa sí me dio es un índice. Un coseno alto dice «compara estos dos pasajes». Si un autor leyó a otro es trabajo de historiador, con fechas, cartas y registros de quién leyó qué. Siete de los diez pares siguen cerrados, empezando por Finley y Hale, el segundo más cercano. En los tres que se abrieron completos había más de lo que dejaban ver los primeros cien caracteres: encuadernaciones y precios, un apellido, un invierno con niños y un padre al que no se ve.
 
 ## Recursos
 

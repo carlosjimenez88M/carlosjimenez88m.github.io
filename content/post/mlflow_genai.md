@@ -2,7 +2,7 @@
 author: Carlos Daniel Jiménez
 date: 2025-10-08
 lastmod: 2027-01-01
-title: MLflow for Generative AI Systems
+title: "In MLflow, a Judge That Says Yes to Everything Also Gives a 1.0"
 description: "An earlier overview of MLflow for LLM applications: tracing, evaluation, and versioning, with short snippets."
 categories: ["LLMOps", "MLOps"]
 tags: ["mlflow", "genai", "llms", "tracing", "evaluation"]
@@ -10,13 +10,13 @@ series:
   - mlops
   - genai
 images: ["/img/social/mlflow-genai.png"]
-socialImageAlt: "MLflow for Generative AI Systems"
+socialImageAlt: "In MLflow, a Judge That Says Yes to Everything Also Gives a 1.0"
 readerGuide:
   summary: "An October 2025 overview. It's still useful for learning what tracing, a judge, and a versioned model are in MLflow before moving on to a complete example."
   scope: "An overview from October 2025 with short snippets. The one printed result comes from MLflow 3.19.0, in December 2026, with a simulated judge. There's no evaluation here of a real application."
 ---
 
-> For a complete example, with a prompt that gets versioned, evaluated, and released, read [A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow](/post/2026-09-08-mlflow-prompt-engineering/).
+> For a complete example, with a prompt that gets versioned, evaluated, and released, read [A Perfect Score in MLflow with One of Three Replies Wrong](/post/2026-09-08-mlflow-prompt-engineering/).
 
 An evaluation in MLflow came back with 1.0 for correctness and 1.0 for relevance, a perfect grade. The judge, the program that grades the answers, was a simulator that says "yes" to everything.
 
@@ -154,15 +154,13 @@ mlflow.langchain.log_model(
 
 Inside `agent.py`, a call to `mlflow.models.set_model(agent)` says which object is the model. MLflow saves the source code and records the dependencies in `conda.yaml` and `requirements.txt`. Your own helper modules have to be added with `code_paths`. What the agent calls from outside, like a hosted model, isn't in the package and may have changed by the time you load it.
 
-From there you can automate. With [model registry webhooks](https://mlflow.org/docs/latest/ml/webhooks/), assigning the alias `production` to a version can trigger your deployment pipeline. As for `MLproject`, which is a contract manager, I cover it in [Artifacts and Pipelines in MLOps with MLflow Projects](/post/artifacts-designs/).
+From there you can automate. With [model registry webhooks](https://mlflow.org/docs/latest/ml/webhooks/), assigning the alias `production` to a version can trigger your deployment pipeline. As for `MLproject`, which is a contract manager, I cover it in [An Artifact Is a Contract Between Two Steps](/post/artifacts-designs/).
 
 ## A system the whole team uses
 
-I've seen teams build their own ad-hoc solutions for these problems. They usually end up with logging scripts that nobody else understands, manual evaluation that doesn't scale, and versioning that consists of "copying the folder with a timestamp."
+I've seen teams build their own ad-hoc solutions for these problems. They usually end up with logging scripts that nobody else understands, manual evaluation that doesn't scale, and versioning that consists of "copying the folder with a timestamp." MLflow isn't perfect either, but I'd rather have one imperfect system that everyone uses than ten perfect ones that nobody shares.
 
-You can get out of there one step at a time. Add tracing to the application you already have and look at the traces. Then set up an evaluation with the predefined scorers, and version the agent once it works. Custom judges come last, once you know what you want to measure. What you'll pay is tokens, a little overhead, and the time of someone who reads answers to check on the judge.
-
-In exchange, the traces, the evaluations, and the versions are in one place, and someone new to the team can look them up without asking who wrote the script.
+The perfect score in this post shows what a shared system doesn't give you. MLflow printed the simulated judge's 1.0 the way it would have printed a real one's, and nothing on that line says who was grading. The traces show what the model was given, and the saved version shows which code answered. Whether the answer is of any use to someone is the question from the beginning, and here it's still open: there was a single test case, the "yes" was written beforehand, and no real application went through it. That's why I'd start with the tracing, which takes one line, and leave custom judges for when there are real answers to compare them with.
 
 ## Resources
 

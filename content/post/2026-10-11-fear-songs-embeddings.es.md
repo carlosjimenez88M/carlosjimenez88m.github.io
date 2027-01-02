@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-12T11:45:00-06:00
 lastmod: 2027-01-01
-title: "De la calle a la mente: en busca del miedo en 120 canciones, 1980–2026"
+title: "El miedo pasa de la calle a la mente en 120 canciones de 1980 a 2026"
 description: "De las canciones de los ochenta con miedo en esta muestra elegida a mano, siete de cada diez lo ponen en la calle, el Estado o una guerra. En los 2020 el lugar más frecuente es la mente, aunque eso se apoya en dos canciones."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]
 draft: false
 images: ["/research/fear-lyrics/story/fear-locus-periods.png"]
-socialImageAlt: "Composición de las canciones con miedo por período: la amenaza colectiva domina los ochenta y la propia mente crece hasta 2020–26"
+socialImageAlt: "El miedo pasa de la calle a la mente en 120 canciones de 1980 a 2026"
 gist:
   holds: "En esta muestra, la amenaza pasa de la calle a la propia mente, y el miedo, que era sobre todo de otro, pasa a ser sobre todo de quien canta."
   fails: "Que sea una tendencia de toda la música popular: son 120 canciones elegidas a propósito, y 56 tienen miedo. Sin las 24 que elegí por su miedo, la dirección se mantiene y el cambio puede ser azar."
@@ -45,7 +45,7 @@ Las dos lecturas coinciden en si hay miedo en el 95 % de las canciones (κ = 0
 
 Quitar el título, además, no impide reconocer *Thriller* o *Anti-Hero*. En una prueba aparte, con los mismos bloques anonimizados, el mismo modelo nombró 110 de los 120 títulos (92 %), entre ellos los de todas las canciones con miedo de 1980 a 2019. El riesgo está en la variable que más importa: un modelo que «sabe» que una canción de 2019 trata de salud mental puede encontrar salud mental en ella. Las cuatro canciones con miedo que no reconoció son de 2020–26 (*Ansiedad*, *Tengo Un Pensamiento*, *Algo tú* y *Die With a Smile*), muy pocas para repetir el análisis solo con ellas.
 
-Por eso hay una segunda medición. Cada bloque de letra se convierte en un vector con `multilingual-e5-large-instruct`, un modelo local, así que en este paso ninguna letra sale de la máquina. Un embedding codifica el texto del bloque y está menos expuesto a todo lo que se ha escrito sobre la canción. No sabe dónde pusieron los lectores la amenaza. Lo que sí toma de ellos es qué pasajes cuentan como miedo y cuánto pesa cada uno. Las dos mediciones comparten también autor: yo elegí el corpus y escribí las preguntas para el espacio de embeddings conociendo la hipótesis.
+Por eso hay una segunda medición. Cada bloque de letra se convierte en un vector con `multilingual-e5-large-instruct`, un modelo local, así que en este paso ninguna letra sale de la máquina. Un embedding codifica el texto del bloque y está menos expuesto a todo lo que se ha escrito sobre la canción. No sabe dónde pusieron los lectores la amenaza. Lo que sí toma de ellos es qué pasajes cuentan como miedo y cuánto pesa cada uno. Y ninguna de las dos mediciones es independiente de mí: el corpus lo elegí yo, y las preguntas para el espacio de embeddings, que redactó una IA y revisé yo, se escribieron conociendo la hipótesis.
 
 ## La amenaza se muda de la calle a la cabeza, con un regreso en los 2010
 
@@ -137,9 +137,9 @@ Y todo esto es letra. No hay aquí audio, ni interpretación, ni público, y el 
 
 ## El miedo se mudó adentro, y el amor se quedó
 
-En los ochenta de esta muestra, el miedo solía pasar afuera y la canción lo contaba. En los 2020 el lugar más frecuente es adentro, y quien teme suele ser quien canta. Lo que perdura es el amor, como aquello que se teme perder, y, en las canciones en inglés, el estribillo que da vueltas sin resolver nada.
+En los ochenta de esta muestra, el miedo solía pasar afuera y la canción lo contaba. En los 2020 el lugar más frecuente es adentro, y quien teme suele ser quien canta. Entre una cosa y la otra no hay una línea recta, porque en los 2010 la calle volvió, y en tres de las cuatro canciones que la trajeron la voz la enfrenta como «nosotros». Lo que perdura es el amor, como aquello que se teme perder, y, en las canciones en inglés, el estribillo que da vueltas sin resolver nada.
 
-Si le encargas una lectura así a un modelo de lenguaje, antes de creerle prueba cuántos de esos textos reconoce, y ponle al lado una segunda medición a la que no le digas la respuesta que quieres comprobar. El precio es admitir que el lector no estaba a ciegas, y decir en cuánto. En esta muestra solo quedan cuatro canciones con miedo que el modelo no supo nombrar. Una es *Ansiedad*, y las dos lecturas pusieron la amenaza en su propia mente.
+Puede que el lector ya supiera una parte, porque supo nombrar 110 de las 120 canciones. De las que tienen miedo solo se le escaparon cuatro. Una es *Ansiedad*, una de las dos con que empieza este ensayo, y también ahí las dos lecturas pusieron la amenaza en su propia mente. Es, además, la primera canción en español de mi lista donde la amenaza está ahí; en inglés asomaba desde los noventa. Sigo sin saber si ese miedo llegó tarde al español o si mi lista no recogió las canciones que ya lo tenían.
 
 <details>
 <summary><strong>Método, datos y reproducción</strong></summary>

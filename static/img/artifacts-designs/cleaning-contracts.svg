@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 322" role="img" lang="en" aria-labelledby="title description">
+<title id="title">Inside the cleaning step</title>
+<desc id="description">Between one cleanup and the other sits a dataset with its own name. Either step can change without touching the other, as long as that dataset keeps its shape.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="322" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">Inside the cleaning step</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Between one cleanup and the other sits a dataset with its own name. Either step can change without touching the other, as long as that</text>
+<text x="30.0" y="81.7" font-size="13.5" fill="#52666e">dataset keeps its shape.</text>
+<text x="30.0" y="143.7" font-size="14" fill="#008f83" font-weight="700">Steps</text>
+<text x="30.0" y="273.7" font-size="14" fill="#8a6a1f" font-weight="700">Artifacts</text>
+<rect x="126.0" y="109.7" width="230.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="241.0" y="143.8" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Download</text>
+<line x1="213.4" y1="169.7" x2="213.4" y2="236.7" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="126.0" y="239.7" width="230.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="241.0" y="273.8" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Raw dataset</text>
+<path d="M310.0 238.7V203.7H475.4V170.7" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="434.0" y="109.7" width="230.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="549.0" y="135.0" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Remove special</text>
+<text x="549.0" y="152.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">characters</text>
+<line x1="521.4" y1="169.7" x2="521.4" y2="236.7" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="434.0" y="239.7" width="230.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="549.0" y="273.8" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Dataset v1</text>
+<path d="M618.0 238.7V203.7H783.4V170.7" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<rect x="742.0" y="109.7" width="230.0" height="58.0" fill="#eef3f1" stroke="#008f83" rx="29.0"/>
+<text x="857.0" y="135.0" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">Remove</text>
+<text x="857.0" y="152.5" font-size="14" fill="#008f83" font-weight="700" text-anchor="middle">duplicates</text>
+<line x1="829.4" y1="169.7" x2="829.4" y2="236.7" stroke="#008f83" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="742.0" y="239.7" width="230.0" height="58.0" fill="#fff8e8" stroke="#c9a24a"/>
+<text x="857.0" y="273.8" font-size="14" fill="#24343a" font-weight="700" text-anchor="middle">Clean dataset</text>
+</g>
+</svg>

@@ -5,13 +5,13 @@ lastmod: 2027-01-01
 editorialNote:
   date: "January 1, 2027"
   text: "Two more studies of the Raspberry Pi accelerator were added, and one of them contradicts the essay's first example. On December 22, 2026, the Midjourney figures were attributed to press reports, details without a primary source were removed, and the H100 prices were given their sources."
-title: "Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge"
+title: "CPU, GPU, TPU, or Edge: When AI Writes, Memory Is Usually the Limit"
 draft: false
 description: "On a Raspberry Pi 5, a 40 TOPS accelerator wrote slower than the CPU in one independent study and faster in another. How to compare chips when memory is the limit."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
 images: ["/img/social/inference-hardware.png"]
-socialImageAlt: "Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge"
+socialImageAlt: "CPU, GPU, TPU, or Edge: When AI Writes, Memory Is Usually the Limit"
 readerGuide:
   summary: "An accelerator can out-calculate a CPU many times over and still write more slowly, because generating text usually runs into the limits of memory. This tour of CPUs, GPUs, TPUs, and edge devices looks at where the time and the money go in each."
   scope: "Published in April 2026 and revised in January 2027, with vendor data, press reports, and published studies. Check current prices and spec sheets, and measure your own workload, before you buy. All the measurements are other people's."
@@ -126,7 +126,7 @@ None of these architectures wins every time. Before comparing prices, answer fou
 
 **Does it have to run on the device, with no cloud and a tight energy budget?** An edge accelerator: a Pi 5 with a Hailo-10H if the project is low-cost and there are a few watts to work with, a Jetson AGX Orin if CUDA is a requirement and you can spend up to 60 W.
 
-That gives you a candidate. Before you pay for it, run your own model with your own prompts and write down, separately, how long it takes to read, how fast it writes, how much energy it uses, and how many hours go by with nobody asking it anything. It's more work than comparing TOPS. On the Raspberry Pi of the first study, comparing TOPS would have picked the slower writer.
+That gives you a candidate. Before you pay for it, run your own model with your own prompts and write down, separately, how long it takes to read, how fast it writes, how much energy it uses, and how many hours go by with nobody asking it anything.
 
 ## Quick reference
 
@@ -138,3 +138,9 @@ That gives you a candidate. Before you pay for it, run your own model with your 
 | Edge vision, heavy robotics, CUDA required | NVIDIA Jetson AGX Orin | 275 TOPS, complete JetPack ecosystem |
 | Efficient industrial edge, 10–15 W | SiMa.ai MLSoC | Low energy per inference in vision (MLPerf v3.0) |
 | Local SLM, privacy, fast prefill, low cost | Raspberry Pi 5 + Hailo-10H | 320 ms TTFT (reported by Hailo), 8 GB dedicated memory, no cloud bill |
+
+## The CPU's figure is still unexplained
+
+From the Raspberry Pi to the data center, TOPS and TFLOPS said less than the memory did. The H100 and the H200 tie at about 1,979 TFLOPS in dense FP8, and what separates them is how much they hold and how fast they read it. On the Pi, the first study puts the ceiling for a 1.5-billion-parameter model at about 22 tokens per second, and more TOPS wouldn't raise it. Comparing TOPS there would have picked the slower writer.
+
+The Hailo's top figures are close in all three studies: 7.8, 6.3, and 6.9 tokens per second. The CPU goes from 12.7 in the first to about 0.3 in the second, and that swing is what decides who wins. The second study counts the wait in its average, but the wait doesn't cover a gap of some forty times, and the paper doesn't explain the rest. All these measurements are other people's, so I can't settle it here. Anyone with a Pi 5 and the HAT can help, by timing the same model on the CPU and on the Hailo and writing down the setup.

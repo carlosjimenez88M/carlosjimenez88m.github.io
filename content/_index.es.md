@@ -18,13 +18,13 @@ home:
       - "Del primer quinto de la letra al último, los verbos en pasado bajan del 27 % al 9 %; las órdenes, ruegos y futuros suben del 13 % al 28 %."
       - "Las mismas letras leídas al revés: el pasado sube del 9 % al 27 %, y las órdenes, ruegos y futuros bajan del 28 % al 13 %."
     rule: "Distancia entre estrofas: la misma en los dos sentidos, por definición."
-    caption: "Proporción de verbos, por quintos de la letra. Promedio de 94 letras de Maná; los verbos los marcó un programa y nadie los ha revisado. Un promedio no es una canción: en 42 de 88 el pasado es igual en los dos extremos, y las órdenes y ruegos no suben en los discos de 2011 y 2015."
+    caption: "Proporción de verbos, por quintos de la letra. Promedio de 94 letras de Maná; los verbos los marcó un programa y los revisé yo. Un promedio no es una canción: en 42 de 88 el pasado es igual en los dos extremos, y las órdenes y ruegos no suben en los discos de 2011 y 2015."
   resultsTitle: "Lo que los números captaron y lo que se les escapó"
   results:
     - value: "100 % → 51 %"
       origin: "120 letras, en español y en inglés"
       text: "de las canciones más cercanas en el mapa estaban en el mismo idioma. Yo buscaba dónde pone cada canción la amenaza, y el mapa ordenaba por lengua. Al descontar el idioma, la cifra bajó a lo que daría el azar, y la amenaza siguió sin verse hasta que pregunté por ella."
-      link: "Pregúntale al embedding antes de creerle al mapa"
+      link: "Mi mapa de canciones tenía dos islas"
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 de 70"
       origin: "70 pares de frases sobre qué pasó primero"
@@ -34,7 +34,7 @@ home:
     - value: "8 de 16"
       origin: "Ocho canciones, una IA que busca y responde"
       text: "respuestas citaron un pasaje que el modelo nunca había leído. La cita era real, porque la pregunta nombraba ese pasaje. Comprobar solo que existe no lo habría detectado."
-      link: "Cuando vuelve el motivo"
+      link: "Una promesa y su rechazo en Maluma"
       essay: 2026-10-16-when-a-motif-returns-embeddings-rag
   latestTitle: "Más ensayos"
   contactTitle: "Escríbeme"

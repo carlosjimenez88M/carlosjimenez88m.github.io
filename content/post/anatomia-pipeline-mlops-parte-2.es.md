@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-2"
-title: "Anatomía de un Pipeline MLOps - Parte 2: del precio a los datos con MLflow"
+title: "El último eslabón entre un precio y sus datos no coincidía"
 date: 2026-01-13
 lastmod: 2027-01-01
 draft: false
@@ -13,7 +13,7 @@ editorialNote:
   date: "29 de diciembre de 2026"
   text: "Este artículo se reescribió. La versión anterior describía el proyecto en febrero de 2026, con la búsqueda en Weights & Biases y una API que preparaba mal los datos. Ahora todo queda en MLflow, la API está corregida y las cifras vienen de una corrida nueva. Las Partes 1, 3 y 4 siguen describiendo el repositorio de febrero."
 images: ["/img/social/mlops-part-2.png"]
-socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 2: del precio a los datos con MLflow"
+socialImageAlt: "El último eslabón entre un precio y sus datos no coincidía"
 gist:
   holds: "Desde la línea `model_version` de una respuesta se puede volver a las 60 pruebas y a los datos de entrenamiento, y la API da los mismos 4.128 precios que el entrenamiento, con diferencias de menos de una millonésima de dólar."
   fails: "Que cualquier cambio futuro se note. La huella de los datos solo mira las primeras 10.000 filas, y el paso 5 todavía elige el algoritmo con los datos de test."
@@ -26,7 +26,7 @@ readerGuide:
       url: "/research/mlops-part-2/runs.json"
 ---
 
-> **La serie:** [← Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/) | **Parte 2 (actual)** | [Parte 3: cinco veces el error →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)
+> **La serie:** [← Parte 1: ganó gradient boosting y se registró un random forest](/es/post/anatomia-pipeline-mlops-parte-1/) | **Parte 2 (actual)** | [Parte 3: el mismo precio con 880 habitaciones que con 80 →](/es/post/anatomia-pipeline-mlops-parte-3/) | [Parte 4: el chequeo de drift compara el dataset consigo mismo →](/es/post/anatomia-pipeline-mlops-parte-4/)
 
 Un distrito junto a la bahía de San Francisco entra por la API de este proyecto y sale convertido en 445.521,63 dólares. El valor que trae el dataset es 452.600. Junto al precio viene una línea más:
 
@@ -44,7 +44,7 @@ La respuesta debería estar escrita, y para encontrarla tendría que bastar esa 
 <a name="wandb-vs-mlflow"></a>
 ## Un solo lugar donde mirar
 
-Hasta hace poco este proyecto guardaba su historia en dos sitios. Weights & Biases tenía la búsqueda de hiperparámetros y los registros de la API; MLflow, las versiones del modelo. Para ir de una versión a la búsqueda que la produjo había que copiar un identificador de una herramienta y pegarlo en la otra, con dos juegos de credenciales.
+Hasta hace poco este proyecto guardaba su historia en dos sitios. Weights & Biases tenía la búsqueda de hiperparámetros y los registros de la API; MLflow, las versiones del modelo. Para ir de una versión a la búsqueda que la produjo había que copiar un identificador de una herramienta y pegarlo en la otra, con dos juegos de credenciales. La primera versión de esta parte defendía ese reparto: W&B para experimentar y MLflow para gobernar los modelos.
 
 Ahora todo queda en MLflow. Una corrida del pipeline es un árbol: un run padre, un hijo por cada uno de los siete pasos y, dentro de los pasos 5 y 6, un run (el registro que hace MLflow de una ejecución) por cada modelo que se probó. La del 29 de diciembre tiene 73 y tardó 57 minutos, de los que 40 se fueron en comparar algoritmos y 16 en la búsqueda.
 
@@ -235,10 +235,10 @@ El cuarto se arregla con una línea, y el tercero, exigiendo `healthy`. El prime
 
 Los dos fallos de esta corrida tienen algo en común. El pipeline terminó bien, los tests estaban en verde y los registros, completos. Aparecieron al usar esos registros para lo que se guardan: tomar un precio y tratar de volver hasta los datos, cargar el modelo desde otra máquina.
 
-Aquí falta una prueba: tomar una respuesta cualquiera de la API, darle la línea `model_version` a alguien que no participó y ver hasta dónde llega. Si se detiene antes de los datos, ahí está lo próximo que hay que arreglar.
+Pero ese camino se recorrió conociendo el proyecto. Falta tomar una respuesta cualquiera de la API, darle la línea `model_version` a alguien que no participó y ver hasta dónde llega. Y aunque llegue al final, allí lo espera una huella que miró 10.000 de las 16.512 filas de entrenamiento.
 
 El código está en la [rama `cap2-end_to_end`](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end) del repositorio, y los dos arreglos, en el [pull request 4](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/4).
 
 ---
 
-**[← Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/)** | **[Parte 3: el mismo modelo con cinco veces el error →](/es/post/anatomia-pipeline-mlops-parte-3/)**
+**[← Parte 1: ganó gradient boosting y se registró un random forest](/es/post/anatomia-pipeline-mlops-parte-1/)** | **[Parte 3: el mismo precio con 880 habitaciones que con 80 →](/es/post/anatomia-pipeline-mlops-parte-3/)**

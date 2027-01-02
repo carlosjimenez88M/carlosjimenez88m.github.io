@@ -1,6 +1,6 @@
 ---
 translationKey: "mlops-anatomy-4"
-title: "Anatomía de un Pipeline MLOps - Parte 4: un chequeo de drift que nunca ve producción"
+title: "El chequeo de drift compara el dataset consigo mismo"
 date: 2026-12-29T08:00:00-06:00
 lastmod: 2027-01-01
 draft: false
@@ -10,7 +10,7 @@ author: "Carlos Daniel Jiménez"
 description: "Parte 4: Qué vigilar cuando un modelo ya está en producción. El drift con PSI y Kolmogorov-Smirnov, el error por segmento, cómo puede arrancar la API sin MLflow y por qué guardar cada request desde el primer día."
 series: ["Anatomía de un Pipeline MLOps"]
 images: ["/img/social/mlops-drift-check.png"]
-socialImageAlt: "Un chequeo de drift que nunca ve producción."
+socialImageAlt: "El chequeo de drift compara el dataset consigo mismo"
 editorialNote:
   date: "29 de diciembre de 2026"
   text: "Este artículo describe el proyecto en febrero de 2026, cuando la API registraba sus cifras en Weights & Biases. El error de la API ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)) y esas cifras van ahora a MLflow, con el número de versión del modelo cuando lo carga del registry. Lo que propone esta parte seguía pendiente el 29 de diciembre de 2026: el chequeo de drift compara los mismos dos archivos y la API no guarda los requests. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el paso a MLflow, con una corrida nueva."
@@ -23,7 +23,7 @@ readerGuide:
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real: el drift es simulado y el dashboard es un boceto. Las cifras son mediciones locales sobre el test set. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), y los umbrales de alerta son puntos de partida que dependen de tu aplicación."
 ---
 
-> **La serie:** [← Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | [← Parte 3: cinco veces el error](/es/post/anatomia-pipeline-mlops-parte-3/) | **Parte 4 (actual)**
+> **La serie:** [← Parte 1: ganó gradient boosting y se registró un random forest](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: el último eslabón entre un precio y sus datos no coincidía](/es/post/anatomia-pipeline-mlops-parte-2/) | [← Parte 3: el mismo precio con 880 habitaciones que con 80](/es/post/anatomia-pipeline-mlops-parte-3/) | **Parte 4 (actual)**
 
 El modelo de este proyecto valora los distritos de su test set en 205.502 dólares de promedio. Si esos mismos distritos se preparan como los preparaba su API, el promedio sube a 313.737. La [Parte 3](/es/post/anatomia-pipeline-mlops-parte-3/) mide ese error y lo corrige.
 
@@ -392,7 +392,7 @@ def load_from_gcs(self, bucket_name, blob_path):
     return pickle.loads(blob.download_as_bytes())
 ```
 
-La API ya tiene `/health`, que dice si el modelo está cargado. Falta uno que además revise las dependencias (`settings` y `model_loader` son los del propio API):
+La API ya tiene `/health`, que dice si el modelo está cargado. Falta uno que además revise las dependencias (`settings` y `model_loader` son los de la propia API):
 
 ```python
 from fastapi import APIRouter
@@ -440,7 +440,7 @@ Con MLflow caído, sin credenciales de GCS y con un modelo simulado ya cargado, 
 }
 ```
 
-Eso te dice a ti, que estás de guardia, qué está roto. Para Cloud Run o Kubernetes sigue usando `/health`, porque una API «degraded» con el modelo en memoria sigue funcionando y no quieres que lo reinicien porque se cayó MLflow.
+Eso te dice a ti, que estás de guardia, qué está roto. Para Cloud Run o Kubernetes sigue usando `/health`, porque una API «degraded» con el modelo en memoria sigue funcionando y no quieres que la reinicien porque se cayó MLflow.
 
 Un circuit breaker, en cambio, aquí no protegería nada: la API carga el modelo una sola vez y no consulta MLflow en cada predicción. Tendría sentido si agregaras una tarea que revise cada cierto tiempo si hay una versión nueva. Sin el breaker, cada revisión contra un MLflow caído espera el timeout completo. Con él, tras cinco fallos deja de intentarlo por 60 segundos, y la API sigue sirviendo el modelo que ya tiene.
 
@@ -459,7 +459,7 @@ def find_production_version(model_name, tracking_uri):
 
 ## Guarda cada request con su predicción desde el día 1
 
-Es decir, la fila tal como llegó, lo que respondió el modelo y la versión exacta que respondió. Es barato, y sin eso no habrá nada que comparar. Lo demás puede esperar a que haya tráfico, precios reales o una segunda persona de guardia:
+Es decir, la fila tal como llegó, lo que respondió el modelo y la versión exacta que respondió. Es barato, y sin eso no habrá nada que comparar. También hace falta una forma de unir esa respuesta con el precio real, que llega más tarde. Lo demás puede esperar a que haya tráfico, precios reales o una segunda persona de guardia:
 
 | Qué | Por qué | Costo | Cuándo |
 |---|---|---|---|
@@ -470,7 +470,13 @@ Es decir, la fila tal como llegó, lo que respondió el modelo y la versión exa
 
 `/health/deep`, los timeouts y los reintentos van justo después de [los tests](/es/post/anatomia-pipeline-mlops-parte-3/#testing). Cuando el PSI pase de 0,2, investiga primero y reentrena después.
 
-Pide dos cosas por adelantado: una versión exacta en cada respuesta, que la API no siempre tiene, y una forma de unir esa respuesta con el precio que llega más tarde. A cambio, el día que el promedio se mueva puedes pasar las filas guardadas por el pipeline que evaluaste. Si las predicciones coinciden, revisa qué llegó: otros distritos, o las mismas columnas en otras unidades. Si no coinciden, la API no está sirviendo lo que evaluaste, que es lo que pasó aquí.
+## Vigilar las entradas tampoco habría mostrado este error
+
+Pon requests reales en el lugar de `test.parquet` y un chequeo de drift sobre las entradas seguirá sin ver el error de la Parte 3. Los distritos llegaban intactos a la API y se estropeaban dentro. Con esos mismos 4.128 distritos, el PSI del ingreso se queda en 0,003, como si no pasara nada, mientras el precio medio sube de 205.502 a 313.737 dólares. Lo que lo delataba era la respuesta. El logger ya podía guardar esa cifra, y nada la comparaba.
+
+Con cada fila guardada junto a su predicción, los dos casos se distinguen. El día que el promedio se mueva, pasas esas filas por el pipeline que evaluaste. Si las predicciones coinciden, el cambio vino de fuera: otros distritos, o las mismas columnas en otras unidades. Si no coinciden, la API no está sirviendo lo que evaluaste, que es lo que pasó aquí.
+
+Quedan dos cosas abiertas. El umbral de 0,2 solo se probó con una subida de ingresos simulada, y con una del 10 % no dijo nada. Y el 29 de diciembre de 2026 la API seguía sin guardar los requests, y el chequeo seguía comparando los mismos dos archivos. La pregunta del principio era quién se daría cuenta. Por ahora, el chequeo de drift no.
 
 ## Referencias y recursos
 
@@ -481,4 +487,4 @@ Pide dos cosas por adelantado: una versión exacta en cada respuesta, que la API
 
 ---
 
-**[← Parte 3: el mismo modelo con cinco veces el error](/es/post/anatomia-pipeline-mlops-parte-3/)** | **[Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/)**
+**[← Parte 3: el mismo precio con 880 habitaciones que con 80](/es/post/anatomia-pipeline-mlops-parte-3/)** | **[Parte 1: ganó gradient boosting y se registró un random forest](/es/post/anatomia-pipeline-mlops-parte-1/)**

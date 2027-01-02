@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
 lastmod: 2027-01-01
-title: "La memoria no es contexto: el mismo puntaje con 3,8 veces los tokens"
+title: "Trece llamadas al modelo para una pregunta sobre Papa Roach"
 description: "La memoria adaptativa y una búsqueda simple por embeddings empataron: un modelo aceptó 18 de 20. La memoria gastó 3,8 veces los tokens, y hubo errores en ambas."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
 draft: false
 images: ["/img/social/memory-is-not-context.png"]
-socialImageAlt: "Un contexto final más pequeño puede ocultar una secuencia más cara de llamadas a modelos"
+socialImageAlt: "Trece llamadas al modelo para una pregunta sobre Papa Roach"
 gist:
   holds: "La memoria adaptativa y una búsqueda simple por embeddings empataron en 18 de 20 respuestas aceptadas. En promedio, la memoria gastó 3,8 veces los tokens por pregunta."
   fails: "Que el 90 % de las respuestas de cualquiera de las dos sea correcto. El modelo que las calificó dejó pasar errores de ambas."
@@ -144,11 +144,11 @@ El rival, sin embargo, era el contexto completo. No hubo una conversación con e
 
 El punto de partida es modesto: fichas escogidas por embeddings, con un tope de 1.600 tokens. Una memoria más elaborada debería ganarle en las mismas preguntas, recuperando y atribuyendo la evidencia con más confiabilidad, y la cuenta debería cubrir la trayectoria completa. A este controlador le faltan dos cosas para intentarlo: un límite de tokens acumulados, y que el verificador que decide cuándo parar no sea también quien pone la nota.
 
-El grafo de relaciones sigue siendo valioso para quien investiga, porque deja a la vista un retorno propuesto, una contraevidencia o el lugar donde dos lecturas discrepan. Que le sirva a un agente es otra pregunta. En lo musical, el fallo con más consecuencias fue convertir una comparación en una historia, como en *Abbey Road*, donde dos canciones terminaron siendo un paso de la carga a la esperanza que el orden del disco no respalda. Una memoria mejor tendría que dejar abierta la posibilidad de que el arco no esté ahí.
-
-Medir así cuesta más que mirar un puntaje. Hay que ejecutar el baseline junto a cada idea nueva, guardar los recibos de todas las llamadas y conseguir lectores. El [paquete de revisión a ciegas](/examples/album-memory-v2/human-review.html) ya tiene las 72 respuestas, 24 por política, barajadas y sin etiquetas ni puntajes, y todavía no las ha valorado ninguna persona. Quien las lea tendrá que revisar también las preguntas, porque generar más respuestas no corrige una referencia equivocada.
+Todavía no se sabe cuánto vale el empate en 18 de 20. Sale de un juez que dejó pasar errores en los dos lados, mientras que el gasto, 3,8 veces los tokens, sale directamente de los recibos del proveedor. El [paquete de revisión a ciegas](/examples/album-memory-v2/human-review.html) ya tiene las 72 respuestas, 24 por política, barajadas y sin etiquetas ni puntajes, y todavía no las ha valorado ninguna persona. Quien las lea tendrá que revisar también las preguntas, porque generar más respuestas no corrige una referencia equivocada.
 
 Yo detendría aquí este experimento. Agregar otra política exigiría una comparación nueva, y sería demasiado fácil acomodar la pregunta al resultado que llegara después. La pregunta que sigue es qué debería recuperar un agente, según la tarea, con un presupuesto estricto de tokens. Hay un plan para esa Parte III; al 1 de enero de 2027 no se ha ejecutado nada de él.
+
+El grafo de relaciones sigue siendo valioso para quien investiga, porque deja a la vista un retorno propuesto, una contraevidencia o el lugar donde dos lecturas discrepan. Que le sirva a un agente es otra pregunta. En lo musical, el fallo con más consecuencias fue convertir una comparación en una historia, como en *Abbey Road*, donde dos canciones terminaron siendo un paso de la carga a la esperanza que el orden del disco no respalda. Una memoria mejor tendría que dejar abierta la posibilidad de que el arco no esté ahí.
 
 ## Datos, código y registro de revisión
 

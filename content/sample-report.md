@@ -32,11 +32,17 @@ Case `dance_discovery`: it needed `S004:B002` and `S004:B005`, and got `S004:B00
 **4. A check approved unreadable answers: 13 of 48, in the pilot.**
 Case `beatles1969 / motif_change / dense`, Claude Haiku 4.5: it reached the 250-token cap without leaving a readable answer. With no citations to inspect, the check passed it. The published analysis already corrects that count.
 
+**5. When a passage is missing, the model describes the one next to it: 7 of 7.**
+Seven answers described the first passage without having received it. In all seven, what they say comes from another passage that did arrive. Case `master_address`, GPT-5.4 mini: it credits `S032:B003` with what's in `S032:B006`. It sounds right because the song repeats the idea, and that's why it's hard to spot without reading both.
+
+**6. Of 48 claims, 15 hold up completely.**
+Each answer claims three things: what the first passage says, what lies between, and what the returning one says. Another 15 hold up only in part, almost always because they add something the text doesn't say or because they describe a passage that never arrived. In 11 the model warns that the text is missing, though in two of those it had it in hand. On the other 7 the two readers disagreed.
+
 ## What this sample cannot tell
 
 - How often this would happen in another system: eight hand-picked cases, no repeat runs.
-- Whether the interpretations are right: only the evidence available to each answer was checked.
-- Where the model got what it claimed without the text.
+- Whether labels such as "stable" are good readings of the song: the check was whether the text received supports each claim, not whether the interpretation convinces.
+- Whether the model recognized the song. The lyrics are well known, and these answers give no way to separate that.
 
 ## The change I would try first
 
@@ -46,8 +52,8 @@ I would measure it on new questions, with the needed passages written down in ad
 
 ## Who judged what
 
-Code compared the IDs. The two models assigned the labels, such as "stable." The cases and the needed passages were already fixed in the study. No human validated the answers.
+Code compared the IDs. The two models assigned the labels, such as "stable." The cases and the needed passages were already fixed in the study. Claude Opus and Claude Sonnet read the 48 claims separately, with the same rule and only the text each answer received; they agreed on 41. It's a reading by two models of the same family, and no person has reviewed it. In a client project, I do that part myself.
 
-[Full study](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Data](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/motif-arcs/results)
+[Full study](/post/2026-10-16-when-a-motif-returns-embeddings-rag/) · [Data](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/motif-arcs/results) · [Reading of the 48 claims](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/motif-arcs/results/close-reading-16.csv)
 
 [Back to Work with me](/work-with-me/)

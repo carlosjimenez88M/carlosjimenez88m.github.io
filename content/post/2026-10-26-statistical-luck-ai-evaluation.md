@@ -3,7 +3,7 @@ author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
 lastmod: 2027-01-01
-title: "480 Answers, Forty Users: Telling a Lucky AI Run from a Real Improvement"
+title: "The Agent Got It Right on the Third Try. Improvement or Luck?"
 description: "In a simulation, counting every answer as independent makes a 95% interval contain the truth only 50% of the time. Averaging by user fixes it."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]
@@ -13,7 +13,7 @@ aliases: ["/post/2026-10-26-statistical-luck-ai-evaluation/"]
 draft: false
 math: true
 images: ["/img/luck/evaluation-units.png"]
-socialImageAlt: "Forty independent user averages support a wider interval than incorrectly treating 480 repeated differences as independent"
+socialImageAlt: "The Agent Got It Right on the Third Try. Improvement or Luck?"
 readerGuide:
   summary: "An evaluation can pile up 480 answers and know only what forty users can tell it. This essay simulates what happens when you count them wrong, goes through other ways of mistaking a lucky run for an improvement, and ends with seven decisions worth writing down before anything runs."
   scope: "A methodological proposal, not a validated luck metric. The score differences are synthetic and continuous, and no hosted-model benchmark was run. The argument was reviewed by AI coding agents, not by another person."
@@ -175,6 +175,6 @@ Out of all this come seven things the team can put in writing:
 
 With that design, the team behind the agent that got it right on the third try could say how much memory contributes and how much the retries do, which part of the variation reproduces, and which failures are avoided by a change that's in their hands. They couldn't say how much of that success was deserved. Reliability tells you what share of the variation persists; calling that share skill, or dividing a person's achievement into an earned part and an accidental one, takes a different argument.
 
-A lucky run shows a possibility worth examining. Deploying takes knowing how often the complete procedure helps the intended users, what it costs, and how it behaves in the environments where it fails. And if the evidence falls short, look at where the uncertainty comes from before asking the model for more generations. In this example the users account for 84% of the variance of the mean, and adding users, even if it costs more, is the only thing that shrinks all three terms of the formula.
+That experiment is still a proposal. I haven't run it, and I don't know whether users weigh as much in a real agent as they do in the simulation, or how often a third attempt helps the people it's meant for, what it costs, and where it fails. What the simulation does show is how little the 480 answers had to say. Counted as if they were independent, their interval contained the true mean 50.28% of the time; counted by user, 94.65%. In this example the users account for 84% of the variance of the mean, so asking the model for more generations hardly helps, and adding users is the only thing that shrinks all three terms of the formula.
 
 The [study package](/examples/luck-study.zip) contains all the calculations, the summaries of the synthetic data, the figures, the notes on sources, and the decisions from the critical review, done by AI agents.

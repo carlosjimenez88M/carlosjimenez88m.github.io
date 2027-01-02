@@ -17,47 +17,31 @@
     </div>
   </aside>
 
-  <section class="consulting-section" aria-labelledby="services-title">
-    <h2 id="services-title">{{ i18n "work_three_ways" }}</h2>
-    <div class="consulting-services">
-      {{ range .Params.services }}
-      <article class="consulting-card">
-        <h3>{{ .title }}</h3>
-        <p>{{ .situation | markdownify }}</p>
-        <p class="consulting-deliverable-label">{{ i18n "work_receive" }}</p>
-        <ul>
-          {{ range .deliverables }}<li>{{ . }}</li>{{ end }}
-        </ul>
-        <p class="consulting-scope">{{ .scope | markdownify }}</p>
-      </article>
-      {{ end }}
-    </div>
-    <div class="consulting-after">{{ .Content }}</div>
-  </section>
-
-  {{- with .Params.proof }}
-  <section class="consulting-section" aria-labelledby="proof-title">
-    <h2 id="proof-title">{{ $.Params.proofTitle }}</h2>
-    <div class="consulting-proof">
-      {{- range . }}
+  <section class="consulting-section" aria-labelledby="work-title">
+    <h2 id="work-title">{{ .Params.workTitle }}</h2>
+    <div class="consulting-work">
+      {{- range .Params.work }}
       <div>
         <h3>{{ .title }}</h3>
+        <p class="consulting-where">{{ .where }}</p>
         <p>{{ .text | markdownify }}</p>
-        <a href="{{ .link }}">{{ .link_label }} <span aria-hidden="true">→</span></a>
       </div>
       {{- end }}
     </div>
   </section>
-  {{- end }}
 
-  <section class="consulting-section consulting-faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">{{ i18n "work_before" }}</h2>
-    {{ range .Params.faq }}
-    <details>
-      <summary>{{ .question }}</summary>
-      <p>{{ .answer | markdownify }}</p>
-    </details>
-    {{ end }}
+  <section class="consulting-section" aria-labelledby="services-title">
+    <h2 id="services-title">{{ i18n "work_help" }}</h2>
+    <div class="consulting-services">
+      {{- range .Params.services }}
+      <article class="consulting-card">
+        <h3>{{ .title }}</h3>
+        <p>{{ .situation | markdownify }}</p>
+        <p>{{ .offer | markdownify }}</p>
+      </article>
+      {{- end }}
+    </div>
+    <div class="consulting-after">{{ .Content }}</div>
   </section>
 
   <footer class="consulting-contact">

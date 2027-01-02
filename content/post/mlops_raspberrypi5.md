@@ -1,5 +1,5 @@
 ---
-title: "MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad"
+title: "A Raspberry Pi 5 Behind the iPad: VS Code, MLflow, and Docker"
 date: 2025-02-23
 lastmod: 2027-01-01
 draft: false
@@ -7,7 +7,7 @@ description: "How to set up a Raspberry Pi 5 with MLflow, Docker, and VS Code, a
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "vscode"]
 images: ["/img/social/mlops-raspberry-pi.png"]
-socialImageAlt: "MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad"
+socialImageAlt: "A Raspberry Pi 5 Behind the iPad: VS Code, MLflow, and Docker"
 readerGuide:
   summary: "A setup from February 2025, with its commands revised in December 2026 for Raspberry Pi OS based on Debian Trixie."
   scope: "I did the installation in February 2025. The commands were revised in December 2026 for Raspberry Pi OS based on Debian Trixie, and this post has no record of a full run on a Pi since then. It assumes a home network, without opening anything to the internet."
@@ -296,6 +296,10 @@ ssh -N -L 5000:127.0.0.1:5000 <user>@192.168.1.100
     sudo ss -tlnp | grep 8080
     ```
 
----
+## The first version opened without a password
 
-That's your Raspberry Pi 5 set up as an MLOps workstation, with the iPad to use it from anywhere on your network. If something fights back, write to me on [LinkedIn](https://www.linkedin.com/in/djimenezm) or [GitHub](https://github.com/carlosjimenez88M).
+The change that matters most since February 2025 is in the config file. Back then this post left `code-server` listening on `0.0.0.0` with `auth: none`, and with that VS Code opened on the iPad. It would have opened just as well on any other device on the network, with a terminal that runs commands as your user. If you followed that version, change those two lines. Once the editor is open it looks the same either way, so nothing on the screen will warn you.
+
+After all that installing, one of my favorite ways to program is on the Pi with Tmux and Neovim, inside an SSH session, with no port open for the editor.
+
+One thing is still pending. The commands were revised in December 2026, and this post has no record of a full run on a Pi since then. If you do one and it stops at some step, tell me which on [LinkedIn](https://www.linkedin.com/in/djimenezm) or [GitHub](https://github.com/carlosjimenez88M).

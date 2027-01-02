@@ -3,7 +3,7 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-02-10
 lastmod: 2027-01-01
-title: "The Beatles vs. Pink Floyd: Remove the Repeated Lines and the Winner Changes"
+title: "Pink Floyd's Lead over the Beatles Fits Inside “Eclipse”"
 description: "I measured how many lines in a row stay alike on Abbey Road and The Dark Side of the Moon. The Beatles win, until you remove the repeats. Without one song, they win again."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology"]
@@ -12,7 +12,7 @@ editorialNote:
   date: "January 1, 2027"
   text: "Essay rewritten with a new measurement, made from scratch with two other models. The 2026 figures remain at the end, as history. The conclusion that version drew about thematic coherence is still withdrawn."
 images: ["/img/social/threshold-sets-number.png"]
-socialImageAlt: "The Beatles vs. Pink Floyd: Remove the Repeated Lines and the Winner Changes"
+socialImageAlt: "Pink Floyd's Lead over the Beatles Fits Inside “Eclipse”"
 readerGuide:
   summary: "The mean run of similar lines is longer on Abbey Road with all lines, longer on The Dark Side of the Moon without the repeated ones, and longer on Abbey Road again if Eclipse is removed too."
   scope: "One album per band, 17 songs and 7, and only the words. The questions and thresholds were fixed before measuring; the check without Eclipse was done after seeing the results. No one has marked by hand whether the lines share a theme."
@@ -72,9 +72,11 @@ The difference between the albums is another matter. A line depends on the ones 
 
 To know whether an idea returns, several people would have to read the lines, each on their own, and mark whether the second repeats, contrasts with, or continues the first. That is still to be done.
 
-## Before you publish a mean, remove what weighs the most
+## Each album leans on one song {#before-you-publish-a-mean-remove-what-weighs-the-most}
 
-What I take from this works for any system that measures similarity between texts, including one that searches documents. If a mean decides something, compute it again without the duplicates, and again without the document that contributes the most. Here those two counts were enough to change the winner twice.
+I would have bet on time, money, and madness, and those themes hardly show up in this measure. Without the repeats, all the windows in *Time* add up to 12 lines and the ones in *Money* to 10, against 103 in *Eclipse* (BGE-M3). What put Pink Floyd ahead was the list that closes the album. Two recounts, one without the duplicates and one without the song that weighs the most, changed the winner twice, and the same can happen to any average of similarity between texts.
+
+*The End* and *Eclipse* also sit in nearly the same place. *Eclipse* is the last song on its record, and after *The End* there's only *Her Majesty*. One repeats two words and the other begins almost every line the same way. To the measure, each of them is one long idea.
 
 ## What the 2026 version said
 

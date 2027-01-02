@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-05-20
 lastmod: 2027-01-01
-title: "When Lyrics Change Language: An Embedding Study of Aquamosh"
+title: "Plastilina Mosh Switches Languages Mid-Line"
 description: "In Plastilina Mosh's Aquamosh, four of five embedding models still see more breaks where the language changes once identical lines are set aside."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "computational-musicology", "code-switching", "audio-embedding", "labse", "OpenAI", "google-clap"]
 series: ["NLP", "LLMs", "Embeddings", "Computational Musicology"]
 images: ["/img/social/aquamosh.png"]
-socialImageAlt: "When lyrics change language. An exploratory embedding study of Aquamosh."
+socialImageAlt: "Plastilina Mosh Switches Languages Mid-Line"
 editorialNote:
   date: "January 1, 2027"
   text: "This revision sets apart the 44 pairs in which both lines are identical. Without them the gap shrinks in all five models and disappears in E5, so \"all five models break more\" no longer stands as the finding. The September 27, 2026 revision had withdrawn the claims of architectural impossibility and human-equivalent validation. Neither one called a model again or collected human ratings."
@@ -119,9 +119,9 @@ I would begin with a set of multilingual pairs reviewed by people, one that sepa
 
 The same pairs could test the judge, with bilingual readers working independently, a rubric written for this task, and an agreed way to settle disagreements. Thresholds would be fixed before anyone looked at the test results, and the current rule would be compared with alternatives on the same task and the same cost accounting. Saying anything broader would take more songs, artists, and genres.
 
-It costs more than calling a sixth model, because it needs people who read well in more than one language and are willing to leave some pairs marked "uncertain."
+*Aquamosh* itself would supply few clean pairs for that. Only 20 of its 199 switches go from one clear language to another, and 157 have a mixed line on at least one side. Plastilina Mosh often changes language inside the line, and a measure that compares whole lines can't see it happen.
 
-If you work on a multilingual application, you have the same question with different text: does your retrieval keep the relationships your users need when the language changes? You'll have to measure the failures on your own cases. All this album gives you is disagreements, and nobody has settled which side was right.
+What the album does leave is 38 switches of language where OpenAI's embedding says the thread breaks and the judge says it goes on. They're few enough to read one by one, if you read well in more than one language and can leave some of them marked "uncertain." Nobody has read them yet, so I can't tell you which side was right.
 
 ## Where the numbers come from
 

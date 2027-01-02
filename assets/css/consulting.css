@@ -19,21 +19,21 @@
 .consulting-card:first-child { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 4%, var(--entry)); }
 .consulting-card h3 { font-size: 1.16rem; margin: 0 0 .85rem; }
 .consulting-card > p { margin-bottom: 1rem; }
-.consulting-card .consulting-deliverable-label { font-size: .78rem; font-weight: 600; margin-bottom: .35rem; color: var(--secondary); }
-.consulting-card ul { padding-inline-start: 1.1rem; margin: 0 0 1rem; }
-.consulting-card li + li { margin-top: .35rem; }
-.consulting-card .consulting-scope { color: var(--secondary); font-size: .8rem; border-top: 1px solid var(--border); padding-top: .85rem; margin-top: auto; }
+.consulting-card > p:last-child { margin-bottom: 0; }
+.consulting-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 2rem; font-size: .95rem; }
+.consulting-work > div:first-child { grid-column: 1 / -1; padding-bottom: 1.6rem; border-bottom: 1px solid var(--border); }
+.consulting-work h3 { font-size: 1.16rem; margin: 0 0 .2rem; }
+.consulting-work > div:first-child h3 { font-size: 1.5rem; }
+.consulting-work p { margin: 0; max-width: 66ch; }
+.consulting-work .consulting-where { color: var(--secondary); font-size: .84rem; margin-bottom: .55rem; }
 .consulting-after { margin-top: 1.5rem; max-width: 66ch; }
-.consulting-after a, .consulting-card p a, .consulting-background a, .consulting-faq details p a { text-decoration: underline; text-underline-offset: 3px; }
-.consulting-faq details { padding: 1rem 0; border-bottom: 1px solid var(--border); }
-.consulting-faq summary { cursor: pointer; color: var(--primary); font-size: 1rem; font-weight: 500; }
-.consulting-faq details p { color: var(--secondary); font-size: .93rem; margin-top: .8rem; max-width: 64ch; }
+.consulting-after a, .consulting-card p a, .consulting-background a { text-decoration: underline; text-underline-offset: 3px; }
 .consulting-contact { margin-top: 3rem; padding: 1.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--code-bg); }
 .consulting-contact h2 { font-size: 1.6rem; margin: .4rem 0 .85rem; }
 .consulting-contact > p { margin-bottom: 1.3rem; }
 .consulting-email { display: block; margin-top: .85rem; font-size: .87rem; overflow-wrap: anywhere; }
 @media (max-width: 700px) {
-  .consulting-services { grid-template-columns: 1fr; }
+  .consulting-services, .consulting-work { grid-template-columns: 1fr; }
   .consulting-card { padding: 1.3rem; }
   .consulting-section { margin-top: 2.5rem; }
 }

@@ -2,13 +2,13 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-12T11:45:00-06:00
 lastmod: 2027-01-01
-title: "From the Street to the Mind: Looking for Fear in 120 Songs, 1980–2026"
+title: "Fear Moves from the Street to the Mind in 120 Songs, 1980–2026"
 description: "Of the eighties songs that carry fear in this hand-picked sample, seven in ten put it in the street, the state, or a war. By the 2020s its most common place is the mind, though that rests on two songs."
 categories: ["Music Analysis", "Engineering"]
 tags: ["embeddings", "music", "lyrics", "narrative", "semantic-axes", "evaluation"]
 draft: false
 images: ["/research/fear-lyrics/story/en/fear-locus-periods.png"]
-socialImageAlt: "Composition of fear songs by period: the collective threat dominates the eighties and one's own mind grows through 2020–26"
+socialImageAlt: "Fear Moves from the Street to the Mind in 120 Songs, 1980–2026"
 gist:
   holds: "In this sample, the threat moves from the street into one's own mind, and the fear, once mostly someone else's, is now mostly the singer's own."
   fails: "That it's a trend in all popular music: these are 120 songs chosen on purpose, and 56 contain fear. Without the 24 I picked for their fear, the direction stays and the change could be chance."
@@ -45,7 +45,7 @@ The two readings agree on whether there's fear in 95% of the songs (κ = 0.90, a
 
 Taking the title off doesn't hide *Thriller* or *Anti-Hero*, either. In a separate test, given the same anonymized blocks, the same model named 110 of the 120 titles (92%), including every fear song from 1980 to 2019. The risk lands exactly where it matters most: a model that "knows" a 2019 song is about mental health can find mental health in it. The four fear songs it didn't recognize are all from 2020–26 (*Ansiedad*, *Tengo Un Pensamiento*, *Algo tú*, and *Die With a Smile*), too few to repeat the analysis on them alone.
 
-That's the reason for a second measurement. Each block of lyrics becomes a vector with `multilingual-e5-large-instruct`, a local model, so in this step no lyric leaves the machine. An embedding encodes the text of the block and is less exposed to everything that's been written about the song. It isn't told where the readers put the threat. What it does take from them is which passages count as fear, and how much each one weighs. The two measurements also share an author: I chose the corpus, and I wrote the questions for the embedding space knowing the hypothesis.
+That's the reason for a second measurement. Each block of lyrics becomes a vector with `multilingual-e5-large-instruct`, a local model, so in this step no lyric leaves the machine. An embedding encodes the text of the block and is less exposed to everything that's been written about the song. It isn't told where the readers put the threat. What it does take from them is which passages count as fear, and how much each one weighs. And neither measurement is independent of me: I chose the corpus, and the questions for the embedding space, which an AI drafted and I checked, were written knowing the hypothesis.
 
 ## The threat moves from the street to the mind, with a return in the 2010s
 
@@ -137,9 +137,9 @@ And all of this is lyrics. There's no audio here, no performance, no audience, a
 
 ## Fear moved inside, and love stayed
 
-In this sample's eighties, fear usually happened outside and the song told us about it. In the 2020s the most frequent place is inside, and the one who's afraid is usually the one singing. What lasts is love, as the thing we're afraid to lose, and, in the English songs, the chorus that keeps circling without settling anything.
+In this sample's eighties, fear usually happened outside and the song told us about it. In the 2020s the most frequent place is inside, and the one who's afraid is usually the one singing. The path between the two isn't straight, because in the 2010s the street came back, and in three of the four songs that brought it the voice faces it as "we." What lasts is love, as the thing we're afraid to lose, and, in the English songs, the chorus that keeps circling without settling anything.
 
-If you give this kind of reading to a language model, find out how many of the texts it recognizes before you believe it, and set it beside a second measurement that isn't told the answer you want to check. The price is admitting that the reader wasn't blind, and saying by how much. In this sample, only four fear songs are left that the model couldn't name. One is *Ansiedad*, and both readings placed the threat in her own mind.
+The reader may have known part of that already, since it could name 110 of the 120 songs. Only four of the ones with fear escaped it. One is *Ansiedad*, one of the two songs this essay opens with, and there too both readings placed the threat in her own mind. It's also the first song in Spanish on my list where the threat is there; in English it had been showing up since the nineties. I still can't tell whether that fear came late to Spanish or my list missed the songs that had it earlier.
 
 <details>
 <summary><strong>Method, data, and reproduction</strong></summary>

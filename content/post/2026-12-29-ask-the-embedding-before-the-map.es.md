@@ -2,30 +2,30 @@
 author: Carlos Daniel Jiménez
 date: 2026-12-29T07:00:00-06:00
 lastmod: 2027-01-01
-title: "Con textos bilingües, pregúntale al embedding antes de creerle al mapa"
+title: "Mi mapa de canciones tenía dos islas: el español y el inglés"
 description: "El mapa de 120 letras, la mitad en inglés y la mitad en español, mostraba el idioma. Un eje hecho con frases de ejemplo mostró lo que tapaba: dónde pone la amenaza cada canción."
 categories: ["Engineering", "Music Analysis"]
 tags: ["embeddings", "multilingual", "semantic-axes", "UMAP", "BERTopic", "evaluation", "lyrics"]
 draft: false
 images: ["/research/fear-lyrics/story/fear-language-geometry.png"]
-socialImageAlt: "Tres mapas de las mismas letras: dos islas, una por idioma, que se mezclan al retirar la media de cada idioma"
+socialImageAlt: "Mi mapa de canciones tenía dos islas: el español y el inglés"
 gist:
   holds: "El mapa ordenaba las canciones por idioma. Con frases de ejemplo sí se pudo preguntar si la amenaza estaba adentro o afuera."
   fails: "Que el modelo siga lo que ocurre dentro de cada canción: de un bloque a otro casi no sigue a la voz."
-  who: "La lectura con la que se compara la hizo un modelo de lenguaje, Claude Opus 5.5, que reconoce casi todas las canciones. Ninguna persona la ha revisado."
+  who: "Las frases de ejemplo las redactó una IA y las revisé yo. La lectura con la que se comparan la hizo un modelo de lenguaje, Claude Opus 5.5, que reconoce casi todas las canciones, y ninguna persona la ha revisado."
 readerGuide:
   summary: "Con los dos modelos E5, las 120 canciones tenían a sus cinco vecinas más cercanas en su mismo idioma. Retirar la media de cada idioma baja esa proporción al azar en el más grande, y aun así el mapa no muestra dónde pone la amenaza cada canción. Un eje hecho con frases de ejemplo sí: entre una canción con la amenaza adentro y otra con la amenaza afuera, coincide con una lectura hecha aparte el 89 % de las veces. Dentro de una misma canción, el vector casi no sigue a la voz."
   scope: "Solo letras, en inglés y en español, de 120 canciones elegidas a mano; las pruebas sobre el lugar de la amenaza usan las 56 que tienen miedo, y la que va bloque a bloque, 116. La lectura de referencia la hizo un modelo de lenguaje que reconoce casi todas las canciones, sin lectores humanos. Con MiniLM el idioma pesó mucho menos."
   resources:
     - label: "Código y resultados públicos"
       url: "/examples/fear-lyrics-study.zip"
-    - label: "El ensayo de donde sale: De la calle a la mente"
+    - label: "El ensayo de donde sale: El miedo pasa de la calle a la mente"
       url: "/es/post/2026-10-11-fear-songs-embeddings/"
 ---
 
 Toma 120 canciones, la mitad en inglés y la mitad en español, convierte cada una en un vector con un modelo multilingüe y busca las cinco más cercanas a cada una. Con los dos modelos E5 de esta prueba, todas esas vecinas, el 100 %, están en el mismo idioma que la canción. Una canción en inglés sobre una guerra no tiene entre sus cinco ni una sola en español, traten de lo que traten las que hay en español.
 
-Un vector es aquí una lista de números que representa un texto; también se le llama embedding, y el modelo está entrenado para que los textos de significado parecido queden cerca. Estos eran para otra cosa: averiguar dónde pone la amenaza cada letra, en la calle o en la cabeza de quien canta. Es la pregunta de [De la calle a la mente](/es/post/2026-10-11-fear-songs-embeddings/), donde un modelo de lenguaje lee las letras y los embeddings ayudan a comprobar lo que encontró. Hasta el 29 de diciembre de 2026, esto era una sección de ese ensayo. Tiene su propio post porque lo mismo te puede pasar con textos donde no hay ningún miedo: sale un mapa con dos islas bien separadas, y las islas son los dos idiomas.
+Un vector es aquí una lista de números que representa un texto; también se le llama embedding, y el modelo está entrenado para que los textos de significado parecido queden cerca. Estos eran para otra cosa: averiguar dónde pone la amenaza cada letra, en la calle o en la cabeza de quien canta. Es la pregunta de [El miedo pasa de la calle a la mente](/es/post/2026-10-11-fear-songs-embeddings/), donde un modelo de lenguaje lee las letras y los embeddings ayudan a comprobar lo que encontró. Hasta el 29 de diciembre de 2026, esto era una sección de ese ensayo. Tiene su propio post porque lo mismo te puede pasar con textos donde no hay ningún miedo: sale un mapa con dos islas bien separadas, y las islas son los dos idiomas.
 
 ## Las dos islas son los dos idiomas
 
@@ -43,9 +43,9 @@ Para saber si el mapa sirve para la pregunta hace falta una respuesta con la que
 
 Quitar el idioma no hace aparecer el miedo. El agrupamiento libre de canciones se vuelve inestable: al repetirlo remuestreando las canciones, los grupos coinciden entre sí en torno a 0,4, en una escala donde 1 es idéntico y 0 es azar (ARI). Y apenas se parecen a las categorías de los lectores, cerca de 0,3 donde 1 sería la misma clasificación (NMI). Los vecinos de un pasaje comparten escena, vocabulario o estribillo, pero no el lugar de la amenaza: un clasificador de 10 vecinos acierta la zona en el 59 % de los pasajes, y contestar siempre «afuera» acierta en el 65 %. UMAP y BERTopic siguen siendo buenos para explorar. Nadie les pidió que dijeran dónde está la amenaza.
 
-## Con dos polos escritos a mano, el eje separa afuera de adentro
+## Con frases de ejemplo en cada polo, el eje separa afuera de adentro {#con-dos-polos-escritos-a-mano-el-eje-separa-afuera-de-adentro}
 
-Preguntar, en un espacio de embeddings, es escribir ejemplos de las dos respuestas. Para cada dimensión escribí dos polos de frases ancla, mitad en inglés y mitad en español, como traducciones paralelas: 16 por polo para dónde está la amenaza y para cómo responde la voz, 12 para si el miedo es de un «yo» o de un «nosotros». *Tengo miedo del extraño que sigue espiando mi casa* está en un polo y *me asustan mis propios pensamientos; no confío en mí* en el otro. En la segunda dimensión, *tengo miedo, así que me escondo y espero a que pase* frente a *tengo miedo, pero me levanto y lo enfrento*: el miedo es el mismo y solo cambia la respuesta. El eje es la diferencia entre los polos, una idea que viene de la [geometría de la cultura de Kozlowski, Taddy y Evans](https://arxiv.org/abs/1803.09288) y de [SemAxis](https://arxiv.org/abs/1806.05521), y cada letra se proyecta sobre él. La tabla dice con qué frecuencia el eje ordena bien un par de canciones que los lectores separaron; 0,5 es el azar. La segunda columna prueba si el eje del «yo» frente al «nosotros» separa las canciones de amenaza colectiva de las demás. En la tercera, enfrentar incluye decidir actuar, y huir incluye paralizarse, suplicar y resignarse.
+Preguntar, en un espacio de embeddings, es escribir ejemplos de las dos respuestas. Cada dimensión tiene dos polos de frases ancla, que redactó una IA y revisé yo, mitad en inglés y mitad en español, como traducciones paralelas: 16 por polo para dónde está la amenaza y para cómo responde la voz, 12 para si el miedo es de un «yo» o de un «nosotros». *Tengo miedo del extraño que sigue espiando mi casa* está en un polo y *me asustan mis propios pensamientos; no confío en mí* en el otro. En la segunda dimensión, *tengo miedo, así que me escondo y espero a que pase* frente a *tengo miedo, pero me levanto y lo enfrento*: el miedo es el mismo y solo cambia la respuesta. El eje es la diferencia entre los polos, una idea que viene de la [geometría de la cultura de Kozlowski, Taddy y Evans](https://arxiv.org/abs/1803.09288) y de [SemAxis](https://arxiv.org/abs/1806.05521), y cada letra se proyecta sobre él. La tabla dice con qué frecuencia el eje ordena bien un par de canciones que los lectores separaron; 0,5 es el azar. La segunda columna prueba si el eje del «yo» frente al «nosotros» separa las canciones de amenaza colectiva de las demás. En la tercera, enfrentar incluye decidir actuar, y huir incluye paralizarse, suplicar y resignarse.
 
 | AUC frente a las lecturas [intervalo del 90 %] | Afuera → adentro | Amenaza colectiva | Huir → enfrentar |
 | --- | ---: | ---: | ---: |
@@ -57,7 +57,7 @@ Preguntar, en un espacio de embeddings, es escribir ejemplos de las dos respuest
 
 El eje de afuera hacia adentro clasifica bien el 100 % de las frases ancla que quedaron fuera al construirlo, y con las canciones llega a **0,89**. Los intervalos son anchos porque son 56 canciones, y solo 10 tienen la amenaza adentro. En comparaciones pareadas, remuestreando las mismas canciones para cada modelo, el modelo grande con instrucción supera a MiniLM en los tres ejes y a E5 small en dos. Contra el mismo modelo sin instrucción gana entre 0,02 y 0,05, y los intervalos de esa diferencia incluyen el cero (+0,035 [−0,012, +0,085] en el eje de afuera hacia adentro), así que no puedo afirmar que la instrucción ayude.
 
-Hay tres cosas más que limitan ese 0,89. Dos de esas 10 canciones, *Losing My Religion* y *Hurt*, tienen solo una de sus dos lecturas contada como adentro. De las 56, 24 se eligieron por su miedo. Y escribí las frases ancla sabiendo qué cambio buscaba, aunque antes de proyectar una sola letra.
+Hay tres cosas más que limitan ese 0,89. Dos de esas 10 canciones, *Losing My Religion* y *Hurt*, tienen solo una de sus dos lecturas contada como adentro. De las 56, 24 se eligieron por su miedo. Y cuando se escribieron las frases ancla yo ya sabía qué cambio buscaba, aunque todavía no se había proyectado ni una letra.
 
 En el ensayo sobre el miedo, este eje es el que pone a prueba al lector: con los años se mueve hacia adentro, [igual que las lecturas](/es/post/2026-10-11-fear-songs-embeddings/#lo-que-ven-los-embeddings-y-lo-que-no), 0,23 desviaciones estándar por década (p = 0,01). Por sí solo parece difícil de atribuir al azar; al contar que se probaron 18 pendientes, la evidencia es más débil (q = 0,065).
 
@@ -73,11 +73,11 @@ Lo que el modelo reconoce mejor son escenas. Distingue la guerra (AUC 0,99, con 
 
 Una canción puede abrir con miedo y cerrar con desafío. Los lectores también anotaron eso, bloque a bloque, como el estado de la voz, de la amenaza al control, y un vector que siguiera la canción se movería con él por el eje de huir o enfrentar. En el conjunto, la correlación entre los dos es de 0,32. Dentro de una misma canción baja, en promedio, a **0,15**, en las 116 canciones que permiten la comparación. El vector ubica una letra y casi no se entera de cuándo cambia el estado de la voz, que es lo que distingue a *Ansiedad* de *Anti-Hero*: las dos le temen a la propia cabeza, y solo en la primera la voz llega a decidir algo. Eso todavía hay que leerlo.
 
-## Quitar el idioma, preguntar y volver a leer
+## El idioma salió solo, y por la amenaza hubo que preguntar {#quitar-el-idioma-preguntar-y-volver-a-leer}
 
-Si tienes textos en dos idiomas, cuenta primero cuántos de los vecinos más cercanos de cada uno comparten su idioma, y compáralo con lo que saldría por azar. Si son demasiados, retira la media de cada idioma y vuelve a contar, porque mientras el idioma siga ahí los vecinos dicen sobre todo en qué lengua está el texto. Después escribe la pregunta, con frases ancla en los dos polos, y comprueba el eje contra una lectura hecha aparte. Y cuando lo que importa es un movimiento dentro del texto, vuelve a leerlo.
+Nadie les preguntó a estos modelos por el idioma, y con los dos E5 fue lo primero que mostró el mapa. La pregunta era dónde está la amenaza, y el mapa no la contestó ni con el idioma ni sin él. Hicieron falta 32 frases de ejemplo, 16 para cada respuesta, y quien lea el 0,89 tiene derecho a discutir qué cuentan como «afuera» y qué como «adentro». Si tus textos vienen en dos idiomas, antes de leer algo en las islas cuenta cuántos vecinos cercanos comparten el suyo.
 
-El precio está en escribir la pregunta. Un mapa libre no exige decidir nada; un eje obliga a escribir de antemano qué cuenta como «afuera» y qué como «adentro», y quien lee el resultado tiene derecho a discutir esas frases.
+La pobreza se les escapa a todos los modelos, y todavía no he probado a preguntar por ella como un desalojo o un despido. Por la amenaza, en cambio, el modelo grande sí contesta, y reconoce lo que *Ansiedad* y *Anti-Hero* tienen en común: de las 56 canciones con miedo, las pone segunda y séptima por lo adentro que está la amenaza. En el eje de huir o enfrentar las tiene al revés: deja más cerca de enfrentar a *Anti-Hero*, cuando los lectores solo oyeron decidir algo a la voz de *Ansiedad*.
 
 <details>
 <summary><strong>Método, datos y reproducción</strong></summary>

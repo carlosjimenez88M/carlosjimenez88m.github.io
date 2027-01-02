@@ -32,7 +32,20 @@ PARES = next(ast.literal_eval(n.value) for n in ast.parse((R / 'src/eje_giro.py'
 RV, CO = J('revision'), J('acople_control')['parecidas|sin control']['r']
 QR = lambda e, k, i: RV['forma'][e]['quintos'][k][i]; PR, FO, RC, FA = RV['principio']['1990-2015'], RV['forma']['1990-2015'], RV['recuentos']['1990-2015'], RV['familias']
 FUT = RV['ultimo_tercio']['c1 | 1990-1997']['futuros_y_ordenes']; AU = RV['auditoria']
+OC = list(csv.DictReader((R / 'data/open_close.csv').open())); LA, LB = ({r['song']: r for r in OC if r['reader'] == x} for x in 'AB')
+igual = lambda c: sum(LA[i][c] == LB[i][c] for i in LA); de = lambda L, c, a: sum(r[c] == a for r in L.values())
+PI = [i for i in LA if LA[i]['close_act'] == LB[i]['close_act'] == 'asks']; abre = lambda a: sum(LA[i]['open_act'] == LB[i]['open_act'] == a for i in PI)
+def kap(c):
+    a, b = [LA[i][c] for i in LA], [LB[i][c] for i in LA]; pe = sum(a.count(k) * b.count(k) for k in set(a)) / len(a) ** 2; return (igual(c) / len(a) - pe) / (1 - pe)
+def cambia(L): return [sum((r['open_act'] == 'asks') == x and (r['close_act'] == 'asks') != x for r in L.values()) for x in (False, True)]
 F = [
+ ('Coincidieron en 86 de los 94 comienzos y en 83 de los finales', 'They agreed on 86 of the 94 openings and 83 of the endings', [igual('open_act'), len(LA), igual('close_act')]),
+ ('Pedir pasa de 10 y 11 a 30 y 31; contar baja de 17 y 19 a 7; constatar baja de 54 y 52 a 38 y 36', 'Asking goes from 10 and 11 to 30 and 31; telling falls from 17 and 19 to 7; stating falls from 54 and 52 to 38 and 36', [de(L, c, 'asks') for c in ('open_act', 'close_act') for L in (LA, LB)] + [de(LA, 'open_act', 'tells'), de(LB, 'open_act', 'tells'), de(LA, 'close_act', 'tells')] + [de(L, c, 'states') for c in ('open_act', 'close_act') for L in (LA, LB)]),
+ ('23 canciones que no abrían pidiendo terminan haciéndolo, y solo tres', "23 songs that didn't open by asking end up doing it, and only three", [cambia(LA) == cambia(LB) == [23, 3] and 23]),
+ ('De las 28 letras que los dos lectores ven cerrar con una petición, doce abren constatando cómo está la voz, siete ya abrían pidiendo y solo cinco', 'Of the 28 lyrics both readers see closing with a request, twelve open by stating how the voice is, seven were already asking, and only five', [[abre(a) for a in ('states', 'asks', 'tells')] == [12, 7, 5] and len(PI)]),
+ ('De las 28 letras que cierran pidiendo en las dos lecturas, 19', 'Of the 28 lyrics that close by asking in both readings, 19', [len(PI), sum(LA[i]['close_to'] == LB[i]['close_to'] == 'partner' for i in PI)]),
+ ('En 33 letras las dos lecturas', 'In 33 lyrics both readings', [sum(LA[i]['close_act'] == LB[i]['close_act'] == 'states' for i in LA)]),
+ ('κ = 0,86 al abrir y 0,84 al cerrar; en a quién le habla, de 0,59 y 0,77', 'κ = 0.86 at the opening and 0.84 at the close; on whom it speaks to, 0.59 and 0.77', [kap(c) for c in ('open_act', 'close_act', 'open_to', 'close_to')]),
  ('el primer verso con verbo lo lleva en pasado solo en 34 de las 94, y en 42 de las 88', 'the first line with a verb puts it in the past in only 34 of the 94, and in 42 of the 88', [PR['primer_verbo_en_pasado'], PR['canciones'], FO['canciones_que']['pasado']['igual'], FO['n']]),
  ('baja del 29 al 12 y las peticiones suben del 14 al 34', 'falls from 29 to 12 and the requests rise from 14 to 34', [QR('1997-2006', k, i) for k in ('pasado', 'adelante') for i in (0, -1)]),
  ('baja del 16 al 8 y las peticiones pasan del 15 al 17', 'falls from 16 to 8 and the requests go from 15 to 17', [QR('2011-2015', k, i) for k in ('pasado', 'adelante') for i in (0, -1)]),
