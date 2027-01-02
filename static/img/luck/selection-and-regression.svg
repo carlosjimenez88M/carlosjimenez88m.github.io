@@ -40,25 +40,25 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="62.286613" y="268.846125" transform="rotate(-0 62.286613 268.846125)">1</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="62.286613" y="268.846125" transform="rotate(-0 62.286613 268.846125)">1</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="214.030152" y="268.846125" transform="rotate(-0 214.030152 268.846125)">5</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="214.030152" y="268.846125" transform="rotate(-0 214.030152 268.846125)">5</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="344.734921" y="268.846125" transform="rotate(-0 344.734921 268.846125)">20</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="344.734921" y="268.846125" transform="rotate(-0 344.734921 268.846125)">20</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
      <g id="text_4">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="496.478459" y="268.846125" transform="rotate(-0 496.478459 268.846125)">100</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="496.478459" y="268.846125" transform="rotate(-0 496.478459 268.846125)">100</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -172,7 +172,7 @@ L 0 2
      </g>
     </g>
     <g id="text_5">
-     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243745" x="279.52375" y="284.459875" transform="rotate(-0 279.52375 284.459875)">Candidates inspected before selecting the winner</text>
+     <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #243745" x="279.52375" y="284.459875" transform="rotate(-0 279.52375 284.459875)">Candidates inspected before selecting the winner</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -184,7 +184,7 @@ L 512.08375 233.424
      </g>
      <g id="line2d_21"/>
      <g id="text_6">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="40.96375" y="237.983062" transform="rotate(-0 40.96375 237.983062)">70</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="40.96375" y="237.983062" transform="rotate(-0 40.96375 237.983062)">70</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -195,7 +195,7 @@ L 512.08375 182.664
      </g>
      <g id="line2d_23"/>
      <g id="text_7">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="40.96375" y="187.223062" transform="rotate(-0 40.96375 187.223062)">75</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="40.96375" y="187.223062" transform="rotate(-0 40.96375 187.223062)">75</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -206,7 +206,7 @@ L 512.08375 131.904
      </g>
      <g id="line2d_25"/>
      <g id="text_8">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="40.96375" y="136.463062" transform="rotate(-0 40.96375 136.463062)">80</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="40.96375" y="136.463062" transform="rotate(-0 40.96375 136.463062)">80</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -217,7 +217,7 @@ L 512.08375 81.144
      </g>
      <g id="line2d_27"/>
      <g id="text_9">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="40.96375" y="85.703062" transform="rotate(-0 40.96375 85.703062)">85</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="40.96375" y="85.703062" transform="rotate(-0 40.96375 85.703062)">85</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -228,11 +228,11 @@ L 512.08375 30.384
      </g>
      <g id="line2d_29"/>
      <g id="text_10">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="40.96375" y="34.943062" transform="rotate(-0 40.96375 34.943062)">90</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="40.96375" y="34.943062" transform="rotate(-0 40.96375 34.943062)">90</text>
      </g>
     </g>
     <g id="text_11">
-     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243745" x="19.198125" y="131.904" transform="rotate(-90 19.198125 131.904)">Mean score (synthetic units)</text>
+     <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #243745" x="19.198125" y="131.904" transform="rotate(-90 19.198125 131.904)">Mean score (synthetic units)</text>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_1">
@@ -265,7 +265,7 @@ L 512.08375 253.728
 " style="fill: none; stroke: #cad4da; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6b75" x="365.77369" y="246.6216" transform="rotate(-0 365.77369 246.6216)">Population mean: 70</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #5d6b75" x="365.77369" y="246.6216" transform="rotate(-0 365.77369 246.6216)">Population mean: 70</text>
    </g>
    <g id="patch_4">
     <path d="M 267.596422 78.557905
@@ -277,7 +277,7 @@ L 337.395513 136.990252
 " style="fill: none; stroke: #c5652b; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="text_13">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c5652b" x="204.096387" y="73.0224" transform="rotate(-0 204.096387 73.0224)">Selection optimism</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #c5652b" x="204.096387" y="73.0224" transform="rotate(-0 204.096387 73.0224)">Selection optimism</text>
    </g>
    <g id="line2d_31">
     <path d="M 62.286613 233.506998
@@ -363,7 +363,7 @@ L 77.41375 316.210959
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243745" x="85.81375" y="319.885959" transform="rotate(-0 85.81375 319.885959)">Winning observed score</text>
+     <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #243745" x="85.81375" y="319.885959" transform="rotate(-0 85.81375 319.885959)">Winning observed score</text>
     </g>
     <g id="line2d_35">
      <path d="M 56.41375 331.622991
@@ -375,7 +375,7 @@ L 77.41375 331.622991
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243745" x="85.81375" y="335.297991" transform="rotate(-0 85.81375 335.297991)">Winner's latent mean</text>
+     <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #243745" x="85.81375" y="335.297991" transform="rotate(-0 85.81375 335.297991)">Winner's latent mean</text>
     </g>
     <g id="line2d_36">
      <path d="M 226.684375 316.210959
@@ -387,7 +387,7 @@ L 247.684375 316.210959
      </g>
     </g>
     <g id="text_16">
-     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243745" x="256.084375" y="319.885959" transform="rotate(-0 256.084375 319.885959)">Independent repeat</text>
+     <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #243745" x="256.084375" y="319.885959" transform="rotate(-0 256.084375 319.885959)">Independent repeat</text>
     </g>
    </g>
   </g>

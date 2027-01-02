@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2025-10-08
+lastmod: 2027-01-01
 title: MLflow for Generative AI Systems
 description: "An earlier overview of MLflow for LLM applications: tracing, evaluation, and versioning, with short snippets."
 categories: ["LLMOps", "MLOps"]
@@ -10,19 +11,22 @@ series:
   - genai
 images: ["/img/social/mlflow-genai.png"]
 socialImageAlt: "MLflow for Generative AI Systems"
+readerGuide:
+  summary: "An October 2025 overview. It's still useful for learning what tracing, a judge, and a versioned model are in MLflow before moving on to a complete example."
+  scope: "An overview from October 2025 with short snippets. The one printed result comes from MLflow 3.19.0, in December 2026, with a simulated judge. There's no evaluation here of a real application."
 ---
 
-> **September 2026 update:** This article is retained as an earlier overview of the ideas, with short snippets. For a complete example and the prompt lifecycle, read [A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow](/post/2026-09-08-mlflow-prompt-engineering/).
+> For a complete example, with a prompt that gets versioned, evaluated, and released, read [A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow](/post/2026-09-08-mlflow-prompt-engineering/).
 
-An evaluation in MLflow came back with 1.0 for correctness and 1.0 for relevance, a perfect grade. The judge was a simulator that answers "yes" to everything.
+An evaluation in MLflow came back with 1.0 for correctness and 1.0 for relevance, a perfect grade. The judge, the program that grades the answers, was a simulator that says "yes" to everything.
 
-In **Designing Machine Learning Systems (2022)**, Chip Huyen makes the point that the model is only one part of a system, and that the system has to keep learning once it's in production. It matters even more today, with LLMs and, to a lesser extent, vision language models gaining ground in Data Science. But how do we measure this learning? Perplexity tells you how well a model predicts text, not whether its answer is useful to anyone. And a 1.0 depends on who's handing it out.
+In **Designing Machine Learning Systems (2022)**, Chip Huyen makes the point that the model is only one part of a system, and that the system has to keep learning once it's in production. With large language models (LLMs) that raises a question: how do we measure this learning? Perplexity tells you how well a model predicts text, not whether its answer is useful to anyone. And a 1.0 depends on who's handing it out.
 
 An LLM has to work as part of a system too, and you have to be able to debug a system. That's what MLflow is for: it records what happened at each step, evaluates the answers, and keeps the version that produced them.
 
 ## If one query triggers 15 operations, which one failed?
 
-A single query can go through the LLM, retrieval, ranking, and the LLM again, and trigger 15 different operations. When the answer comes out wrong, the final text doesn't say where it went off track. **Tracing** captures each step in a hierarchical structure, and adding it to a LangChain application takes one line:
+A single query can go through the LLM, a document search, a step that ranks what was found, and the LLM again, and trigger 15 different operations, for example. When the answer comes out wrong, the final text doesn't say where it went off track. **Tracing** captures each step in a hierarchical structure, and adding it to a LangChain application takes one line:
 
 ```python
 import mlflow
@@ -47,15 +51,15 @@ def my_retrieval_function(query):
     return [doc for doc in documents if query.lower() in doc.lower()]
 ```
 
-Run the application and open the traces in the MLflow UI. You'll see the steps in order, what each one received and returned, and how long it took. The calls to the LLM also show their tokens, and with them the cost. Look for bottlenecks first. If you use a library that isn't supported, you'll have to instrument that part by hand.
+Run the application and open the traces in the MLflow UI. You'll see the steps in order, what each one received and returned, and how long it took. The calls to the LLM also show their tokens, the pieces of text providers charge by, and with them the cost. Look for bottlenecks first. If you use a library that isn't supported, you'll have to instrument that part by hand.
 
-Use it always. It does add overhead, but not much, and the day an answer goes wrong you'll be able to see what the model was given.
+I'd leave it on. It adds some overhead, which I haven't measured here, and the day an answer goes wrong you'll be able to see what the model was given.
 
 With high volume in production you may have to keep only a sample of the traces, and then you have to watch who that sample represents. If one kind of query shows up more in the sample than in the traffic, its failures will weigh too much in the overall rate. Post-stratification corrects that mix: you work out the failure rate of each group and weight it by the group's share of the real traffic. It can't fix what's missing inside a group. If all you kept from one kind of query was its errors, that group's rate will still be wrong.
 
 ## With no single "correct value," another model does the judging
 
-You can't answer "is this response useful?" with accuracy. There's no single correct value, remember this always: an answer can be good in multiple ways. MLflow uses LLMs as evaluators, and there are four ways to tell them what to look at, from simplest to most complex:
+You can't answer "is this response useful?" with accuracy. There's no single correct value: an answer can be good in more than one way. MLflow uses LLMs as evaluators, and there are four ways to tell them what to look at, from simplest to most complex:
 
 1. **Predefined scorers**, standard metrics already configured:
 
@@ -156,9 +160,9 @@ From there you can automate. With [model registry webhooks](https://mlflow.org/d
 
 I've seen teams build their own ad-hoc solutions for these problems. They usually end up with logging scripts that nobody else understands, manual evaluation that doesn't scale, and versioning that consists of "copying the folder with a timestamp."
 
-Getting out of there doesn't mean setting everything up at once. Add tracing to the application you already have and look at the traces. Then set up an evaluation with the predefined scorers, and version the agent once it works. Custom judges come last, as you understand which metrics really matter for your use case. What you'll pay is tokens, a little overhead, and the time of someone who reads answers to check on the judge.
+You can get out of there one step at a time. Add tracing to the application you already have and look at the traces. Then set up an evaluation with the predefined scorers, and version the agent once it works. Custom judges come last, once you know what you want to measure. What you'll pay is tokens, a little overhead, and the time of someone who reads answers to check on the judge.
 
-MLflow isn't perfect, but it keeps the traces, the evaluations, and the versions in one place. It's better to have an imperfect system that everyone uses than ten perfect systems that nobody shares.
+In exchange, the traces, the evaluations, and the versions are in one place, and someone new to the team can look them up without asking who wrote the script.
 
 ## Resources
 

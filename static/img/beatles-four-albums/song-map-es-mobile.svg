@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 525" role="img" aria-labelledby="t d" xml:lang="es">
+<title id="t">En el mapa, los cuatro discos se mezclan</title>
+<desc id="d">Proyección t-SNE de 58 canciones. Los colores de los cuatro discos aparecen mezclados.</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="380" height="525" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">En el mapa, los cuatro discos</text>
+<text x="16.0" y="56.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">se mezclan</text>
+<text x="16.0" y="80.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">Cada punto es la letra de una canción. El mapa</text>
+<text x="16.0" y="99.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">aplana 3.072 dimensiones en dos: los ejes no</text>
+<text x="16.0" y="118.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">significan nada y las distancias quedan deformadas.</text>
+<circle cx="22.0" cy="145.0" r="6.0" fill="#D98E1F" />
+<text x="34.0" y="149.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Rubber Soul</text>
+<circle cx="187.0" cy="145.0" r="6.0" fill="#C2402F" />
+<text x="199.0" y="149.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Revolver</text>
+<circle cx="22.0" cy="167.0" r="6.0" fill="#6F4FA0" />
+<text x="34.0" y="171.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Sgt. Pepper's</text>
+<circle cx="187.0" cy="167.0" r="6.0" fill="#2C7096" />
+<text x="199.0" y="171.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Abbey Road</text>
+<circle cx="220.4" cy="365.1" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="26.5" cy="416.7" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="193.3" cy="441.1" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="171.7" cy="427.4" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="125.6" cy="452.9" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="336.7" cy="358.1" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="262.3" cy="278.1" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="98.7" cy="449.2" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="48.8" cy="405.6" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="92.3" cy="464.0" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="290.9" cy="288.1" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="212.6" cy="455.9" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="238.4" cy="305.2" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="58.4" cy="431.7" r="7.0" fill="#D98E1F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="115.7" cy="328.2" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="135.7" cy="497.8" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="194.1" cy="399.3" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="354.0" cy="301.1" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="277.9" cy="310.3" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="169.7" cy="208.2" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="121.1" cy="402.7" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="285.6" cy="384.5" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="195.6" cy="425.6" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="97.8" cy="427.3" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="188.5" cy="295.0" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="173.0" cy="466.1" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="260.8" cy="305.7" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="265.5" cy="219.6" r="7.0" fill="#C2402F" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="126.9" cy="267.4" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="203.6" cy="317.1" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="175.4" cy="359.2" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="233.4" cy="410.0" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="156.1" cy="395.4" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="84.6" cy="394.0" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="305.7" cy="470.5" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="269.4" cy="236.5" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="325.4" cy="299.9" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="180.8" cy="326.7" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="139.3" cy="367.4" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="118.0" cy="259.6" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="150.5" cy="347.3" r="7.0" fill="#6F4FA0" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="146.8" cy="330.1" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="277.0" cy="328.8" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="81.5" cy="349.3" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="245.1" cy="335.4" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="179.0" cy="201.0" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="222.9" cy="273.5" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="281.6" cy="398.0" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="324.6" cy="343.7" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="124.0" cy="357.1" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="305.5" cy="407.2" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="55.9" cy="314.7" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="32.8" cy="329.2" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="75.1" cy="376.8" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="244.0" cy="447.3" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="217.0" cy="501.0" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="306.3" cy="267.3" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<circle cx="26.0" cy="383.2" r="7.0" fill="#2C7096" stroke="#fbfaf6" stroke-width="1.5"/>
+<text x="232.4" y="369.6" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="start" stroke="#fbfaf6" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Drive My Car</text>
+<text x="162.5" y="351.8" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="start" stroke="#fbfaf6" stroke-width="4" stroke-linejoin="round" paint-order="stroke">A Day in the Life</text>
+<text x="38.0" y="387.7" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="start" stroke="#fbfaf6" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Her Majesty</text>
+<text x="157.7" y="212.7" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end" stroke="#fbfaf6" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Yellow Submarine</text>
+<text x="106.0" y="264.1" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end" stroke="#fbfaf6" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Reprise</text>
+</g></svg>

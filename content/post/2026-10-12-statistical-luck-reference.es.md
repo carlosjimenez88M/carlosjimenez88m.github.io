@@ -2,20 +2,20 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-05T09:00:00-05:00
 publishDate: 2026-10-05T09:00:00-05:00
-lastmod: 2026-10-05T10:29:17-05:00
+lastmod: 2027-01-01
 title: "¿Qué puede entender la estadística por suerte?"
-description: "Acertar quince de veinte tiene un 2 % de probabilidad si lo habitual es la mitad, y un 42 % si es siete de cada diez. La suerte depende de cuál elijas."
+description: "Acertar quince de veinte tiene un 2 % de probabilidad si lo habitual es la mitad, y un 42 % si es siete de cada diez. La suerte depende de cuál elijas."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "uncertainty", "evaluation"]
 series: ["Una explicación estadística de la suerte"]
 slug: statistical-luck-reference
 draft: false
 math: true
-images: ["/img/luck/reference-distributions.png"]
+images: ["/img/luck/reference-distributions-es.png"]
 socialImageAlt: "Tres distribuciones de referencia asignan distintas probabilidades de cola superior a quince éxitos en veinte intentos"
 readerGuide:
   summary: "Quince aciertos en veinte intentos pueden ser una rareza o algo corriente, según con qué los compares. Este ensayo calcula cuánto mueve esa elección una probabilidad y, en un caso real, hasta el signo de una diferencia, y se pregunta qué habría que declarar antes de llamar suerte a un resultado."
-  scope: "Cálculos exactos de probabilidad, lectura de fuentes primarias y un análisis reproducible de los conteos públicos de admisiones de Berkeley en 1973. Aquí no se mide la suerte de nadie."
+  scope: "Cálculos exactos de probabilidad, lectura de fuentes primarias y un análisis reproducible de los conteos públicos de admisiones de Berkeley en 1973. Aquí no se mide la suerte de nadie. El argumento lo revisaron agentes de IA, no otra persona."
   resources:
     - label: "Descargar el código, los resultados y las notas de investigación"
       url: "/examples/luck-study.zip"
@@ -37,17 +37,17 @@ $$\Pr(K\ge15)=\sum_{k=15}^{20}{20\choose k}p^k(1-p)^{20-k}.$$
 
 | Probabilidad de éxito declarada | Éxitos esperados | Exceso observado en 15 | Probabilidad de 15 o más |
 | --- | ---: | ---: | ---: |
-| 0,50 | 10 | 5 | 2,07 % |
-| 0,60 | 12 | 3 | 12,56 % |
-| 0,70 | 14 | 1 | 41,64 % |
+| 0,50 | 10 | 5 | 2,07 % |
+| 0,60 | 12 | 3 | 12,56 % |
+| 0,70 | 14 | 1 | 41,64 % |
 
-{{< figure src="/img/luck/reference-distributions.svg" alt="Tres distribuciones binomiales apiladas para veinte intentos con probabilidades de éxito 0,5, 0,6 y 0,7. Las barras de quince o más éxitos están resaltadas; sus probabilidades son 2,07, 12,56 y 41,64 por ciento." caption="En naranja, todos los resultados de quince aciertos o más (K ≥ 15). Las distribuciones son referencias estipuladas y no estiman la habilidad de nadie." >}}
+{{< figure src="/img/luck/reference-distributions-es.svg" alt="Tres distribuciones binomiales apiladas para veinte intentos con probabilidades de éxito 0,5, 0,6 y 0,7. Las barras de quince o más éxitos están resaltadas; sus probabilidades son 2,07, 12,56 y 41,64 por ciento." caption="En naranja, todos los resultados de quince aciertos o más (K ≥ 15). Las distribuciones son referencias estipuladas y no estiman la habilidad de nadie." >}}
 
 La cuenta es fácil. Cuesta más elegir la fila. ¿Comparamos a esta persona con principiantes, con profesionales de experiencia o con gente que tuvo un acceso parecido a las herramientas? ¿Comparamos un sistema de IA con otro del mismo presupuesto o con el proceso al que vendría a reemplazar? Cada fila contesta una pregunta distinta, y el quince no nos va a decir cuál es la nuestra.
 
 Tampoco es difícil hacerse trampa sin querer. Podríamos estimar $p$ con estos mismos veinte resultados y después preguntarnos qué tan sorprendentes fueron, y entonces el resultado habría escrito su propia expectativa. Para juzgar hacia adelante hay que ajustar el modelo con evidencia anterior, conservar la incertidumbre de ese ajuste y congelar la referencia antes de que lleguen los datos nuevos.
 
-También podríamos olvidar cuántas veces miramos. Con $p=0{,}50$, un grupo **elegido de antemano** tiene una probabilidad del 2,07 % de lograr quince o más. Si probamos cien grupos independientes con las mismas reglas, la probabilidad de que *al menos uno* llegue es del **87,65 %**:
+También podríamos olvidar cuántas veces miramos. Con $p=0{,}50$, un grupo **elegido de antemano** tiene una probabilidad del 2,07 % de lograr quince o más. Si probamos cien grupos independientes con las mismas reglas, la probabilidad de que *al menos uno* llegue es del **87,65 %**:
 
 $$\Pr(\text{al menos un grupo alcanza el umbral})=1-(1-0{,}0206947)^{100}\approx0{,}8765.$$
 
@@ -57,17 +57,17 @@ El quince de ese grupo es tan real como el otro, solo que dejamos de seguir a un
 
 Con datos reales, la referencia puede hacer más que mover un porcentaje. La [tabla pública UCBAdmissions de R](https://search.r-project.org/R/refmans/datasets/html/UCBAdmissions.html) registra 4.526 solicitudes a seis departamentos grandes de Berkeley en 1973, una parte de las que recibió la universidad. [El estudio original, de Bickel, Hammel y O'Connell](https://doi.org/10.1126/science.187.4175.398), examinó cómo la mezcla de departamentos complica las comparaciones agregadas. Vuelvo a los conteos publicados solo para describirlos.
 
-De 2.691 solicitudes con la etiqueta Male (hombre) se admitieron 1.198, y de 1.835 con la etiqueta Female (mujer), 557. Son el 44,52 % y el 30,35 %. ¿Qué quedaría de esa distancia si los dos grupos se resumieran con la **misma mezcla de departamentos**? Para saberlo, cada departamento d pesa lo que representa entre las 4.526 solicitudes, y esos pesos comunes se aplican a las tasas de admisión que tuvo cada grupo:
+De 2.691 solicitudes con la etiqueta Male (hombre) se admitieron 1.198, y de 1.835 con la etiqueta Female (mujer), 557. Son el 44,52 % y el 30,35 %. ¿Qué quedaría de esa distancia si los dos grupos se resumieran con la **misma mezcla de departamentos**? Para saberlo, cada departamento d pesa lo que representa entre las 4.526 solicitudes, y esos pesos comunes se aplican a las tasas de admisión que tuvo cada grupo:
 
 $$r_s^{\mathrm{common}}=\sum_d w_dp_{sd},\qquad
 w_d=\frac{N_{\mathrm{Male},d}+N_{\mathrm{Female},d}}{4526}.$$
 
 | Composición de referencia | Tasa de admisión, hombres | Tasa de admisión, mujeres | Mujeres menos hombres |
 | --- | ---: | ---: | ---: |
-| La mezcla real de departamentos de cada grupo | 44,52 % | 30,35 % | −14,16 puntos porcentuales |
-| Los mismos pesos combinados por departamento | 38,73 % | 43,00 % | +4,26 puntos porcentuales |
+| La mezcla real de departamentos de cada grupo | 44,52 % | 30,35 % | −14,16 puntos porcentuales |
+| Los mismos pesos combinados por departamento | 38,73 % | 43,00 % | +4,26 puntos porcentuales |
 
-{{< figure src="/img/luck/reference-class-case.svg" alt="Tasas de admisión de Berkeley con las mezclas reales de departamentos y con pesos combinados comunes; el contraste agregado de mujeres menos hombres pasa de menos 14,16 a más 4,26 puntos porcentuales, mientras que las diferencias dentro de los departamentos tienen ambos signos." caption="Conteos publicados de la cohorte de 1973 en seis departamentos, con una estandarización propia que usa los pesos combinados. Las tasas de cada departamento son las mismas en los dos resúmenes; lo que cambia es cuánto pesa cada una." >}}
+{{< figure src="/img/luck/reference-class-case-es.svg" alt="Tasas de admisión de Berkeley con las mezclas reales de departamentos y con pesos combinados comunes; el contraste agregado de mujeres menos hombres pasa de menos 14,16 a más 4,26 puntos porcentuales, mientras que las diferencias dentro de los departamentos tienen ambos signos." caption="Conteos publicados de la cohorte de 1973 en seis departamentos, con una estandarización propia que usa los pesos combinados. Las tasas de cada departamento son las mismas en los dos resúmenes; lo que cambia es cuánto pesa cada una." >}}
 
 Las mujeres pasan de estar catorce puntos por debajo a estar cuatro por encima, y no se movió una sola solicitud. Se movió la pregunta: las primeras tasas describen las solicitudes tal como se repartieron, y las segundas comparan a los dos grupos bajo una mezcla común. Ninguna sustituye a la otra. Quien investigue la equidad tiene que justificar qué composición usa, sobre todo porque el acceso y la desigualdad previa pueden influir en el departamento al que se postula cada quien.
 
@@ -91,7 +91,7 @@ Aquí $A$ es una acción concreta, $X$ son las circunstancias que decidimos repr
 
 Sobre ese resultado se pueden hacer dos preguntas. Una es **qué tan favorable e inesperado fue según la predicción declarada**, y para contestarla hay que declarar el resultado y la predicción antes de observar. La otra es **qué circunstancias con consecuencias quedaban fuera del control práctico de quien actuaba**, y esa pide describir el proceso, buscar evidencia sobre sus mecanismos y averiguar qué acciones factibles podrían cambiar lo que pasa. Empezar con muchos recursos puede ser predecible y seguir fuera del control de quien los recibe, y no por eso deja de ser buena fortuna. La mejora deliberada de un equipo, en cambio, puede sorprender a quien hizo el pronóstico sin saber que el procedimiento había cambiado, y esa sorpresa no prueba fortuna alguna. El control, además, suele ser parcial.
 
-{{< figure src="/img/luck/prediction-and-control.svg" alt="Un diagrama conceptual separa si una entrada o circunstancia es esperada bajo la referencia de si está dentro del control práctico de un actor." caption="Fuentes de variación hipotéticas. Lo que se puede predecir depende de la información que se tenga; lo que se puede controlar, de quién actúa y en qué plazo. En muchos casos reales el control es parcial." >}}
+{{< figure src="/img/luck/prediction-and-control-es.svg" alt="Un diagrama conceptual separa si una entrada o circunstancia es esperada bajo la referencia de si está dentro del control práctico de un actor." caption="Fuentes de variación hipotéticas. Lo que se puede predecir depende de la información que se tenga; lo que se puede controlar, de quién actúa y en qué plazo. En muchos casos reales el control es parcial." >}}
 
 La pregunta de la sorpresa tiene una condición que [Frank Knight](https://www.econlib.org/library/Knight/knRUP.html?chapter_num=9) dejó escrita: un cálculo de probabilidad supone que podemos dar cuenta, de manera defendible, de las posibilidades relevantes, y una situación única y mal comprendida no es una apuesta conocida que se repite. En esta serie expreso de todos modos las creencias inciertas con probabilidades. Es una decisión de modelado contemporánea, y su advertencia sigue en pie.
 
@@ -125,17 +125,17 @@ Cuando más alto no siempre es mejor, primero hay que definir la utilidad o la p
 
 ## No conocer la probabilidad ensancha el pronóstico
 
-Hasta aquí $p$ se conocía. Supón ahora que solo tenemos unos datos anteriores, doce éxitos en veinte ensayos, y que $p$ es fija pero desconocida; condicionados a ella, los ensayos de antes y los de después son extracciones de Bernoulli independientes. Con una distribución a priori uniforme, $p\sim\operatorname{Beta}(1,1)$, la distribución a posteriori es $p\mid\text{datos previos}\sim\operatorname{Beta}(13,9)$. Para predecir un lote *nuevo* de veinte ensayos hay que integrar sobre ella:
+Hasta aquí $p$ se conocía. Supón ahora que solo tenemos unos datos anteriores, doce éxitos en veinte ensayos, y que $p$ es fija pero desconocida; condicionados a ella, los ensayos de antes y los de después son extracciones de Bernoulli independientes. Partamos de una distribución a priori uniforme, $p\sim\operatorname{Beta}(1,1)$, que antes de ver los datos trata como igual de plausibles todos los valores de $p$. Después de verlos, lo que creemos sobre $p$, la distribución a posteriori, es $p\mid\text{datos previos}\sim\operatorname{Beta}(13,9)$. Para predecir un lote *nuevo* de veinte ensayos hay que integrar sobre ella:
 
 $$\Pr(K=k\mid\text{datos previos})={20\choose k}\frac{B(k+13,20-k+9)}{B(13,9)}.$$
 
-La probabilidad de quince o más resulta ser del **19,09 %**. Comparar ese número con el 12,56 % de la primera tabla mezclaría dos cambios, porque la media a posteriori es $13/22$, un poco menos de 0,60. El paso intermedio los separa:
+La probabilidad de quince o más resulta ser del **19,09 %**. Comparar ese número con el 12,56 % de la primera tabla mezclaría dos cambios, porque la media a posteriori es $13/22$, un poco menos de 0,60. El paso intermedio los separa:
 
 | Tratamiento de la probabilidad | Media de éxitos en el nuevo lote | Probabilidad de 15 o más |
 | --- | ---: | ---: |
-| Fijar p en la proporción anterior, 0,60 | 12,00 | 12,56 % |
-| Fijar p en la media a posteriori, 13/22 | 11,82 | 10,95 % |
-| Integrar sobre la distribución a posteriori Beta(13; 9) | 11,82 | 19,09 % |
+| Fijar p en la proporción anterior, 0,60 | 12,00 | 12,56 % |
+| Fijar p en la media a posteriori, 13/22 | 11,82 | 10,95 % |
+| Integrar sobre la distribución a posteriori Beta(13; 9) | 11,82 | 19,09 % |
 
 Las dos últimas filas esperan la misma cantidad de éxitos. Lo único que cambia entre ellas es si damos esa media por conocida o conservamos la duda, y al conservarla la varianza del conteo pasa de **4,83** a **8,83**. En general, para una media a posteriori $m$ y una varianza $v$, la varianza de $n$ ensayos nuevos, de Bernoulli y condicionales, es
 
@@ -143,7 +143,7 @@ $$\operatorname{Var}(K\mid\text{datos previos})=nm(1-m)+n(n-1)v.$$
 
 El segundo término es la incertidumbre que comparten todas las predicciones. Los ensayos no empezaron a influirse unos a otros; lo que los mueve juntos es lo que ignoramos sobre $p$. (Una varianza mayor no agranda cualquier probabilidad de cola. En este caso agranda la superior.)
 
-{{< figure src="/img/luck/posterior-predictive.svg" alt="Las predicciones binomiales que fijan p en 13/22 y las predicciones beta-binomiales que integran Beta(13; 9) tienen la misma media, pero probabilidades de cola superior de 10,95 y 19,09 por ciento." caption="Las dos predicciones tienen la misma media. La segunda, además, admite que la probabilidad no se conoce. Lo sombreado son quince o más éxitos en el lote nuevo." >}}
+{{< figure src="/img/luck/posterior-predictive-es.svg" alt="Las predicciones binomiales que fijan p en 13/22 y las predicciones beta-binomiales que integran Beta(13; 9) tienen la misma media, pero probabilidades de cola superior de 10,95 y 19,09 por ciento." caption="Las dos predicciones tienen la misma media. La segunda, además, admite que la probabilidad no se conoce. Lo sombreado son quince o más éxitos en el lote nuevo." >}}
 
 La distribución uniforme de partida y la probabilidad fija son compromisos sobre los dos lotes. Qué pasaría con otra distribución a priori, o con una población que haya cambiado, hay que comprobarlo antes de confiar en la predicción.
 
@@ -155,7 +155,7 @@ $$\operatorname{Var}(K)=np(1-p)\{1+(n-1)\rho\}=23{,}04,$$
 
 frente a 4,80 si los ensayos fueran independientes sin más. Las fórmulas se parecen a las del apartado anterior y cuentan otra historia. Allá había una sola probabilidad, que no conocíamos; aquí hay una por entorno, y cambian. Con mirar lo ancha que es una distribución no alcanza para saber cuál de las dos la produjo.
 
-{{< figure src="/img/luck/shared-environment.svg" alt="Los ensayos independientes Binomial(20; 0,6) se concentran cerca de doce éxitos; un entorno compartido Beta(2,4; 1,6) ensancha la distribución y conserva esa media." caption="Los dos modelos esperan doce éxitos. Cuando los ensayos comparten entorno, sus resultados suben y bajan juntos: las varianzas de los conteos son 4,80 y 23,04." >}}
+{{< figure src="/img/luck/shared-environment-es.svg" alt="Los ensayos independientes Binomial(20; 0,6) se concentran cerca de doce éxitos; un entorno compartido Beta(2,4; 1,6) ensancha la distribución y conserva esa media." caption="Los dos modelos esperan doce éxitos. Cuando los ensayos comparten entorno, sus resultados suben y bajan juntos: las varianzas de los conteos son 4,80 y 23,04." >}}
 
 En una evaluación de IA, piensa en respuestas recogidas durante la misma caída del servicio, en la misma sesión o con un lote de prompts más fácil de lo normal. Comparten condiciones que la aritmética de los ensayos independientes no ve. La correlación de este ejemplo está puesta a mano y no estima la de ningún sistema desplegado, pero el mecanismo es uno que vale la pena buscar.
 
@@ -173,7 +173,7 @@ $$\operatorname{Var}(K_b)=n\mu(1-\mu)+n(n-1)\tau^2.$$
 
 El primer término es la variación ordinaria de Bernoulli y el segundo, el exceso que comparten los ensayos de un mismo lote. Con este modelo de beta común e independencia condicional, muchos lotes independientes de al menos dos ensayos permiten estimar la media y también ese exceso, e informar por separado la **heterogeneidad entre lotes** y la **incertidumbre sobre la media poblacional**. Reunir más lotes nos acerca a la media, pero no vuelve iguales unos entornos que son distintos. Si cada lote tuviera un solo ensayo, no quedaría dentro de él información con la que identificar el segundo término.
 
-Con bastantes lotes, este diseño distingue los dos modelos que planteamos, una probabilidad fija y otra que cambia con el entorno. Para atribuirle la variación a una caída del servicio, a la dificultad de las tareas o al drift hay que haber registrado esas cosas, y cruzar las mismas tareas con varios entornos ayuda a separarlas. Por eso, cuando evalúes IA, guarda los identificadores de tarea y de sesión, las marcas de tiempo, las versiones de las herramientas y la ocasión de cada repetición. De esos campos depende qué comparaciones podrás hacer después.
+Con bastantes lotes, este diseño distingue los dos modelos que planteamos, una probabilidad fija y otra que cambia con el entorno. Para atribuirle la variación a una caída del servicio, a la dificultad de las tareas o al drift (un sistema que cambia con el tiempo) hay que haber registrado esas cosas, y cruzar las mismas tareas con varios entornos ayuda a separarlas. Por eso, cuando evalúes IA, guarda los identificadores de tarea y de sesión, las marcas de tiempo, las versiones de las herramientas y la ocasión de cada repetición. De esos campos depende qué comparaciones podrás hacer después.
 
 ## Del control a la intervención
 
@@ -185,7 +185,7 @@ $$Y(a)=g(a,X,U),\qquad
 
 Fijar una acción es distinto de seleccionar a quienes casualmente la tomaron, y [Pearl](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf) le da a esa diferencia un lenguaje formal con los modelos causales estructurales. Antes de estimar el contraste, define qué políticas son factibles, con qué presupuesto, para qué resultado y en qué población. La asignación aleatoria aporta evidencia sobre el efecto de una política. Una comparación observacional tiene que explicar, de manera defendible, los factores de confusión y la superposición de las condiciones previas.
 
-En un agente, ese cambio puede ser su política de reintentos. Prueba varias en entornos muestreados de forma independiente, con ejecuciones pareadas cuando un harness de pruebas controlado lo permita; inyecta una falla concreta en una herramienta y mide si la recuperación depende de la política. Así se ve qué fallas cambia una acción y qué variación del entorno persiste con cada una. Lo que se obtiene es el efecto causal de una intervención factible. Cuánto de lo que pasó fue obra de una persona es otra cuestión, y el experimento no la contesta. El protocolo de replay, con sus supuestos, está en el tercer ensayo.
+En un agente, ese cambio puede ser su política de reintentos. Prueba varias en entornos muestreados de forma independiente, con ejecuciones pareadas cuando un banco de pruebas controlado lo permita; inyecta una falla concreta en una herramienta y mide si la recuperación depende de la política. Así se ve qué fallas cambia una acción y qué variación del entorno persiste con cada una. Lo que se obtiene es el efecto causal de una intervención factible. Cuánto de lo que pasó fue obra de una persona es otra cuestión, y el experimento no la contesta. El protocolo para volver a ejecutar un caso registrado, con sus supuestos, está en el tercer ensayo.
 
 ## La referencia también se comprueba
 
@@ -203,4 +203,4 @@ Con eso sabremos qué tan sorprendente fue, y nada todavía sobre sus causas. Pa
 
 Todo esto cuesta más que admirar un número. Hay que comprometerse con una referencia antes de conocer la respuesta, y aceptar que a veces el resultado que íbamos a celebrar era corriente.
 
-El [paquete del estudio](/examples/luck-study.zip) contiene los cálculos, la tabla pública de admisiones y su procedencia, las notas sobre las fuentes y el registro de la revisión crítica. El próximo ensayo pregunta cuánto de lo que vemos en un ganador es desempeño que se repite y cuánto le debe a la ocasión.
+El [paquete del estudio](/examples/luck-study.zip) contiene los cálculos, la tabla pública de admisiones y su procedencia, las notas sobre las fuentes y el registro de la revisión crítica, hecha por agentes de IA. El próximo ensayo pregunta cuánto de lo que vemos en un ganador es desempeño que se repite y cuánto le debe a la ocasión.

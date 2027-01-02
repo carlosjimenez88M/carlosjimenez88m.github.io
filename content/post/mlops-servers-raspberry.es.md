@@ -1,17 +1,24 @@
 ---
 title: "La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales"
 date: 2025-03-10
+lastmod: 2027-01-01
 draft: false
-description: "Una guía para configurar una Raspberry Pi 5 de 16 GB como servidor casero para MLOps y modelos de lenguaje locales."
+description: "Qué cabe en una Raspberry Pi 5 de 16 GB, cómo prepararla como servidor casero y cómo medir a qué velocidad escribe un modelo de lenguaje. No da una velocidad propia."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 images: ["/img/social/raspberry-pi-server.png"]
 socialImageAlt: "La Raspberry Pi 5 de 16 GB como servidor para MLOps y LLMs locales"
+editorialNote:
+  date: "1 de enero de 2027"
+  text: "Este post es de marzo de 2025, cuando la placa de 16 GB costaba 120 dólares. Desde noviembre de 2026 cuesta [385 dólares](https://raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/), así que el precio ya no juega a su favor. El tamaño de los modelos y la forma de medirlos siguen valiendo."
+readerGuide:
+  summary: "Una guía de marzo de 2025. Todavía sirve para calcular qué modelos caben en 16 GB y cómo medir su velocidad, si ya tienes la placa."
+  scope: "El tamaño de los modelos es el de los archivos publicados, y el resto de la memoria es una estimación. Aquí no se midió ninguna velocidad de inferencia. Llama 2 ya es un modelo viejo; lo uso como ejemplo de tamaño."
 ---
 
-Hace unos dos meses llegó al mercado la Raspberry Pi 5 con más memoria, la de 16 GB de RAM, a 120 USD. Con esa memoria puedes cargar un Llama 2 13B cuantizado. En una Pi de 8 GB, el archivo del modelo, de 7,9 GB, se la llevaría casi toda. Que quepa, eso sí, no lo hace rápido: cuanto más grande es el modelo, más despacio escribe en la CPU de la Pi.
+En enero de 2025 llegó al mercado la Raspberry Pi 5 con más memoria, la de 16 GB de RAM, a 120 dólares. Con esa memoria puedes cargar Llama 2 13B, un modelo de lenguaje (LLM) de 13 mil millones de parámetros, en una versión comprimida. En una Pi de 8 GB, el archivo del modelo, de 7,9 GB, se la llevaría casi toda. Eso no lo hace rápido: cuanto más grande es el modelo, más despacio escribe en la CPU de la Pi.
 
-El precio se puede discutir. Yo uso estos dispositivos como servidores, para probar deployments y evaluar la eficiencia a nivel de código, y quiero explorar qué cambia con esa memoria en MLOps y en las pruebas con LLMs.
+Yo uso estos dispositivos como servidores, para probar deployments y evaluar la eficiencia a nivel de código, y quiero explorar qué cambia con esa memoria en MLOps y en las pruebas con LLMs.
 
 ## Un servidor es un cerebro al que entras por SSH
 
@@ -19,7 +26,7 @@ La Raspberry Pi es una microcomputadora de placa única. Con acceso por SSH, y s
 
 En casa sirve para muchas cosas. Con `cron` puedes programar tus tareas de Python en segundo plano. Como NAS (*Network-Attached Storage*) comparte archivos por NFS, y donde el internet es limitado o no llega puede ser el servidor multimedia. Para experimentos de domótica es muy útil.
 
-Si haces tus API con FastAPI, la Pi es un entorno ligero donde desplegarlas, y desde la misma sesión SSH vigilas la aplicación por sus logs. Con Docker para los contenedores y Kubernetes para orquestarlos, se vuelve un buen lugar para depurar imágenes y procesos a pequeña escala y para hacer pruebas unitarias serias. Los deployments se pueden monitorear con Grafana.
+Si haces tus API con FastAPI, la Pi es un entorno ligero donde desplegarlas, y desde la misma sesión SSH vigilas la aplicación por sus logs. Con Docker para los contenedores y Kubernetes para orquestarlos, se vuelve un buen lugar para depurar imágenes y procesos a pequeña escala y para correr tus pruebas unitarias. Los deployments se pueden monitorear con Grafana.
 
 ## El modelo llega entrenado de otra máquina
 
@@ -27,7 +34,7 @@ Mi área de trabajo es Machine Learning DevOps Engineering (MLOps), que toma las
 
 Un acelerador como el Coral Edge TPU puede ejecutar algunos modelos más rápido, pero solo ayuda con la inferencia: lo máximo que hace en entrenamiento es [reentrenar la última capa](https://coral.ai/docs/edgetpu/faq/). Para trabajos más pesados, la alternativa es otra máquina al lado de la Pi. DIGITS, de NVIDIA, que ahora se vende como [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), es una computadora completa con su propia GPU.
 
-Como el modelo viene de fuera, hay que saber siempre qué versión está corriendo. Automatizar el deployment facilita versionar los modelos y ordenar los releases. Con `mlflow run .` se ejecuta un proyecto de MLflow, que puede incluir ese paso, y con Docker la API y el modelo se prueban y se distribuyen juntos. Para visión por computadora, NLP y series de tiempo, TensorFlow Lite funciona de forma eficiente. Donde la memoria empieza a pesar es en los LLMs.
+Como el modelo viene de fuera, hay que saber siempre qué versión está corriendo. Automatizar el deployment facilita versionar los modelos y ordenar los releases. Con `mlflow run .` se ejecuta un proyecto de MLflow, que puede incluir ese paso, y con Docker la API y el modelo se prueban y se distribuyen juntos. Para visión por computadora, NLP y series de tiempo, está LiteRT, el nuevo nombre de TensorFlow Lite, hecho para correr modelos pequeños en equipos modestos. Donde la memoria empieza a pesar es en los LLMs.
 
 ## Con 16 GB cabe un modelo de 13B
 
@@ -118,7 +125,7 @@ Y haz la prueba:
 ./build/bin/llama-cli -m ~/models/llama2-7b-chat.Q4_K_S.gguf -p "Hello, can you introduce yourself?" -n 50 --single-turn
 ```
 
-Verás cómo se carga el modelo, su respuesta (cortada en 50 tokens por `-n 50`) y, al final, dos velocidades en tokens por segundo: la de leer el prompt y la de escribir la respuesta. La segunda te dice si el modelo es usable en tu Pi. Aquí no hay una salida guardada para mostrarte, así que este post no da ninguna cifra.
+Verás cómo se carga el modelo, su respuesta (cortada en 50 tokens por `-n 50`) y, al final, dos velocidades en tokens por segundo (un token es un trozo de texto, a menudo más corto que una palabra): la de leer el prompt y la de escribir la respuesta. La segunda te dice si el modelo es usable en tu Pi. Aquí no hay una salida guardada para mostrarte, así que este post no da ninguna cifra.
 
 Cincuenta tokens son pocos. Si vas a atender solicitudes seguidas, sube ese número y mira si la velocidad se mantiene cuando la placa se calienta.
 

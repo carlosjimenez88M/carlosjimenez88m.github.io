@@ -1080,24 +1080,24 @@ L 1048.212 432.369953
     <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #ffffff" x="981.657" y="519.843555" transform="rotate(-0 981.657 519.843555)">voz distinta</text>
    </g>
    <g id="text_120">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #17212b" x="382.662" y="82.256861" transform="rotate(-0 382.662 82.256861)">Dos bloques densos</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #17212b" x="382.662" y="82.256861" transform="rotate(-0 382.662 82.256861)">Búsqueda densa</text>
    </g>
    <g id="text_121">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #17212b" x="648.882" y="82.256861" transform="rotate(-0 648.882 82.256861)">Extremos seleccionados</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #17212b" x="648.882" y="82.256861" transform="rotate(-0 648.882 82.256861)">El par</text>
    </g>
    <g id="text_122">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #17212b" x="915.102" y="82.256861" transform="rotate(-0 915.102 82.256861)">Todos los bloques conservados</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #17212b" x="915.102" y="82.256861" transform="rotate(-0 915.102 82.256861)">Todos los bloques</text>
    </g>
   </g>
   <g id="text_123">
    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="7.2" y="22.396875" transform="rotate(-0 7.2 22.396875)">El par de pasajes es el mismo; la evidencia cambia</text>
   </g>
   <g id="text_124">
-   <text style="font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="7.2" y="36.36" transform="rotate(-0 7.2 36.36)">Etiquetas de relación y de voz sin procesar · 48 celdas de política y proveedor, 42 entradas distintas</text>
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="7.2" y="36.36" transform="rotate(-0 7.2 36.36)">En cada casilla, cómo clasifica el modelo el retorno y, debajo, si oye la misma voz · 48 respuestas a 42 entradas distintas</text>
   </g>
   <g id="text_125">
-   <text style="font-size: 8.7px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(7.2 562.461621)">Marco rojo: fallaron las comprobaciones de la fuente. Los extremos se conservan por diseño. Los bloques omiten las líneas de una palabra.</text>
-   <text style="font-size: 8.7px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(7.2 572.904)">Los presupuestos de entrada difieren; no son puntajes de exactitud.</text>
+   <text style="font-size: 8.7px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(7.2 562.461621)">Marco rojo: fallaron las comprobaciones de la fuente. Los dos últimos contextos contienen el par por diseño. Los bloques omiten las líneas de una palabra.</text>
+   <text style="font-size: 8.7px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(7.2 572.904)">Los contextos no tienen la misma extensión; no son puntajes de exactitud.</text>
   </g>
  </g>
  <defs>

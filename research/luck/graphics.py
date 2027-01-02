@@ -52,7 +52,9 @@ def save(fig, name):
                 metadata={"Date": None})
     # Strip whitespace introduced by Matplotlib's XML pretty printer.
     path = FIG / f"{name}.svg"
-    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
+    content = "\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n"
+    # Readers without DejaVu Sans get another sans serif, not the browser's serif.
+    path.write_text(content.replace("'DejaVu Sans'", "'DejaVu Sans', Verdana, Arial, sans-serif"))
     fig.savefig(FIG / f"{name}.png", dpi=190, bbox_inches="tight", pad_inches=.14,
                 metadata={"Software": "Reproducible statistical graphics: research/luck/graphics.py"})
     plt.close(fig)
@@ -108,7 +110,7 @@ def posterior_predictive():
     for ax, (mass, label, tail, variance) in zip(axes, distributions):
         discrete_panel(ax, mass, label=label, tail=tail, variance=variance)
     axes[-1].set_xlabel("Successes in the new batch of 20 attempts", labelpad=9)
-    fig.text(.13, .015, "Both means = 11.82. Only the second prediction retains uncertainty about p.",
+    fig.text(.13, -.03, "Both means = 11.82. Only the second prediction retains uncertainty about p.",
              fontsize=10.5, color=MUTED)
     save(fig, "posterior-predictive")
 
@@ -124,7 +126,7 @@ def shared_environment():
     for ax, (mass, label, tail, variance) in zip(axes, distributions):
         discrete_panel(ax, mass, label=label, tail=tail, variance=variance)
     axes[-1].set_xlabel("Successes in 20 attempts", labelpad=9)
-    fig.text(.13, .015, "Both means = 12. Shared batch conditions make extreme counts more common.",
+    fig.text(.13, -.03, "Both means = 12. Shared batch conditions make extreme counts more common.",
              fontsize=10.5, color=MUTED)
     save(fig, "shared-environment")
 

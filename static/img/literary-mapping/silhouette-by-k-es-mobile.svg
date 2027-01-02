@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 364" role="img" aria-labelledby="t d" xml:lang="es">
+<title id="t">Ningún número de grupos separa bien los fragmentos</title>
+<desc id="d">Silhouette: 0,027 con 2 grupos, 0,019 con 3, 0,023 con 4 y 0,057 con 12.</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="380" height="364" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">Ningún número de grupos separa</text>
+<text x="16.0" y="56.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">bien los fragmentos</text>
+<text x="16.0" y="80.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">Silhouette medio para cada número de grupos. Podría</text>
+<text x="16.0" y="99.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">llegar a 1; el máximo que probé da 0,057.</text>
+<line x1="50.0" y1="308.0" x2="360.0" y2="308.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="312.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">0,00</text>
+<line x1="50.0" y1="223.0" x2="360.0" y2="223.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="227.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">0,05</text>
+<line x1="50.0" y1="138.0" x2="360.0" y2="138.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="142.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">0,10</text>
+<polyline points="64.0,262.7 92.2,274.9 120.4,269.6 148.6,263.6 176.8,254.4 205.0,244.0 233.2,236.8 261.4,226.3 289.6,219.8 317.8,215.3 346.0,211.7" fill="none" stroke="#2C7096" stroke-width="2.5" stroke-linejoin="round" />
+<circle cx="64.0" cy="262.7" r="4.5" fill="#2C7096" />
+<text x="64.0" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">2</text>
+<circle cx="92.2" cy="274.9" r="4.5" fill="#2C7096" />
+<text x="92.2" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">3</text>
+<circle cx="120.4" cy="269.6" r="7.0" fill="#C2402F" />
+<text x="120.4" y="256.6" font-size="13" font-weight="700" fill="#1c1b19" text-anchor="middle">0,023</text>
+<text x="120.4" y="328.0" font-size="13" font-weight="700" fill="#1c1b19" text-anchor="middle">4</text>
+<circle cx="148.6" cy="263.6" r="4.5" fill="#2C7096" />
+<text x="148.6" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">5</text>
+<circle cx="176.8" cy="254.4" r="4.5" fill="#2C7096" />
+<text x="176.8" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">6</text>
+<circle cx="205.0" cy="244.0" r="4.5" fill="#2C7096" />
+<text x="205.0" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">7</text>
+<circle cx="233.2" cy="236.8" r="4.5" fill="#2C7096" />
+<text x="233.2" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">8</text>
+<circle cx="261.4" cy="226.3" r="4.5" fill="#2C7096" />
+<text x="261.4" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">9</text>
+<circle cx="289.6" cy="219.8" r="4.5" fill="#2C7096" />
+<text x="289.6" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">10</text>
+<circle cx="317.8" cy="215.3" r="4.5" fill="#2C7096" />
+<text x="317.8" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">11</text>
+<circle cx="346.0" cy="211.7" r="4.5" fill="#2C7096" />
+<text x="346.0" y="198.7" font-size="13" font-weight="700" fill="#1c1b19" text-anchor="middle">0,057</text>
+<text x="346.0" y="328.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">12</text>
+<text x="205.0" y="349.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">Número de grupos (en rojo, el que usé)</text>
+</g></svg>

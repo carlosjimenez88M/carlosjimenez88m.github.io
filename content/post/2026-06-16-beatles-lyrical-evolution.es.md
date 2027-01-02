@@ -1,8 +1,9 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-06-16
+lastmod: 2027-01-01
 title: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
-description: "Modelado de tópicos, embeddings y grafos de canciones sobre cuatro álbumes de los Beatles: las letras conservan un rastro débil del álbum al que pertenecen, pero no alcanza para separarlos."
+description: "Comparé las letras de 58 canciones de los Beatles con tres modelos de embeddings. Guardan una huella débil de su álbum, que no alcanza para devolver cada canción a su disco."
 categories: ["Music Analysis", "LLMs"]
 tags: ["llms", "nlp", "music-analysis", "embeddings", "BERTopic", "topic-modeling", "vector-database", "graph-theory", "computational-musicology"]
 series:
@@ -12,24 +13,30 @@ series:
   - Musicología computacional
 images: ["/img/social/beatles-detectable.png"]
 socialImageAlt: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
+editorialNote:
+  date: "1 de enero de 2027"
+  text: "La prueba de los álbumes se repitió sobre los vectores guardados, con 20.000 repartos al azar y en los tres modelos. Con Gemini, dos de las tres medidas no se distinguen del azar, y este ensayo no lo decía. Los versos repetidos explican por qué Abbey Road salía primero en parecido entre líneas seguidas. Las figuras se rehicieron en cada idioma."
 gist:
-  holds: "Las letras guardan una huella de su álbum, más fuerte que el azar."
-  fails: "Que las canciones se agrupen por disco: casi siete de cada diez enlaces entre canciones parecidas cruzan de uno a otro."
-  who: "Todo sale de programas y modelos de embeddings sobre la letra escrita. No se midió la música."
+  holds: "Las letras guardan una huella de su álbum, más fuerte que el azar: clara en dos de los tres modelos, marginal en el tercero."
+  fails: "Que las canciones se agrupen por disco: en los tres modelos, entre el 68 % y el 73 % de los enlaces entre canciones parecidas cruza de uno a otro. El azar daría cerca del 76 %."
+  who: "Las letras escritas las compararon programas y modelos de embeddings, y la revisión de enero de 2027 la corrió un agente de IA. Lo que oigo en las canciones es lectura mía. No se midió la música."
   listen:
     - { label: "In My Life", url: "https://music.apple.com/us/album/in-my-life-2026-mix/6790866923?i=6790867218" }
     - { label: "Eleanor Rigby", url: "https://music.apple.com/us/album/eleanor-rigby-2022-mix/1642995371?i=1642995456" }
     - { label: "A Day in the Life", url: "https://music.apple.com/us/album/a-day-in-the-life/1441164604?i=1441165168" }
 readerGuide:
-  summary: "Las letras de cuatro discos de los Beatles guardan una huella del álbum al que pertenecen, más fuerte de lo que daría el azar y demasiado débil para que las canciones se agrupen por disco. Casi siete de cada diez enlaces entre canciones parecidas cruzan de un álbum a otro, y las canciones que hacen de puente cambian con el modelo de embeddings."
-  scope: "58 canciones de cuatro álbumes, solo las letras. Las figuras, las comunidades y la geometría por disco salen de un modelo de embeddings; las conclusiones sobre los álbumes se repitieron con otros dos. Nada de esto mide la música."
+  summary: "Las letras de cuatro discos de los Beatles guardan una huella del álbum al que pertenecen, demasiado débil para que las canciones se agrupen por disco. Alrededor de siete de cada diez enlaces entre canciones parecidas cruzan de un álbum a otro. La huella es clara en dos modelos y marginal en el tercero, y las canciones que hacen de puente cambian con el modelo."
+  scope: "58 canciones de cuatro álbumes, solo las letras. Los grupos, la red y los temas de las figuras salen de un modelo de embeddings; las pruebas sobre los álbumes se repitieron con otros dos. Nada de esto mide la música."
+  resources:
+    - label: "Código, vectores y resultados, sin letras"
+      url: "https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/tidytuesday/beatles-evolution-analysis"
 ---
 
-*Drive My Car* abre *Rubber Soul*. Entre las otras 57 canciones de este corpus, las tres letras que más se le parecen están en discos posteriores: dos en *Revolver* y una en *Sgt. Pepper's*.
+*Drive My Car* abre *Rubber Soul*. Le pedí a un modelo de OpenAI las tres letras más parecidas entre las otras 57 canciones de este corpus. Las tres están en discos posteriores: dos en *Revolver* y una en *Sgt. Pepper's*.
 
 La historia que conocemos haría esperar otra cosa. Cuenta que los Beatles pasaron por cuatro eras, la introspección folk-rock de *Rubber Soul*, los experimentos de estudio de *Revolver*, la cima psicodélica de *Sgt. Pepper's* y la síntesis madura de *Abbey Road*, y que cada disco es un mundo. En la producción, en los arreglos y en la manera en que se recibieron esos discos, la historia es cierta. Mi pregunta es si también está en las letras.
 
-Está, pero apenas. En el espacio donde se compararon estas letras, las canciones de un mismo disco quedan un poco más cerca de lo que las pondría el azar, y no tanto como para formar cuatro grupos.
+Está, pero apenas. Un modelo de *embeddings* convierte cada letra en una lista de números, un punto de un espacio donde los textos parecidos deberían quedar cerca. Ahí las canciones de un mismo disco quedan un poco más juntas de lo que las pondría el azar, y no tanto como para formar cuatro grupos.
 
 ## Si cada disco es un mundo, sus canciones deberían ser vecinas
 
@@ -45,7 +52,7 @@ El relato de las cuatro eras se puede convertir en una predicción. Si cada álb
 
 Las letras vienen de la API de Genius, con la librería `lyricsgenius`. Buscar por álbum no funcionó: `Sgt. Pepper's` volvió como una colección de 216 «pistas» que mezclaba canciones de *Abbey Road*, *Hey Jude* y *Komm, gib mir deine Hand*. Por eso las descargué canción por canción, con las listas de las ediciones del Reino Unido y sin variantes mono, estéreo ni de lujo. Después les quité los marcadores de sección (`[Chorus]`) y los restos de la página (`NNNEmbed`, «Contributors»).
 
-Cada canción completa, y también cada línea por separado, se convirtió en un vector de 3.072 dimensiones con `text-embedding-3-large`. Los 58 vectores de canción quedaron en una colección de ChromaDB que compara por coseno:
+Cada canción completa, y también cada línea por separado, se convirtió en un vector de 3.072 números con `text-embedding-3-large`, de OpenAI. Los 58 vectores de canción quedaron en ChromaDB, una base de datos que busca los más cercanos por coseno, la medida de cuánto apuntan dos vectores hacia el mismo lado:
 
 ```python
 def embed_texts(client, texts, batch=64):
@@ -58,7 +65,7 @@ def embed_texts(client, texts, batch=64):
 
 coll = chromadb.PersistentClient(path=CHROMA).create_collection(
     "beatles_songs", metadata={"hnsw:space": "cosine"})
-coll.add(ids=ids, embeddings=song_emb.tolist(), metadatas=metas, documents=texts)
+coll.add(ids=ids, embeddings=song_emb.tolist(), metadatas=metas)
 ```
 
 La consulta sobre *Drive My Car* devolvió esto:
@@ -70,15 +77,15 @@ Nearest neighbours of 'Drive My Car' (Rubber Soul):
    A Day in the Life           Sgt. Pepper's   cos_dist=0.449
 ```
 
-Una canción sola no decide nada. Hay que preguntarles lo mismo a las 58.
+Los otros dos modelos, que aparecen más adelante, ponen segunda a *Girl*, que es del mismo disco. Una canción sola no decide nada. Hay que preguntarles lo mismo a las 58.
 
 ## El disco deja huella, pero las canciones no forman cuatro grupos
 
-Llevadas a un plano, las 58 canciones se ven así:
+Para dibujar las 58 canciones usé t-SNE, un método que aplana los vectores en dos dimensiones e intenta mantener juntas a las que se parecen:
 
-![A la izquierda, proyección t-SNE de las 58 canciones, con los colores de los cuatro álbumes mezclados. A la derecha, matriz de similitud entre los centroides de los álbumes](/tidytuesday/2026-06-16-beatles-evolution/fig3_semantic_map.png)
+{{< figure class="wide" src="/img/beatles-four-albums/song-map-es.svg" alt="Mapa de las 58 canciones, un punto por cada una, con el color de su disco. Los colores de los cuatro discos aparecen mezclados por todo el mapa" caption="Proyección t-SNE de los vectores de OpenAI, calculada de nuevo en enero de 2027 con los mismos ajustes." >}}
 
-Los colores se mezclan. Un mapa en dos dimensiones deforma las distancias, así que cuentan más los números que se calculan sobre los vectores completos. El **silhouette** compara cuánto se parece cada canción a las de su disco y cuánto a las del disco ajeno más cercano: se acerca a 1 cuando las canciones están mucho más cerca de su propio grupo y ronda el cero cuando las dos distancias son parecidas. El de los álbumes da −0,011.
+Los colores se mezclan. Un mapa plano deforma las distancias, así que cuentan más los números que se calculan sobre los vectores completos. El **silhouette** compara cuánto se parece cada canción a las de su disco y cuánto a las del disco ajeno más cercano: se acerca a 1 cuando las canciones están mucho más cerca de su propio grupo y ronda el cero cuando las dos distancias son parecidas. El de los álbumes da −0,011.
 
 La otra prueba necesita una red. Cada canción es un nodo, y dos canciones se unen si cualquiera de ellas está entre las cinco más parecidas a la otra. Salen 231 aristas, con el coseno como peso, y ninguna canción queda aislada del resto. (Exigir que el parecido fuera mutuo habría dejado solo 59.) Sobre esa red, la **modularidad** Q mide cuánto del peso de las aristas se queda dentro de los grupos, por encima de lo que cabría esperar según lo conectada que está cada canción en total:
 
@@ -90,46 +97,48 @@ Q_album = nx.community.modularity(G, album_partition, weight="weight")    # 0.06
 ari = adjusted_rand_score(album_labels, community_labels)                 # 0.090
 ```
 
-La partición por discos da 0,060, casi nada. Falta saber si ese casi nada es ruido. Para eso se barajaron 1.000 veces las etiquetas de álbum y se repitió el cálculo:
+La partición por discos da 0,060, casi nada. Falta saber si ese casi nada es ruido. Para eso se barajaron 20.000 veces las etiquetas de álbum y se repitió el cálculo. El p es la proporción de repartos al azar que lo hicieron igual o mejor que los discos de verdad:
 
 | Medida | Observado | Con etiquetas barajadas | p |
 |---|---|---|---|
-| Silhouette de los álbumes | −0,011 | −0,024 ± 0,005 | 0,004 |
-| Modularidad Q por álbum | 0,060 | −0,017 ± 0,026 | 0,007 |
-| Proporción de aristas entre álbumes distintos | 0,688 | 0,761 ± 0,024 | z = −3,0 |
+| Silhouette de los álbumes | −0,011 | −0,024 ± 0,005 | 0,003 |
+| Modularidad Q por álbum | 0,060 | −0,018 ± 0,025 | 0,002 |
+| Proporción de aristas entre álbumes distintos | 0,688 | 0,761 ± 0,025 | 0,004 |
 
-![Barras que comparan el silhouette y la modularidad por álbum observados con sus medias al barajar las etiquetas. Los dos valores observados están cerca de cero y por encima de esas medias](/tidytuesday/2026-06-16-beatles-evolution/fig6_permutation.png)
+Las tres medidas se apartan del azar en la misma dirección: las canciones de un disco se buscan un poco más de lo que se buscarían por casualidad. El tamaño de ese poco es lo que cambia la conclusión. El 69 % de las aristas une canciones de álbumes distintos, cuando el azar habría dado un 76 %. Un p de 0,003 dice que barajar las etiquetas rara vez da un silhouette así. No dice que con él se pueda clasificar una canción.
 
-Las tres medidas se apartan del azar en la misma dirección: las canciones de un disco se buscan un poco más de lo que se buscarían por casualidad. El tamaño de ese poco es lo que cambia la conclusión. El 69 % de las aristas une canciones de álbumes distintos, cuando el azar habría dado un 76 %. Un p de 0,004 dice que barajar las etiquetas rara vez da un silhouette así. No dice que con él se pueda clasificar una canción.
+Parte de la huella es una canción grabada dos veces. El *reprise* de *Sgt. Pepper's* vuelve sobre la canción que abre el disco, y cada una es la vecina más cercana de la otra. Sin el *reprise*, el silhouette baja a −0,016 y su p sube a 0,034. La huella se debilita, pero sigue ahí.
 
-Los centroides, que resumen cada disco en un punto, tampoco cuentan una marcha hacia adelante. Entre un álbum y el siguiente la distancia es casi constante: 0,094, 0,109 y 0,101. Los dos más alejados son *Rubber Soul* y *Sgt. Pepper's* (similitud de 0,861), que se llevan dos años. *Revolver* y *Abbey Road*, que se llevan tres, están entre los más próximos (0,903).
+Los centroides, que resumen cada disco en el promedio de sus canciones, tampoco cuentan una marcha hacia adelante. Entre un álbum y el siguiente la distancia es casi constante: 0,094, 0,109 y 0,101. Los dos más alejados son *Rubber Soul* y *Sgt. Pepper's* (similitud de 0,861), que se llevan dos años. *Revolver* y *Abbey Road*, que se llevan tres, están entre los más próximos (0,903).
 
 ## Las canciones sí se agrupan, y los grupos cruzan los discos
 
-Si en lugar de imponer los álbumes dejas que el algoritmo de Louvain busque los grupos, encuentra una partición con Q = 0,348. Louvain parte con ventaja, porque su trabajo es justamente buscar la división con la Q más alta, y aquí ese 0,348 no se comparó con redes al azar. Lo informativo es lo poco que sus grupos coinciden con los discos: el índice de Rand ajustado (ARI), que vale 1 cuando dos particiones son idénticas y ronda el cero cuando coinciden por casualidad, da 0,090. La información mutua normalizada (NMI) da 0,208.
+Ahora no impongas los álbumes y deja que Louvain busque los grupos. Louvain es un algoritmo que recorre una red en busca de la división con la Q más alta, así que su 0,348 parte con ventaja, y aquí no se comparó con redes al azar. Lo informativo es lo poco que sus cinco grupos coinciden con los discos. El índice de Rand ajustado (ARI), que vale 1 cuando dos particiones son idénticas y ronda el cero cuando coinciden por casualidad, da 0,090.
 
-![A la izquierda, composición por álbum de las cinco comunidades de Louvain. A la derecha, modularidad de la partición por álbum (0,060) y de la partición de Louvain (0,348)](/tidytuesday/2026-06-16-beatles-evolution/fig4_community_composition.png)
+{{< figure class="wide" src="/img/beatles-four-albums/groups-by-record-es.svg" alt="Los cinco grupos que encontró Louvain, con un cuadro por canción del color de su disco. Todos mezclan tres o cuatro discos" caption="Ningún grupo pertenece a un solo disco. Dos se inclinan hacia lo temprano o hacia lo tardío." >}}
 
-El calendario asoma en dos de esos grupos. Uno reúne ocho canciones de *Rubber Soul* y cinco de *Revolver*, sin ninguna de *Abbey Road*. Otro junta siete de *Sgt. Pepper's* y ocho de *Abbey Road*, sin ninguna de *Rubber Soul*. Lo temprano y lo tardío se separan un poco; los discos, no.
+El calendario asoma en los dos grupos más grandes. Uno reúne ocho canciones de *Rubber Soul* y cinco de *Revolver*, sin ninguna de *Abbey Road*. Otro junta siete de *Sgt. Pepper's* y ocho de *Abbey Road*, sin ninguna de *Rubber Soul*. Lo temprano y lo tardío se separan un poco; los discos, no.
 
 Todo esto podría ser una manía del modelo de OpenAI, así que la prueba se repitió con `gemini-embedding-001`, de Google, y con `all-mpnet-base-v2`, un modelo abierto y más pequeño:
 
-| Métrica | OpenAI `3-large` (3.072 d) | Google `gemini-embedding-001` (3.072 d) | `all-mpnet-base-v2` (768 d) |
+| Métrica | OpenAI `3-large` | Google `gemini-embedding-001` | `all-mpnet-base-v2` |
 |---|---|---|---|
-| Silhouette (separabilidad de los álbumes) | −0,011 (p=0,006) | −0,016 (p=0,044) | −0,015 (p=0,008) |
-| Modularidad Q de la partición por álbum | 0,060 | **0,013** | 0,066 |
+| Silhouette de los álbumes | −0,011 (p = 0,003) | −0,016 (p = 0,041) | −0,015 (p = 0,004) |
+| El mismo, sin el *reprise* | −0,016 (p = 0,034) | −0,018 (p = 0,111) | −0,016 (p = 0,008) |
+| Modularidad Q por álbum | 0,060 (p = 0,002) | 0,013 (p = 0,161) | 0,066 (p = 0,001) |
+| Proporción de aristas entre álbumes | 0,688 (p = 0,004) | 0,733 (p = 0,182) | 0,683 (p = 0,003) |
 | Modularidad Q de Louvain | 0,348 | 0,435 | 0,378 |
-| ARI comunidad↔álbum | 0,090 | 0,028 | 0,057 |
-| Fracción de aristas entre álbumes | 0,688 | 0,733 | 0,683 |
-| Acuerdo con OpenAI (ρ de Spearman) | — | 0,665 | 0,613 |
+| ARI entre los grupos de Louvain y los álbumes | 0,090 | 0,028 | 0,057 |
 
-La réplica usó 500 permutaciones, y por eso el p del silhouette de OpenAI es aquí 0,006 y no 0,004; el valor observado es el mismo. En los tres modelos el silhouette ronda el cero y sale mayor que al barajar, y entre el 68 % y el 73 % de las aristas cruza de un disco a otro. Tres modelos no representan a todos los que existen, pero el resultado no es una rareza de OpenAI. Gemini separa todavía menos los álbumes, con una Q de 0,013, y sus centroides se mueven unos 0,022 por paso, cuando los de OpenAI se movían cerca de 0,10.
+{{< figure class="wide" src="/img/beatles-four-albums/links-vs-chance-es.svg" alt="Proporción de enlaces que unen canciones de discos distintos: 69 % con OpenAI, 73 % con Gemini y 68 % con all-mpnet-base-v2. El azar da 76 %. Solo el valor de Gemini cae dentro de la banda que contiene el 95 % de los repartos al azar" caption="El punto de Gemini queda dentro de la banda: en esta medida, su huella no se distingue de un reparto cualquiera." >}}
+
+En los tres modelos el silhouette ronda el cero y la mayoría de las aristas cruza de un disco a otro, así que ninguno separa los álbumes. La huella es menos firme. El modelo de OpenAI y el abierto la encuentran en las tres medidas. Con Gemini solo el silhouette supera al azar, por poco, y sin el *reprise* ya no lo supera.
 
 ## Los puentes entre discos dependen del modelo
 
 Con tantas aristas entre discos, la pregunta siguiente es qué canciones unen una zona de la red con otra.
 
-![Red de similitud entre las 58 canciones. El color indica el álbum y el tamaño del nodo, su betweenness; cinco canciones llevan su nombre](/tidytuesday/2026-06-16-beatles-evolution/fig5_song_graph.png)
+{{< figure class="wide" src="/img/beatles-four-albums/song-network-es.svg" alt="Red de las 58 canciones, con el color de su disco. Los dos puntos más grandes, los de mayor betweenness, son A Day in the Life y Got to Get You into My Life" caption="Dibujada con los vectores de OpenAI. La posición en el plano no significa nada por sí sola." >}}
 
 La [versión interactiva](/tidytuesday/2026-06-16-beatles-evolution/beatles_song_graph.html) muestra el título, el álbum y la comunidad de cada canción al pasar el cursor. Los nodos grandes son los que tienen más **betweenness**, es decir, aquellos por los que pasan más de los caminos más cortos entre las demás. (Cuanto más se parecen dos canciones, más corta es la arista que las une.) Con el modelo de OpenAI, dos canciones se despegan del resto:
 
@@ -144,30 +153,32 @@ La [versión interactiva](/tidytuesday/2026-06-16-beatles-evolution/beatles_song
 
 Es una coincidencia tentadora, porque las dos se dejan oír como bisagras. En *Got to Get You into My Life* veo el puente hacia afuera. McCartney disfraza de canción de amor una oda a la marihuana y la envuelve en metales a lo Stax y Motown. Conserva las palabras del romance pop, y por ahí se conecta con lo anterior, mientras abre la puerta a otros géneros y a un subtexto contracultural.
 
-*A Day in the Life* es el puente hacia adentro, y está construida como un puente. Las estrofas de Lennon, que parten de noticias del periódico, chocan con el fragmento doméstico de McCartney, y los unen un crescendo orquestal de 24 compases y el acorde final de piano. El *ready-made* y la *musique concrète* entran en el pop de masas. La oigo como la última gran colaboración entre los dos, y también como un manifiesto del collage que después, en el *White Album* y en el medley de *Abbey Road*, deja los pedazos uno al lado del otro.
+*A Day in the Life* es el puente hacia adentro, y está construida como un puente. Las estrofas de Lennon, que parten de noticias del periódico, chocan con el fragmento doméstico de McCartney, y de una parte a la otra se pasa por un crescendo orquestal de 24 compases. La oigo como la última gran colaboración entre los dos, y también como un manifiesto del collage que después, en el *White Album* y en el medley de *Abbey Road*, deja los pedazos uno al lado del otro.
 
-Esa lectura se apoya en la historia de las canciones. El grafo no la descubrió, y los otros modelos no la repiten. Con OpenAI las dos canciones encabezan la lista para cualquier número de vecinos entre 3 y 8, aunque los puestos de abajo se mueven. Con Gemini ninguna de las dos queda entre las cinco primeras, y las tres que mandan son *For No One*, *Here, There and Everywhere* y *You Never Give Me Your Money*. Con el modelo abierto gana *You Never Give Me Your Money*, *Got to Get You into My Life* queda cuarta y *A Day in the Life* vuelve a faltar. Ninguna canción llega a las cinco primeras en los tres. *For No One* y *Here, There and Everywhere* son baladas, así que tampoco sobrevive la idea más general de que los puentes sean las canciones más eclécticas.
+Esa lectura se apoya en la historia de las canciones. El grafo no la descubrió, y los otros modelos no la repiten. Con OpenAI las dos canciones encabezan la lista para cualquier número de vecinos entre 3 y 8, aunque los puestos de abajo se mueven. Con Gemini ninguna de las dos queda entre las cinco primeras, y las tres que mandan son *For No One*, *Here, There and Everywhere* y *You Never Give Me Your Money*. Con el modelo abierto gana *You Never Give Me Your Money*, *Got to Get You into My Life* queda cuarta y *A Day in the Life* vuelve a faltar. Esas listas usan cinco vecinos por canción, y con cinco ninguna llega a las cinco primeras en los tres modelos. La que más se acerca es *You Never Give Me Your Money*, sexta con OpenAI. Con tres vecinos o con ocho sí entra en las tres listas. *For No One* y *Here, There and Everywhere* son baladas, así que tampoco sobrevive la idea más general de que los puentes sean las canciones más eclécticas.
 
 ## *Sgt. Pepper's* se mantiene junto y *Abbey Road* se dispersa
 
-Que las canciones no formen cuatro grupos no dice qué discos se mantienen más unidos. Aquí hay dos medidas sobre canciones y una sobre líneas:
+Que las canciones no formen cuatro grupos no dice qué discos se mantienen más unidos. Aquí hay dos medidas sobre canciones y dos sobre líneas, con el modelo de OpenAI:
 
-| Álbum | Similitud media entre sus canciones | Canciones cuya vecina más cercana está en el mismo disco | Similitud media entre líneas seguidas de una canción |
-|---|---|---|---|
-| Rubber Soul | 0,459 | 0,500 | 0,359 |
-| Revolver | 0,450 | 0,214 | 0,354 |
-| Sgt. Pepper's | 0,481 | 0,615 | 0,335 |
-| Abbey Road | 0,399 | 0,118 | 0,414 |
+| Álbum | Similitud media entre sus canciones | Canciones cuya vecina más cercana está en el mismo disco | Similitud media entre líneas seguidas | La misma, sin parejas idénticas |
+|---|---|---|---|---|
+| Rubber Soul | 0,459 | 7 de 14 | 0,359 | 0,338 |
+| Revolver | 0,450 | 3 de 14 | 0,354 | 0,325 |
+| Sgt. Pepper's | 0,481 | 8 de 13 | 0,335 | 0,313 |
+| Abbey Road | 0,399 | 2 de 17 | 0,414 | 0,337 |
 
-En *Sgt. Pepper's*, ocho de las 13 canciones tienen a su vecina más cercana en el mismo álbum. Es lo que uno esperaría de un disco conceptual, aunque su ventaja en similitud media sobre *Rubber Soul* es corta. En *Abbey Road* solo ocurre con dos de 17. Encaja con un disco cuya segunda cara reúne retazos de autores distintos, *Mean Mr. Mustard* y *Polythene Pam* de Lennon entre ellos, y que se cierra con *Her Majesty*, un descarte de McCartney.
+En *Sgt. Pepper's*, ocho de las 13 canciones tienen a su vecina más cercana en el mismo álbum, y dos de esas ocho son la canción del título y su *reprise*. Es lo que uno esperaría de un disco conceptual, y con los otros dos modelos también tiene la proporción más alta. Su ventaja en similitud media, corta aquí, desaparece con los dos.
 
-La última columna va en sentido contrario. *Abbey Road* tiene la similitud media más baja entre canciones y la más alta entre una línea de la canción y la siguiente. El número no dice por qué, y una letra que repite el mismo verso también lo hace subir.
+*Abbey Road* tiene la similitud media más baja en los tres modelos. Solo dos de sus 17 canciones tienen a la vecina más cercana en casa, y cinco con cada uno de los otros modelos. Encaja con un disco cuya segunda cara reúne retazos de autores distintos, *Mean Mr. Mustard* y *Polythene Pam* de Lennon entre ellos, y que se cierra con *Her Majesty*, un descarte de McCartney.
+
+Entre una línea y la siguiente, *Abbey Road* parece el disco más unido, con 0,414. Es efecto de la repetición. En 45 de sus 386 parejas de líneas seguidas el verso es el mismo, contra 14 a 19 en los otros discos. Sin esas parejas baja a 0,337, igual que *Rubber Soul*. Los versos repetidos también decidieron quién ganaba cuando [lo comparé con *The Dark Side of the Moon*](/es/post/2026-02-10-attention-windows-beatles-floyd/).
 
 ## Los temas tampoco siguen el calendario
 
-Quizá la evolución esté en los asuntos de las canciones y no en su parecido general. Cada disco tiene entre 403 y 544 líneas, muy pocas para un modelo de tópicos propio, así que se ajustó un solo BERTopic sobre las 1.866 y los cuatro se pueden comparar con los mismos tópicos. (El NumPy 2.4 del entorno dejaba fuera `numba` y con él UMAP, así que la reducción se hizo con PCA y la agrupación con HDBSCAN, ambos de scikit-learn; `gpt-4o-mini` puso los nombres de los tópicos.)
+Quizá la evolución esté en los asuntos de las canciones y no en su parecido general. Para buscarla usé BERTopic, un modelo de tópicos: junta líneas parecidas y llama tópico a cada grupo. Cada disco tiene entre 403 y 544 líneas, muy pocas para un modelo propio, así que se ajustó uno solo sobre las 1.866 y los cuatro se pueden comparar con los mismos tópicos. (PCA redujo los vectores y HDBSCAN los agrupó; UMAP, lo habitual en BERTopic, no corría en este entorno. `gpt-4o-mini` puso los nombres de los tópicos.)
 
-![Mapa de calor con el peso de los doce tópicos principales en cada álbum, junto a la entropía de tópicos por álbum](/tidytuesday/2026-06-16-beatles-evolution/fig1_topic_profile.png)
+{{< figure class="wide" src="/img/beatles-four-albums/topics-by-record-es.svg" alt="Tabla de los doce tópicos con más peso por disco. Ambition and Heartbreak encabeza los cuatro, con 35, 42, 33 y 43 por ciento de las líneas agrupadas" caption="El modelo que puso los nombres, en inglés, les dio el mismo a dos grupos distintos: Love and relationships." >}}
 
 | Álbum | Tópicos presentes | Peso del tópico principal | Entropía de tópicos (0–1) |
 |---|---|---|---|
@@ -176,13 +187,13 @@ Quizá la evolución esté en los asuntos de las canciones y no en su parecido g
 | Sgt. Pepper's | 17 | 0,330 | 0,822 |
 | Abbey Road | 19 | 0,429 | 0,719 |
 
-Si las letras se hubieran ido diversificando, la entropía subiría disco a disco. Sube y baja. *Sgt. Pepper's* es el más variado y *Abbey Road*, el último, el más concentrado: el 43 % de sus líneas agrupadas cae en un solo tópico, repartido en 14 canciones.
+La entropía mide qué tan repartidas están las líneas de un disco entre sus tópicos: 0 si cayeran todas en uno, 1 si se repartieran por igual. Si las letras se hubieran ido diversificando, subiría disco a disco. Sube y baja. *Sgt. Pepper's* es el que más reparte sus líneas y *Abbey Road*, el último, el que más las concentra: el 43 % de sus líneas agrupadas cae en un solo tópico, repartido en 14 canciones.
 
-Ese tópico, *Ambition and Heartbreak*, es el principal en los cuatro álbumes y reúne 303 de las 805 líneas que el modelo logró agrupar. Con un instrumento así puedo decir que no aparece una tendencia, y poco más. Cerca del 57 % de las líneas quedó sin tópico, y los nombres no bastan como evidencia: *violence and desperation* y *unity and togetherness* están hechos únicamente de líneas de *Come Together*.
+Ese tópico, *Ambition and Heartbreak*, es el principal en los cuatro álbumes y reúne 303 de las 805 líneas que el modelo logró agrupar. El otro 57 % de las líneas quedó sin tópico. Con un instrumento así puedo decir que no aparece una tendencia, y poco más. Los nombres tampoco son evidencia: *violence and desperation* y *unity and togetherness* están hechos únicamente de líneas de *Come Together*.
 
 ## Dos proporciones del vocabulario suben con cada disco; en las canciones, la subida no se distingue del ruido
 
-De todo lo medido, solo dos proporciones del vocabulario suben disco a disco. No dependen de ningún embedding, porque se cuentan sobre el texto, con todas las letras de cada disco juntas:
+De todo lo medido, dos proporciones del vocabulario suben disco a disco. No dependen de ningún embedding: se cuentan sobre el texto, con todas las letras de cada disco juntas:
 
 | Álbum | Palabras distintas / total (TTR) | Proporción de hápax |
 |---|---|---|
@@ -191,22 +202,22 @@ De todo lo medido, solo dos proporciones del vocabulario suben disco a disco. No
 | Sgt. Pepper's | 0,231 | 0,531 |
 | Abbey Road | 0,235 | 0,538 |
 
-La **TTR** divide las palabras distintas entre el total, y por eso depende también de lo largo que sea el texto. Los **hápax** son las que aparecen una sola vez, y su proporción se toma aquí sobre las palabras distintas: en *Sgt. Pepper's* y en *Abbey Road*, más de la mitad del vocabulario se usa una vez en todo el disco. Lo que sube es la proporción. El número de palabras distintas no: *Abbey Road* tiene menos que *Sgt. Pepper's*. La correlación con el orden de publicación es de 0,93 para la TTR y de 0,95 para los hápax, redondeadas. Son cuatro puntos, y con cuatro puntos cualquier subida sostenida da una correlación alta.
+La **TTR** (*type-token ratio*) divide las palabras distintas entre el total, y por eso depende también de lo largo que sea el texto. Los **hápax** son las que aparecen una sola vez, y su proporción se toma aquí sobre las palabras distintas: en *Sgt. Pepper's* y en *Abbey Road*, más de la mitad del vocabulario se usa una vez en todo el disco. Lo que sube es la proporción. El número de palabras distintas no: *Abbey Road* tiene menos que *Sgt. Pepper's*. La correlación con el orden de publicación es de 0,93 para la TTR y de 0,95 para los hápax, redondeadas. Son cuatro puntos, y con cuatro puntos cualquier subida sostenida da una correlación alta.
 
-![A la izquierda, TTR y proporción de hápax por álbum, ambas en ascenso. A la derecha, la proporción de hápax de cada canción, muy dispersa dentro de cada álbum](/tidytuesday/2026-06-16-beatles-evolution/fig2_lexical_diversification.png)
+{{< figure class="wide" src="/img/beatles-four-albums/words-used-once-es.svg" alt="Proporción de hápax por disco, que sube de 0,36 a 0,54, sobre la de cada una de las 58 canciones, muy dispersas y solapadas entre discos" caption="La línea negra junta todas las letras de un disco. Cada punto es una canción, y los puntos se solapan de un disco a otro." >}}
 
-El panel derecho baja a la canción y ahí la subida se pierde entre la dispersión. Una regresión sobre las 58, que descuenta la longitud porque una letra larga repite más palabras, da esto:
+Los puntos bajan a la canción, y ahí la subida se pierde entre la dispersión. Una regresión sobre las 58, que descuenta la longitud porque una letra larga repite más palabras, da esto. β es cuánto cambia la proporción de un disco al siguiente:
 
-| Medida | β (orden de publicación) | p | 
-|---|---|---|
-| TTR ~ orden + log(tokens) | +0,002 | **0,88** (n.s.) |
-| Proporción de hápax ~ orden + log(tokens) | +0,034 | **0,15** (n.s.) |
+| Medida | β | Intervalo del 95 % | p |
+|---|---|---|---|
+| TTR | +0,002 | −0,025 a +0,029 | 0,88 |
+| Proporción de hápax | +0,034 | −0,012 a +0,079 | 0,15 |
 
 Con 58 canciones, ninguna de las dos pendientes se distingue del ruido. Quien se quede con las cuatro cifras por álbum dirá que los Beatles escribían letras cada vez más ricas. Las canciones no permiten afirmarlo, y tampoco descartan un efecto pequeño.
 
 ## Quizá las palabras dejaron de circular
 
-Las dos proporciones pueden subir de un disco a otro sin que ninguna canción se enriquezca. Basta con que compartan menos palabras entre sí. Lo tomo como una hipótesis sobre la manera en que escribían.
+Las dos proporciones pueden subir de un disco a otro sin que ninguna canción se enriquezca. Basta con que compartan menos palabras entre sí. Tengo una hipótesis de por qué ocurriría, y tiene que ver con la manera en que escribían.
 
 Hasta mediados de los sesenta, Lennon y McCartney componían *eyeball to eyeball*, frente a frente, terminando uno los versos del otro. Un método así recircula el lenguaje: las mismas palabras y las mismas rimas pasan de una canción a otra porque salen del mismo banco. La banda dejó las giras en 1966, y después de la India, en 1968, cada autor escribía por separado y traía piezas que los demás grababan casi como músicos de sesión. El banco común se habría partido en bancos privados. *Rubber Soul*, con la TTR más baja, sería todavía el disco del banco común, y *Abbey Road*, el de los autores que ya no se mezclan.
 
@@ -214,9 +225,9 @@ Los datos son compatibles con esa historia y no la prueban. Comprobarla exigirí
 
 ## Un vector por canción no sabe qué hacen las palabras
 
-Que los álbumes no se separen en este espacio tampoco significa que las letras no cambiaran. Un modelo como este aprende de la compañía que frecuentan las palabras, según la vieja idea de Firth (1957), y con eso reconoce bien el registro, ese inglés del pop británico que comparten los cuatro discos. Le cuesta más lo que el autor hace con él, y buena parte del giro de 1966 y 1967 ocurrió ahí.
+Que los álbumes no se separen en este espacio tampoco significa que las letras no cambiaran. Un modelo como este aprende de la compañía que frecuentan las palabras, según la vieja idea de Firth (1957). Eso debería servirle para reconocer el registro, ese inglés del pop británico que comparten los cuatro discos, y menos para notar lo que el autor hace con él. Buena parte del giro de 1966 y 1967 ocurrió ahí.
 
-*Got to Get You into My Life* tiene como vecinas más cercanas a *Here, There and Everywhere*, *In My Life* e *If I Needed Someone*. Son canciones de amor, y por las palabras está bien ubicada. La marihuana no deja rastro en esa lista. Frege distinguía entre el sentido de una expresión y aquello a lo que se refiere, y aquí el modelo se queda con el primero. Con *I Am the Walrus*, que Lennon escribió en parte para burlar a los críticos que diseccionaban sus letras, yo esperaría que viera un vocabulario raro dentro del mismo registro. No está en estos cuatro discos y no calculé su embedding.
+Con el modelo de OpenAI, *Got to Get You into My Life* tiene como vecinas más cercanas a *Here, There and Everywhere*, *In My Life* e *If I Needed Someone*. (La primera y la última también quedan entre las tres más cercanas con los otros dos modelos.) Son canciones de amor, y por las palabras está bien ubicada. La marihuana no deja rastro en esa lista. Frege distinguía entre el sentido de una expresión y aquello a lo que se refiere. En esta canción «you» se refiere a la marihuana, y nada en las palabras lo dice.
 
 En otras canciones lo nuevo está en el procedimiento. *Being for the Benefit of Mr. Kite!* sale casi palabra por palabra de un cartel de circo de 1843. «I read the news today» puede dar una noticia o abrir un collage, y como frase suelta tendrá el mismo vector en los dos casos.
 
@@ -224,12 +235,12 @@ El modelo reduce cada canción a un solo punto, y ahí pueden perderse sus corte
 
 ## Antes de hablar de una era, pregunta si se separa de las demás
 
-«Las canciones de un disco están más cerca de lo que daría el azar» y «las canciones se agrupan por disco» parecen la misma afirmación. En este espacio de embeddings, con estas 58 canciones, la primera se cumple y la segunda no. Propongo hacer las dos preguntas por separado antes de decir que un disco o una época es un mundo aparte, y publicar el tamaño del efecto junto al valor p. Si la tendencia aparece en cuatro cifras por álbum, hay que buscarla también en las canciones. Y si la historia descansa en una canción concreta, conviene ver si otro modelo la elige.
+«Las canciones de un disco están más cerca de lo que daría el azar» y «las canciones se agrupan por disco» parecen la misma afirmación. Con estas 58 canciones, la primera se cumple con claridad en dos de los tres modelos, y la segunda en ninguno. Antes de decir que un disco o una época es un mundo aparte, yo haría las dos preguntas por separado y publicaría el tamaño del efecto junto al valor p. Si la tendencia aparece en cuatro cifras por álbum, hay que buscarla también en las canciones. Y si la historia descansa en una canción concreta, conviene ver si otro modelo la elige.
 
 Aquí ese último paso me costó la parte más bonita. Dos canciones bisagra, una de 1966 y otra de 1967, en el centro de la red, eran el cierre perfecto, y con Gemini ninguna de las dos aparece entre las cinco primeras. Sigo oyéndolas como bisagras. Ya no puedo decir que el grafo me dé la razón.
 
-Las letras no traen los arreglos, la producción ni la armonía. Lo que sigue es poner embeddings de audio al lado de los de texto y repetir las mismas dos preguntas.
+Las letras no traen los arreglos, la producción ni la armonía. Para hacerle a la música las mismas dos preguntas habría que comparar el audio, y eso no lo he hecho.
 
 ---
 
-*Anteriores en la serie: [El umbral pone el número: similitud entre embeddings en los Beatles y Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*
+*Anteriores en la serie: [Beatles contra Pink Floyd: quita los versos repetidos y cambia el ganador](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Cuando las letras cambian de idioma: un estudio de Aquamosh con embeddings](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/).*

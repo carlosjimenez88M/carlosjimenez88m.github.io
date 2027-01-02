@@ -20,4 +20,4 @@ I start from a reading, measure it, and test the measure with a copy, with the s
 
 Songs are the center. Literature starts with a single essay, on Christmas novels, and historical texts will come next.
 
-If this is your first visit, start with [The Beatles vs. Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/): it takes four minutes.
+If this is your first visit, start with [The Beatles vs. Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/): it takes five minutes.

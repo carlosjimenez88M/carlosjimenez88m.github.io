@@ -2,8 +2,9 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-12T08:00:00-05:00
 publishDate: 2026-10-12T08:00:00-05:00
+lastmod: 2027-01-01
 title: "Why Winners Can Look More Skilled Than They Are"
-description: "In a simulation, the best of a hundred candidates averaged 88.1 on the first test and 75.6 on the second. Nobody got worse: we had picked the good day."
+description: "In a simulation, the best of a hundred candidates averaged 88.1 on the first test and 75.6 on the second. Nobody got worse: part of the first score was a good day."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "selection-bias", "machine-learning", "evaluation"]
 series: ["A Statistical Account of Luck"]
@@ -25,7 +26,7 @@ Take a hundred candidates, score each of them once, and keep the best. Run that 
 
 Nobody cheated, and the winners are as good as they ever were. The first time around we kept the highest number, and part of what made it the highest was a good day.
 
-By the time we look at a leaderboard, at the companies that survived, or at a list of classic albums, the choosing is already done. Sometimes all it does is inflate the winner's number. Sometimes it creates a relationship between two things that never had one. And there are cases where winning early changes what happens next, so that the first success helps produce the second. If you look only at the winner, the three are easy to mix up, and it takes different evidence to recognize each of them.
+By the time we look at a leaderboard (a public ranking of systems by score), at the companies that survived, or at a list of classic albums, the choosing is already done. Sometimes all it does is inflate the winner's number. Sometimes it creates a relationship between two things that never had one. And there are cases where winning early changes what happens next, so that the first success helps produce the second. If you look only at the winner, the three are easy to mix up, and it takes different evidence to recognize each of them.
 
 In the first essay I argued that to talk about luck with numbers you have to declare which prediction you're comparing against, and what lay outside the control of whoever was acting. Here the reference is the group the winner came from, including the ones who lost and whom we don't usually get to see.
 
@@ -45,7 +46,7 @@ $$\mathbb E[\theta_j\mid Y_j=y]=70+\lambda(y-70),\qquad\lambda=\frac{4^2}{4^2+6^
 
 (It follows from $\operatorname{Cov}(\theta,Y)=16$ and $\operatorname{Var}(Y)=52$, using the conditional mean of a bivariate normal, and it also gives the expected score on the repeat.) That works out to about 75.54. The 88 is good evidence that the candidate is above the average of 70, but you'd also expect it to carry a fair amount of favorable error, which has no reason to come back. This is regression toward the mean, and it happens without anyone getting worse.
 
-To see what the search itself does, I repeated the selection 20,000 times for each group size. Every time, the candidate with the highest first score won, and that winner was measured again:
+To see what the search itself does, I repeated the selection 20,000 times for each group size. Every time, the candidate with the highest first score won, and that winner was measured again. Latent performance is $\theta$, the stable average, which a simulation can see and a real test can't:
 
 | Candidates considered | Mean winning first score | Mean selected latent performance | Mean fresh score |
 | --- | ---: | ---: | ---: |
@@ -84,7 +85,7 @@ What persists isn't necessarily skill. It might come from training, from resourc
 
 ## The record of attempts belongs in the result
 
-In machine learning, the candidates might be hyperparameters, prompts, checkpoints, memory policies, or evaluation rubrics. Try them all and publish the top score, and what you publish is the real improvement, if there was one, mixed with whatever favorable noise the search picked up along the way.
+In machine learning, the candidates might be hyperparameters (the settings chosen before training), prompts, checkpoints (the copies saved during it), memory policies, or evaluation rubrics. Try them all and publish the top score, and what you publish is the real improvement, if there was one, mixed with whatever favorable noise the search picked up along the way.
 
 [Cawley and Talbot](https://www.jmlr.org/papers/v11/cawley10a.html) analyze how optimization can overfit a noisy selection criterion. In practice, it's the whole *selection procedure* that needs evaluating, on a test set the search never touched or with an appropriate nested design. And that test set stops being independent as soon as what it shows guides the next attempt.
 
@@ -104,7 +105,7 @@ In statistics, admission is called a collider: it depends on both things at once
 
 ## Two different stories leave the same trace
 
-In the opening experiment, the winner's good day didn't carry over to the second test. Some processes do hold on to an early advantage, because winning changes the opportunities that come next. The smallest model of that is the Pólya urn. Take two alternatives, A and B, each with a weight of one; choose one with probability proportional to its weight, then add one to the weight of whichever you chose. After $a$ selections of A and $b$ of B,
+In the opening experiment, the winner's good day didn't carry over to the second test. Some processes do hold on to an early advantage, because winning changes the opportunities that come next. The simplest model of that is the Pólya urn. Take two alternatives, A and B, each with a weight of one; choose one with probability proportional to its weight, then add one to the weight of whichever you chose. After $a$ selections of A and $b$ of B,
 
 $$\Pr(\text{next is A}\mid a,b)=\frac{1+a}{2+a+b}.$$
 

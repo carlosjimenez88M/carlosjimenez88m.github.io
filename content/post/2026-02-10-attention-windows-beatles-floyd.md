@@ -38,21 +38,21 @@ Take a line from *Abbey Road* and count how many of the next ones resemble it be
 
 I would have bet on Pink Floyd, an album that keeps coming back to time, money, and madness. The numbers made the Beatles the winners. I removed the repeated lines and Pink Floyd won. I removed a single song and the Beatles won again.
 
-{{< figure src="/img/attention-windows/winner-changes-en.svg" alt="Mean window of the two albums in three cases. With all lines, Abbey Road's is longer; without repeated lines, The Dark Side of the Moon's; without repeats or Eclipse, Abbey Road's again. The same happens in BGE-M3 and in MiniLM." caption="Each dot is one album's mean. I computed the last row after seeing the other two." >}}
+{{< figure class="wide" src="/img/attention-windows/winner-changes-en.svg" alt="Mean window of the two albums in three cases. With all lines, Abbey Road's is longer; without repeated lines, The Dark Side of the Moon's; without repeats or Eclipse, Abbey Road's again. The same happens in BGE-M3 and in MiniLM." caption="Each dot is one album's mean. I computed the last row after seeing the other two." >}}
 
 ## A window is a run of similar lines
 
 An *embedding* turns each line into a point on a map, and two similar lines sit close together. A line's **window** is the number of following lines, without skipping any, that stay close to it. It ends at the first one that moves away, and it never leaves the song.
 
-What counts as "close" still has to be decided, and that's the threshold. I used each model's own: the similarity that only 5% of the pairs of lines from different songs exceed. I also tried 25%, 10%, and 1%.
+The lyrics come from LRCLIB, a public database, and I measured them with two open models, BGE-M3 and MiniLM. What counts as "close" still has to be decided, and that's the threshold. I used each model's own: the similarity that only 5% of the pairs of lines from different songs exceed (its 95th percentile). I also tried 25%, 10%, and 1%. I call these four relative thresholds, because their value changes with the model. I tried fixed ones too, from 0.50 to 0.95, the same for both models.
 
-In 2026 I called this an "attention window," and the name promised too much. It doesn't measure a listener's attention or a transformer's.
+In 2026 I called this an "attention window," and the name promised too much. It doesn't measure a listener's attention, or the mechanism that language models call by that name.
 
 ## *The End* repeats, and the measure counts it as an idea
 
 With all lines, the mean window on *Abbey Road* is 1.69 lines and on *The Dark Side of the Moon*, 0.83 (BGE-M3). More than a third of the Beatles' total comes from *The End*, which sings "love you" over and over. A line is a perfect match for its copy, so the run stays open even when nothing new is said.
 
-If I keep only the first time each line appears, the Beatles drop to 0.48 and Pink Floyd stays at 0.85. It happens with both models and all four relative thresholds. With very high fixed thresholds the Beatles stay ahead, but there both means are nearly zero.
+If I keep only the first time each line appears, the Beatles drop to 0.48 and Pink Floyd stays at 0.85. It happens with both models and all four relative thresholds. With high fixed thresholds (from 0.80 in BGE-M3 and from 0.60 in MiniLM) the Beatles stay ahead, but there each mean is about a tenth of a line or less.
 
 That was closer to my own reading, which is exactly why I distrusted it.
 
@@ -60,13 +60,13 @@ That was closer to my own reading, which is exactly why I distrusted it.
 
 *Eclipse* gives 103 of the 140 lines that Pink Floyd's windows add up to without repeats. It's a list: "all that you touch," "all that you see," and so on almost to the end. No line equals another, but nearly all of them start the same way, and the model sees them together.
 
-Without *Eclipse*, Pink Floyd drops to 0.27 and the Beatles win again, also with both models and all four thresholds. This count wasn't in the plan; I made it when I saw how much the song weighed.
+Without *Eclipse*, Pink Floyd drops to 0.27 and the Beatles win again, also with both models and all four relative thresholds. This count wasn't in the plan; I made it when I saw how much the song weighed.
 
 Should it be removed, then? I wouldn't. *Eclipse* closes the album by gathering up everything that came before, and that list really is a sustained idea. The one in *The End* may be too, in its own way. The measure can't tell them apart: it sees similar lines, and not whether they insist, enumerate, or move forward.
 
 ## Two albums aren't enough to talk about two bands
 
-The runs aren't an accident. If I shuffle the lines within each song, they get shorter on both albums, so the order does matter.
+The runs aren't an accident. If I shuffle the lines within each song, they get shorter on both albums. In 15 of the 16 comparisons I made, fewer than 5% of the shuffles reached the real mean. The order does matter.
 
 The difference between the albums is another matter. A line depends on the ones beside it, so the fair comparison is between songs, and there are 17 against 7. I reassigned the album labels at random ten thousand times, and differences like the observed one, or larger, came up between 43% and 80% of the time, depending on the model and the threshold. This can't tell us that one band sustains its ideas longer than the other.
 
@@ -80,7 +80,7 @@ What I take from this works for any system that measures similarity between text
 
 The first version compared 0.57 lines for the Beatles with 0.25 for Pink Floyd and concluded that embeddings fail to capture the thematic coherence of progressive rock. That conclusion is withdrawn. It also warned of an earlier draft with invented figures. That draft can't be reconstructed, which is why in January 2027 I measured everything again.
 
-The new measurement doesn't replicate the old one: it uses other models and a different split of the lines, 453 and 173 instead of 403 and 208. The earlier figures stay here for anyone who needs them.
+The new measurement doesn't replicate the old one: it uses other models and a different split of the lines, 452 and 173 instead of 403 and 208. The earlier figures stay here for anyone who needs them.
 
 <details>
 <summary>The 2026 figures and where they come from</summary>
@@ -99,8 +99,9 @@ The saved sweep for `text-embedding-ada-002`, in lines:
 | 0.90 | 0.45 | 0.05 |
 | 0.95 | 0.35 | 0.01 |
 
-![Line chart of mean window length against the ada-002 similarity threshold from 0.75 to 0.95. Both albums fall from about nine lines at 0.75 to about one at 0.80 and below 0.6 from 0.85 on. The Beatles line stays slightly above Pink Floyd's, inside wide overlapping bands.](/img/attention-windows/fig9_threshold_sensitivity_ada002.png)
-*Mean window by threshold with ada-002. The bands are one standard deviation of the line-level values, not confidence intervals. Their negative part has no meaning, because a window can't be shorter than zero.*
+Another saved sweep of the same model, from 0.50 to 0.70, puts Pink Floyd ahead: 17.30 against 15.13, the same at all five thresholds. Within a song, no pair of lines falls that low, so every window runs to the end of the song and only counts the lines that are left.
+
+The values vary a lot from line to line: at 0.85, the standard deviation is 1.48 for the Beatles and 0.97 for Pink Floyd, several times the difference between the means.
 
 Two pairs of means circulated that seemed to contradict each other. They are two configurations of the same measurement:
 

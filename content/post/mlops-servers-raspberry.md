@@ -1,17 +1,24 @@
 ---
 title: "Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs"
 date: 2025-03-10
+lastmod: 2027-01-01
 draft: false
-description: "A setup guide for a Raspberry Pi 5 with 16 GB as a home server for MLOps and local language models."
+description: "What fits in a 16 GB Raspberry Pi 5, how to set it up as a home server, and how to measure a language model's writing speed on it. It doesn't report a speed of its own."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "llms", "deployment"]
 images: ["/img/social/raspberry-pi-server.png"]
 socialImageAlt: "Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs"
+editorialNote:
+  date: "January 1, 2027"
+  text: "This post is from March 2025, when the 16 GB board cost 120 dollars. Since November 2026 it costs [385 dollars](https://raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/), so the price no longer argues in its favor. The sizes of the models and the way to measure them still apply."
+readerGuide:
+  summary: "A guide from March 2025. It still helps you work out which models fit in 16 GB and how to measure their speed, if you already have the board."
+  scope: "Model sizes are those of the published files, and the rest of the memory is an estimate. No inference speed was measured here. Llama 2 is an old model by now; I use it as an example of size."
 ---
 
-About two months ago, the Raspberry Pi 5 with the most memory hit the market: 16 GB of RAM, for $120. That's enough memory to load a quantized Llama 2 13B. On an 8 GB Pi, the model file alone, at 7.9 GB, would take nearly all of it. Fitting doesn't make it fast, though: the larger the model, the slower it writes on the Pi's CPU.
+In January 2025, the Raspberry Pi 5 with the most memory hit the market: 16 GB of RAM, for $120. That's enough memory to load Llama 2 13B, a language model (LLM) with 13 billion parameters, in a compressed version. On an 8 GB Pi, the model file alone, at 7.9 GB, would take nearly all of it. That doesn't make it fast: the larger the model, the slower it writes on the Pi's CPU.
 
-The price is a fair thing to argue about. I use these devices as servers, for deployment testing and for evaluating efficiency at the code level, and I want to explore what that memory changes for MLOps and for testing LLMs.
+I use these devices as servers, for deployment testing and for evaluating efficiency at the code level, and I want to explore what that memory changes for MLOps and for testing LLMs.
 
 ## A server is a brain you reach over SSH
 
@@ -19,7 +26,7 @@ The Raspberry Pi is a single-board microcomputer. Give it SSH access and, whatev
 
 There's plenty for it to do around the house. If you use Python, `cron` will run your background tasks on a schedule. As a NAS (network-attached storage) it shares files over NFS, and where internet access is limited or missing it can be the multimedia server. It's particularly useful for home automation experiments.
 
-If you build your APIs with FastAPI, the Pi gives you a lightweight place to deploy them, and you can watch the application's logs from the same SSH session. With Docker for the containers and Kubernetes to orchestrate them, it becomes a good place to debug images and processes on a small scale, and to do some serious unit testing. Grafana can monitor the deployments.
+If you build your APIs with FastAPI, the Pi gives you a lightweight place to deploy them, and you can watch the application's logs from the same SSH session. With Docker for the containers and Kubernetes to orchestrate them, it becomes a good place to debug images and processes on a small scale, and to run your unit tests. Grafana can monitor the deployments.
 
 ## The model arrives already trained
 
@@ -27,7 +34,7 @@ I work in Machine Learning DevOps Engineering (MLOps), which takes the practices
 
 An accelerator such as the Coral Edge TPU can run some models faster, but it only helps with inference: the most it does in training is [retrain the last layer](https://coral.ai/docs/edgetpu/faq/). For heavier work, the alternative is another machine next to the Pi. NVIDIA's DIGITS, now sold as [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), is a complete computer with its own GPU.
 
-Since the model comes from somewhere else, you always need to know which version is running. Automating the deployment makes it easier to version models and keep releases in order. `mlflow run .` runs an MLflow project, which can include that step, and with Docker you can test and distribute the API and the model together. For computer vision, NLP, and time series, TensorFlow Lite does the job efficiently. LLMs are where memory starts to matter.
+Since the model comes from somewhere else, you always need to know which version is running. Automating the deployment makes it easier to version models and keep releases in order. `mlflow run .` runs an MLflow project, which can include that step, and with Docker you can test and distribute the API and the model together. For computer vision, NLP, and time series, there's LiteRT, the new name of TensorFlow Lite, made for running small models on modest hardware. LLMs are where memory starts to matter.
 
 ## With 16 GB, a 13B model fits
 
@@ -118,7 +125,7 @@ And run the test:
 ./build/bin/llama-cli -m ~/models/llama2-7b-chat.Q4_K_S.gguf -p "Hello, can you introduce yourself?" -n 50 --single-turn
 ```
 
-You'll see the model load, its reply (cut at 50 tokens by `-n 50`), and, at the end, two speeds in tokens per second: one for reading the prompt and one for writing the reply. The second tells you whether the model is usable on your Pi. There's no saved output to show you here, so this post doesn't give a figure.
+You'll see the model load, its reply (cut at 50 tokens by `-n 50`), and, at the end, two speeds in tokens per second (a token is a piece of text, often shorter than a word): one for reading the prompt and one for writing the reply. The second tells you whether the model is usable on your Pi. There's no saved output to show you here, so this post doesn't give a figure.
 
 Fifty tokens isn't many. If you're going to handle one request after another, raise that number and see whether the speed holds once the board heats up.
 

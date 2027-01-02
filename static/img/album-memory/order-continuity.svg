@@ -1,259 +1,44 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="690.335pt" height="326.132926pt" viewBox="0 0 690.335 326.132926" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-09-11T07:28:30.972391</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 326.132926 
-L 690.335 326.132926 
-L 690.335 0 
-L 0 0 
-z
-" style="fill: #faf9f6"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 116.388281 238.109937 
-L 674.388281 238.109937 
-L 674.388281 37.229937 
-L 116.388281 37.229937 
-z
-" style="fill: #faf9f6"/>
-   </g>
-   <g id="PathCollection_1">
-    <defs>
-     <path id="m45139a5b06" d="M 0 6.123724 
-L 0 -6.123724 
-" style="stroke: #68736b; stroke-width: 1.5"/>
-    </defs>
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m45139a5b06" x="559.774969" y="46.360847" style="fill: #68736b; stroke: #68736b; stroke-width: 1.5"/>
-    </g>
-   </g>
-   <g id="PathCollection_2">
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m45139a5b06" x="580.371826" y="107.233574" style="fill: #68736b; stroke: #68736b; stroke-width: 1.5"/>
-    </g>
-   </g>
-   <g id="PathCollection_3">
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m45139a5b06" x="469.786221" y="168.106301" style="fill: #68736b; stroke: #68736b; stroke-width: 1.5"/>
-    </g>
-   </g>
-   <g id="PathCollection_4">
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m45139a5b06" x="538.123883" y="228.979028" style="fill: #68736b; stroke: #68736b; stroke-width: 1.5"/>
-    </g>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="m7c45cde6cf" d="M 0 0 
-L 0 3.5 
-" style="stroke: #000000; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#m7c45cde6cf" x="116.388281" y="238.109937" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="116.388281" y="253.467359" transform="rotate(-0 116.388281 253.467359)">0.0</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#m7c45cde6cf" x="227.988281" y="238.109937" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="227.988281" y="253.467359" transform="rotate(-0 227.988281 253.467359)">0.2</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#m7c45cde6cf" x="339.588281" y="238.109937" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="339.588281" y="253.467359" transform="rotate(-0 339.588281 253.467359)">0.4</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#m7c45cde6cf" x="451.188281" y="238.109937" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="451.188281" y="253.467359" transform="rotate(-0 451.188281 253.467359)">0.6</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_5">
-      <g>
-       <use xlink:href="#m7c45cde6cf" x="562.788281" y="238.109937" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="562.788281" y="253.467359" transform="rotate(-0 562.788281 253.467359)">0.8</text>
-     </g>
-    </g>
-    <g id="xtick_6">
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#m7c45cde6cf" x="674.388281" y="238.109937" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="674.388281" y="253.467359" transform="rotate(-0 674.388281 253.467359)">1.0</text>
-     </g>
-    </g>
-    <g id="text_7">
-     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="395.388281" y="268.468219" transform="rotate(-0 395.388281 268.468219)">Mean cosine similarity between adjacent theme profiles</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_7">
-      <defs>
-       <path id="mdf5f3a7eb6" d="M 0 0 
-L -3.5 0 
-" style="stroke: #000000; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#mdf5f3a7eb6" x="116.388281" y="46.360847" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="109.388281" y="50.539987" transform="rotate(-0 109.388281 50.539987)">Californication</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_8">
-      <g>
-       <use xlink:href="#mdf5f3a7eb6" x="116.388281" y="107.233574" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_9">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="109.388281" y="111.412714" transform="rotate(-0 109.388281 111.412714)">Infest</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_9">
-      <g>
-       <use xlink:href="#mdf5f3a7eb6" x="116.388281" y="168.106301" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_10">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="109.388281" y="172.285442" transform="rotate(-0 109.388281 172.285442)">Abbey Road</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_10">
-      <g>
-       <use xlink:href="#mdf5f3a7eb6" x="116.388281" y="228.979028" style="stroke: #000000; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_11">
-      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="109.388281" y="233.158169" transform="rotate(-0 109.388281 233.158169)">De todas las flores</text>
-     </g>
-    </g>
-   </g>
-   <g id="line2d_11">
-    <path d="M 537.999473 46.360847 
-L 582.206226 46.360847 
-" clip-path="url(#pe7da82d35b)" style="fill: none; stroke: #b9beb9; stroke-width: 9; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_12">
-    <path d="M 560.061104 107.233574 
-L 601.85943 107.233574 
-" clip-path="url(#pe7da82d35b)" style="fill: none; stroke: #b9beb9; stroke-width: 9; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_13">
-    <path d="M 428.936713 168.106301 
-L 512.414492 168.106301 
-" clip-path="url(#pe7da82d35b)" style="fill: none; stroke: #b9beb9; stroke-width: 9; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_14">
-    <path d="M 507.385564 228.979028 
-L 570.909404 228.979028 
-" clip-path="url(#pe7da82d35b)" style="fill: none; stroke: #b9beb9; stroke-width: 9; stroke-linecap: round"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 116.388281 238.109937 
-L 116.388281 37.229937 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 116.388281 238.109937 
-L 674.388281 238.109937 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="PathCollection_5">
-    <defs>
-     <path id="m8cea5d3fcb" d="M 0 4.609772 
-C 1.222526 4.609772 2.395145 4.124058 3.259601 3.259601 
-C 4.124058 2.395145 4.609772 1.222526 4.609772 0 
-C 4.609772 -1.222526 4.124058 -2.395145 3.259601 -3.259601 
-C 2.395145 -4.124058 1.222526 -4.609772 0 -4.609772 
-C -1.222526 -4.609772 -2.395145 -4.124058 -3.259601 -3.259601 
-C -4.124058 -2.395145 -4.609772 -1.222526 -4.609772 0 
-C -4.609772 1.222526 -4.124058 2.395145 -3.259601 3.259601 
-C -2.395145 4.124058 -1.222526 4.609772 0 4.609772 
-z
-" style="stroke: #293c50"/>
-    </defs>
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m8cea5d3fcb" x="579.38118" y="46.360847" style="fill: #293c50; stroke: #293c50"/>
-    </g>
-   </g>
-   <g id="PathCollection_6">
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m8cea5d3fcb" x="591.028742" y="107.233574" style="fill: #293c50; stroke: #293c50"/>
-    </g>
-   </g>
-   <g id="PathCollection_7">
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m8cea5d3fcb" x="463.95962" y="168.106301" style="fill: #293c50; stroke: #293c50"/>
-    </g>
-   </g>
-   <g id="PathCollection_8">
-    <g clip-path="url(#pe7da82d35b)">
-     <use xlink:href="#m8cea5d3fcb" x="552.290012" y="228.979028" style="fill: #293c50; stroke: #293c50"/>
-    </g>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 13.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="116.388281" y="17.229937" transform="rotate(-0 116.388281 17.229937)">Does the published order show thematic continuity?</text>
-   </g>
-  </g>
-  <g id="text_13">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(112.788281 305.067477)">Dark dots: album order. Gray ranges: central 95% of 10,000 random orders.</text>
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(112.788281 315.869937)">Exploratory diagnostic of model annotations; not proof of a narrative or compositional intent.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="pe7da82d35b">
-   <rect x="116.388281" y="37.229937" width="558" height="200.88"/>
-  </clipPath>
- </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 352" role="img" lang="en" aria-labelledby="title description">
+<title id="title">The real order can’t be told from shuffled ones</title>
+<desc id="description">Mean similarity between neighboring songs, from eight theme ratings a model gave. It describes those ratings, not anyone’s intent.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="352" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">The real order can’t be told from shuffled ones</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Mean similarity between neighboring songs, from eight theme ratings a model gave. It describes those ratings, not anyone’s intent.</text>
+<rect x="30.0" y="85.5" width="12.0" height="12.0" fill="#008f83"/>
+<text x="48.0" y="96.0" font-size="12.5" fill="#24343a">Album order</text>
+<rect x="139.6" y="85.5" width="12.0" height="12.0" fill="#cfd8d5"/>
+<text x="157.6" y="96.0" font-size="12.5" fill="#24343a">Central 95% of 10,000 shuffles; the tick is their mean</text>
+<line x1="230.0" y1="121.5" x2="230.0" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="230.0" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0.5</text>
+<line x1="427.5" y1="121.5" x2="427.5" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="427.5" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0.6</text>
+<line x1="625.0" y1="121.5" x2="625.0" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="625.0" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0.7</text>
+<line x1="822.5" y1="121.5" x2="822.5" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="822.5" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0.8</text>
+<line x1="1020.0" y1="121.5" x2="1020.0" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="1020.0" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0.9</text>
+<text x="30.0" y="151.5" font-size="14" fill="#24343a" font-weight="700">Californication</text>
+<line x1="734.8" y1="146.5" x2="891.2" y2="146.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="811.8" y1="139.5" x2="811.8" y2="153.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="881.2" cy="146.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="881.2" y="134.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0.830</text>
+<text x="30.0" y="201.5" font-size="14" fill="#24343a" font-weight="700">Infest</text>
+<line x1="812.8" y1="196.5" x2="960.8" y2="196.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="884.7" y1="189.5" x2="884.7" y2="203.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="922.5" cy="196.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="922.5" y="184.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0.851</text>
+<text x="30.0" y="251.5" font-size="14" fill="#24343a" font-weight="700">Abbey Road</text>
+<line x1="348.7" y1="246.5" x2="644.2" y2="246.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="493.3" y1="239.5" x2="493.3" y2="253.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="472.7" cy="246.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="472.7" y="234.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0.623</text>
+<text x="30.0" y="301.5" font-size="14" fill="#24343a" font-weight="700">De todas las flores</text>
+<line x1="626.4" y1="296.5" x2="851.2" y2="296.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="735.2" y1="289.5" x2="735.2" y2="303.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="785.3" cy="296.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="785.3" y="284.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0.781</text>
+</g>
 </svg>

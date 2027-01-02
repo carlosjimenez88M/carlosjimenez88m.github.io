@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 539" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Scrooge's final climb disappears once the edge is corrected</title>
+<desc id="d">A Christmas Carol swings between −0.28 and −0.14 and ends near −0.27. The original chart ended at −0.16 because of the zero-padding.</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="380" height="539" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">Scrooge's final climb</text>
+<text x="16.0" y="56.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">disappears once the edge is</text>
+<text x="16.0" y="80.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">corrected</text>
+<text x="16.0" y="104.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">First principal component along each book, smoothed</text>
+<text x="16.0" y="123.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">five fragments at a time. It doesn't measure</text>
+<text x="16.0" y="142.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">emotion.</text>
+<line x1="16.0" y1="169.0" x2="44.0" y2="169.0" stroke="#C2402F" stroke-width="3.5" />
+<text x="52.0" y="173.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">A Christmas Carol</text>
+<line x1="16.0" y1="190.0" x2="44.0" y2="190.0" stroke="#2C7096" stroke-width="3.5" />
+<text x="52.0" y="194.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Mr. Blake's Walking-Stick</text>
+<line x1="16.0" y1="211.0" x2="44.0" y2="211.0" stroke="#5f5a52" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="52.0" y="215.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">as drawn in 2026, with zeros at the edges</text>
+<line x1="50.0" y1="257.7" x2="366.0" y2="257.7" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="262.2" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.10</text>
+<line x1="50.0" y1="314.5" x2="366.0" y2="314.5" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="319.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.15</text>
+<line x1="50.0" y1="371.4" x2="366.0" y2="371.4" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="375.9" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.20</text>
+<line x1="50.0" y1="428.2" x2="366.0" y2="428.2" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="432.7" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.25</text>
+<line x1="50.0" y1="485.0" x2="366.0" y2="485.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="489.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.30</text>
+<polyline points="50.0,338.1 56.0,388.9 61.9,447.2" fill="none" stroke="#C2402F" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="354.1,461.0 360.0,398.6 366.0,328.0" fill="none" stroke="#C2402F" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="50.0,467.4 56.0,450.1 61.9,447.2 67.9,427.2 73.8,413.8 79.8,403.0 85.8,408.4 91.7,405.1 97.7,414.7 103.7,436.2 109.6,442.3 115.6,451.3 121.5,460.3 127.5,457.3 133.5,440.9 139.4,435.2 145.4,423.1 151.4,359.1 157.3,361.6 163.3,312.6 169.2,301.8 175.2,304.1 181.2,351.5 187.1,361.0 193.1,394.9 199.1,401.7 205.0,422.0 211.0,431.5 216.9,413.4 222.9,449.7 228.9,464.0 234.8,462.9 240.8,464.9 246.8,463.6 252.7,431.2 258.7,396.4 264.6,385.0 270.6,379.6 276.6,392.6 282.5,400.8 288.5,411.2 294.5,357.1 300.4,347.8 306.4,334.6 312.3,339.6 318.3,354.9 324.3,413.8 330.2,430.1 336.2,454.1 342.2,462.3 348.1,457.1 354.1,461.0 360.0,462.3 366.0,450.5" fill="none" stroke="#C2402F" stroke-width="3.5" stroke-linejoin="round" />
+<polyline points="50.0,270.2 56.0,297.2 61.9,306.3" fill="none" stroke="#2C7096" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="133.5,310.6 139.4,280.8 145.4,261.1" fill="none" stroke="#2C7096" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="50.0,354.3 56.0,335.4 61.9,306.3 67.9,271.6 73.8,255.5 79.8,247.7 85.8,263.8 91.7,275.2 97.7,303.5 103.7,294.1 109.6,294.8 115.6,271.8 121.5,282.1 127.5,278.6 133.5,310.6 139.4,314.9 145.4,339.1" fill="none" stroke="#2C7096" stroke-width="3.5" stroke-linejoin="round" />
+<text x="50.0" y="505.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">0</text>
+<text x="109.6" y="505.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">10</text>
+<text x="169.2" y="505.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">20</text>
+<text x="228.9" y="505.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">30</text>
+<text x="288.5" y="505.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">40</text>
+<text x="348.1" y="505.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">50</text>
+<text x="208.0" y="525.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">Fragment of the book</text>
+</g></svg>

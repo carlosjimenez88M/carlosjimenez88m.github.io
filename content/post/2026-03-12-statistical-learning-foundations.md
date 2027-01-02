@@ -2,6 +2,7 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
+lastmod: 2027-01-01
 title: "Before You Ask for More Data, Find Out Which Error You Have"
 draft: false
 description: "Predicting diabetes progression from BMI with a straight line, only 0.6% of the test error was the part that more data can shrink."
@@ -56,7 +57,7 @@ As long as the model stays the same, what more data mostly buys you is lower var
 
 ## With BMI alone, the straight line wins
 
-The first experiment uses scikit-learn's diabetes dataset with a single variable, BMI. It sets aside 30% of the data for testing and trains each polynomial 100 times, each time on a different bootstrap resample of the rest. That shows how much the predictions change when the data do:
+The first experiment uses scikit-learn's diabetes dataset with a single variable, BMI. It sets aside 30% of the data for testing and trains each polynomial 100 times, each time on a different bootstrap resample of the rest: a sample of the same size drawn with replacement, so some patients repeat and others are left out. That shows how much the predictions change when the data do. (The code also adds a tiny penalty on large coefficients, only so that the high degrees can be computed.)
 
 ```python
 import numpy as np
@@ -139,9 +140,9 @@ Min test MSE: 3904.16
 At degree 1: Bias²=3881.74, Var=22.42
 ```
 
-![Test error by polynomial degree on the diabetes dataset, on a log scale: the minimum is at degree 1, and from degree 7 on, variance outweighs the Bias² term](/tidytuesday/2026-03-12-statistical-learning/bias_variance_tradeoff.png)
+{{< figure src="/img/statistical-learning/error-by-degree-en.png" class="wide" alt="Test error by polynomial degree on the diabetes dataset, on a log scale: the minimum is at degree 1, and from degree 7 on, variance outweighs the Bias² term." caption="Test error by polynomial degree. This figure and the ones that follow redraw the results of the code with larger text." >}}
 
-The lowest test MSE, 3,904.16, belongs to the straight line. Only 22.42 of that is variance: a straight line only has two numbers to learn and comes out almost the same on any resample, so training it on more data would barely improve the result.
+The lowest mean squared error (MSE) on the test data, 3,904.16, belongs to the straight line. Only 22.42 of that is variance: a straight line only has two numbers to learn and comes out almost the same on any resample, so training it on more data would barely improve the result.
 
 And the other 3,881.74? The code calls it Bias², but look at what it compares: the mean prediction against `y_test`, which contains noise. With real data we never observe $f(x_0)$, so that number holds squared bias and irreducible error together, and this experiment can't pull them apart.
 
@@ -249,15 +250,15 @@ Degree  5: center=25.1, -2σ=204.7, +2σ=91.3, max=1.01e+04
 Degree 12: center=39.5, -2σ=178.0, +2σ=144.8, max=1.46e+09
 ```
 
-![Curves from 30 bootstrap resamples at degrees 1, 5, and 12: the straight lines nearly coincide, and the degree-12 curves scatter at the right edge](/tidytuesday/2026-03-12-statistical-learning/spaghetti_variance.png)
+{{< figure src="/img/statistical-learning/resampled-curves-en.png" class="wide" alt="Curves from 30 bootstrap resamples at degrees 1, 5, and 12: the straight lines nearly coincide, and the degree-12 curves scatter at the right edge." caption="Each blue curve comes from a different resample of the patients; the orange one is their mean." >}}
 
-![Variance of the prediction at each value of BMI, on a log scale, over a histogram of the data: all three curves rise toward the edges, and the degree-12 one shoots up on the right, where few patients remain](/tidytuesday/2026-03-12-statistical-learning/pointwise_variance.png)
+{{< figure src="/img/statistical-learning/variance-by-bmi-en.png" class="wide" alt="Variance of the prediction at each value of BMI, on a log scale, above a histogram of the patients: all three curves rise toward the edges, and the degree-12 one shoots up on the right, where few patients remain." caption="How much the prediction moves at each BMI, over 100 resamples. Below, how many patients there are at each value." >}}
 
 At degree 1 the lines nearly cover one another. At degree 12 the curves run together through the middle and fly apart at the right edge. At ±2σ from the mean, that polynomial's variance is about 4 times what it is at the center. At the highest BMI it's millions of times larger, because there the curve is hanging from a handful of points. Even the straight line, the stable one, goes from 7.9 at the center to 108 at that edge.
 
 The average MSE gives no warning of any of this. If the model is going to be used on people at the edge of the training data, that's where you have to look at the error.
 
-## In Advertising, most of the floor was bias
+## <span id="in-advertising-most-of-the-floor-was-bias"></span>In Advertising, most of the remaining error was bias
 
 The second dataset, Advertising, has 200 markets with their TV, radio, and newspaper advertising budgets, in thousands of dollars, and their sales, in thousands of units. A linear model commits to a shape before it sees the data:
 
@@ -265,7 +266,7 @@ $$f(X) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_p X_p$$
 
 That commitment has a huge advantage, because instead of a whole function you only have to estimate a few numbers, the parameters. The risk is that the true $f$ doesn't have that shape. Non-parametric models avoid that risk and take on another: since they assume less, they need more data, and they more easily end up learning the noise in the sample, which is **overfitting**.
 
-Training error won't reveal it. In a least squares regression it never goes up when you add terms, and a degree-200 polynomial can pass exactly through 200 points and be catastrophically wrong about the next one. You have to set it beside the test error and watch what both do as the sample grows:
+Training error won't reveal it. In a least squares regression it never goes up when you add terms, and a degree-200 polynomial can pass exactly through 200 points and be catastrophically wrong about the next one. You have to set it beside the test error and watch what both do as the sample grows. The code measures it with cross-validation: it splits the markets into five parts, called folds, and each one takes a turn as the test data.
 
 ```python
 import pandas as pd
@@ -324,11 +325,11 @@ plt.savefig('learning_curves.png', dpi=150, bbox_inches='tight')
 plt.show()
 ```
 
-![Learning curves on Advertising: the linear model levels off near an MSE of 3, and the degree-3 polynomial starts above 200 and drops below 1](/tidytuesday/2026-03-12-statistical-learning/learning_curves.png)
+{{< figure src="/img/statistical-learning/learning-curves-en.png" class="wide" alt="Learning curves on Advertising, on a log scale: the linear model levels off near an MSE of 3, and the degree-3 polynomial starts above 200 and drops below 1." caption="Mean error over the five folds. Both panels use the same scale, and each step up the axis multiplies the error by ten." >}}
 
 With 160 markets, the linear model has an MSE of 2.75 in training and 3.07 in testing, and test MSE has barely moved since 36. Paying for more data would be a poor investment. The degree-3 polynomial takes another path: with 16 markets its test MSE is 208, and with 160 it's down to 0.74, against 0.58 in training. The distance between the two curves comes mostly from variance, which is why more data closes it. The height at which they flatten out is bias plus noise.
 
-On the same folds, test error falls from 3.07 to 0.74. The noise is the same for both models, and a cubic varies more from sample to sample than a linear model, not less, so the improvement has to come from less bias. With only a few markets the polynomial needed data, while no number of markets was going to give the linear model the shape it lacked.
+On the same folds, test error falls from 3.07 to 0.74. The noise is the same for both models, and a cubic varies more from sample to sample than a linear model, not less, so the improvement has to come from less bias. By this estimate, that bias was at least 2.33 of the 3.07, about three quarters of what the linear model got wrong. With only a few markets the polynomial needed data, while no number of markets was going to give the linear model the shape it lacked.
 
 ## In Iris, the petals were missing
 
@@ -340,7 +341,7 @@ That's the **Bayes classifier**, and on average nothing makes fewer mistakes. It
 
 $$\text{Bayes error rate} = 1 - E_{X}\left[\max_j Pr(Y = j \mid X)\right]$$
 
-That's what remains when the classes overlap in the variables we measured. With real data you can't compute it, because you'd have to know those probabilities, so every classifier approaches it in its own way. Logistic regression assumes the log-odds are linear in the predictors, and that makes its boundary linear; QDA assumes a quadratic one.
+That's what remains when the classes overlap in the variables we measured. With real data you can't compute it, because you'd have to know those probabilities, so every classifier approaches it in its own way. Logistic regression assumes the log-odds are linear in the predictors, and that makes its boundary linear; quadratic discriminant analysis (QDA) assumes a quadratic one.
 
 **K-nearest neighbors** (KNN) doesn't even fit parameters. It finds the $K$ training points closest to $x_0$, the neighborhood $\mathcal{N}_0$. To predict a number it averages their responses, and to predict a class it lets them vote:
 
@@ -438,7 +439,7 @@ K=1 training error: 0.0800
 K=50 training error: 0.2067
 ```
 
-![Left, KNN error on Iris by K: cross-validation error falls unevenly until K=29. Right, the decision boundary at K=10: one species stands apart and the other two are mixed together](/tidytuesday/2026-03-12-statistical-learning/knn_iris.png)
+{{< figure src="/img/statistical-learning/knn-sepals-en.png" class="wide" alt="Left, KNN error on Iris by K: cross-validation error falls unevenly until K=29. Right, the regions at K=10: one species stands apart and the other two are mixed together." caption="In the colored panel, each color is the species KNN would predict at that point. The points are the 150 flowers, and some cover others." >}}
 
 The best $K$ was 29. Each fold trains on 120 flowers, so the classifier consults about a quarter of them for every prediction. Cross-validation error goes from 28% at $K=1$ to 18.7%. (Don't take the 29 literally: the curve is noisy, and several nearby values are practically tied.)
 
@@ -474,7 +475,7 @@ print(f"Accuracy gain from adding petal features: {min(cv_errors) - min(cv_error
 Accuracy gain from adding petal features: 0.1600
 ```
 
-Error drops from 18.7% to 2.7%. The algorithm is the same and so are the flowers; almost all of the difference is information that had been left out. (Both experiments use stratified folds, because with a classifier `cv=5` already does that. What the explicit `StratifiedKFold` adds is shuffling with a fixed seed. And both errors are slightly optimistic, because $K$ was chosen on the same folds where its error is reported.)
+Error drops from 18.7% to 2.7%. The algorithm is the same and so are the flowers; almost all of the difference is information that had been left out. (Both experiments use stratified folds, because with a classifier `cv=5` already does that. What the explicit `StratifiedKFold` adds is shuffling with a fixed seed. On identical folds, the gap is 15.3 points without shuffling and 18 with it. And both errors are slightly optimistic, because $K$ was chosen on the same folds where its error is reported.)
 
 That's no reason to add just any variable. Suppose the data are spread out uniformly over a cube with sides of length 1, in $p$ dimensions. For a smaller cube around $x_0$ to capture a fraction $q$ of them, its side $r$ has to be about
 
@@ -568,7 +569,7 @@ With seed 0, the standard deviation of the MSE goes from 1.065 down to 0.940. Wi
 | 3 | 0.957 | 0.832 | −13.1% |
 | 4 | 0.875 | 1.024 | +17.0% |
 
-![Histogram of test MSE over 200 splits of Advertising: the random and the stratified ones overlap almost completely](/tidytuesday/2026-03-12-statistical-learning/stratified_split_mse.png)
+{{< figure src="/img/statistical-learning/split-mse-en.png" class="wide" alt="Histogram of test MSE over 200 splits of Advertising: the random and the stratified ones overlap almost completely." caption="Test error of the same linear model on 200 random and 200 stratified splits, with seed 0." >}}
 
 Stratifying reduced σ with four of the five seeds and increased it with the other. The strata were built from sales, but the MSE averages squared errors, and knowing which sales quartile a market is in says only a little about how far off the model is there. Proportional stratification introduces practically no bias, so there's little to lose, even when there's little to gain.
 
@@ -576,13 +577,13 @@ What matters is that σ is around 1 either way. If model A scores 2.10 and model
 
 ## Every model is a bet the data won't make for you
 
-Linear regression bets on a shape. KNN bets on the neighbors, ridge on small coefficients, and LASSO on many of them being zero. In every case you're saying in advance what you think $f$ looks like; Bayesian statistics writes that down as a prior, and frequentist methods leave it implicit.
+Linear regression bets on a shape. KNN bets on the neighbors. Ridge and LASSO, two linear regressions that penalize large coefficients, bet on those coefficients being small or on many of them being zero. In every case you're saying in advance what you think $f$ looks like; Bayesian statistics writes that down as a prior, and frequentist methods leave it implicit.
 
-In ridge, which minimizes $\|Y - X\beta\|^2 + \lambda\|\beta\|^2$, the bet comes with a dial: at $\lambda = 0$ you're back to OLS, and as $\lambda \to \infty$ the coefficients shrink to zero, almost all the variance goes away, and what's left is bias and noise. To pick $\lambda$ you use cross-validation: you try several values and keep the one with the lowest error on data left out of the fit. In a neural network, training time works as another dial. Training error usually keeps falling, so you watch the error on a validation set and stop when it no longer improves, which accepts a little more bias in exchange for less variance. Validation helps you choose, but only among the bets you brought to the table.
+In ridge, which minimizes $\|Y - X\beta\|^2 + \lambda\|\beta\|^2$, the bet comes with a dial: at $\lambda = 0$ you're back to ordinary least squares, and as $\lambda \to \infty$ the coefficients shrink to zero, almost all the variance goes away, and what's left is bias and noise. To pick $\lambda$ you use cross-validation: you try several values and keep the one with the lowest error on data left out of the fit. In a neural network, training time works as another dial. Training error usually keeps falling, so you watch the error on a validation set and stop when it no longer improves, which accepts a little more bias in exchange for less variance. Validation helps you choose, but only among the bets you brought to the table.
 
-This is Hume's problem of induction. No finite set of black ravens lets you deduce that all ravens are black; you have to assume the world is regular, and the ravens don't supply that assumption. It's a *necessary prejudice*, because without one there's no learning from finite data. What the decomposition adds is the consequences: if the assumption is wrong you get bias, and if you refuse to make one you get variance. The *no free lunch* theorem says it about algorithms: averaged over all possible worlds, no algorithm outperforms any other. When one of them wins, it's because its bet suited the problem it was given.
+This is Hume's problem of induction. No finite set of black ravens lets you deduce that all ravens are black; you have to assume the world is regular, and the ravens don't supply that assumption. It's a *necessary prejudice*, because without one there's no learning from finite data. What the decomposition adds is the consequences: if the assumption is wrong you get bias, and if you refuse to make one you get variance. The *no free lunch* theorem says it about algorithms: averaged over all possible worlds, no algorithm outperforms any other. When one of them wins, its bet suited the problem it was given.
 
-The same thing happens outside regression. The [post on Beatles and Floyd lyrics](/post/2026-02-10-attention-windows-beatles-floyd/) runs into something similar: how much similarity there is between lines depends on the embedding model and on the threshold you choose before looking.
+The same thing happens outside regression. In [the essay on a Beatles album and a Pink Floyd album](/post/2026-02-10-attention-windows-beatles-floyd/), the one with the longer runs of similar lines changes when repeated lines are counted only once. The lyrics don't say whether a refrain should count; I had to.
 
 And what does it cost to bet on something more flexible? PAC theory (Valiant, 1984) puts the price in data. The flexibility of a hypothesis class $\mathcal{H}$ is measured by its **VC dimension**, which sums up its capacity to fit arbitrary labels. If some hypothesis in the class makes no errors, and you keep one that gets every training example right, then for that one to be off by at most $\varepsilon$ with probability at least $1 - \delta$, a sample of this order is enough (here $\varepsilon$ is the error you'll tolerate, not the noise from before):
 
@@ -598,7 +599,7 @@ Ask for the learning curves first. If test error is well above training error an
 
 While you're at it, ask for the error on the patients at the edges. And if what you want to know is what would happen if you changed a treatment, none of these tests will do: [you need an experiment, or assumptions](/post/2026-12-29-what-happens-if-you-intervene/) that someone at the hospital is willing to defend.
 
-All of this has a cost. You have to train the same thing many times, fit a model you may throw away, and sometimes go out and measure something nobody had measured, which can be more expensive than collecting more rows of the same.
+You have to train the same thing many times, fit a model you may throw away, and sometimes go out and measure something nobody had measured, which can be more expensive than collecting more rows of the same.
 
 If you want to continue from here, ISLP itself is the natural path: linear regression in depth (Chapter 3), classification (Chapter 4), resampling (Chapter 5), and regularization (Chapter 6). The question is the same in all of them: what are you assuming, and what does the error look like when the assumption is wrong?
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 287" role="img" lang="en" aria-labelledby="title description">
+<title id="title">The average gains two points and eight cases get worse</title>
+<desc id="description">A made-up example: 100 cases, the same for both versions. From 80 right to 82.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="287" fill="#fbfaf6"/>
+<text x="16.0" y="32.7" font-size="17" fill="#24343a" font-weight="700">The average gains two points and</text>
+<text x="16.0" y="53.5" font-size="17" fill="#24343a" font-weight="700">eight cases get worse</text>
+<text x="16.0" y="73.0" font-size="11.5" fill="#52666e">A made-up example: 100 cases, the same for both</text>
+<text x="16.0" y="88.5" font-size="11.5" fill="#52666e">versions. From 80 right to 82.</text>
+<text x="16.0" y="113.5" font-size="11.5" fill="#24343a">Right in both</text>
+<rect x="16.0" y="119.5" width="298.0" height="20.0" fill="#8a979b"/>
+<text x="322.0" y="134.5" font-size="12.5" fill="#24343a" font-weight="700">72</text>
+<text x="16.0" y="157.5" font-size="11.5" fill="#24343a">Fixed by the candidate</text>
+<rect x="16.0" y="163.5" width="41.4" height="20.0" fill="#008f83"/>
+<text x="65.4" y="178.5" font-size="12.5" fill="#24343a" font-weight="700">10</text>
+<text x="16.0" y="201.5" font-size="11.5" fill="#24343a">Broken by the candidate</text>
+<rect x="16.0" y="207.5" width="33.1" height="20.0" fill="#c25e22"/>
+<text x="57.1" y="222.5" font-size="12.5" fill="#24343a" font-weight="700">8</text>
+<text x="16.0" y="245.5" font-size="11.5" fill="#24343a">Wrong in both</text>
+<rect x="16.0" y="251.5" width="41.4" height="20.0" fill="#c9d2cf"/>
+<text x="65.4" y="266.5" font-size="12.5" fill="#24343a" font-weight="700">10</text>
+</g>
+</svg>

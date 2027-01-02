@@ -24,7 +24,7 @@ home:
     - value: "100% → 51%"
       origin: "120 lyrics, in English and Spanish"
       text: "of the songs closest together on the map were in the same language. We were looking for where each song puts the threat, and the map was sorting by language. With language discounted, the figure fell to what chance would give, and the threat still didn't show until we asked about it."
-      link: "Ask before you trust the map"
+      link: "Ask the embedding before you trust the map"
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 of 70"
       origin: "70 pairs of sentences about what came first"

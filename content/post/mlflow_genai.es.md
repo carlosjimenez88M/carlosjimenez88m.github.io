@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2025-10-08
+lastmod: 2027-01-01
 title: MLflow para sistemas de IA generativa
 description: "Una visión general anterior de MLflow para aplicaciones con LLMs: tracing, evaluación y versionado, con fragmentos cortos de código."
 categories: ["LLMOps", "MLOps"]
@@ -10,19 +11,22 @@ series:
   - genai
 images: ["/img/social/mlflow-genai.png"]
 socialImageAlt: "MLflow para sistemas de IA generativa"
+readerGuide:
+  summary: "Una visión general de octubre de 2025. Todavía sirve para saber qué son el tracing, un juez y un modelo versionado en MLflow antes de pasar a un ejemplo completo."
+  scope: "Una visión general de octubre de 2025, con fragmentos cortos. El único resultado impreso es de MLflow 3.19.0, en diciembre de 2026, con un juez simulado. Aquí no se evalúa ninguna aplicación real."
 ---
 
-> **Actualización de septiembre de 2026:** conservo este artículo como una visión general anterior de las ideas, con fragmentos cortos de código. Para un ejemplo completo y el ciclo de vida de los prompts, lee [Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/).
+> Para un ejemplo completo, con un prompt que se versiona, se evalúa y se publica, lee [Nota perfecta y una de tres respuestas mal: cómo publicar prompts con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/).
 
-Una evaluación en MLflow dio 1,0 en corrección y 1,0 en relevancia, la nota perfecta. El juez era un simulador que responde «yes» a todo.
+Una evaluación en MLflow dio 1,0 en corrección y 1,0 en relevancia, la nota perfecta. El juez, el programa que califica las respuestas, era un simulador que dice «yes» a todo.
 
-Chip Huyen plantea en **Designing Machine Learning Systems (2022)** que el modelo es solo una parte de un sistema, y que ese sistema tiene que seguir aprendiendo cuando ya está en producción. Hoy importa todavía más, con los LLMs y, en menor medida, los modelos de visión y lenguaje ganando terreno en Data Science. Pero ¿cómo medimos ese aprendizaje? La perplejidad te dice qué tan bien predice texto un modelo, no si su respuesta le sirve a alguien. Y un 1,0 depende de quién lo haya puesto.
+Chip Huyen plantea en **Designing Machine Learning Systems (2022)** que el modelo es solo una parte de un sistema, y que ese sistema tiene que seguir aprendiendo cuando ya está en producción. Con los modelos de lenguaje (LLMs) eso trae una pregunta: ¿cómo medimos ese aprendizaje? La perplejidad te dice qué tan bien predice texto un modelo, no si su respuesta le sirve a alguien. Y un 1,0 depende de quién lo haya puesto.
 
 Un LLM también tiene que funcionar como parte de un sistema, y un sistema hay que poder depurarlo. Para eso sirve MLflow: registra lo que pasó en cada paso, evalúa las respuestas y guarda la versión que las produjo.
 
 ## Si una consulta dispara 15 operaciones, ¿cuál falló?
 
-Una sola consulta puede pasar por el LLM, la recuperación, el ranking y otra vez el LLM, y disparar 15 operaciones distintas. Cuando la respuesta sale mal, el texto final no dice en cuál se torció. El **tracing** captura cada paso en una estructura jerárquica, y a una aplicación con LangChain se le agrega con una línea:
+Una sola consulta puede pasar por el LLM, una búsqueda de documentos, un paso que ordena lo encontrado y otra vez el LLM, y disparar, por ejemplo, 15 operaciones distintas. Cuando la respuesta sale mal, el texto final no dice en cuál se torció. El **tracing** captura cada paso en una estructura jerárquica, y a una aplicación con LangChain se le agrega con una línea:
 
 ```python
 import mlflow
@@ -47,15 +51,15 @@ def my_retrieval_function(query):
     return [doc for doc in documents if query.lower() in doc.lower()]
 ```
 
-Ejecuta la aplicación y abre las trazas en la interfaz de MLflow. Ahí están los pasos en orden, con lo que recibió y devolvió cada uno y cuánto tardó. En las llamadas al LLM aparecen también los tokens, y con ellos el costo. Los cuellos de botella son lo primero que conviene buscar. Si usas una librería sin soporte, tendrás que instrumentar esa parte a mano.
+Ejecuta la aplicación y abre las trazas en la interfaz de MLflow. Ahí están los pasos en orden, con lo que recibió y devolvió cada uno y cuánto tardó. En las llamadas al LLM aparecen también los tokens, los trozos de texto por los que cobran los proveedores, y con ellos el costo. Los cuellos de botella son lo primero que conviene buscar. Si usas una librería sin soporte, tendrás que instrumentar esa parte a mano.
 
-Úsalo siempre. Agrega algo de overhead, pero poco, y el día que una respuesta salga mal podrás ver qué recibió el modelo.
+Yo lo dejaría siempre encendido. Agrega algo de carga, que aquí no medí, y el día que una respuesta salga mal podrás ver qué recibió el modelo.
 
 Con mucho volumen en producción quizá tengas que guardar solo una muestra de las trazas, y entonces hay que cuidar a quién representa. Si un tipo de consulta aparece más en la muestra que en el tráfico, sus fallos van a pesar de más en la tasa general. La posestratificación corrige esa mezcla: calculas la tasa de fallos de cada grupo y la ponderas por la parte del tráfico real que le toca. Lo que falte dentro de un grupo no lo arregla. Si de un tipo de consulta solo guardaste los errores, su tasa va a seguir mal.
 
 ## Sin un único «valor correcto», juzga otro modelo
 
-La pregunta «¿esta respuesta es útil?» no se contesta con accuracy. No hay un único valor correcto, recuérdalo siempre: la respuesta puede ser buena de muchas maneras. MLflow usa LLMs como evaluadores, y hay cuatro formas de decirles qué mirar, de la más simple a la más compleja:
+La pregunta «¿esta respuesta es útil?» no se contesta con accuracy. No hay un único valor correcto: la respuesta puede ser buena de más de una manera. MLflow usa LLMs como evaluadores, y hay cuatro formas de decirles qué mirar, de la más simple a la más compleja:
 
 1. **Scorers predefinidos**, métricas estándar ya configuradas:
 
@@ -156,9 +160,9 @@ A partir de ahí se puede automatizar. Con [los webhooks del model registry](htt
 
 He visto equipos construir sus propias soluciones ad hoc para estos problemas. Suelen terminar con scripts de logging que nadie más entiende, una evaluación manual que no escala y un versionado que consiste en «copiar la carpeta con un timestamp».
 
-Para salir de ahí no hace falta montarlo todo a la vez. Agrega el tracing a la aplicación que ya tienes y mira las trazas. Después configura una evaluación con los scorers predefinidos, y versiona el agente cuando funcione. Los jueces a medida vienen al final, conforme entiendas qué métricas importan de verdad en tu caso. Lo que vas a pagar son tokens, algo de overhead y el tiempo de alguien que lea respuestas para comprobar al juez.
+De ahí se puede salir paso a paso. Agrega el tracing a la aplicación que ya tienes y mira las trazas. Después configura una evaluación con los scorers predefinidos, y versiona el agente cuando funcione. Los jueces a medida vienen al final, cuando ya sepas qué quieres medir. Lo que vas a pagar son tokens, algo de carga y el tiempo de alguien que lea respuestas para comprobar al juez.
 
-MLflow no es perfecto, pero reúne en un mismo sitio las trazas, las evaluaciones y las versiones. Es mejor tener un sistema imperfecto que todos usan que diez sistemas perfectos que nadie comparte.
+A cambio, las trazas, las evaluaciones y las versiones quedan en un mismo sitio, y quien llegue nuevo al equipo puede consultarlas sin preguntar quién escribió el script.
 
 ## Recursos
 

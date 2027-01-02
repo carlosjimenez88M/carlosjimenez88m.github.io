@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 446" role="img" lang="en" aria-labelledby="title description">
+<title id="title">The MLflow server on Google Cloud</title>
+<desc id="description">Reference architecture; it wasn’t deployed. Model calls go direct.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="446" fill="#fbfaf6"/>
+<text x="16.0" y="32.7" font-size="17" fill="#24343a" font-weight="700">The MLflow server on Google Cloud</text>
+<text x="16.0" y="52.3" font-size="11.5" fill="#52666e">Reference architecture; it wasn’t deployed. Model calls</text>
+<text x="16.0" y="67.8" font-size="11.5" fill="#52666e">go direct.</text>
+<rect x="16.0" y="83.8" width="164.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="27.0" y="105.3" font-size="12.5" fill="#008f83" font-weight="700">Agent</text>
+<text x="27.0" y="124.5" font-size="11.0" fill="#24343a">Cloud Run, GKE, or a</text>
+<text x="27.0" y="138.8" font-size="11.0" fill="#24343a">managed runtime</text>
+<rect x="200.0" y="83.8" width="164.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="211.0" y="105.3" font-size="12.5" fill="#008f83" font-weight="700">CI and evaluation</text>
+<text x="211.0" y="124.5" font-size="11.0" fill="#24343a">Reviewed cases and</text>
+<text x="211.0" y="138.8" font-size="11.0" fill="#24343a">checks</text>
+<rect x="16.0" y="213.8" width="164.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="27.0" y="235.3" font-size="12.5" fill="#008f83" font-weight="700">Gemini</text>
+<text x="27.0" y="254.5" font-size="11.0" fill="#24343a">Generates the answers</text>
+<rect x="200.0" y="213.8" width="164.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="211.0" y="235.3" font-size="12.5" fill="#008f83" font-weight="700">MLflow server</text>
+<text x="211.0" y="254.5" font-size="11.0" fill="#24343a">Prompt registry,</text>
+<text x="211.0" y="268.8" font-size="11.0" fill="#24343a">evaluations, and traces</text>
+<rect x="16.0" y="343.8" width="164.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="27.0" y="365.3" font-size="12.5" fill="#008f83" font-weight="700">Cloud SQL</text>
+<text x="27.0" y="384.5" font-size="11.0" fill="#24343a">PostgreSQL: metadata</text>
+<rect x="200.0" y="343.8" width="164.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="211.0" y="365.3" font-size="12.5" fill="#008f83" font-weight="700">Cloud Storage</text>
+<text x="211.0" y="384.5" font-size="11.0" fill="#24343a">Private bucket:</text>
+<text x="211.0" y="398.8" font-size="11.0" fill="#24343a">artifacts and spans</text>
+<line x1="65.2" y1="168.8" x2="65.2" y2="211.8" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="59.2" y="194.8" font-size="10.5" fill="#52666e" text-anchor="end">inference</text>
+<line x1="155.4" y1="168.8" x2="232.8" y2="211.8" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="178.1" y="202.8" font-size="10.5" fill="#52666e" text-anchor="end">traces</text>
+<line x1="301.7" y1="168.8" x2="301.7" y2="211.8" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="307.7" y="194.8" font-size="10.5" fill="#52666e">results</text>
+<line x1="232.8" y1="298.8" x2="155.4" y2="341.8" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="301.7" y1="298.8" x2="301.7" y2="341.8" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+</g>
+</svg>

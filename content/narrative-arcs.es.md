@@ -20,4 +20,4 @@ Parto de una lectura, la mido y pruebo la medida con una copia, con el mismo tex
 
 Las canciones son el centro. La literatura empieza con un solo ensayo, sobre novelas navideñas, y después vendrán textos de historia.
 
-Si llegas por primera vez, empieza por [Beatles contra Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/): son cuatro minutos.
+Si llegas por primera vez, empieza por [Beatles contra Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/): son cinco minutos.

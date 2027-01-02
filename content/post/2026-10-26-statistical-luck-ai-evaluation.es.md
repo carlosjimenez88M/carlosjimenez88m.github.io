@@ -2,25 +2,26 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
+lastmod: 2027-01-01
 title: "480 respuestas, cuarenta usuarios: cómo distinguir una mejora real de una ejecución con suerte"
-description: "En una simulación, contar cada respuesta como independiente hace que un intervalo del 95 % acierte solo el 50 % de las veces. Promediar por usuario lo corrige."
+description: "En una simulación, contar cada respuesta como independiente hace que un intervalo del 95 % acierte solo el 50 % de las veces. Promediar por usuario lo corrige."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]
 series: ["Una explicación estadística de la suerte"]
 slug: statistical-luck-ai-evaluation
 draft: false
 math: true
-images: ["/img/luck/evaluation-units.png"]
+images: ["/img/luck/evaluation-units-es.png"]
 socialImageAlt: "Cuarenta promedios de usuarios independientes sustentan un intervalo más ancho que el que resulta de tratar por error 480 diferencias repetidas como independientes"
 readerGuide:
-  summary: "Una evaluación puede juntar 480 respuestas y saber solo lo que saben cuarenta usuarios. Este ensayo muestra en una simulación qué pasa cuando se cuentan mal, revisa otras maneras de confundir una ejecución afortunada con una mejora y termina en siete decisiones para escribir antes de ejecutar nada."
-  scope: "Una propuesta metodológica, no una métrica validada de la suerte. Las diferencias de puntuación son sintéticas y continuas, y no se ejecutó ningún benchmark con modelos alojados."
+  summary: "Una evaluación puede juntar 480 respuestas y saber solo lo que cuarenta usuarios pueden decirle. Este ensayo muestra en una simulación qué pasa cuando se cuentan mal, revisa otras maneras de confundir una ejecución afortunada con una mejora y termina en siete decisiones para escribir antes de ejecutar nada."
+  scope: "Una propuesta metodológica, no una métrica validada de la suerte. Las diferencias de puntuación son sintéticas y continuas, y no se ejecutó ningún benchmark con modelos alojados. El argumento lo revisaron agentes de IA, no otra persona."
   resources:
     - label: "Descargar el código, los resultados y las notas de investigación"
       url: "/examples/luck-study.zip"
 ---
 
-Un agente encuentra una respuesta con respaldo en su tercer intento. La traza se ve bien: el resultado es útil, la llamada a la herramienta funcionó y el juez aprueba. El equipo quiere saber qué fue lo que mejoró. Pudo ser la política de memoria, o que ahora el agente puede volver a intentar, o las condiciones en que le tocó correr esa vez.
+Un agente encuentra una respuesta con respaldo en su tercer intento. La traza, el registro de cada paso, se ve bien: el resultado es útil, la llamada a la herramienta funcionó y el juez aprueba. El equipo quiere saber qué fue lo que mejoró. Pudo ser la política de memoria, o que ahora el agente puede volver a intentar, o las condiciones en que le tocó correr esa vez.
 
 La pregunta se vuelve práctica el día que un despliegue depende de la respuesta. El presupuesto de reintentos lo decide el equipo, y la caída temporal de una herramienta se puede registrar y provocar en una prueba. Un juez permisivo, por su lado, puede hacer que una mala política parezca confiable. La palabra *suerte* ayuda solo si nos lleva a un experimento capaz de separar estas cosas.
 
@@ -30,7 +31,7 @@ Este ensayo intenta armar ese experimento. Del primero toma la referencia, la fr
 
 ## 480 respuestas, cuarenta usuarios
 
-Supón que comparamos dos políticas con una diferencia de puntuación continua y pareada. Hay $n=40$ usuarios muestreados de forma independiente, $k=3$ tareas por usuario y $r=4$ generaciones por tarea. Son 480 diferencias, $D_{itr}$, generadas así:
+Supón que comparamos dos políticas, dos maneras de configurar el agente, con una diferencia de puntuación continua y pareada. Hay $n=40$ usuarios muestreados de forma independiente, $k=3$ tareas por usuario y $r=4$ generaciones por tarea. Son 480 diferencias, $D_{itr}$, generadas así:
 
 $$D_{itr}=\Delta+U_i+V_{it}+E_{itr},$$
 
@@ -46,14 +47,14 @@ La fórmula ayuda a decidir en qué gastar. Pedir más generaciones encoge solo 
 
 En un panel fijo, con la semilla 20261005, la diferencia media observada es **0,03481**, y su intervalo se puede calcular de dos maneras. En la primera se promedian las doce diferencias de cada usuario y se construye un intervalo $t$ de Student con los cuarenta promedios; en este modelo gaussiano son independientes y tienen la misma distribución normal, así que el cálculo con $t_{39}$ está justificado. En la segunda se toman las 480 filas como si fueran independientes, con el error estándar ordinario y un multiplicador normal de 1,96.
 
-| Cálculo | Error estándar estimado | Intervalo del 95 % |
+| Cálculo | Error estándar estimado | Intervalo del 95 % |
 | --- | ---: | --- |
 | Cuarenta promedios de usuario independientes | 0,01302 | [0,00847; 0,06116] |
 | Suponer por error 480 diferencias independientes | 0,00439 | [0,02621; 0,04342] |
 
-{{< figure src="/img/luck/evaluation-units.svg" alt="El intervalo a nivel de usuario incluye la diferencia media sintética conocida, 0,02; el intervalo a nivel de fila, que supone independencia por error, la excluye." caption="Un panel sintético. La media estimada es la misma en los dos intervalos; la precisión que aparenta depende de qué observaciones se tomen como independientes." >}}
+{{< figure src="/img/luck/evaluation-units-es.svg" alt="El intervalo a nivel de usuario incluye la diferencia media sintética conocida, 0,02; el intervalo a nivel de fila, que supone independencia por error, la excluye." caption="Un panel sintético. La media estimada es la misma en los dos intervalos; la precisión que aparenta depende de qué observaciones se tomen como independientes." >}}
 
-Los dos intervalos rodean la misma media, pero el segundo es tan estrecho que deja fuera el efecto verdadero, 0,02. Lo que falla es el supuesto de independencia; entre el multiplicador $t$ y el normal hay poca diferencia. Y no fue mala suerte de ese panel. En 4.000 paneles nuevos, los intervalos por usuario contuvieron la media verdadera el **94,65 %** de las veces, muy cerca de lo que promete su etiqueta, y los ingenuos, el **50,28 %**. (Los errores estándar de Monte Carlo son de unos 0,36 y 0,79 puntos porcentuales. Son frecuencias de esta simulación, no estimaciones de cobertura para un producto real.)
+Los dos intervalos rodean la misma media, pero el segundo es tan estrecho que deja fuera el efecto verdadero, 0,02. Lo que falla es el supuesto de independencia; entre el multiplicador $t$ y el normal hay poca diferencia. Y no fue mala suerte de ese panel. En 4.000 paneles nuevos, los intervalos por usuario contuvieron la media verdadera el **94,65 %** de las veces, muy cerca de lo que promete su etiqueta, y los ingenuos, el **50,28 %**. (Los errores estándar de Monte Carlo son de unos 0,36 y 0,79 puntos porcentuales. Son frecuencias de esta simulación, no estimaciones de cobertura para un producto real.)
 
 Corregir la dependencia no siempre cambia la conclusión. En este panel los dos intervalos están por encima de cero, así que la dirección es la misma, y lo que cambia es cuánta precisión creemos tener. Si hubiéramos declarado que solo una ganancia de 0,025 justifica el despliegue, el límite inferior ingenuo la superaría y el otro no. (Ese umbral es un ejemplo de regla de decisión; no sale de los datos.)
 
@@ -71,7 +72,7 @@ Tienta un atajo, que es poner `c/n` en la fórmula conocida de los ensayos indep
 
 $$\widetilde{\mathrm{pass@}k}=1-(1-c/n)^k.$$
 
-La diferencia es pequeña y no es inocente. Con un presupuesto de tres intentos, `k = 3`, y diez candidatos de los que pasan dos, el estimador por subconjuntos da **0,5333** y el atajo, **0,4880**. Para grupos nuevos con una probabilidad real de 0,20 por intento, sus valores esperados son 0,4880 y **0,45056**, por sumas finitas exactas; en cuanto `k > 1`, el atajo se queda corto en promedio. Las [notas de cálculo](/examples/luck-study.zip) dan la demostración y distinguen ese sesgo del error de una estimación concreta.
+La diferencia es pequeña, pero importa. Con un presupuesto de tres intentos, `k = 3`, y diez candidatos de los que pasan dos, el estimador por subconjuntos da **0,5333** y el atajo, **0,4880**. Para grupos nuevos con una probabilidad real de 0,20 por intento, sus valores esperados son 0,4880 y **0,45056**, por sumas finitas exactas; en cuanto `k > 1`, el atajo se queda corto en promedio. Las [notas de cálculo](/examples/luck-study.zip) dan la demostración y distinguen ese sesgo del error de una estimación concreta.
 
 Partir del promedio del benchmark tampoco funciona. Dos problemas con el mismo peso, uno imposible y otro seguro, promedian 0,50 con cualquier presupuesto, y la fórmula de dos intentos aplicada a ese promedio da 0,75. Cuando la dificultad es desigual hay que calcular pass@k en cada problema y promediar después, con los pesos declarados.
 
@@ -102,7 +103,7 @@ Una única «puntuación de suerte» revolvería todo lo anterior. Un modelo pue
 | ¿Quién recibe una exposición o unas condiciones iniciales favorables? | Una distribución del acceso y de los resultados entre grupos definidos | Cobertura del proceso de oportunidades; evidencia causal para afirmar mecanismos |
 | ¿Es aceptable la política ante la variación futura? | Pérdida esperada, riesgo de cola y probabilidades de falla especificadas | Evaluación repetida relevante, incertidumbre y una regla de decisión explícita |
 
-La cuarta, la causal, merece una pausa. En el lenguaje de los resultados potenciales, $Y_i(1)$ e $Y_i(0)$ son lo que experimentaría la unidad $i$ con cada una de las dos políticas, y para un mismo evento solemos ver solo uno. La asignación aleatoria puede identificar el contraste promedio, con supuestos adecuados, pero el resultado que le falta a cada unidad no aparece por grande que sea la muestra. Con datos observacionales, el enfoque estándar de ajuste de [*Causal Inference: What If*, de Hernán y Robins](https://miguelhernan.org/whatifbook), capítulos 1–3, exige intercambiabilidad, positividad y consistencia, para intervenciones bien especificadas. (Otras estrategias de identificación usan otros supuestos.) Si en un experimento de IA cambias a la vez el modelo, el retriever, el presupuesto y la rúbrica, estás probando el paquete, y sin un diseño adicional no sabrás qué pieza ayudó.
+La cuarta, la causal, merece una pausa. En el lenguaje de los resultados potenciales, $Y_i(1)$ e $Y_i(0)$ son lo que experimentaría la unidad $i$ con cada una de las dos políticas, y para un mismo evento solemos ver solo uno. La asignación aleatoria puede identificar el contraste promedio, con supuestos adecuados, pero el resultado que le falta a cada unidad no aparece por grande que sea la muestra. Con datos observacionales, el enfoque estándar de ajuste de [*Causal Inference: What If*, de Hernán y Robins](https://miguelhernan.org/whatifbook), capítulos 1–3, exige intercambiabilidad, positividad y consistencia, para intervenciones bien especificadas. (Otras estrategias de identificación usan otros supuestos.) Si en un experimento de IA cambias a la vez el modelo, el retriever (la parte que busca los documentos), el presupuesto y la rúbrica, estás probando el paquete, y sin un diseño adicional no sabrás qué pieza ayudó.
 
 Un benchmark pareado tampoco resuelve el contrafactual de una persona. Podemos pasar el mismo prompt registrado por los dos sistemas, pero puede que ninguno reproduzca lo que el usuario habría hecho en una conversación en vivo. Emparejar sostiene una comparación acotada, y para llevarla al despliegue hacen falta más supuestos.
 
@@ -110,13 +111,13 @@ Un benchmark pareado tampoco resuelve el contrafactual de una persona. Podemos p
 
 Pongamos un agente de soporte que puede usar memoria recuperada y reintentar una operación que falló en una herramienta. Un diseño factorial pequeño cruza la memoria, desactivada o activada, con un presupuesto de una o tres llamadas. Salen cuatro políticas especificadas de antemano, que es muy distinto de describir después la ejecución que salió bien. El modelo, las instrucciones de la tarea y las reglas de parada, de selección y del resultado quedan fijos, para que los contrastes aíslen estos dos cambios y su interacción. La respuesta final, la trayectoria completa, el costo y las fallas graves son resultados separados.
 
-Los entornos de evaluación se muestrean de forma independiente, con un procedimiento declarado que saca casos y estados iniciales nuevos, y en cada uno corren las cuatro políticas desde el mismo snapshot inicial, en orden aleatorio y con el estado restaurado entre una y otra. Un entorno incluye el caso del usuario, la versión de la base de conocimiento, el estado de la cuenta y el proceso estipulado para las fallas de las herramientas. Si repites muchas veces un snapshot favorable, sabrás cuánto varía la ejecución en ese snapshot, y seguirás sin saber cómo le irá en casos nuevos. Un barrido de semillas tiene el mismo límite, y [Bouthillier y colaboradores](https://arxiv.org/html/2103.03098v1) demuestran por qué las fuentes de varianza de un benchmark merecen examinarse por separado.
+Los entornos de evaluación se muestrean de forma independiente, con un procedimiento declarado que saca casos y estados iniciales nuevos, y en cada uno corren las cuatro políticas desde el mismo snapshot inicial (una copia guardada del estado de partida), en orden aleatorio y con el estado restaurado entre una y otra. Un entorno incluye el caso del usuario, la versión de la base de conocimiento, el estado de la cuenta y el proceso estipulado para las fallas de las herramientas. Si repites muchas veces un snapshot favorable, sabrás cuánto varía la ejecución en ese snapshot, y seguirás sin saber cómo le irá en casos nuevos. Un barrido de semillas tiene el mismo límite, y [Bouthillier y colaboradores](https://arxiv.org/html/2103.03098v1) demuestran por qué las fuentes de varianza de un benchmark merecen examinarse por separado.
 
 Para poder analizarlo después hay que guardar esto:
 
 | De cada | Qué se guarda |
 | --- | --- |
-| Política | Su hash, los intentos completos, la salida seleccionada, el costo y las infracciones |
+| Política | Su hash (una huella que cambia si algo en ella cambia), los intentos completos, la salida seleccionada, el costo y las infracciones |
 | Entorno | La identidad del caso, el hash del snapshot, el peso de muestreo y el usuario o la organización que comparta con otros casos |
 | Entrada aleatoria | Las claves de los eventos, los valores sorteados, las salidas reales del modelo y los resultados de las herramientas |
 | Juicio | El veredicto, los desacuerdos sin resolver, la evidencia de referencia y la auditoría humana |
@@ -135,9 +136,9 @@ Con un modelo alojado hay otro límite. [Los experimentos de inferencia de Think
 
 ### Volver a ejecutar en un entorno válido
 
-De un timeout registrado, conserva la solicitud, los argumentos, la versión de la herramienta, la respuesta o excepción, el tiempo transcurrido y el estado antes y después de la llamada. Reproducir esas entradas sirve para verificar el harness de pruebas, pero todavía no revela qué habría hecho otra política. Para averiguarlo hay que intervenir: restaurar un estado inicial válido, cambiar la regla de reintentos, o la que decide qué hacer con una memoria no confiable, y volver a ejecutar las decisiones posteriores en varias continuaciones, con las mismas condiciones de falla. (Quitar un elemento de la memoria, o reemplazar el timeout por una respuesta exitosa, contesta otra pregunta: qué habría pasado con otra memoria, o sin la falla.)
+De un timeout registrado, una llamada que no recibió respuesta a tiempo, conserva la solicitud, los argumentos, la versión de la herramienta, la respuesta o excepción, el tiempo transcurrido y el estado antes y después de la llamada. Reproducir esas entradas sirve para verificar el banco de pruebas, pero todavía no revela qué habría hecho otra política. Para averiguarlo hay que intervenir: restaurar un estado inicial válido, cambiar la regla de reintentos, o la que decide qué hacer con una memoria no confiable, y volver a ejecutar las decisiones posteriores en varias continuaciones, con las mismas condiciones de falla. (Quitar un elemento de la memoria, o reemplazar el timeout por una respuesta exitosa, contesta otra pregunta: qué habría pasado con otra memoria, o sin la falla.)
 
-La respuesta registrada de una herramienta se reutiliza solo cuando coinciden la solicitud y el estado relevante. Si la nueva política hace otra pregunta o modifica la cuenta, usa un sandbox con estado, o un simulador especificado de forma explícita, que pueda producir una respuesta válida. Darle la siguiente respuesta de la rama anterior puede fabricar un contrafactual que el entorno nunca habría producido. (Un preprint reciente, [*Causal Agent Replay*, de Shah](https://arxiv.org/html/2606.08275v1), explora esas distribuciones de continuaciones con validación causal sintética y herramientas simuladas; no valida empíricamente este protocolo.)
+La respuesta registrada de una herramienta se reutiliza solo cuando coinciden la solicitud y el estado relevante. Si la nueva política hace otra pregunta o modifica la cuenta, usa un sandbox que conserve su estado (una copia aislada donde se pueda ejecutar la acción), o un simulador especificado de forma explícita, que pueda producir una respuesta válida. Darle la siguiente respuesta de la rama anterior puede fabricar un contrafactual que el entorno nunca habría producido. (Un preprint reciente, [*Causal Agent Replay*, de Shah](https://arxiv.org/html/2606.08275v1), explora esas distribuciones de continuaciones con validación causal sintética y herramientas simuladas; no valida empíricamente este protocolo.)
 
 Volver a ejecutar los pasos posteriores también vuelve a sortear su aleatoriedad, a menos que un acoplamiento defendible la mantenga fija. Di si el contraste apunta al efecto total de una política sobre continuaciones nuevas o a una intervención más condicional. Un simulador puede identificar contrastes con sus propios mecanismos, pero no reconstruir la trayectoria de un usuario real que recibió otra respuesta. Valida sus comportamientos importantes con interacciones que no se usaron para ajustarlo y, cuando corresponda, confirma con una asignación prospectiva en vivo las mejoras que importan.
 
@@ -173,6 +174,6 @@ De todo lo anterior salen siete cosas que el equipo puede dejar por escrito:
 
 Con ese diseño, el equipo del agente que acertó a la tercera podría decir cuánto aporta la memoria y cuánto los reintentos, qué parte de la variación se reproduce y qué fallas evita un cambio que está en sus manos. No podría decir cuánto de aquel acierto fue mérito. La confiabilidad indica qué parte de la variación persiste; llamar habilidad a esa parte, o dividir el logro de una persona en una porción merecida y otra accidental, exige otro argumento.
 
-Una ejecución afortunada muestra una posibilidad que vale la pena examinar. Para desplegar hace falta saber con qué frecuencia el procedimiento completo ayuda a los usuarios previstos, cuánto cuesta y cómo se comporta en los entornos donde falla. Y si la evidencia no alcanza, hay que mirar de dónde viene la incertidumbre antes de pedirle más generaciones al modelo. En este ejemplo viene sobre todo de los usuarios, y sumar usuarios, aunque cueste más, es lo único que encoge los tres términos de la fórmula.
+Una ejecución afortunada muestra una posibilidad que vale la pena examinar. Para desplegar hace falta saber con qué frecuencia el procedimiento completo ayuda a los usuarios previstos, cuánto cuesta y cómo se comporta en los entornos donde falla. Y si la evidencia no alcanza, hay que mirar de dónde viene la incertidumbre antes de pedirle más generaciones al modelo. En este ejemplo, el 84 % de la varianza de la media viene de los usuarios, y sumar usuarios, aunque cueste más, es lo único que encoge los tres términos de la fórmula.
 
-El [paquete del estudio](/examples/luck-study.zip) contiene todos los cálculos, los resúmenes de los datos sintéticos, las figuras, las notas sobre las fuentes y las decisiones de la revisión crítica.
+El [paquete del estudio](/examples/luck-study.zip) contiene todos los cálculos, los resúmenes de los datos sintéticos, las figuras, las notas sobre las fuentes y las decisiones de la revisión crítica, hecha por agentes de IA.

@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 title: "¿Qué debería recordar un agente? Narrativas de álbumes con LangGraph y MLflow"
 description: "Con solo las tres últimas canciones de un álbum, un modelo juez le dio a un agente 3,22 de 4 en cobertura; con todas, 3,28. Ninguna respuesta citó la primera mitad."
 categories: ["Engineering", "Music Analysis"]
@@ -10,11 +10,11 @@ draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "Un relato fluido sobre un álbum puede perder la evidencia que conecta su comienzo con su final"
 gist:
-  holds: "Con solo las tres últimas canciones, el agente gastó un 74,4 % menos y el juez casi no notó la diferencia, aunque nunca citó la primera mitad del álbum."
-  fails: "Que el juez automático sirva para saber qué recuerda un agente: no vio esa ausencia."
-  who: "Las fichas de las canciones las escribió un modelo y las notas las puso otro juez automático. Ninguna persona las validó."
+  holds: "Con solo las tres últimas canciones, el agente gastó un 74,4 % menos de tokens de entrada por respuesta. La nota de cobertura del juez casi no se movió, aunque ninguna respuesta citó la primera mitad del álbum."
+  fails: "Que la nota de cobertura diga qué recuerda un agente. La de respaldo, del mismo juez, sí bajó: de 2,81 a 2,19 sobre 4."
+  who: "Las fichas de las canciones las escribió un modelo y las notas las puso otro. Ninguna persona validó ni unas ni otras."
 readerGuide:
-  summary: "Con solo las tres últimas canciones de un álbum, un agente gastó en promedio un 74,4 % menos de tokens de entrada por respuesta, y un juez automático le puso casi la misma cobertura que con el álbum entero. Ninguna de sus respuestas citó una canción de la primera mitad, aunque cada pregunta se construyó sobre un par con una canción de cada mitad. De ahí sale una propuesta: publicar cada política de memoria con un contrato que diga qué evidencia tiene que sobrevivir."
+  summary: "Con solo las tres últimas canciones de un álbum, un agente gastó en promedio un 74,4 % menos de tokens de entrada por respuesta, y un juez automático le puso casi la misma cobertura que con el álbum entero. Ninguna de sus respuestas citó una canción de la primera mitad, aunque cada pregunta se construyó sobre un par con una canción de cada mitad. De ahí sale una propuesta: publicar cada política de memoria con un contrato que diga qué evidencia tiene que sobrevivir."
   scope: "Cuatro álbumes, doce preguntas, fichas de las letras hechas por un modelo y un juez automático. No mide el sonido ni la atención de quien escucha, y ninguna persona validó las fichas. El diseño que se propone al final no está medido aquí."
   resources:
     - label: "Descargar los materiales del estudio"
@@ -25,13 +25,13 @@ readerGuide:
 
 Pídele a un agente que relacione dos canciones distantes de un álbum y déjale ver solo las notas de las tres últimas. Contesta siempre, con soltura. Un modelo juez le pone en promedio 3,22 puntos de 4 por cubrir la pregunta. Con el álbum entero delante había sacado 3,28.
 
-Con tres canciones, además, la entrada media por respuesta baja un 74,4 %. Parecería un buen negocio, hasta que se miran las fuentes: ninguna de sus 36 respuestas cita una canción de la primera mitad. No tenía ninguna, y en ningún caso se abstuvo.
+Con tres canciones, además, la entrada media por respuesta baja un 74,4 %, contada en tokens, los trozos de palabra que un modelo lee y por los que se cobra. Parecería un buen negocio, hasta que se miran las fuentes: ninguna de sus 36 respuestas cita una canción de la primera mitad. No tenía ninguna, y en ningún caso se abstuvo.
 
 En mi [post anterior sobre MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/) sostuve que un prompt pertenece al proceso de release, porque cambiar una instrucción cambia el comportamiento de la aplicación. Elegir qué recuerda un agente también lo cambia. En mi investigación sobre narrativas musicales, la pregunta pasa a ser cuánto contexto se puede quitar antes de perder la evidencia que conecta dos canciones distantes, y cómo nos enteraríamos.
 
 ## Con tres canciones, casi la misma cobertura que con el álbum entero
 
-El piloto usa cuatro álbumes y tres preguntas por álbum: por un retorno distante, por un cambio de postura y por algo que contradiga la idea de una sola historia sin fisuras. Cada pregunta tiene un par designado de canciones, una de cada mitad, separadas por al menos cuatro posiciones. Ocho de las preguntas piden expresamente una canción de cada mitad; las otras cuatro, dos canciones a cuatro posiciones o más. Las tres últimas de un álbum no sirven para ninguno de los dos casos. El agente no lee letras. Lee una ficha de análisis por canción, y entre una política y otra solo cambia lo que le llega de esas fichas:
+El piloto se armó con LangGraph, una biblioteca que organiza un agente como un grafo de pasos, y se registró con MLflow, que guarda los prompts, las salidas y las notas de cada ejecución. Usa cuatro álbumes y tres preguntas por álbum: por un retorno distante, por un cambio de postura y por algo que contradiga la idea de una sola historia sin fisuras. Cada pregunta tiene un par designado de canciones, una de cada mitad, separadas por al menos cuatro posiciones. Ocho de las preguntas piden expresamente una canción de cada mitad; las otras cuatro, dos canciones a cuatro posiciones o más. Las tres últimas de un álbum no sirven para ninguno de los dos casos. El agente no lee letras. Lee una ficha de análisis por canción, y entre una política y otra solo cambia lo que le llega de esas fichas:
 
 | Política | Contexto que recibe el generador | Riesgo principal |
 | --- | --- | --- |
@@ -46,20 +46,20 @@ Un segundo modelo puntúa cada respuesta de 0 a 4 en cobertura (si contesta los 
 
 | Memoria | Tokens de entrada / respuesta | Reducción frente al completo | Recall de evidencia designada | Cobertura según el juez / 4 | Respaldo según el juez / 4 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Archivo completo | 3.456,6 | — | 54,2 % | 3,28 | 2,81 |
-| 3 recientes | 886,3 | 74,4 % | 16,7 % | 3,22 | 2,19 |
-| Selectiva 6 | 1.589,7 | 54,0 % | 63,9 % | 3,39 | 2,72 |
-| Resumen progresivo | 395,3 | 88,6 % | 12,5 % | 2,86 | 2,03 |
+| Archivo completo | 3.456,6 | — | 54,2 % | 3,28 | 2,81 |
+| 3 recientes | 886,3 | 74,4 % | 16,7 % | 3,22 | 2,19 |
+| Selectiva 6 | 1.589,7 | 54,0 % | 63,9 % | 3,39 | 2,72 |
+| Resumen progresivo | 395,3 | 88,6 % | 12,5 % | 2,86 | 2,03 |
 
-{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Cuatro políticas de memoria comparadas por tokens de entrada en la generación frente a la cobertura juzgada por un modelo y el recall de evidencia designada. La selectiva de seis usa unos 1.590 tokens de entrada y tiene un recall de evidencia del 64 %; el archivo completo usa unos 3.457 y tiene un recall del 54 %." caption="Resultados observados en el piloto. Puntuaciones parecidas del juez esconden diferencias sustanciales en la recuperación de evidencia. Los puntos pequeños muestran medias por álbum, no intervalos de confianza." >}}
+{{< figure class="wide" link="/img/album-memory/es/tokens-coverage.svg" src="/img/album-memory/es/tokens-coverage.svg" alt="Tres paneles comparan cuatro políticas de memoria. La cobertura según el juez va de 2,86 a 3,39 sobre 4 y el respaldo, de 2,03 a 2,81, mientras que la evidencia designada que se citó va del 12,5 % con el resumen progresivo al 63,9 % con la selectiva de seis. Junto a cada política están sus tokens de entrada por respuesta, de 395 a 3.457." caption="Resultados del piloto. Los puntos pequeños son las medias de cada álbum, no intervalos de confianza." >}}
 
-Entre el archivo completo y las tres recientes, la cobertura casi no se mueve. El respaldo sí baja, de 2,81 a 2,19, y es la única de las dos notas que avisa algo. El recall cae más de dos tercios, de 54,2 % a 16,7 %, aunque [una parte de esa caída es discutible](#seis-id-no-cuadraban-con-las-referencias). Con el resumen progresivo queda en 12,5 %, mientras el juez todavía registra un 2,86 en cobertura.
+Entre el archivo completo y las tres recientes, la cobertura casi no se mueve. El respaldo sí baja, de 2,81 a 2,19, y es la única de las dos notas que avisa algo. El recall cae más de dos tercios, de 54,2 % a 16,7 %, aunque [una parte de esa caída es discutible](#seis-id-no-cuadraban-con-las-referencias). Con el resumen progresivo queda en 12,5 %, mientras el juez todavía registra un 2,86 en cobertura.
 
-La selectiva de seis es la candidata prometedora: usa más o menos la mitad de los tokens de entrada del archivo completo y cita más evidencia designada, un 63,9 %. Elige las fichas con TF-IDF, sobre palabras sueltas y pares de palabras, sin otra llamada a un modelo ni un servicio de embeddings, y después las devuelve a su orden en el álbum. No gana en todo. Su respaldo es un poco menor que el del archivo completo, y el recall va del 72,2 % en *De todas las flores* al 50 % en *Californication*. La ficha inicial y las dos últimas ocupan la mitad de los puestos sea cual sea la pregunta, y una búsqueda por palabras puede pasar por alto una paráfrasis. Seis es un número que se fijó para el experimento; nadie lo optimizó, y como unas fichas son más largas que otras, tampoco equivale a un presupuesto de tokens.
+La selectiva de seis es la candidata prometedora: usa más o menos la mitad de los tokens de entrada del archivo completo y cita más evidencia designada, un 63,9 %. Elige las fichas con TF-IDF, que busca palabras en común y les da más peso a las raras, sobre palabras sueltas y pares de palabras, sin otra llamada a un modelo ni un servicio de embeddings, y después las devuelve a su orden en el álbum. No gana en todo. Su respaldo es un poco menor que el del archivo completo, y el recall va del 72,2 % en *De todas las flores* al 50 % en *Californication*. La ficha inicial y las dos últimas ocupan la mitad de los puestos sea cual sea la pregunta, y una búsqueda por palabras puede pasar por alto una paráfrasis. Seis es un número que se fijó para el experimento; nadie lo optimizó, y como unas fichas son más largas que otras, tampoco equivale a un presupuesto de tokens.
 
 ## Ninguna de esas respuestas citó las dos mitades
 
-Después de ver uno de los casos agregué un **diagnóstico post hoc**, separado de las métricas planificadas: contar en cuántas respuestas las citas abarcan las dos mitades del álbum. Son el 77,8 % con el archivo completo y el 75,0 % con la selectiva de seis. Con las tres recientes y con el resumen, el 0 %.
+Después de ver uno de los casos agregué un **diagnóstico post hoc**, separado de las métricas planificadas: contar en cuántas respuestas las citas abarcan las dos mitades del álbum. Son el 77,8 % con el archivo completo y el 75,0 % con la selectiva de seis. Con las tres recientes y con el resumen, el 0 %.
 
 En las tres recientes era inevitable, porque las tres últimas canciones están en la segunda mitad. Pero el agente pudo abstenerse, y el juez premió a menudo una comparación armada con canciones del final.
 
@@ -67,9 +67,9 @@ La cuenta tiene sus límites. Que las citas crucen el álbum no prueba que lo af
 
 ### Seis ID no cuadraban con las referencias
 
-En seis de las doce preguntas, la respuesta de referencia describía una canción y daba el ID de otra, siempre la anterior. Una pone la gratitud hacia la muerte en T09, y esa ficha es la T10. A la respuesta que citaba la canción descrita no se le contaba. Los seis ID se corrigieron el 29 de diciembre, y el recall de esta página se recalculó con las respuestas guardadas. Las cifras que se publicaron al principio eran 54,2 % con el archivo completo, 25,0 % con las tres recientes, 65,3 % con la selectiva de seis y 5,6 % con el resumen. El juez ya había leído esas referencias con los ID equivocados, y sus notas siguen siendo las registradas.
+En seis de las doce preguntas, la respuesta de referencia describía una canción y daba el ID de otra, siempre la anterior. Una pone la gratitud hacia la muerte en T09, y esa ficha es la T10. A la respuesta que citaba la canción descrita no se le contaba. Los seis ID se corrigieron el 29 de diciembre, y el recall de esta página se recalculó con las respuestas guardadas. Las cifras que se publicaron al principio eran 54,2 % con el archivo completo, 25,0 % con las tres recientes, 65,3 % con la selectiva de seis y 5,6 % con el resumen. El juez ya había leído esas referencias con los ID equivocados, y sus notas siguen siendo las registradas.
 
-Tres de las seis son discutibles, dos de *Infest* y una de *Abbey Road*, porque la pregunta también le queda bien a la canción del ID original. La de *Abbey Road* pide canciones que usen la repetición, y de las dos fichas solo la original la menciona. El agente vio la pregunta y su memoria, nunca la referencia. En 27 respuestas a esas preguntas tuvo las dos fichas a la vista: 18 citaron la canción original y una sola, la que describe la referencia. Ahí, un recall más bajo no quiere decir una respuesta peor. Si solo se corrigieran las otras tres, la política de las tres recientes quedaría en 29,2 %; con estas baja a 16,7 %. El orden de las cuatro políticas es el mismo con cualquiera de los dos ID, y la cuenta de las respuestas que citan las dos mitades no depende de los pares designados.
+Tres de las seis son discutibles, dos de *Infest* y una de *Abbey Road*, porque la pregunta también le queda bien a la canción del ID original. La de *Abbey Road* pide canciones que usen la repetición, y de las dos fichas solo la original la menciona. El agente vio la pregunta y su memoria, nunca la referencia. En 27 respuestas a esas preguntas tuvo las dos fichas a la vista: 18 citaron la canción original y una sola, la que describe la referencia. Ahí, un recall más bajo no quiere decir una respuesta peor. Si solo se corrigieran las otras tres, la política de las tres recientes quedaría en 29,2 %; con estas baja a 16,7 %. El orden de las cuatro políticas es el mismo con cualquiera de los dos ID, y la cuenta de las respuestas que citan las dos mitades no depende de los pares designados.
 
 ## Las canciones que faltaban nunca llegaron al modelo
 
@@ -100,7 +100,7 @@ def answer(state):
 
 El grafo, mientras tanto, sí tiene el álbum entero. Conecta `ingest → select → answer → validate`, y la ingesta se repite hasta que todas las fichas están guardadas. La política actúa en `select`.
 
-{{< figure src="/img/album-memory/memory-architecture.svg" alt="Las letras privadas se convierten en fichas de evidencia anónimas. LangGraph almacena las fichas, selecciona la memoria, genera una interpretación y la valida. MLflow registra prompts, trazas, tokens y evaluaciones." caption="El experimento de memoria implementado. El almacenamiento y el contexto de generación son decisiones separadas." >}}
+{{< figure class="wide" link="/img/album-memory/es/memory-architecture.svg" src="/img/album-memory/es/memory-architecture.svg" alt="Seis pasos en orden: letras privadas, fichas anónimas, un archivo en LangGraph que guarda todas las fichas, la selección donde actúa la política, una respuesta escrita con lo seleccionado y una revisión del código y de un modelo juez. MLflow registra cada ejecución." caption="El experimento tal como se hizo. Lo que se guarda y lo que le llega al modelo se deciden en pasos distintos." >}}
 
 Cada combinación de álbum, política, pregunta y repetición corre en su propio hilo, para que ningún caso herede la memoria de otro:
 
@@ -124,7 +124,7 @@ result = graph.invoke(
 
 Son fragmentos del experimento, no una aplicación autónoma. `build_graph`, los prompts y los archivos de entrada están en el código descargable. Cada caso reconstruye su archivo para que el aislamiento quede a la vista, y eso cuesta cómputo local y espacio de checkpoints, pero ninguna llamada más a un modelo. En producción lo normal sería ingerir el álbum una vez y reutilizarlo.
 
-Aquí es donde un checkpointer puede engañar. La [documentación de memoria de LangGraph](https://docs.langchain.com/oss/python/langgraph/add-memory) distingue el estado de un hilo de la memoria que se comparte entre sesiones, y a esa distinción le hace falta otra: **el estado almacenado no es automáticamente una entrada del modelo**. Un checkpoint puede conservar el álbum completo mientras la siguiente llamada ve seis fichas. Agregarlo no ahorra tokens ni garantiza que la evidencia llegue. (El `InMemorySaver` de este piloto, además, vive en el proceso y no sobrevive a un reinicio.)
+Aquí es donde puede engañar un checkpointer, la pieza que guarda el estado del grafo en cada paso. La [documentación de memoria de LangGraph](https://docs.langchain.com/oss/python/langgraph/add-memory) distingue el estado de un hilo de la memoria que se comparte entre sesiones, y a esa distinción le hace falta otra: **el estado almacenado no es automáticamente una entrada del modelo**. Un checkpoint puede conservar el álbum completo mientras la siguiente llamada ve seis fichas. Agregarlo no ahorra tokens ni garantiza que la evidencia llegue. (El `InMemorySaver` de este piloto, además, vive en el proceso y no sobrevive a un reinicio.)
 
 Tampoco ayuda llamarlo atención. La palabra se usa para la concentración de quien escucha, para los pesos dentro de un transformer y para lo que una aplicación decide ponerle delante al modelo. Las dos primeras no se ven desde la respuesta de una API. La tercera sí: qué fichas llegaron, cuántos tokens reporta el proveedor y qué evidencia quedó en la respuesta.
 
@@ -190,7 +190,7 @@ En *Abbey Road* lo que importa es la yuxtaposición. *Maxwell's Silver Hammer* y
 
 En *De todas las flores*, las fichas pasan por la soledad de *Vine solita*, la añoranza de *Pasan los días*, la sanación de *María la curandera*, la gratitud hacia la muerte en *Muerte* y la despedida de *Que te vaya bonito Nicolás*. Se podría llamar recuperación, si las últimas canciones no cargaran todavía una pérdida. La naturaleza parece cambiar de papel en el camino: desahogo, después remedio, después compañía en el adiós.
 
-{{< figure src="/img/album-memory/theme-profiles.svg" alt="Cuatro mapas de calor muestran ocho temas anotados por un modelo, en el orden de las canciones, para Californication, Infest, Abbey Road y De todas las flores. Las valoraciones van de ausente a central." caption="Perfiles temáticos anotados por un modelo. Son lecturas ordinales de las letras, no medidas acústicas ni trayectorias emocionales validadas." >}}
+{{< figure class="wide" link="/img/album-memory/es/theme-profiles.svg" src="/img/album-memory/es/theme-profiles.svg" alt="Cuatro mapas de calor muestran ocho temas anotados por un modelo, en el orden de las canciones, para Californication, Infest, Abbey Road y De todas las flores. Las valoraciones van de ausente a central." caption="Perfiles temáticos anotados por un modelo. Son lecturas ordinales de las letras, no medidas acústicas ni trayectorias emocionales validadas." >}}
 
 Los números de las fichas no distinguen esto. La escala de tensión les da a menudo el mismo valor a situaciones muy diferentes, y un 3 no dice si la canción confronta, está de duelo o acepta la muerte. Las afirmaciones en texto informan más. De ahí sale lo que valdría la pena guardar: **relaciones con procedencia**, es decir, qué vuelve, qué cambia, qué contradice la lectura propuesta y en qué canciones se apoya cada cosa.
 
@@ -198,20 +198,20 @@ Los números de las fichas no distinguen esto. La escala de tensión les da a me
 
 Había una manera más sencilla de buscar un arco: medir si cada canción se parece a la siguiente. Se comparó cada par de vecinas con la similitud coseno de sus ocho valoraciones temáticas, y luego se repitió la cuenta con 10.000 órdenes barajados por álbum, con una semilla fija.
 
-| Álbum | Adyacencia observada | Adyacencia media barajada | 95 % central de los órdenes barajados |
+| Álbum | Adyacencia observada | Adyacencia media barajada | 95 % central de los órdenes barajados |
 | --- | ---: | ---: | ---: |
 | *Californication* | 0,830 | 0,795 | 0,756–0,835 |
 | *Infest* | 0,851 | 0,832 | 0,795–0,870 |
 | *Abbey Road* | 0,623 | 0,633 | 0,560–0,710 |
 | *De todas las flores* | 0,781 | 0,756 | 0,701–0,815 |
 
-{{< figure src="/img/album-memory/order-continuity.svg" alt="La similitud temática observada entre canciones adyacentes cae dentro del 95 % central de los valores de referencia con orden barajado en cada uno de los cuatro álbumes." caption="Un diagnóstico descriptivo del orden. Una secuencia temática suave es solo un tipo posible de estructura, y esta representación excluye las transiciones musicales." >}}
+{{< figure class="wide" link="/img/album-memory/es/order-continuity.svg" src="/img/album-memory/es/order-continuity.svg" alt="El parecido entre canciones vecinas cae dentro del 95 % central de los valores de referencia con orden barajado en cada uno de los cuatro álbumes." caption="La escala empieza en 0,5. Las notas salen de las letras, así que las transiciones musicales entre canciones no cuentan." >}}
 
 Los cuatro álbumes caen dentro del rango central de sus propios barajados. *Californication* queda cerca del borde de arriba y *Abbey Road*, un poco por debajo de su media, pero con cuatro comparaciones exploratorias no se puede escoger la más vistosa y llamarla hallazgo. Estos perfiles apenas separan el orden real de otros posibles, y eso no dice nada sobre la calidad narrativa de los discos.
 
 Un contraste puede sostener un argumento, y un regreso puede importar más que el paso de una canción a la siguiente. Por eso las preguntas del piloto piden evidencia lejana en vez de premiar la curva más suave.
 
-## El 88,6 % no incluye lo que cuesta armar el resumen
+## El 88,6 % no incluye lo que cuesta armar el resumen
 
 Los tokens de este post salen de los recibos del proveedor. `call` guarda cada llamada completada con su modelo, su ID, su uso y su latencia:
 
@@ -259,7 +259,7 @@ def call(kind, key, system, user, model=GEN, max_tokens=1200, temperature=0):
 
 La entrada por respuesta incluye la instrucción y la pregunta, y por eso el resumen, con su tope de 300, llega a 395,3 en promedio. La salida cambió mucho menos, entre 119 y 126 tokens en promedio según la política. Las ocho llamadas para preguntas incluyen los conjuntos que hubo que regenerar; una solicitud anterior fue rechazada por el formato JSON, no devolvió recibo y no está contada.
 
-El ahorro del 88,6 % se refiere a la entrada de la respuesta. Para contestar una vez las doce preguntas, el archivo completo usaría 41.479 tokens de entrada. El resumen usaría 4.744, más los 27.875 que costó irlo actualizando: 32.619, un 21,4 % menos, sin contar las anotaciones que comparten todas las políticas. No es un cálculo en dólares, porque faltan la salida, los precios, los descuentos por caché y el juez. Con más preguntas la preparación se reparte mejor. La evidencia que se perdió al escribir el resumen no vuelve por más que se reutilice.
+El ahorro del 88,6 % se refiere a la entrada de la respuesta. Para contestar una vez las doce preguntas, el archivo completo usaría 41.479 tokens de entrada. El resumen usaría 4.744, más los 27.875 que costó irlo actualizando: 32.619, un 21,4 % menos, sin contar las anotaciones que comparten todas las políticas. No es un cálculo en dólares, porque faltan la salida, los precios, los descuentos por caché y el juez. Con más preguntas la preparación se reparte mejor. La evidencia que se perdió al escribir el resumen no vuelve por más que se reutilice.
 
 Cuánto cuesta el recorrido completo de un agente es el tema de [la segunda parte](/es/post/2026-09-11-memory-is-not-context/).
 
@@ -271,7 +271,7 @@ El post anterior pedía que un prompt llegara a producción con una versión y c
 2. Las citas cubren la distancia que pide la pregunta: una canción de cada mitad, o dos separadas por al menos cuatro posiciones.
 3. Cada afirmación coincide con la ficha que cita.
 
-Una buena nota del juez no compensa un incumplimiento. Las tres recientes no pasarían de la primera cláusula, tuvieran 3,22 o 4. La segunda, hasta el archivo completo la cumple solo en el 77,8 % de sus respuestas, así que el contrato debe decir también con qué frecuencia se exige cada cosa. La tercera no se midió en este piloto. El caso de *Abbey Road* solo apareció al leer la respuesta.
+Una buena nota del juez no compensa un incumplimiento. Las tres recientes no pasarían de la primera cláusula, tuvieran 3,22 o 4. La segunda, hasta el archivo completo la cumple solo en el 77,8 % de sus respuestas, así que el contrato debe decir también con qué frecuencia se exige cada cosa. La tercera no se midió en este piloto. El caso de *Abbey Road* solo apareció al leer la respuesta.
 
 El próximo agente dejaría el archivo completo fuera del contexto y tendría, junto a las fichas, un registro breve de relaciones: un regreso, un cambio de postura o una contraevidencia, con los ID de las canciones y las afirmaciones que lo sostienen y con su incertidumbre. En *Infest* separaría el rechazo social de la pérdida personal de control; en *De todas las flores*, la sanación de la despedida. Al llegar una pregunta, recuperaría relaciones, abriría sus fichas dentro de un presupuesto de tokens, comprobaría que están las posiciones que hacen falta y, después de escribir, verificaría cada afirmación. MLflow guardaría esas decisiones como parte del run.
 
@@ -281,7 +281,7 @@ El contrato cuesta trabajo humano. Alguien tiene que decir qué evidencia necesi
 
 ## Para reproducirlo y revisarlo
 
-El [paquete del experimento](/examples/album-memory-study.zip) trae el código, el lockfile, las notas de diseño y ejecución, el manifiesto de procedencia, las 56 fichas, las memorias finales, las preguntas, los seis ID corregidos y el motivo de cada uno, los 144 registros de respuesta, los CSV agregados, los generadores de figuras y un informe de verificación. No incluye las letras completas, las credenciales, la base de datos de MLflow ni las trazas locales. Las [medias por política](/examples/album-memory/policy_means.csv) y las [medias por álbum](/examples/album-memory/album_means.csv) se pueden abrir directamente.
+El [paquete del experimento](/examples/album-memory-study.zip) trae el código, el lockfile, las notas de diseño y ejecución, el manifiesto de procedencia, las 56 fichas, las memorias finales, las preguntas, los seis ID corregidos y el motivo de cada uno, los 144 registros de respuesta, los CSV agregados, los generadores de figuras y un informe de verificación. No incluye las letras completas, las credenciales, la base de datos de MLflow ni las trazas locales. Las figuras de esta página se volvieron a dibujar con los mismos datos el 1 de enero de 2027, en los dos idiomas y con una versión para el teléfono; el paquete conserva los generadores originales. Las [medias por política](/examples/album-memory/policy_means.csv) y las [medias por álbum](/examples/album-memory/album_means.csv) se pueden abrir directamente.
 
 El piloto corrió con MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0 y Python 3.13. `gpt-4o-mini` anotó, resumió y respondió; `gpt-4.1-mini` escribió las preguntas y juzgó. El README explica cómo obtener las letras con tus credenciales y repetir cada etapa. La agregación se puede rehacer sin conexión. Una ejecución nueva puede dar otros resultados, porque los modelos detrás de esos alias y las páginas de origen cambian; por eso se guardaron el modelo resuelto en cada llamada y las salidas.
 

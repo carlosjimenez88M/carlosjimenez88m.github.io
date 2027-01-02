@@ -38,21 +38,21 @@ Toma un verso de *Abbey Road* y cuenta cuántos de los siguientes se le parecen 
 
 Yo habría apostado por Pink Floyd, un disco que vuelve una y otra vez sobre el tiempo, el dinero y la locura. Los números dieron ganadores a los Beatles. Quité los versos repetidos y ganó Pink Floyd. Quité una sola canción y volvieron a ganar los Beatles.
 
-{{< figure src="/img/attention-windows/winner-changes-es.svg" alt="Ventana media de los dos discos en tres casos. Con todas las líneas es mayor la de Abbey Road; sin líneas repetidas, la de The Dark Side of the Moon; sin repetidas ni Eclipse, otra vez la de Abbey Road. Pasa igual en BGE-M3 y en MiniLM." caption="Cada punto es la media de un disco. La última fila la calculé después de ver las otras dos." >}}
+{{< figure class="wide" src="/img/attention-windows/winner-changes-es.svg" alt="Ventana media de los dos discos en tres casos. Con todas las líneas es mayor la de Abbey Road; sin líneas repetidas, la de The Dark Side of the Moon; sin repetidas ni Eclipse, otra vez la de Abbey Road. Pasa igual en BGE-M3 y en MiniLM." caption="Cada punto es la media de un disco. La última fila la calculé después de ver las otras dos." >}}
 
 ## Una ventana es una racha de versos parecidos
 
 Un *embedding* convierte cada verso en un punto de un mapa, y dos versos parecidos quedan cerca. La **ventana** de un verso es el número de versos siguientes, sin saltarse ninguno, que siguen cerca de él. Se corta en el primero que se aleja y nunca sale de la canción.
 
-Falta decidir qué es «cerca», y ahí está el umbral. En cada modelo usé el suyo: el parecido que solo supera el 5 % de las parejas de versos de canciones distintas. También probé con el 25 %, el 10 % y el 1 %.
+Las letras vienen de LRCLIB, una base pública, y las medí con dos modelos abiertos, BGE-M3 y MiniLM. Falta decidir qué es «cerca», y ahí está el umbral. En cada modelo usé el suyo: el parecido que solo supera el 5 % de las parejas de versos de canciones distintas (su percentil 95). También probé con el 25 %, el 10 % y el 1 %. A estos cuatro umbrales los llamo relativos, porque su valor cambia con el modelo. Probé además otros fijos, de 0,50 a 0,95, iguales para los dos.
 
-En 2026 llamé a esto «ventana de atención», y el nombre prometía demasiado. No mide la atención de quien escucha ni la de un transformer.
+En 2026 llamé a esto «ventana de atención», y el nombre prometía demasiado. No mide la atención de quien escucha, ni el mecanismo que en los modelos de lenguaje lleva ese nombre.
 
 ## *The End* repite, y la medida lo cuenta como idea
 
 Con todas las líneas, la ventana media de *Abbey Road* es de 1,69 versos y la de *The Dark Side of the Moon*, de 0,83 (BGE-M3). Más de un tercio del total de los Beatles sale de *The End*, que canta «love you» una y otra vez. Un verso se parece por completo a su copia, así que la racha sigue abierta aunque no se diga nada nuevo.
 
-Si dejo solo la primera vez que aparece cada verso, los Beatles bajan a 0,48 y Pink Floyd se queda en 0,85. Pasa con los dos modelos y con los cuatro umbrales relativos. Con umbrales fijos muy altos los Beatles siguen delante, pero ahí las dos medias son casi cero.
+Si dejo solo la primera vez que aparece cada verso, los Beatles bajan a 0,48 y Pink Floyd se queda en 0,85. Pasa con los dos modelos y con los cuatro umbrales relativos. Con umbrales fijos altos (desde 0,80 en BGE-M3 y desde 0,60 en MiniLM) los Beatles siguen delante, pero ahí cada media ronda la décima de verso o queda por debajo.
 
 Eso se parecía más a mi lectura, y por eso mismo desconfié.
 
@@ -60,15 +60,15 @@ Eso se parecía más a mi lectura, y por eso mismo desconfié.
 
 *Eclipse* pone 103 de los 140 versos que suman las ventanas de Pink Floyd sin repeticiones. Es una lista: «all that you touch», «all that you see», y así casi hasta el final. Ningún verso es igual a otro, pero casi todos empiezan igual, y el modelo los ve juntos.
 
-Sin *Eclipse*, Pink Floyd baja a 0,27 y los Beatles vuelven a ganar, también con los dos modelos y los cuatro umbrales. Esta cuenta no estaba en el plan; la hice al ver cuánto pesaba la canción.
+Sin *Eclipse*, Pink Floyd baja a 0,27 y los Beatles vuelven a ganar, también con los dos modelos y los cuatro umbrales relativos. Esta cuenta no estaba en el plan; la hice al ver cuánto pesaba la canción.
 
 ¿Hay que quitarla, entonces? Yo no la quitaría. *Eclipse* cierra el disco reuniendo todo lo que vino antes, y esa lista es una idea sostenida de verdad. La de *The End* también puede serlo, a su manera. La medida no sabe distinguirlas: ve versos parecidos, y no si insisten, enumeran o avanzan.
 
 ## Dos discos no alcanzan para hablar de dos bandas
 
-Las rachas no son un accidente. Si barajo los versos dentro de cada canción, se acortan en los dos discos, así que el orden sí importa.
+Las rachas no son un accidente. Si barajo los versos dentro de cada canción, se acortan en los dos discos. En 15 de las 16 comparaciones que hice, menos del 5 % de las barajadas llegó a la media real. El orden sí importa.
 
-La diferencia entre los discos es otra cosa. Un verso depende de los que tiene al lado, de modo que lo justo es comparar canciones, y hay 17 contra 7. Repartí al azar diez mil veces las etiquetas de los discos, y diferencias como la observada, o mayores, salieron entre el 43 % y el 80 % de las veces, según el modelo y el umbral. Con esto no se puede decir que una banda sostenga más sus ideas que la otra.
+La diferencia entre los discos es otra cosa. Un verso depende de los que tiene al lado, de modo que lo justo es comparar canciones, y hay 17 contra 7. Repartí al azar diez mil veces las etiquetas de los discos, y diferencias como la observada, o mayores, salieron entre el 43 % y el 80 % de las veces, según el modelo y el umbral. Con esto no se puede decir que una banda sostenga más sus ideas que la otra.
 
 Para saber si una idea vuelve haría falta que varias personas leyeran los versos, cada una por su lado, y marcaran si el segundo repite, contrasta o continúa al primero. Eso sigue pendiente.
 
@@ -80,7 +80,7 @@ Lo que me llevo sirve para cualquier sistema que mida parecido entre textos, tam
 
 La primera versión comparaba 0,57 líneas de los Beatles con 0,25 de Pink Floyd y concluía que los embeddings fallan al captar la coherencia temática del rock progresivo. Esa conclusión está retirada. También avisaba de un borrador anterior con cifras inventadas. Ese borrador no se puede reconstruir, y por eso en enero de 2027 medí todo de nuevo.
 
-La medición nueva no replica la vieja: usa otros modelos y otro corte de versos, 453 y 173 en lugar de 403 y 208. Las cifras de entonces quedan aquí para quien las necesite.
+La medición nueva no replica la vieja: usa otros modelos y otro corte de versos, 452 y 173 en lugar de 403 y 208. Las cifras de entonces quedan aquí para quien las necesite.
 
 <details>
 <summary>Las cifras de 2026 y de dónde salen</summary>
@@ -99,8 +99,9 @@ El barrido guardado de `text-embedding-ada-002`, en líneas:
 | 0,90 | 0,45 | 0,05 |
 | 0,95 | 0,35 | 0,01 |
 
-![Gráfico de líneas de la longitud media de la ventana frente al umbral de similitud de ada-002, de 0,75 a 0,95. Ambos álbumes caen de unas nueve líneas en 0,75 a cerca de una en 0,80 y a menos de 0,6 desde 0,85. La línea de los Beatles se mantiene un poco por encima de la de Pink Floyd, dentro de bandas anchas que se solapan.](/img/attention-windows/fig9_threshold_sensitivity_ada002.png)
-*Ventana media por umbral con ada-002. Las bandas son una desviación estándar de los valores por línea, no intervalos de confianza. Su parte negativa no tiene sentido, porque una ventana no puede medir menos de cero.*
+Otro barrido guardado del mismo modelo, de 0,50 a 0,70, pone delante a Pink Floyd: 17,30 contra 15,13, igual en los cinco umbrales. Dentro de una canción, ninguna pareja de versos baja tanto, así que cada ventana llega hasta el final y solo cuenta los versos que quedan.
+
+Los valores varían mucho de un verso a otro: con 0,85, la desviación estándar es de 1,48 en los Beatles y de 0,97 en Pink Floyd, varias veces la diferencia entre las medias.
 
 Circularon dos pares de medias que parecían contradecirse. Son dos configuraciones de la misma medición:
 

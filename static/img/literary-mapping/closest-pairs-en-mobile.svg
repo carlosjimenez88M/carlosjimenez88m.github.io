@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 416" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">The closest pair of fragments between every two authors</title>
+<desc id="d">McIntosh–Hale 0.81; Finley–Hale 0.79; Thackeray–Hale 0.79; Allen–Hale 0.79; McIntosh–Allen 0.78; Finley–Allen 0.78; McIntosh–Finley 0.77; Thackeray–Allen 0.77; McIntosh–Thackeray 0.76; Thackeray–Finley 0.75</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="380" height="416" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">The closest pair of fragments</text>
+<text x="16.0" y="56.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">between every two authors</text>
+<text x="16.0" y="80.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">Cosine similarity, among the five authors with the</text>
+<text x="16.0" y="99.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">most fragments.</text>
+<text x="148.0" y="136.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">McIntosh – Hale</text>
+<line x1="160.0" y1="132.0" x2="311.5" y2="132.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="311.5" cy="132.0" r="6.0" fill="#C2402F" />
+<text x="323.5" y="136.5" font-size="13.5" font-weight="700" fill="#1c1b19" text-anchor="start">0.81</text>
+<text x="351.5" y="153.0" font-size="13" font-weight="400" fill="#C2402F" text-anchor="end">two price lists</text>
+<text x="148.0" y="175.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">Finley – Hale</text>
+<line x1="160.0" y1="171.0" x2="275.8" y2="171.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="275.8" cy="171.0" r="6.0" fill="#2C7096" />
+<text x="287.8" y="175.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.79</text>
+<text x="148.0" y="202.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">Thackeray – Hale</text>
+<line x1="160.0" y1="198.0" x2="272.2" y2="198.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="272.2" cy="198.0" r="6.0" fill="#2C7096" />
+<text x="284.2" y="202.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.79</text>
+<text x="148.0" y="229.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">Allen – Hale</text>
+<line x1="160.0" y1="225.0" x2="256.7" y2="225.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="256.7" cy="225.0" r="6.0" fill="#2C7096" />
+<text x="268.7" y="229.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.79</text>
+<text x="148.0" y="256.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">McIntosh – Allen</text>
+<line x1="160.0" y1="252.0" x2="248.2" y2="252.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="248.2" cy="252.0" r="6.0" fill="#2C7096" />
+<text x="260.2" y="256.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.78</text>
+<text x="148.0" y="283.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">Finley – Allen</text>
+<line x1="160.0" y1="279.0" x2="240.3" y2="279.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="240.3" cy="279.0" r="6.0" fill="#2C7096" />
+<text x="252.3" y="283.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.78</text>
+<text x="148.0" y="310.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">McIntosh – Finley</text>
+<line x1="160.0" y1="306.0" x2="232.3" y2="306.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="232.3" cy="306.0" r="6.0" fill="#2C7096" />
+<text x="244.3" y="310.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.77</text>
+<text x="148.0" y="337.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">Thackeray – Allen</text>
+<line x1="160.0" y1="333.0" x2="215.9" y2="333.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="215.9" cy="333.0" r="6.0" fill="#2C7096" />
+<text x="227.9" y="337.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.77</text>
+<text x="148.0" y="364.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">McIntosh – Thackeray</text>
+<line x1="160.0" y1="360.0" x2="207.4" y2="360.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="207.4" cy="360.0" r="6.0" fill="#2C7096" />
+<text x="219.4" y="364.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.76</text>
+<text x="148.0" y="391.5" font-size="13" font-weight="400" fill="#1c1b19" text-anchor="end">Thackeray – Finley</text>
+<line x1="160.0" y1="387.0" x2="185.5" y2="387.0" stroke="#cfc8b8" stroke-width="1.5" />
+<circle cx="185.5" cy="387.0" r="6.0" fill="#2C7096" />
+<text x="197.5" y="391.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">0.75</text>
+</g></svg>

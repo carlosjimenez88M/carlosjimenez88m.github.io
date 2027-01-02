@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 490" role="img" aria-labelledby="title description">
-<title id="title">Fixed-axis projection flips sign</title>
-<desc id="description">Six QOTSA songs, each on its own axis (4 local encoders)</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 508" role="img" aria-labelledby="title description">
+<title id="title">Six songs, each on its own axis</title>
+<desc id="description">Right of 0: the lyric moves toward its axis’s end pole</desc>
 <g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="380" height="490" fill="#fbfaf6"/>
-<text x="16" y="30" font-size="16.5" font-weight="700" fill="#24343a">Fixed-axis projection flips sign</text>
-<text x="16" y="48" font-size="11" fill="#52666e">Six QOTSA songs, each on its own axis (4 local encoders)</text>
+<rect x="0" y="0" width="380" height="508" fill="#fbfaf6"/>
+<text x="16" y="30" font-size="16.5" font-weight="700" fill="#24343a">Six songs, each on its own axis</text>
+<text x="16" y="48" font-size="11" fill="#52666e">Right of 0: the lyric moves toward its axis’s end pole</text>
 <line x1="262.5" y1="74" x2="262.5" y2="335" stroke="#9fb0ab" stroke-width="1.2"/>
 <text x="165.0" y="352" font-size="9.5" fill="#52666e" text-anchor="start">−1.0</text>
 <text x="262.5" y="352" font-size="9.5" fill="#52666e" text-anchor="middle">0.0</text>
@@ -55,6 +55,8 @@
 <text x="292" y="386" font-size="10" fill="#52666e">BGE-M3</text>
 <text x="16" y="420" font-size="10.2" fill="#52666e">Synthetic check: drift 0.973 fwd &amp; rev; axis +1.00 / −1.00.</text>
 <text x="16" y="438" font-size="10.2" fill="#52666e">Filled: p &lt; 0.05, one-sided for turns, two-sided for controls.</text>
-<text x="16" y="456" font-size="10.2" fill="#52666e">Only “Fortress” survives BH-FDR.</text>
+<text x="16" y="456" font-size="10.2" fill="#52666e">Bold: a turn was expected. The rest: controls.</text>
+<text x="16" y="474" font-size="10.2" fill="#52666e">Only “Fortress” passes correction, and in one model.</text>
+<text x="16" y="492" font-size="10.2" fill="#52666e">Each axis runs between two poles, described in sentences.</text>
 </g>
 </svg>

@@ -18,13 +18,16 @@ When I get something wrong, I correct it here with a date and link the essay it 
 
 [Experiments & data](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
-## January 1, 2027: a new measurement, three titles, and several figures
+## January 1, 2027: a new measurement, new titles, and several figures
 
 - **The Beatles and Pink Floyd, measured again.** [The essay](/post/2026-02-10-attention-windows-beatles-floyd/) relied on saved figures from 2026 and warned of an earlier draft with invented ones. That draft can't be reconstructed, so the measurement was made from scratch, with two other models and a [protocol written beforehand](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/attention-windows/protocol.md). The album with the longer mean changes when repeated lines are removed, and again when *Eclipse* is. It isn't a replication of 2026, and the conclusion about thematic coherence is still withdrawn.
 - **Queens of the Stone Age.** [The title](/post/2026-11-03-qotsa-from-loop-to-arc/) said the refrain disappears. On average it falls from 35% to 21% of the lyric, and the title now says it loses ground. One figure said open arcs predominate; there are six, and now it says so.
-- **Christmas novels.** [Two charts](/post/2026-01-07-literary_mapping/) had false labels: one said "emotional state" and the other, "inspiration map." Neither measured that. The labels were corrected and the data didn't change.
+- **Christmas novels.** [Two charts](/post/2026-01-07-literary_mapping/) had false labels: one said "emotional state" and the other, "inspiration map." Neither measured that. The labels were corrected. An AI agent also rebuilt the fragments, and two errors came out: the code had dropped three books without warning, and the climb at the end of *A Christmas Carol* came from how the curve was smoothed. Corrected, the climb is gone. The closest pair is two publishers' price lists.
 - **Lyrics about fear.** [A legend](/post/2026-10-11-fear-songs-embeddings/) had two colors wrong, and several labels in the English version were still in Spanish or missing. The data didn't change.
-- **Memory is not context.** [The essay](/post/2026-09-11-memory-is-not-context/) didn't say that a word-based search also got 18 of 20 right, at a similar cost. Now it does.
+- **Memory is not context.** [The essay](/post/2026-09-11-memory-is-not-context/) didn't say that a word-based search also had 18 of 20 answers accepted by the model, at a similar cost. Now it does.
+- **Aquamosh.** [The essay](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) said all five embedding models break more where the language changes. In 44 same-language pairs the two lines are identical, and those never count as a break. Without them the gap shrinks in all five models and disappears in E5. The model judge's falls too, from 21.5 points to 9.
+- **Four Beatles albums.** [The essay](/post/2026-06-16-beatles-lyrical-evolution/) didn't say that with Gemini two of its three album measures can't be told from chance. And *Abbey Road* came first in similarity between consecutive lines because of its repeated lines.
+- **MLOps, Part 1.** [The essay](/post/anatomia-pipeline-mlops-part-1-en/) placed the 16.98% in January. It was saved in February, and the registered model's run isn't in the W&B chart.
 - **Who did what.** The essays on lyrics and novels open with what holds, what doesn't, and who did each part. The Maná essay didn't say clearly that AI agents ran the counts.
 
 ## December 29, 2026 — The Sentence Pairs, Reviewed by Four Models
@@ -117,7 +120,7 @@ The study package contains source-reading scopes, the twelve public aggregate ro
 
 ## September 27, 2026 — Attention Windows
 
-The [revised article](/post/2026-02-10-attention-windows-beatles-floyd/) (now titled "The Threshold Sets the Number") replaces the title's cognitive-load claim with a question about embedding similarity. It withdraws claims of structural impossibility, universal embedding failure, and effects on commercial recommendation systems that were not tested.
+The [revised article](/post/2026-02-10-attention-windows-beatles-floyd/) (titled "The Threshold Sets the Number" until January 1, 2027) replaces the title's cognitive-load claim with a question about embedding similarity. It withdraws claims of structural impossibility, universal embedding failure, and effects on commercial recommendation systems that were not tested.
 
 The earlier article acknowledged that a previous draft contained invented figures and stated that they had been replaced. That acknowledgment is retained here and in the article; this revision does not independently reconstruct that draft history.
 

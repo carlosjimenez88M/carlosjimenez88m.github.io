@@ -1,32 +1,37 @@
 ---
 translationKey: "mlops-anatomy-4"
-title: "Anatomía de un Pipeline MLOps - Parte 4: Un chequeo de drift que nunca ve producción"
+title: "Anatomía de un Pipeline MLOps - Parte 4: un chequeo de drift que nunca ve producción"
 date: 2026-12-29T08:00:00-06:00
+lastmod: 2027-01-01
 draft: false
 tags: ["mlops", "production", "data-drift", "monitoring"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Parte 4: Qué vigilar cuando un modelo ya está en producción. El drift con PSI y Kolmogorov-Smirnov, el error por segmento, cómo puede arrancar el API sin MLflow y por qué guardar cada request desde el primer día."
+description: "Parte 4: Qué vigilar cuando un modelo ya está en producción. El drift con PSI y Kolmogorov-Smirnov, el error por segmento, cómo puede arrancar la API sin MLflow y por qué guardar cada request desde el primer día."
 series: ["Anatomía de un Pipeline MLOps"]
 images: ["/img/social/mlops-drift-check.png"]
 socialImageAlt: "Un chequeo de drift que nunca ve producción."
 editorialNote:
   date: "29 de diciembre de 2026"
-  text: "Este artículo describe el proyecto en febrero de 2026, cuando el API registraba sus cifras en Weights & Biases. El error del API ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)) y esas cifras van ahora a MLflow, con el número de versión del modelo cuando lo carga del registry. Lo que propone esta parte seguía pendiente el 29 de diciembre de 2026: el chequeo de drift compara los mismos dos archivos y el API no guarda los requests. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el paso a MLflow, con una corrida nueva."
+  text: "Este artículo describe el proyecto en febrero de 2026, cuando la API registraba sus cifras en Weights & Biases. El error de la API ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)) y esas cifras van ahora a MLflow, con el número de versión del modelo cuando lo carga del registry. Lo que propone esta parte seguía pendiente el 29 de diciembre de 2026: el chequeo de drift compara los mismos dos archivos y la API no guarda los requests. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el paso a MLflow, con una corrida nueva."
+gist:
+  holds: "Tal como viene, el chequeo de drift compara dos partes del mismo dataset, así que no puede decir nada de producción. Con una subida simulada del 40 % en los ingresos, el PSI pasa de 0,003 a 0,468."
+  fails: "Que el umbral de 0,2 sirva para tu caso, o que las alertas funcionen en producción. El drift es simulado y la API no tiene tráfico."
+  who: "El proyecto es mío. Algunos commits de enero y varios de los de diciembre se escribieron con Claude, y esos commits lo dicen. El que arregla el preprocesamiento de la API no menciona a Claude. Las cifras se midieron en local en diciembre de 2026, con el pipeline corregido de la Parte 3. Las correcciones del 1 de enero de 2027 las hizo un agente de IA (Claude)."
 readerGuide:
-  summary: "El API de este proyecto puede registrar su predicción media, y nada la compara con la del test set. El chequeo semanal de drift no está activo, y lo que compararía son dos partes del mismo dataset. Para saber si un modelo desplegado sigue funcionando hacen falta los requests que recibió, cada uno con su predicción y la versión exacta que respondió."
+  summary: "La API de este proyecto puede registrar su predicción media, y nada la compara con la del test set. El chequeo semanal de drift no está activo, y lo que compararía son dos partes del mismo dataset. Para saber si un modelo desplegado sigue funcionando hacen falta los requests que recibió, cada uno con su predicción y la versión exacta que respondió."
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real: el drift es simulado y el dashboard es un boceto. Las cifras son mediciones locales sobre el test set. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), y los umbrales de alerta son puntos de partida que dependen de tu aplicación."
 ---
 
-> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | [← Parte 3: testing y serving skew](/es/post/anatomia-pipeline-mlops-parte-3/) | **Parte 4 (actual)**
+> **La serie:** [← Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | [← Parte 3: cinco veces el error](/es/post/anatomia-pipeline-mlops-parte-3/) | **Parte 4 (actual)**
 
 El modelo de este proyecto valora los distritos de su test set en 205.502 dólares de promedio. Si esos mismos distritos se preparan como los preparaba su API, el promedio sube a 313.737. La [Parte 3](/es/post/anatomia-pipeline-mlops-parte-3/) mide ese error y lo corrige.
 
 Si pasara en producción, ¿quién se daría cuenta?
 
-Hasta el 29 de diciembre de 2026, estas secciones eran el final de la Parte 3, que pregunta si el modelo que responde es el mismo que evaluaste. Aquí la pregunta es si sigue funcionando cuando llegan requests reales.
+La Parte 3 pregunta si el modelo que responde es el mismo que evaluaste. Aquí la pregunta es si sigue funcionando cuando llegan requests reales.
 
-## El API puede registrar la pista, pero nada la compara
+## La API puede registrar la pista, pero nada la compara {#el-api-puede-registrar-la-pista-pero-nada-la-compara}
 
 El logger de Weights & Biases de este proyecto (`api/app/core/wandb_logger.py`) guarda unas cuantas cifras de cada request si le das una API key:
 
@@ -38,23 +43,26 @@ wandb.log({
     "prediction/max": max(predictions),
     "performance/response_time_ms": response_time_ms,
     "model/version": model_version,
+    # ...
 })
 ```
 
 Ahí se vería el error. En todos esos distritos, la predicción media sería de 313.737 dólares, y nada en el repo la compara con los 205.502 del test set.
 
+En los requests de hasta 100 distritos, el logger guarda también cada precio predicho con dos de los nueve campos del distrito, el ingreso y la antigüedad de las viviendas. Con eso no alcanza para volver a pasar la fila por el modelo.
+
 ## El chequeo de drift compara el dataset consigo mismo {#drift}
 
-**Data drift** es cuando la distribución de tus features en producción cambia con respecto al entrenamiento. El repo incluye un script que calcula PSI (`scripts/monitor_drift.py`) y un workflow semanal, cuyo horario no se activa porque el archivo no está en la rama por defecto. Tal como vienen, comparan `train.parquet` contra `test.parquet`, y los dos salen de la misma división del mismo dataset, así que ese chequeo no puede encontrar drift. La pieza que falta es guardar los requests reales del API y comparar esos.
+**Data drift** es cuando la distribución de tus features en producción cambia con respecto al entrenamiento. El repo incluye un script que calcula PSI (`scripts/monitor_drift.py`) y un workflow semanal, cuyo horario no se activa porque el archivo no está en la rama por defecto. Tal como vienen, comparan `train.parquet` contra `test.parquet`, y los dos salen de la misma división del mismo dataset, así que ese chequeo no puede encontrar drift. La pieza que falta es guardar los requests reales de la API y comparar esos.
 
 Huyen distingue tres cambios en el capítulo 8 de *Designing Machine Learning Systems*, y no todos se notan en el mismo lugar. Imagina que suben los ingresos, pero a cada ingreso le sigue correspondiendo el mismo precio. Eso es *covariate shift*, y se ve en las entradas. (Los valores de entrenamiento de estos ejemplos son reales, del censo de 1990 del que viene el dataset; los de producción son hipotéticos.)
 
 ```python
 # Datos de training (censo de 1990), median_income en decenas de miles de dólares
-#   media = 3.87
+#   media = 3,88
 
 # Datos de producción hipotéticos, tras años de subidas salariales
-#   media = 5.50
+#   media = 5,50
 
 # El modelo recibe muchos más distritos de ingresos altos que los que vio en training
 ```
@@ -63,7 +71,7 @@ Si lo que sube son los precios, se mueve la distribución de lo que quieres pred
 
 ```python
 # Datos de training (censo de 1990)
-#   media de median_house_value = 206.856
+#   media de median_house_value = 207.195
 
 # Datos de producción hipotéticos, tras un boom inmobiliario
 #   media de median_house_value = 400.000
@@ -122,7 +130,7 @@ simulated +10% income  PSI=0.0325  KS p-value=1.2e-19
 simulated +40% income  PSI=0.4680  KS p-value=8.7e-249
 ```
 
-Mira la segunda fila. Con una subida del 10 %, KS grita (p = 1,2e-19) y PSI ni se inmuta (0,03). Con miles de filas, KS detecta diferencias reales pero pequeñas, y una alerta con `p < 0.05` sonaría a cada rato. Por eso usaría PSI para la alerta y KS para investigar.
+Mira la segunda fila. Con una subida del 10 %, KS da p = 1,2e-19, una señal clarísima, y el PSI se queda en 0,03, muy por debajo de su primer umbral. Con miles de filas, KS detecta diferencias reales pero pequeñas, y una alerta con `p < 0.05` sonaría a cada rato. Por eso usaría PSI para la alerta y KS para investigar.
 
 Si no quieres escribir cada test, Evidently elige uno por columna y arma el reporte (este es su API a partir de la versión 0.7):
 
@@ -146,7 +154,7 @@ drifted columns: {'count': 1.0, 'share': 0.1}
 
 Es una columna de diez, la del cambio simulado. El HTML muestra el test usado, el score y las distribuciones de cada columna.
 
-Las alertas pueden esperar a que cada intervalo tenga datos suficientes y a que la gente deje de probar el API con distritos inventados. Como regla general, actívalas cuando tengas varias semanas de tráfico real, cuando el MAPE (el error porcentual absoluto medio) en producción supere el 20,40 % del test set o cuando el modelo lleve meses sin reentrenar:
+Las alertas pueden esperar a que cada intervalo tenga datos suficientes y a que la gente deje de probar la API con distritos inventados. Como regla general, actívalas cuando tengas varias semanas de tráfico real, cuando el MAPE (el error porcentual absoluto medio) en producción supere el 20,40 % del test set o cuando el modelo lleve meses sin reentrenar:
 
 ```python
 # W&B logger extension (lo que agregarías a wandb_logger.py)
@@ -168,9 +176,9 @@ class WandBLogger:
 
 Con un chequeo semanal sobre datos reales, un cambio que pase el umbral aparece esa misma semana. Sin él, te enteras por la queja de un cliente o cuando te pones a calcular el MAPE de las predicciones viejas.
 
-## El 20,40 % esconde a los distritos del interior {#segments}
+## El 20,40 % esconde a los distritos del interior {#segments}
 
-El precio real suele llegar después que la predicción. Cuando llega, ya se puede medir el error en producción, y esta alerta salta cuando menos del 30 % de las predicciones cae a menos de un 10 % del valor real (en el test set, el modelo llega al 36,2 %):
+El precio real suele llegar después que la predicción. Cuando llega, ya se puede medir el error en producción, y esta alerta salta cuando menos del 30 % de las predicciones cae a menos de un 10 % del valor real (en el test set, el modelo llega al 36,2 %):
 
 ```python
 # ¿Cuántas predicciones están "muy mal"?
@@ -213,9 +221,9 @@ NEAR BAY         22.10     436
 NEAR OCEAN       20.57     572
 ```
 
-El promedio global, 20,40 %, esconde que el modelo falla más en los distritos del interior que cerca de la costa. Y mira `ISLAND`: el 50,45 % alarma hasta que ves que es una sola fila. Publica siempre el conteo junto al error.
+El promedio global, 20,40 %, esconde un rango. En los distritos a menos de una hora del mar (`<1H OCEAN`) el error es del 17,94 %, y en el interior, del 23,08 %. Junto a la bahía es casi igual de alto, 22,10 %. Y mira `ISLAND`: el 50,45 % alarma hasta que ves que es una sola fila. Publica siempre el conteo junto al error.
 
-Algunos fallos se pueden detectar antes de que lleguen los precios reales. Si las predicciones casi no varían, puede que el modelo esté roto o que las features lleguen mal. También merece un aviso una entrada muy por encima del máximo del entrenamiento. Y la latencia hay que mirarla en percentiles, porque en un promedio se pierden los requests más lentos.
+Algunos fallos se pueden detectar antes de que lleguen los precios reales. Si las predicciones casi no varían, puede que el modelo esté roto o que las features lleguen mal. También merece un aviso una entrada muy por encima del máximo del entrenamiento. Y la latencia, lo que tarda cada request, hay que mirarla en percentiles, porque en un promedio se pierden los más lentos. El percentil 99 (p99) es el tiempo que no superan 99 de cada 100 requests. La mitad no supera el p50.
 
 ```python
 # ¿Está el modelo prediciendo siempre el mismo valor?
@@ -293,9 +301,9 @@ Todo eso cabe en un dashboard de W&B o Grafana. Este es un diseño ilustrativo, 
 └──────────────────────────────────────────────┘
 ```
 
-## El API arranca aunque MLflow esté caído {#fallback}
+## La API arranca aunque MLflow esté caído {#fallback}
 
-Este patrón de resiliencia sí está bien resuelto. Al arrancar, el API busca el modelo en varios lugares, en orden, hasta que encuentra uno. Así lo hace el `ModelLoader` de `api/app/core/model_loader.py` (simplificado):
+Esta parte de la API sí funciona. Al arrancar, la API busca el modelo en varios lugares, en orden, hasta que encuentra uno. Así lo hace el `ModelLoader` de `api/app/core/model_loader.py` (simplificado):
 
 ```python
 def load_model(self) -> Any:
@@ -330,7 +338,7 @@ def load_model(self) -> Any:
 
 Yo lo llamo fallback en cascada. No lo confundas con el patrón *Cascade* de *Machine Learning Design Patterns*, que es otra cosa: dividir un problema en varios modelos encadenados.
 
-Si MLflow está caído al arrancar, el API carga el modelo desde Google Cloud Storage (GCS), y si GCS no responde, usa el local, siempre que los hayas configurado. Con el modelo ya en memoria, los dos pueden caerse sin afectar las predicciones. El mismo código sirve además para tres ambientes, y solo cambian las variables:
+Si MLflow está caído al arrancar, la API carga el modelo desde Google Cloud Storage (GCS), y si GCS no responde, usa el local, siempre que los hayas configurado. Con el modelo ya en memoria, los dos pueden caerse sin afectar las predicciones. El mismo código sirve además para tres ambientes, y solo cambian las variables:
 
 ```bash
 # Producción
@@ -349,7 +357,7 @@ docker run -v $(pwd)/models:/app/models \
            housing-api
 ```
 
-El costo se parece al problema de la Parte 3. Las tres fuentes pueden guardar versiones distintas, y el API arrancaría con un modelo viejo sin quejarse. Por eso cada respuesta debería registrarse con una versión exacta. El `model_version` que registra el API no siempre la tiene: cuando el modelo viene de GCS o del disco, es solo el nombre del archivo.
+El costo se parece al problema de la Parte 3. Las tres fuentes pueden guardar versiones distintas, y la API arrancaría con un modelo viejo sin quejarse. Por eso cada respuesta debería registrarse con una versión exacta. El `model_version` que registra la API de febrero muchas veces no es exacto. Con la configuración de producción de arriba es el alias, `models:/housing_price_model@production`, que puede pasar a otra versión. Cuando el modelo viene de GCS o del disco, es solo el nombre del archivo.
 
 ### Cuando la red falla, arrancar puede tomar minutos
 
@@ -384,7 +392,7 @@ def load_from_gcs(self, bucket_name, blob_path):
     return pickle.loads(blob.download_as_bytes())
 ```
 
-El API ya tiene `/health`, que dice si el modelo está cargado. Falta uno que además revise las dependencias (`settings` y `model_loader` son los del propio API):
+La API ya tiene `/health`, que dice si el modelo está cargado. Falta uno que además revise las dependencias (`settings` y `model_loader` son los del propio API):
 
 ```python
 from fastapi import APIRouter
@@ -432,9 +440,9 @@ Con MLflow caído, sin credenciales de GCS y con un modelo simulado ya cargado, 
 }
 ```
 
-Eso te dice a ti, que estás de guardia, qué está roto. Para Cloud Run o Kubernetes sigue usando `/health`, porque un API «degraded» con el modelo en memoria sigue funcionando y no quieres que lo reinicien porque se cayó MLflow.
+Eso te dice a ti, que estás de guardia, qué está roto. Para Cloud Run o Kubernetes sigue usando `/health`, porque una API «degraded» con el modelo en memoria sigue funcionando y no quieres que lo reinicien porque se cayó MLflow.
 
-Un circuit breaker, en cambio, aquí no protegería nada: el API carga el modelo una sola vez y no consulta MLflow en cada predicción. Tendría sentido si agregaras una tarea que revise cada cierto tiempo si hay una versión nueva. Sin el breaker, cada revisión contra un MLflow caído espera el timeout completo. Con él, tras cinco fallos deja de intentarlo por 60 segundos, y el API sigue sirviendo el modelo que ya tiene.
+Un circuit breaker, en cambio, aquí no protegería nada: la API carga el modelo una sola vez y no consulta MLflow en cada predicción. Tendría sentido si agregaras una tarea que revise cada cierto tiempo si hay una versión nueva. Sin el breaker, cada revisión contra un MLflow caído espera el timeout completo. Con él, tras cinco fallos deja de intentarlo por 60 segundos, y la API sigue sirviendo el modelo que ya tiene.
 
 ```python
 from circuitbreaker import circuit
@@ -456,21 +464,21 @@ Es decir, la fila tal como llegó, lo que respondió el modelo y la versión exa
 | Qué | Por qué | Costo | Cuándo |
 |---|---|---|---|
 | Drift sobre los inputs reales en lugar de `test.parquet` | El modelo falla sin avisar | Medio | Los requests, desde el día 1; las alertas, con tráfico |
-| Seguimiento del error en producción | No sabes si el modelo se degrada | Bajo | En cuanto tengas precios reales, con una alerta si el MAPE supera con claridad el 20,40 % |
+| Seguimiento del error en producción | No sabes si el modelo se degrada | Bajo | En cuanto tengas precios reales, con una alerta si el MAPE supera con claridad el 20,40 % |
 | Dashboards con Grafana y Prometheus | Se depura mejor | Medio | Cuando haya más de una persona de guardia |
 | Circuit breaker | Poco impacto: el modelo se carga una vez | Bajo | Si consultas MLflow mientras sirves |
 
 `/health/deep`, los timeouts y los reintentos van justo después de [los tests](/es/post/anatomia-pipeline-mlops-parte-3/#testing). Cuando el PSI pase de 0,2, investiga primero y reentrena después.
 
-Pide dos cosas por adelantado: una versión exacta en cada respuesta, que el API no siempre tiene, y una forma de unir esa respuesta con el precio que llega más tarde. A cambio, el día que el promedio se mueva puedes pasar las filas guardadas por el pipeline que evaluaste. Si las predicciones coinciden, revisa qué llegó: otros distritos, o las mismas columnas en otras unidades. Si no coinciden, el API no está sirviendo lo que evaluaste, que es lo que pasó aquí.
+Pide dos cosas por adelantado: una versión exacta en cada respuesta, que la API no siempre tiene, y una forma de unir esa respuesta con el precio que llega más tarde. A cambio, el día que el promedio se mueva puedes pasar las filas guardadas por el pipeline que evaluaste. Si las predicciones coinciden, revisa qué llegó: otros distritos, o las mismas columnas en otras unidades. Si no coinciden, la API no está sirviendo lo que evaluaste, que es lo que pasó aquí.
 
 ## Referencias y recursos
 
 - Huyen, C. (2022). *Designing Machine Learning Systems*. O'Reilly. El capítulo 8 trata del drift y el monitoreo.
 - Lakshmanan, V., Robinson, S. y Munn, M. (2020). *Machine Learning Design Patterns*. O'Reilly. De ahí viene el patrón *Cascade*.
-- [Evidently AI](https://evidentlyai.com/) para el reporte de drift, [Weights & Biases](https://wandb.ai/) para lo que registraba el API y [MLflow](https://mlflow.org/) para el registry.
+- [Evidently AI](https://evidentlyai.com/) para el reporte de drift, [Weights & Biases](https://wandb.ai/) para lo que registraba la API y [MLflow](https://mlflow.org/) para el registry.
 - El código de febrero de 2026: [`wandb_logger.py`](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/api/app/core/wandb_logger.py), [`monitor_drift.py`](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/scripts/monitor_drift.py) y [su workflow](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/.github/workflows/mlops-model-monitoring.yml), y [`model_loader.py`](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/api/app/core/model_loader.py).
 
 ---
 
-**[← Parte 3: Testing, Training/Serving Skew y Preparación para Producción](/es/post/anatomia-pipeline-mlops-parte-3/)** | **[Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)**
+**[← Parte 3: el mismo modelo con cinco veces el error](/es/post/anatomia-pipeline-mlops-parte-3/)** | **[Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/)**

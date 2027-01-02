@@ -1,7 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 title: "What Should an Agent Remember? Album Narratives with LangGraph and MLflow"
 description: "With only an album's last three songs, an agent got 3.22 out of 4 for coverage from a model judge; with all of it, 3.28. No answer cited the first half."
 categories: ["Engineering", "Music Analysis"]
@@ -10,9 +10,9 @@ draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "A fluent account of an album can lose the evidence connecting its beginning and ending"
 gist:
-  holds: "With only the last three songs, the agent spent 74.4% less and the judge barely noticed, although it never cited the album's first half."
-  fails: "That the automated judge can tell what an agent remembers: it missed that absence."
-  who: "A model wrote the song cards and an automated judge gave the scores. No person validated them."
+  holds: "With only the last three songs, the agent used 74.4% fewer input tokens per answer. The judge's coverage score barely moved, although no answer cited the album's first half."
+  fails: "That the coverage score can tell you what an agent remembers. The judge's support score did fall, from 2.81 to 2.19 out of 4."
+  who: "One model wrote the song cards and another gave the scores. No person validated either."
 readerGuide:
   summary: "Given only the last three songs of an album, an agent used 74.4% fewer input tokens per answer on average, and an automated judge gave it almost the same coverage score it earned with the whole album. None of its answers cited a song from the first half, though every question was built around a pair with one song from each half. The post proposes releasing each memory policy with a contract that says which evidence must survive."
   scope: "Four albums, twelve questions, lyric cards written by a model, and an automated judge. It doesn't measure sound or a listener's attention, and no person validated the cards. The design proposed at the end isn't measured here."
@@ -25,13 +25,13 @@ readerGuide:
 
 Ask an agent to connect two distant songs on an album, and let it see notes on the last three songs only. It answers every time, fluently. A judge model gives it an average of 3.22 out of 4 for covering the question. With the whole album in front of it, the average was 3.28.
 
-Three songs also cut the average input per answer by 74.4%. That looks like a bargain until you check the sources. Not one of its 36 answers cites a song from the first half. It didn't have any, and it never once abstained.
+Three songs also cut the average input per answer by 74.4%, counted in tokens, the word fragments a model reads and is billed by. That looks like a bargain until you check the sources. Not one of its 36 answers cites a song from the first half. It didn't have any, and it never once abstained.
 
 In my [previous post on MLflow](/post/2026-09-08-mlflow-prompt-engineering/), I argued that a prompt belongs in the release process because changing an instruction changes application behavior. Choosing what an agent remembers changes it too. In my research on musical narratives, the question becomes how much context we can remove before we lose the evidence that connects two distant songs, and how we'd find out.
 
 ## With three songs, almost the same coverage as the whole album
 
-The pilot uses four albums and asks three questions about each: one about a distant return, one about a change in stance, and one looking for evidence against a single smooth story. Every question has a designated pair of songs, one from each half, at least four positions apart. Eight of the questions ask outright for a song from each half. The other four ask for two songs at least four positions apart. The last three songs on an album can't satisfy either request. The agent doesn't read lyrics. It reads one analytical card per song, and the policies differ only in how much of those cards gets through:
+The pilot was built with LangGraph, a library that arranges an agent as a graph of steps, and recorded with MLflow, which keeps each run's prompts, outputs, and scores. It uses four albums and asks three questions about each: one about a distant return, one about a change in stance, and one looking for evidence against a single smooth story. Every question has a designated pair of songs, one from each half, at least four positions apart. Eight of the questions ask outright for a song from each half. The other four ask for two songs at least four positions apart. The last three songs on an album can't satisfy either request. The agent doesn't read lyrics. It reads one analytical card per song, and the policies differ only in how much of those cards gets through:
 
 | Policy | Context supplied to the generator | Main risk |
 | --- | --- | --- |
@@ -51,11 +51,11 @@ A second model scores each answer from 0 to 4 on coverage (does it address both 
 | Selective 6 | 1,589.7 | 54.0% | 63.9% | 3.39 | 2.72 |
 | Rolling summary | 395.3 | 88.6% | 12.5% | 2.86 | 2.03 |
 
-{{< figure src="/img/album-memory/tokens-coverage.svg" alt="Four memory policies compared by generation input tokens against model-judged coverage and designated evidence recall. Selective six uses about 1590 input tokens and has 64 percent evidence recall; the full archive uses about 3457 and has 54 percent recall." caption="Observed pilot results. Similar judge scores conceal substantial differences in evidence retrieval. Small dots show album means, not confidence intervals." >}}
+{{< figure class="wide" link="/img/album-memory/tokens-coverage.svg" src="/img/album-memory/tokens-coverage.svg" alt="Three panels compare four memory policies. Judge coverage runs from 2.86 to 3.39 out of 4 and judge support from 2.03 to 2.81, while the designated evidence cited runs from 12.5 percent for the rolling summary to 63.9 percent for selective six. Each policy lists its input tokens per answer, from 395 to 3,457." caption="Pilot results. The small dots are the means of each album, not confidence intervals." >}}
 
 Between the full archive and the recent three, coverage barely moves. Support does fall, from 2.81 to 2.19, and it's the only one of the two scores that gives any warning. Recall falls by more than two thirds, from 54.2% to 16.7%, though [part of that drop is debatable](#six-ids-didnt-match-the-references). For the rolling summary it's down to 12.5%, while the judge still records 2.86 for coverage.
 
-Selective six is the promising candidate. It uses roughly half the full archive's input tokens and cites more of the designated evidence, 63.9%. It picks cards with TF-IDF over single words and word pairs, with no extra model call or embedding service, then puts them back in album order. It doesn't win everywhere. Its support is slightly below the full archive's, and its recall runs from 72.2% on *De todas las flores* to 50% on *Californication*. The opening card and the last two take half the slots whatever the question is, and a search over words can miss a paraphrase. Six was a setting fixed for the experiment and never optimized. Since some cards are longer than others, it isn't a token budget either.
+Selective six is the promising candidate. It uses roughly half the full archive's input tokens and cites more of the designated evidence, 63.9%. It picks cards with TF-IDF, which matches words and gives the rare ones more weight, over single words and word pairs, with no extra model call or embedding service, then puts them back in album order. It doesn't win everywhere. Its support is slightly below the full archive's, and its recall runs from 72.2% on *De todas las flores* to 50% on *Californication*. The opening card and the last two take half the slots whatever the question is, and a search over words can miss a paraphrase. Six was a setting fixed for the experiment and never optimized. Since some cards are longer than others, it isn't a token budget either.
 
 ## None of those answers cited both halves
 
@@ -100,7 +100,7 @@ def answer(state):
 
 The graph, meanwhile, does hold the whole album. It connects `ingest → select → answer → validate`, and ingestion loops until every card is stored. The policy acts in `select`.
 
-{{< figure src="/img/album-memory/memory-architecture.svg" alt="Private lyrics become anonymous evidence cards. LangGraph stores cards, selects memory, generates an interpretation, and validates it. MLflow records prompts, traces, tokens, and evaluations." caption="The implemented memory experiment. Storage and generation context are separate decisions." >}}
+{{< figure class="wide" link="/img/album-memory/memory-architecture.svg" src="/img/album-memory/memory-architecture.svg" alt="Six steps in order: private lyrics, anonymous cards, an archive in LangGraph that stores every card, the selection where the policy acts, an answer written from what was selected, and a check by code and a judge model. MLflow records every run." caption="The experiment as it ran. What gets stored and what reaches the model are decided in different steps." >}}
 
 Each combination of album, policy, question, and repetition runs in its own thread, so no case inherits another's memory:
 
@@ -124,7 +124,7 @@ result = graph.invoke(
 
 These are excerpts from the experiment, not a standalone application. `build_graph`, the prompts, and the input files are in the downloadable code. Every case rebuilds its archive to make the isolation explicit, which costs local computation and checkpoint storage but no additional model calls. In production you'd normally ingest the album once and reuse it.
 
-This is where a checkpointer can mislead you. The [LangGraph memory documentation](https://docs.langchain.com/oss/python/langgraph/add-memory) distinguishes a thread's state from memory shared across sessions, and that distinction needs a second one next to it: **stored state is not automatically model input**. A checkpoint can keep an entire album while the next call sees six cards. Adding one doesn't save tokens, and it doesn't guarantee that the evidence arrives. (The `InMemorySaver` in this pilot also lives inside the process and won't survive a restart.)
+This is where a checkpointer, the piece that saves the graph's state at each step, can mislead you. The [LangGraph memory documentation](https://docs.langchain.com/oss/python/langgraph/add-memory) distinguishes a thread's state from memory shared across sessions, and that distinction needs a second one next to it: **stored state is not automatically model input**. A checkpoint can keep an entire album while the next call sees six cards. Adding one doesn't save tokens, and it doesn't guarantee that the evidence arrives. (The `InMemorySaver` in this pilot also lives inside the process and won't survive a restart.)
 
 Calling this attention doesn't help either. People use that word for a listener's concentration, for the weights inside a transformer, and for whatever an application puts in front of its model. You can't see the first two from an API response. You can see the third: which cards arrived, how many tokens the provider reports, and what evidence made it into the answer.
 
@@ -190,7 +190,7 @@ With *Abbey Road*, what matters is juxtaposition. "Maxwell's Silver Hammer" and 
 
 In *De todas las flores*, the cards move through solitude in "Vine solita," longing in "Pasan los días," healing in "María la curandera," gratitude toward death in "Muerte," and farewell in "Que te vaya bonito Nicolás." You could call that a recovery, except that the last songs still carry a loss. Nature seems to change roles along the way, from release to remedy to company at the goodbye.
 
-{{< figure src="/img/album-memory/theme-profiles.svg" alt="Four heatmaps display eight model-annotated themes in track order for Californication, Infest, Abbey Road, and De todas las flores. Ratings range from absent to central." caption="Model-annotated thematic profiles. These are ordinal readings of lyrics, not acoustic measurements or validated emotional trajectories." >}}
+{{< figure class="wide" link="/img/album-memory/theme-profiles.svg" src="/img/album-memory/theme-profiles.svg" alt="Four heatmaps display eight model-annotated themes in track order for Californication, Infest, Abbey Road, and De todas las flores. Ratings range from absent to central." caption="Model-annotated thematic profiles. These are ordinal readings of lyrics, not acoustic measurements or validated emotional trajectories." >}}
 
 The numbers on the cards don't pick this up. The tension scale often gives the same value to very different situations, and a 3 can't say whether a song is confronting someone, grieving, or accepting death. The written claims tell you more. That points to what would be worth storing: **relations with provenance**, meaning what returns, what changes, what contradicts the proposed reading, and which songs support each one.
 
@@ -205,7 +205,7 @@ There was a simpler way to look for an arc, which is to measure whether each son
 | *Abbey Road* | 0.623 | 0.633 | 0.560–0.710 |
 | *De todas las flores* | 0.781 | 0.756 | 0.701–0.815 |
 
-{{< figure src="/img/album-memory/order-continuity.svg" alt="Observed adjacent theme similarity falls within the central 95 percent of shuffled-order reference values for each of the four albums." caption="A descriptive ordering diagnostic. A smooth theme sequence is only one possible kind of structure, and this representation excludes musical transitions." >}}
+{{< figure class="wide" link="/img/album-memory/order-continuity.svg" src="/img/album-memory/order-continuity.svg" alt="The similarity between neighboring songs falls within the central 95 percent of shuffled-order reference values for each of the four albums." caption="The scale starts at 0.5. The ratings come from the lyrics, so the musical transitions between songs aren't counted." >}}
 
 All four albums land inside the central range of their own shuffles. *Californication* sits near the top edge and *Abbey Road* a little below its mean, but four exploratory comparisons don't entitle anyone to pick the most striking one and call it a finding. These profiles barely separate the real order from other possible ones, and that says nothing about how good the albums are as narratives.
 
@@ -281,7 +281,7 @@ The contract takes human work. Someone has to say what evidence each question ne
 
 ## Reproduce and inspect
 
-The [experiment package](/examples/album-memory-study.zip) has the code, the lockfile, design and execution notes, the provenance manifest, the 56 cards, the final memories, the questions, the six corrected IDs with the reason for each, all 144 answer records, aggregate CSVs, figure generators, and a verification report. It leaves out full lyrics, credentials, the MLflow database, and local traces. You can open the [policy means](/examples/album-memory/policy_means.csv) and [album means](/examples/album-memory/album_means.csv) directly.
+The [experiment package](/examples/album-memory-study.zip) has the code, the lockfile, design and execution notes, the provenance manifest, the 56 cards, the final memories, the questions, the six corrected IDs with the reason for each, all 144 answer records, aggregate CSVs, figure generators, and a verification report. It leaves out full lyrics, credentials, the MLflow database, and local traces. The figures on this page were redrawn from the same data on January 1, 2027, in both languages and with a version for phones; the package keeps the original generators. You can open the [policy means](/examples/album-memory/policy_means.csv) and [album means](/examples/album-memory/album_means.csv) directly.
 
 The pilot ran on MLflow 3.16.0, LangGraph 1.2.11, OpenAI Python 3.10.0, and Python 3.13. `gpt-4o-mini` annotated, summarized, and answered; `gpt-4.1-mini` wrote the questions and judged. The README explains how to fetch the lyrics with your own credentials and rerun each stage. You can redo the aggregation offline. A new run may give different results, because the models behind those aliases and the source pages change, which is why the resolved model and the output of every call were saved.
 

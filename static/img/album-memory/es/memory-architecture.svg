@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 404" role="img" lang="es" aria-labelledby="title description">
+<title id="title">Se guarda todo; al modelo le llega lo que se selecciona</title>
+<desc id="description">El experimento tal como se hizo. Las letras completas se quedan en una caché privada.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="404" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">Se guarda todo; al modelo le llega lo que se selecciona</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">El experimento tal como se hizo. Las letras completas se quedan en una caché privada.</text>
+<rect x="30.0" y="85.5" width="313.3" height="104.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="42.0" y="109.5" font-size="15" fill="#008f83" font-weight="700">1. Letras</text>
+<text x="42.0" y="132.0" font-size="13.5" fill="#24343a">De Genius, en una caché privada.</text>
+<rect x="383.3" y="85.5" width="313.3" height="104.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="395.3" y="109.5" font-size="15" fill="#008f83" font-weight="700">2. Fichas</text>
+<text x="395.3" y="132.0" font-size="13.5" fill="#24343a">Un modelo anota cada canción sin saber</text>
+<text x="395.3" y="149.6" font-size="13.5" fill="#24343a">el título ni el artista.</text>
+<rect x="736.7" y="85.5" width="313.3" height="104.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="748.7" y="109.5" font-size="15" fill="#008f83" font-weight="700">3. Archivo</text>
+<text x="748.7" y="132.0" font-size="13.5" fill="#24343a">LangGraph guarda todas las fichas, en</text>
+<text x="748.7" y="149.6" font-size="13.5" fill="#24343a">orden.</text>
+<rect x="30.0" y="223.5" width="313.3" height="104.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="42.0" y="247.5" font-size="15" fill="#008f83" font-weight="700">4. Selección</text>
+<text x="42.0" y="270.0" font-size="13.5" fill="#24343a">Aquí actúa la política: todo, tres</text>
+<text x="42.0" y="287.6" font-size="13.5" fill="#24343a">recientes, resumen o selectiva.</text>
+<rect x="383.3" y="223.5" width="313.3" height="104.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="395.3" y="247.5" font-size="15" fill="#008f83" font-weight="700">5. Respuesta</text>
+<text x="395.3" y="270.0" font-size="13.5" fill="#24343a">El modelo ve solo lo seleccionado. Cita</text>
+<text x="395.3" y="287.6" font-size="13.5" fill="#24343a">o se abstiene.</text>
+<rect x="736.7" y="223.5" width="313.3" height="104.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="748.7" y="247.5" font-size="15" fill="#008f83" font-weight="700">6. Revisión</text>
+<text x="748.7" y="270.0" font-size="13.5" fill="#24343a">El código comprueba los ID y un juez</text>
+<text x="748.7" y="287.6" font-size="13.5" fill="#24343a">automático pone las notas.</text>
+<line x1="345.3" y1="137.5" x2="381.3" y2="137.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="698.7" y1="137.5" x2="734.7" y2="137.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M893.3 190.5V206.5H186.7V221.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<line x1="345.3" y1="275.5" x2="381.3" y2="275.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="698.7" y1="275.5" x2="734.7" y2="275.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="30.0" y="343.5" width="1020.0" height="38.0" fill="#ecebf7" stroke="#b9b8dd" rx="6"/>
+<text x="42.0" y="367.5" font-size="14" fill="#24343a">MLflow registra cada ejecución: prompts, trazas, tokens y notas.</text>
+</g>
+</svg>

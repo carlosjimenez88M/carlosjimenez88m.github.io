@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-12-29T18:00:00-06:00
+lastmod: 2027-01-01
 title: "Two Opposite Queries, One Answer: A Test for Embeddings and Rerankers"
 description: "When two sentences differ only in what happened first, four embedding models often give opposite queries the same answer. One reranker does much better, another barely does, and you can run the test on yours."
 categories: ["Engineering"]
@@ -11,7 +12,7 @@ bridge_line: narrative-arcs
 images: ["/img/social/two-opposite-queries.png"]
 socialImageAlt: "Two opposite queries, one answer: a test for embeddings and rerankers."
 gist:
-  holds: "Four models often gave the same answer to two opposite searches made of the same words. One reranker helped a lot; the other, hardly at all."
+  holds: "Between two sentences with the same words, four embedding models often picked the same one for opposite queries. One reranker, a model that reads the query and the sentence together, helped a lot; the other, hardly at all."
   fails: "A rate you can apply to your documents. You have to run the test on your own sentences."
   who: "A model wrote the sentences and five others reviewed them. No person has validated them."
 readerGuide:
@@ -43,7 +44,7 @@ It returns the second one every time. When the query switches to saying the oppo
 
 ## 210 pairs where counting words won't help
 
-The question comes from a study of mine on [25 years of Queens of the Stone Age lyrics](/post/2026-11-03-qotsa-from-loop-to-arc/). In it, three passages had their lines put in reverse order, and to the three models that read them they were still almost the same passage. There were also twelve sets of three sentences (one, another that says the same thing, and another that says something different), and both of OpenAI's models missed the two where the participants trade places. These results suggest that embeddings may lose the relations between passages: who acts on whom, in what order, under what condition. A song can't settle it, because from one passage to the next the words, the length, and the topic all change at once. What was missing was a text where the relation was the only thing that changed.
+The question comes from a study of mine on [25 years of Queens of the Stone Age lyrics](/post/2026-11-03-qotsa-from-loop-to-arc/). In it, three passages had their lines put in reverse order, and to the three models that read them they were still almost the same passage. There were also twelve sets of three sentences (one, another that says the same thing, and another that says something different), and both of OpenAI's models missed the two where the participants trade places. That's thin evidence, but it suggests that embeddings may lose the relations between passages: who acts on whom, in what order, under what condition. A song can't settle it, because from one passage to the next the words, the length, and the topic all change at once. What was missing was a text where the relation was the only thing that changed.
 
 The test is 210 pairs like the one about the hatch, synthetic and in English. In 70 the order is reversed (what happened first, what caused what), in 70 the roles (who hands the key to whom), and in 70 the condition (*if*, *only if*). The two sentences in a pair have exactly the same words, and each one is looked up with two queries: one names things in that sentence's order, and the other in the order of the opposite one. That makes 840 comparisons, and shortcuts are no help. Counting words always ends in a tie, and going by whatever is named first gets half of them right. Both score 0.500, the same as a coin.
 
@@ -51,7 +52,9 @@ The test is 210 pairs like the one about the hatch, synthetic and in English. In
 
 A language model wrote the sentences, and one from another family checked whether each query says the same thing as its own sentence and not the same as the opposite one. It accepted all four comparisons in 70 of the 210 pairs: 51 about roles, 14 about order, and 5 about condition. Of the 35 about cause and effect, it accepted none. The auditor slips too. *Tessa offered shelter to Devon during the blackout* was left out, along with its reverse, because with the query in the passive it made no difference to the auditor who was sheltering whom.
 
-**No person has validated the pairs yet**, neither the 70 nor the rest. Four language models from different families (Gemini, Grok, Muse, and Claude) [reviewed all 210](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review) after the results were published, without seeing the expected answer or the auditor's verdict. When they picked one of the two sentences, it was almost always the expected one: 2,734 times out of 2,736. But they agreed barely more than chance would on which queries are bad paraphrases (Krippendorff's alpha of 0.04, where 0 is chance and 1 is full agreement). All four accepted 64 complete pairs. Another 112 got a majority, and in 109 of those only Grok objected. There's no record of which model wrote the sentences, so it may be from the same family as one of the four.
+**No person has validated the pairs yet**, neither the 70 nor the rest. Four language models from different families (Gemini, Grok, Muse, and Claude) [reviewed all 210](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review) after the results were published, without seeing the expected answer or the auditor's verdict. When they picked one of the two sentences, it was almost always the expected one: 2,734 times out of 2,736. The other 624 times they didn't pick, nearly always because the query changed some detail of the sentence. They agreed barely more than chance would on which queries those were (Krippendorff's alpha of 0.04, where 0 is chance and 1 is full agreement). All four accepted 64 complete pairs. Another 112 got a majority, and in 109 of those only Grok objected. The remaining 34 didn't pass. There's no record of which model wrote the sentences, so it may be from the same family as one of the four.
+
+Two pairs turned out to be badly written, one about order and one about condition: their queries say something different from their sentences. Neither is among the 70. They're still in the 210 so that the published figures can be reproduced, and without them no model's accuracy moves by as much as 0.004.
 
 Two people still have to review the 140 the auditor didn't confirm. Until then, the main results come twice: on the 70 confirmed pairs, which the test's design puts first, and on all 210.
 
@@ -63,7 +66,7 @@ A coin would pick the same sentence for all four queries in one pair out of eigh
 
 Over all 210 pairs, order is where it happens most, tied with condition in E5 small. The same can't be said of the 64 that Gemini, Grok, Muse, and Claude all accepted. BGE-M3 repeats its answer in 6 of 12 order pairs and in 14 of 24 condition pairs, and E5 small in 9 of 12 and in 22 of 24. That's too few to know where it happens most, though the four embedding models still repeat it often on order, in 6 to 10 of the 12.
 
-This table counts the order pairs where each model repeats its answer, with its 95% interval:
+This table counts the order pairs where each model repeats its answer, with its 95% interval, the range of rates that so few pairs are compatible with:
 
 | Model | The 14 the auditor confirmed | All 70 |
 | --- | :---: | :---: |
@@ -79,7 +82,7 @@ Fourteen pairs written by a model and checked by no person are enough to show th
 
 *Nadia handed the backup key to Omar. Omar handed the backup key to Nadia.* The key ends up in different hands. Given the query *Omar received the spare key from Nadia*, which says the same thing as the first sentence, BGE-M3 returns the second, the one that also starts with Omar. In 37 of the 70 role pairs it does that with all four queries, when a coin would in about 4, and in only 5 does it repeat its answer. The same model fails in two different ways, depending on what changes in the sentence.
 
-Word order misleads three of the four. When the query tells things in the opposite order from the right sentence, MiniLM, BGE-M3, and E5 large lose accuracy: **between 25 and 49 points on the 70 pairs the auditor confirmed, and between 16 and 29 on all 210.** The mix explains the gap between those ranges. Word order misleads most when the roles change, and roles are 51 of the 70 but only a third of the 210. In the other two types, the query in the opposite order also uses a different template, so part of the drop may come from that. E5 small barely changes, because it hardly ever follows that order. It repeats its answer.
+Word order misleads three of the four. When the query tells things in the opposite order from the right sentence, MiniLM, BGE-M3, and E5 large lose accuracy: **between 25 and 49 percentage points on the 70 pairs the auditor confirmed, and between 16 and 29 on all 210.** The mix explains the gap between those ranges. Word order misleads most when the roles change, and roles are 51 of the 70 but only a third of the 210. In the other two types, the query in the opposite order also uses a different template, so part of the drop may come from that. E5 small barely changes, because it hardly ever follows that order. It repeats its answer.
 
 Repeating the answer and following the word order both get exactly two out of four, and in the average you can't tell them apart. On the 70 confirmed pairs the four models score between 0.571 and 0.732; on all 210, between 0.538 and 0.671. A 0.6 doesn't tell you whether the model is wavering, repeating itself, or copying the query's word order. To find out, you have to look at the four answers in each pair together.
 
@@ -91,7 +94,7 @@ With conditions, how you say it seems to matter. On the 35 pairs with *if*, like
 
 An embedding model encodes each text on its own. A *reranker* gets the query and the sentence at the same time and scores the two as a unit. BGE's, built on the same base as BGE-M3, gets all four queries right in 105 of the 210 pairs; BGE-M3 does in 33. Accuracy goes from 0.611 to 0.932 on the 70 confirmed pairs, and from 0.610 to 0.826 on all 210. The first figure may be generous, because the auditor reads both sentences together too, and it may have confirmed the pairs that are easiest for a reranker. On the 140 it didn't confirm, the lead is half as large but still there: 0.773 against 0.609. On the 64 that Gemini, Grok, Muse, and Claude all accepted, it's 0.852 against 0.621.
 
-Reading them together guarantees nothing. MS MARCO MiniLM, a light reranker widely used in production, stays at 0.561 on the 70 pairs and 0.556 on the 210. On the confirmed ones, it's right 84% of the time when word order helps and 29% when it gets in the way. Its average is almost the same as that of MiniLM, the embedding model, and they fail for different reasons: MiniLM repeats its answer in 113 pairs, while MS MARCO repeats it in 54 and follows the query's word order in 49.
+Reading them together guarantees nothing. MS MARCO MiniLM, a light reranker, stays at 0.561 on the 70 pairs and 0.556 on the 210. On the confirmed ones, it's right 84% of the time when word order helps and 29% when it gets in the way. Its average is almost the same as that of MiniLM, the embedding model, and they fail for different reasons: MiniLM repeats its answer in 113 pairs, while MS MARCO repeats it in 54 and follows the query's word order in 49.
 
 ## Neither another reading of the vector nor another instruction changed it
 
@@ -145,7 +148,7 @@ That one pair brings out all three behaviors, as the hatch does: E5 small gives 
 
 Always write all four queries, two per sentence and in both orders, because with fewer you can't see which of the two ways the model is failing. They don't have to be in English. And have somebody who knows the documents check them, because a loose paraphrase costs the model points it didn't deserve to lose. `validate_items.py` does a first automatic pass, in English only, with the same auditor that got Tessa and Devon wrong. The [README](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark) explains how to use it and which options some models need.
 
-Once you've picked a model, the same test can keep an eye on it in continuous integration:
+Once you've picked a model, the same test can keep an eye on it in continuous integration, the checks that run each time the code changes:
 
 ```bash
 python run_benchmark.py --models ./my-model --items my-pairs.json --min-acc 0.85

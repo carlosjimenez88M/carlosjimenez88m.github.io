@@ -88,7 +88,7 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 
 **Question:** Do thresholded embedding similarities and a model judge agree about continuity in multilingual lyrics?
 
-**Status:** Exploratory analysis of one album, with a revised interpretation dated September 27, 2026. Published aggregate exports can be inspected; this editorial revision did not rerun embedding generation or validate the judge against human readers.
+**Status:** Exploratory analysis of one album, revised on January 1, 2027. With the 44 pairs of identical lines set aside, four of the five embedding models still mark more breaks where the language changes; E5 doesn't. A model judge marks more breaks there too. The recount used the saved vectors: no model was called again, and no human reader has checked the judge. The linked tables count all 382 pairs.
 
 [Read the Aquamosh study](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) · [Cross-model aggregate table](/examples/editorial-review-2026/cross_model_invariance.csv) · [Judge comparison table](/examples/editorial-review-2026/llm_judge_stratified.csv)
 

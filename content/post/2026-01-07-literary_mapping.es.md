@@ -3,8 +3,8 @@ math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
 lastmod: 2027-01-01
-title: "Novelas navideñas en un mapa de embeddings: el par más cercano parece publicidad"
-description: "Puse en un mapa fragmentos de novelas navideñas para ver qué autores se parecían más. El primer lugar parece publicidad de editorial, no literatura."
+title: "Novelas navideñas en un mapa de embeddings: el par más cercano es publicidad"
+description: "Puse en un mapa fragmentos de novelas navideñas para ver qué autores se parecían más. El primer lugar resultó ser dos listas de precios de editorial."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
 series:
@@ -12,19 +12,25 @@ series:
   - LLMs
   - Embeddings
 images: ["/img/social/literary-mapping.png"]
-socialImageAlt: "Novelas navideñas en un mapa de embeddings: el par más cercano parece publicidad"
+socialImageAlt: "Novelas navideñas en un mapa de embeddings: el par más cercano es publicidad"
+editorialNote:
+  date: "1 de enero de 2027"
+  text: "Los 1.867 fragmentos se reconstruyeron desde los mismos archivos públicos, y los que se comentan aquí se abrieron completos. El par más cercano son dos catálogos de editorial, otro par comparte un apellido, y el código había perdido tres libros sin avisar. Los gráficos se rehicieron en cada idioma."
 gist:
-  holds: "El mapa reconoce libros, y a veces restos de la edición. Señala pares de pasajes que conviene abrir y leer."
-  fails: "Que mida emociones, temas o inspiración entre autores. Nada de eso se midió. Tampoco separa géneros."
-  who: "Un ejercicio mío de enero de 2026, con un modelo de Google y novelas en inglés de dominio público. Nadie más ha leído ni anotado los pasajes."
+  holds: "El mapa reconoce libros, y restos de la edición. Señala pares de pasajes que conviene abrir y leer."
+  fails: "Que mida emociones, temas o inspiración entre autores. Nada de eso se midió. Tampoco forma grupos claros: ninguna división, de 2 a 12 grupos, separa bien los fragmentos."
+  who: "Un ejercicio mío de enero de 2026, con un modelo de Google y novelas en inglés de dominio público. Un agente de IA reconstruyó los fragmentos y leyó seis en enero de 2027. Nadie más ha anotado los pasajes."
 readerGuide:
-  summary: "Un mapa de embeddings hecho con 39 textos navideños, algunos repetidos. Lo que se reconoce en él son libros concretos antes que temas, y el parecido más alto entre los cinco autores con más fragmentos parece material de editorial. Sirve para saber qué pasajes vale la pena abrir."
-  scope: "Análisis exploratorio de un corpus pequeño y con libros repetidos, ejecutado en enero de 2026 con un modelo que la API de Gemini ya no ofrece. La distancia y la varianza proyectada piden interpretación; no miden la emoción ni la trama."
+  summary: "Un mapa de embeddings hecho con 37 libros navideños. Lo que se reconoce en él son libros concretos, y el parecido más alto entre los cinco autores con más fragmentos es el de dos listas de precios de editorial. Sirve para saber qué pasajes abrir, y hay que abrirlos."
+  scope: "Análisis exploratorio de un corpus pequeño y con libros repetidos, ejecutado en enero de 2026 con un modelo que la API de Gemini ya no ofrece. Ni la distancia entre fragmentos ni la curva de cada libro miden la emoción o la trama."
+  resources:
+    - label: "Script que reconstruye los fragmentos y datos de los gráficos"
+      url: "https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/literary-mapping"
 ---
 
-Kurt Vonnegut decía que toda historia tiene una forma, y la dibujaba: la buena y la mala fortuna en un eje, el tiempo en el otro. Yo quería ver esas formas en una colección de novelas navideñas. Las corté en 1.867 fragmentos, convertí cada uno en un vector y busqué, entre los cinco autores con más fragmentos, los pasajes donde dos de ellos se acercaban más. El primer lugar se lo llevó algo que parece publicidad: de un lado, una lista de precios de encuadernación; del otro, una lista de colaboradores.
+Kurt Vonnegut decía que toda historia tiene una forma, y la dibujaba: la buena y la mala fortuna en un eje, el tiempo en el otro. Yo quería ver esas formas en una colección de novelas navideñas. Las corté en 1.867 fragmentos, convertí cada uno en un vector (una lista de números) y busqué, entre los cinco autores con más fragmentos, los pasajes donde dos de ellos se acercaban más. El primer lugar se lo llevaron dos listas de precios: los catálogos que las editoriales habían impreso al final de los libros.
 
-Para contar cómo llegó hasta ahí un catálogo hay que armar el mapa desde el principio, con los tropiezos incluidos. Uso dos herramientas juntas. El **arco narrativo vectorial** sigue un texto de principio a fin dentro del espacio de los embeddings, y el **mapa literario** pone todos los fragmentos en un mismo plano. Prometen una categoría más fina que el género, como el *rock bohemio* o el *terror psicológico lento*, y una manera de señalar pares de obras que vale la pena comparar, como Coldplay y Joe Satriani por «Viva la Vida». Quien las lee o las escucha decide qué significa ese parecido.
+Para contar cómo llegó hasta ahí un catálogo hay que armar el mapa desde el principio, con los tropiezos incluidos. Uso dos herramientas juntas. El **arco narrativo vectorial** sigue un texto de principio a fin dentro del espacio de los embeddings, y el **mapa literario** pone todos los fragmentos en un mismo plano. Esperaba sacar de ahí algo más fino que el género y una manera de señalar obras que vale la pena comparar. Solo obtuve lo segundo, y con condiciones.
 
 ## De la fortuna de Vonnegut a una posición en el espacio
 
@@ -40,8 +46,7 @@ donde $d$ es la dimensión del modelo, 768 en `text-embedding-004`.
 
 Lo que uso es el ángulo. Para el modelo, dos textos se parecen cuando sus vectores, $A$ y $B$, apuntan hacia el mismo lado, y eso lo mide el coseno.
 
-
-Un **1** quiere decir que apuntan en la misma dirección: son gemelos semánticos para el modelo. Un **0**, que son ortogonales y el modelo no les encuentra parecido. Y un **−1**, que apuntan en direcciones opuestas, lo que no equivale a significados opuestos: los antónimos como *caliente* y *frío* suelen quedar cerca, porque aparecen en contextos parecidos.
+Un **1** quiere decir que apuntan en la misma dirección. Un **0**, que forman un ángulo recto y el modelo no les encuentra parecido. Y un **−1**, que apuntan en direcciones opuestas, lo que no equivale a significados opuestos: los antónimos como *caliente* y *frío* suelen quedar cerca, porque aparecen en contextos parecidos.
 
 ## De 39 filas a 1.867 fragmentos
 
@@ -76,7 +81,7 @@ genai.configure(api_key=os.environ['GEMINI_API_KEY'])
 
 </details>
 
-Ejecuté esto en enero de 2026, y desde entonces la API de Gemini retiró `text-embedding-004`. Para repetir el ejercicio tendrás que cambiar de modelo, y los números cambiarán con él. Todas las salidas de este post vienen de la ejecución original.
+Ejecuté esto en enero de 2026, y desde entonces la API de Gemini retiró `text-embedding-004`. Para repetir el ejercicio tendrás que cambiar de modelo, y los números cambiarán con él. Las salidas de este post vienen de la ejecución original, y los gráficos se rehicieron a partir de ella.
 
 El corpus viene en tres tablas. Al unirlas calculo también la edad de cada autor al morir, por una curiosidad que pruebo más abajo:
 
@@ -152,11 +157,18 @@ grp_novel_text
 
 </details>
 
-Estas son las primeras filas:
+Estas son las cuatro primeras filas:
 
-![Primeras 11 filas de la tabla limpia, con id, título, autor, edad del autor al morir, texto y número de palabras: A Christmas Carol tiene 28.546 palabras y The Christmas Books of Mr. M.A. Titmarsh tiene 71.611](/tidytuesday/img1.png)
+| Título | Autor | Edad al morir | Palabras |
+|---|---|---:|---:|
+| A Christmas Carol in Prose; Being a Ghost Story of Christmas | Dickens, Charles | 58 | 28.546 |
+| The Old Peabody Pew | Wiggin, Kate Douglas Smith | 67 | 13.388 |
+| The Christmas Books of Mr. M.A. Titmarsh | Thackeray, William Makepeace | 52 | 71.611 |
+| The Lost Word | Van Dyke, Henry | 81 | 9.296 |
 
 La tabla tiene 39 filas, pero no 39 novelas distintas. *Rosemary* y *Angel Unawares* aparecen dos veces porque tienen dos autores, y *A Christmas Carol* viene en dos ediciones diferentes. Tenlo presente: va a importar cuando miremos el mapa.
+
+También faltan tres libros. El código agrupa por la edad del autor al morir, y pandas descarta sin avisar las filas donde ese dato está vacío. A los autores de *Shakespeare's Christmas Gift to Queen Bess*, *Christmas Holidays at Merryvale* y *The Fairies and the Christmas Child* les falta alguna fecha en el archivo. Salió a la luz en la revisión de enero de 2027, un año después de ejecutar esto.
 
 Lo de la edad venía de un estudio de Rablen y Oswald, que sugiere que los ganadores del Premio Nobel viven un poco más que los nominados. Quería ver si en esta colección la longevidad de los autores se notaba en la extensión de sus textos:
 
@@ -180,11 +192,11 @@ word_count                     -0.070052    1.000000
 
 </details>
 
-No se ve nada: −0,07 en 39 filas, con pocos autores y algunos libros repetidos. Lo dejo escrito porque también fue parte del ejercicio.
+No se ve nada: −0,07 en 39 filas, con algunos autores y algunos libros repetidos. Lo dejo escrito porque fue parte del ejercicio, y porque esa curiosidad es la que me costó tres libros.
 
 Falta transformar el texto en embeddings, y para eso trabajaré con `models/text-embedding-004`. Como los modelos tienen un límite de cuánto leen de una vez, dividí cada novela en bloques de hasta 3.000 caracteres, cada uno con los últimos 100 del anterior. Así puedo seguir, además, cómo se mueve una historia de un bloque al siguiente.
 
-Elegí este modelo por dos razones, ninguna romántica. La primera es que es elástico: son embeddings «Matryoshka», entrenados para que las primeras dimensiones del vector concentren la información más útil, y puedes acortarlo sin perderlo todo. La segunda es que iba a comparar fragmentos entre sí, y quería un modelo con buenos resultados en similitud semántica, una de las cosas que mide el benchmark **MTEB**.
+Elegí este modelo porque iba a comparar fragmentos entre sí, y daba buenos resultados en similitud semántica en **MTEB**, una prueba pública que compara modelos de embeddings.
 
 <details>
 <summary>Ver el código</summary>
@@ -241,11 +253,11 @@ Done! From 39 books we created 1867 analyzable fragments.
 
 </details>
 
-![Tabla con una fila por fragmento: título, autor, número de fragmento, texto y los primeros valores de su embedding, empezando por A Christmas Carol](/tidytuesday/img2.png)
+Cada fila es ahora un fragmento, con su libro, su autor, su lugar en el libro y los 768 números de su embedding.
 
 ## Cuatro grupos, para poder leerlos
 
-Los embeddings son mapas de conceptos, y se supone que moverse en ellos significa algo. Mi hipótesis era que la novela navideña abarca géneros que van del terror a la representación religiosa de la unidad, que dentro de cada libro hay momentos y que cada momento podría corresponder a un subgénero. Si era así, los fragmentos tendrían que formar grupos:
+Mi hipótesis era que la novela navideña abarca géneros que van del terror al relato religioso, y que cada momento de un libro podría corresponder a un subgénero. Si era así, los fragmentos tendrían que formar grupos. Los busqué con k-means, que reparte los fragmentos en tantos grupos como le pidas, y probé de dos a doce:
 
 <details>
 <summary>Ver el código</summary>
@@ -287,15 +299,15 @@ plt.show()
 
 </details>
 
-![Inercia y silhouette para k de 2 a 12, con rótulos en español: la inercia baja sin un codo claro, y el silhouette va de 0,027 en k=2 a un mínimo de 0,019 en k=3 y sube hasta 0,057 en k=12](/img/literary-mapping/clusters-elbow-silhouette.png)
+{{< figure class="wide" src="/img/literary-mapping/silhouette-by-k-es.svg" alt="Silhouette medio según el número de grupos: 0,027 con dos, un mínimo de 0,019 con tres, 0,023 con cuatro y un máximo de 0,057 con doce" caption="Rehecho en enero de 2027 a partir del gráfico original, cuyos números no había guardado." >}}
 
-La respuesta es menos ordenada que la hipótesis. Ninguna de las particiones que probé, de dos a doce grupos, separa bien los fragmentos en promedio: la inercia baja sin un codo claro, y el silhouette, que podría llegar a 1, no pasa de 0,057. El puntaje más alto es el de k=12, justo donde dejé de probar, y el más bajo el de k=3. Los datos no me estaban pidiendo cuatro clusters.
+La respuesta es menos ordenada que la hipótesis. El **silhouette** compara qué tan cerca está cada fragmento de su propio grupo y del grupo ajeno más próximo. Podría llegar a 1 y no pasa de 0,057, así que ninguna de estas divisiones separa bien los fragmentos. El puntaje más alto es el de k=12, justo donde dejé de probar, y el más bajo el de k=3. (La inercia, la otra curva que dibuja el código, suma lo lejos que quedan los fragmentos del centro de su grupo. Baja sin un codo claro, el quiebre que sugeriría un número.) Los datos no me estaban pidiendo cuatro grupos.
 
 Usaré `k=4` de todos modos, sabiendo que es una decisión mía y no un hallazgo, porque cuatro grupos son lo bastante pocos para leerlos uno por uno y ver qué contiene cada uno.
 
 ## Las islas más claras son libros
 
-El mapa sale de un t-SNE, que intenta mantener cerca los fragmentos parecidos:
+El mapa sale de un t-SNE, que aplana las 768 dimensiones en dos e intenta mantener cerca los fragmentos parecidos:
 
 <details>
 <summary>Ver el código</summary>
@@ -331,9 +343,9 @@ plt.show()
 
 </details>
 
-![Mapa t-SNE de los 1.867 fragmentos coloreados por cluster, con rótulos en español: el cluster 3 forma una isla con las etiquetas de A Christmas Carol, el cluster 1 agrupa a Rosemary y Angel Unawares, entre otros, y los clusters 0 y 2 se reparten en muchas islas](/img/literary-mapping/tsne-four-clusters.png)
+{{< figure class="wide" src="/img/literary-mapping/book-islands-es.svg" alt="Mapa t-SNE de los 1.867 fragmentos en cuatro colores. El grupo 3 es una isla con las dos ediciones de A Christmas Carol, el grupo 1 reúne Rosemary y Angel Unawares, entre otros, y los grupos 0 y 2 se reparten en muchas islas" caption="La imagen es la de enero de 2026, con el título y la leyenda rehechos. Las etiquetas pequeñas son las originales, cortadas a 15 caracteres." >}}
 
-Para ver qué había en cada grupo, imprimí el comienzo de tres fragmentos al azar por cluster:
+Para ver qué había en cada grupo, imprimí el comienzo de tres fragmentos al azar por grupo (el código los llama *clusters*):
 
 <details>
 <summary>Ver el código</summary>
@@ -375,13 +387,15 @@ for k in range(K_OPTIMO):
 
 </details>
 
-Dan ganas de bautizar cada territorio, y la primera vez lo hice: el continente de lo sobrenatural, el valle de lágrimas, la colina del deber, el jardín del romance. Pero tres fragmentos al azar no alcanzan para poner un nombre, y el mapa sugiere algo más mundano.
+Dan ganas de bautizar cada territorio, y la primera vez lo hice: el continente de lo sobrenatural, el valle de lágrimas. Pero tres fragmentos al azar no alcanzan para poner un nombre, y el mapa sugiere algo más mundano.
 
-El cluster 3 es, ante todo, *A Christmas Carol*. Los fantasmas están ahí, pero también está el hecho de que el corpus trae la misma novela en dos ediciones, y es fácil que un texto que aparece dos veces arme su propia isla. En el cluster 1 están, entre otros, *Rosemary* y *Angel Unawares*, dos libros de la misma pareja de autores que también aparecen dos veces cada uno. Mira, además, el primer fragmento que salió de ese grupo: «you mustn't try to hide your feelings from me, dear» está escrito dos veces seguidas. En el archivo del tidytuesday, las líneas de esos dos libros vienen duplicadas, de modo que la repetición también está dentro de los fragmentos y borrar las filas que sobran no bastaría para corregirla. Los clusters 0 y 2 reúnen casi todo lo demás, repartido en muchas islas pequeñas.
+El grupo 3 es, ante todo, *A Christmas Carol*. Los fantasmas están ahí, pero también está el hecho de que el corpus trae la misma novela en dos ediciones, y es fácil que un texto que aparece dos veces arme su propia isla. En el grupo 1 están, entre otros, *Rosemary* y *Angel Unawares*, dos libros de la misma pareja de autores que también aparecen dos veces cada uno. Mira, además, el primer fragmento que salió de ese grupo: «you mustn't try to hide your feelings from me, dear» está escrito dos veces seguidas. En el archivo del tidytuesday, cada línea de esos dos libros viene dos veces seguidas, de modo que la repetición también está dentro de los fragmentos y borrar las filas que sobran no bastaría para corregirla. Los grupos 0 y 2 reúnen casi todo lo demás, repartido en muchas islas pequeñas.
 
 Lo que se reconoce en este mapa, entonces, son libros. Es razonable: en 3.000 caracteres pesan mucho los nombres, los lugares y el estilo de quien escribe. Para hablar de temas tendría que quitar los duplicados, leer muchos más fragmentos por grupo y comprobar si otra persona les pone el mismo nombre.
 
-## Parte de la redención de Scrooge es relleno de ceros
+<span id="parte-de-la-redención-de-scrooge-es-relleno-de-ceros"></span>
+
+## La subida final de Scrooge era relleno de ceros
 
 ¿Y la forma de las historias? Para dibujarla, proyecto todos los fragmentos sobre una sola dirección, la primera componente principal, y sigo por ella dos libros de principio a fin:
 
@@ -424,23 +438,21 @@ plt.show()
 
 </details>
 
-![Primera componente principal a lo largo de dos libros, con los dos últimos puntos marcados como relleno: A Christmas Carol oscila entre cerca de -0,28 y -0,14 en 54 fragmentos, y Mr. Blake's Walking-Stick entre cerca de -0,15 y -0,09 en 17](/img/literary-mapping/narrative-arcs-es.png)
+{{< figure class="wide" src="/img/literary-mapping/carol-corrected-es.svg" alt="Primera componente principal a lo largo de dos libros. Corregida, A Christmas Carol oscila entre cerca de -0,28 y -0,14 en 54 fragmentos y termina cerca de -0,27; el gráfico de 2026 terminaba en -0,16. Mr. Blake's Walking-Stick se mueve entre cerca de -0,19 y -0,09 en 17" caption="Curvas leídas del gráfico de 2026, con los bordes corregidos. Ya no tengo los números originales." >}}
 
-A esta imagen la llamé **dinamismo narrativo**. La línea roja, la de *A Christmas Carol*, recorre un rango amplio a lo largo del libro; la azul, la de *Mr. Blake's Walking-Stick*, se mueve en una banda más estrecha. Y al final la roja sube, algo que encajaría muy bien con la redención de Scrooge.
+A esta imagen la llamé **dinamismo narrativo**. La línea roja, la de *A Christmas Carol*, recorre un rango amplio a lo largo del libro; la azul, la de *Mr. Blake's Walking-Stick*, se mueve en una banda más estrecha. En el gráfico de 2026 la roja subía al final, y eso encajaba muy bien con la redención de Scrooge. Es el tramo punteado de la derecha.
 
-La explicación es más prosaica. Para suavizar las curvas, cada punto se promedia con sus vecinos, de cinco en cinco, y en los bordes no hay vecinos suficientes. `np.convolve` con `mode='same'` trata esos huecos como ceros, y la suma se divide entre cinco de todos modos. Como aquí las sumas son negativas, los ceros tiran hacia arriba de los dos primeros y los dos últimos puntos de cada línea. Si se divide solo entre los fragmentos que de verdad hay, los tres últimos puntos de *A Christmas Carol* quedan cerca de −0,28, −0,28 y −0,27; el gráfico, leído a ojo, muestra −0,28, −0,22 y −0,16. Casi toda la subida es relleno.
+La explicación es más prosaica. Para suavizar las curvas, cada punto se promedia con sus vecinos, de cinco en cinco, y en los bordes no hay vecinos suficientes. `np.convolve` con `mode='same'` trata esos huecos como ceros, y la suma se divide entre cinco de todos modos. Como aquí las sumas son negativas, los ceros tiran hacia arriba de los dos primeros y los dos últimos puntos de cada línea. El gráfico original terminaba en −0,28, −0,22 y −0,16. Si se divide solo entre los fragmentos que de verdad hay, esos tres puntos quedan cerca de −0,28, −0,28 y −0,27, y la subida desaparece.
 
 El eje vertical tampoco mide lo que yo quería. En la primera versión de este ensayo decía «Emotional State», y el rótulo estaba mal: la primera componente principal es la dirección en la que más difieren los 1.867 fragmentos, y nadie le dijo qué es la alegría o el miedo. Podría ser el tono, la época, el diálogo frente a la descripción o, simplemente, de qué libro se trata. De las 768 direcciones me quedo con una, que es cómoda para dibujar pero deja fuera la mayor parte de lo que el modelo representa. La comparación, además, es dispareja: un libro tiene 54 fragmentos y el otro 17, así que la línea roja tiene más oportunidades de moverse.
 
 Con esta curva no sabría decir qué vale la pena leer ni qué libro es aburrido. Me sirve para ubicar los pasajes donde el texto cambia, e ir a leerlos.
 
-## El par más cercano parece publicidad
+<span id="el-par-más-cercano-parece-publicidad"></span>
 
-Con el coseno se puede tejer una red en la que cada fragmento es un nodo y una arista une a los que pasan de cierto umbral:
+## El par más cercano son dos listas de precios
 
-$$E_{ij} = \begin{cases} \text{similitud}(V_i, V_j) & \text{si similitud}(V_i, V_j) > \text{umbral} \\ 0 & \text{si similitud}(V_i, V_j) \leq \text{umbral} \end{cases}$$
-
-Aquí uso una versión más sencilla. Tomo los cinco autores con más fragmentos y uno a cada pareja por los dos pasajes cuyos vectores quedan más cerca. El embedding no cuenta palabras compartidas, así que la cercanía puede venir de una idea, de un estilo o, en este caso, de un catálogo de precios. Y siempre habrá un par más parecido, incluso entre autores que nunca se leyeron.
+Para comparar autores tomo los cinco con más fragmentos y enlazo cada pareja por los dos pasajes cuyos vectores quedan más cerca. Siempre habrá un par más parecido, incluso entre autores que nunca se leyeron.
 
 <details>
 <summary>Ver el código</summary>
@@ -533,11 +545,11 @@ Analyzing connections between: ['McIntosh, Maria J. (Maria Jane)', 'Thackeray, W
 
 </details>
 
-![Los diez pares de autores ordenados por el parecido de sus dos fragmentos más cercanos, de 0,81 (McIntosh y Hale, que parecen listas de editorial) a 0,75 (Thackeray y Finley)](/img/literary-mapping/author-connections-es.png)
+{{< figure class="wide" src="/img/literary-mapping/closest-pairs-es.svg" alt="Las diez parejas de autores ordenadas por el parecido de sus dos fragmentos más cercanos, de 0,81 en McIntosh y Hale, que son dos listas de precios, a 0,75 en Thackeray y Finley" caption="Los diez cosenos que imprimió la ejecución original." >}}
 
 *La primera versión de este gráfico se titulaba «mapa de inspiración». Nada aquí mide si un autor inspiró a otro.*
 
-Los fragmentos están en inglés, el idioma de las novelas. El comienzo de cada uno, para quien quiera leerlos:
+Estas son las diez parejas, con los primeros 100 caracteres de cada fragmento, en el inglés de las novelas:
 
 <details>
 <summary>Ver la salida</summary>
@@ -586,25 +598,23 @@ Los fragmentos están en inglés, el idioma de las novelas. El comienzo de cada 
 
 </details>
 
-El más alto, con 0,8113, junta a McIntosh con Hale. Leídos como prosa no se parecen: un fragmento habla de dinero y encuadernación («cloth», «gilt leaves») y el otro es una lista de nombres que empieza con Harriet Beecher Stowe. Para el modelo, ningún otro par de estos autores queda tan cerca.
+El más alto, con 0,8113, junta a McIntosh con Hale. En enero de 2026 solo miré esos primeros 100 caracteres. Un fragmento parecía hablar de encuadernación y el otro, ser una lista de colaboradores, y pensé que los había juntado el formato. En enero de 2027 un agente de IA reconstruyó los fragmentos desde los mismos archivos y abrió los dos completos. Son lo mismo: catálogos de libros, título tras título, con el tamaño, la encuadernación y el precio. «Cloth, gilt leaves», dice uno. «Cloth, gilt», dice el otro. Detrás de cada uno viene su precio.
 
-Los dos parecen material de la editorial que sobrevivió a la limpieza: uno enumera ediciones y precios, el otro, colaboradores. Ninguno tiene la prosa fluida de una novela, y quizá fue eso, el formato, lo que el modelo juntó. El número no está mal, porque respondió a la pregunta de la similitud. El error sería mío si lo llamara inspiración.
+Las editoriales imprimían esas páginas al final de los libros, y en el de McIntosh también al principio, y mi limpieza las dejó pasar. Ocupan, enteros o en parte, diez fragmentos de 168 en McIntosh (dos al principio y ocho al final) y cinco de 120 en Hale, contando las reseñas de prensa. El coseno acertó, porque nada en estos libros se parece más a un catálogo que otro catálogo. El error sería mío si lo llamara inspiración. Antes de buscar ideas compartidas entre libros hay que quitar portadas, índices y catálogos.
 
-Para quien quiera repetirlo queda una lección práctica: antes de buscar ideas compartidas entre libros hay que quitar portadas, índices y catálogos. El embedding, dicho sea de paso, encontró uno sin que se lo pidiera.
+<span id="un-tono-solemne-quizás"></span>
 
-## Un tono solemne, quizás
+## Otro par comparte un apellido
 
-Hay otro par que tienta más. Allen y Hale quedan a 0,7855. El fragmento de Allen habla de un romance antiguo («that romance which for ages was…») y el de Hale recuerda la parábola de las vírgenes y sus lámparas. ¿Por qué están cerca?
+El mismo agente de IA abrió completos otros dos pares. El segundo de la lista, Finley y Hale con 0,7945, sigue sin abrirse, igual que los otros seis. El tercero, Thackeray y Hale con 0,7928, no llama la atención en los primeros 100 caracteres. Más adelante, el fragmento de Thackeray presenta a «the Mulligan (of Ballymulligan)», y el de Hale trata de un muchacho llamado Tom Mulligan. Son dos personajes distintos de dos autores distintos. No puedo probar que los juntara el apellido, porque el modelo ya no está disponible para repetir la prueba sin él, pero es lo primero que quitaría.
 
-En lo que vemos no hay palabras importantes en común, así que quizá el modelo está reaccionando a un tono: antigüedad, solemnidad, espiritualidad. Es una lectura tentadora, pero es mía, y aquí solo se ven los primeros 100 caracteres de cada fragmento. Para sostenerla tendría que leer los fragmentos completos y comprobar que los pares solemnes, y no solo este, quedan más cerca que otros.
+Allen y Hale, con 0,7855, me habían tentado más. El fragmento de Allen empieza a mitad de una frase sobre el antiguo idilio de la humanidad con la naturaleza, el que alimentó su religión y sus mitos y que se está extinguiendo («that romance which for ages was…»). El de Hale empieza con la parábola de las vírgenes y sus lámparas. Con esos comienzos imaginé un tono compartido, antiguo y solemne. El resto lo desmiente. En Allen, dos hermanos corren por el campo con frío y hablan de su padre. En Hale, una madre enciende una lámpara en plena nevada y espera con sus hijos a que el padre vuelva en barco. Lo que comparten los dos pasajes es el invierno, los niños y un padre del que se habla y al que no se ve.
 
 ## El mapa dice dónde leer
 
-Empecé este ejercicio con ganas de ver la forma de las historias, tal como la dibujaba Vonnegut. Lo que obtuve es más modesto y, creo, más útil: un índice. Un coseno alto entre Finley y Hale no dice que uno haya leído al otro. Dice «compara estos dos pasajes», y el resto es trabajo de historiador, con fechas, cartas y lecturas.
+Empecé este ejercicio con ganas de ver la forma de las historias, tal como la dibujaba Vonnegut. Lo que obtuve es más modesto y, creo, más útil: un índice. Un coseno alto entre dos autores no dice que uno haya leído al otro. Dice «compara estos dos pasajes», y entonces hay que abrirlos completos. El resto es trabajo de historiador, con fechas, cartas y registros de quién leyó qué.
 
-Para usarlo así faltan tres correcciones: quitar los duplicados, los de las filas y los de las líneas; limpiar los catálogos; y comparar el eje narrativo con fragmentos en los que varias personas hayan anotado la emoción.
-
-Después me gustaría probar otras cosas, y cada una necesitaría su propia validación. Recomendar libros por la manera en que recorren el espacio semántico, más allá del género. Señalar en un manuscrito los puntos donde cambia de región de golpe, para que alguien decida si es un buen giro o un hilo perdido. Seguir de una década a otra cómo cambia la forma de hablar de la Navidad, con un corpus diseñado para eso.
+Para usarlo así faltan tres correcciones: quitar los duplicados, los de las filas y los de las líneas; limpiar los catálogos; y comparar el eje narrativo con fragmentos en los que varias personas hayan anotado la emoción. Ninguna de las tres está hecha.
 
 Toda historia tiene una forma, decía Vonnegut, y todavía lo creo. Dibujar una línea no basta para encontrarla. Si un día la curva coincide con lo que anotaron esas personas, podré escribir «estado emocional» en el eje.
 
