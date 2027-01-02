@@ -14,11 +14,11 @@ Trabajo para el Gobierno de El Salvador como forward deployed engineer (FDE) e i
 
 ## Lo que hago hoy
 
-Un FDE trabaja dentro de los equipos que son dueños del problema. En El Salvador diseñé así la arquitectura de un asistente que guía a los ciudadanos en trámites, pagos e impuestos. Está en una primera beta funcional, y la evaluamos con lo que nos dicen sus usuarios. No tengo autorización para publicar cifras de ese trabajo. Para las escuelas construí un motor que genera un grafo de conocimiento por cada materia. De esos grafos salen currículos, guías de enseñanza y rutas adaptadas a cada estudiante.
+Un FDE trabaja dentro de los equipos que son dueños del problema. En El Salvador diseñé así la arquitectura de un asistente que guía a los ciudadanos en trámites, pagos e impuestos. Ya está lanzado, y lo mejoramos de forma continua con lo que nos dicen sus usuarios. No tengo autorización para publicar cifras de ese trabajo. Para las escuelas construí un motor que genera un grafo de conocimiento por cada materia. De esos grafos salen currículos, guías de enseñanza y rutas adaptadas a cada estudiante.
 
 ## El camino
 
-- **Globant** (2023–2026). Lideré la unidad de diseño e ingeniería de software con IA. Con un equipo de cinco personas (bases de datos, ciencia de datos, DevOps y seguridad) construimos Decomposer, un sistema multiagente para migrar bases de datos. El preprocesamiento, que tomaba unos seis meses, pasó a tomar semanas.
+- **Globant** (2023–2026). Lideré la unidad de diseño e ingeniería de software con IA. Con un equipo de cinco personas (bases de datos, ciencia de datos, DevOps y seguridad) construimos Decomposer, un sistema multiagente para migrar bases de datos. El preprocesamiento de una migración, que tomaba unos seis meses, pasó a tomar una semana.
 - **Escuela de Medicina de Yale** (2022–2023). Construí un sistema que transcribía las consultas médicas en un dispositivo local, para que el audio no saliera del consultorio.
 - **Banco Interamericano de Desarrollo** (2020–2023). Como consultor, construí un sistema de evaluación de riesgo para su cartera de desarrollo social.
 - **Mercado Libre** (2020–2021). Fui Machine Learning Tech Lead, desde Colombia. Lideré sistemas de precios, pronóstico de demanda y detección de fraude para Argentina, Brasil, México y Colombia, con modelos bayesianos de precios dinámicos y detección de cuentas robadas.

@@ -14,11 +14,11 @@ I work for the Government of El Salvador as a forward deployed engineer (FDE) an
 
 ## What I do today
 
-An FDE works inside the teams that own the problem. That's how, in El Salvador, I designed the architecture of an assistant that guides citizens through public procedures, payments, and taxes. It's in a first working beta, and we evaluate it with what its users tell us. I'm not authorized to publish figures from that work. For schools, I built an engine that generates a knowledge graph for each subject. Curricula, teaching guides, and learning paths adapted to each student come out of those graphs.
+An FDE works inside the teams that own the problem. That's how, in El Salvador, I designed the architecture of an assistant that guides citizens through public procedures, payments, and taxes. It has launched, and we keep improving it with what its users tell us. I'm not authorized to publish figures from that work. For schools, I built an engine that generates a knowledge graph for each subject. Curricula, teaching guides, and learning paths adapted to each student come out of those graphs.
 
 ## The road here
 
-- **Globant** (2023–2026). I led the AI-powered software design and engineering unit. With a team of five (databases, data science, DevOps, and security) we built Decomposer, a multi-agent system for database migrations. The preprocessing, which used to take about six months, came down to weeks.
+- **Globant** (2023–2026). I led the AI-powered software design and engineering unit. With a team of five (databases, data science, DevOps, and security) we built Decomposer, a multi-agent system for database migrations. The preprocessing for a migration, which used to take about six months, came down to one week.
 - **Yale School of Medicine** (2022–2023). I built a system that transcribed medical consultations on a local device, so the audio didn't leave the consulting room.
 - **Inter-American Development Bank** (2020–2023). As a consultant, I built a risk-assessment system for its social-development portfolio.
 - **Mercado Libre** (2020–2021). I was Machine Learning Tech Lead, based in Colombia. I led pricing, demand-forecasting, and fraud-detection systems for Argentina, Brazil, Mexico, and Colombia, including Bayesian dynamic pricing and account-takeover detection.
