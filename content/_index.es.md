@@ -4,7 +4,7 @@ description: "Carlos Daniel Jiménez busca la idea que sostiene una canción y p
 featured: 2026-12-29-mana-first-tell-then-ask
 home:
   title: "Busco la idea que sostiene una canción y pruebo si la IA la encuentra."
-  who: "Soy Carlos Daniel Jiménez, ingeniero de software de IA, y vivo entre Suecia y El Salvador. Uso embeddings, que convierten un texto en un punto de un mapa donde lo parecido queda cerca, para estudiar canciones y novelas. Lo que ese mapa no ve en una letra me dice qué revisar cuando una IA busca en documentos para responder. [Más sobre mí](/es/about/)"
+  who: "Soy Carlos Daniel Jiménez, ingeniero de software de IA, y vivo entre Suecia y El Salvador. Uso embeddings, que convierten un texto en un punto de un mapa donde lo parecido queda cerca, para estudiar canciones y novelas. Lo que ese mapa no ve en una letra me dice [qué revisar cuando una IA busca en documentos](/es/work-with-me/) para responder. [Más sobre mí](/es/about/)"
   start: "Lee el estudio sobre Maná"
   figure:
     title: "Pon 94 canciones al revés: los verbos lo notan, la distancia no"

@@ -7,7 +7,7 @@ description: "Reviso asistentes y agentes que contestan con tus documentos: qué
 heroTitle: "Compruebo si tu IA recibió los pasajes que cita y si de verdad la respaldan."
 heroLead: "Leo una por una las respuestas de asistentes y agentes que contestan con tus documentos (RAG), para que decidas si abrirlos a más gente o cambiarles algo."
 contactUrl: "mailto:danieljimenez88m@gmail.com?subject=Una%20respuesta%20de%20la%20que%20desconf%C3%ADo&body=Qu%C3%A9%20hace%20el%20asistente%3A%0D%0A%0D%0ALa%20respuesta%20de%20la%20que%20desconf%C3%ADo%20%28sin%20nombres%20ni%20datos%20sensibles%29%3A%0D%0A%0D%0AQu%C3%A9%20tengo%20que%20decidir%2C%20y%20cu%C3%A1ndo%3A%0D%0A"
-background: "Trabajo para el Gobierno de El Salvador, donde diseñé la arquitectura de un asistente para ciudadanos: una beta 1 funcional, evaluada con comentarios de usuarios. No tengo autorización para dar cifras. En Globant lideré el equipo de cinco que construyó Decomposer, un sistema multiagente para migrar bases de datos: el preprocesamiento pasó de unos seis meses a semanas. Antes fui Machine Learning Tech Lead en Mercado Libre. Aparte, acepto encargos de consultoría."
+background: "Trabajo para el Gobierno de El Salvador, donde diseñé la arquitectura de un asistente para ciudadanos: una beta 1 funcional, evaluada con comentarios de usuarios. No tengo autorización para dar cifras. En Globant lideré el equipo de cinco que construyó Decomposer, un sistema multiagente para migrar bases de datos: el preprocesamiento pasó de unos seis meses a semanas. Antes fui Machine Learning Tech Lead en Mercado Libre y consultor del Banco Interamericano de Desarrollo. Vivo entre Suecia y El Salvador, y aparte de mi empleo acepto encargos de consultoría."
 proofTitle: "Dos fallos que salieron en mis propios estudios"
 proof:
   - title: "Ocho respuestas con citas que parecían correctas"
@@ -25,7 +25,7 @@ services:
       - "Respuesta por respuesta, qué pasajes faltaron y qué afirmaciones no se sostienen."
       - "Una prueba de si tu buscador confunde «puede cancelar» con «cancela»."
       - "Un informe con lo que resolvería antes de abrirlo, o por qué los casos no alcanzan para decidir, y 60 minutos para repasarlo con tu equipo."
-    scope: "Un flujo, hasta 30 casos, unas dos semanas. Alguien de tu equipo anota las respuestas correctas. Necesito los pasajes que recibió el modelo. Si no los guardas, escríbeme igual: registrarlos es el primer paso."
+    scope: "Un flujo, hasta 30 casos, en español o en inglés. Calculo unas dos semanas. Alguien de tu equipo anota las respuestas correctas y los pasajes que las sostienen. Necesito los pasajes que recibió el modelo. Si no los guardas, escríbeme igual: registrarlos es el primer paso."
   - title: "Comparación antes de adoptar un cambio"
     situation: "Quieres agregar memoria, un reranker u otro modelo. En [un estudio mío](/es/post/2026-09-11-memory-is-not-context/), una memoria adaptativa y una búsqueda simple empataron: un modelo aceptó 18 de 20 respuestas de cada una, y dejó pasar errores de ambas. La memoria gastó, en promedio, 3,8 veces los tokens."
     deliverables:

@@ -4,7 +4,7 @@ description: "Carlos Daniel Jiménez looks for the idea that carries a song, and
 featured: 2026-12-29-mana-first-tell-then-ask
 home:
   title: "I look for the idea that carries a song, and test whether AI can find it."
-  who: "I'm Carlos Daniel Jiménez, an AI software engineer living between Sweden and El Salvador. I study songs and novels with embeddings, which turn a text into a point on a map where similar things sit close together. What that map misses in a lyric tells me what to check when an AI searches documents to answer a question. [More about me](/about/)"
+  who: "I'm Carlos Daniel Jiménez, an AI software engineer living between Sweden and El Salvador. I study songs and novels with embeddings, which turn a text into a point on a map where similar things sit close together. What that map misses in a lyric tells me [what to check when an AI searches documents](/work-with-me/) to answer a question. [More about me](/about/)"
   start: "Read the Maná study"
   figure:
     title: "Play 94 songs backwards: the verbs notice, the distance doesn't"

@@ -7,7 +7,7 @@ description: "I review assistants and agents that answer from your documents: wh
 heroTitle: "I check whether your AI was given the passages it cites, and whether they back it up."
 heroLead: "I read, one by one, the answers of assistants and agents that work from your documents (RAG), so you can decide whether to open them to more people or change something."
 contactUrl: "mailto:danieljimenez88m@gmail.com?subject=An%20answer%20I%20don%27t%20trust&body=What%20the%20assistant%20does%3A%0D%0A%0D%0AThe%20answer%20I%20don%27t%20trust%20%28no%20names%20or%20sensitive%20data%29%3A%0D%0A%0D%0AWhat%20I%20have%20to%20decide%2C%20and%20when%3A%0D%0A"
-background: "I work for the Government of El Salvador, where I designed the architecture of an assistant for citizens: a working beta 1, evaluated with user feedback. I'm not authorized to share figures. At Globant I led the team of five that built Decomposer, a multi-agent system for migrating databases: preprocessing went from about six months to weeks. Earlier, I was Machine Learning Tech Lead at Mercado Libre. I also take on consulting work."
+background: "I work for the Government of El Salvador, where I designed the architecture of an assistant for citizens: a working beta 1, evaluated with user feedback. I'm not authorized to share figures. At Globant I led the team of five that built Decomposer, a multi-agent system for migrating databases: preprocessing went from about six months to weeks. Earlier, I was Machine Learning Tech Lead at Mercado Libre and a consultant for the Inter-American Development Bank. I live between Sweden and El Salvador, and I take on consulting work alongside my job."
 proofTitle: "Two failures that turned up in my own studies"
 proof:
   - title: "Eight answers whose citations looked fine"
@@ -25,7 +25,7 @@ services:
       - "Answer by answer, which passages were missing and which claims don't hold up."
       - "A test of whether your search confuses “may cancel” with “cancels.”"
       - "A report on what I'd fix before the rollout, or why the cases can't settle it, and 60 minutes to go over it with your team."
-    scope: "One workflow, up to 30 cases, about two weeks. Someone on your team writes down the right answers. I need the passages the model received. If you don't log them, write anyway: logging them comes first."
+    scope: "One workflow, up to 30 cases, in English or Spanish. I estimate about two weeks. Someone on your team writes down the right answers and the passages that support them. I need the passages the model received. If you don't log them, write anyway: logging them comes first."
   - title: "Comparison before you adopt a change"
     situation: "You want to add memory, a reranker, or another model. In [one of my studies](/post/2026-09-11-memory-is-not-context/), adaptive memory and a plain search tied: a model accepted 18 of 20 answers from each and let errors through from both. On average, the memory used 3.8 times the tokens."
     deliverables:
