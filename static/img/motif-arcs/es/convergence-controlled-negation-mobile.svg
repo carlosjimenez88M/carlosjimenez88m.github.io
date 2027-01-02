@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 805" role="img" aria-labelledby="title description" xml:lang="es">
+<title id="title">Parecerse más no equivale a decir lo mismo</title>
+<desc id="description">Para ocho plantillas y dos modelos, similitud de la paráfrasis y de la negación con la afirmación de partida.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="390" height="805" fill="#fcfcfb"/>
+<text x="16.0" y="35.2" font-size="19" fill="#0b0b0b" font-weight="700">Parecerse más no equivale a decir lo</text>
+<text x="16.0" y="58.4" font-size="19" fill="#0b0b0b" font-weight="700">mismo</text>
+<text x="16.0" y="79.9" font-size="13" fill="#52514e">Cuatro situaciones, cada una en inglés y en español. Similitud</text>
+<text x="16.0" y="97.5" font-size="13" fill="#52514e">de dos frases con la afirmación de partida.</text>
+<circle cx="22.0" cy="119.0" r="5" fill="#23857d"/>
+<text x="34.0" y="123.5" font-size="13" fill="#52514e">Paráfrasis</text>
+<line x1="111.9" y1="114.5" x2="120.9" y2="123.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="111.9" y1="123.5" x2="120.9" y2="114.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="128.4" y="123.5" font-size="13" fill="#52514e">Negación</text>
+<text x="16.0" y="155.5" font-size="14" fill="#0b0b0b" font-weight="700">text-embedding-3-small</text>
+<text x="374.0" y="155.5" font-size="12.5" fill="#52514e" text-anchor="end">Margen</text>
+<text x="16.0" y="175.5" font-size="12.5" fill="#52514e">Quedarse · ES</text>
+<line x1="16.0" y1="188.5" x2="308.0" y2="188.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="191.3" y1="188.5" x2="192.8" y2="188.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="191.3" cy="188.5" r="5.5" fill="#23857d"/>
+<line x1="187.8" y1="183.5" x2="197.8" y2="193.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="187.8" y1="193.5" x2="197.8" y2="183.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="192.5" font-size="13" fill="#b8444f" font-weight="700" text-anchor="end">−0,001</text>
+<text x="16.0" y="208.5" font-size="12.5" fill="#52514e">Quedarse · EN</text>
+<line x1="16.0" y1="221.5" x2="308.0" y2="221.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="262.2" y1="221.5" x2="175.8" y2="221.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="262.2" cy="221.5" r="5.5" fill="#23857d"/>
+<line x1="170.8" y1="216.5" x2="180.8" y2="226.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="170.8" y1="226.5" x2="180.8" y2="216.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="225.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,077</text>
+<text x="16.0" y="241.5" font-size="12.5" fill="#52514e">Aceptar una disculpa · ES</text>
+<line x1="16.0" y1="254.5" x2="308.0" y2="254.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="224.9" y1="254.5" x2="208.2" y2="254.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="224.9" cy="254.5" r="5.5" fill="#23857d"/>
+<line x1="203.2" y1="249.5" x2="213.2" y2="259.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="203.2" y1="259.5" x2="213.2" y2="249.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="258.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,015</text>
+<text x="16.0" y="274.5" font-size="12.5" fill="#52514e">Aceptar una disculpa · EN</text>
+<line x1="16.0" y1="287.5" x2="308.0" y2="287.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="204.1" y1="287.5" x2="195.5" y2="287.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="204.1" cy="287.5" r="5.5" fill="#23857d"/>
+<line x1="190.5" y1="282.5" x2="200.5" y2="292.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="190.5" y1="292.5" x2="200.5" y2="282.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="291.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,008</text>
+<text x="16.0" y="307.5" font-size="12.5" fill="#52514e">Permiso para salir · ES</text>
+<line x1="16.0" y1="320.5" x2="308.0" y2="320.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="108.0" y1="320.5" x2="213.4" y2="320.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="108.0" cy="320.5" r="5.5" fill="#23857d"/>
+<line x1="208.4" y1="315.5" x2="218.4" y2="325.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="208.4" y1="325.5" x2="218.4" y2="315.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="324.5" font-size="13" fill="#b8444f" font-weight="700" text-anchor="end">−0,094</text>
+<text x="16.0" y="340.5" font-size="12.5" fill="#52514e">Permiso para salir · EN</text>
+<line x1="16.0" y1="353.5" x2="308.0" y2="353.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="132.7" y1="353.5" x2="158.1" y2="353.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="132.7" cy="353.5" r="5.5" fill="#23857d"/>
+<line x1="153.1" y1="348.5" x2="163.1" y2="358.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="153.1" y1="358.5" x2="163.1" y2="348.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="357.5" font-size="13" fill="#b8444f" font-weight="700" text-anchor="end">−0,023</text>
+<text x="16.0" y="373.5" font-size="12.5" fill="#52514e">Volver al pueblo · ES</text>
+<line x1="16.0" y1="386.5" x2="308.0" y2="386.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="210.3" y1="386.5" x2="173.5" y2="386.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="210.3" cy="386.5" r="5.5" fill="#23857d"/>
+<line x1="168.5" y1="381.5" x2="178.5" y2="391.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="168.5" y1="391.5" x2="178.5" y2="381.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="390.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,033</text>
+<text x="16.0" y="406.5" font-size="12.5" fill="#52514e">Volver al pueblo · EN</text>
+<line x1="16.0" y1="419.5" x2="308.0" y2="419.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="178.6" y1="419.5" x2="146.2" y2="419.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="178.6" cy="419.5" r="5.5" fill="#23857d"/>
+<line x1="141.2" y1="414.5" x2="151.2" y2="424.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="141.2" y1="424.5" x2="151.2" y2="414.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="423.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,029</text>
+<text x="22.0" y="436.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,75</text>
+<text x="78.0" y="436.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,80</text>
+<text x="134.0" y="436.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,85</text>
+<text x="190.0" y="436.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,90</text>
+<text x="246.0" y="436.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,95</text>
+<text x="302.0" y="436.5" font-size="11.5" fill="#52514e" text-anchor="middle">1,00</text>
+<text x="16.0" y="462.5" font-size="14" fill="#0b0b0b" font-weight="700">text-embedding-3-large</text>
+<text x="374.0" y="462.5" font-size="12.5" fill="#52514e" text-anchor="end">Margen</text>
+<text x="16.0" y="482.5" font-size="12.5" fill="#52514e">Quedarse · ES</text>
+<line x1="16.0" y1="495.5" x2="308.0" y2="495.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="205.7" y1="495.5" x2="160.2" y2="495.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="205.7" cy="495.5" r="5.5" fill="#23857d"/>
+<line x1="155.2" y1="490.5" x2="165.2" y2="500.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="155.2" y1="500.5" x2="165.2" y2="490.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="499.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,041</text>
+<text x="16.0" y="515.5" font-size="12.5" fill="#52514e">Quedarse · EN</text>
+<line x1="16.0" y1="528.5" x2="308.0" y2="528.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="267.9" y1="528.5" x2="146.8" y2="528.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="267.9" cy="528.5" r="5.5" fill="#23857d"/>
+<line x1="141.8" y1="523.5" x2="151.8" y2="533.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="141.8" y1="533.5" x2="151.8" y2="523.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="532.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,108</text>
+<text x="16.0" y="548.5" font-size="12.5" fill="#52514e">Aceptar una disculpa · ES</text>
+<line x1="16.0" y1="561.5" x2="308.0" y2="561.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="207.7" y1="561.5" x2="172.4" y2="561.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="207.7" cy="561.5" r="5.5" fill="#23857d"/>
+<line x1="167.4" y1="556.5" x2="177.4" y2="566.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="167.4" y1="566.5" x2="177.4" y2="556.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="565.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,031</text>
+<text x="16.0" y="581.5" font-size="12.5" fill="#52514e">Aceptar una disculpa · EN</text>
+<line x1="16.0" y1="594.5" x2="308.0" y2="594.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="206.4" y1="594.5" x2="145.3" y2="594.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="206.4" cy="594.5" r="5.5" fill="#23857d"/>
+<line x1="140.3" y1="589.5" x2="150.3" y2="599.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="140.3" y1="599.5" x2="150.3" y2="589.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="598.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,055</text>
+<text x="16.0" y="614.5" font-size="12.5" fill="#52514e">Permiso para salir · ES</text>
+<line x1="16.0" y1="627.5" x2="308.0" y2="627.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="189.4" y1="627.5" x2="160.2" y2="627.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="189.4" cy="627.5" r="5.5" fill="#23857d"/>
+<line x1="155.2" y1="622.5" x2="165.2" y2="632.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="155.2" y1="632.5" x2="165.2" y2="622.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="631.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,026</text>
+<text x="16.0" y="647.5" font-size="12.5" fill="#52514e">Permiso para salir · EN</text>
+<line x1="16.0" y1="660.5" x2="308.0" y2="660.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="207.5" y1="660.5" x2="134.9" y2="660.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="207.5" cy="660.5" r="5.5" fill="#23857d"/>
+<line x1="129.9" y1="655.5" x2="139.9" y2="665.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="129.9" y1="665.5" x2="139.9" y2="655.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="664.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,065</text>
+<text x="16.0" y="680.5" font-size="12.5" fill="#52514e">Volver al pueblo · ES</text>
+<line x1="16.0" y1="693.5" x2="308.0" y2="693.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="214.3" y1="693.5" x2="103.8" y2="693.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="214.3" cy="693.5" r="5.5" fill="#23857d"/>
+<line x1="98.8" y1="688.5" x2="108.8" y2="698.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="98.8" y1="698.5" x2="108.8" y2="688.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="697.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,099</text>
+<text x="16.0" y="713.5" font-size="12.5" fill="#52514e">Volver al pueblo · EN</text>
+<line x1="16.0" y1="726.5" x2="308.0" y2="726.5" stroke="#e1e0d9" stroke-width="1"/>
+<line x1="189.0" y1="726.5" x2="67.0" y2="726.5" stroke="#c3c2b7" stroke-width="3"/>
+<circle cx="189.0" cy="726.5" r="5.5" fill="#23857d"/>
+<line x1="62.0" y1="721.5" x2="72.0" y2="731.5" stroke="#b8444f" stroke-width="2.2"/>
+<line x1="62.0" y1="731.5" x2="72.0" y2="721.5" stroke="#b8444f" stroke-width="2.2"/>
+<text x="374.0" y="730.5" font-size="13" fill="#0b0b0b" text-anchor="end">+0,109</text>
+<text x="22.0" y="743.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,75</text>
+<text x="78.0" y="743.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,80</text>
+<text x="134.0" y="743.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,85</text>
+<text x="190.0" y="743.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,90</text>
+<text x="246.0" y="743.5" font-size="11.5" fill="#52514e" text-anchor="middle">0,95</text>
+<text x="302.0" y="743.5" font-size="11.5" fill="#52514e" text-anchor="middle">1,00</text>
+<text x="16.0" y="770.3" font-size="12.5" fill="#52514e">Margen negativo, en rojo: la negación queda más cerca que la</text>
+<text x="16.0" y="787.2" font-size="12.5" fill="#52514e">paráfrasis. El eje empieza en 0,75.</text>
+</g>
+</svg>

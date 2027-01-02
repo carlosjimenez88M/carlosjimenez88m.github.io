@@ -1,0 +1,282 @@
+{
+ "bge-m3 p75": {
+  "beatles": 1.5676691729323309,
+  "pink_floyd": 1.9329268292682926,
+  "pink_floyd_without_eclipse": 1.3021582733812949,
+  "heaviest": {
+   "The Beatles": [
+    [
+     92,
+     "Octopus's Garden"
+    ],
+    [
+     50,
+     "You Never Give Me Your Money"
+    ],
+    [
+     48,
+     "She Came In Through the Bathroom Window"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     136,
+     "Eclipse"
+    ],
+    [
+     72,
+     "Time"
+    ],
+    [
+     33,
+     "Brain Damage"
+    ]
+   ]
+  }
+ },
+ "bge-m3 p90": {
+  "beatles": 0.6992481203007519,
+  "pink_floyd": 1.1158536585365855,
+  "pink_floyd_without_eclipse": 0.4892086330935252,
+  "heaviest": {
+   "The Beatles": [
+    [
+     44,
+     "Octopus's Garden"
+    ],
+    [
+     22,
+     "Here Comes the Sun"
+    ],
+    [
+     21,
+     "I Want You (She's So Heavy)"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     115,
+     "Eclipse"
+    ],
+    [
+     24,
+     "Time"
+    ],
+    [
+     14,
+     "Money"
+    ]
+   ]
+  }
+ },
+ "bge-m3 p95": {
+  "beatles": 0.4774436090225564,
+  "pink_floyd": 0.8536585365853658,
+  "pink_floyd_without_eclipse": 0.26618705035971224,
+  "heaviest": {
+   "The Beatles": [
+    [
+     28,
+     "Octopus's Garden"
+    ],
+    [
+     18,
+     "I Want You (She's So Heavy)"
+    ],
+    [
+     17,
+     "She Came In Through the Bathroom Window"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     103,
+     "Eclipse"
+    ],
+    [
+     12,
+     "Time"
+    ],
+    [
+     10,
+     "Money"
+    ]
+   ]
+  }
+ },
+ "bge-m3 p99": {
+  "beatles": 0.17669172932330826,
+  "pink_floyd": 0.4817073170731707,
+  "pink_floyd_without_eclipse": 0.07913669064748201,
+  "heaviest": {
+   "The Beatles": [
+    [
+     7,
+     "Octopus's Garden"
+    ],
+    [
+     7,
+     "I Want You (She's So Heavy)"
+    ],
+    [
+     7,
+     "Here Comes the Sun"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     68,
+     "Eclipse"
+    ],
+    [
+     7,
+     "Money"
+    ],
+    [
+     3,
+     "Brain Damage"
+    ]
+   ]
+  }
+ },
+ "minilm p75": {
+  "beatles": 1.2030075187969924,
+  "pink_floyd": 1.7682926829268293,
+  "pink_floyd_without_eclipse": 0.8705035971223022,
+  "heaviest": {
+   "The Beatles": [
+    [
+     48,
+     "She Came In Through the Bathroom Window"
+    ],
+    [
+     37,
+     "Here Comes the Sun"
+    ],
+    [
+     36,
+     "Come Together"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     169,
+     "Eclipse"
+    ],
+    [
+     38,
+     "Time"
+    ],
+    [
+     24,
+     "Breathe (In the Air)"
+    ]
+   ]
+  }
+ },
+ "minilm p90": {
+  "beatles": 0.4774436090225564,
+  "pink_floyd": 0.9329268292682927,
+  "pink_floyd_without_eclipse": 0.28776978417266186,
+  "heaviest": {
+   "The Beatles": [
+    [
+     26,
+     "She Came In Through the Bathroom Window"
+    ],
+    [
+     15,
+     "Octopus's Garden"
+    ],
+    [
+     14,
+     "Come Together"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     113,
+     "Eclipse"
+    ],
+    [
+     11,
+     "Brain Damage"
+    ],
+    [
+     10,
+     "Time"
+    ]
+   ]
+  }
+ },
+ "minilm p95": {
+  "beatles": 0.2894736842105263,
+  "pink_floyd": 0.5121951219512195,
+  "pink_floyd_without_eclipse": 0.11510791366906475,
+  "heaviest": {
+   "The Beatles": [
+    [
+     17,
+     "She Came In Through the Bathroom Window"
+    ],
+    [
+     9,
+     "You Never Give Me Your Money"
+    ],
+    [
+     8,
+     "I Want You (She's So Heavy)"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     68,
+     "Eclipse"
+    ],
+    [
+     7,
+     "Money"
+    ],
+    [
+     4,
+     "Time"
+    ]
+   ]
+  }
+ },
+ "minilm p99": {
+  "beatles": 0.14285714285714285,
+  "pink_floyd": 0.23780487804878048,
+  "pink_floyd_without_eclipse": 0.06474820143884892,
+  "heaviest": {
+   "The Beatles": [
+    [
+     8,
+     "She Came In Through the Bathroom Window"
+    ],
+    [
+     5,
+     "I Want You (She's So Heavy)"
+    ],
+    [
+     4,
+     "You Never Give Me Your Money"
+    ]
+   ],
+   "Pink Floyd": [
+    [
+     30,
+     "Eclipse"
+    ],
+    [
+     7,
+     "Money"
+    ],
+    [
+     1,
+     "Time"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1370" role="img" aria-labelledby="title description" xml:lang="en">
+<title id="title">The same pair, three contexts, two models</title>
+<desc id="description">For each song, the relation and voice labels of both models under three contexts.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="390" height="1370" fill="#fcfcfb"/>
+<text x="16.0" y="35.2" font-size="19" fill="#0b0b0b" font-weight="700">The same pair, three contexts, two</text>
+<text x="16.0" y="58.4" font-size="19" fill="#0b0b0b" font-weight="700">models</text>
+<text x="16.0" y="79.9" font-size="13" fill="#52514e">In each box, how the model labels the return and, below,</text>
+<text x="16.0" y="97.5" font-size="13" fill="#52514e">whether it hears the same voice. Red frame: it cited a</text>
+<text x="16.0" y="115.0" font-size="13" fill="#52514e">passage it hadn’t received or answered without having both.</text>
+<text x="170.0" y="137.0" font-size="13" fill="#0b0b0b" font-weight="700" text-anchor="middle">OpenAI</text>
+<text x="308.0" y="137.0" font-size="13" fill="#0b0b0b" font-weight="700" text-anchor="middle">Anthropic</text>
+<text x="16.0" y="161.0" font-size="14" fill="#b9862b" font-weight="700">And I Love Her</text>
+<text x="96.0" y="192.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="170.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="170.0" y="185.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="199.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="170.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="308.0" y="185.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="199.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="231.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="209.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="224.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="238.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="209.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="224.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="238.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="270.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="248.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="263.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="277.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="248.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="263.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="277.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="310.0" font-size="14" fill="#b9862b" font-weight="700">I'm Happy Just to Dance with You</text>
+<text x="96.0" y="341.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="319.0" width="130.0" height="34.0" fill="#e6e7e9" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="170.0" y="334.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">insufficient</text>
+<text x="170.0" y="348.0" font-size="12" fill="#52514e" text-anchor="middle">unclear voice</text>
+<rect x="243.0" y="319.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="308.0" y="334.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="348.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="380.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="358.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="373.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="387.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="358.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="373.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="387.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="419.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="397.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="412.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="426.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="397.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="412.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="426.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="459.0" font-size="14" fill="#23857d" font-weight="700">Something</text>
+<text x="96.0" y="490.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="468.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="483.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="497.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="468.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="483.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="497.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="529.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="507.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="522.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="536.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="507.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="522.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="536.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="568.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="546.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="561.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="575.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="546.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="561.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="575.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="608.0" font-size="14" fill="#23857d" font-weight="700">You Never Give Me Your Money</text>
+<text x="96.0" y="639.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="617.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="632.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="646.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="617.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="632.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="646.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="678.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="656.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="671.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="685.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="656.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="671.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="685.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="717.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="695.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="710.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="724.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="695.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="710.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="724.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="757.0" font-size="14" fill="#6b55a0" font-weight="700">Master of Puppets</text>
+<text x="96.0" y="788.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="766.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="170.0" y="781.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="795.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="766.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="308.0" y="781.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="795.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="827.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="805.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="820.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="834.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="805.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="820.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="834.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="866.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="844.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="859.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="873.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="844.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="859.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="873.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="906.0" font-size="14" fill="#6b55a0" font-weight="700">Welcome Home (Sanitarium)</text>
+<text x="96.0" y="937.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="915.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="930.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="944.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="915.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="930.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="944.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="976.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="954.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="969.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="983.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="954.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="969.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="983.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="1015.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="993.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="1008.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="1022.0" font-size="12" fill="#52514e" text-anchor="middle">distinct voice</text>
+<rect x="243.0" y="993.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="1008.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="1022.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="1055.0" font-size="14" fill="#b8444f" font-weight="700">HP</text>
+<text x="96.0" y="1086.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="1064.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="170.0" y="1079.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="1093.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="1064.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="308.0" y="1079.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="1093.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="1125.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="1103.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="1118.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="1132.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="1103.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="1118.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="1132.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="96.0" y="1164.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="1142.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="1157.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="1171.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<rect x="243.0" y="1142.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="1157.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="308.0" y="1171.0" font-size="12" fill="#52514e" text-anchor="middle">same voice</text>
+<text x="16.0" y="1204.0" font-size="14" fill="#b8444f" font-weight="700">Puesto Pa' Ti</text>
+<text x="96.0" y="1235.0" font-size="12" fill="#52514e" text-anchor="end">Dense search</text>
+<rect x="105.0" y="1213.0" width="130.0" height="34.0" fill="#e6e7e9" stroke="#b8444f" stroke-width="2.2" rx="4"/>
+<text x="170.0" y="1228.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">insufficient</text>
+<text x="170.0" y="1242.0" font-size="12" fill="#52514e" text-anchor="middle">unclear voice</text>
+<rect x="243.0" y="1213.0" width="130.0" height="34.0" fill="#e6e7e9" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="1228.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">insufficient</text>
+<text x="308.0" y="1242.0" font-size="12" fill="#52514e" text-anchor="middle">unclear voice</text>
+<text x="96.0" y="1274.0" font-size="12" fill="#52514e" text-anchor="end">The pair</text>
+<rect x="105.0" y="1252.0" width="130.0" height="34.0" fill="#f6e7c6" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="1267.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">stable</text>
+<text x="170.0" y="1281.0" font-size="12" fill="#52514e" text-anchor="middle">distinct voice</text>
+<rect x="243.0" y="1252.0" width="130.0" height="34.0" fill="#ded6ee" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="1267.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">voice contrast</text>
+<text x="308.0" y="1281.0" font-size="12" fill="#52514e" text-anchor="middle">distinct voice</text>
+<text x="96.0" y="1313.0" font-size="12" fill="#52514e" text-anchor="end">All blocks</text>
+<rect x="105.0" y="1291.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="170.0" y="1306.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="170.0" y="1320.0" font-size="12" fill="#52514e" text-anchor="middle">distinct voice</text>
+<rect x="243.0" y="1291.0" width="130.0" height="34.0" fill="#cfe7e3" stroke="#e1e0d9" stroke-width="1" rx="4"/>
+<text x="308.0" y="1306.0" font-size="12.5" fill="#0b0b0b" font-weight="700" text-anchor="middle">recontextualized</text>
+<text x="308.0" y="1320.0" font-size="12" fill="#52514e" text-anchor="middle">distinct voice</text>
+<text x="16.0" y="1351.9" font-size="12.5" fill="#52514e">That two models agree does not make the reading right.</text>
+</g>
+</svg>

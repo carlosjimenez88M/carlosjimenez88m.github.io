@@ -2,8 +2,9 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-19T08:00:00-05:00
 publishDate: 2026-10-19T08:00:00-05:00
-title: "A Statistical Framework for Luck in AI Evaluation"
-description: "A practical synthesis for separating favorable runs, causal improvements, unequal exposure, and deployment risk—with a reproducible clustered-evaluation example."
+lastmod: 2027-01-01
+title: "480 Answers, Forty Users: Telling a Lucky AI Run from a Real Improvement"
+description: "In a simulation, counting every answer as independent makes a 95% interval contain the truth only 50% of the time. Averaging by user fixes it."
 categories: ["Applied Statistics", "Engineering"]
 tags: ["statistics", "luck", "evaluation", "ai-engineering", "uncertainty"]
 series: ["A Statistical Account of Luck"]
@@ -15,13 +16,13 @@ images: ["/img/luck/evaluation-units.png"]
 socialImageAlt: "Forty independent user averages support a wider interval than incorrectly treating 480 repeated differences as independent"
 readerGuide:
   summary: "An evaluation can pile up 480 answers and know only what forty users can tell it. This essay simulates what happens when you count them wrong, goes through other ways of mistaking a lucky run for an improvement, and ends with seven decisions worth writing down before anything runs."
-  scope: "A methodological proposal, not a validated luck metric. The score differences are synthetic and continuous, and no hosted-model benchmark was run."
+  scope: "A methodological proposal, not a validated luck metric. The score differences are synthetic and continuous, and no hosted-model benchmark was run. The argument was reviewed by AI coding agents, not by another person."
   resources:
     - label: "Download code, results, and research notes"
       url: "/examples/luck-study.zip"
 ---
 
-An agent finds a supported answer on its third attempt. The trace looks good: the result is useful, the tool call worked, and the judge approves. The team wants to know what got better. It could have been the memory policy, or the fact that the agent now gets to try again, or the conditions it happened to run under that time.
+An agent finds a supported answer on its third attempt. The trace, the record of each step, looks good: the result is useful, the tool call worked, and the judge approves. The team wants to know what got better. It could have been the memory policy, or the fact that the agent now gets to try again, or the conditions it happened to run under that time.
 
 The question turns practical the day a deployment depends on the answer. The retry budget is the team's to set, and a temporary tool outage can be recorded and then reproduced in a test. A lenient judge, meanwhile, can make a bad policy look reliable. The word *luck* helps only if it leads us to an experiment that can tell these things apart.
 
@@ -31,7 +32,7 @@ This essay tries to put that experiment together. From the first one it takes th
 
 ## 480 answers, forty users
 
-Suppose we compare two policies using a continuous, paired score difference. There are $n=40$ independently sampled users, $k=3$ tasks per user, and $r=4$ generations per task. That makes 480 differences, $D_{itr}$, generated like this:
+Suppose we compare two policies, two ways of configuring the agent, using a continuous, paired score difference. There are $n=40$ independently sampled users, $k=3$ tasks per user, and $r=4$ generations per task. That makes 480 differences, $D_{itr}$, generated like this:
 
 $$D_{itr}=\Delta+U_i+V_{it}+E_{itr},$$
 
@@ -103,7 +104,7 @@ A single "luck score" would jumble all of this together. A model can beat expect
 | Who receives favorable exposure or starting conditions? | A distribution of access and outcomes across defined groups | Coverage of the opportunity process; causal evidence for mechanism claims |
 | Is the policy acceptable under future variation? | Expected loss, tail risk, and specified failure probabilities | Relevant repeated evaluation, uncertainty, and an explicit decision rule |
 
-The fourth one, the causal question, deserves a pause. In the language of potential outcomes, $Y_i(1)$ and $Y_i(0)$ are what unit $i$ would experience under each of the two policies, and for any given event we usually see only one. Randomized assignment can identify the average contrast, under suitable assumptions, but no sample is large enough to reveal the outcome each unit is missing. With observational data, the standard adjustment approach in [*Causal Inference: What If*, by Hernán and Robins](https://miguelhernan.org/whatifbook), Chapters 1–3, requires exchangeability, positivity, and consistency, for well-specified interventions. (Other identification strategies use other assumptions.) If an AI experiment changes the model, the retriever, the budget, and the rubric all at once, it's testing the package, and without additional design you won't know which piece helped.
+The fourth one, the causal question, deserves a pause. In the language of potential outcomes, $Y_i(1)$ and $Y_i(0)$ are what unit $i$ would experience under each of the two policies, and for any given event we usually see only one. Randomized assignment can identify the average contrast, under suitable assumptions, but no sample is large enough to reveal the outcome each unit is missing. With observational data, the standard adjustment approach in [*Causal Inference: What If*, by Hernán and Robins](https://miguelhernan.org/whatifbook), Chapters 1–3, requires exchangeability, positivity, and consistency, for well-specified interventions. (Other identification strategies use other assumptions.) If an AI experiment changes the model, the retriever (the part that fetches the documents), the budget, and the rubric all at once, it's testing the package, and without additional design you won't know which piece helped.
 
 A paired benchmark doesn't settle one person's counterfactual either. We can run the same recorded prompt through both systems, but neither may reproduce what the user would have done in a live conversation. Pairing supports a bounded comparison, and taking it to deployment needs more assumptions.
 
@@ -111,13 +112,13 @@ A paired benchmark doesn't settle one person's counterfactual either. We can run
 
 Take a support agent that can use retrieved memory and can retry an operation that failed in a tool. A small factorial design crosses memory, off or on, with a budget of one or three calls. That gives four policies specified in advance, which is very different from describing, after the fact, whichever run went well. The model, the task instructions, and the stopping, selection, and outcome rules stay fixed, so that the contrasts isolate these two changes and their interaction. The final answer, the complete trajectory, the cost, and the severe failures are separate outcomes.
 
-Evaluation environments are sampled independently, by a declared procedure that draws new cases and initial states, and each one runs all four policies from the same initial snapshot, in random order and with the state restored in between. An environment includes the user's case, the version of the knowledge base, the state of the account, and the stipulated process for tool failures. If you repeat a favorable snapshot many times, you'll know how much execution varies on that snapshot, and you still won't know how the policy does on new cases. A seed sweep has the same limit, and [Bouthillier and colleagues](https://arxiv.org/html/2103.03098v1) demonstrate why a benchmark's sources of variance deserve to be examined separately.
+Evaluation environments are sampled independently, by a declared procedure that draws new cases and initial states, and each one runs all four policies from the same initial snapshot (a saved copy of the starting state), in random order and with the state restored in between. An environment includes the user's case, the version of the knowledge base, the state of the account, and the stipulated process for tool failures. If you repeat a favorable snapshot many times, you'll know how much execution varies on that snapshot, and you still won't know how the policy does on new cases. A seed sweep has the same limit, and [Bouthillier and colleagues](https://arxiv.org/html/2103.03098v1) demonstrate why a benchmark's sources of variance deserve to be examined separately.
 
 To analyze it later, you have to keep this:
 
 | For each | What is kept |
 | --- | --- |
-| Policy | Its hash, the complete attempts, the selected output, the cost, and the violations |
+| Policy | Its hash (a fingerprint that changes if anything in it does), the complete attempts, the selected output, the cost, and the violations |
 | Environment | The case's identity, the snapshot hash, the sampling weight, and any user or organization it shares with other cases |
 | Random input | The event keys, the values drawn, the actual model outputs, and the tool results |
 | Judgment | The verdict, the unresolved disagreements, the reference evidence, and the human audit |
@@ -136,9 +137,9 @@ A hosted model adds another limit. [Thinking Machines Lab's inference experiment
 
 ### Re-running in a valid environment
 
-For a recorded timeout, keep the request, the arguments, the tool version, the response or exception, the elapsed time, and the state before and after the call. Replaying those inputs is useful for verifying the test harness, but it doesn't yet reveal what another policy would have done. To find that out you have to intervene: restore a valid initial state, change the retry rule, or the rule for what to do with untrusted memory, and re-run the later decisions over several continuations, under the same failure conditions. (Removing a memory item, or replacing the timeout with a successful response, answers a different question: what would have happened with a different memory, or without the failure.)
+For a recorded timeout, a call that got no answer in time, keep the request, the arguments, the tool version, the response or exception, the elapsed time, and the state before and after the call. Replaying those inputs is useful for verifying the test harness, but it doesn't yet reveal what another policy would have done. To find that out you have to intervene: restore a valid initial state, change the retry rule, or the rule for what to do with untrusted memory, and re-run the later decisions over several continuations, under the same failure conditions. (Removing a memory item, or replacing the timeout with a successful response, answers a different question: what would have happened with a different memory, or without the failure.)
 
-A recorded tool response gets reused only when the request and the relevant state match. If the new policy asks a different question or modifies the account, use a stateful sandbox, or an explicitly specified simulator, that can produce a valid response. Feeding it the next response from the old branch can manufacture a counterfactual the environment would never have produced. (A recent preprint, [Shah's *Causal Agent Replay*](https://arxiv.org/html/2606.08275v1), explores those distributions of continuations with synthetic causal validation and mocked tools; it doesn't empirically validate this protocol.)
+A recorded tool response gets reused only when the request and the relevant state match. If the new policy asks a different question or modifies the account, use a sandbox that keeps its state (an isolated copy where the action can be run), or an explicitly specified simulator, that can produce a valid response. Feeding it the next response from the old branch can manufacture a counterfactual the environment would never have produced. (A recent preprint, [Shah's *Causal Agent Replay*](https://arxiv.org/html/2606.08275v1), explores those distributions of continuations with synthetic causal validation and mocked tools; it doesn't empirically validate this protocol.)
 
 Re-running the later steps also redraws their randomness, unless a defensible coupling holds it fixed. Say whether the contrast is after a policy's total effect over fresh continuations or a more conditional intervention. A simulator can identify contrasts under its own mechanisms, but it can't reconstruct the trajectory of a real user who got a different response. Validate its important behaviors against held-out interactions and, where appropriate, confirm the gains that matter with prospective live assignment.
 
@@ -174,6 +175,6 @@ Out of all this come seven things the team can put in writing:
 
 With that design, the team behind the agent that got it right on the third try could say how much memory contributes and how much the retries do, which part of the variation reproduces, and which failures are avoided by a change that's in their hands. They couldn't say how much of that success was deserved. Reliability tells you what share of the variation persists; calling that share skill, or dividing a person's achievement into an earned part and an accidental one, takes a different argument.
 
-A lucky run shows a possibility worth examining. Deploying takes knowing how often the complete procedure helps the intended users, what it costs, and how it behaves in the environments where it fails. And if the evidence falls short, look at where the uncertainty comes from before asking the model for more generations. In this example most of it comes from the users, and adding users, even if it costs more, is the only thing that shrinks all three terms of the formula.
+A lucky run shows a possibility worth examining. Deploying takes knowing how often the complete procedure helps the intended users, what it costs, and how it behaves in the environments where it fails. And if the evidence falls short, look at where the uncertainty comes from before asking the model for more generations. In this example the users account for 84% of the variance of the mean, and adding users, even if it costs more, is the only thing that shrinks all three terms of the formula.
 
-The [study package](/examples/luck-study.zip) contains all the calculations, the summaries of the synthetic data, the figures, the notes on sources, and the decisions from the critical review.
+The [study package](/examples/luck-study.zip) contains all the calculations, the summaries of the synthetic data, the figures, the notes on sources, and the decisions from the critical review, done by AI agents.

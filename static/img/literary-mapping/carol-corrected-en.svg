@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Scrooge's final climb disappears once the edge is corrected</title>
+<desc id="d">A Christmas Carol swings between −0.28 and −0.14 and ends near −0.27. The original chart ended at −0.16 because of the zero-padding.</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="760" height="522" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="20" font-weight="700" fill="#1c1b19" text-anchor="start">Scrooge's final climb disappears once the edge is corrected</text>
+<text x="16.0" y="56.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">First principal component along each book, smoothed five fragments at a time. It doesn't measure</text>
+<text x="16.0" y="75.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">emotion.</text>
+<line x1="16.0" y1="102.0" x2="44.0" y2="102.0" stroke="#C2402F" stroke-width="3.5" />
+<text x="52.0" y="106.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">A Christmas Carol</text>
+<line x1="16.0" y1="123.0" x2="44.0" y2="123.0" stroke="#2C7096" stroke-width="3.5" />
+<text x="52.0" y="127.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Mr. Blake's Walking-Stick</text>
+<line x1="16.0" y1="144.0" x2="44.0" y2="144.0" stroke="#5f5a52" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="52.0" y="148.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">as drawn in 2026, with zeros at the edges</text>
+<line x1="50.0" y1="195.3" x2="746.0" y2="195.3" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="199.8" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.10</text>
+<line x1="50.0" y1="263.5" x2="746.0" y2="263.5" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="268.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.15</text>
+<line x1="50.0" y1="331.6" x2="746.0" y2="331.6" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="336.1" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.20</text>
+<line x1="50.0" y1="399.8" x2="746.0" y2="399.8" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="404.3" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.25</text>
+<line x1="50.0" y1="468.0" x2="746.0" y2="468.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="472.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">−0.30</text>
+<polyline points="50.0,291.7 63.1,352.6 76.3,422.6" fill="none" stroke="#C2402F" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="719.7,439.1 732.9,364.4 746.0,279.5" fill="none" stroke="#C2402F" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="50.0,446.9 63.1,426.1 76.3,422.6 89.4,398.7 102.5,382.6 115.7,369.6 128.8,376.0 141.9,372.1 155.1,383.6 168.2,409.5 181.3,416.8 194.5,427.6 207.6,438.3 220.7,434.8 233.8,415.1 247.0,408.3 260.1,393.8 273.2,317.0 286.4,320.0 299.5,261.1 312.6,248.1 325.8,250.9 338.9,307.8 352.0,319.2 365.2,359.9 378.3,368.0 391.4,392.4 404.6,403.8 417.7,382.1 430.8,425.6 444.0,442.7 457.1,441.5 470.2,443.9 483.4,442.3 496.5,403.4 509.6,361.7 522.8,348.0 535.9,341.5 549.0,357.1 562.2,367.0 575.3,379.5 588.4,314.5 601.5,303.4 614.7,287.6 627.8,293.5 640.9,311.9 654.1,382.5 667.2,402.1 680.3,431.0 693.5,440.8 706.6,434.5 719.7,439.1 732.9,440.7 746.0,426.6" fill="none" stroke="#C2402F" stroke-width="3.5" stroke-linejoin="round" />
+<polyline points="50.0,210.3 63.1,242.6 76.3,253.6" fill="none" stroke="#2C7096" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="233.8,258.7 247.0,222.9 260.1,199.3" fill="none" stroke="#2C7096" stroke-width="2" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<polyline points="50.0,311.2 63.1,288.5 76.3,253.6 89.4,211.9 102.5,192.6 115.7,183.2 128.8,202.5 141.9,216.2 155.1,250.2 168.2,238.9 181.3,239.8 194.5,212.2 207.6,224.5 220.7,220.4 233.8,258.7 247.0,263.9 260.1,292.9" fill="none" stroke="#2C7096" stroke-width="3.5" stroke-linejoin="round" />
+<text x="50.0" y="488.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">0</text>
+<text x="181.3" y="488.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">10</text>
+<text x="312.6" y="488.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">20</text>
+<text x="444.0" y="488.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">30</text>
+<text x="575.3" y="488.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">40</text>
+<text x="706.6" y="488.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">50</text>
+<text x="398.0" y="508.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">Fragment of the book</text>
+</g></svg>

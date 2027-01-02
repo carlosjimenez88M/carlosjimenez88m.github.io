@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 309" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">The groups the algorithm finds cut across the records</title>
+<desc id="d">1: Rubber Soul 0, Revolver 4, Sgt. Pepper's 7, Abbey Road 8; 2: Rubber Soul 8, Revolver 5, Sgt. Pepper's 3, Abbey Road 0; 3: Rubber Soul 3, Revolver 4, Sgt. Pepper's 2, Abbey Road 2; 4: Rubber Soul 2, Revolver 0, Sgt. Pepper's 1, Abbey Road 4; 5: Rubber Soul 1, Revolver 1, Sgt. Pepper's 0, Abbey Road 3</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="760" height="309" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="20" font-weight="700" fill="#1c1b19" text-anchor="start">The groups the algorithm finds cut across the records</text>
+<text x="16.0" y="56.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">Each square is a song, in the group Louvain gave it with OpenAI's vectors.</text>
+<circle cx="22.0" cy="83.0" r="6.0" fill="#D98E1F" />
+<text x="34.0" y="87.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Rubber Soul</text>
+<circle cx="162.0" cy="83.0" r="6.0" fill="#C2402F" />
+<text x="174.0" y="87.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Revolver</text>
+<circle cx="302.0" cy="83.0" r="6.0" fill="#6F4FA0" />
+<text x="314.0" y="87.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Sgt. Pepper's</text>
+<circle cx="442.0" cy="83.0" r="6.0" fill="#2C7096" />
+<text x="454.0" y="87.5" font-size="13.5" font-weight="400" fill="#1c1b19" text-anchor="start">Abbey Road</text>
+<text x="16.0" y="124.0" font-size="14" font-weight="400" fill="#1c1b19" text-anchor="start">Group 1</text>
+<rect x="110.0" y="105.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="141.0" y="105.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="172.0" y="105.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="203.0" y="105.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="234.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="265.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="296.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="327.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="358.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="389.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="420.0" y="105.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="451.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="482.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="513.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="544.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="575.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="606.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="637.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="668.0" y="105.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<text x="707.0" y="124.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">19</text>
+<text x="16.0" y="164.0" font-size="14" font-weight="400" fill="#1c1b19" text-anchor="start">Group 2</text>
+<rect x="110.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="141.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="172.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="203.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="234.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="265.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="296.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="327.0" y="145.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="358.0" y="145.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="389.0" y="145.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="420.0" y="145.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="451.0" y="145.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="482.0" y="145.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="513.0" y="145.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="544.0" y="145.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="575.0" y="145.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<text x="614.0" y="164.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">16</text>
+<text x="16.0" y="204.0" font-size="14" font-weight="400" fill="#1c1b19" text-anchor="start">Group 3</text>
+<rect x="110.0" y="185.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="141.0" y="185.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="172.0" y="185.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="203.0" y="185.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="234.0" y="185.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="265.0" y="185.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="296.0" y="185.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="327.0" y="185.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="358.0" y="185.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="389.0" y="185.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="420.0" y="185.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<text x="459.0" y="204.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">11</text>
+<text x="16.0" y="244.0" font-size="14" font-weight="400" fill="#1c1b19" text-anchor="start">Group 4</text>
+<rect x="110.0" y="225.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="141.0" y="225.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="172.0" y="225.0" width="28.0" height="28.0" fill="#6F4FA0" rx="3"/>
+<rect x="203.0" y="225.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="234.0" y="225.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="265.0" y="225.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="296.0" y="225.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<text x="335.0" y="244.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">7</text>
+<text x="16.0" y="284.0" font-size="14" font-weight="400" fill="#1c1b19" text-anchor="start">Group 5</text>
+<rect x="110.0" y="265.0" width="28.0" height="28.0" fill="#D98E1F" rx="3"/>
+<rect x="141.0" y="265.0" width="28.0" height="28.0" fill="#C2402F" rx="3"/>
+<rect x="172.0" y="265.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="203.0" y="265.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<rect x="234.0" y="265.0" width="28.0" height="28.0" fill="#2C7096" rx="3"/>
+<text x="273.0" y="284.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">5</text>
+</g></svg>

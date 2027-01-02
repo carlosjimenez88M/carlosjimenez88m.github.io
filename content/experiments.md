@@ -1,12 +1,12 @@
 ---
-title: "Experiments & materials"
+title: "Experiments & data"
 description: "Inspect the questions, code, recorded results, and limitations behind the writing."
 layout: "page"
 hideMeta: true
 ShowToc: false
 ---
 
-A result is easier to assess when you can inspect what produced it. These entries connect each question to its study materials and explain what kind of evidence is available. Start with the essays for the argument, then use the materials to examine it.
+The question, the state of the evidence, and the files behind each study. Most of them work with lyrics, and where no person has validated a result, it says so.
 
 ## What should an agent remember?
 
@@ -88,17 +88,41 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 
 **Question:** Do thresholded embedding similarities and a model judge agree about continuity in multilingual lyrics?
 
-**Status:** Exploratory analysis of one album, with a revised interpretation dated September 27, 2026. Published aggregate exports can be inspected; this editorial revision did not rerun embedding generation or validate the judge against human readers.
+**Status:** Exploratory analysis of one album, revised on January 1, 2027. With the 44 pairs of identical lines set aside, four of the five embedding models still mark more breaks where the language changes; E5 doesn't. A model judge marks more breaks there too. The recount used the saved vectors: no model was called again, and no human reader has checked the judge. The linked tables count all 382 pairs.
 
 [Read the Aquamosh study](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) · [Cross-model aggregate table](/examples/editorial-review-2026/cross_model_invariance.csv) · [Judge comparison table](/examples/editorial-review-2026/llm_judge_stratified.csv)
 
-## What do “attention windows” measure?
+## Which album holds an idea longer, according to similarity?
 
-**Question:** Does persistence above an embedding-similarity threshold describe narrative continuity?
+**Question:** How many lines in a row stay alike on *Abbey Road* and *The Dark Side of the Moon*, and which songs decide the answer?
 
-**Status:** Exploratory study. The numerical provenance issue is resolved: the two sets of means come from two model and threshold configurations. The current article withdraws the earlier headline inference and separates an inspection of an existing CSV from a reproduced experiment.
+**Status:** Measured from scratch on January 1, 2027 with two local models and a protocol written beforehand. With all lines the mean is longer on *Abbey Road*; without the repeated ones, on *The Dark Side of the Moon*; without *Eclipse*, on *Abbey Road* again. Between songs, the difference can't be told from chance. The 2026 figures remain as history, and their conclusion is still withdrawn.
 
-[Read the revised note: The Threshold Sets the Number](/post/2026-02-10-attention-windows-beatles-floyd/) · [Read the correction log](/research-notes/)
+[Read the essay](/post/2026-02-10-attention-windows-beatles-floyd/) · [Code and results](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/attention-windows) · [Correction log](/research-notes/)
+
+## Do the Beatles' lyrics keep a trace of their album?
+
+**Question:** Are songs from the same record more alike than chance would make them?
+
+**Status:** 58 songs from four albums, lyrics only. In January 2027 an AI agent ran the album test again on the saved vectors, with 20,000 shuffles and three embedding models. The trace is clear in two and marginal in the third.
+
+[Read the essay](/post/2026-06-16-beatles-lyrical-evolution/) · [Code, vectors, and results, without lyrics](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/tidytuesday/beatles-evolution-analysis)
+
+## Which passages does a map of Christmas novels bring together?
+
+**Question:** Which fragments by different authors come closest, and why?
+
+**Status:** An exercise from January 2026 with public-domain novels in English. In January 2027 an AI agent rebuilt the 1,867 fragments and read six. The closest pair is two publishers' price lists.
+
+[Read the essay](/post/2026-01-07-literary_mapping/) · [Script and chart data](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/literary-mapping)
+
+## Why was the same model five times more wrong in the API?
+
+**Question:** What breaks between a notebook that works and a service that answers, and which test would have warned us?
+
+**Status:** An educational project on the California housing prices from chapter 2 of Aurélien Géron's book; not client data. In February 2026 the API prepared the data differently from training, and the same model's mean error was 107.01%, against 20.40% with the right preparation. It's fixed now, with a parity test watching it. The code is on the `cap2-end_to_end` branch; the main branch only holds the introduction.
+
+[Read the series from Part 1](/post/anatomia-pipeline-mlops-part-1-en/) · [The error, in Part 3](/post/anatomia-pipeline-mlops-part-3-en/) · [Pipeline code](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end) · [The parity test](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/cap2-end_to_end/cap2-end_to_end/api/tests/test_serving_parity.py) · [The fix](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)
 
 ## How should a prompt change reach production?
 
@@ -107,7 +131,3 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 **Status:** Educational walkthrough using synthetic support documentation. It proposes an engineering workflow; it does not report client results or measured production improvements.
 
 [Read the MLflow walkthrough](/post/2026-09-08-mlflow-prompt-engineering/) · [Inspect the example code](/examples/mlflow_prompt_workflow.py)
-
-## Use the same discipline on your application
-
-A musical example can suggest a failure mode. It cannot establish how often that failure occurs in your system.

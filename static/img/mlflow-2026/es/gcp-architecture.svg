@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 468" role="img" lang="es" aria-labelledby="title description">
+<title id="title">El servidor de MLflow en Google Cloud</title>
+<desc id="description">Arquitectura de referencia; no se desplegó. Las llamadas al modelo van directas.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="468" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">El servidor de MLflow en Google Cloud</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Arquitectura de referencia; no se desplegó. Las llamadas al modelo van directas.</text>
+<rect x="30.0" y="85.5" width="450.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="41.0" y="109.5" font-size="15" fill="#008f83" font-weight="700">Agente</text>
+<text x="41.0" y="132.0" font-size="13.5" fill="#24343a">Cloud Run, GKE o un runtime gestionado</text>
+<rect x="600.0" y="85.5" width="450.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="611.0" y="109.5" font-size="15" fill="#008f83" font-weight="700">CI y evaluación</text>
+<text x="611.0" y="132.0" font-size="13.5" fill="#24343a">Casos revisados y comprobaciones</text>
+<rect x="30.0" y="225.5" width="450.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="41.0" y="249.5" font-size="15" fill="#008f83" font-weight="700">Gemini</text>
+<text x="41.0" y="272.0" font-size="13.5" fill="#24343a">Genera las respuestas</text>
+<rect x="600.0" y="225.5" width="450.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="611.0" y="249.5" font-size="15" fill="#008f83" font-weight="700">Servidor de MLflow</text>
+<text x="611.0" y="272.0" font-size="13.5" fill="#24343a">Registro de prompts, evaluaciones y trazas</text>
+<rect x="30.0" y="365.5" width="450.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="41.0" y="389.5" font-size="15" fill="#008f83" font-weight="700">Cloud SQL</text>
+<text x="41.0" y="412.0" font-size="13.5" fill="#24343a">PostgreSQL: metadatos</text>
+<rect x="600.0" y="365.5" width="450.0" height="84.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="611.0" y="389.5" font-size="15" fill="#008f83" font-weight="700">Cloud Storage</text>
+<text x="611.0" y="412.0" font-size="13.5" fill="#24343a">Bucket privado: artefactos y spans</text>
+<line x1="165.0" y1="170.5" x2="165.0" y2="223.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="159.0" y="201.5" font-size="12.5" fill="#52666e" text-anchor="end">inferencia</text>
+<line x1="412.5" y1="170.5" x2="690.0" y2="223.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="521.2" y="211.5" font-size="12.5" fill="#52666e" text-anchor="end">trazas</text>
+<line x1="879.0" y1="170.5" x2="879.0" y2="223.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="885.0" y="201.5" font-size="12.5" fill="#52666e">resultados</text>
+<line x1="690.0" y1="310.5" x2="412.5" y2="363.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="879.0" y1="310.5" x2="879.0" y2="363.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+</g>
+</svg>

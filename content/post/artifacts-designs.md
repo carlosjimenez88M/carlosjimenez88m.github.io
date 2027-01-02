@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2024-11-21
+lastmod: 2027-01-01
 title: "Artifacts and Pipelines in MLOps with MLflow Projects"
 description: "An introduction to artifacts, the MLproject file, and how the steps of an ML pipeline connect."
 categories: ["MLOps"]
@@ -9,29 +10,32 @@ series:
   - mlops
 images: ["/img/social/mlflow-projects.png"]
 socialImageAlt: "Artifacts and Pipelines in MLOps with MLflow Projects"
+readerGuide:
+  summary: "A 2024 introduction that still works as a first exercise: one script, its parameters, and the file that tells MLflow how to run it."
+  scope: "An introduction from November 2024, with its outputs rerun in December 2026. It's still good for writing your first `MLproject` and seeing what one step promises the next. Iris is a practice dataset, so the accuracy says nothing about a real problem. For a full pipeline, go to the [series](/post/anatomia-pipeline-mlops-part-1-en/)."
 ---
 
 The script in this post trains a classifier on the Iris dataset and gets all 45 test flowers right. To repeat that exact run you need three numbers: how much of the data was held back for testing, which seed split it, and how many iterations the model was allowed. You also need to know which libraries it ran on. Where does all of that get written down?
 
-In MLOps, most of the work focuses on the inference stage, specifically the development of microservices. But a **Machine Learning DevOps Engineer** also looks after how the code is written and how resources get used. Here I want to look at that job from the design of a model, where each step promises something to the next one.
+In MLOps, the work of putting models into production, a lot of attention goes to inference: serving the model, usually from a microservice. But a **Machine Learning DevOps Engineer** also looks after how the code is written and how resources get used. Here I want to look at that job from the design of a model, where each step promises something to the next one.
 
 ## An artifact is a contract between two steps
 
 In Data Science, a pipeline is usually drawn like this:
 
-![ML pipeline from fetching and cleaning data through data checks, train/test split, training, testing, and model registry](/img/legacy/artifacts-pipeline.png)
+{{< figure class="wide" src="/img/legacy/artifacts-pipeline.png" alt="ML pipeline from fetching and cleaning data through data checks, train/test split, training, testing, and model registry" caption="The rounded boxes are steps; the rectangles are artifacts." >}}
 
-The rounded boxes do something, and the rectangles are what's left when they finish. Those leftovers are the **artifacts**, which are essentially contracts defined by code. In an ETL process, for example, the artifact might be a new database: the step that produces it commits to delivering it, and the step after that works from it. The second diagram gets closer, with components in yellow and artifacts in green:
+The rounded boxes do something, and the rectangles are what's left when they finish. Those leftovers are the **artifacts**, which are essentially contracts defined by code. In an ETL process (extract, transform, and load data), for example, the artifact might be a new database: the step that produces it commits to delivering it, and the step after that works from it. The second diagram gets closer, with components in yellow and artifacts in green:
 
 ![Components and the artifacts they produce: raw dataset, dataset v1, and clean dataset](/img/legacy/artifacts.png)
 
-Between removing special characters and removing duplicates there's a dataset v1, with a name of its own. If you change how the characters get cleaned tomorrow, the second component still expects the same thing. Agreements like that keep the pipeline modular. They also make it easier to experiment and retrain, because you can decide ahead of time which training rules apply when a new version of the data arrives, or when there's significant data drift.
+Between removing special characters and removing duplicates there's a dataset v1, with a name of its own. If you change how the characters get cleaned tomorrow, the second component still expects the same thing. Agreements like that keep the pipeline modular. They also make it easier to experiment and retrain, because you can decide ahead of time which training rules apply when a new version of the data arrives, or when the data has changed enough to stop looking like what the model learned from (*data drift*).
 
-It's extra work, much like writing unit tests for every function or class in your code.
+It's extra work, like writing unit tests.
 
 ## `parse_args()` seals the contract
 
-We used to work with immutable code, often pulled out of a notebook or an experimental script. Once the data started to have versions, the same script had to run on each of them, with different parameters and without being rewritten, and that's what **argparse** is for. This script, which you can save as `train_iris.py`, declares its parameters at the bottom:
+We used to work with scripts that had their values written inside, often pulled out of a notebook or an experiment. Once the data started to have versions, the same script had to run on each of them, with different parameters and without being rewritten, and that's what **argparse** is for. This script, which you can save as `train_iris.py`, declares its parameters at the bottom:
 
 ```python
 #====================#
@@ -277,7 +281,7 @@ mlflow run . \
   -P artifact_description="California housing, raw"
 ```
 
-W&B needs an account to upload the artifact. If you only want to test the component, put `WANDB_MODE=offline` before the command and the run stays on your computer. Among the messages from MLflow and W&B, the script prints:
+The script stores the artifact in Weights & Biases (W&B), a hosted service that needs an account. If you only want to test the component, put `WANDB_MODE=offline` before the command and the run stays on your computer. Among the messages from MLflow and W&B, the script prints:
 
 ```
 INFO: Dataset loaded: 20640 rows, 10 columns

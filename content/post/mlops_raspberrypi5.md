@@ -1,12 +1,16 @@
 ---
 title: "MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad"
 date: 2025-02-23
+lastmod: 2027-01-01
 draft: false
-description: "A setup guide for using a Raspberry Pi 5 as an MLOps development machine, reached from an iPad."
+description: "How to set up a Raspberry Pi 5 with MLflow, Docker, and VS Code, and open it from an iPad through an SSH tunnel. Steps revised in December 2026."
 categories: ["Edge Computing", "MLOps"]
 tags: ["raspberry-pi", "mlflow", "edge-ai", "docker", "vscode"]
 images: ["/img/social/mlops-raspberry-pi.png"]
 socialImageAlt: "MLOps on a Raspberry Pi 5: MLflow, Docker, and VS Code from an iPad"
+readerGuide:
+  summary: "A setup from February 2025, with its commands revised in December 2026 for Raspberry Pi OS based on Debian Trixie."
+  scope: "I did the installation in February 2025. The commands were revised in December 2026 for Raspberry Pi OS based on Debian Trixie, and this post has no record of a full run on a Pi since then. It assumes a home network, without opening anything to the internet."
 ---
 
 Today I spent several hours trying to install Visual Studio Code on the Raspberry Pi, to complement my iPad Pro as a development tool. The Pi is one of the tools I use most for practicing MLOps, both for designing pipelines and for inference APIs.
@@ -15,9 +19,9 @@ Here are the steps in order, starting with the operating system. By the end, VS 
 
 ## Why I want a Pi behind the iPad
 
-I use it as a server to test edge computing deployments. It's also a great way to build prototypes, because I can test artifacts and the lifecycle of models there. And when I'm looking for a model's hyperparameters, it helps me try them out with grid search or Bayesian methods.
+I use it as a server to test edge computing deployments. It's also where I build prototypes, because I can test the files each step of a pipeline leaves behind and how one model replaces another. And when I'm looking for a model's hyperparameters, it helps me try them out with grid search or Bayesian methods.
 
-I'm a big fan of using Weights & Biases (W&B) to see how many resources each service I create is using, and that helps me become a better programmer. MLflow, running on the same Pi, keeps track of models and their updates. And Docker helps me make sure the code is clean before I commit.
+I'm a big fan of using Weights & Biases (W&B) to see how many resources each service I create is using, and that helps me become a better programmer. MLflow, running on the same Pi, keeps track of models and their updates. And with Docker I check that the code runs in a clean environment before I commit.
 
 ## A user, SSH, and the Pi's address
 

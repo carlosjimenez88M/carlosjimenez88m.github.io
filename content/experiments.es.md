@@ -1,12 +1,12 @@
 ---
-title: "Experimentos y materiales"
+title: "Experimentos y datos"
 description: "Revisa las preguntas, el código, los resultados guardados y las limitaciones que hay detrás de los textos."
 layout: "page"
 hideMeta: true
 ShowToc: false
 ---
 
-Un resultado es más fácil de juzgar cuando puedes revisar qué lo produjo. Estas entradas conectan cada pregunta con los materiales de su estudio y explican qué tipo de evidencia hay disponible. Empieza por los ensayos para seguir el argumento y después usa los materiales para examinarlo.
+La pregunta, el estado de la evidencia y los archivos de cada estudio. La mayoría trabaja con letras de canciones, y donde ninguna persona ha validado un resultado, se dice.
 
 ## ¿Qué debería recordar un agente?
 
@@ -36,7 +36,7 @@ El paquete de revisión funciona localmente en el navegador y te permite descarg
 
 **Estado:** 94 canciones de ocho discos de estudio (1990–2015), 35 para encontrar el patrón y 59 para probarlo con hipótesis escritas antes de medirlas. Se comparan con 256 canciones de otros 32 artistas y con fábulas, cartas, discursos y 297 biografías en español. Un programa anotó los verbos y dos modelos de lenguaje asignaron los temas, todavía sin anotación humana. El audio cubre cinco canciones de 1995. Las medidas nuevas usan modelos locales, sin llamadas de pago; la comparación entre letra y audio reutiliza embeddings de OpenAI de un estudio anterior.
 
-En promedio, los verbos en pasado bajan del 27 % al 9 % entre el principio y el final. Casi dos de cada tres canciones no abren en pasado, y la baja se ve también en el pop y en las biografías. Las órdenes, los ruegos y los futuros suben en los discos de 1990 a 2006 y no en los de 2011 y 2015, un corte que se eligió después de ver los datos. En las 59 de prueba, la mayor parte del cambio está en los cuatro últimos versos distintos. Los archivos públicos contienen medidas, títulos y palabras sueltas; no se publican letras.
+En promedio, los verbos en pasado bajan del 27 % al 9 % entre el principio y el final. Casi dos de cada tres canciones no abren en pasado, y la baja se ve también en el pop y en las biografías. Las órdenes, los ruegos y los futuros suben en los discos de 1990 a 2006 y no en los de 2011 y 2015, un corte que se eligió después de ver los datos. En las 59 de prueba, la mayor parte del cambio está en los cuatro últimos versos distintos. Los archivos públicos contienen medidas, títulos y palabras sueltas; no se publican letras.
 
 [Lee el estudio](/es/post/2026-12-29-mana-first-tell-then-ask/) · [Medidas por canción (CSV)](/research/mana-tell-ask/songs.csv) · [Principio y final de cada clase de texto (JSON)](/research/mana-tell-ask/profiles.json) · [Las dos redes (JSON)](/research/mana-tell-ask/networks.json) · [Código, hipótesis y resultados](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/mana-tell-ask)
 
@@ -46,7 +46,7 @@ En promedio, los verbos en pasado bajan del 27 % al 9 % entre el principio y el 
 
 **Estado:** estudio exploratorio del catálogo de ocho discos de estudio (1998–2023), 88 letras cortadas en 513 bloques de seis líneas (dos lectores automáticos, κ = 0,34 para «tiene arco»; seis representaciones del texto; embeddings de OpenAI en cuatro dimensiones; ejes direccionales escritos después de leer las canciones, y correcciones Benjamini–Hochberg por familia y sobre las 116 pruebas principales). Solo letras; todavía sin anotación humana. Cargos originales de proveedores: USD 3,61; todas las corridas locales USD 0,00.
 
-El resultado más firme del catálogo es también el más simple: la proporción de líneas repetidas en una letra típica baja del 35 % en el primer disco al 17 % en el último, y se sostiene cuando se comparan discos y no canciones. La novedad sube en las seis representaciones, y en cinco la recurrencia baja más de lo que daría el azar. Al corregir juntas las 116 pruebas principales, cada una resiste en cuatro, y al descontar las líneas repetidas queda alrededor de la mitad de la subida de la novedad, o menos. Depende además de un corte fino: en las cuatro representaciones que se volvieron a probar se mantiene con bloques de tres o cuatro líneas, y con ocho o más desaparece. La deriva original es simétrica ante la inversión del orden y no puede probar dirección ni con un modelo perfecto. Con un eje propio para cada canción, solo «Fortress» resiste la corrección, por muy poco (q = 0,0496), y ese eje se escribió después de leerla. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican letras ni respuestas crudas de proveedores.
+El resultado más firme del catálogo es también el más simple: la proporción de líneas repetidas en una letra típica baja del 35 % en el primer disco al 17 % en el último, y se sostiene cuando se comparan discos y no canciones. La novedad sube en las seis representaciones, y en cinco la recurrencia baja más de lo que daría el azar. Al corregir juntas las 116 pruebas principales, cada una resiste en cuatro, y al descontar las líneas repetidas queda alrededor de la mitad de la subida de la novedad, o menos. Depende además de un corte fino: en las cuatro representaciones que se volvieron a probar se mantiene con bloques de tres o cuatro líneas, y con ocho o más desaparece. La deriva original es simétrica ante la inversión del orden y no puede probar dirección ni con un modelo perfecto. Con un eje propio para cada canción, solo «Fortress» resiste la corrección, por muy poco (q = 0,0496), y ese eje se escribió después de leerla. Los archivos públicos contienen identificadores, métricas derivadas, etiquetas y coordenadas de baja dimensión; no se publican letras ni respuestas crudas de proveedores.
 
 [Lee el estudio](/es/post/2026-11-03-qotsa-from-loop-to-arc/) · [Arcos por álbum y controles (JSON)](/research/qotsa-evolution/arc-development.json) · [Trayectorias de las estrofas (JSON)](/research/qotsa-evolution/arc-trajectories.json) · [Series de tiempo de los temas (JSON)](/research/qotsa-evolution/topics-timeline.json) · [Ejes direccionales y FDR (JSON)](/research/qotsa-evolution/directional-axis-and-fdr.json) · [Sensibilidad al corte (JSON)](/research/qotsa-evolution/cut-sensitivity.json) · [Hasta dónde aguanta cada resultado (JSON)](/research/qotsa-evolution/robustness-checks.json) · [Métodos](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/qotsa-evolution/metodos.es.md)
 
@@ -88,17 +88,41 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 
 **Pregunta:** ¿coinciden las similitudes de embeddings con umbral y un modelo juez sobre la continuidad en letras multilingües?
 
-**Estado:** análisis exploratorio de un álbum, con una interpretación revisada el 27 de septiembre de 2026. Se pueden revisar los datos agregados publicados; en esta revisión editorial no se volvieron a generar los embeddings ni se validó el juez contra lectores humanos.
+**Estado:** análisis exploratorio de un álbum, revisado el 1 de enero de 2027. Sin contar los 44 pares de líneas idénticas, cuatro de los cinco modelos de embeddings siguen marcando más rupturas donde cambia el idioma; E5 no. Un modelo juez también marca más ahí. El recuento se hizo con los vectores guardados: no se volvió a llamar a ningún modelo y ningún lector humano ha revisado al juez. Las tablas enlazadas cuentan los 382 pares.
 
 [Lee el estudio de Aquamosh](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/) · [Tabla agregada entre modelos](/examples/editorial-review-2026/cross_model_invariance.csv) · [Tabla de comparación con el juez](/examples/editorial-review-2026/llm_judge_stratified.csv)
 
-## ¿Qué miden las «ventanas de atención»?
+## ¿Qué disco sostiene más una idea, según la similitud?
 
-**Pregunta:** ¿mantenerse por encima de un umbral de similitud de embeddings describe continuidad narrativa?
+**Pregunta:** ¿cuántos versos seguidos se parecen en *Abbey Road* y en *The Dark Side of the Moon*, y qué canciones deciden la respuesta?
 
-**Estado:** estudio exploratorio. El problema de procedencia numérica está resuelto: los dos conjuntos de medias vienen de dos configuraciones de modelo y umbral. El artículo actual retira la inferencia principal anterior y separa la inspección de un CSV existente de un experimento reproducido.
+**Estado:** medido desde cero el 1 de enero de 2027 con dos modelos locales y un protocolo escrito antes. Con todas las líneas la media es mayor en *Abbey Road*; sin las repetidas, en *The Dark Side of the Moon*; sin *Eclipse*, otra vez en *Abbey Road*. Entre canciones, la diferencia no se distingue del azar. Las cifras de 2026 quedan como historia, y su conclusión sigue retirada.
 
-[Lee la nota revisada: El umbral pone el número](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Lee el registro de correcciones](/es/research-notes/)
+[Lee el ensayo](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Código y resultados](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/attention-windows) · [Registro de correcciones](/es/research-notes/)
+
+## ¿Las letras de los Beatles guardan una huella de su álbum?
+
+**Pregunta:** ¿las canciones de un mismo disco se parecen más de lo que daría el azar?
+
+**Estado:** 58 canciones de cuatro álbumes, solo letras. En enero de 2027 un agente de IA repitió la prueba por álbum con los vectores guardados, 20.000 repartos al azar y tres modelos de embeddings. La huella es clara en dos y dudosa en el tercero.
+
+[Lee el ensayo](/es/post/2026-06-16-beatles-lyrical-evolution/) · [Código, vectores y resultados, sin letras](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/tidytuesday/beatles-evolution-analysis)
+
+## ¿Qué pasajes junta un mapa de novelas navideñas?
+
+**Pregunta:** ¿qué fragmentos de autores distintos quedan más cerca, y por qué?
+
+**Estado:** ejercicio de enero de 2026 con novelas en inglés de dominio público. En enero de 2027 un agente de IA reconstruyó los 1.867 fragmentos y leyó seis. El par más cercano son dos listas de precios de editorial.
+
+[Lee el ensayo](/es/post/2026-01-07-literary_mapping/) · [Script y datos de los gráficos](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/literary-mapping)
+
+## ¿Por qué el mismo modelo se equivocaba cinco veces más en la API?
+
+**Pregunta:** ¿qué se rompe entre un notebook que funciona y un servicio que responde, y qué prueba lo habría avisado?
+
+**Estado:** proyecto educativo con los precios de vivienda de California del capítulo 2 del libro de Aurélien Géron; no son datos de un cliente. En febrero de 2026 la API preparaba los datos de otra forma que el entrenamiento, y el error medio del mismo modelo era del 107,01 %, frente al 20,40 % con la preparación correcta. Ya está corregido, con una prueba de paridad que lo vigila. El código está en la rama `cap2-end_to_end`; la rama principal solo tiene la presentación.
+
+[Lee la serie desde la Parte 1](/es/post/anatomia-pipeline-mlops-parte-1/) · [El error, en la Parte 3](/es/post/anatomia-pipeline-mlops-parte-3/) · [Código del pipeline](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end) · [La prueba de paridad](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/cap2-end_to_end/cap2-end_to_end/api/tests/test_serving_parity.py) · [La corrección](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)
 
 ## ¿Cómo debería llegar a producción un cambio de prompt?
 
@@ -107,7 +131,3 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 **Estado:** recorrido educativo con documentación de soporte sintética. Propone un flujo de trabajo de ingeniería; no reporta resultados de clientes ni mejoras medidas en producción.
 
 [Lee el recorrido con MLflow](/es/post/2026-09-08-mlflow-prompt-engineering/) · [Revisa el código de ejemplo](/examples/mlflow_prompt_workflow.py)
-
-## Aplica la misma disciplina a tu aplicación
-
-Un ejemplo musical puede sugerir un modo de falla. No puede establecer con qué frecuencia ocurre esa falla en tu sistema.

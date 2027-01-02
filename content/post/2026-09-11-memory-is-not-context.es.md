@@ -1,14 +1,18 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
-lastmod: 2026-12-29
-title: "La memoria no es contexto: presupuestos de tokens, relaciones narrativas y economía de los agentes"
-description: "Optimizar el contexto no es optimizar el agente: un estudio crítico de cuatro álbumes sobre recuperación, fallos del verificador y contabilidad de trayectorias completas con LangGraph y MLflow."
+lastmod: 2027-01-01
+title: "La memoria no es contexto: el mismo puntaje con 3,8 veces los tokens"
+description: "La memoria adaptativa y una búsqueda simple por embeddings empataron: un modelo aceptó 18 de 20. La memoria gastó 3,8 veces los tokens, y hubo errores en ambas."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
 draft: false
 images: ["/img/social/memory-is-not-context.png"]
 socialImageAlt: "Un contexto final más pequeño puede ocultar una secuencia más cara de llamadas a modelos"
+gist:
+  holds: "La memoria adaptativa y una búsqueda simple por embeddings empataron en 18 de 20 respuestas aceptadas. En promedio, la memoria gastó 3,8 veces los tokens por pregunta."
+  fails: "Que el 90 % de las respuestas de cualquiera de las dos sea correcto. El modelo que las calificó dejó pasar errores de ambas."
+  who: "Las fichas, las preguntas, las respuestas y los veredictos son de modelos, y un asistente de IA revisó 72 respuestas. Ninguna persona las ha valorado."
 readerGuide:
   summary: "Una memoria adaptativa y una simple búsqueda por embeddings empataron en 18 de 20 respuestas aceptadas, pero la primera consumió, en promedio, unas 3,8 veces los tokens de la segunda. El modelo que las calificaba dejó pasar errores de las dos, así que el empate dice menos de lo que parece."
   scope: "Cuatro álbumes, 24 preguntas y una sola ejecución por pregunta y configuración. Las fichas, las preguntas y los veredictos los produjeron modelos. «Aceptada» no quiere decir correcta, y todavía no hay valoraciones humanas."
@@ -19,9 +23,9 @@ readerGuide:
       url: "/es/experiments/"
 ---
 
-Un agente contestó una pregunta sobre *Infest*, de Papa Roach, con 2.326 tokens de memoria en su contexto final. Para llegar a esa respuesta hizo trece llamadas a modelos y gastó 19.831 tokens de entrada y salida. El modelo que verificaba las respuestas la aceptó, aunque una de sus afirmaciones le atribuía a la primera canción del disco evidencia de la cuarta. En ese último prompt no se nota el gasto, y en el puntaje no se nota el error.
+Un agente contestó una pregunta sobre *Infest*, de Papa Roach, con 2.326 tokens de memoria en su contexto final. Para llegar a esa respuesta hizo trece llamadas a modelos y gastó 19.831 tokens de entrada y salida, los trozos de palabra que un modelo lee y escribe y por los que se cobra. El modelo que verificaba las respuestas la aceptó, aunque una de sus afirmaciones le atribuía a la primera canción del disco evidencia de la cuarta. En ese último prompt no se nota el gasto, y en el puntaje no se nota el error.
 
-En la [Parte I](/es/post/2026-09-11-langgraph-mlflow-album-memory/) examiné cuánta evidencia sobre un álbum sobrevive con distintas políticas de memoria. Quedaba otra pregunta. Si al agente se le da también un mapa de relaciones entre canciones, y permiso para ampliar su contexto cuando no le alcanza, ¿mejora lo suficiente como para pagar el trabajo adicional? A juzgar por las respuestas aceptadas, no: empató con una búsqueda por embeddings que gastaba, en promedio, poco más de la cuarta parte.
+En la [Parte I](/es/post/2026-09-11-langgraph-mlflow-album-memory/) examiné cuánta evidencia sobre un álbum sobrevive con distintas políticas de memoria. Quedaba otra pregunta. Si al agente se le da también un mapa de relaciones entre canciones, y permiso para ampliar su contexto cuando no le alcanza, ¿mejora lo suficiente como para pagar el trabajo adicional? A juzgar por las respuestas aceptadas, no: empató con una búsqueda por embeddings, que convierte cada texto en una lista de números y trae los más cercanos, y esa búsqueda gastaba, en promedio, poco más de la cuarta parte.
 
 ## El mismo puntaje con 3,8 veces los tokens
 
@@ -29,18 +33,18 @@ Cada configuración contestó las mismas 24 preguntas: 20 positivas y cuatro con
 
 | Política | Respuestas positivas aceptadas | Media de tokens de trayectoria |
 | --- | ---: | ---: |
-| Fichas de origen completas | 15/20 · 75 % | 2.890 |
-| Recuperación por embeddings · tope de 1.200 tokens | 16/20 · 80 % | 2.249 |
-| Recuperación por embeddings · tope de 1.600 tokens | 18/20 · 90 % | 2.713 |
-| Memoria relacional adaptativa · umbral 3 | 18/20 · 90 % | 10.336 |
+| Fichas de origen completas | 15/20 · 75 % | 2.890 |
+| Recuperación por embeddings · tope de 1.200 tokens | 16/20 · 80 % | 2.249 |
+| Recuperación por embeddings · tope de 1.600 tokens | 18/20 · 90 % | 2.713 |
+| Memoria relacional adaptativa · umbral 3 | 18/20 · 90 % | 10.336 |
 
 La última columna es el promedio, en las 24 preguntas, de los tokens de todas las llamadas que hubo detrás de una respuesta: decidir si la evidencia alcanza, generar y verificar. «Aceptada» significa que la respuesta pasó por un modelo verificador y por una compuerta en código que revisa su estructura. Una respuesta puede pasar por ambos y estar mal, como la de *Infest*.
 
 La memoria adaptativa llegó al mismo 18, y sus trayectorias gastaron en promedio unas **3,8 veces los tokens**. Y el empate la favorece. Los embeddings presentaban el examen una sola vez; la adaptativa, si el verificador la reprobaba, podía ampliar su contexto y volver a presentarlo ante el mismo profesor. Su 18 mide cuántas veces logró convencerlo con un número limitado de intentos.
 
-Los embeddings también tuvieron su ventaja. El tope de 1.600 tokens se eligió después de ver los resultados de todos los presupuestos, así que es el mejor punto observado, no un óptimo validado.
+Los embeddings también tuvieron su ventaja. El tope de 1.600 tokens se eligió después de ver los resultados de todos los presupuestos, así que es el mejor punto observado, no un óptimo validado. Tampoco hacía falta un embedding para llegar ahí: escoger fichas por las palabras que comparten con la pregunta (TF-IDF), con un tope de 2.400, también sacó 18 de 20, con un promedio de 2.892 tokens por trayectoria frente a 2.713.
 
-{{< figure src="/img/album-memory-v2/pareto-frontier.svg" alt="Aceptación en línea observada frente a los tokens de la trayectoria completa. Los embeddings a 1.600 y la política adaptativa llegan ambos a 18 de 20, con un uso de recursos sustancialmente distinto." caption="Aceptación del verificador frente a los tokens de la trayectoria completa. La frontera describe a este evaluador y estas observaciones, y no mide qué respuestas interpretan bien un disco." >}}
+{{< figure class="wide" link="/img/album-memory-v2/es/pareto-frontier.svg" src="/img/album-memory-v2/es/pareto-frontier.svg" alt="Respuestas aceptadas frente a los tokens medios por trayectoria en todas las configuraciones. Los embeddings con tope de 1.600 y la memoria adaptativa llegan a 18 de 20, los primeros con 2.713 tokens y la segunda con 10.336." caption="La gráfica describe lo que aceptó este verificador en una sola ejecución por pregunta. No mide qué respuestas interpretan bien un disco." >}}
 
 ## La apuesta era recordar cómo se relacionan las canciones
 
@@ -50,7 +54,7 @@ El material son cuatro discos, *Californication*, *Infest*, *Abbey Road* y *De t
 
 De esas fichas salió la memoria de relaciones, doce por álbum, construida antes que las preguntas. Cada relación une dos afirmaciones, dice de qué tipo es el vínculo (retorno, contraste, transformación o contrapunto) y lo explica con una advertencia. Es una hipótesis derivada de las fichas y no puede servir para confirmarlas.
 
-{{< figure src="/img/album-memory-v2/relation-memory.svg" alt="Doce hipótesis de relación por álbum, con direcciones de origen, conectan posiciones de canciones y se colorean según el tipo de relación interpretativa." caption="La memoria de relaciones que se probó. La altura del arco es diseño gráfico y no indica confianza ni fuerza de la evidencia. Con doce relaciones por disco, puede faltar justo la que una pregunta necesita." >}}
+{{< figure class="wide" link="/img/album-memory-v2/es/relation-memory.svg" src="/img/album-memory-v2/es/relation-memory.svg" alt="En cada uno de los cuatro álbumes, doce arcos unen pares de canciones, con un color por tipo: retorno, contraste, transformación o contrapunto." caption="La memoria de relaciones que se probó. Con doce relaciones por disco, puede faltar justo la que una pregunta necesita." >}}
 
 Se comparó con opciones más simples: darle al agente todas las fichas, solo las tres últimas o el resumen progresivo de la Parte I, o escoger fichas por sus palabras (TF-IDF) o por similitud semántica (embeddings). El modelo que responde, las preguntas y las fichas eran los mismos para todas. Los métodos que escogen, incluido el que recupera relaciones junto con sus fichas, se probaron con topes de 400, 800, 1.200, 1.600 y 2.400 tokens. Las fichas entran enteras, y la explicación de una relación cuenta para el mismo tope que la evidencia. Las instrucciones y la pregunta van aparte.
 
@@ -64,19 +68,19 @@ Las preguntas son seis por álbum, una de cada tipo: canciones vecinas, cancione
 
 Esta es la ejecución de *Infest* con la que empieza el post:
 
-{{< figure src="/img/album-memory-v2/mlflow-infest-trace.png" alt="Traza real de MLflow del caso adaptativo distante de Infest. Trece spans de modelos de chat aparecen en la línea de tiempo de la ejecución; el encabezado registra 19.831 tokens. La primera respuesta de suficiencia identifica que falta evidencia de la segunda mitad." caption="La ejecución original de Infest en MLflow 3.16.0, filtrada a sus trece llamadas a modelos de chat. La primera, seleccionada, explica por qué hay que ampliar la recuperación; el encabezado cuenta la traza completa. «Success» quiere decir que la ejecución terminó, no que su interpretación sea correcta." >}}
+{{< figure class="wide" link="/img/album-memory-v2/mlflow-infest-trace.png" src="/img/album-memory-v2/mlflow-infest-trace.png" alt="Traza real de MLflow del caso adaptativo distante de Infest. Trece spans de modelos de chat aparecen en la línea de tiempo de la ejecución; el encabezado registra 19.831 tokens. La primera respuesta de suficiencia identifica que falta evidencia de la segunda mitad." caption="La ejecución original de Infest en MLflow 3.16.0, filtrada a sus trece llamadas a modelos de chat. La primera, seleccionada, explica por qué hay que ampliar la recuperación; el encabezado cuenta la traza completa. «Success» quiere decir que la ejecución terminó, no que su interpretación sea correcta." >}}
 
 La primera llamada hizo bien su trabajo: notó que faltaba evidencia de la segunda mitad del disco y decidió no generar. En los topes siguientes el controlador generó, verificó y volvió a ampliar. Los 2.326 tokens del final son la memoria de la última vuelta. En ese número no están los contextos anteriores, las instrucciones repetidas, las decisiones de suficiencia, los intentos fallidos ni los veredictos.
 
 Adaptarse también puede salir barato. Una pregunta del mismo tipo sobre *Californication* se resolvió con el primer tope, con 330 tokens de memoria y 2.305 de trayectoria. Pero la media de la política es de 10.336, muy lejos de ese camino corto.
 
-{{< figure src="/img/album-memory-v2/trajectory-economics.svg" alt="Media de tokens de trayectoria dividida en suficiencia, generación de respuestas y verificación para cuatro políticas seleccionadas." caption="Media de tokens por etapa. Decidir y verificar también son parte del sistema: contar solo la última generación favorecería a las políticas que pasan el trabajo a otras llamadas." >}}
+{{< figure class="wide" link="/img/album-memory-v2/es/trajectory-economics.svg" src="/img/album-memory-v2/es/trajectory-economics.svg" alt="Tokens medios por trayectoria de cuatro políticas, divididos en juzgar la evidencia, escribir la respuesta y verificarla. Solo la memoria adaptativa tiene la primera etapa, con 4.881 de sus 10.336 tokens." caption="La adaptativa gasta en promedio 4.881 tokens en decidir si la evidencia alcanza, más que los 3.818 de escribir respuestas. Decidir y verificar también son parte del sistema: contar solo la última generación favorecería a las políticas que pasan el trabajo a otras llamadas." >}}
 
 Por eso optimizar el contexto no es optimizar el agente. Para ver la diferencia hay que registrar el recorrido: qué evidencia llegó a cada llamada, qué justificó otra ronda, qué versión del prompt produjo el veredicto. Aquí lo hacen `mlflow.langchain.autolog()` y `mlflow.openai.autolog()` bajo un span raíz, `context_allocation`, con un run por caso y prompts versionados; la [integración de MLflow con LangGraph](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) permite agregar spans propios. Una traza completa deja ver cómo se llegó a un veredicto, pero no lo vuelve correcto.
 
 ## Gastó más donde no ganó nada
 
-{{< figure src="/img/album-memory-v2/task-acceptance-tokens.svg" alt="Dos mapas de calor comparan cuatro políticas en seis tipos de tarea: respuestas aceptadas de cuatro y media de tokens de la trayectoria completa." caption="Cuatro preguntas por celda, una por álbum. Las columnas de tareas positivas muestran la aceptación del verificador, y la de abstención, los rechazos correctos. Una sola respuesta que cambie mueve una celda 25 puntos porcentuales." >}}
+{{< figure class="wide" link="/img/album-memory-v2/es/task-acceptance-tokens.svg" src="/img/album-memory-v2/es/task-acceptance-tokens.svg" alt="Dos mapas de calor comparan cuatro políticas en seis tipos de tarea: respuestas aceptadas de cuatro y media de tokens de la trayectoria completa." caption="Cuatro preguntas por celda, una por álbum. La última fila, la de preguntas sin respaldo en las fuentes, cuenta las abstenciones correctas; las demás, las respuestas que aceptó el verificador. Una sola respuesta que cambie mueve una celda 25 puntos porcentuales." >}}
 
 Visto por tipo de pregunta, el empate tiene otra cara. A la adaptativa le aceptaron una respuesta más que a los embeddings entre canciones vecinas y otra entre canciones distantes, y perdió dos en las contradicciones. Esas fueron también las más caras: **15.803 tokens** de media frente a **2.773**, para quedar en 2/4 contra 4/4. En las de tres canciones la media fue de 11.540 frente a 2.850, y las dos políticas llegaron a 4/4. En las de premisa sin respaldo la adaptativa promedió 11.813 y se abstuvo bien en 3/4, igual que los embeddings.
 
@@ -100,9 +104,9 @@ Que una memoria termine pagando lo que costó tampoco basta. Construir los cuatr
 
 ### Una dirección válida para una frase que dice otra cosa
 
-La respuesta cara de *Infest* le asigna a T01 la manipulación social y cita `T04:C2`. El verificador lo aceptó. Un filtro en código que compara el número de la canción con el de la cita sí lo detecta, y con él la adaptativa baja de 18 a 17 aceptadas, un 85 %. Los embeddings se quedan en el 90 %.
+La respuesta cara de *Infest* le asigna a T01 la manipulación social y cita `T04:C2`. El verificador lo aceptó. Un filtro en código que compara el número de la canción con el de la cita sí lo detecta, y con él la adaptativa baja de 18 a 17 aceptadas, un 85 %. Los embeddings se quedan en el 90 %.
 
-Ese filtro parece declarar un ganador, pero mira la respuesta de los embeddings a la pregunta de tres canciones sobre Natalia Lafourcade. Describe T08 como nostalgia y pérdida, y la fuente que cita, `T08:C1`, dice que la distancia no disminuye la cercanía. El número coincide, la dirección existe y el filtro no ve nada raro. El verificador, que sí leyó las dos frases, dio una por respaldo de la otra. Con este verificador, los embeddings siguen siendo la opción económica. No han demostrado que el 90 % de sus respuestas sea correcto.
+Ese filtro parece declarar un ganador, pero mira la respuesta de los embeddings a la pregunta de tres canciones sobre Natalia Lafourcade. Describe T08 como nostalgia y pérdida, y la fuente que cita, `T08:C1`, dice que la distancia no disminuye la cercanía. El número coincide, la dirección existe y el filtro no ve nada raro. El verificador, que sí leyó las dos frases, dio una por respaldo de la otra. Con este verificador, los embeddings siguen siendo la opción económica. No han demostrado que el 90 % de sus respuestas sea correcto.
 
 ### Dos emociones distintas no son una contradicción
 
@@ -116,7 +120,7 @@ En *Abbey Road*, la respuesta de referencia para la pregunta de transformación 
 
 El contraste entre las dos canciones es legítimo, y la pregunta lo permitía. Lo que el disco no respalda es el orden. Corregir solo las respuestas dejaría intacta la referencia, y también una pregunta que, al decir «transformación», invita a suponer una dirección. La próxima evaluación tendría que nombrar por separado el **contraste**, el **cambio ordenado** y la **continuidad de una voz**.
 
-No era la única referencia con problemas. En seis de las 20 preguntas positivas, siete ID eran de la canción anterior a la que describe la referencia. El verificador nunca vio las referencias, así que las respuestas aceptadas y los tokens son los mismos. Lo que estaba mal, en la [tabla completa de resultados](/examples/album-memory-v2/policy_means.csv), es cuánta de la evidencia que nombran las referencias recuperó y citó cada política. Con los ID corregidos, las respuestas con el contexto completo citan el 61,4 %, y la tabla decía 68,2 %. Toda la baja viene de tres preguntas sobre canciones distantes. En las tres, la respuesta con el contexto completo citó la canción del ID original, que también encaja con la pregunta. Dos de ellas preguntan por algo que la ficha de la canción descrita no menciona: la mortalidad en una, la repetición en la otra. Hay una más, sobre *Californication*, que pide dos canciones vecinas, y su referencia describe la quinta y la séptima.
+No era la única referencia con problemas. En seis de las 20 preguntas positivas, siete ID eran de la canción anterior a la que describe la referencia. El verificador nunca vio las referencias, así que las respuestas aceptadas y los tokens son los mismos. Lo que estaba mal, en la [tabla completa de resultados](/examples/album-memory-v2/policy_means.csv), es cuánta de la evidencia que nombran las referencias recuperó y citó cada política. Con los ID corregidos, las respuestas con el contexto completo citan el 61,4 %, y la tabla decía 68,2 %. Toda la baja viene de tres preguntas sobre canciones distantes. En las tres, la respuesta con el contexto completo citó la canción del ID original, que también encaja con la pregunta. Dos de ellas preguntan por algo que la ficha de la canción descrita no menciona: la mortalidad en una, la repetición en la otra. Hay una más, sobre *Californication*, que pide dos canciones vecinas, y su referencia describe la quinta y la séptima.
 
 ### Tres papeles repartidos entre cuatro canciones
 
@@ -130,7 +134,7 @@ En estos casos el juez mezcló tres preguntas: si la fuente lo dice, si esa es l
 
 Hubo una prueba aparte en la que la adaptativa salió adelante. Fueron ocho conversaciones de cuatro turnos, una por álbum con el contexto completo y otra con la memoria adaptativa. En las dos, los turnos posteriores recibían hasta 250 tokens de afirmaciones previas, tratadas como falibles.
 
-{{< figure src="/img/album-memory-v2/conversation-tradeoff.svg" alt="El contexto completo tiene 11 de 16 turnos de conversación aceptados y unos 3.286 tokens por turno; la política adaptativa tiene 15 de 16 y unos 8.970 tokens por turno." caption="La adaptativa consigue cuatro turnos aceptados más y consume unas 2,73 veces los tokens por turno. Los turnos de una conversación están enlazados y no son muestras independientes." >}}
+{{< figure class="wide" link="/img/album-memory-v2/es/conversation-tradeoff.svg" src="/img/album-memory-v2/es/conversation-tradeoff.svg" alt="El contexto completo tiene 11 de 16 turnos de conversación aceptados y unos 3.286 tokens por turno; la política adaptativa tiene 15 de 16 y unos 8.970 tokens por turno." caption="Los turnos de una conversación están enlazados y no son muestras independientes." >}}
 
 Le aceptaron 15 de 16 turnos, contra 11 del contexto completo. En esos 16 turnos gastó 90.940 tokens más, es decir, **22.735 por cada turno aceptado de más**. La cifra describe esta carga de trabajo; no es el precio de recordar mejor.
 
@@ -144,7 +148,7 @@ El grafo de relaciones sigue siendo valioso para quien investiga, porque deja a 
 
 Medir así cuesta más que mirar un puntaje. Hay que ejecutar el baseline junto a cada idea nueva, guardar los recibos de todas las llamadas y conseguir lectores. El [paquete de revisión a ciegas](/examples/album-memory-v2/human-review.html) ya tiene las 72 respuestas, 24 por política, barajadas y sin etiquetas ni puntajes, y todavía no las ha valorado ninguna persona. Quien las lea tendrá que revisar también las preguntas, porque generar más respuestas no corrige una referencia equivocada.
 
-Yo detendría aquí este experimento. Agregar otra política exigiría una comparación nueva, y sería demasiado fácil acomodar la pregunta al resultado que llegara después. Eso queda para una Parte III, todavía en planes, *Optimizar el contexto no es optimizar el agente*, sobre la memoria adaptativa como un problema de enrutamiento: qué debería recuperar un agente, según la tarea, con un presupuesto estricto de tokens.
+Yo detendría aquí este experimento. Agregar otra política exigiría una comparación nueva, y sería demasiado fácil acomodar la pregunta al resultado que llegara después. La pregunta que sigue es qué debería recuperar un agente, según la tarea, con un presupuesto estricto de tokens. Hay un plan para esa Parte III; al 1 de enero de 2027 no se ha ejecutado nada de él.
 
 ## Datos, código y registro de revisión
 
@@ -152,8 +156,10 @@ El [paquete del experimento](/examples/album-memory-v2-study.zip) contiene las f
 
 El entorno está fijado en MLflow 3.16.0 y LangGraph 1.2.11. Responde `gpt-4o-mini`; la preparación, la suficiencia y la verificación usan `gpt-4.1-mini`. La recuperación usa `text-embedding-3-small` sobre el `InMemoryStore` de LangGraph, con espacios separados para fichas y relaciones. El ranking de relaciones tiene una preferencia fija por los tipos que convienen a cada tarea, y ningún retriever recibe los ID de la respuesta de referencia. En MLflow, la [API de valoraciones](https://mlflow.org/docs/latest/genai/assessments/feedback/) distingue si un juicio viene de un modelo, de código o de una persona. La auditoría de Codex es de un modelo, no `HUMAN`, y quedó en un archivo aparte, sin tocar las trazas ni los puntajes originales.
 
-La tabla completa incluye dos controles que no aparecen en la del principio: con las tres fichas más recientes se aceptaron 4/20 positivas, y con el resumen original, ninguna, porque no conserva afirmaciones con dirección. Ese cero no demuestra que fallaría un resumen que sí las conservara. Al escoger el umbral dejando un álbum fuera, la adaptativa llega a 18/20 con unos 10.905 tokens por consulta, y al 85 % después del filtro de ID. Esa prueba solo escoge umbrales; el corpus ya se conocía y el presupuesto de los embeddings ya estaba elegido.
+La tabla completa incluye dos controles que no aparecen en la del principio: con las tres fichas más recientes se aceptaron 4/20 positivas, y con el resumen original, ninguna, porque no conserva afirmaciones con dirección. Ese cero no demuestra que fallaría un resumen que sí las conservara. Al escoger el umbral dejando un álbum fuera, la adaptativa llega a 18/20 con unos 10.905 tokens por consulta, y al 85 % después del filtro de ID. Esa prueba solo escoge umbrales; el corpus ya se conocía y el presupuesto de los embeddings ya estaba elegido.
 
 **Revisión, 11 de septiembre de 2026:** el argumento se reorganizó alrededor del costo de la trayectoria y la validez del evaluador. Esa versión agregó la auditoría de IA de 72 respuestas, las figuras por tarea y de conversación, y una captura de la traza original de *Infest* en MLflow. No cambió las salidas de los modelos ni incluyó juicios humanos, y las ablaciones propuestas no se han ejecutado. Las letras completas, las credenciales, las bases de datos privadas de trazas y la clave de políticas de la revisión a ciegas siguen excluidas.
 
 **Corrección, 29 de diciembre de 2026:** siete ID, en seis preguntas, apuntaban a la canción anterior a la que describe su referencia. Con los registros guardados se volvió a contar cuánta de esa evidencia le llegó al agente y cuánta citó. No se volvió a generar ni a verificar ninguna respuesta. Los valores originales siguen en la tabla, en las columnas `_as_run`. El paquete explica por qué cambió cada ID y muestra cómo varían los resultados con otras opciones.
+
+**Figuras, 1 de enero de 2027:** se volvieron a dibujar con los mismos datos, en los dos idiomas y con una versión para el teléfono. No cambió ningún número.

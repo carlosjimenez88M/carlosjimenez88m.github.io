@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 656" role="img" aria-labelledby="title description" xml:lang="es">
+<title id="title">Los pasos del flujo que se ejecutó</title>
+<desc id="description">Seis pasos de arriba abajo.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="390" height="656" fill="#fcfcfb"/>
+<text x="16.0" y="35.2" font-size="19" fill="#0b0b0b" font-weight="700">Los pasos del flujo que se ejecutó</text>
+<text x="16.0" y="56.7" font-size="13" fill="#52514e">LangGraph, segunda pasada. Cada rama registra qué</text>
+<text x="16.0" y="74.3" font-size="13" fill="#52514e">pasajes entregó.</text>
+<rect x="16.0" y="90.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="111.3" font-size="14" fill="#0b0b0b" font-weight="700">1 · Recuperar candidatos</text>
+<text x="30.0" y="131.3" font-size="13" fill="#52514e">La descripción del motivo se convierte en un vector;</text>
+<text x="30.0" y="148.8" font-size="13" fill="#52514e">vuelven los dos bloques más cercanos de la letra.</text>
+<line x1="195.0" y1="165.3" x2="195.0" y2="177.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 175.3 L200.0 175.3 L195.0 183.3 Z" fill="#898781"/>
+<rect x="16.0" y="185.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="206.3" font-size="14" fill="#0b0b0b" font-weight="700">2 · Elegir el contexto</text>
+<text x="30.0" y="226.3" font-size="13" fill="#52514e">Los dos bloques recuperados, los dos bloques del</text>
+<text x="30.0" y="243.8" font-size="13" fill="#52514e">retorno o todos los bloques. No miden lo mismo.</text>
+<line x1="195.0" y1="260.3" x2="195.0" y2="272.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 270.3 L200.0 270.3 L195.0 278.3 Z" fill="#898781"/>
+<rect x="16.0" y="280.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="301.3" font-size="14" fill="#0b0b0b" font-weight="700">3 · Nombrar el par</text>
+<text x="30.0" y="321.3" font-size="13" fill="#52514e">La pregunta da los ID de los dos pasajes. Si falta uno, el</text>
+<text x="30.0" y="338.8" font-size="13" fill="#52514e">modelo puede abstenerse.</text>
+<line x1="195.0" y1="355.3" x2="195.0" y2="367.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 365.3 L200.0 365.3 L195.0 373.3 Z" fill="#898781"/>
+<rect x="16.0" y="375.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="396.3" font-size="14" fill="#0b0b0b" font-weight="700">4 · Interpretar, cada modelo por separado</text>
+<text x="30.0" y="416.3" font-size="13" fill="#52514e">OpenAI y Anthropic dicen qué hace el motivo, si la voz</text>
+<text x="30.0" y="433.8" font-size="13" fill="#52514e">es la misma y de qué otra manera se podría leer.</text>
+<line x1="195.0" y1="450.3" x2="195.0" y2="462.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 460.3 L200.0 460.3 L195.0 468.3 Z" fill="#898781"/>
+<rect x="16.0" y="470.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="491.3" font-size="14" fill="#0b0b0b" font-weight="700">5 · Comprobar el registro</text>
+<text x="30.0" y="511.3" font-size="13" fill="#52514e">Formato, ID citados entre los entregados, los dos</text>
+<text x="30.0" y="528.8" font-size="13" fill="#52514e">pasajes atendidos. Sin veredicto literario.</text>
+<line x1="195.0" y1="545.3" x2="195.0" y2="557.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 555.3 L200.0 555.3 L195.0 563.3 Z" fill="#898781"/>
+<rect x="16.0" y="565.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="586.3" font-size="14" fill="#0b0b0b" font-weight="700">6 · Comparar después</text>
+<text x="30.0" y="606.3" font-size="13" fill="#52514e">La misma evidencia para los dos modelos; los</text>
+<text x="30.0" y="623.8" font-size="13" fill="#52514e">desacuerdos se buscan en la fuente.</text>
+</g>
+</svg>

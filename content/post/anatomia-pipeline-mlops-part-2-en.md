@@ -2,7 +2,7 @@
 translationKey: "mlops-anatomy-2"
 title: "Anatomy of an MLOps Pipeline - Part 2: From a Price Back to Its Data with MLflow"
 date: 2026-01-13
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 draft: false
 tags: ["mlops", "mlflow", "optuna", "uv", "docker", "fastapi", "github-actions"]
 categories: ["MLOps", "Engineering"]
@@ -13,9 +13,13 @@ aliases:
   - /mlops/anatomia-pipeline-mlops-part-2-en/
 editorialNote:
   date: "December 29, 2026"
-  text: "This article was rewritten. The earlier version described the project in February 2026, with the search in Weights & Biases and an API that prepared the data wrongly. Everything is now in MLflow, the API is fixed, and the figures come from a new run. Parts 1 and 3 still describe the February repository."
+  text: "This article was rewritten. The earlier version described the project in February 2026, with the search in Weights & Biases and an API that prepared the data wrongly. Everything is now in MLflow, the API is fixed, and the figures come from a new run. Parts 1, 3, and 4 still describe the February repository."
 images: ["/img/social/mlops-part-2.png"]
 socialImageAlt: "Anatomy of an MLOps Pipeline - Part 2: From a Price Back to Its Data with MLflow"
+gist:
+  holds: "From the `model_version` line in a response you can get back to the 60 trials and the training data, and the API gives the same 4,128 prices as training, to within a millionth of a dollar."
+  fails: "That every future change will show. The data digest only looks at the first 10,000 rows, and step 5 still chooses the algorithm on the test data."
+  who: "The project is mine. Most of the December 2026 commits to the code were written with Claude, and those commits say so. The one that fixes the API's preprocessing doesn't mention Claude."
 readerGuide:
   summary: "Starting from a price the API returns, you can reach the model version, the 60 trials it was chosen from, and the data it was trained on. The first time I walked that path, the last link didn't match, and with a server in the middle, the API wouldn't start. Neither of them made the pipeline fail."
   scope: "One project, the California Housing one from this series, with one complete run on December 29, 2026, on a laptop and with a Google Cloud Storage emulator. The API has no real traffic and no load test, and the Cloud Run deployment wasn't tested."
@@ -24,7 +28,7 @@ readerGuide:
       url: "/research/mlops-part-2/runs.json"
 ---
 
-> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/)
+> **The series:** [← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/) | **Part 2 (current)** | [Part 3: Five Times the Error →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 A district by San Francisco Bay goes into this project's API and comes out as 445,521.63 dollars. The value in the dataset is 452,600. Next to the price there's one more line:
 
@@ -44,7 +48,7 @@ The answer should be written down, and that last line should be enough to find i
 
 Until recently this project kept its history in two places. Weights & Biases had the hyperparameter search and the API logs; MLflow had the model versions. To get from a version to the search that produced it, you copied an identifier from one tool and pasted it into the other, with two sets of credentials.
 
-Now everything is in MLflow. A pipeline run is a tree: one parent run, a child for each of the seven steps and, inside steps 5 and 6, a run for every model that was tried. The one from December 29 has 73 and took 57 minutes, of which 40 went into comparing algorithms and 16 into the search.
+Now everything is in MLflow. A pipeline run is a tree: one parent run, a child for each of the seven steps and, inside steps 5 and 6, a run (MLflow's record of one execution) for every model that was tried. The one from December 29 has 73 and took 57 minutes, of which 40 went into comparing algorithms and 16 into the search.
 
 ```
 end_to_end_pipeline
@@ -101,6 +105,7 @@ What interests me about the error is how quiet it was. Both records existed, bot
 
 The digest has limits too. For a pandas table, MLflow 3.8.1 looks only at the first 10,000 rows, plus the number of rows and the column names. The training set has 16,512, so a change in the last one would go unnoticed. And the digest recognizes the data, it doesn't keep it: the file lives at a fixed path in the bucket, and the next run overwrites it unless you turn on object versioning.
 
+<a name="model-choice"></a>
 ## Who chose this model, and by looking at what
 
 Step 5 compares five algorithms. The error is MAPE, the average percentage by which each prediction misses, measured on the 4,128 test districts:
@@ -191,11 +196,11 @@ RUN uv sync --frozen --no-install-project --only-group serve
 <a name="api-architecture"></a>
 ## The API no longer prepares the data on its own
 
-In February, this same district got 352,009.54 dollars from the API, and 405,361.77 if the data was prepared as in training. The API had its own version of the preprocessing, without the scaling, and answered with a 200. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) measures that error and explains where it comes from.
+In February, this same district got 352,009.54 dollars from the API, and 405,361.77 if the data was prepared as in training. The API had its own version of the preprocessing, without the scaling, and answered with a 200, the code for a request that went well. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns) measures that error and explains where it comes from.
 
 Now what gets registered is a single object, with the fitted preprocessing and the model inside. The API passes it the nine fields as they arrive. To check it, I sent the 4,128 test districts to the container and compared each price with the one the model gives during training. They're equal in every case, except for differences below a millionth of a dollar. The MAPE is 16.64% either way.
 
-The `model_version` line changed too. It used to return the alias, `models:/housing_price_model@production`, and an alias moves. Now the API finds out which number it points to when it loads the model, and answers with the number.
+The `model_version` line changed too. It used to return the alias, `models:/housing_price_model@production`, and an alias is a label that gets moved from one version to another. Now the API finds out which number it points to when it loads the model, and answers with the number.
 
 Going back to an earlier version means moving the alias and restarting:
 
@@ -211,7 +216,7 @@ With an MLflow address in `MLFLOW_TRACKING_URI`, the API opens a run every time 
 
 This lets you see that prices went up, and whether the income of the districts being queried went up too. It doesn't say whether the prices are right. For that you need the real value, which almost always arrives later, or never.
 
-There's another reassuring answer worth reading slowly. If the model doesn't load, the API starts anyway, and `/health` answers `{"status": "degraded", "model_loaded": false}` with a 200. An orchestrator that only looks at the code takes it as healthy. If you don't want to send it traffic in that state, it has to return a 503.
+There's another answer that reassures more than it should. If the model doesn't load, the API starts anyway, and `/health` answers `{"status": "degraded", "model_loaded": false}` with a 200. An orchestrator that only looks at the code takes it as healthy. If you don't want to send it traffic in that state, it has to return a 503.
 
 <a name="github-actions"></a>
 ## What GitHub Actions doesn't check
@@ -232,10 +237,10 @@ The fourth is fixed with one line, and the third by requiring `healthy`. The fir
 
 The two failures in this run have something in common. The pipeline finished fine, the tests were green, and the records were complete. The failures showed up when I used those records for what they're kept for: taking a price and trying to get back to the data, loading the model from another machine.
 
-That's why the test I find most useful isn't one more inside the pipeline. It's taking any response from the API, giving the `model_version` line to someone who wasn't involved, and seeing how far they get. If they stop before the data, that's the next thing to fix.
+One test is missing here: taking any response from the API, giving the `model_version` line to someone who wasn't involved, and seeing how far they get. If they stop before the data, that's the next thing to fix.
 
 The code is on the repository's [`cap2-end_to_end` branch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end), and the two fixes are in [pull request 4](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/4).
 
 ---
 
-**[← Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)** | **[Part 3: Testing, Serving Skew, and Production Readiness →](/post/anatomia-pipeline-mlops-part-3-en/)**
+**[← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/)** | **[Part 3: The Same Model at Five Times the Error →](/post/anatomia-pipeline-mlops-part-3-en/)**

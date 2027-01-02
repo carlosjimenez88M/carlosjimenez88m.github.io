@@ -2,27 +2,28 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-12-29T06:00:00-06:00
+lastmod: 2027-01-01
 title: "Predecir bien no dice qué pasa si intervienes"
 draft: false
-description: "Una regresión que explica el 89,7 % de la varianza de las ventas no le dice a un gerente si debe seguir pagando anuncios en periódicos. Para eso hace falta un experimento, o unos supuestos que alguien defienda. Con código en Python y el dataset Advertising."
+description: "Una regresión que explica el 89,7 % de la varianza de las ventas no le dice a un gerente si debe seguir pagando anuncios en periódicos."
 categories: ["Statistical Learning"]
 tags: ["causal-inference", "statistical-learning", "linear-regression", "islp", "sklearn"]
 series:
   - Statistical Learning
   - Machine Learning
-primary_line: archive
+primary_line: ai-engineering
 images: ["/img/social/what-happens-if-you-intervene.png"]
 socialImageAlt: "Predecir bien no dice qué pasa si intervienes."
 readerGuide:
-  summary: "Con la TV y la radio en el modelo, los anuncios en periódicos pasan de unas 55 unidades más por cada mil dólares adicionales a cerca de una menos, y el modelo explica el 89,7 % de la varianza de las ventas. Aun así, no puede decir qué pasaría si se recortara ese presupuesto. Para eso hay que sortear en qué mercados se aplica el recorte, o que alguien que conozca el negocio defienda una lista de controles."
-  scope: "Un ensayo didáctico con un dataset pequeño y conocido, más una simulación inventada que se corrió una sola vez. No se hizo ningún experimento con los datos de publicidad, así que no dice si los anuncios en periódicos funcionan."
+  summary: "Con la TV y la radio en el modelo, los anuncios en periódicos pasan de unas 55 unidades más por cada mil dólares adicionales a cerca de una menos, y el modelo explica el 89,7 % de la varianza de las ventas. Aun así, no puede decir qué pasaría si se recortara ese presupuesto. Para eso hay que sortear en qué mercados se aplica el recorte, o que alguien que conozca el negocio defienda una lista de controles."
+  scope: "Un ensayo didáctico con un dataset pequeño y conocido, más una simulación inventada: el código muestra una corrida y el texto dice qué pasa en mil. No se hizo ningún experimento con los datos de publicidad, así que no dice si los anuncios en periódicos funcionan."
 ---
 
 En 200 mercados, las ventas suben con el gasto en anuncios de periódico: unas 55 unidades más por cada mil dólares adicionales. Si al mismo modelo se le agregan los presupuestos de TV y de radio, la cuenta pasa a cerca de una unidad menos. Los mercados son los mismos y las ventas también; el segundo modelo solo tiene más cosas que mirar.
 
-¿Debería un gerente seguir pagando esos anuncios? El segundo modelo explica el 89,7 % de la varianza de las ventas y aun así no puede contestarle. Describe qué cosas van juntas, y el gerente quiere saber qué pasaría si cambiara el presupuesto.
+¿Debería un gerente seguir pagando esos anuncios? El segundo modelo explica el 89,7 % de la varianza de las ventas y aun así no puede contestarle. Describe qué cosas van juntas, y el gerente quiere saber qué pasaría si cambiara el presupuesto.
 
-Hasta el 29 de diciembre de 2026, esto era una sección de [Aprendizaje estadístico: fundamentos](/es/post/2026-03-12-statistical-learning-foundations/), un post sobre cuánto se equivoca un modelo y cómo se arregla.
+Hasta el 29 de diciembre de 2026, esto era una sección de [Antes de pedir más datos, averigua qué error tienes](/es/post/2026-03-12-statistical-learning-foundations/), un post sobre cuánto se equivoca un modelo y cómo se arregla.
 
 ## Con la TV y la radio en el modelo, el coeficiente de los periódicos queda casi en cero
 
@@ -81,9 +82,9 @@ Notes:
 [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
 ```
 
-Por sí solo, el gasto en periódicos se correlaciona con las ventas (0,228) y tiene una pendiente de 0,055, las 55 unidades del principio. Con los otros canales en el modelo, su coeficiente es −0,001, y el intervalo de confianza del 95 % va de −0,013 a 0,011, de modo que los datos no alcanzan ni para decir el signo. Lo que ocurre es que los presupuestos de radio y periódicos están correlacionados (0,354), y en la primera regresión los periódicos estaban hablando, sobre todo, por la radio.
+Por sí solo, el gasto en periódicos se correlaciona con las ventas (0,228) y tiene una pendiente de 0,055, las 55 unidades del principio. Con los otros canales en el modelo, su coeficiente es −0,001, y el intervalo de confianza del 95 % va de −0,013 a 0,011, de modo que los datos no alcanzan ni para decir el signo. Lo que ocurre es que los presupuestos de radio y periódicos están correlacionados (0,354), y en la primera regresión los periódicos estaban hablando, sobre todo, por la radio.
 
-Es fácil tomar por ruido del mercado el 10,3 % que el modelo no explica, pero no todo lo es. Con esos mismos tres presupuestos, un polinomio de grado 3 [baja el error cuadrático medio, en mercados que no había visto, de 3,07 a 0,74](/es/post/2026-03-12-statistical-learning-foundations/#en-advertising-la-mayor-parte-del-piso-era-sesgo). Un $R^2$ alto no dice qué hay en lo que falta, ni si los coeficientes son efectos.
+Es fácil tomar por ruido del mercado el 10,3 % que el modelo no explica, pero no todo lo es. Con esos mismos tres presupuestos, un polinomio de grado 3 [baja el error cuadrático medio, en mercados que no había visto, de 3,07 a 0,74](/es/post/2026-03-12-statistical-learning-foundations/#en-advertising-la-mayor-parte-del-error-que-quedaba-era-sesgo). Un $R^2$ alto no dice qué hay en lo que falta, ni si los coeficientes son efectos.
 
 ## Un modelo que predice el crimen no sirve para retirar las patrullas
 
@@ -93,7 +94,7 @@ Sería razonable que el gerente moviera ese dinero a la TV o a la radio, pero se
 |-------|-------|---------|
 | *Ver* (observacional) | $P(Y \mid X=x)$ | ¿Los pacientes que toman aspirina tienen menos dolores de cabeza? |
 | *Hacer* (intervencional) | $P(Y \mid do(X=x))$ | ¿Dar aspirina *causaría* menos dolores de cabeza? |
-| *Imaginar* (contrafactual) | $P(Y_x \mid X=x')$ | ¿Se habría recuperado *este paciente* si le hubiéramos dado aspirina? |
+| *Imaginar* (contrafactual) | $P(Y_x \mid X=x')$ | ¿Se le habría quitado el dolor a *este paciente* si le hubiéramos dado aspirina? |
 
 Un modelo entrenado con datos observacionales contesta la primera, y con ella se puede predecir muy bien. Piensa en las patrullas: como se envían más a las zonas con más crimen, un modelo aprenderá que la presencia policial predice el crimen. Como predictor funciona. El error sería usarlo para decidir que hay que retirar las patrullas.
 
@@ -128,7 +129,7 @@ En una regresión, ese supuesto permite leer el coeficiente $\alpha$ como un efe
 
 $$Y = \alpha T + X\beta + \varepsilon$$
 
-El supuesto se sostiene si $X$ bloquea todos los caminos de puerta trasera (*backdoor paths*) de $T$ a $Y$ y no incluye nada que sea consecuencia del tratamiento. Una variable puede predecir $Y$ muy bien y ser un mal control: si es un paso intermedio entre el tratamiento y el resultado (un mediador), ajustar por ella esconde parte del efecto, y si los dos influyen en ella (un colisionador), ajustar por ella crea una asociación que no existía. Ninguna salida de `statsmodels` te dirá si la TV y la radio cumplen esas condiciones. Eso lo tiene que defender alguien que conozca el negocio.
+El supuesto se sostiene si $X$ bloquea todos los caminos de puerta trasera de $T$ a $Y$ (*backdoor paths*, las rutas que los unen a través de una causa común) y no incluye nada que sea consecuencia del tratamiento. Una variable puede predecir $Y$ muy bien y ser un mal control: si es un paso intermedio entre el tratamiento y el resultado (un mediador), ajustar por ella esconde parte del efecto, y si los dos influyen en ella (un colisionador), ajustar por ella crea una asociación que no existía. Ninguna salida de `statsmodels` te dirá si la TV y la radio cumplen esas condiciones. Eso lo tiene que defender alguien que conozca el negocio.
 
 ## En una simulación con un efecto real de 2, la estimación pasa de 3,604 a 1,979
 
@@ -138,7 +139,7 @@ La estimación **doblemente robusta** combina un modelo del resultado, $\mu_t(X)
 
 $$\widehat{\text{ATE}}_{DR} = \frac{1}{n}\sum_i \left[ \frac{T_i(Y_i - \hat{\mu}_1(X_i))}{\hat{p}(X_i)} + \hat{\mu}_1(X_i) \right] - \frac{1}{n}\sum_i \left[ \frac{(1-T_i)(Y_i - \hat{\mu}_0(X_i))}{1-\hat{p}(X_i)} + \hat{\mu}_0(X_i) \right]$$
 
-Bajo la misma CIA, y con unidades tratadas y sin tratar para cada $X$, basta con que uno de los dos modelos esté bien especificado para que el estimador sea consistente. Esta simulación lo pone en práctica con un efecto real de 2 y una variable que influye a la vez en el tratamiento y en el resultado:
+Bajo la misma CIA, y con unidades tratadas y sin tratar para cada $X$, basta con que uno de los dos modelos esté bien especificado para que el estimador sea consistente, es decir, para que se acerque al efecto real a medida que crece la muestra. Esta simulación lo pone en práctica con un efecto real de 2 y una variable que influye a la vez en el tratamiento y en el resultado:
 
 ```python
 import numpy as np
@@ -179,7 +180,7 @@ Naive estimate:   3.604  ← biased by selection
 Doubly Robust:    1.979  ← near-unbiased
 ```
 
-Comparar medias da 3,604, casi el doble del efecto real, porque las unidades con $X$ alto reciben el tratamiento más a menudo y también tienen un resultado mayor. La estimación doblemente robusta da 1,979, y llega ahí con uno de sus dos modelos un poco equivocado. Dentro de cada grupo, el resultado promedio sí sigue una recta en $X$, como suponen las regresiones, pero la probabilidad real de recibir el tratamiento sigue la normal acumulada y el código ajusta una logística. Es una sola corrida, así que ilustra la propiedad y no la demuestra. Además, conocemos la variable de confusión y la medimos, y con datos reales eso es precisamente lo que no puedes dar por hecho.
+Comparar medias da 3,604, casi el doble del efecto real, porque las unidades con $X$ alto reciben el tratamiento más a menudo y también tienen un resultado mayor. La estimación doblemente robusta da 1,979, y llega ahí con uno de sus dos modelos un poco equivocado. Dentro de cada grupo, el resultado promedio sí sigue una recta en $X$, como suponen las regresiones, pero la probabilidad real de recibir el tratamiento sigue la normal acumulada y el código ajusta una logística. Una corrida podría ser suerte, así que el mismo código se repitió con las semillas de 0 a 999. La estimación doblemente robusta promedia 2,00, con una desviación estándar de 0,12, y la comparación ingenua sigue alrededor de 3,69. Es un solo caso inventado, y en todas las corridas conocemos la variable de confusión y la medimos; con datos reales eso es precisamente lo que no puedes dar por hecho.
 
 ## Antes de quitar los anuncios en todas partes, quítalos en algunos mercados al azar
 

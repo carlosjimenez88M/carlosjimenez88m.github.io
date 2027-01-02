@@ -1,0 +1,14 @@
+{{- /* What an essay holds up, what it doesn't, who did the work, and where to listen.
+       Front matter: gist: { holds, fails, who, listen: [{ label, url }] } */ -}}
+{{- with .Params.gist }}
+<section class="gist" aria-label="{{ i18n "gist_label" }}">
+  <dl>
+    <div><dt>{{ i18n "gist_holds" }}</dt><dd>{{ .holds | markdownify }}</dd></div>
+    <div><dt>{{ i18n "gist_fails" }}</dt><dd>{{ .fails | markdownify }}</dd></div>
+    <div><dt>{{ i18n "gist_who" }}</dt><dd>{{ .who | markdownify }}</dd></div>
+    {{- with .listen }}
+    <div><dt>{{ i18n "gist_listen" }}</dt><dd>{{ range $i, $s := . }}{{ if $i }} · {{ end }}<a href="{{ $s.url }}">{{ $s.label }}</a>{{ end }} <span class="gist-note">(Apple Music)</span></dd></div>
+    {{- end }}
+  </dl>
+</section>
+{{- end }}

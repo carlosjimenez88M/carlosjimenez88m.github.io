@@ -1,31 +1,35 @@
 ---
 translationKey: "mlops-anatomy-3"
-title: "Anatomy of an MLOps Pipeline - Part 3: Testing, Serving Skew, and Production Readiness"
+title: "Anatomy of an MLOps Pipeline - Part 3: The Same Model at Five Times the Error"
 date: 2026-01-13
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 draft: false
 tags: ["mlops", "testing", "production"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Part 3: Training/serving skew measured and fixed, the test that would have caught it, model selection, and a production readiness checklist."
+description: "The same model missed by 20.40% in testing and by 107.01% when its API prepared the data differently. One parity test would have caught it."
 series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-3-en/
 editorialNote:
-  date: "December 29, 2026"
-  text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases and the API bug still in place. That bug has since been fixed ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): the preprocessing is registered together with the model, a parity test runs in CI, and `schemas.py` is in git. Everything is now recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
+  date: "January 1, 2027"
+  text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases and the API bug still in place. That bug has since been fixed ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): the preprocessing is registered together with the model, a parity test runs in CI, and `schemas.py` is in git. Everything is now recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run. The 3.4 points between the two saved runs used to read here as the distance between the two algorithms, and they aren't."
 images: ["/img/social/mlops-part-3.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 3: Testing, Serving Skew, and Production Readiness"
+socialImageAlt: "Anatomy of an MLOps Pipeline - Part 3: The Same Model at Five Times the Error"
+gist:
+  holds: "The same random forest misses by 20.40% with the data prepared as in training and by 107.01% with the data as its API prepared it, over 4,128 districts."
+  fails: "That the error ever reached a real user: the API has no traffic. Passing the parity test doesn't say the model is good, only that it's the one you evaluated."
+  who: "The project is mine. Some January commits and several of the December ones were written with Claude, and those commits say so. The commit that fixes the API's preprocessing doesn't mention Claude. The comparison of the two paths was done locally in December 2026, on a model that reproduces the registered one. The January 1, 2027 corrections were made by an AI agent (Claude)."
 readerGuide:
   summary: "In this project, two saved runs with different algorithms are 3.4 points of MAPE apart, while an API that prepares the data differently from training costs almost 87. That leads to a parity test, run before anyone argues about which model is better, and to a second look at the tests and the model selection."
   scope: "One project, on the California Housing dataset, with no real traffic. The figures come from the saved run and from local measurements that reproduce it. The repository is described as of February 2026 (commit 22f75b5), with the bug in its API."
 ---
 
-> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)** | [Part 4: Drift and Monitoring →](/post/anatomia-pipeline-mlops-part-4-en/)
+> **The series:** [← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | **Part 3 (current)** | [Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)
 
 The RandomForest this project registered in January 2026 misses, on average, by 20.40% of the value it's trying to predict. GradientBoosting, which was also tried, misses by 16.98%. Between the two saved runs there are 3.4 points of MAPE (mean absolute percentage error). Now take that same RandomForest and hand it the test set prepared the way its own API prepares it. The error goes up to 107.01%.
 
-It's the same model in both measurements. What changes is the data it receives, because training standardizes the columns and the API doesn't. That difference costs almost 87 points, far more than what separates the two algorithms.
+It's the same model in both measurements. What changes is the data it receives, because training standardizes the columns and the API doesn't. That difference costs almost 87 points, against 3.4 between the two saved runs.
 
 You can see it by asking for a price. The dataset has a district next to San Francisco Bay with a recorded value of $452,600. With its 880 rooms, the API's path answers $352,009.54. With 80 rooms it answers $352,009.54, the same to the cent. Nothing raises an error, and the price looks reasonable. `/health` wouldn't warn you either, because all it checks is whether the model loaded.
 
@@ -46,7 +50,7 @@ Step 03 saves the table after transforming it, and Step 07 registers the model b
 
 The model learned from standardized columns, where `total_rooms` is measured in standard deviations from the mean, and the API sends it an 880. To the trees, 880 standard deviations and 80 standard deviations are the same thing: a value beyond every threshold they know. That's why the district by the bay costs the same with 880 rooms as with 80.
 
-This is called **training/serving skew**: the features the model receives in production aren't built the way the ones it trained on were. In Chapter 7 of *Designing Machine Learning Systems*, Huyen warns that keeping two pipelines, one for training and one for inference, is a common source of bugs. The textbook example fits on one line (it's hypothetical, not from this project):
+This is called **training/serving skew**: the features the model receives in production aren't built the way the ones it trained on were. In Chapter 7 of *Designing Machine Learning Systems*, Huyen warns that keeping two pipelines, one for training and one for inference, is a common source of bugs. The textbook example fits on one line (it's a made-up example, not from this project):
 
 ```python
 # In your training notebook
@@ -64,7 +68,7 @@ That bug sits quietly until a district with no rooms comes along. The one here a
 
 ### The API's KMeans is a different one
 
-In Step 03 the pipeline trains a KMeans on latitude and longitude, and the model gets the result as one more feature, `cluster_label`. The saved run used 2 clusters, the value with the highest silhouette (0.7562). Taking the model to production raises the question this code ends with:
+In Step 03 the pipeline trains a KMeans on latitude and longitude, and the model gets the result as one more feature, `cluster_label`. The saved run used 2 clusters, the value with the highest silhouette, a score of how well separated the groups are (0.7562, where 1 is the maximum). Taking the model to production raises the question this code ends with:
 
 ```python
 # During training
@@ -126,9 +130,9 @@ It shares the seed and `n_init` with the training KMeans, but not the data, the 
 | Clusters | 2 | 10 |
 | Coordinate order | latitude, longitude | longitude, latitude |
 
-A seed fixes the algorithm's random choices, not its result. With other data and another number of clusters, cluster 1 in the API has nothing to do with cluster 1 in training. How different are they? In a local comparison on the public dataset, with a RandomForest that reproduces the saved run's metrics exactly, **98.2%** of the districts got a different label. Part of that is just numbering, so the comparison was repeated with the pairing of labels that favors the API the most. Even then, 19.9% don't match.
+A seed fixes the algorithm's random choices, not its result. With other data and another number of clusters, cluster 1 in the API has nothing to do with cluster 1 in training. How different are they? In a local comparison on the public dataset, with a RandomForest that reproduces the saved run's metrics exactly, **98.2%** of the districts got a different label. Part of that is just numbering, so the comparison was repeated pairing each training cluster with a single API cluster, in the way that favors the API the most. Even then, 19.9% don't match, largely because the API splits the map into 10 groups and training into 2. If each API cluster is assigned instead to the training cluster where most of its districts fall, only 1.9% end up in the wrong one.
 
-In the predictions, though, the wrong cluster hardly shows:
+In the predictions, the wrong cluster hardly shows:
 
 | What the model receives | MAPE on the test set |
 |---|---:|
@@ -277,7 +281,7 @@ total_rooms=80: API $352,009.54 | pipeline $391,743.37
 
 There isn't a cent of difference from the predictions made during training, and the number of rooms matters again.
 
-Before you copy it: the measurement is local, on a model that reproduces the saved run exactly (MAPE of 20.40%, RMSE of 53,277.02), and to get there `KMeans` uses its default initialization, the one the pipeline had at the time of that run (the February version uses `init="random"`). The API in the repo uses `HousingPreprocessor`. This is the change it needs, not something it already does.
+Before you copy it: the measurement is local, on a model that reproduces the saved run exactly (MAPE of 20.40%, RMSE of 53,277.02), and to get there `KMeans` uses its default initialization, the one the pipeline had at the time of that run (the February version uses `init="random"`). The February API uses `HousingPreprocessor`, and this is the change it needed. It was made in December.
 
 `joblib` stores a reference to your class, not its code, so the API needs `features.py` in its image, along with the same scikit-learn version you trained with.
 
@@ -537,7 +541,7 @@ def test_step_02_from_bucket_to_bucket(monkeypatch, sample_housing_data):
     assert output["total_bedrooms"].isnull().sum() == 0
 ```
 
-These three tests aren't part of the repo's suite. Run against its code, in a single file inside `tests/`, they give:
+These three tests weren't in the repo's February suite. Run against its code, in a single file inside `tests/`, they give:
 
 ```
 tests/test_step02_post.py::test_imputer_fills_the_gaps_and_nothing_else PASSED [ 33%]
@@ -849,7 +853,7 @@ all_model_names:
 - Ridge
 ```
 
-GradientBoosting won. The file only keeps the winner's metrics, so I can't give you the other four models' numbers.
+GradientBoosting won. The file only keeps the winner's metrics. The December run repeated the comparison with the same data and kept all five: the random forest came second, with 17.59% ([table in Part 2](/post/anatomia-pipeline-mlops-part-2-en/#model-choice)).
 
 In January, Step 05 didn't write that file yet, and its winner stayed in the bucket. `main.py` didn't pass it to Step 06, which always tuned a random forest, and that's the model that was registered and that the series follows:
 
@@ -860,21 +864,23 @@ In January, Step 05 didn't write that file yet, and its winner stayed in the buc
 | MAE | 30,165.95 | 36,119.02 | 29,325.18 |
 | R² | 0.8378 | 0.7834 | 0.8449 |
 
-GradientBoosting scored better both times, in Step 05 and in the later sweep. The repo doesn't record why the January run kept RandomForest, and I won't make up a reason. If there was one, it would have fit in a one-line comment in `config.yaml`.
+GradientBoosting scored better both times, in Step 05 and in the later sweep. But the 3.4 points between the first two columns aren't what separates the algorithms, because each one was tuned in a different way. With the same search for both, the December one, the distance is 0.6 points. The repo doesn't record why the January run kept RandomForest, and I won't make up a reason. If there was one, it would have fit in a one-line comment in `config.yaml`.
 
-In February the repo fixed that handoff. `main.py` now reads the winner from `best_model_summary.yaml` and passes it to Step 06, and the `RandomForest` in `config.yaml` is only used when the file can't be read. The preprocessing needs the same thing: the step that fits it saves it, and the API loads it.
+In February the repo fixed that handoff. `main.py` now reads the winner from `best_model_summary.yaml` and passes it to Step 06, and the `RandomForest` in `config.yaml` is only used when the file can't be read. The preprocessing needs the same thing: the step that fits it saves it, and the API loads it. That came in December.
 
 <a name="conclusions"></a>
 <a name="conclusiones"></a>
 ## Correct first, better later
 
-This project would pass most checklists. The data is in GCS, the code and configuration are in git, the seeds are fixed, and `uv.lock` pins the training environment. Each model in the registry keeps its parameters and metrics. Pull requests run lint and tests, and promoting a model to Production requires a minimum R² and a maximum MAPE. The service validates its inputs with Pydantic and can log metrics from each request to W&B.
+In February, this project would have passed most checklists. The data is in GCS, the code and configuration are in git, the seeds are fixed, and `uv.lock` pins the training environment. Each model in the registry keeps its parameters and metrics. Pull requests run lint and tests, and promoting a model to Production requires a minimum R² and a maximum MAPE. The service validates its inputs with Pydantic and can log metrics from each request to W&B.
 
-Even so, the API multiplies the model's error by five.
+Even so, the API multiplied the model's error by five.
 
-All that order didn't prevent the bug, but it made it possible to find. The model, its parameters, and its metrics had been saved; the same data and the same seed gave the same model; there was a figure, 20.40%, to compare against. Being an MLOps engineer means building systems where models are one more piece, and what broke here was the piece next to it, where there were no tests.
+All that order didn't prevent the bug, but it made it possible to find. The model, its parameters, and its metrics had been saved; the same data and the same seed gave the same model; there was a figure, 20.40%, to compare against. What broke was the piece next to the model, and it had no tests.
 
 ### What order to fix it in
+
+This is the February list. The first row was done in December, and so was putting `schemas.py` in git.
 
 | What | Why | Cost | When |
 |---|---|---|---|
@@ -885,7 +891,7 @@ All that order didn't prevent the bug, but it made it possible to find. The mode
 | Canary deployments | Little impact at this scale | High | If you deploy several times a week |
 | Feature store | None: the features are lightweight | High | Never, unless you add heavy features |
 
-Redis for caching predictions is only needed if latency becomes a problem. Until you scale 10x, leave out Kafka, Kubernetes, and serving several models at once, because Cloud Run with HTTP is enough and autoscales on its own.
+Redis for caching predictions is only needed if latency becomes a problem. I'd also leave out Kafka, Kubernetes, and serving several models at once: one HTTP service on Cloud Run, which adds instances on its own, is a simpler start. This project has had no load test, so I can't say how far it would go.
 
 ### With another dataset, some choices would change
 
@@ -913,24 +919,12 @@ With the test in place, when someone brings you a model that's 3.4 points better
 **Tools:** [MLflow](https://mlflow.org/) for the registry and experiments, [Weights & Biases](https://wandb.ai/) for the sweeps, [Hydra](https://hydra.cc/) for configuration, [FastAPI](https://fastapi.tiangolo.com/) for the API, [Streamlit](https://streamlit.io/) for the frontend, [Google Cloud Storage](https://cloud.google.com/storage) for the artifacts, and [Docker](https://www.docker.com/) for the containers.
 
 **Repository:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
-- `/api`: FastAPI with the cascading fallback, and the preprocessing that needs replacing
+- `/api`: FastAPI, which looks for the model in several places. The branch already has the corrected preprocessing; [the February version](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/api) has the bug described here
 - `/src`: the modular pipeline (01-07) with MLflow tracking
-- `/tests`: tests for Step 01 and shared fixtures
+- `/tests`: in February, tests for Step 01 and shared fixtures; in December, parity tests were added
 - `/.github/workflows` (at the root of the repository): CI, training, promotion, and drift
 
-**Author:** Carlos Daniel Jiménez
-**Email:** danieljimenez88m@gmail.com
-**LinkedIn:** [linkedin.com/in/djimenezm](https://www.linkedin.com/in/djimenezm)
-**Date:** January 2026
-
-## Navigation
+---
 
 **[← Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/)** | **[Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)**
 
-**Complete series:**
-1. [Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)
-2. [Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/)
-3. Part 3: Testing, Serving Skew, and Production Readiness (current)
-4. [Part 4: A Drift Check That Never Sees Production](/post/anatomia-pipeline-mlops-part-4-en/)
-
-**Repository:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)

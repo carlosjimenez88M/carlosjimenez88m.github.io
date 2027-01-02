@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 576" role="img" lang="es" aria-labelledby="title description">
+<title id="title">18 de 20 aceptadas: con 2.713 tokens o con 10.336</title>
+<desc id="description">Respuestas positivas que aceptó el verificador, un modelo, y tokens medios de la trayectoria completa. Las líneas unen los cinco topes, de 400 a 2.400. Una respuesta por pregunta y configuración.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="576" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">18 de 20 aceptadas: con 2.713 tokens o con 10.336</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Respuestas positivas que aceptó el verificador, un modelo, y tokens medios de la trayectoria completa. Las líneas unen los cinco topes, de</text>
+<text x="30.0" y="81.7" font-size="13.5" fill="#52666e">400 a 2.400. Una respuesta por pregunta y configuración.</text>
+<rect x="30.0" y="103.7" width="12.0" height="12.0" fill="#c25e22"/>
+<text x="48.0" y="114.2" font-size="12.5" fill="#24343a">Embeddings</text>
+<rect x="132.8" y="103.7" width="12.0" height="12.0" fill="#008f83"/>
+<text x="150.8" y="114.2" font-size="12.5" fill="#24343a">TF-IDF</text>
+<rect x="208.0" y="103.7" width="12.0" height="12.0" fill="#5b5bd0"/>
+<text x="226.0" y="114.2" font-size="12.5" fill="#24343a">Relaciones + fichas</text>
+<rect x="372.6" y="103.7" width="12.0" height="12.0" fill="#24343a"/>
+<text x="390.6" y="114.2" font-size="12.5" fill="#24343a">Un solo punto</text>
+<line x1="70.0" y1="525.7" x2="1020.0" y2="525.7" stroke="#dfe5e2" stroke-width="1"/>
+<text x="64.0" y="529.7" font-size="12" fill="#52666e" text-anchor="end">0</text>
+<line x1="70.0" y1="430.7" x2="1020.0" y2="430.7" stroke="#dfe5e2" stroke-width="1"/>
+<text x="64.0" y="434.7" font-size="12" fill="#52666e" text-anchor="end">5</text>
+<line x1="70.0" y1="335.7" x2="1020.0" y2="335.7" stroke="#dfe5e2" stroke-width="1"/>
+<text x="64.0" y="339.7" font-size="12" fill="#52666e" text-anchor="end">10</text>
+<line x1="70.0" y1="240.7" x2="1020.0" y2="240.7" stroke="#dfe5e2" stroke-width="1"/>
+<text x="64.0" y="244.7" font-size="12" fill="#52666e" text-anchor="end">15</text>
+<line x1="70.0" y1="145.7" x2="1020.0" y2="145.7" stroke="#dfe5e2" stroke-width="1"/>
+<text x="64.0" y="149.7" font-size="12" fill="#52666e" text-anchor="end">20</text>
+<text x="70.0" y="542.7" font-size="12" fill="#52666e" text-anchor="middle">0</text>
+<text x="242.7" y="542.7" font-size="12" fill="#52666e" text-anchor="middle">2.000</text>
+<text x="415.5" y="542.7" font-size="12" fill="#52666e" text-anchor="middle">4.000</text>
+<text x="588.2" y="542.7" font-size="12" fill="#52666e" text-anchor="middle">6.000</text>
+<text x="760.9" y="542.7" font-size="12" fill="#52666e" text-anchor="middle">8.000</text>
+<text x="933.6" y="542.7" font-size="12" fill="#52666e" text-anchor="middle">10.000</text>
+<text x="545.0" y="560.7" font-size="12.5" fill="#52666e" text-anchor="middle">Tokens medios de la trayectoria</text>
+<path d="M195.2 373.7L227.1 278.7L265.3 240.7L300.7 278.7L319.8 183.7" fill="none" stroke="#008f83" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="195.2" cy="373.7" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="227.1" cy="278.7" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="265.3" cy="240.7" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="300.7" cy="278.7" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="319.8" cy="183.7" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<path d="M192.1 430.7L224.9 411.7L270.1 373.7L304.9 373.7L374.0 297.7" fill="none" stroke="#5b5bd0" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="192.1" cy="430.7" r="6.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="224.9" cy="411.7" r="6.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="270.1" cy="373.7" r="6.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="304.9" cy="373.7" r="6.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="374.0" cy="297.7" r="6.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<path d="M193.9 335.7L231.2 354.7L264.2 221.7L304.3 183.7L318.6 221.7" fill="none" stroke="#c25e22" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="193.9" cy="335.7" r="6.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="231.2" cy="354.7" r="6.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="264.2" cy="221.7" r="6.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="304.3" cy="183.7" r="6.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="318.6" cy="221.7" r="6.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="192.4" cy="449.7" r="6.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="201.4" y="453.7" font-size="13" fill="#24343a">Tres últimas</text>
+<circle cx="168.9" cy="525.7" r="6.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="177.9" y="521.7" font-size="13" fill="#24343a">Resumen</text>
+<circle cx="319.6" cy="240.7" r="6.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="328.6" y="244.7" font-size="13" fill="#24343a">Todas las fichas</text>
+<circle cx="962.7" cy="183.7" r="6.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="962.7" y="203.7" font-size="13" fill="#24343a" font-weight="700" text-anchor="middle">Adaptativa</text>
+<text x="304.3" y="172.7" font-size="13" fill="#c25e22" font-weight="700" text-anchor="middle">Embeddings, tope 1.600</text>
+</g>
+</svg>

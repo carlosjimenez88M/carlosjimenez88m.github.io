@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1280" role="img" aria-labelledby="title description" xml:lang="es">
+<title id="title">Cómo se mueve una canción: el estado de la voz, bloque a bloque</title>
+<desc id="description">Tiras de colores para doce canciones de 1982 a 2022 que muestran el estado de la voz bloque a bloque según dos lecturas.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="390" height="1280" fill="#fcfcfb"/>
+<text x="16.0" y="35.6" font-size="19" fill="#0b0b0b" font-weight="700">Cómo se mueve una canción: el estado</text>
+<text x="16.0" y="59.1" font-size="19" fill="#0b0b0b" font-weight="700">de la voz, bloque a bloque</text>
+<text x="16.0" y="81.5" font-size="13" fill="#52514e">Cada canción son dos tiras, una por lectura anonimizada, en</text>
+<text x="16.0" y="99.0" font-size="13" fill="#52514e">el orden de la letra (estribillos repetidos incluidos). Encima de</text>
+<text x="16.0" y="116.4" font-size="13" fill="#52514e">las tiras: forma del arco.</text>
+<rect x="16.0" y="128.4" width="11.0" height="11.0" fill="#b3261e"/>
+<text x="33.0" y="138.4" font-size="12.5" fill="#52514e">amenaza, miedo</text>
+<rect x="143.2" y="128.4" width="11.0" height="11.0" fill="#e66767"/>
+<text x="160.2" y="138.4" font-size="12.5" fill="#52514e">evitación</text>
+<rect x="16.0" y="148.4" width="11.0" height="11.0" fill="#f2a7a2"/>
+<text x="33.0" y="158.4" font-size="12.5" fill="#52514e">súplica, pérdida, confesión</text>
+<rect x="199.1" y="148.4" width="11.0" height="11.0" fill="#f0efec"/>
+<text x="216.1" y="158.4" font-size="12.5" fill="#52514e">reflexión</text>
+<rect x="282.2" y="148.4" width="11.0" height="11.0" fill="#b7d3f6"/>
+<text x="299.2" y="158.4" font-size="12.5" fill="#52514e">deseo</text>
+<rect x="16.0" y="168.4" width="11.0" height="11.0" fill="#5598e7"/>
+<text x="33.0" y="178.4" font-size="12.5" fill="#52514e">cuidado, celebración</text>
+<rect x="165.8" y="168.4" width="11.0" height="11.0" fill="#184f95"/>
+<text x="182.8" y="178.4" font-size="12.5" fill="#52514e">desafío, agencia</text>
+<rect x="16.0" y="188.4" width="11.0" height="11.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<text x="33.0" y="198.4" font-size="12.5" fill="#52514e">sin estado (relleno)</text>
+<text x="16.0" y="230.4" font-size="12" fill="#52514e">inicio de la letra</text>
+<text x="195.0" y="230.4" font-size="12" fill="#52514e" text-anchor="middle">mitad</text>
+<text x="374.0" y="230.4" font-size="12" fill="#52514e" text-anchor="end">final</text>
+<text x="16.0" y="253.4" font-size="13.5" fill="#0b0b0b" font-weight="700">1982 · Thriller</text>
+<text x="374.0" y="253.4" font-size="12" fill="#6b6963" text-anchor="end">Michael Jackson</text>
+<text x="16.0" y="269.4" font-size="12.5" fill="#52514e">Escalada</text>
+<rect x="16.5" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="35.3" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="54.2" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="73.0" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="91.9" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="110.7" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="129.6" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="148.4" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="167.2" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="186.1" y="275.4" width="17.8" height="14.0" fill="#5598e7"/>
+<rect x="204.9" y="275.4" width="17.8" height="14.0" fill="#b7d3f6"/>
+<rect x="223.8" y="275.4" width="17.8" height="14.0" fill="#b7d3f6"/>
+<rect x="242.6" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="261.4" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="280.3" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="299.1" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="318.0" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="336.8" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="355.7" y="275.4" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="16.5" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="35.3" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="54.2" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="73.0" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="91.9" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="110.7" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="129.6" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="148.4" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="167.2" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="186.1" y="290.9" width="17.8" height="14.0" fill="#5598e7"/>
+<rect x="204.9" y="290.9" width="17.8" height="14.0" fill="#5598e7"/>
+<rect x="223.8" y="290.9" width="17.8" height="14.0" fill="#5598e7"/>
+<rect x="242.6" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="261.4" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="280.3" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="299.1" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="318.0" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="336.8" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<rect x="355.7" y="290.9" width="17.8" height="14.0" fill="#b3261e"/>
+<text x="16.0" y="333.4" font-size="13.5" fill="#0b0b0b" font-weight="700">1983 · Somebody&#x27;s Watching Me</text>
+<text x="374.0" y="333.4" font-size="12" fill="#6b6963" text-anchor="end">Rockwell</text>
+<text x="16.0" y="349.4" font-size="12.5" fill="#52514e">Escalada</text>
+<rect x="16.5" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="44.0" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="71.6" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="99.1" y="355.4" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="126.7" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="154.2" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="181.7" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="209.3" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="236.8" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="264.3" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="291.9" y="355.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="319.4" y="355.4" width="26.5" height="14.0" fill="#f2a7a2"/>
+<rect x="347.0" y="355.4" width="26.5" height="14.0" fill="#f2a7a2"/>
+<rect x="16.5" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="44.0" y="370.9" width="26.5" height="14.0" fill="#f0efec"/>
+<rect x="71.6" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="99.1" y="370.9" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="126.7" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="154.2" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="181.7" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="209.3" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="236.8" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="264.3" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="291.9" y="370.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="319.4" y="370.9" width="26.5" height="14.0" fill="#f2a7a2"/>
+<rect x="347.0" y="370.9" width="26.5" height="14.0" fill="#f2a7a2"/>
+<text x="16.0" y="413.4" font-size="13.5" fill="#0b0b0b" font-weight="700">1988 · En la ciudad de la furia</text>
+<text x="374.0" y="413.4" font-size="12" fill="#6b6963" text-anchor="end">Soda Stereo</text>
+<text x="16.0" y="429.4" font-size="12.5" fill="#52514e">Bucle</text>
+<rect x="16.5" y="435.4" width="26.5" height="14.0" fill="#f0efec"/>
+<rect x="44.0" y="435.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="71.6" y="435.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="99.1" y="435.4" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="126.7" y="435.4" width="26.5" height="14.0" fill="#b7d3f6"/>
+<rect x="154.2" y="435.4" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="181.7" y="435.4" width="26.5" height="14.0" fill="#f0efec"/>
+<rect x="209.3" y="435.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="236.8" y="435.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="264.3" y="435.4" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="291.9" y="435.4" width="26.5" height="14.0" fill="#b7d3f6"/>
+<rect x="319.4" y="435.4" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="347.0" y="435.4" width="26.5" height="14.0" fill="#f0efec"/>
+<rect x="16.5" y="450.9" width="26.5" height="14.0" fill="#f0efec"/>
+<rect x="44.0" y="450.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="71.6" y="450.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="99.1" y="450.9" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="126.7" y="450.9" width="26.5" height="14.0" fill="#b7d3f6"/>
+<rect x="154.2" y="450.9" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="181.7" y="450.9" width="26.5" height="14.0" fill="#f0efec"/>
+<rect x="209.3" y="450.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="236.8" y="450.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="264.3" y="450.9" width="26.5" height="14.0" fill="#b3261e"/>
+<rect x="291.9" y="450.9" width="26.5" height="14.0" fill="#b7d3f6"/>
+<rect x="319.4" y="450.9" width="26.5" height="14.0" fill="#e66767"/>
+<rect x="347.0" y="450.9" width="26.5" height="14.0" fill="#f0efec"/>
+<text x="16.0" y="493.4" font-size="13.5" fill="#0b0b0b" font-weight="700">1993 · Matador</text>
+<text x="374.0" y="493.4" font-size="12" fill="#6b6963" text-anchor="end">Los Fabulosos Cadillacs</text>
+<text x="16.0" y="509.4" font-size="12.5" fill="#52514e">Escalada</text>
+<rect x="16.5" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="42.1" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="67.6" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="93.2" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="118.8" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="144.9" y="515.9" width="23.6" height="13.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<rect x="169.9" y="515.4" width="24.6" height="14.0" fill="#f2a7a2"/>
+<rect x="195.5" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="221.1" y="515.4" width="24.6" height="14.0" fill="#f2a7a2"/>
+<rect x="246.6" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="272.2" y="515.4" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="297.8" y="515.4" width="24.6" height="14.0" fill="#184f95"/>
+<rect x="323.4" y="515.4" width="24.6" height="14.0" fill="#f2a7a2"/>
+<rect x="349.4" y="515.9" width="23.6" height="13.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<rect x="16.5" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="42.1" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="67.6" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="93.2" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="118.8" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="144.9" y="531.4" width="23.6" height="13.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<rect x="169.9" y="530.9" width="24.6" height="14.0" fill="#f2a7a2"/>
+<rect x="195.5" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="221.1" y="530.9" width="24.6" height="14.0" fill="#f2a7a2"/>
+<rect x="246.6" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="272.2" y="530.9" width="24.6" height="14.0" fill="#b3261e"/>
+<rect x="297.8" y="530.9" width="24.6" height="14.0" fill="#184f95"/>
+<rect x="323.4" y="530.9" width="24.6" height="14.0" fill="#f0efec"/>
+<rect x="349.4" y="531.4" width="23.6" height="13.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<text x="16.0" y="573.4" font-size="13.5" fill="#0b0b0b" font-weight="700">1994 · Hurt</text>
+<text x="374.0" y="573.4" font-size="12" fill="#6b6963" text-anchor="end">Nine Inch Nails</text>
+<text x="16.0" y="589.4" font-size="12.5" fill="#52514e">Bucle</text>
+<rect x="16.5" y="595.4" width="70.6" height="14.0" fill="#f2a7a2"/>
+<rect x="88.1" y="595.4" width="70.6" height="14.0" fill="#b3261e"/>
+<rect x="159.7" y="595.4" width="70.6" height="14.0" fill="#f2a7a2"/>
+<rect x="231.3" y="595.4" width="70.6" height="14.0" fill="#b3261e"/>
+<rect x="302.9" y="595.4" width="70.6" height="14.0" fill="#b7d3f6"/>
+<rect x="16.5" y="610.9" width="70.6" height="14.0" fill="#f2a7a2"/>
+<rect x="88.1" y="610.9" width="70.6" height="14.0" fill="#f2a7a2"/>
+<rect x="159.7" y="610.9" width="70.6" height="14.0" fill="#f2a7a2"/>
+<rect x="231.3" y="610.9" width="70.6" height="14.0" fill="#f2a7a2"/>
+<rect x="302.9" y="610.9" width="70.6" height="14.0" fill="#f0efec"/>
+<text x="16.0" y="653.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2000 · Crawling</text>
+<text x="374.0" y="653.4" font-size="12" fill="#6b6963" text-anchor="end">Linkin Park</text>
+<text x="16.0" y="669.4" font-size="12.5" fill="#52514e">Bucle</text>
+<rect x="16.5" y="675.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="67.6" y="675.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="118.8" y="675.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="169.9" y="675.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="221.1" y="675.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="272.2" y="675.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="323.4" y="675.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="16.5" y="690.9" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="67.6" y="690.9" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="118.8" y="690.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="169.9" y="690.9" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="221.1" y="690.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="272.2" y="690.9" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="323.4" y="690.9" width="50.1" height="14.0" fill="#b3261e"/>
+<text x="16.0" y="733.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2002 · Lose Yourself</text>
+<text x="374.0" y="733.4" font-size="12" fill="#6b6963" text-anchor="end">Eminem</text>
+<text x="16.0" y="749.4" font-size="12.5" fill="#52514e">Giro a la agencia</text>
+<rect x="16.5" y="755.4" width="18.9" height="14.0" fill="#f0efec"/>
+<rect x="36.4" y="755.4" width="18.9" height="14.0" fill="#b3261e"/>
+<rect x="56.3" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="76.2" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="96.1" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="115.9" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="135.8" y="755.4" width="18.9" height="14.0" fill="#f0efec"/>
+<rect x="155.7" y="755.4" width="18.9" height="14.0" fill="#f2a7a2"/>
+<rect x="175.6" y="755.4" width="18.9" height="14.0" fill="#f2a7a2"/>
+<rect x="196.0" y="755.9" width="17.9" height="13.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<rect x="215.4" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="235.3" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="255.2" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="275.1" y="755.4" width="18.9" height="14.0" fill="#b3261e"/>
+<rect x="294.9" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="314.8" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="334.7" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="354.6" y="755.4" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="16.5" y="770.9" width="18.9" height="14.0" fill="#f0efec"/>
+<rect x="36.4" y="770.9" width="18.9" height="14.0" fill="#b3261e"/>
+<rect x="56.3" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="76.2" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="96.1" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="115.9" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="135.8" y="770.9" width="18.9" height="14.0" fill="#f0efec"/>
+<rect x="155.7" y="770.9" width="18.9" height="14.0" fill="#f0efec"/>
+<rect x="175.6" y="770.9" width="18.9" height="14.0" fill="#f2a7a2"/>
+<rect x="196.0" y="771.4" width="17.9" height="13.0" fill="#fcfcfb" stroke="#c3c2b7" stroke-width="1"/>
+<rect x="215.4" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="235.3" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="255.2" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="275.1" y="770.9" width="18.9" height="14.0" fill="#b3261e"/>
+<rect x="294.9" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="314.8" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="334.7" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<rect x="354.6" y="770.9" width="18.9" height="14.0" fill="#184f95"/>
+<text x="16.0" y="813.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2004 · Malo</text>
+<text x="374.0" y="813.4" font-size="12" fill="#6b6963" text-anchor="end">Bebe</text>
+<text x="16.0" y="829.4" font-size="12.5" fill="#52514e">Giro a la agencia</text>
+<rect x="16.5" y="835.4" width="20.1" height="14.0" fill="#b3261e"/>
+<rect x="37.6" y="835.4" width="20.1" height="14.0" fill="#b3261e"/>
+<rect x="58.6" y="835.4" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="79.7" y="835.4" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="100.7" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="121.8" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="142.9" y="835.4" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="163.9" y="835.4" width="20.1" height="14.0" fill="#b3261e"/>
+<rect x="185.0" y="835.4" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="206.0" y="835.4" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="227.1" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="248.1" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="269.2" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="290.3" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="311.3" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="332.4" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="353.4" y="835.4" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="16.5" y="850.9" width="20.1" height="14.0" fill="#b3261e"/>
+<rect x="37.6" y="850.9" width="20.1" height="14.0" fill="#b3261e"/>
+<rect x="58.6" y="850.9" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="79.7" y="850.9" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="100.7" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="121.8" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="142.9" y="850.9" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="163.9" y="850.9" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="185.0" y="850.9" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="206.0" y="850.9" width="20.1" height="14.0" fill="#f2a7a2"/>
+<rect x="227.1" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="248.1" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="269.2" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="290.3" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="311.3" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="332.4" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<rect x="353.4" y="850.9" width="20.1" height="14.0" fill="#184f95"/>
+<text x="16.0" y="893.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2017 · La Puerta Violeta</text>
+<text x="374.0" y="893.4" font-size="12" fill="#6b6963" text-anchor="end">Rozalén</text>
+<text x="16.0" y="909.4" font-size="12.5" fill="#52514e">Giro a la agencia</text>
+<rect x="16.5" y="915.4" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="56.3" y="915.4" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="96.1" y="915.4" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="135.8" y="915.4" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="175.6" y="915.4" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="215.4" y="915.4" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="255.2" y="915.4" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="294.9" y="915.4" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="334.7" y="915.4" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="16.5" y="930.9" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="56.3" y="930.9" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="96.1" y="930.9" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="135.8" y="930.9" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="175.6" y="930.9" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="215.4" y="930.9" width="38.8" height="14.0" fill="#b3261e"/>
+<rect x="255.2" y="930.9" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="294.9" y="930.9" width="38.8" height="14.0" fill="#184f95"/>
+<rect x="334.7" y="930.9" width="38.8" height="14.0" fill="#184f95"/>
+<text x="16.0" y="973.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2019 · bury a friend</text>
+<text x="374.0" y="973.4" font-size="12" fill="#6b6963" text-anchor="end">Billie Eilish</text>
+<text x="16.0" y="989.4" font-size="12.5" fill="#52514e">Bucle</text>
+<rect x="16.5" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="49.0" y="995.4" width="31.5" height="14.0" fill="#f2a7a2"/>
+<rect x="81.6" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="114.1" y="995.4" width="31.5" height="14.0" fill="#f2a7a2"/>
+<rect x="146.7" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="179.2" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="211.8" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="244.3" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="276.9" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="309.4" y="995.4" width="31.5" height="14.0" fill="#f2a7a2"/>
+<rect x="342.0" y="995.4" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="16.5" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="49.0" y="1010.9" width="31.5" height="14.0" fill="#f2a7a2"/>
+<rect x="81.6" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="114.1" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="146.7" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="179.2" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="211.8" y="1010.9" width="31.5" height="14.0" fill="#f2a7a2"/>
+<rect x="244.3" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="276.9" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="309.4" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<rect x="342.0" y="1010.9" width="31.5" height="14.0" fill="#b3261e"/>
+<text x="16.0" y="1053.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2020 · Ansiedad</text>
+<text x="374.0" y="1053.4" font-size="12" fill="#6b6963" text-anchor="end">Carla Morrison</text>
+<text x="16.0" y="1069.4" font-size="12.5" fill="#52514e">Giro a la agencia</text>
+<rect x="16.5" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="46.3" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="76.2" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="106.0" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="135.8" y="1075.4" width="28.8" height="14.0" fill="#f2a7a2"/>
+<rect x="165.7" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="195.5" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="225.3" y="1075.4" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="255.2" y="1075.4" width="28.8" height="14.0" fill="#f2a7a2"/>
+<rect x="285.0" y="1075.4" width="28.8" height="14.0" fill="#184f95"/>
+<rect x="314.8" y="1075.4" width="28.8" height="14.0" fill="#184f95"/>
+<rect x="344.7" y="1075.4" width="28.8" height="14.0" fill="#f2a7a2"/>
+<rect x="16.5" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="46.3" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="76.2" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="106.0" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="135.8" y="1090.9" width="28.8" height="14.0" fill="#f2a7a2"/>
+<rect x="165.7" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="195.5" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="225.3" y="1090.9" width="28.8" height="14.0" fill="#b3261e"/>
+<rect x="255.2" y="1090.9" width="28.8" height="14.0" fill="#f2a7a2"/>
+<rect x="285.0" y="1090.9" width="28.8" height="14.0" fill="#184f95"/>
+<rect x="314.8" y="1090.9" width="28.8" height="14.0" fill="#184f95"/>
+<rect x="344.7" y="1090.9" width="28.8" height="14.0" fill="#f2a7a2"/>
+<text x="16.0" y="1133.4" font-size="13.5" fill="#0b0b0b" font-weight="700">2022 · Anti-Hero</text>
+<text x="374.0" y="1133.4" font-size="12" fill="#6b6963" text-anchor="end">Taylor Swift</text>
+<text x="16.0" y="1149.4" font-size="12.5" fill="#52514e">Bucle</text>
+<rect x="16.5" y="1155.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="67.6" y="1155.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="118.8" y="1155.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="169.9" y="1155.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="221.1" y="1155.4" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="272.2" y="1155.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="323.4" y="1155.4" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="16.5" y="1170.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="67.6" y="1170.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="118.8" y="1170.9" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="169.9" y="1170.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="221.1" y="1170.9" width="50.1" height="14.0" fill="#b3261e"/>
+<rect x="272.2" y="1170.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<rect x="323.4" y="1170.9" width="50.1" height="14.0" fill="#f2a7a2"/>
+<text x="16.0" y="1201.4" font-size="12" fill="#52514e">inicio de la letra</text>
+<text x="195.0" y="1201.4" font-size="12" fill="#52514e" text-anchor="middle">mitad</text>
+<text x="374.0" y="1201.4" font-size="12" fill="#52514e" text-anchor="end">final</text>
+<text x="16.0" y="1231.5" font-size="12" fill="#6b6963">Estados de los lectores sin textos de la letra. Los bloques de una</text>
+<text x="16.0" y="1247.5" font-size="12" fill="#6b6963">canción tienen todos el mismo ancho: no mide su duración en el</text>
+<text x="16.0" y="1263.6" font-size="12" fill="#6b6963">audio.</text>
+</g>
+</svg>

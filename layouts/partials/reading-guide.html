@@ -1,3 +1,4 @@
+{{- partial "gist.html" . }}
 {{- with .Params.editorialNote }}
 <aside class="editorial-note" aria-label="{{ i18n "editorial_update" }}">
   <p><strong>{{ i18n "editorial_update" }} · {{ .date }}</strong></p>
@@ -6,10 +7,10 @@
 </aside>
 {{- end }}
 {{- with .Params.readerGuide }}
-<details class="dossier" open>
+{{- if or .scope .resources }}
+<details class="dossier"{{ if not $.Params.gist }} open{{ end }}>
   <summary class="dossier-label">{{ i18n "at_a_glance" }}</summary>
-  <p>{{ .summary | markdownify }}</p>
-  {{- with .scope }}<p class="dossier-scope"><strong>{{ i18n "scope" }}</strong> {{ . | markdownify }}</p>{{ end }}
+  {{- with .scope }}<p class="dossier-scope">{{ . | markdownify }}</p>{{ end }}
   {{- with .resources }}
   <ul class="dossier-links">
     {{- range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
@@ -17,4 +18,5 @@
   {{- end }}
 </details>
 <script>if (matchMedia("(max-width: 600px)").matches) document.querySelector(".dossier").open = false;</script>
+{{- end }}
 {{- end }}

@@ -1,31 +1,31 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-04-05
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 editorialNote:
-  date: "December 22, 2026"
-  text: "The Midjourney TPU figures are now attributed to press reports rather than stated as fact, details that could not be traced to a primary source were removed, and the H100 price claim now cites its sources and notes the 2026 rebound."
+  date: "January 1, 2027"
+  text: "Two more studies of the Raspberry Pi accelerator were added, and one of them contradicts the essay's first example. On December 22, 2026, the Midjourney figures were attributed to press reports, details without a primary source were removed, and the H100 prices were given their sources."
 title: "Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge"
 draft: false
-description: "A technical breakdown of CPU, GPU, TPU, and Edge AI hardware tradeoffs for training and inference workloads — with real-world cost data and a deep dive into Raspberry Pi 5 + Hailo-10H."
+description: "On a Raspberry Pi 5, a 40 TOPS accelerator wrote slower than the CPU in one independent study and faster in another. How to compare chips when memory is the limit."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
 images: ["/img/social/inference-hardware.png"]
 socialImageAlt: "Choosing Hardware for AI Inference: CPU, GPU, TPU, or Edge"
 readerGuide:
   summary: "An accelerator can out-calculate a CPU many times over and still write more slowly, because generating text usually runs into the limits of memory. This tour of CPUs, GPUs, TPUs, and edge devices looks at where the time and the money go in each."
-  scope: "Published in April 2026 and revised in December, with vendor data, press reports, and published studies. Check current prices and spec sheets, and measure your own workload, before you buy."
+  scope: "Published in April 2026 and revised in January 2027, with vendor data, press reports, and published studies. Check current prices and spec sheets, and measure your own workload, before you buy. All the measurements are other people's."
 ---
 
-Put a Hailo-10H accelerator on a Raspberry Pi 5 and you have 40 TOPS, forty trillion operations a second, to spend on a small language model. In the vendor's benchmark, with Qwen2.5-1.5B, the first token arrives in 320 milliseconds; the Pi's own CPU takes 2,039. You'd expect the rest of the answer to follow just as quickly. But when an independent study timed a sibling model, Qwen2-1.5B, while it was writing, it found the opposite: 7.8 tokens per second on the accelerator, 12.7 on the CPU.
+Put a Hailo-10H accelerator on a Raspberry Pi 5 and you have 40 TOPS, forty trillion operations a second, to spend on a small language model. In the vendor's benchmark, with Qwen2.5-1.5B, the first token (a word or a piece of one) arrives in 320 milliseconds; the Pi's own CPU takes 2,039. You'd expect the rest of the answer to follow just as quickly. But when [an independent study](https://dl.acm.org/doi/pdf/10.1145/3812836.3814998) timed a sibling model, Qwen2-1.5B, while it was writing, it found the opposite: 7.8 tokens per second on the accelerator, 12.7 on the CPU.
 
 Both results can be true. They're separate tests, and each one clocks a different moment of the work: the first, how long the answer takes to start; the second, how fast it comes out. A board this small makes it easy to see where the model spends its time, and that's what you need to know before choosing between a rack of NVIDIA cards, a Google pod, and the server you already own.
 
-## The accelerator starts sooner and writes slower
+## <span id="the-accelerator-starts-sooner-and-writes-slower"></span>The accelerator starts sooner and, in one study, writes slower
 
 A language model answers in two stages. First it reads the prompt. That stage is called *prefill*, and since many tokens can go through in parallel, it's dense, predictable arithmetic, the kind an accelerator was made for. Then it writes. *Decode* moves one token at a time, because each token depends on the one before it, and producing each of them means going through nearly all of the model's weights. Imagine a scribe who writes at lightning speed but has to page through an entire book before setting down each word. Past a certain point, what slows him down is turning the pages.
 
-On the Raspberry Pi, the pages turn at the speed of memory. The board that carries the Hailo, the AI HAT+ 2, came out in the first quarter of 2026 with 40 TOPS in INT4 and 8 GB of its own LPDDR4X, where the weights and the KV-cache live without taking RAM from the Pi. The theoretical peak of that memory is about 17 GB/s, close to what the Pi's own RAM can do. The study does the math: a 1.5-billion-parameter model at 4 bits weighs about 0.75 GB, and if all of it has to be read for every token, you get at most about 22 tokens per second at that speed. More TOPS wouldn't raise the ceiling.
+On the Raspberry Pi, the pages turn at the speed of memory. The board that carries the Hailo, the AI HAT+ 2, came out in the first quarter of 2026 with 40 TOPS in INT4 and 8 GB of its own LPDDR4X, where the weights and the KV-cache (what the model stores about the text so far) live without taking RAM from the Pi. The theoretical peak of that memory is about 17 GB/s, close to what the Pi's own RAM can do. The study does the math: a 1.5-billion-parameter model at 4 bits weighs about 0.75 GB, and if all of it has to be read for every token, you get at most about 22 tokens per second at that speed. More TOPS wouldn't raise the ceiling.
 
 | **What is measured** | **Pi 5 CPU** | **Hailo-10H** | **Who measured it** |
 | --- | ---: | ---: | --- |
@@ -35,11 +35,13 @@ On the Raspberry Pi, the pages turn at the speed of memory. The board that carri
 
 The first row is the vendor's own measurement, taken against llama.cpp on the CPU, and it has the Hailo reaching the first token 6.4 times faster. The study couldn't confirm it, because Hailo's server buffers its output and hides the moment the first token comes out. The other two rows are the study's. The CPU wrote faster on all four of the 1.5-billion-parameter models they tried; on a 1-billion model there was no clear difference.
 
-Both speeds fall short of the ceiling. The ceiling helps explain why 40 TOPS don't show up in the writing, but not why the Hailo should end up behind the CPU as well. The authors point to the cost of moving data between the Pi and the board, which they didn't measure on its own.
+Another study found the opposite. [Renney and colleagues](https://arxiv.org/html/2604.24785) measured between 1.5 and 6.3 tokens per second on the Hailo with models of 1.5 billion parameters, and about 0.3 on the CPU. They divide by the total time, waiting included, but the wait doesn't explain a CPU some forty times slower than in the first study, and the paper doesn't explain it. [A third one](https://arxiv.org/html/2603.23640v1) didn't test the CPU and got 6.9 on the Hailo with Qwen2.5-1.5B. The Hailo reaches 7.8, 6.3, and 6.9 tokens per second in the three; what decides who wins is the CPU's figure, which changes a great deal from one setup to the other. On your own board, measure both.
 
-That data travels over a single lane. The Raspberry Pi 5 exposed a native PCIe bus, which the Pi 4 didn't, so it can talk to specialized hardware directly instead of going through the USB bridge. Inside there are two paths. One with four lanes, PCI domain 0002, runs to the RP1 chip, which handles USB 3.0, Gigabit Ethernet, and GPIO; the other, domain 0001, has a single lane and reaches the external connector and the HAT. Officially that's PCIe Gen 2.0. Raspberry Pi doesn't certify the Pi 5 for Gen 3.0, although the AI HAT+ 2 turns it on, for 8.0 GT/s and a theoretical maximum of about 1 GB/s in each direction. You'll notice that lane when you load a model or move images and video. It should matter much less while text is being written, since the weights are already on the HAT and don't have to cross it for every token.
+Both speeds fall short of the ceiling. The ceiling helps explain why 40 TOPS don't show up in the writing, but not why the Hailo should end up behind the CPU as well. The authors point to the cost of moving data between the Pi and the board, which they didn't measure on its own. The third study blames the memory on the board instead, and says the link doesn't seem to be the limit. Neither one isolated the cause.
 
-So the HAT makes sense when the prompt is long and the answer short, or when the Pi has other work to do while the model writes: it leaves the CPU free and, on average, uses a good deal less energy per token. It's also a candidate for text or audio embeddings and for visual detection, which are dense arithmetic too, though neither of these tests measured them. If all you want is faster text, the CPU can be enough.
+That data travels over a single lane. The Raspberry Pi 5 exposed a native PCIe bus, which the Pi 4 didn't, so it can talk to specialized hardware directly instead of going through the USB bridge. Inside there are two paths. One with four lanes, PCI domain 0002, runs to the RP1 chip, which handles USB 3.0, Gigabit Ethernet, and GPIO; the other, domain 0001, has a single lane and reaches the external connector and the HAT. Officially that's PCIe Gen 2.0. Raspberry Pi doesn't certify the Pi 5 for Gen 3.0, although the AI HAT+ 2 turns it on, for 8.0 GT/s and a theoretical maximum of about 1 GB/s in each direction. You'll notice that lane when you load a model or move images and video. It should matter much less while text is being written, since the weights are already on the HAT and don't have to cross it for every token. That's reasoning from the design, and it agrees better with the third study than with the first.
+
+So the HAT makes sense when the prompt is long and the answer short, or when the Pi has other work to do while the model writes: it leaves the CPU free and, on average, uses a good deal less energy per token. It's also a candidate for text or audio embeddings (turning them into numbers that can be compared) and for visual detection, which are dense arithmetic too, though none of these tests measured them. If all you want is faster text, try the CPU first.
 
 In the next Raspberry Pi, what would help most is memory: more of it (32 GB) and, above all, faster, because that's what would speed up the writing when the model runs on the CPU. An M.2 slot with more PCIe lanes could shorten loading times and leave more bandwidth for video. The HAT's ceiling wouldn't move with that RAM, though, because it uses its own.
 
@@ -57,7 +59,7 @@ Data centers have a version of the same problem, with more zeros. In 2023, Nvidi
 
 The FP8 figure is the dense one. NVIDIA's pages usually show the one that takes advantage of sparsity, which is double (3,958 for the H100 and the H200). Either way, the two cards are even. What separates them is memory, up from 80 to 141 GB and from 3.35 to 4.8 TB/s, and that's what inference with large models notices most, for the same reason as on the Raspberry Pi.
 
-The B200's dense FP8 rate is a bit more than twice the H200's, and the card carries 180 GB of HBM3e as sold in HGX servers (NVIDIA announced 192 GB). In the full rack, the GB200 NVL72, 72 accelerators work as one, packing in so much power that direct liquid cooling is the minimum requirement. A data center built around air cooling has to be adapted before it can take one.
+HBM is memory stacked next to the chip, much faster than a server's ordinary RAM. The B200's dense FP8 rate is a bit more than twice the H200's, and the card carries 180 GB of HBM3e as sold in HGX servers (NVIDIA announced 192 GB). In the full rack, the GB200 NVL72, 72 accelerators work as one, packing in so much power that direct liquid cooling is the minimum requirement. A data center built around air cooling has to be adapted before it can take one.
 
 ## Serving is the bill that never ends
 
@@ -79,7 +81,7 @@ Memory has historically been the limit here too. MRDIMM modules at 8,800 MT/s ea
 
 What keeps people on NVIDIA is CUDA, twenty years of compilers, libraries, and documentation that no competitor has matched. To switch cards you just buy another one; to leave CUDA, a team has to learn a different way of working.
 
-Much of that software works on the two stages we saw on the Raspberry Pi. Besides fusing layers and tuning kernels, TensorRT lets you use low-precision formats (INT8, FP4) that give up little accuracy and leave fewer bytes to read for each token. PagedAttention avoids nearly all KV-cache fragmentation. And Triton Inference Server can split prefill from decode, so that a long prompt gets less in the way of people who are already receiving their answer.
+Much of that software works on the two stages we saw on the Raspberry Pi. Besides fusing layers and tuning kernels, TensorRT lets you use low-precision formats (INT8, FP4) that give up little accuracy and leave fewer bytes to read for each token. PagedAttention, which came from the open-source project vLLM, avoids nearly all KV-cache fragmentation. And Triton Inference Server can split prefill from decode, so that a long prompt gets less in the way of people who are already receiving their answer.
 
 All of that works for models that have little in common, which is why the GPU is the default in research. When inference is massive and always the same, some of the flexibility goes to waste: dynamic branching starts to weigh, along with redundant copies over PCIe between host and card, and a specialized chip can get more tokens out of each watt.
 
@@ -87,7 +89,7 @@ All of that works for models that have little in common, which is why the GPU is
 
 Google built TPUs for its own systems, search, recommendation, and translation, where inference never pauses, and you can see it in the design. Matrix multiplications go through systolic arrays, grids of arithmetic-logic units that the data crosses in lockstep, so dot products are computed without a trip back to external memory for every operation. The bet is that, under continuous load, each operation will take less energy than it would on a general-purpose GPU.
 
-It shows in the latest generations too. Trillium (TPU v6) adds SparseCore v3, an accelerator dedicated to the embedding tables behind recommendation systems, and Ironwood, the v7, scales to pods of 9,216 chips joined by an optical network that can be reconfigured to route around some failures, which helps when the service can't stop.
+It shows in the two generations that were on offer when I wrote this, in April 2026. Trillium (TPU v6) adds SparseCore v3, an accelerator dedicated to the embedding tables behind recommendation systems, and Ironwood, the v7, scales to pods of 9,216 chips joined by an optical network that can be reconfigured to route around some failures, which helps when the service can't stop. That same month Google [announced an eighth](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/), split into a chip for training, the TPU 8t, and one for inference, the TPU 8i. They aren't compared here.
 
 The example everyone cites for moving to TPUs is Midjourney, and it's worth reading slowly, because with convenient assumptions any cost argument works out. According to reporting first attributed to [The Information](https://www.theinformation.com/articles/midjourney-profitable-chasing-hardware-dreams-can-survive-google) and repeated by secondary sources such as [36Kr](https://eu.36kr.com/en/p/3826038055932547), the company moved its main inference cluster from NVIDIA GPUs to TPU v6e in 2025, and its monthly inference spend fell from about $2.1 million to under $700,000, a cut of about two thirds. The numbers come from the press, not from Midjourney or Google. With that caveat, the case suggests that depending on a single GPU vendor can get expensive, and that the alternative is viable.
 
@@ -95,7 +97,7 @@ The old objection was all that code written for CUDA, and that barrier is lower 
 
 ## At the edge, energy is what runs short
 
-Some applications can't wait for the cloud, and not all for the same reason. With a self-driving car or a surgical robot, the problem is latency. An industrial inspection may have no connection, and a security camera may not be allowed to send its footage anywhere. The field has moved away from squeezing hundred-billion-parameter models into miniature devices, and works instead with specialized SLMs and VLMs that run on anything from a few watts to a few tens of watts.
+Some applications can't wait for the cloud, and not all for the same reason. With a self-driving car or a surgical robot, the problem is latency. An industrial inspection may have no connection, and a security camera may not be allowed to send its footage anywhere. The field has moved away from squeezing hundred-billion-parameter models into miniature devices, and works instead with small language models (SLMs) and models that also read images (VLMs), which run on anything from a few watts to a few tens of watts.
 
 Those watts are all there is. An inspection drone runs on a battery, and every watt spent on computing comes out of its flight time. A fanless enclosure has to shed heat on its own; when it can't keep up under sustained load, the chip slows itself down (*thermal throttling*), the frame rate drops, and the promised latency is at risk.
 
@@ -110,7 +112,7 @@ That leaves two ways out, computing less or moving less data. For the first, an 
 | **Hailo-10H** | 40 TOPS (INT4) | 2.5 W typical, 8 W TDP | Local SLMs, fast prefill, private generative AI |
 | **Hailo-8 / 8L** | 26 / 13 TOPS | 2.5 / 1.5 W typical | Always-on vision, low-cost smart cameras |
 
-SiMa.ai stands out for energy per inference: in MLPerf Inference v3.0, on ResNet-50 Single Stream, it used [15.29 mJ against 22.19 mJ for the AGX Orin](https://sima.ai/blog/sima-ai-wins-mlperf-closed-edge-resnet50-benchmark-against-industry-ml-leader/). The Hailo family turns up mostly in vision. Husqvarna's Automower 430X and 450X NERA robotic mowers [use a Hailo-8](https://hailo.ai/resources/industries/robotics/smarter-autonomy-at-the-edge-husqvarna-automower-with-hailo-8/) to process it on the machine itself, and B&R's smart cameras [use one too](https://www.br-automation.com/en/about-us/press-room/ai-enhanced-machine-vision-09-11-2022/), to run deep learning inside the camera and read text on products, for example. In both cases the chip is built into the manufacturer's own hardware, with no Raspberry Pi in sight.
+The TOPS are each manufacturer's peak figures, not always at the same precision, so they don't rank the chips by themselves. SiMa.ai stands out for energy per inference: in MLPerf Inference v3.0, on ResNet-50 Single Stream, it used [15.29 mJ against 22.19 mJ for the AGX Orin](https://sima.ai/blog/sima-ai-wins-mlperf-closed-edge-resnet50-benchmark-against-industry-ml-leader/). The Hailo family turns up mostly in vision. Husqvarna's Automower 430X and 450X NERA robotic mowers [use a Hailo-8](https://hailo.ai/resources/industries/robotics/smarter-autonomy-at-the-edge-husqvarna-automower-with-hailo-8/) to process it on the machine itself, and B&R's smart cameras [use one too](https://www.br-automation.com/en/about-us/press-room/ai-enhanced-machine-vision-09-11-2022/), to run deep learning inside the camera and read text on products, for example. In both cases the chip is built into the manufacturer's own hardware, with no Raspberry Pi in sight.
 
 ## Four questions before you buy
 
@@ -124,7 +126,7 @@ None of these architectures wins every time. Before comparing prices, answer fou
 
 **Does it have to run on the device, with no cloud and a tight energy budget?** An edge accelerator: a Pi 5 with a Hailo-10H if the project is low-cost and there are a few watts to work with, a Jetson AGX Orin if CUDA is a requirement and you can spend up to 60 W.
 
-That gives you a candidate. Before you pay for it, run your own model with your own prompts and write down, separately, how long it takes to read, how fast it writes, how much energy it uses, and how many hours go by with nobody asking it anything. It's more work than comparing TOPS. On that Raspberry Pi, comparing TOPS would have picked the slower writer.
+That gives you a candidate. Before you pay for it, run your own model with your own prompts and write down, separately, how long it takes to read, how fast it writes, how much energy it uses, and how many hours go by with nobody asking it anything. It's more work than comparing TOPS. On the Raspberry Pi of the first study, comparing TOPS would have picked the slower writer.
 
 ## Quick reference
 
@@ -135,4 +137,4 @@ That gives you a candidate. Before you pay for it, run your own model with your 
 | Massive inference, high volume, predictable batch | Google TPU v6/v7 | Can lower the cost per request at scale; measure it with your own workload |
 | Edge vision, heavy robotics, CUDA required | NVIDIA Jetson AGX Orin | 275 TOPS, complete JetPack ecosystem |
 | Efficient industrial edge, 10–15 W | SiMa.ai MLSoC | Low energy per inference in vision (MLPerf v3.0) |
-| Local SLM, privacy, fast prefill, low cost | Raspberry Pi 5 + Hailo-10H | 320 ms TTFT (reported by Hailo), 8 GB dedicated memory, $0 cloud |
+| Local SLM, privacy, fast prefill, low cost | Raspberry Pi 5 + Hailo-10H | 320 ms TTFT (reported by Hailo), 8 GB dedicated memory, no cloud bill |

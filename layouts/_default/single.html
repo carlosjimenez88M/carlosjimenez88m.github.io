@@ -48,11 +48,6 @@
 
     {{- if $isPost }}
     <footer class="post-footer" data-pagefind-ignore>
-      {{- with .GetTerms "tags" }}
-      <ul class="post-tags" aria-label="{{ i18n "tags" }}">
-        {{- range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
-      </ul>
-      {{- end }}
       {{ partial "author_card.html" . }}
       {{ partial "next-reading.html" (dict "page" . "line" $line) }}
     </footer>

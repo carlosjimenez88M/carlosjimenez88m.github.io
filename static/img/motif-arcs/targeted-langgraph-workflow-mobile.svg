@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 674" role="img" aria-labelledby="title description" xml:lang="en">
+<title id="title">The steps of the workflow that ran</title>
+<desc id="description">Six steps from top to bottom.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="390" height="674" fill="#fcfcfb"/>
+<text x="16.0" y="35.2" font-size="19" fill="#0b0b0b" font-weight="700">The steps of the workflow that ran</text>
+<text x="16.0" y="56.7" font-size="13" fill="#52514e">LangGraph, second pass. Every branch records which</text>
+<text x="16.0" y="74.3" font-size="13" fill="#52514e">passages it supplied.</text>
+<rect x="16.0" y="90.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="111.3" font-size="14" fill="#0b0b0b" font-weight="700">1 · Retrieve candidates</text>
+<text x="30.0" y="131.3" font-size="13" fill="#52514e">The description of the motif is turned into a vector; the</text>
+<text x="30.0" y="148.8" font-size="13" fill="#52514e">two closest blocks of the lyric come back.</text>
+<line x1="195.0" y1="165.3" x2="195.0" y2="177.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 175.3 L200.0 175.3 L195.0 183.3 Z" fill="#898781"/>
+<rect x="16.0" y="185.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="206.3" font-size="14" fill="#0b0b0b" font-weight="700">2 · Choose the context</text>
+<text x="30.0" y="226.3" font-size="13" fill="#52514e">The two retrieved blocks, the two blocks of the return, or</text>
+<text x="30.0" y="243.8" font-size="13" fill="#52514e">all the blocks. They differ in length.</text>
+<line x1="195.0" y1="260.3" x2="195.0" y2="272.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 270.3 L200.0 270.3 L195.0 278.3 Z" fill="#898781"/>
+<rect x="16.0" y="280.3" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="301.3" font-size="14" fill="#0b0b0b" font-weight="700">3 · Name the pair</text>
+<text x="30.0" y="321.3" font-size="13" fill="#52514e">The question gives the IDs of both passages. If one is</text>
+<text x="30.0" y="338.8" font-size="13" fill="#52514e">missing, the model may abstain.</text>
+<line x1="195.0" y1="355.3" x2="195.0" y2="367.3" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 365.3 L200.0 365.3 L195.0 373.3 Z" fill="#898781"/>
+<rect x="16.0" y="375.3" width="358.0" height="90.5" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="396.3" font-size="14" fill="#0b0b0b" font-weight="700">4 · Interpret, each model separately</text>
+<text x="30.0" y="416.3" font-size="13" fill="#52514e">OpenAI and Anthropic say what the motif does, whether</text>
+<text x="30.0" y="433.8" font-size="13" fill="#52514e">the voice is the same, and how it could be read</text>
+<text x="30.0" y="451.3" font-size="13" fill="#52514e">otherwise.</text>
+<line x1="195.0" y1="467.8" x2="195.0" y2="479.8" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 477.8 L200.0 477.8 L195.0 485.8 Z" fill="#898781"/>
+<rect x="16.0" y="487.8" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="508.8" font-size="14" fill="#0b0b0b" font-weight="700">5 · Check the record</text>
+<text x="30.0" y="528.8" font-size="13" fill="#52514e">Format, cited IDs among the supplied ones, both</text>
+<text x="30.0" y="546.3" font-size="13" fill="#52514e">passages addressed. No literary verdict.</text>
+<line x1="195.0" y1="562.8" x2="195.0" y2="574.8" stroke="#898781" stroke-width="2"/>
+<path d="M190.0 572.8 L200.0 572.8 L195.0 580.8 Z" fill="#898781"/>
+<rect x="16.0" y="582.8" width="358.0" height="73.0" fill="#f2f6f8" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<text x="30.0" y="603.8" font-size="14" fill="#0b0b0b" font-weight="700">6 · Compare afterward</text>
+<text x="30.0" y="623.8" font-size="13" fill="#52514e">Same evidence for both models; disagreements are</text>
+<text x="30.0" y="641.3" font-size="13" fill="#52514e">looked up in the source.</text>
+</g>
+</svg>

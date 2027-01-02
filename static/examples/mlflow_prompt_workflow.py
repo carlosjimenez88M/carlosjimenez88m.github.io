@@ -1,4 +1,4 @@
-# Companion to MLflow for AI Engineering: Prompts Are Release Artifacts
+# Companion to A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow
 # MLflow 3.16.0; requires MLFLOW_TRACKING_URI, GENERATION_MODEL, OPENAI_API_KEY.
 # Live model calls incur provider charges. Synthetic evaluation cases only.
 

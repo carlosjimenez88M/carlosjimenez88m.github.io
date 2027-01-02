@@ -2,24 +2,25 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-03-12
-title: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
+lastmod: 2027-01-01
+title: "Antes de pedir más datos, averigua qué error tienes"
 draft: false
-description: "De qué está hecho el error de un modelo y cómo se arregla: con el BMI no ayuda un modelo más flexible, en Advertising sí, y en Iris faltaba medir los pétalos. Con código en Python y el capítulo 2 de ISLP."
+description: "Al predecir con una recta el avance de la diabetes a partir del IMC, solo el 0,6 % del error de prueba era la parte que más datos pueden reducir."
 categories: ["Statistical Learning"]
 tags: ["statistical-learning", "bias-variance", "knn", "linear-regression", "islp", "sklearn", "stratified-sampling"]
 series:
   - Statistical Learning
   - Machine Learning
 images: ["/img/social/statistical-learning.png"]
-socialImageAlt: "Aprendizaje estadístico: fundamentos, sesgo-varianza y el arte de estimar"
+socialImageAlt: "Antes de pedir más datos, averigua qué error tienes"
 readerGuide:
-  summary: "Con un modelo fijo, juntar más datos solo reduce una parte del error. Para predecir el avance de la diabetes con el BMI, ninguna curva le ganó a una recta; en Advertising hizo falta un modelo más flexible, y en Iris, medir también los pétalos. El recorrido sigue el capítulo 2 de ISLP, con fórmulas y código."
+  summary: "Con un modelo fijo, juntar más datos solo reduce una parte del error. Para predecir el avance de la diabetes con el IMC, ninguna curva le ganó a una recta; en Advertising hizo falta un modelo más flexible, y en Iris, medir también los pétalos. El recorrido sigue el capítulo 2 de ISLP, con fórmulas y código."
   scope: "Un ensayo didáctico con datasets pequeños y conocidos. Algunos resultados cambian con la semilla, y los errores de KNN son algo optimistas porque salen de los mismos folds con los que se eligió K."
 ---
 
-Para predecir cómo avanza la diabetes a partir del índice de masa corporal (BMI), el primer experimento prueba quince modelos, desde una recta hasta un polinomio de grado 15. Gana la recta. Y de su error de prueba, solo el 0,6 % es varianza, la parte que baja cuando se juntan más datos. El otro 99,4 % seguiría casi igual con muchos más pacientes.
+Para predecir cómo avanza la diabetes a partir del índice de masa corporal (IMC, o BMI en el código), el primer experimento prueba quince modelos, desde una recta hasta un polinomio de grado 15. Gana la recta. Y de su error de prueba, solo el 0,6 % es varianza, la parte que baja cuando se juntan más datos. El otro 99,4 % seguiría casi igual con muchos más pacientes.
 
-¿De qué está hecho ese 99,4 %? ¿Se arregla con otro modelo, con otras variables, con nada? La pregunta sale del capítulo 2 de *An Introduction to Statistical Learning with Applications in Python* (ISLP), de Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani y Jonathan Taylor. Aquí se la hacemos a tres datasets, y cada uno contesta algo distinto.
+¿De qué está hecho ese 99,4 %? ¿Se arregla con otro modelo, con otras variables, con nada? La pregunta sale del capítulo 2 de *An Introduction to Statistical Learning with Applications in Python* (ISLP), de Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani y Jonathan Taylor. Aquí se la hacemos a tres datasets, y cada uno contesta algo distinto.
 
 ## Más datos solo reducen una parte del error
 
@@ -54,9 +55,9 @@ Un modelo rígido suele tener mucho sesgo y poca varianza: falla siempre hacia e
 
 Si el modelo no cambia, tener más datos baja sobre todo la varianza. El problema es que, al evaluarlo, lo único que vemos es la suma.
 
-## Con el BMI solo, gana la recta
+## <span id="con-el-bmi-solo-gana-la-recta"></span>Con el IMC solo, gana la recta
 
-El primer experimento usa el dataset de diabetes de scikit-learn con una sola variable, el BMI. Aparta el 30 % de los datos para la prueba y entrena cada polinomio 100 veces, cada vez con un remuestreo bootstrap distinto del resto. Así se ve cuánto cambian las predicciones cuando cambian los datos:
+El primer experimento usa el dataset de diabetes de scikit-learn con una sola variable, el IMC. Aparta el 30 % de los datos para la prueba y entrena cada polinomio 100 veces, cada vez con un remuestreo bootstrap distinto del resto: una muestra del mismo tamaño sacada con reemplazo, en la que unos pacientes se repiten y otros no salen. Así se ve cuánto cambian las predicciones cuando cambian los datos. (El código agrega además una penalización mínima a los coeficientes grandes, solo para poder calcular los grados altos.)
 
 ```python
 import numpy as np
@@ -139,17 +140,17 @@ Min test MSE: 3904.16
 At degree 1: Bias²=3881.74, Var=22.42
 ```
 
-![Error de prueba según el grado del polinomio en el dataset de diabetes, en escala logarítmica: el mínimo está en el grado 1, y desde el grado 7 la varianza pesa más que el término Bias²](/tidytuesday/2026-03-12-statistical-learning/bias_variance_tradeoff.png)
+{{< figure src="/img/statistical-learning/error-by-degree-es.png" class="wide" alt="Error de prueba según el grado del polinomio en el dataset de diabetes, en escala logarítmica: el mínimo está en el grado 1, y desde el grado 7 la varianza pesa más que el término Bias²." caption="Error de prueba según el grado del polinomio. Esta figura y las que siguen vuelven a dibujar los resultados del código con texto más grande y en español." >}}
 
-El MSE de prueba más bajo, 3.904,16, es el de la recta. Solo 22,42 de ese total es varianza: una recta solo tiene dos números que aprender y sale casi igual con cualquier remuestreo, de modo que entrenarla con más datos apenas mejoraría el resultado.
+El error cuadrático medio (MSE) más bajo en los datos de prueba, 3.904,16, es el de la recta. Solo 22,42 de ese total es varianza: una recta solo tiene dos números que aprender y sale casi igual con cualquier remuestreo, de modo que entrenarla con más datos apenas mejoraría el resultado.
 
 ¿Y los otros 3.881,74? El código los llama Bias², pero mira qué compara: la predicción media contra `y_test`, que trae ruido. Con datos reales nunca vemos $f(x_0)$, así que en ese número van juntos el sesgo al cuadrado y el error irreducible, y este experimento no puede separarlos.
 
-Lo que sí muestra es que doblar más la curva no ayuda. Los grados extra traen varianza y no quitan suficiente sesgo para compensarla. La famosa U del error es el patrón clásico, no una ley que todo dataset deba obedecer, y aquí no aparece. Lo razonable sería buscar información fuera del BMI: el dataset tiene otras nueve variables, que se quedaron fuera para poder dibujarlo en una dimensión.
+Lo que sí muestra es que doblar más la curva no ayuda. Los grados extra traen varianza y no quitan suficiente sesgo para compensarla. La famosa U del error es el patrón clásico, no una ley que todo dataset deba obedecer, y aquí no aparece. Lo razonable sería buscar información fuera del IMC: el dataset tiene otras nueve variables, que se quedaron fuera para poder dibujarlo en una dimensión.
 
 ## La misma curva es confiable en el centro y no en el borde
 
-Un promedio sobre todos los pacientes esconde en qué lugar se mueve la curva. El siguiente bloque dibuja los remuestreos uno encima de otro, para los grados 1, 5 y 12, y calcula la varianza en cada valor del BMI. Esta vez remuestrea las 442 observaciones:
+Un promedio sobre todos los pacientes esconde en qué lugar se mueve la curva. El siguiente bloque dibuja los remuestreos uno encima de otro, para los grados 1, 5 y 12, y calcula la varianza en cada valor del IMC. Esta vez remuestrea las 442 observaciones:
 
 ```python
 import numpy as np
@@ -249,23 +250,23 @@ Degree  5: center=25.1, -2σ=204.7, +2σ=91.3, max=1.01e+04
 Degree 12: center=39.5, -2σ=178.0, +2σ=144.8, max=1.46e+09
 ```
 
-![Curvas de 30 remuestreos bootstrap para los grados 1, 5 y 12: las rectas casi coinciden, y las curvas de grado 12 se dispersan en el extremo derecho](/tidytuesday/2026-03-12-statistical-learning/spaghetti_variance.png)
+{{< figure src="/img/statistical-learning/resampled-curves-es.png" class="wide" alt="Curvas de 30 remuestreos bootstrap para los grados 1, 5 y 12: las rectas casi coinciden, y las curvas de grado 12 se dispersan en el extremo derecho." caption="Cada curva azul sale de un remuestreo distinto de los pacientes; la naranja es su media." >}}
 
-![Varianza de la predicción en cada valor del BMI, en escala logarítmica, sobre el histograma de los datos: las tres curvas suben hacia los extremos, y la de grado 12 se dispara a la derecha, donde quedan pocos pacientes](/tidytuesday/2026-03-12-statistical-learning/pointwise_variance.png)
+{{< figure src="/img/statistical-learning/variance-by-bmi-es.png" class="wide" alt="Varianza de la predicción en cada valor del IMC, en escala logarítmica, sobre un histograma de los pacientes: las tres curvas suben hacia los extremos, y la de grado 12 se dispara a la derecha, donde quedan pocos pacientes." caption="Cuánto se mueve la predicción en cada IMC, con 100 remuestreos. Abajo, cuántos pacientes hay en cada valor." >}}
 
-En el grado 1 las rectas casi se tapan unas a otras. En el 12, las curvas van juntas por el medio y se abren en el extremo derecho. A ±2σ de la media, la varianza de ese polinomio es unas 4 veces la del centro. En el BMI más alto es millones de veces mayor, porque ahí la curva cuelga de un puñado de puntos. Hasta la recta, que es la estable, pasa de 7,9 en el centro a 108 en ese extremo.
+En el grado 1 las rectas casi se tapan unas a otras. En el 12, las curvas van juntas por el medio y se abren en el extremo derecho. A ±2σ de la media, la varianza de ese polinomio es unas 4 veces la del centro. En el IMC más alto es millones de veces mayor, porque ahí la curva cuelga de un puñado de puntos. Hasta la recta, que es la estable, pasa de 7,9 en el centro a 108 en ese extremo.
 
 El MSE promedio no avisa de nada de esto. Si el modelo se va a usar con personas que están en el borde de los datos de entrenamiento, hay que mirar el error ahí.
 
-## En Advertising, la mayor parte del piso era sesgo
+## <span id="en-advertising-la-mayor-parte-del-piso-era-sesgo"></span>En Advertising, la mayor parte del error que quedaba era sesgo
 
 El segundo dataset, Advertising, trae 200 mercados con su presupuesto de publicidad en TV, radio y periódicos, en miles de dólares, y sus ventas, en miles de unidades. Un modelo lineal se compromete con una forma antes de ver los datos:
 
 $$f(X) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_p X_p$$
 
-Comprometerse así tiene una ventaja enorme, porque en lugar de una función entera hay que estimar unos cuantos números, los parámetros. El riesgo es que la $f$ verdadera no tenga esa forma. Los modelos no paramétricos evitan ese riesgo y corren otro: como suponen menos, necesitan más datos y se aprenden con más facilidad el ruido de la muestra, que es el **overfitting**.
+Comprometerse así tiene una ventaja enorme, porque en lugar de una función entera hay que estimar unos cuantos números, los parámetros. El riesgo es que la $f$ verdadera no tenga esa forma. Los modelos no paramétricos evitan ese riesgo y corren otro: como suponen menos, necesitan más datos y se aprenden con más facilidad el ruido de la muestra, que es el **sobreajuste** (*overfitting*).
 
-El error de entrenamiento no sirve para notarlo. En una regresión por mínimos cuadrados nunca sube cuando agregas términos, y un polinomio de grado 200 puede pasar exactamente por 200 puntos y fallar de forma catastrófica en el siguiente. Hay que ponerlo al lado del error de prueba y ver qué hacen los dos a medida que crece la muestra:
+El error de entrenamiento no sirve para notarlo. En una regresión por mínimos cuadrados nunca sube cuando agregas términos, y un polinomio de grado 200 puede pasar exactamente por 200 puntos y fallar de forma catastrófica en el siguiente. Hay que ponerlo al lado del error de prueba y ver qué hacen los dos a medida que crece la muestra. El código lo mide con validación cruzada: parte los mercados en cinco grupos, llamados folds, y cada uno hace de prueba por turno.
 
 ```python
 import pandas as pd
@@ -324,11 +325,11 @@ plt.savefig('learning_curves.png', dpi=150, bbox_inches='tight')
 plt.show()
 ```
 
-![Curvas de aprendizaje en Advertising: el modelo lineal se estabiliza cerca de un MSE de 3, y el polinomio de grado 3 empieza por encima de 200 y baja por debajo de 1](/tidytuesday/2026-03-12-statistical-learning/learning_curves.png)
+{{< figure src="/img/statistical-learning/learning-curves-es.png" class="wide" alt="Curvas de aprendizaje en Advertising, en escala logarítmica: el modelo lineal se estabiliza cerca de un MSE de 3, y el polinomio de grado 3 empieza por encima de 200 y baja por debajo de 1." caption="Error medio en los cinco folds. Los dos paneles usan la misma escala, y cada paso del eje multiplica el error por diez." >}}
 
 Con 160 mercados, el modelo lineal tiene un MSE de 2,75 en entrenamiento y de 3,07 en prueba, y el de prueba apenas se ha movido desde los 36 mercados. Pagar por más datos sería una mala inversión. El polinomio de grado 3 recorre otro camino: con 16 mercados su MSE de prueba es de 208, y con 160 baja a 0,74, con 0,58 en entrenamiento. La distancia entre las dos curvas viene sobre todo de la varianza, y por eso se cierra con más datos. La altura a la que se aplanan es sesgo más ruido.
 
-En los mismos folds, el error de prueba cae de 3,07 a 0,74. El ruido es el mismo para los dos modelos, y un polinomio de grado 3 varía más que un modelo lineal de una muestra a otra, no menos, así que la mejora tiene que venir de un sesgo menor. Al polinomio, con pocos mercados, le hacían falta datos, mientras que al lineal ninguna cantidad de mercados le iba a dar la forma que no tenía.
+En los mismos folds, el error de prueba cae de 3,07 a 0,74. El ruido es el mismo para los dos modelos, y un polinomio de grado 3 varía más que un modelo lineal de una muestra a otra, no menos, así que la mejora tiene que venir de un sesgo menor. Según esta estimación, ese sesgo era al menos 2,33 de los 3,07, unas tres cuartas partes de lo que el modelo lineal se equivocaba. Al polinomio, con pocos mercados, le hacían falta datos, mientras que al lineal ninguna cantidad de mercados le iba a dar la forma que no tenía.
 
 ## En Iris faltaban los pétalos
 
@@ -340,7 +341,7 @@ Es el **clasificador de Bayes**, y en promedio nadie se equivoca menos que él. 
 
 $$\text{Tasa de error de Bayes} = 1 - E_{X}\left[\max_j Pr(Y = j \mid X)\right]$$
 
-Eso es lo que queda cuando las clases se solapan en las variables que medimos. Con datos reales no se puede calcular, porque exige conocer esas probabilidades, y cada clasificador se acerca a su manera. La regresión logística supone que los log-odds son lineales en las variables, y por eso su frontera es lineal; QDA supone una cuadrática.
+Eso es lo que queda cuando las clases se solapan en las variables que medimos. Con datos reales no se puede calcular, porque exige conocer esas probabilidades, y cada clasificador se acerca a su manera. La regresión logística supone que el logaritmo de las *odds* es lineal en las variables, y por eso su frontera es lineal; el análisis discriminante cuadrático (QDA) supone una cuadrática.
 
 **K vecinos más cercanos** (KNN) ni siquiera ajusta parámetros. Busca los $K$ puntos de entrenamiento más cercanos a $x_0$, el vecindario $\mathcal{N}_0$. Para predecir un número promedia sus respuestas, y para predecir una clase los pone a votar:
 
@@ -438,11 +439,11 @@ K=1 training error: 0.0800
 K=50 training error: 0.2067
 ```
 
-![A la izquierda, el error de KNN en Iris según K: el de validación cruzada baja con oscilaciones hasta K=29. A la derecha, la frontera de decisión con K=10: una especie queda aparte y las otras dos se mezclan](/tidytuesday/2026-03-12-statistical-learning/knn_iris.png)
+{{< figure src="/img/statistical-learning/knn-sepals-es.png" class="wide" alt="A la izquierda, el error de KNN en Iris según K: el de validación cruzada baja con oscilaciones hasta K=29. A la derecha, las regiones con K=10: una especie queda aparte y las otras dos se mezclan." caption="En el panel de colores, cada color es la especie que KNN predeciría en ese punto. Los puntos son las 150 flores, y algunos tapan a otros." >}}
 
-El mejor $K$ fue 29. Cada fold entrena con 120 flores, así que el clasificador consulta cerca de una cuarta parte de ellas en cada predicción. El error de validación cruzada pasa del 28 % con $K=1$ al 18,7 %. (No tomes el 29 al pie de la letra: la curva es ruidosa y varios valores cercanos están prácticamente empatados.)
+El mejor $K$ fue 29. Cada fold entrena con 120 flores, así que el clasificador consulta cerca de una cuarta parte de ellas en cada predicción. El error de validación cruzada pasa del 28 % con $K=1$ al 18,7 %. (No tomes el 29 al pie de la letra: la curva es ruidosa y varios valores cercanos están prácticamente empatados.)
 
-Que convenga preguntarles a tantas flores sugiere que las especies se solapan en estas dos medidas, y hay una señal más directa. Con $K=1$, el error de entrenamiento debería ser cero, porque cada flor es su propia vecina. Pero es del 8 %: diez pares de medidas de sépalo aparecen en flores de especies distintas, y ni memorizándolas se separan.
+Que convenga preguntarles a tantas flores sugiere que las especies se solapan en estas dos medidas, y hay una señal más directa. Con $K=1$, el error de entrenamiento debería ser cero, porque cada flor es su propia vecina. Pero es del 8 %: diez pares de medidas de sépalo aparecen en flores de especies distintas, y ni memorizándolas se separan.
 
 ¿Hace falta otro algoritmo, o hacen falta otras medidas? El dataset trae también el largo y el ancho del pétalo. Esto repite el experimento con las cuatro variables:
 
@@ -474,13 +475,13 @@ print(f"Accuracy gain from adding petal features: {min(cv_errors) - min(cv_error
 Accuracy gain from adding petal features: 0.1600
 ```
 
-El error baja del 18,7 % al 2,7 %. El algoritmo es el mismo y las flores también; casi toda la diferencia es la información que se había quedado fuera. (Los dos experimentos usan folds estratificados, porque con un clasificador `cv=5` ya lo hace. Lo que agrega el `StratifiedKFold` explícito es barajar con una semilla fija. Y los dos errores son ligeramente optimistas, porque $K$ se eligió en los mismos folds donde se reporta.)
+El error baja del 18,7 % al 2,7 %. El algoritmo es el mismo y las flores también; casi toda la diferencia es la información que se había quedado fuera. (Los dos experimentos usan folds estratificados, porque con un clasificador `cv=5` ya lo hace. Lo que agrega el `StratifiedKFold` explícito es barajar con una semilla fija. Con folds idénticos, la diferencia es de 15,3 puntos sin barajar y de 18 barajando. Y los dos errores son ligeramente optimistas, porque $K$ se eligió en los mismos folds donde se reporta.)
 
 Eso no es una razón para agregar cualquier variable. Supón que los datos se reparten de manera uniforme en un cubo de lado 1, en $p$ dimensiones. Para que un cubo más pequeño alrededor de $x_0$ capture una fracción $q$ de ellos, su lado $r$ tiene que medir más o menos
 
 $$r \sim q^{1/p}$$
 
-Con $p = 10$ y $q = 0{,}01$ sale $r \approx 0{,}63$: para reunir el 1 % de los datos hay que abarcar más de la mitad del rango de cada variable. A esa distancia cuesta llamarlos vecinos. Es la **maldición de la dimensionalidad**, y por ella la cantidad de datos que KNN necesita crece exponencialmente con $p$. Las dos medidas del pétalo compensaron ese costo porque ayudan a separar las especies.
+Con $p = 10$ y $q = 0{,}01$ sale $r \approx 0{,}63$: para reunir el 1 % de los datos hay que abarcar más de la mitad del rango de cada variable. A esa distancia cuesta llamarlos vecinos. Es la **maldición de la dimensionalidad**, y por ella la cantidad de datos que KNN necesita crece exponencialmente con $p$. Las dos medidas del pétalo compensaron ese costo porque ayudan a separar las especies.
 
 ## Una sola partición no distingue un 2,10 de un 2,05
 
@@ -562,13 +563,13 @@ Con la semilla 0, la desviación estándar del MSE baja de 1,065 a 0,940. Con ot
 
 | Semilla | σ aleatoria | σ estratificada | Cambio en σ |
 |---:|---:|---:|---:|
-| 0 | 1,065 | 0,940 | −11,8 % |
-| 1 | 1,033 | 0,932 | −9,8 % |
-| 2 | 1,148 | 0,856 | −25,4 % |
-| 3 | 0,957 | 0,832 | −13,1 % |
-| 4 | 0,875 | 1,024 | +17,0 % |
+| 0 | 1,065 | 0,940 | −11,8 % |
+| 1 | 1,033 | 0,932 | −9,8 % |
+| 2 | 1,148 | 0,856 | −25,4 % |
+| 3 | 0,957 | 0,832 | −13,1 % |
+| 4 | 0,875 | 1,024 | +17,0 % |
 
-![Histograma del MSE de prueba en 200 particiones de Advertising: las aleatorias y las estratificadas se solapan casi por completo](/tidytuesday/2026-03-12-statistical-learning/stratified_split_mse.png)
+{{< figure src="/img/statistical-learning/split-mse-es.png" class="wide" alt="Histograma del MSE de prueba en 200 particiones de Advertising: las aleatorias y las estratificadas se solapan casi por completo." caption="Error de prueba del mismo modelo lineal en 200 particiones al azar y 200 estratificadas, con la semilla 0." >}}
 
 Estratificar redujo σ con cuatro de las cinco semillas y la aumentó con la otra. Los estratos se armaron con las ventas, pero el MSE promedia errores al cuadrado, y saber en qué cuartil de ventas está un mercado dice apenas un poco sobre cuánto se equivoca ahí el modelo. Hacerlo en proporción casi no introduce sesgo, así que hay poco que perder, incluso cuando se gana poco.
 
@@ -576,13 +577,13 @@ El dato importante es que σ ronda 1 de las dos maneras. Si el modelo A saca 2,1
 
 ## Todo modelo es una apuesta que los datos no hacen por ti
 
-La regresión lineal apuesta por una forma. KNN apuesta por los vecinos, ridge por unos coeficientes pequeños y LASSO por que muchos sean cero. En todos los casos dices de antemano cómo crees que es $f$; la estadística bayesiana lo escribe como un *prior* y los métodos frecuentistas lo dejan implícito.
+La regresión lineal apuesta por una forma. KNN apuesta por los vecinos. Ridge y LASSO, dos regresiones lineales que penalizan los coeficientes grandes, apuestan por que sean pequeños o por que muchos sean cero. En todos los casos dices de antemano cómo crees que es $f$; la estadística bayesiana lo escribe como un *prior* y los métodos frecuentistas lo dejan implícito.
 
-En ridge, que minimiza $\|Y - X\beta\|^2 + \lambda\|\beta\|^2$, la apuesta tiene una perilla: con $\lambda = 0$ vuelves a OLS, y cuando $\lambda \to \infty$ los coeficientes se encogen hasta cero, casi toda la varianza desaparece y quedan el sesgo y el ruido. Para elegir $\lambda$ se usa la validación cruzada: pruebas varios valores y te quedas con el que menos se equivoca en datos que no entraron en el ajuste. En una red neuronal, el tiempo de entrenamiento funciona como otra perilla. El error de entrenamiento suele seguir bajando, así que miras el de un conjunto de validación y paras cuando deja de mejorar, con lo que aceptas un poco más de sesgo a cambio de menos varianza. Validar ayuda a elegir, pero solo entre las apuestas que tú pusiste sobre la mesa.
+En ridge, que minimiza $\|Y - X\beta\|^2 + \lambda\|\beta\|^2$, la apuesta tiene una perilla: con $\lambda = 0$ vuelves a los mínimos cuadrados ordinarios, y cuando $\lambda \to \infty$ los coeficientes se encogen hasta cero, casi toda la varianza desaparece y quedan el sesgo y el ruido. Para elegir $\lambda$ se usa la validación cruzada: pruebas varios valores y te quedas con el que menos se equivoca en datos que no entraron en el ajuste. En una red neuronal, el tiempo de entrenamiento funciona como otra perilla. El error de entrenamiento suele seguir bajando, así que miras el de un conjunto de validación y paras cuando deja de mejorar, con lo que aceptas un poco más de sesgo a cambio de menos varianza. Validar ayuda a elegir, pero solo entre las apuestas que tú pusiste sobre la mesa.
 
-Es el problema de la inducción de Hume. De ningún conjunto finito de cuervos negros se deduce que todos los cuervos son negros; hace falta suponer que el mundo es regular, y ese supuesto no lo ponen los cuervos. Es un *prejuicio necesario*, porque sin alguno no se puede aprender de datos finitos. La descomposición le agrega las consecuencias: si el supuesto es falso aparece sesgo, y si te niegas a suponer aparece varianza. El teorema *no free lunch* lo dice de los algoritmos: en promedio sobre todos los mundos posibles, ningún algoritmo supera a otro. Cuando uno gana, es porque su apuesta calzaba con el problema que le tocó.
+Es el problema de la inducción de Hume. De ningún conjunto finito de cuervos negros se deduce que todos los cuervos son negros; hace falta suponer que el mundo es regular, y ese supuesto no lo ponen los cuervos. Es un *prejuicio necesario*, porque sin alguno no se puede aprender de datos finitos. La descomposición le agrega las consecuencias: si el supuesto es falso aparece sesgo, y si te niegas a suponer aparece varianza. El teorema *no free lunch* lo dice de los algoritmos: en promedio sobre todos los mundos posibles, ningún algoritmo supera a otro. Cuando uno gana, su apuesta calzaba con el problema que le tocó.
 
-Lo mismo pasa fuera de la regresión. El [post sobre las letras de los Beatles y Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/) se topa con algo parecido: cuánta similitud hay entre las líneas depende del modelo de embeddings y del umbral que eliges antes de mirar.
+Lo mismo pasa fuera de la regresión. En [el ensayo sobre un disco de los Beatles y otro de Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/), el que tiene las rachas más largas de líneas parecidas cambia si las líneas repetidas se cuentan una sola vez. Las letras no dicen si un estribillo debe contar; tuve que decidirlo yo.
 
 ¿Y cuánto cuesta apostar por algo más flexible? La teoría PAC (Valiant, 1984) mide ese costo en la cantidad de datos que hacen falta. La flexibilidad de una clase de hipótesis $\mathcal{H}$ se mide con su **dimensión VC**, que resume su capacidad de ajustarse a etiquetas arbitrarias. Si alguna hipótesis de la clase no comete errores y te quedas con una que acierte en todo el entrenamiento, para que esa falle a lo sumo un $\varepsilon$ con probabilidad de al menos $1 - \delta$ basta una muestra de este orden (aquí $\varepsilon$ es el error que toleras, no el ruido de antes):
 
@@ -592,13 +593,13 @@ El requisito crece más o menos en proporción a la dimensión VC. Cuando ningun
 
 ## Antes de pedir más datos, averigua qué error tienes
 
-Imagina que administras un hospital y te ofrecen un modelo que predice qué pacientes de la UCI se van a deteriorar en las próximas seis horas. Acierta el 89 % de las veces con datos que no usó para entrenar. ¿Pagarías por ampliar la muestra?
+Imagina que administras un hospital y te ofrecen un modelo que predice qué pacientes de la UCI se van a deteriorar en las próximas seis horas. Acierta el 89 % de las veces con datos que no usó para entrenar. ¿Pagarías por ampliar la muestra?
 
-Primero pide las curvas de aprendizaje. Si el error de prueba está muy por encima del de entrenamiento y sigue bajando, como el del polinomio con pocos mercados, los datos nuevos pueden servir. Si los dos ya se juntaron, prueba un modelo más flexible en las mismas particiones; si el error baja, como en Advertising, una parte era sesgo. Si no baja, como con el BMI, busca una variable que falte, como los pétalos. Puede que nada funcione y estés en el piso, pero el error de prueba no te lo va a confirmar.
+Primero pide las curvas de aprendizaje. Si el error de prueba está muy por encima del de entrenamiento y sigue bajando, como el del polinomio con pocos mercados, los datos nuevos pueden servir. Si los dos ya se juntaron, prueba un modelo más flexible en las mismas particiones; si el error baja, como en Advertising, una parte era sesgo. Si no baja, como con el IMC, busca una variable que falte, como los pétalos. Puede que nada funcione y estés en el piso, pero el error de prueba no te lo va a confirmar.
 
 De paso, pide el error de los pacientes que están en los bordes. Y si lo que quieres saber es qué pasaría al cambiar un tratamiento, ninguna de estas pruebas alcanza: [necesitas un experimento, o unos supuestos](/es/post/2026-12-29-what-happens-if-you-intervene/) que alguien del hospital esté dispuesto a defender.
 
-Todo esto cuesta. Hay que entrenar muchas veces lo mismo, ajustar un modelo que quizá descartes y, a veces, salir a medir algo que nadie había medido, que puede ser más caro que juntar más filas de lo mismo.
+Hay que entrenar muchas veces lo mismo, ajustar un modelo que quizá descartes y, a veces, salir a medir algo que nadie había medido, que puede ser más caro que juntar más filas de lo mismo.
 
 Si quieres seguir, el propio ISLP es el camino natural: regresión lineal en profundidad (capítulo 3), clasificación (capítulo 4), remuestreo (capítulo 5) y regularización (capítulo 6). La pregunta es la misma en todos: ¿qué estás suponiendo, y cómo se nota en el error cuando el supuesto es falso?
 

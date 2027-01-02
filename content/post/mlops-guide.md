@@ -1,6 +1,7 @@
 ---
 title: "MLOps Guides: Where to Start"
 date: 2024-06-15
+lastmod: 2027-01-01
 draft: false
 description: "An index of the blog's MLOps posts: pipelines, MLflow, and Raspberry Pi, with a line on what each one covers."
 categories: ["MLOps"]
@@ -11,9 +12,9 @@ images: ["/img/social/mlops-guide.png"]
 socialImageAlt: "MLOps Guides: Where to Start"
 ---
 
-The same model, tested on the same 4,128 districts, is off by 20.40% on average when the data is prepared the way it was in training, and by 107.01% when the API prepares it its own way. Both runs finish without an error. MLOps lives in the stretch between those two numbers, and most of the posts on this page deal with some part of it.
+The same model, tested on the same 4,128 districts, is off by 20.40% on average when the data is prepared the way it was in training, and by 107.01% when the API prepares it its own way. Both runs finish without an error. MLOps, the work of getting a model into production and keeping it working, deals with gaps like that one.
 
-They were written between 2024 and 2026, at different depths, and you don't have to read them all. Start with the section closest to what you're doing. If you're coming from a notebook and don't know which one that is, read the first two in order.
+The posts on this page were written between 2024 and 2026, at different depths, and you don't have to read them all. Start with the section closest to what you're doing. If you're coming from a notebook and don't know which one that is, read the first two in order.
 
 ## You want to repeat a run and get the same result
 
@@ -23,24 +24,24 @@ Start with [Artifacts and Pipelines in MLOps with MLflow Projects](/post/artifac
 
 The *Anatomy of an MLOps Pipeline* series takes a housing price model from downloading the data to serving predictions. It assumes you already know how to train models, it's long, and Parts 1, 3, and 4 describe the repository as it was in February 2026. Read it in order the first time:
 
-1. [Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/). Seven steps, each in its own folder, and what they leave in writing: how missing data was filled in, which model won, and which one was registered.
+1. [Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/). Seven steps, each in its own folder, and what they leave in writing: how missing data was filled in, which model won the saved comparison, and which one was registered.
 2. [Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/). How to get from an API response back to the model, the search, and the data, with a run from December 2026.
-3. [Part 3: Testing, Serving Skew, and Production Readiness](/post/anatomia-pipeline-mlops-part-3-en/). Where the 107.01% comes from, how it gets back down to 20.40%, and which test would have caught it.
+3. [Part 3: The Same Model at Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/). Where the 107.01% comes from, how it gets back down to 20.40%, and which test would have caught it.
 4. [Part 4: A Drift Check That Never Sees Production](/post/anatomia-pipeline-mlops-part-4-en/). What to save from the first request so you can tell whether a deployed model still works, and how the API starts when MLflow is down.
 
 If you already have a model behind an API, go straight to Part 3 and compare how you prepare the data in training with how you prepare it when you serve.
 
 ## Your model is an LLM and what changes is the prompt
 
-Read [MLflow for AI Engineering: Prompts Are Release Artifacts](/post/2026-09-08-mlflow-prompt-engineering/) first. It covers versioning a prompt, evaluating it, and deciding what evidence it needs before it's released. It uses MLflow 3.16.0 and synthetic documentation, so it teaches a workflow and doesn't report improvements measured in production.
+An LLM is a large language model, and the prompt is the instructions you give it. Read [A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow](/post/2026-09-08-mlflow-prompt-engineering/) first. It covers versioning a prompt, evaluating it, and deciding what evidence it needs before it's released. It uses MLflow 3.16.0 and synthetic documentation, so it teaches a workflow and doesn't report improvements measured in production.
 
-The two most recent posts that use MLflow apply it to an experiment with agents, and they go together. [What Should an Agent Remember?](/post/2026-09-11-langgraph-mlflow-album-memory/) compares four ways of giving an agent memory across 144 answers about music albums. [Memory Is Not Context](/post/2026-09-11-memory-is-not-context/) is the second part, and it follows the full cost of an answer: 2,326 tokens of memory in the final context, out of 19,831 across thirteen calls.
+Two other posts from September 2026 apply MLflow to an experiment with agents, and they go together. [What Should an Agent Remember? Album Narratives with LangGraph and MLflow](/post/2026-09-11-langgraph-mlflow-album-memory/) compares four ways of giving an agent memory across 144 answers about music albums. [Memory Is Not Context: The Same Score for 3.8 Times the Tokens](/post/2026-09-11-memory-is-not-context/) is the second part, and it follows the full cost of an answer: 2,326 tokens (pieces of text) of memory in the final context, out of 19,831 across thirteen calls.
 
 [MLflow for Generative AI Systems](/post/mlflow_genai/), from October 2025, is the earlier overview, with short snippets on tracing, evaluation, and versioning. It's useful for a quick look at the vocabulary. For current work, use the September 2026 posts.
 
 ## You want a machine of your own to practice on
 
-A Raspberry Pi 5 is enough to run MLflow and Docker at home. [MLOps on a Raspberry Pi 5](/post/mlops_raspberrypi5/) is the installation, step by step, up to opening VS Code from an iPad. Then [Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs](/post/mlops-servers-raspberry/) explains what fits in 16 GB, and how to measure the speed a language model writes at there. You can read these two whenever you like; the rest of the page doesn't depend on them.
+A Raspberry Pi 5 is enough to run MLflow and Docker at home. [MLOps on a Raspberry Pi 5](/post/mlops_raspberrypi5/) is the installation, step by step, with its commands revised in December 2026, up to opening VS Code from an iPad. Then [Raspberry Pi 5 (16 GB) as a Server for MLOps and Local LLMs](/post/mlops-servers-raspberry/) explains what fits in 16 GB and how to measure a language model's writing speed on it. That board cost $120 when I wrote it and has cost $385 since November 2026. You can read these two whenever you like; the rest of the page doesn't depend on them.
 
 ## You're choosing a framework for a team
 

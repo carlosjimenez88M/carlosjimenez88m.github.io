@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 321" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">No number of groups separates the fragments well</title>
+<desc id="d">Silhouette: 0.027 with 2 groups, 0.019 with 3, 0.023 with 4 and 0.057 with 12.</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="760" height="321" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="20" font-weight="700" fill="#1c1b19" text-anchor="start">No number of groups separates the fragments well</text>
+<text x="16.0" y="56.0" font-size="14" font-weight="400" fill="#5f5a52" text-anchor="start">Mean silhouette for each number of groups. It could reach 1; the best I tried gives 0.057.</text>
+<line x1="50.0" y1="265.0" x2="740.0" y2="265.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="269.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">0.00</text>
+<line x1="50.0" y1="180.0" x2="740.0" y2="180.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="184.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">0.05</text>
+<line x1="50.0" y1="95.0" x2="740.0" y2="95.0" stroke="#e4dfd3" stroke-width="1" />
+<text x="42.0" y="99.5" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="end">0.10</text>
+<polyline points="64.0,219.7 130.2,231.9 196.4,226.6 262.6,220.6 328.8,211.4 395.0,201.0 461.2,193.8 527.4,183.3 593.6,176.8 659.8,172.3 726.0,168.7" fill="none" stroke="#2C7096" stroke-width="2.5" stroke-linejoin="round" />
+<circle cx="64.0" cy="219.7" r="4.5" fill="#2C7096" />
+<text x="64.0" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">2</text>
+<circle cx="130.2" cy="231.9" r="4.5" fill="#2C7096" />
+<text x="130.2" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">3</text>
+<circle cx="196.4" cy="226.6" r="7.0" fill="#C2402F" />
+<text x="196.4" y="213.6" font-size="13" font-weight="700" fill="#1c1b19" text-anchor="middle">0.023</text>
+<text x="196.4" y="285.0" font-size="13" font-weight="700" fill="#1c1b19" text-anchor="middle">4</text>
+<circle cx="262.6" cy="220.6" r="4.5" fill="#2C7096" />
+<text x="262.6" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">5</text>
+<circle cx="328.8" cy="211.4" r="4.5" fill="#2C7096" />
+<text x="328.8" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">6</text>
+<circle cx="395.0" cy="201.0" r="4.5" fill="#2C7096" />
+<text x="395.0" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">7</text>
+<circle cx="461.2" cy="193.8" r="4.5" fill="#2C7096" />
+<text x="461.2" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">8</text>
+<circle cx="527.4" cy="183.3" r="4.5" fill="#2C7096" />
+<text x="527.4" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">9</text>
+<circle cx="593.6" cy="176.8" r="4.5" fill="#2C7096" />
+<text x="593.6" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">10</text>
+<circle cx="659.8" cy="172.3" r="4.5" fill="#2C7096" />
+<text x="659.8" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">11</text>
+<circle cx="726.0" cy="168.7" r="4.5" fill="#2C7096" />
+<text x="726.0" y="155.7" font-size="13" font-weight="700" fill="#1c1b19" text-anchor="middle">0.057</text>
+<text x="726.0" y="285.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">12</text>
+<text x="395.0" y="306.0" font-size="13" font-weight="400" fill="#5f5a52" text-anchor="middle">Number of groups (in red, the one I used)</text>
+</g></svg>

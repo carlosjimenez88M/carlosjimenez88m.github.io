@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 376" role="img" lang="es" aria-labelledby="title description">
+<title id="title">De un fallo observado a una publicación, y de vuelta</title>
+<desc id="description">Flujo propuesto. El paso 4 decide si el candidato sigue adelante.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="376" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">De un fallo observado a una publicación, y de vuelta</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Flujo propuesto. El paso 4 decide si el candidato sigue adelante.</text>
+<rect x="30.0" y="85.5" width="313.3" height="96.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="42.0" y="109.5" font-size="15" fill="#008f83" font-weight="700">1. Observar un fallo</text>
+<text x="42.0" y="132.0" font-size="13.5" fill="#24343a">Traza con entradas, contexto y acciones.</text>
+<rect x="383.3" y="85.5" width="313.3" height="96.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="395.3" y="109.5" font-size="15" fill="#008f83" font-weight="700">2. Revisar el caso</text>
+<text x="395.3" y="132.0" font-size="13.5" fill="#24343a">Anotar qué se esperaba y guardar la</text>
+<text x="395.3" y="149.6" font-size="13.5" fill="#24343a">evidencia.</text>
+<rect x="736.7" y="85.5" width="313.3" height="96.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="748.7" y="109.5" font-size="15" fill="#008f83" font-weight="700">3. Registrar un candidato</text>
+<text x="748.7" y="132.0" font-size="13.5" fill="#24343a">El diff del prompt y su versión.</text>
+<rect x="30.0" y="221.5" width="313.3" height="96.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="42.0" y="245.5" font-size="15" fill="#008f83" font-weight="700">4. Evaluar el cambio</text>
+<text x="42.0" y="268.0" font-size="13.5" fill="#24343a">Qué empeoró y qué restricciones se</text>
+<text x="42.0" y="285.6" font-size="13.5" fill="#24343a">violan.</text>
+<rect x="383.3" y="221.5" width="313.3" height="96.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="395.3" y="245.5" font-size="15" fill="#008f83" font-weight="700">5. Publicar</text>
+<text x="395.3" y="268.0" font-size="13.5" fill="#24343a">Configuración fija y vuelta atrás lista.</text>
+<rect x="736.7" y="221.5" width="313.3" height="96.0" fill="#eef3f1" stroke="#9fb0ab" rx="6"/>
+<text x="748.7" y="245.5" font-size="15" fill="#008f83" font-weight="700">6. Vigilar</text>
+<text x="748.7" y="268.0" font-size="13.5" fill="#24343a">Muestrear trazas y revisar fallos</text>
+<text x="748.7" y="285.6" font-size="13.5" fill="#24343a">nuevos.</text>
+<line x1="345.3" y1="133.5" x2="381.3" y2="133.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="698.7" y1="133.5" x2="734.7" y2="133.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M893.3 182.5V201.5H186.7V219.5" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" marker-end="url(#a)"/>
+<line x1="345.3" y1="269.5" x2="381.3" y2="269.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="698.7" y1="269.5" x2="734.7" y2="269.5" stroke="#52666e" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M893.3 318.5V341.5H16V133.5H27.0" fill="none" stroke="#52666e" stroke-width="1.4" stroke-opacity="1" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="540.0" y="359.5" font-size="12.5" fill="#52666e" text-anchor="middle">Un fallo nuevo empieza otra vuelta</text>
+</g>
+</svg>

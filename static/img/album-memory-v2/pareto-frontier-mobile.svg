@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 524" role="img" lang="en" aria-labelledby="title description">
+<title id="title">18 of 20 accepted: with 2,713 tokens or with 10,336</title>
+<desc id="description">Positive answers accepted by the verifier, a model, and mean tokens of the whole trajectory. Lines join the five caps, 400 to 2,400. One answer per question and setting.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="524" fill="#fbfaf6"/>
+<text x="16.0" y="32.7" font-size="17" fill="#24343a" font-weight="700">18 of 20 accepted: with 2,713 tokens</text>
+<text x="16.0" y="53.5" font-size="17" fill="#24343a" font-weight="700">or with 10,336</text>
+<text x="16.0" y="73.0" font-size="11.5" fill="#52666e">Positive answers accepted by the verifier, a model, and</text>
+<text x="16.0" y="88.5" font-size="11.5" fill="#52666e">mean tokens of the whole trajectory. Lines join the five</text>
+<text x="16.0" y="104.1" font-size="11.5" fill="#52666e">caps, 400 to 2,400. One answer per question and setting.</text>
+<rect x="16.0" y="120.1" width="12.0" height="12.0" fill="#c25e22"/>
+<text x="34.0" y="130.6" font-size="11.5" fill="#24343a">Embeddings</text>
+<rect x="113.2" y="120.1" width="12.0" height="12.0" fill="#008f83"/>
+<text x="131.2" y="130.6" font-size="11.5" fill="#24343a">TF-IDF</text>
+<rect x="185.2" y="120.1" width="12.0" height="12.0" fill="#5b5bd0"/>
+<text x="203.2" y="130.6" font-size="11.5" fill="#24343a">Relations + cards</text>
+<rect x="16.0" y="138.1" width="12.0" height="12.0" fill="#24343a"/>
+<text x="34.0" y="148.6" font-size="11.5" fill="#24343a">Single setting</text>
+<line x1="36.0" y1="474.1" x2="350.0" y2="474.1" stroke="#dfe5e2" stroke-width="1"/>
+<text x="30.0" y="478.1" font-size="10.5" fill="#52666e" text-anchor="end">0</text>
+<line x1="36.0" y1="399.1" x2="350.0" y2="399.1" stroke="#dfe5e2" stroke-width="1"/>
+<text x="30.0" y="403.1" font-size="10.5" fill="#52666e" text-anchor="end">5</text>
+<line x1="36.0" y1="324.1" x2="350.0" y2="324.1" stroke="#dfe5e2" stroke-width="1"/>
+<text x="30.0" y="328.1" font-size="10.5" fill="#52666e" text-anchor="end">10</text>
+<line x1="36.0" y1="249.1" x2="350.0" y2="249.1" stroke="#dfe5e2" stroke-width="1"/>
+<text x="30.0" y="253.1" font-size="10.5" fill="#52666e" text-anchor="end">15</text>
+<line x1="36.0" y1="174.1" x2="350.0" y2="174.1" stroke="#dfe5e2" stroke-width="1"/>
+<text x="30.0" y="178.1" font-size="10.5" fill="#52666e" text-anchor="end">20</text>
+<text x="36.0" y="491.1" font-size="10" fill="#52666e" text-anchor="middle">0</text>
+<text x="93.1" y="491.1" font-size="10" fill="#52666e" text-anchor="middle">2,000</text>
+<text x="150.2" y="491.1" font-size="10" fill="#52666e" text-anchor="middle">4,000</text>
+<text x="207.3" y="491.1" font-size="10" fill="#52666e" text-anchor="middle">6,000</text>
+<text x="264.4" y="491.1" font-size="10" fill="#52666e" text-anchor="middle">8,000</text>
+<text x="321.5" y="491.1" font-size="10" fill="#52666e" text-anchor="middle">10,000</text>
+<text x="193.0" y="509.1" font-size="11" fill="#52666e" text-anchor="middle">Mean tokens per trajectory</text>
+<path d="M77.4 354.1L87.9 279.1L100.6 249.1L112.3 279.1L118.6 204.1" fill="none" stroke="#008f83" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="77.4" cy="354.1" r="4.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="87.9" cy="279.1" r="4.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="100.6" cy="249.1" r="4.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="112.3" cy="279.1" r="4.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="118.6" cy="204.1" r="4.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<path d="M76.3 399.1L87.2 384.1L102.1 354.1L113.7 354.1L136.5 294.1" fill="none" stroke="#5b5bd0" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="76.3" cy="399.1" r="4.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="87.2" cy="384.1" r="4.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="102.1" cy="354.1" r="4.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="113.7" cy="354.1" r="4.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="136.5" cy="294.1" r="4.5" fill="#5b5bd0" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<path d="M77.0 324.1L89.3 339.1L100.2 234.1L113.4 204.1L118.2 234.1" fill="none" stroke="#c25e22" stroke-width="1.5" stroke-opacity="0.55"/>
+<circle cx="77.0" cy="324.1" r="4.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="89.3" cy="339.1" r="4.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="100.2" cy="234.1" r="4.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="113.4" cy="204.1" r="4.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="118.2" cy="234.1" r="4.5" fill="#c25e22" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<circle cx="76.5" cy="414.1" r="4.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="85.5" y="418.1" font-size="10.5" fill="#24343a">Last three</text>
+<circle cx="68.7" cy="474.1" r="4.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="77.7" y="470.1" font-size="10.5" fill="#24343a">Summary</text>
+<circle cx="118.5" cy="249.1" r="4.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="127.5" y="253.1" font-size="10.5" fill="#24343a">All cards</text>
+<circle cx="331.0" cy="204.1" r="4.5" fill="#24343a" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="331.0" y="224.1" font-size="10.5" fill="#24343a" font-weight="700" text-anchor="middle">Adaptive</text>
+<text x="113.4" y="193.1" font-size="10.5" fill="#c25e22" font-weight="700">Embeddings, 1,600 cap</text>
+</g>
+</svg>

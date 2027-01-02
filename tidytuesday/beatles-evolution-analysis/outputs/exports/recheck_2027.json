@@ -1,0 +1,307 @@
+{
+ "shuffles": 20000,
+ "models": {
+  "openai-3-large": {
+   "58 songs": {
+    "edges": 231,
+    "silhouette": {
+     "observed": -0.0115,
+     "shuffled_mean": -0.0245,
+     "shuffled_sd": 0.0051,
+     "shuffled_95": [
+      -0.0351,
+      -0.0151
+     ],
+     "p_one_sided": 0.0029
+    },
+    "album_modularity": {
+     "observed": 0.0599,
+     "shuffled_mean": -0.0177,
+     "shuffled_sd": 0.0248,
+     "shuffled_95": [
+      -0.0645,
+      0.0324
+     ],
+     "p_one_sided": 0.0023
+    },
+    "cross_album_share": {
+     "observed": 0.6883,
+     "shuffled_mean": 0.7605,
+     "shuffled_sd": 0.0251,
+     "shuffled_95": [
+      0.71,
+      0.8095
+     ],
+     "p_one_sided": 0.0043
+    },
+    "mean_similarity_within_album": [
+     0.459,
+     0.45,
+     0.481,
+     0.399
+    ],
+    "nearest_song_same_album": [
+     "7 of 14",
+     "3 of 14",
+     "8 of 13",
+     "2 of 17"
+    ]
+   },
+   "without the reprise": {
+    "edges": 227,
+    "silhouette": {
+     "observed": -0.0156,
+     "shuffled_mean": -0.0247,
+     "shuffled_sd": 0.0053,
+     "shuffled_95": [
+      -0.0362,
+      -0.015
+     ],
+     "p_one_sided": 0.0343
+    },
+    "album_modularity": {
+     "observed": 0.0492,
+     "shuffled_mean": -0.0176,
+     "shuffled_sd": 0.0253,
+     "shuffled_95": [
+      -0.0653,
+      0.0345
+     ],
+     "p_one_sided": 0.0066
+    },
+    "cross_album_share": {
+     "observed": 0.7004,
+     "shuffled_mean": 0.7592,
+     "shuffled_sd": 0.0257,
+     "shuffled_95": [
+      0.7048,
+      0.8062
+     ],
+     "p_one_sided": 0.0184
+    },
+    "mean_similarity_within_album": [
+     0.459,
+     0.45,
+     0.483,
+     0.399
+    ],
+    "nearest_song_same_album": [
+     "7 of 14",
+     "3 of 14",
+     "7 of 12",
+     "2 of 17"
+    ]
+   }
+  },
+  "gemini-embedding-001": {
+   "58 songs": {
+    "edges": 202,
+    "silhouette": {
+     "observed": -0.0155,
+     "shuffled_mean": -0.0232,
+     "shuffled_sd": 0.0042,
+     "shuffled_95": [
+      -0.0309,
+      -0.0144
+     ],
+     "p_one_sided": 0.0407
+    },
+    "album_modularity": {
+     "observed": 0.0125,
+     "shuffled_mean": -0.0148,
+     "shuffled_sd": 0.0278,
+     "shuffled_95": [
+      -0.0673,
+      0.0417
+     ],
+     "p_one_sided": 0.1612
+    },
+    "cross_album_share": {
+     "observed": 0.7327,
+     "shuffled_mean": 0.7603,
+     "shuffled_sd": 0.0278,
+     "shuffled_95": [
+      0.703,
+      0.8119
+     ],
+     "p_one_sided": 0.1815
+    },
+    "mean_similarity_within_album": [
+     0.782,
+     0.782,
+     0.78,
+     0.768
+    ],
+    "nearest_song_same_album": [
+     "3 of 14",
+     "3 of 14",
+     "6 of 13",
+     "5 of 17"
+    ]
+   },
+   "without the reprise": {
+    "edges": 200,
+    "silhouette": {
+     "observed": -0.0182,
+     "shuffled_mean": -0.0234,
+     "shuffled_sd": 0.0043,
+     "shuffled_95": [
+      -0.0316,
+      -0.0145
+     ],
+     "p_one_sided": 0.1114
+    },
+    "album_modularity": {
+     "observed": 0.0083,
+     "shuffled_mean": -0.0152,
+     "shuffled_sd": 0.0281,
+     "shuffled_95": [
+      -0.0675,
+      0.0414
+     ],
+     "p_one_sided": 0.1978
+    },
+    "cross_album_share": {
+     "observed": 0.735,
+     "shuffled_mean": 0.7594,
+     "shuffled_sd": 0.0282,
+     "shuffled_95": [
+      0.7,
+      0.81
+     ],
+     "p_one_sided": 0.2138
+    },
+    "mean_similarity_within_album": [
+     0.782,
+     0.782,
+     0.78,
+     0.768
+    ],
+    "nearest_song_same_album": [
+     "3 of 14",
+     "3 of 14",
+     "5 of 12",
+     "5 of 17"
+    ]
+   }
+  },
+  "all-mpnet-base-v2": {
+   "58 songs": {
+    "edges": 224,
+    "silhouette": {
+     "observed": -0.0149,
+     "shuffled_mean": -0.0302,
+     "shuffled_sd": 0.0057,
+     "shuffled_95": [
+      -0.0418,
+      -0.0191
+     ],
+     "p_one_sided": 0.0044
+    },
+    "album_modularity": {
+     "observed": 0.0662,
+     "shuffled_mean": -0.016,
+     "shuffled_sd": 0.0259,
+     "shuffled_95": [
+      -0.065,
+      0.036
+     ],
+     "p_one_sided": 0.0013
+    },
+    "cross_album_share": {
+     "observed": 0.683,
+     "shuffled_mean": 0.7606,
+     "shuffled_sd": 0.0261,
+     "shuffled_95": [
+      0.7098,
+      0.808
+     ],
+     "p_one_sided": 0.0027
+    },
+    "mean_similarity_within_album": [
+     0.434,
+     0.361,
+     0.398,
+     0.327
+    ],
+    "nearest_song_same_album": [
+     "7 of 14",
+     "4 of 14",
+     "8 of 13",
+     "5 of 17"
+    ]
+   },
+   "without the reprise": {
+    "edges": 220,
+    "silhouette": {
+     "observed": -0.0162,
+     "shuffled_mean": -0.0305,
+     "shuffled_sd": 0.0061,
+     "shuffled_95": [
+      -0.0429,
+      -0.019
+     ],
+     "p_one_sided": 0.0078
+    },
+    "album_modularity": {
+     "observed": 0.0564,
+     "shuffled_mean": -0.016,
+     "shuffled_sd": 0.0266,
+     "shuffled_95": [
+      -0.066,
+      0.0385
+     ],
+     "p_one_sided": 0.0052
+    },
+    "cross_album_share": {
+     "observed": 0.6909,
+     "shuffled_mean": 0.7593,
+     "shuffled_sd": 0.0268,
+     "shuffled_95": [
+      0.7045,
+      0.8091
+     ],
+     "p_one_sided": 0.0095
+    },
+    "mean_similarity_within_album": [
+     0.434,
+     0.361,
+     0.403,
+     0.327
+    ],
+    "nearest_song_same_album": [
+     "7 of 14",
+     "4 of 14",
+     "7 of 12",
+     "5 of 17"
+    ]
+   }
+  }
+ },
+ "lines": {
+  "Rubber Soul": {
+   "pairs": 450,
+   "identical_pairs": 14,
+   "mean": 0.359,
+   "mean_without_identical_pairs": 0.338
+  },
+  "Revolver": {
+   "pairs": 441,
+   "identical_pairs": 19,
+   "mean": 0.354,
+   "mean_without_identical_pairs": 0.325
+  },
+  "Sgt. Pepper's Lonely Hearts Club Band": {
+   "pairs": 531,
+   "identical_pairs": 17,
+   "mean": 0.335,
+   "mean_without_identical_pairs": 0.313
+  },
+  "Abbey Road": {
+   "pairs": 386,
+   "identical_pairs": 45,
+   "mean": 0.414,
+   "mean_without_identical_pairs": 0.337
+  }
+ }
+}

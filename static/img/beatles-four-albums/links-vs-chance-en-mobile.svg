@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 413" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Most links cross from one record to another</title>
+<desc id="d">OpenAI 69%, Gemini 73%, MPNet 68%. Chance gives 76%. Only Gemini falls inside the band of chance.</desc>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="380" height="413" fill="#fbfaf6"/>
+<text x="16.0" y="32.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">Most links cross from one</text>
+<text x="16.0" y="56.0" font-size="19" font-weight="700" fill="#1c1b19" text-anchor="start">record to another</text>
+<text x="16.0" y="80.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">Share of links joining songs from different records.</text>
+<text x="16.0" y="99.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">The grey band holds 95% of 20,000 random shuffles of</text>
+<text x="16.0" y="118.0" font-size="13.5" font-weight="400" fill="#5f5a52" text-anchor="start">the records; the tick is their mean.</text>
+<text x="16.0" y="159.0" font-size="14" font-weight="600" fill="#1c1b19" text-anchor="start">OpenAI 3-large</text>
+<line x1="24.0" y1="197.0" x2="350.0" y2="197.0" stroke="#e4dfd3" stroke-width="1" />
+<rect x="157.4" y="187.0" width="147.4" height="20.0" fill="#d9d3c5" rx="4"/>
+<line x1="232.2" y1="185.0" x2="232.2" y2="209.0" stroke="#8d8677" stroke-width="2" />
+<circle cx="125.2" cy="197.0" r="7.0" fill="#C2402F" />
+<text x="125.2" y="183.0" font-size="14" font-weight="700" fill="#1c1b19" text-anchor="middle">69%</text>
+<text x="16.0" y="235.0" font-size="14" font-weight="600" fill="#1c1b19" text-anchor="start">Gemini embedding-001</text>
+<line x1="24.0" y1="273.0" x2="350.0" y2="273.0" stroke="#e4dfd3" stroke-width="1" />
+<rect x="147.0" y="263.0" width="161.4" height="20.0" fill="#d9d3c5" rx="4"/>
+<line x1="231.9" y1="261.0" x2="231.9" y2="285.0" stroke="#8d8677" stroke-width="2" />
+<circle cx="191.0" cy="273.0" r="7.0" fill="#C2402F" />
+<text x="191.0" y="259.0" font-size="14" font-weight="700" fill="#1c1b19" text-anchor="middle">73%</text>
+<text x="16.0" y="311.0" font-size="14" font-weight="600" fill="#1c1b19" text-anchor="start">all-mpnet-base-v2</text>
+<line x1="24.0" y1="349.0" x2="350.0" y2="349.0" stroke="#e4dfd3" stroke-width="1" />
+<rect x="157.1" y="339.0" width="145.5" height="20.0" fill="#d9d3c5" rx="4"/>
+<line x1="232.3" y1="337.0" x2="232.3" y2="361.0" stroke="#8d8677" stroke-width="2" />
+<circle cx="117.4" cy="349.0" r="7.0" fill="#C2402F" />
+<text x="117.4" y="335.0" font-size="14" font-weight="700" fill="#1c1b19" text-anchor="middle">68%</text>
+<line x1="68.5" y1="375.0" x2="68.5" y2="381.0" stroke="#5f5a52" stroke-width="1" />
+<text x="68.5" y="397.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">65%</text>
+<line x1="142.5" y1="375.0" x2="142.5" y2="381.0" stroke="#5f5a52" stroke-width="1" />
+<text x="142.5" y="397.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">70%</text>
+<line x1="216.6" y1="375.0" x2="216.6" y2="381.0" stroke="#5f5a52" stroke-width="1" />
+<text x="216.6" y="397.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">75%</text>
+<line x1="290.7" y1="375.0" x2="290.7" y2="381.0" stroke="#5f5a52" stroke-width="1" />
+<text x="290.7" y="397.0" font-size="12.5" font-weight="400" fill="#5f5a52" text-anchor="middle">80%</text>
+</g></svg>

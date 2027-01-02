@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 318" role="img" lang="es" aria-labelledby="title description">
+<title id="title">En la adaptativa, decidir si alcanza la evidencia cuesta más que responder</title>
+<desc id="description">Tokens medios por trayectoria, de entrada y salida, en 24 preguntas.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="318" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">En la adaptativa, decidir si alcanza la evidencia cuesta más que responder</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Tokens medios por trayectoria, de entrada y salida, en 24 preguntas.</text>
+<rect x="30.0" y="85.5" width="12.0" height="12.0" fill="#d79b6f"/>
+<text x="48.0" y="96.0" font-size="12.5" fill="#24343a">¿Alcanza la evidencia?</text>
+<rect x="215.2" y="85.5" width="12.0" height="12.0" fill="#008f83"/>
+<text x="233.2" y="96.0" font-size="12.5" fill="#24343a">Escribir la respuesta</text>
+<rect x="393.6" y="85.5" width="12.0" height="12.0" fill="#5b5bd0"/>
+<text x="411.6" y="96.0" font-size="12.5" fill="#24343a">Verificarla</text>
+<text x="30.0" y="141.5" font-size="14" fill="#24343a" font-weight="700">Todas las fichas</text>
+<rect x="250.0" y="121.5" width="0.0" height="28.0" fill="#d79b6f"/>
+<rect x="250.0" y="121.5" width="157.2" height="28.0" fill="#008f83"/>
+<text x="328.6" y="140.5" font-size="12.5" fill="#ffffff" font-weight="700" text-anchor="middle">2.240</text>
+<rect x="407.2" y="121.5" width="45.7" height="28.0" fill="#5b5bd0"/>
+<text x="459.9" y="140.5" font-size="13.5" fill="#24343a" font-weight="700">2.890</text>
+<text x="30.0" y="189.5" font-size="14" fill="#24343a" font-weight="700">TF-IDF, tope 800</text>
+<rect x="250.0" y="169.5" width="0.0" height="28.0" fill="#d79b6f"/>
+<rect x="250.0" y="169.5" width="82.9" height="28.0" fill="#008f83"/>
+<text x="291.5" y="188.5" font-size="12.5" fill="#ffffff" font-weight="700" text-anchor="middle">1.182</text>
+<rect x="332.9" y="169.5" width="44.7" height="28.0" fill="#5b5bd0"/>
+<text x="384.7" y="188.5" font-size="13.5" fill="#24343a" font-weight="700">1.819</text>
+<text x="30.0" y="237.5" font-size="14" fill="#24343a" font-weight="700">Embeddings, tope 1.600</text>
+<rect x="250.0" y="217.5" width="0.0" height="28.0" fill="#d79b6f"/>
+<rect x="250.0" y="217.5" width="143.3" height="28.0" fill="#008f83"/>
+<text x="321.6" y="236.5" font-size="12.5" fill="#ffffff" font-weight="700" text-anchor="middle">2.041</text>
+<rect x="393.3" y="217.5" width="47.2" height="28.0" fill="#5b5bd0"/>
+<text x="447.4" y="236.5" font-size="13.5" fill="#24343a" font-weight="700">2.713</text>
+<text x="30.0" y="285.5" font-size="14" fill="#24343a" font-weight="700">Adaptativa</text>
+<rect x="250.0" y="265.5" width="342.6" height="28.0" fill="#d79b6f"/>
+<text x="421.3" y="284.5" font-size="12.5" fill="#24343a" font-weight="700" text-anchor="middle">4.881</text>
+<rect x="592.6" y="265.5" width="268.0" height="28.0" fill="#008f83"/>
+<text x="726.6" y="284.5" font-size="12.5" fill="#ffffff" font-weight="700" text-anchor="middle">3.818</text>
+<rect x="860.6" y="265.5" width="115.0" height="28.0" fill="#5b5bd0"/>
+<text x="918.0" y="284.5" font-size="12.5" fill="#ffffff" font-weight="700" text-anchor="middle">1.638</text>
+<text x="982.5" y="284.5" font-size="13.5" fill="#24343a" font-weight="700">10.336</text>
+</g>
+</svg>

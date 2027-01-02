@@ -2,27 +2,28 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-12-29T06:00:00-06:00
+lastmod: 2027-01-01
 title: "Predicting Well Doesn't Tell You What Happens If You Intervene"
 draft: false
-description: "A regression that explains 89.7% of the variance in sales can't tell a manager whether to keep paying for newspaper ads. That takes an experiment, or assumptions someone will defend. With Python code and the Advertising dataset."
+description: "A regression that explains 89.7% of the variance in sales can't tell a manager whether to keep paying for newspaper ads."
 categories: ["Statistical Learning"]
 tags: ["causal-inference", "statistical-learning", "linear-regression", "islp", "sklearn"]
 series:
   - Statistical Learning
   - Machine Learning
-primary_line: archive
+primary_line: ai-engineering
 images: ["/img/social/what-happens-if-you-intervene.png"]
 socialImageAlt: "Predicting well doesn't tell you what happens if you intervene."
 readerGuide:
   summary: "With TV and radio in the model, newspaper ads go from about 55 more units per extra thousand dollars to about one fewer, and the model explains 89.7% of the variance in sales. It still can't say what would happen if that budget were cut. For that, the cut has to be assigned to markets at random, or someone who knows the business has to defend a list of controls."
-  scope: "A teaching essay with one small, well-known dataset and an invented simulation that was run once. No experiment was done with the advertising data, so it doesn't say whether the newspaper ads work."
+  scope: "A teaching essay with one small, well-known dataset and an invented simulation: the code shows one run, and the text says what happens in a thousand. No experiment was done with the advertising data, so it doesn't say whether the newspaper ads work."
 ---
 
 Across 200 markets, sales go up with spending on newspaper ads: about 55 more units for every extra thousand dollars. Add the TV and radio budgets to the same model and that turns into about one unit fewer. The markets are the same, and so are the sales; the second model just has more to look at.
 
 Should a manager go on paying for those ads? The second model explains 89.7% of the variance in sales, and it still can't say. It describes what goes together, and the manager wants to know what would happen if the budget changed.
 
-Until December 29, 2026, this was a section of [Statistical Learning: Foundations](/post/2026-03-12-statistical-learning-foundations/), a post about how wrong a model is and what would fix it.
+Until December 29, 2026, this was a section of [Before You Ask for More Data, Find Out Which Error You Have](/post/2026-03-12-statistical-learning-foundations/), a post about how wrong a model is and what would fix it.
 
 ## With TV and radio in the model, the newspaper coefficient drops to almost zero
 
@@ -83,7 +84,7 @@ Notes:
 
 On its own, newspaper spending correlates with sales (0.228) and has a slope of 0.055, the 55 units from the opening. With the other channels in the model, its coefficient is −0.001, and the 95% confidence interval runs from −0.013 to 0.011, so the data can't even settle the sign. What's going on is that radio and newspaper budgets are correlated (0.354), and in the first regression newspapers were mostly speaking for radio.
 
-It's easy to write off the 10.3% the model doesn't explain as market noise, but not all of it is. With the same three budgets, a degree-3 polynomial [takes the mean squared error on unseen markets from 3.07 down to 0.74](/post/2026-03-12-statistical-learning-foundations/#in-advertising-most-of-the-floor-was-bias). A high $R^2$ doesn't say what's in the part that's left, or whether the coefficients are effects.
+It's easy to write off the 10.3% the model doesn't explain as market noise, but not all of it is. With the same three budgets, a degree-3 polynomial [takes the mean squared error on unseen markets from 3.07 down to 0.74](/post/2026-03-12-statistical-learning-foundations/#in-advertising-most-of-the-remaining-error-was-bias). A high $R^2$ doesn't say what's in the part that's left, or whether the coefficients are effects.
 
 ## A model that predicts crime can't tell you to withdraw the patrols
 
@@ -93,7 +94,7 @@ It would be reasonable for the manager to move that money to TV or radio, but it
 |-------|-------|---------|
 | *Seeing* (observational) | $P(Y \mid X=x)$ | Do patients who take aspirin have fewer headaches? |
 | *Doing* (interventional) | $P(Y \mid do(X=x))$ | Would giving aspirin *cause* fewer headaches? |
-| *Imagining* (counterfactual) | $P(Y_x \mid X=x')$ | Would *this patient* have recovered if we had given aspirin? |
+| *Imagining* (counterfactual) | $P(Y_x \mid X=x')$ | Would *this patient*’s headache have gone away if we had given aspirin? |
 
 A model trained on observational data answers the first one, and that can be enough to predict very well. Think of police patrols: since more of them are sent to high-crime areas, a model will learn that police presence predicts crime. As a predictor it works. The mistake would be using it to decide that the patrols should be withdrawn.
 
@@ -128,7 +129,7 @@ In a regression, that assumption lets you read the coefficient $\alpha$ as a cau
 
 $$Y = \alpha T + X\beta + \varepsilon$$
 
-The assumption holds up if $X$ blocks every backdoor path from $T$ to $Y$ and includes nothing that is a consequence of the treatment. A variable can predict $Y$ very well and still be a bad control: if it's a step between the treatment and the outcome (a mediator), adjusting for it hides part of the effect, and if both of them influence it (a collider), adjusting for it creates an association that wasn't there. No `statsmodels` output will tell you whether TV and radio meet those conditions. Someone who knows the business has to make the case.
+The assumption holds up if $X$ blocks every backdoor path from $T$ to $Y$ (the routes that join them through a common cause) and includes nothing that is a consequence of the treatment. A variable can predict $Y$ very well and still be a bad control: if it's a step between the treatment and the outcome (a mediator), adjusting for it hides part of the effect, and if both of them influence it (a collider), adjusting for it creates an association that wasn't there. No `statsmodels` output will tell you whether TV and radio meet those conditions. Someone who knows the business has to make the case.
 
 ## In a simulation with a true effect of 2, the estimate goes from 3.604 to 1.979
 
@@ -138,7 +139,7 @@ Once someone has made that case, machine learning becomes useful again. The Fris
 
 $$\widehat{\text{ATE}}_{DR} = \frac{1}{n}\sum_i \left[ \frac{T_i(Y_i - \hat{\mu}_1(X_i))}{\hat{p}(X_i)} + \hat{\mu}_1(X_i) \right] - \frac{1}{n}\sum_i \left[ \frac{(1-T_i)(Y_i - \hat{\mu}_0(X_i))}{1-\hat{p}(X_i)} + \hat{\mu}_0(X_i) \right]$$
 
-Under the same CIA, and with treated and untreated units at every $X$, it's enough for one of the two models to be correctly specified for the estimator to be consistent. This simulation puts it to work with a true effect of 2 and one variable that influences both the treatment and the outcome:
+Under the same CIA, and with treated and untreated units at every $X$, it's enough for one of the two models to be correctly specified for the estimator to be consistent, that is, for it to approach the true effect as the sample grows. This simulation puts it to work with a true effect of 2 and one variable that influences both the treatment and the outcome:
 
 ```python
 import numpy as np
@@ -179,7 +180,7 @@ Naive estimate:   3.604  ← biased by selection
 Doubly Robust:    1.979  ← near-unbiased
 ```
 
-Comparing means gives 3.604, almost double the true effect, because units with high $X$ receive the treatment more often and also have a higher outcome. The doubly robust estimate is 1.979, and it gets there with one of its two models slightly wrong. Within each group, the average outcome does follow a straight line in $X$, as the regressions assume, but the true probability of treatment follows a cumulative normal curve and the code fits a logistic one. It's a single run, so it illustrates the property without proving it. And we know the confounder and measure it, which with real data is precisely what you can't take for granted.
+Comparing means gives 3.604, almost double the true effect, because units with high $X$ receive the treatment more often and also have a higher outcome. The doubly robust estimate is 1.979, and it gets there with one of its two models slightly wrong. Within each group, the average outcome does follow a straight line in $X$, as the regressions assume, but the true probability of treatment follows a cumulative normal curve and the code fits a logistic one. One run could be luck, so the same code was repeated with seeds 0 to 999. The doubly robust estimate averages 2.00, with a standard deviation of 0.12, and the naive comparison stays around 3.69. That's one invented case, and we know the confounder and measure it in all of them, which with real data is precisely what you can't take for granted.
 
 ## Before you cut the ads everywhere, cut them in some markets at random
 

@@ -1,35 +1,36 @@
 {{- define "main" }}
 {{- $line := .Params.line }}
-{{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
+{{- $items := partialCached "lines/essays.html" . site.Language.Lang }}
+{{- $listed := slice }}
 <article class="hub-page" data-line="{{ $line }}">
   <header class="page-intro">
     <h1>{{ .Title }}</h1>
     {{- with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
   </header>
 
-  <section aria-labelledby="hub-essays">
-    {{- with where $essays "line" $line }}
-    <h2 id="hub-essays" class="section-label">{{ i18n "n_essays" (len .) }}</h2>
-    {{- range where . "own" true }}{{ partial "essay_row.html" (dict "page" .page) }}{{ end }}
-    {{- with where . "own" false }}
-    <h3 class="section-label pending-label">{{ i18n "pending_translation" }}</h3>
-    {{- range . }}{{ partial "essay_row.html" (dict "page" .page "heading" "h4") }}{{ end }}
-    {{- end }}
-    {{- end }}
-  </section>
+  {{- with .Content }}
+  <div class="post-content hub-intro" data-pagefind-body>{{ partial "search_scope.html" $ }}{{ . }}</div>
+  {{- end }}
 
-  {{- with where $essays "bridge" $line }}
-  <section class="hub-bridges" aria-labelledby="hub-bridges">
-    <h2 id="hub-bridges" class="section-label">{{ i18n "from_other_lines" }}</h2>
-    {{- range . }}{{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}{{ end }}
+  {{- range .Params.groups }}
+  <section class="hub-group">
+    <h2>{{ .title }}</h2>
+    {{- range .essays }}
+    {{- $page := partial "essay_ref.html" . }}
+    {{- $listed = $listed | append $page.RelPermalink }}
+    {{- $own := (partialCached "lines/get.html" $page $page.Path $page.Lang).line }}
+    {{ partial "essay_row.html" (dict "page" $page "line" (cond (eq $own $line) "" $own)) }}
+    {{- end }}
   </section>
   {{- end }}
 
-  {{- if .Content }}
-  <section class="hub-about" aria-labelledby="hub-about" data-pagefind-body>
-  {{ partial "search_scope.html" . }}
-    <h2 id="hub-about" class="section-label">{{ i18n "about_line" }}</h2>
-    <div class="post-content">{{ partial "anchored_headings.html" .Content }}</div>
+  {{- /* Essays of this line that no group names yet, so a new one never vanishes. */ -}}
+  {{- $rest := slice }}
+  {{- range where $items "line" $line }}{{ if not (in $listed .page.RelPermalink) }}{{ $rest = $rest | append .page }}{{ end }}{{ end }}
+  {{- with $rest }}
+  <section class="hub-group">
+    <h2>{{ i18n "more_essays" }}</h2>
+    {{- range . }}{{ partial "essay_row.html" (dict "page" .) }}{{ end }}
   </section>
   {{- end }}
 </article>

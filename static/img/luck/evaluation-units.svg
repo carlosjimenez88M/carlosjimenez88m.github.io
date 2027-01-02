@@ -45,7 +45,7 @@ L 40.86 47.442047
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="40.86" y="267.896172" transform="rotate(-0 40.86 267.896172)">0.00</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="40.86" y="267.896172" transform="rotate(-0 40.86 267.896172)">0.00</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -56,7 +56,7 @@ L 163.98 47.442047
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="163.98" y="267.896172" transform="rotate(-0 163.98 267.896172)">0.02</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="163.98" y="267.896172" transform="rotate(-0 163.98 267.896172)">0.02</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -67,7 +67,7 @@ L 287.1 47.442047
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="287.1" y="267.896172" transform="rotate(-0 287.1 267.896172)">0.04</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="287.1" y="267.896172" transform="rotate(-0 287.1 267.896172)">0.04</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -78,11 +78,11 @@ L 410.22 47.442047
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
-      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5d6b75" x="410.22" y="267.896172" transform="rotate(-0 410.22 267.896172)">0.06</text>
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #5d6b75" x="410.22" y="267.896172" transform="rotate(-0 410.22 267.896172)">0.06</text>
      </g>
     </g>
     <g id="text_5">
-     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #243745" x="256.32" y="283.509922" transform="rotate(-0 256.32 283.509922)">Mean paired score difference (synthetic units)</text>
+     <text style="font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: middle; fill: #243745" x="256.32" y="283.509922" transform="rotate(-0 256.32 283.509922)">Mean paired score difference (synthetic units)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2"/>
@@ -102,16 +102,16 @@ L 502.56 251.778047
 " style="fill: none; stroke: #cad4da; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_6">
-    <text style="font-weight: 600; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #23618b" x="16.236" y="80.31349" transform="rotate(-0 16.236 80.31349)">40 independent user averages</text>
+    <text style="font-weight: 600; font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #23618b" x="16.236" y="80.31349" transform="rotate(-0 16.236 80.31349)">40 independent user averages</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="496.404" y="131.841699" transform="rotate(-0 496.404 131.841699)">95% CI: 0.0085 to 0.0612</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="496.404" y="131.841699" transform="rotate(-0 496.404 131.841699)">95% CI: 0.0085 to 0.0612</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 600; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c5652b" x="16.236" y="169.155229" transform="rotate(-0 16.236 169.155229)">480 rows treated as independent</text>
+    <text style="font-weight: 600; font-size: 12px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #c5652b" x="16.236" y="169.155229" transform="rotate(-0 16.236 169.155229)">480 rows treated as independent</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5d6b75" x="496.404" y="220.683438" transform="rotate(-0 496.404 220.683438)">95% CI: 0.0262 to 0.0434</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: end; fill: #5d6b75" x="496.404" y="220.683438" transform="rotate(-0 496.404 220.683438)">95% CI: 0.0262 to 0.0434</text>
    </g>
    <g id="LineCollection_1">
     <path d="M 93.030873 109.631264
@@ -191,10 +191,10 @@ z
    </g>
   </g>
   <g id="text_10">
-   <text style="font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243745" x="10.08" y="19.578047" transform="rotate(-0 10.08 19.578047)">Same estimate: 0.0348. Different claims about independence.</text>
+   <text style="font-size: 12.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #243745" x="10.08" y="19.578047" transform="rotate(-0 10.08 19.578047)">Same estimate: 0.0348. Different claims about independence.</text>
   </g>
   <g id="text_11">
-   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5d6b75" x="10.08" y="309.054047" transform="rotate(-0 10.08 309.054047)">Dashed line: known effect = 0.0200. Correct sampling units preserve uncertainty.</text>
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; text-anchor: start; fill: #5d6b75" x="10.08" y="309.054047" transform="rotate(-0 10.08 309.054047)">Dashed line: known effect = 0.0200. Correct sampling units preserve uncertainty.</text>
   </g>
  </g>
  <defs>

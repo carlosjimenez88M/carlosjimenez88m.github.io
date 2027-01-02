@@ -1,14 +1,18 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-11T00:00:00-05:00
-lastmod: 2026-12-29
-title: "Memory Is Not Context: Token Budgets, Narrative Relations, and Agent Economics"
-description: "Context optimization is not agent optimization: a critical four-album study of retrieval, verifier failures, and whole-trajectory accounting with LangGraph and MLflow."
+lastmod: 2027-01-01
+title: "Memory Is Not Context: The Same Score for 3.8 Times the Tokens"
+description: "Adaptive memory and a plain embedding search tied at 18 of 20 answers accepted by a model. The memory used 3.8 times the tokens, and both had errors it missed."
 categories: ["Engineering", "Music Analysis"]
 tags: ["LangGraph", "mlflow", "memory", "evaluation", "narrative", "context-engineering"]
 draft: false
 images: ["/img/social/memory-is-not-context.png"]
 socialImageAlt: "A smaller final context can conceal a more expensive sequence of model calls"
+gist:
+  holds: "Adaptive memory and a plain embedding search tied at 18 of 20 accepted answers. On average, the memory used 3.8 times the tokens per question."
+  fails: "That 90% of either one's answers are correct. The model that graded them let errors through from both."
+  who: "Models wrote the cards, the questions, the answers, and the verdicts, and an AI assistant reviewed 72 answers. No person has rated them."
 readerGuide:
   summary: "An adaptive memory and a plain embedding search tied at 18 of 20 accepted answers, but the first used, on average, about 3.8 times the tokens of the second. The model grading them let mistakes through from both, so the tie says less than it seems to."
   scope: "Four albums, 24 questions, and a single run per question and setting. Models produced the source cards, the questions, and the verdicts. \"Accepted\" doesn't mean correct, and there are no human ratings yet."
@@ -19,9 +23,9 @@ readerGuide:
       url: "/experiments/"
 ---
 
-An agent answered a question about Papa Roach's *Infest* with 2,326 tokens of memory in its final context. Getting there took thirteen model calls and 19,831 input and output tokens. The model that checked the answers accepted this one, even though one of its claims credited the album's first song with evidence from the fourth. Nothing in that last prompt shows the spending, and nothing in the score shows the mistake.
+An agent answered a question about Papa Roach's *Infest* with 2,326 tokens of memory in its final context. Getting there took thirteen model calls and 19,831 input and output tokens, the word fragments a model reads and writes and is billed by. The model that checked the answers accepted this one, even though one of its claims credited the album's first song with evidence from the fourth. Nothing in that last prompt shows the spending, and nothing in the score shows the mistake.
 
-In [Part I](/post/2026-09-11-langgraph-mlflow-album-memory/), I examined how much evidence about an album survives different memory policies. That left another question. Suppose the agent also gets a map of how the songs relate, and permission to expand its context when it comes up short. Does it improve enough to pay for the extra work? Judging by the answers accepted, it didn't. It tied with an embedding search that spent, on average, a little over a quarter as much.
+In [Part I](/post/2026-09-11-langgraph-mlflow-album-memory/), I examined how much evidence about an album survives different memory policies. That left another question. Suppose the agent also gets a map of how the songs relate, and permission to expand its context when it comes up short. Does it improve enough to pay for the extra work? Judging by the answers accepted, it didn't. It tied with an embedding search, which turns each text into a list of numbers and brings back the closest ones, and that search spent, on average, a little over a quarter as much.
 
 ## The same score for 3.8 times the tokens
 
@@ -38,9 +42,9 @@ The last column is the average, over all 24 questions, of the tokens used by eve
 
 Adaptive memory got to the same 18, and its trajectories averaged about **3.8 times the tokens**. And the tie flatters it. Embeddings sat the exam once. When the verifier failed the adaptive agent, it could expand its context and sit the exam again, with the same teacher grading. Its 18 measures how often it managed to win that teacher over in a limited number of tries.
 
-Embeddings had an advantage of their own. The 1,600-token cap was picked after seeing the results for every budget, so it's the best point observed, not a validated optimum.
+Embeddings had an advantage of their own. The 1,600-token cap was picked after seeing the results for every budget, so it's the best point observed, not a validated optimum. Nor did it take an embedding to get there: choosing cards by the words they share with the question (TF-IDF), with a cap of 2,400, also scored 18 of 20, at an average of 2,892 tokens per trajectory against 2,713.
 
-{{< figure src="/img/album-memory-v2/pareto-frontier.svg" alt="Observed online acceptance versus complete trajectory tokens. Embeddings at 1600 and adaptive both reach 18 of 20, at substantially different resource use." caption="Verifier acceptance against tokens for the whole trajectory. The frontier describes this evaluator and these observations; it doesn't measure which answers read an album well." >}}
+{{< figure class="wide" link="/img/album-memory-v2/pareto-frontier.svg" src="/img/album-memory-v2/pareto-frontier.svg" alt="Accepted answers against mean tokens per trajectory for every setting. Embeddings with a 1,600 cap and adaptive memory both reach 18 of 20, the first at 2,713 tokens and the second at 10,336." caption="The chart describes what this verifier accepted in one run per question. It doesn't measure which answers read an album well." >}}
 
 ## The bet was on remembering how songs relate
 
@@ -50,7 +54,7 @@ The material is four albums, *Californication*, *Infest*, *Abbey Road*, and *De 
 
 The relation memory was built from those cards, twelve relations per album, before the questions existed. Each one links two claims, names the kind of link (return, contrast, transformation, or counterpoint), and explains it with a caution attached. It's a hypothesis derived from the cards, so it can't be used to confirm them.
 
-{{< figure src="/img/album-memory-v2/relation-memory.svg" alt="Twelve source-addressed relation hypotheses per album connect track positions, colored by interpretive relation type." caption="The relation memory that was tested. Arc height is a layout choice and says nothing about confidence or strength of evidence. With twelve relations per album, the one a question needs may be missing." >}}
+{{< figure class="wide" link="/img/album-memory-v2/relation-memory.svg" src="/img/album-memory-v2/relation-memory.svg" alt="For each of the four albums, twelve arcs join pairs of songs, colored by type: return, contrast, transformation, or counterpoint." caption="The relation memory that was tested. With twelve relations per album, the one a question needs may be missing." >}}
 
 It was up against simpler options: giving the agent every card, only the last three, or Part I's rolling summary; or choosing cards by their words (TF-IDF) or by semantic similarity (embeddings). The model that answers, the questions, and the cards were the same for all of them. The methods that choose, including the one that retrieves relations along with their cards, were tried at caps of 400, 800, 1,200, 1,600, and 2,400 tokens. Cards go in whole, and a relation's explanation counts against the same cap as the evidence. The instructions and the question are extra.
 
@@ -64,19 +68,19 @@ There are six questions per album, one of each kind: adjacent songs, distant son
 
 This is the *Infest* run from the opening:
 
-{{< figure src="/img/album-memory-v2/mlflow-infest-trace.png" alt="Actual MLflow trace for the Infest distant adaptive case. Thirteen chat-model spans appear on the execution timeline; the header records 19,831 tokens. The first sufficiency response identifies missing second-half evidence." caption="The original Infest execution in MLflow 3.16.0, filtered to its thirteen chat-model calls. The first one, selected here, explains why retrieval has to expand; the header counts the complete trace. Success means the execution finished, not that its interpretation was correct." >}}
+{{< figure class="wide" link="/img/album-memory-v2/mlflow-infest-trace.png" src="/img/album-memory-v2/mlflow-infest-trace.png" alt="Actual MLflow trace for the Infest distant adaptive case. Thirteen chat-model spans appear on the execution timeline; the header records 19,831 tokens. The first sufficiency response identifies missing second-half evidence." caption="The original Infest execution in MLflow 3.16.0, filtered to its thirteen chat-model calls. The first one, selected here, explains why retrieval has to expand; the header counts the complete trace. Success means the execution finished, not that its interpretation was correct." >}}
 
 The first call did its job. It noticed there was no evidence from the second half of the album and declined to generate. At the caps that followed, the controller generated, verified, and expanded again. Those final 2,326 tokens are the memory from the last pass. They leave out the earlier contexts, the repeated instructions, the sufficiency decisions, the failed attempts, and the verdicts.
 
 Adapting can also be cheap. A question of the same type about *Californication* was settled at the first cap, with 330 tokens of memory and a 2,305-token trajectory. But the policy averages 10,336, a long way from that short path.
 
-{{< figure src="/img/album-memory-v2/trajectory-economics.svg" alt="Mean trajectory tokens split into sufficiency, answer generation and verification for four selected policies." caption="Mean tokens by stage. Deciding and verifying are part of the system too: counting only the last generation would favor policies that push the work into other calls." >}}
+{{< figure class="wide" link="/img/album-memory-v2/trajectory-economics.svg" src="/img/album-memory-v2/trajectory-economics.svg" alt="Mean tokens per trajectory for four policies, split into judging the evidence, writing the answer, and verifying it. Only adaptive memory has the first stage, with 4,881 of its 10,336 tokens." caption="Adaptive memory spends 4,881 tokens on average deciding whether the evidence is enough, more than the 3,818 it spends writing answers. Deciding and verifying are part of the system too: counting only the last generation would favor policies that push the work into other calls." >}}
 
 That's why optimizing the context isn't the same as optimizing the agent. To see the difference you have to record the route: which evidence reached each call, what justified another round, which prompt version produced the verdict. Here that's done by `mlflow.langchain.autolog()` and `mlflow.openai.autolog()` under a root span, `context_allocation`, with one run per case and versioned prompts; [MLflow's LangGraph integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/langgraph/) lets you add spans of your own. A complete trace shows how a verdict was reached, but it can't make the verdict right.
 
 ## It spent the most where it gained nothing
 
-{{< figure src="/img/album-memory-v2/task-acceptance-tokens.svg" alt="Two heatmaps compare four policies across six task types: accepted responses out of four and mean whole-trajectory tokens." caption="Four questions per cell, one per album. The positive-task columns show verifier acceptance; the abstention column shows correct refusals. One changed answer moves a cell by 25 percentage points." >}}
+{{< figure class="wide" link="/img/album-memory-v2/task-acceptance-tokens.svg" src="/img/album-memory-v2/task-acceptance-tokens.svg" alt="Two heatmaps compare four policies across six task types: accepted responses out of four and mean whole-trajectory tokens." caption="Four questions per cell, one per album. The last row, questions with no support in the sources, counts correct refusals; the others count answers the verifier accepted. One changed answer moves a cell by 25 percentage points." >}}
 
 Broken down by type of question, the tie looks different. Adaptive memory had one more answer accepted than embeddings on adjacent songs and one more on distant songs, and it lost two on contradictions. Those were also the most expensive: **15,803 tokens** on average against **2,773**, to end up at 2/4 against 4/4. On three-song questions it averaged 11,540 against 2,850, and both policies reached 4/4. On unsupported premises it averaged 11,813 and abstained correctly in 3/4, the same as embeddings.
 
@@ -130,7 +134,7 @@ In these cases the judge ran three questions together: whether the source says i
 
 There was a separate test in which adaptive memory came out ahead. It consisted of eight four-turn conversations, one per album with full context and one with adaptive memory. In both, later turns received up to 250 tokens of earlier claims, treated as fallible.
 
-{{< figure src="/img/album-memory-v2/conversation-tradeoff.svg" alt="Full context has 11 of 16 accepted conversation turns and about 3286 tokens per turn; adaptive has 15 of 16 and about 8970 tokens per turn." caption="Adaptive memory gains four accepted turns and consumes about 2.73 times the tokens per turn. The turns in a conversation are linked and aren't independent samples." >}}
+{{< figure class="wide" link="/img/album-memory-v2/conversation-tradeoff.svg" src="/img/album-memory-v2/conversation-tradeoff.svg" alt="Full context has 11 of 16 accepted conversation turns and about 3286 tokens per turn; adaptive has 15 of 16 and about 8970 tokens per turn." caption="The turns in a conversation are linked and aren't independent samples." >}}
 
 It had 15 of 16 turns accepted, against 11 for full context. Over those 16 turns it used 90,940 more tokens, or **22,735 for each additional accepted turn**. That describes this workload; it isn't the price of remembering better.
 
@@ -144,7 +148,7 @@ The relation graph is still valuable to a researcher, because it puts a proposed
 
 Measuring this way costs more than reading a score. You have to run the baseline next to every new idea, keep the receipts for every call, and find readers. The [blind-review packet](/examples/album-memory-v2/human-review.html) already has the 72 responses, 24 per policy, shuffled and stripped of labels and scores, and no person has rated them yet. Whoever does will have to review the questions as well, because generating more answers doesn't fix a wrong reference.
 
-I would stop this experiment here. Adding another policy would call for a new comparison, and it would be too easy to bend the question around whichever result came next. That's for a planned Part III, *Context Optimization Is Not Agent Optimization*, on adaptive memory as a routing problem: what an agent should retrieve, depending on the task, under a strict token budget.
+I would stop this experiment here. Adding another policy would call for a new comparison, and it would be too easy to bend the question around whichever result came next. The next question is what an agent should retrieve, depending on the task, under a strict token budget. There is a plan for that Part III; as of January 1, 2027, none of it has been run.
 
 ## Data, code, and revision record
 
@@ -157,3 +161,5 @@ The complete table includes two controls that the one at the start leaves out. W
 **Revision, September 11, 2026:** the argument was reorganized around trajectory cost and evaluator validity. That version added the AI audit of 72 responses, the task-level and conversation figures, and a screenshot of the original *Infest* trace in MLflow. It didn't change any model outputs or include human judgments, and the proposed ablations haven't been run. Full lyrics, credentials, private trace databases, and the blind-review policy key remain excluded.
 
 **Correction, December 29, 2026:** seven IDs, in six questions, pointed to the song before the one their reference describes. How much of that evidence reached the agent, and how much it cited, was recounted from the saved runs. No answer was generated or verified again. The original values stay in the table, in the `_as_run` columns. The package explains why each ID changed and shows how the results move under several alternatives.
+
+**Figures, January 1, 2027:** redrawn from the same data, in both languages and with a version for phones. No number changed.

@@ -3,23 +3,22 @@
        hold its text and choose this template with "layout: front". */ -}}
 {{- $t := .Params.home }}
 {{- $start := partial "essay_ref.html" .Params.featured }}
-{{- $shown := slice $start (partial "essay_ref.html" $t.figure.essay) }}
+{{- $shown := slice $start }}
 {{- range $t.results }}{{ $shown = $shown | append (partial "essay_ref.html" .essay) }}{{ end }}
 <div class="home">
   <section class="hero">
     <div>
+      <p class="hero-name" lang="en">{{ site.Params.tagline }}</p>
       <h1>{{ $t.title }}</h1>
       <div class="hero-who">
         <img src="/img/perfil.jpg" alt="" width="72" height="72">
         <p>{{ $t.who | markdownify }}</p>
       </div>
-      <p class="hero-audience">{{ $t.audience | markdownify }}</p>
       <p class="hero-actions">
-        <a class="btn-primary" href="{{ $start.RelPermalink }}">{{ $t.start }} · {{ partial "reading_time.html" $start }} min</a>
-        <a class="link-quiet" href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a>
+        <a class="btn-primary" href="{{ $start.RelPermalink }}">{{ $t.start }} ·&nbsp;{{ partial "reading_time.html" $start }}&nbsp;min</a>
       </p>
     </div>
-    {{ partial "figures/opposite-queries.html" $t.figure }}
+    {{ partial "figures/arc-backwards.html" $t.figure }}
   </section>
 
   <section class="home-block" aria-labelledby="results">
@@ -32,42 +31,27 @@
         <p class="result-origin">{{ .origin }}</p>
         <p class="result-value">{{ .value }}</p>
         <p>{{ .text }}</p>
-        <a class="link-quiet" href="{{ $essay.RelPermalink }}">{{ .link }} · {{ partial "reading_time.html" $essay }} min</a>
+        <a class="link-quiet" href="{{ $essay.RelPermalink }}">{{ .link }} ·&nbsp;{{ partial "reading_time.html" $essay }}&nbsp;min</a>
       </article>
       {{- end }}
-    </div>
-  </section>
-
-  <section class="home-block home-split" aria-labelledby="talks">
-    <h2 id="talks"><a href="{{ "speaking/" | relLangURL }}">{{ i18n "speaking" }}</a></h2>
-    <div class="home-talks">
-      <div>
-        <h3>{{ $t.topicsTitle }}</h3>
-        <ul class="topic-list">
-          {{- range $t.topics }}
-          <li><a href="{{ "speaking/" | relLangURL }}#{{ .anchor }}">{{ .title }}</a></li>
-          {{- end }}
-        </ul>
-      </div>
-      <div>
-        <h3>{{ $t.givenTitle }}</h3>
-        {{ partial "talks.html" dict }}
-      </div>
     </div>
   </section>
 
   <section class="home-block home-split" aria-labelledby="latest">
     <div>
       <h2 id="latest">{{ $t.latestTitle }}</h2>
-      <p class="block-note">{{ $t.latestText }}</p>
       <a class="link-quiet" href="{{ "post/" | relLangURL }}">{{ i18n "all_n_essays" (len (partialCached "lines/essays.html" . site.Language.Lang)) }}</a>
     </div>
     <div>
+      {{- /* Two per line, music and literature first. */ -}}
+      {{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
+      {{- range $line := slice "narrative-arcs" "ai-engineering" }}
       {{- $n := 0 }}
-      {{- range partialCached "lines/essays.html" . site.Language.Lang }}
-      {{- if and (lt $n 5) (not (in $shown .page)) }}
+      {{- range $essays }}
+      {{- if and (eq .line $line) (lt $n 2) (not (in $shown .page)) }}
       {{- $n = add $n 1 }}
       {{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}
+      {{- end }}
       {{- end }}
       {{- end }}
     </div>
@@ -76,12 +60,10 @@
   <section class="home-contact" aria-labelledby="contact">
     <div>
       <h2 id="contact">{{ $t.contactTitle }}</h2>
-      <p>{{ $t.contactText }}</p>
+      <p>{{ $t.contactText | markdownify }}</p>
     </div>
     <p class="hero-actions">
       <a class="btn-outline" href="mailto:danieljimenez88m@gmail.com">{{ $t.email }}</a>
-      <a class="link-quiet" href="{{ "work-with-me/" | relLangURL }}">{{ i18n "work_with_me" }}</a>
-      <a class="link-quiet" href="https://www.linkedin.com/in/djimenezm">LinkedIn</a>
     </p>
   </section>
 </div>

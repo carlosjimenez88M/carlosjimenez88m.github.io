@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 638" role="img" lang="en" aria-labelledby="title description">
+<title id="title">On contradictions, over five times the tokens and two fewer accepted</title>
+<desc id="description">Four questions per cell, one per album. * For questions with no support, correct refusals; for the rest, answers the verifier accepted.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="380" height="638" fill="#fbfaf6"/>
+<text x="16.0" y="32.7" font-size="17" fill="#24343a" font-weight="700">On contradictions, over five times</text>
+<text x="16.0" y="53.5" font-size="17" fill="#24343a" font-weight="700">the tokens and two fewer accepted</text>
+<text x="16.0" y="73.0" font-size="11.5" fill="#52666e">Four questions per cell, one per album. * For questions</text>
+<text x="16.0" y="88.5" font-size="11.5" fill="#52666e">with no support, correct refusals; for the rest, answers</text>
+<text x="16.0" y="104.1" font-size="11.5" fill="#52666e">the verifier accepted.</text>
+<text x="16.0" y="130.1" font-size="12.5" fill="#24343a" font-weight="700">Accepted, out of four</text>
+<text x="150.5" y="150.1" font-size="9.5" fill="#52666e" text-anchor="middle">All cards</text>
+<text x="211.5" y="150.1" font-size="9.5" fill="#52666e" text-anchor="middle">Emb. 1,600</text>
+<text x="272.5" y="150.1" font-size="9.5" fill="#52666e" text-anchor="middle">Rel. 2,400</text>
+<text x="333.5" y="150.1" font-size="9.5" fill="#52666e" text-anchor="middle">Adaptive</text>
+<text x="16.0" y="178.5" font-size="11" fill="#24343a">Adjacent songs</text>
+<rect x="120.0" y="158.1" width="59.0" height="32.0" fill="#8fcbc2"/>
+<text x="149.5" y="178.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2/4</text>
+<rect x="181.0" y="158.1" width="59.0" height="32.0" fill="#3c9f94"/>
+<text x="210.5" y="178.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">3/4</text>
+<rect x="242.0" y="158.1" width="59.0" height="32.0" fill="#8fcbc2"/>
+<text x="271.5" y="178.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2/4</text>
+<rect x="303.0" y="158.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="332.5" y="178.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<text x="16.0" y="212.5" font-size="11" fill="#24343a">Distant songs</text>
+<rect x="120.0" y="192.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="149.5" y="212.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="181.0" y="192.1" width="59.0" height="32.0" fill="#3c9f94"/>
+<text x="210.5" y="212.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">3/4</text>
+<rect x="242.0" y="192.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="271.5" y="212.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="303.0" y="192.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="332.5" y="212.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<text x="16.0" y="246.5" font-size="11" fill="#24343a">Transformation</text>
+<rect x="120.0" y="226.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="149.5" y="246.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="181.0" y="226.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="210.5" y="246.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="242.0" y="226.1" width="59.0" height="32.0" fill="#d5e8e2"/>
+<text x="271.5" y="246.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">1/4</text>
+<rect x="303.0" y="226.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="332.5" y="246.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<text x="16.0" y="280.5" font-size="11" fill="#24343a">Contradiction</text>
+<rect x="120.0" y="260.1" width="59.0" height="32.0" fill="#8fcbc2"/>
+<text x="149.5" y="280.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2/4</text>
+<rect x="181.0" y="260.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="210.5" y="280.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="242.0" y="260.1" width="59.0" height="32.0" fill="#d5e8e2"/>
+<text x="271.5" y="280.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">1/4</text>
+<rect x="303.0" y="260.1" width="59.0" height="32.0" fill="#8fcbc2"/>
+<text x="332.5" y="280.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2/4</text>
+<text x="16.0" y="314.5" font-size="11" fill="#24343a">Three songs</text>
+<rect x="120.0" y="294.1" width="59.0" height="32.0" fill="#3c9f94"/>
+<text x="149.5" y="314.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">3/4</text>
+<rect x="181.0" y="294.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="210.5" y="314.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="242.0" y="294.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="271.5" y="314.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="303.0" y="294.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="332.5" y="314.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<text x="16.0" y="348.5" font-size="11" fill="#24343a">No support *</text>
+<rect x="120.0" y="328.1" width="59.0" height="32.0" fill="#3c9f94"/>
+<text x="149.5" y="348.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">3/4</text>
+<rect x="181.0" y="328.1" width="59.0" height="32.0" fill="#3c9f94"/>
+<text x="210.5" y="348.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">3/4</text>
+<rect x="242.0" y="328.1" width="59.0" height="32.0" fill="#00665d"/>
+<text x="271.5" y="348.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">4/4</text>
+<rect x="303.0" y="328.1" width="59.0" height="32.0" fill="#3c9f94"/>
+<text x="332.5" y="348.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">3/4</text>
+<text x="16.0" y="396.1" font-size="12.5" fill="#24343a" font-weight="700">Mean tokens per trajectory</text>
+<text x="150.5" y="416.1" font-size="9.5" fill="#52666e" text-anchor="middle">All cards</text>
+<text x="211.5" y="416.1" font-size="9.5" fill="#52666e" text-anchor="middle">Emb. 1,600</text>
+<text x="272.5" y="416.1" font-size="9.5" fill="#52666e" text-anchor="middle">Rel. 2,400</text>
+<text x="333.5" y="416.1" font-size="9.5" fill="#52666e" text-anchor="middle">Adaptive</text>
+<text x="16.0" y="444.5" font-size="11" fill="#24343a">Adjacent songs</text>
+<rect x="120.0" y="424.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="149.5" y="444.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,987</text>
+<rect x="181.0" y="424.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="210.5" y="444.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,849</text>
+<rect x="242.0" y="424.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="271.5" y="444.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,686</text>
+<rect x="303.0" y="424.1" width="59.0" height="32.0" fill="#dda77e"/>
+<text x="332.5" y="444.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">7,389</text>
+<text x="16.0" y="478.5" font-size="11" fill="#24343a">Distant songs</text>
+<rect x="120.0" y="458.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="149.5" y="478.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,066</text>
+<rect x="181.0" y="458.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="210.5" y="478.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,880</text>
+<rect x="242.0" y="458.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="271.5" y="478.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,780</text>
+<rect x="303.0" y="458.1" width="59.0" height="32.0" fill="#dda77e"/>
+<text x="332.5" y="478.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">8,103</text>
+<text x="16.0" y="512.5" font-size="11" fill="#24343a">Transformation</text>
+<rect x="120.0" y="492.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="149.5" y="512.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,957</text>
+<rect x="181.0" y="492.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="210.5" y="512.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,754</text>
+<rect x="242.0" y="492.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="271.5" y="512.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,492</text>
+<rect x="303.0" y="492.1" width="59.0" height="32.0" fill="#dda77e"/>
+<text x="332.5" y="512.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">7,368</text>
+<text x="16.0" y="546.5" font-size="11" fill="#24343a">Contradiction</text>
+<rect x="120.0" y="526.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="149.5" y="546.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,932</text>
+<rect x="181.0" y="526.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="210.5" y="546.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,773</text>
+<rect x="242.0" y="526.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="271.5" y="546.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,570</text>
+<rect x="303.0" y="526.1" width="59.0" height="32.0" fill="#96410f"/>
+<text x="332.5" y="546.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">15,803</text>
+<text x="16.0" y="580.5" font-size="11" fill="#24343a">Three songs</text>
+<rect x="120.0" y="560.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="149.5" y="580.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,038</text>
+<rect x="181.0" y="560.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="210.5" y="580.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,850</text>
+<rect x="242.0" y="560.1" width="59.0" height="32.0" fill="#ecd6c0"/>
+<text x="271.5" y="580.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">3,713</text>
+<rect x="303.0" y="560.1" width="59.0" height="32.0" fill="#c87440"/>
+<text x="332.5" y="580.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">11,540</text>
+<text x="16.0" y="614.5" font-size="11" fill="#24343a">No support *</text>
+<rect x="120.0" y="594.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="149.5" y="614.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,362</text>
+<rect x="181.0" y="594.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="210.5" y="614.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,172</text>
+<rect x="242.0" y="594.1" width="59.0" height="32.0" fill="#f3ebe0"/>
+<text x="271.5" y="614.5" font-size="11.5" fill="#24343a" font-weight="700" text-anchor="middle">2,876</text>
+<rect x="303.0" y="594.1" width="59.0" height="32.0" fill="#c87440"/>
+<text x="332.5" y="614.5" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="middle">11,813</text>
+</g>
+</svg>

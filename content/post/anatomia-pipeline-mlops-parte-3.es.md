@@ -1,36 +1,40 @@
 ---
 translationKey: "mlops-anatomy-3"
-title: "Anatomía de un Pipeline MLOps - Parte 3: Testing, Training/Serving Skew y Preparación para Producción"
+title: "Anatomía de un Pipeline MLOps - Parte 3: el mismo modelo con cinco veces el error"
 date: 2026-01-13
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 draft: false
 tags: ["mlops", "testing", "production"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Parte 3: Training/serving skew medido y corregido, la prueba que lo habría detectado, selección de modelos y checklist de producción."
+description: "El mismo modelo falló un 20,40 % en las pruebas y un 107,01 % cuando su API preparó los datos de otra manera. Una prueba de paridad lo habría detectado."
 series: ["Anatomía de un Pipeline MLOps"]
 editorialNote:
-  date: "29 de diciembre de 2026"
-  text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases y el error del API sin corregir. Ese error ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): el preprocesamiento se registra junto con el modelo, una prueba de paridad corre en el CI y `schemas.py` está en git. Ahora todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva."
+  date: "1 de enero de 2027"
+  text: "Este artículo describe el proyecto en febrero de 2026, con la búsqueda de hiperparámetros en Weights & Biases y el error de la API sin corregir. Ese error ya se arregló ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)): el preprocesamiento se registra junto con el modelo, una prueba de paridad corre en el CI y `schemas.py` está en git. Ahora todo se registra en MLflow y la búsqueda ya no elige con los datos de test. La [Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/) cuenta el cambio, con una corrida nueva. Los 3,4 puntos entre las dos corridas guardadas se leían aquí como la distancia entre los dos algoritmos, y no lo son."
 images: ["/img/social/mlops-part-3.png"]
-socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 3: Testing, Training/Serving Skew y Preparación para Producción"
+socialImageAlt: "Anatomía de un Pipeline MLOps - Parte 3: el mismo modelo con cinco veces el error"
+gist:
+  holds: "El mismo random forest se equivoca un 20,40 % con los datos preparados como en el entrenamiento y un 107,01 % con los datos como los preparaba su API, en 4.128 distritos."
+  fails: "Que el error le haya llegado a un usuario real: la API no tiene tráfico. Pasar la prueba de paridad no dice que el modelo sea bueno, solo que es el que evaluaste."
+  who: "El proyecto es mío. Algunos commits de enero y varios de los de diciembre se escribieron con Claude, y esos commits lo dicen. El que arregla el preprocesamiento de la API no menciona a Claude. La comparación de los dos caminos se hizo en local en diciembre de 2026, con un modelo que reproduce el registrado. Las correcciones del 1 de enero de 2027 las hizo un agente de IA (Claude)."
 readerGuide:
-  summary: "En este proyecto, dos corridas guardadas con algoritmos distintos se llevan 3,4 puntos de MAPE, y que el API prepare los datos de otra manera que el entrenamiento cuesta casi 87. De ahí sale una prueba de paridad que va antes de discutir qué modelo es mejor, y desde ahí se miran los tests y la selección de modelos."
+  summary: "En este proyecto, dos corridas guardadas con algoritmos distintos se llevan 3,4 puntos de MAPE, y que la API prepare los datos de otra manera que el entrenamiento cuesta casi 87. De ahí sale una prueba de paridad que va antes de discutir qué modelo es mejor, y desde ahí se miran los tests y la selección de modelos."
   scope: "Un solo proyecto, con el dataset de California Housing y sin tráfico real. Las cifras vienen de la corrida guardada y de mediciones locales que la reproducen. El repositorio se describe como estaba en febrero de 2026 (commit 22f75b5), con el error en su API."
 ---
 
-> **Serie MLOps completa:** [← Parte 1: Pipeline](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)** | [Parte 4: Drift y monitoreo →](/es/post/anatomia-pipeline-mlops-parte-4/)
+> **La serie:** [← Parte 1: ganó un modelo y se registró otro](/es/post/anatomia-pipeline-mlops-parte-1/) | [← Parte 2: del precio a los datos](/es/post/anatomia-pipeline-mlops-parte-2/) | **Parte 3 (actual)** | [Parte 4: un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)
 
-El RandomForest que este proyecto registró en enero de 2026 se equivoca, en promedio, en un 20,40 % del valor que tiene que predecir. GradientBoosting, que también se probó, se equivoca en un 16,98 %. Entre las dos corridas guardadas hay 3,4 puntos de MAPE (el error porcentual absoluto medio). Ahora toma ese mismo RandomForest y pásale el test set tal como lo prepara el API que lo sirve. El error sube a 107,01 %.
+El RandomForest que este proyecto registró en enero de 2026 se equivoca, en promedio, en un 20,40 % del valor que tiene que predecir. GradientBoosting, que también se probó, se equivoca en un 16,98 %. Entre las dos corridas guardadas hay 3,4 puntos de MAPE (el error porcentual absoluto medio). Ahora toma ese mismo RandomForest y pásale el test set tal como lo prepara la API que lo sirve. El error sube a 107,01 %.
 
-El modelo es el mismo en las dos mediciones. Lo que cambia son los datos que recibe, porque el entrenamiento estandariza las columnas y el API no. Esa diferencia cuesta casi 87 puntos, mucho más de lo que separa a los dos algoritmos.
+El modelo es el mismo en las dos mediciones. Lo que cambia son los datos que recibe, porque el entrenamiento estandariza las columnas y la API no. Esa diferencia cuesta casi 87 puntos, frente a los 3,4 que hay entre las dos corridas guardadas.
 
-Se nota al pedir un precio. En el dataset hay un distrito junto a la bahía de San Francisco cuyo valor registrado es de 452.600 dólares. Con sus 880 habitaciones, el camino del API responde 352.009,54. Con 80 habitaciones responde 352.009,54, lo mismo hasta el último centavo. Nada lanza un error y el precio parece razonable. `/health` tampoco te avisaría, porque solo revisa si el modelo cargó.
+Se nota al pedir un precio. En el dataset hay un distrito junto a la bahía de San Francisco cuyo valor registrado es de 452.600 dólares. Con sus 880 habitaciones, el camino de la API responde 352.009,54. Con 80 habitaciones responde 352.009,54, lo mismo hasta el último centavo. Nada lanza un error y el precio parece razonable. `/health` tampoco te avisaría, porque solo revisa si el modelo cargó.
 
 Así que antes de preguntar qué modelo es mejor hay otra pregunta: ¿el modelo que responde es el mismo que evaluaste?
 
 <a name="production-patterns"></a>
-## El API prepara los datos de otra manera
+## La API prepara los datos de otra manera {#el-api-prepara-los-datos-de-otra-manera}
 
 Me encantaría decirte que este pipeline evita el problema. No lo evita. En el repositorio de febrero de 2026 (commit `22f75b5`), el preprocesamiento está escrito dos veces, en dos clases que no se conocen entre sí:
 
@@ -40,11 +44,11 @@ Me encantaría decirte que este pipeline evita el problema. No lo evita. En el r
 | `ocean_proximity` | `OneHotEncoder` | one-hot escrito a mano, mismas columnas |
 | `cluster_label` | KMeans ajustado con los datos reales | KMeans sintético |
 
-El Step 03 guarda la tabla ya transformada y el Step 07 registra el modelo solo. Las medias y las escalas que se calcularon en el camino no quedaron en ninguna parte, así que el API no tiene de dónde cargarlas.
+El Step 03 guarda la tabla ya transformada y el Step 07 registra el modelo solo. Las medias y las escalas que se calcularon en el camino no quedaron en ninguna parte, así que la API no tiene de dónde cargarlas.
 
-El modelo aprendió con columnas estandarizadas, donde `total_rooms` se mide en desviaciones estándar respecto a la media, y el API le manda un 880. Para los árboles, 880 desviaciones estándar y 80 desviaciones estándar son lo mismo: un valor más allá de todos los umbrales que conocen. Por eso el distrito de la bahía cuesta igual con 880 habitaciones que con 80.
+El modelo aprendió con columnas estandarizadas, donde `total_rooms` se mide en desviaciones estándar respecto a la media, y la API le manda un 880. Para los árboles, 880 desviaciones estándar y 80 desviaciones estándar son lo mismo: un valor más allá de todos los umbrales que conocen. Por eso el distrito de la bahía cuesta igual con 880 habitaciones que con 80.
 
-A esto se le llama **training/serving skew**: las features que el modelo recibe en producción no se construyen igual que aquellas con las que se entrenó. Huyen advierte en el capítulo 7 de *Designing Machine Learning Systems* que mantener dos pipelines, uno para entrenar y otro para inferir, es una fuente común de bugs. El ejemplo de libro cabe en una línea (es hipotético, no de este proyecto):
+A esto se le llama **training/serving skew**: las features que el modelo recibe en producción no se construyen igual que aquellas con las que se entrenó. Huyen advierte en el capítulo 7 de *Designing Machine Learning Systems* que mantener dos pipelines, uno para entrenar y otro para inferir, es una fuente común de bugs. El ejemplo de libro cabe en una línea (es un ejemplo inventado, no de este proyecto):
 
 ```python
 # En tu notebook de training
@@ -60,9 +64,9 @@ features['total_rooms_log'] = np.log(features['total_rooms'])  # BUG: log vs log
 
 Ese bug se queda quieto hasta que aparece un distrito sin habitaciones. El de aquí afecta a todo el test set, donde el error promedio es mayor que el propio valor que había que predecir, y aun así nada lanza un error.
 
-### El KMeans del API es otro
+### El KMeans de la API es otro {#el-kmeans-del-api-es-otro}
 
-En el Step 03 el pipeline entrena un KMeans con la latitud y la longitud, y el modelo recibe el resultado como una feature más, `cluster_label`. La corrida guardada usó 2 clusters, el valor con el silhouette más alto (0,7562). Al llevar el modelo a producción aparece la pregunta con la que termina este código:
+En el Step 03 el pipeline entrena un KMeans con la latitud y la longitud, y el modelo recibe el resultado como una feature más, `cluster_label`. La corrida guardada usó 2 clusters, el valor con el silhouette más alto, una medida de qué tan separados están los grupos (0,7562, con 1 como máximo). Al llevar el modelo a producción aparece la pregunta con la que termina este código:
 
 ```python
 # Durante training
@@ -76,7 +80,7 @@ model.fit(df, y)
 # ¿Ahora qué? ¿Cómo llevas ese kmeans al API?
 ```
 
-Tienta no llevarlo a ninguna parte: lo reconstruyes en el API y te ahorras un artifact que guardar, versionar y mantener sincronizado. Es lo que hace este proyecto en `api/app/core/preprocessor.py`:
+Tienta no llevarlo a ninguna parte: lo reconstruyes en la API y te ahorras un artifact que guardar, versionar y mantener sincronizado. Es lo que hace este proyecto en `api/app/core/preprocessor.py`:
 
 ```python
 class HousingPreprocessor:
@@ -124,15 +128,15 @@ Con el KMeans del entrenamiento comparte el seed y `n_init`, pero no los datos, 
 | Clusters | 2 | 10 |
 | Orden de coordenadas | latitud, longitud | longitud, latitud |
 
-Un seed fija las decisiones aleatorias del algoritmo, no su resultado. Con otros datos y otro número de clusters, el cluster 1 del API no tiene nada que ver con el cluster 1 del entrenamiento. ¿Qué tan distintos son? Una comparación local sobre el dataset público, con un RandomForest que reproduce exactamente las métricas de la corrida guardada, dio que el **98,2 %** de los distritos recibe otra etiqueta. Parte de eso es solo numeración, así que la comparación se repitió con el emparejamiento de etiquetas que más favorece al API. Aun así, el 19,9 % no coincide.
+Un seed fija las decisiones aleatorias del algoritmo, no su resultado. Con otros datos y otro número de clusters, el cluster 1 de la API no tiene nada que ver con el cluster 1 del entrenamiento. ¿Qué tan distintos son? Una comparación local sobre el dataset público, con un RandomForest que reproduce exactamente las métricas de la corrida guardada, dio que el **98,2 %** de los distritos recibe otra etiqueta. Parte de eso es solo numeración, así que la comparación se repitió emparejando cada cluster del entrenamiento con uno solo de la API, de la forma que más lo favorece. Aun así, el 19,9 % no coincide, en buena parte porque la API divide el mapa en 10 grupos y el entrenamiento en 2. Si en cambio cada cluster de la API se asigna al del entrenamiento donde cae la mayoría de sus distritos, solo el 1,9 % queda en el equivocado.
 
-En las predicciones, sin embargo, el cluster equivocado casi no se nota:
+En las predicciones, el cluster equivocado casi no se nota:
 
 | Lo que recibe el modelo | MAPE en el test set |
 |---|---:|
-| Features preparadas como en el entrenamiento | 20,40 % |
-| Las mismas features, pero con el `cluster_label` sintético del API | 20,44 % |
-| Todo lo que produce el preprocesador del API, tal como está | **107,01 %** |
+| Features preparadas como en el entrenamiento | 20,40 % |
+| Las mismas features, pero con el `cluster_label` sintético de la API | 20,44 % |
+| Todo lo que produce el preprocesador de la API, tal como está | **107,01 %** |
 
 La segunda fila tranquiliza, y es una trampa. El MAPE apenas se mueve porque este modelo apenas usa esa feature, que tiene una importancia de 0,0048 frente a 0,4083 de `median_income`. El truco está mal en un lugar que pesa muy poco; en un modelo que sí dependiera de sus clusters no habría ese colchón. Lo que separa la segunda fila de la tercera es la estandarización que falta.
 
@@ -140,11 +144,11 @@ La segunda fila tranquiliza, y es una trampa. El MAPE apenas se mueve porque est
 
 El patrón que resuelve esto se llama Transform. En *Machine Learning Design Patterns*, de Lakshmanan, Robinson y Munn (O'Reilly, 2020, capítulo 6), significa lo contrario de reconstruir: las transformaciones, con todo lo que aprendieron de los datos de entrenamiento, se guardan junto con el modelo, para que se apliquen solas al momento de predecir.
 
-¿Qué puedes recalcular entonces en el API? Lo que no aprende nada de los datos. Un ratio entre dos columnas, un `log1p` o las partes de una fecha dependen solo de la fila. Las medianas para imputar, las medias de un `StandardScaler`, las categorías de un `OneHotEncoder`, los clusters, un PCA o un target encoding dependen del training set. Son **estado aprendido**: no se pueden volver a calcular con la fila que llega, así que hay que guardarlos.
+¿Qué puedes recalcular entonces en la API? Lo que no aprende nada de los datos. Un ratio entre dos columnas, un `log1p` o las partes de una fecha dependen solo de la fila. Las medianas para imputar, las medias de un `StandardScaler`, las categorías de un `OneHotEncoder`, los clusters, un PCA o un target encoding dependen del training set. Son **estado aprendido**: no se pueden volver a calcular con la fila que llega, así que hay que guardarlos.
 
 Guardarlo aquí sale barato. Todo el preprocesamiento ajustado ocupa 87 KB de un archivo de 23,5 MB, y transformar una fila tomó unos 4 ms en una laptop. Como viaja dentro del mismo artifact que el modelo, tampoco se pueden desincronizar.
 
-### De 107,01 % a 20,40 % con un solo archivo
+### De 107,01 % a 20,40 % con un solo archivo {#de-10701--a-2040--con-un-solo-archivo}
 
 El preprocesamiento se define una vez, en un módulo que importan los dos lados:
 
@@ -275,9 +279,9 @@ total_rooms=80: API $352,009.54 | pipeline $391,743.37
 
 No hay ni un centavo de diferencia con las predicciones hechas durante el entrenamiento, y el número de habitaciones vuelve a importar.
 
-Antes de que lo copies: la medición es local, sobre un modelo que reproduce exactamente la corrida guardada (MAPE de 20,40 %, RMSE de 53.277,02), y para lograrlo `KMeans` usa su inicialización por defecto, la que tenía el pipeline cuando se hizo esa corrida (la versión de febrero usa `init="random"`). El API del repo usa `HousingPreprocessor`: este es el cambio que necesita, no algo que ya haga.
+Antes de que lo copies: la medición es local, sobre un modelo que reproduce exactamente la corrida guardada (MAPE de 20,40 %, RMSE de 53.277,02), y para lograrlo `KMeans` usa su inicialización por defecto, la que tenía el pipeline cuando se hizo esa corrida (la versión de febrero usa `init="random"`). La API de febrero usa `HousingPreprocessor`, y este es el cambio que necesitaba. Se hizo en diciembre.
 
-`joblib` guarda una referencia a tu clase, no su código, de modo que el API necesita `features.py` en su imagen, y la misma versión de scikit-learn con la que entrenaste.
+`joblib` guarda una referencia a tu clase, no su código, de modo que la API necesita `features.py` en su imagen, y la misma versión de scikit-learn con la que entrenaste.
 
 El script, por último, ajusta el preprocesamiento antes de dividir los datos, como hace el repo, para poder comparar con la corrida guardada. En un proyecto nuevo, llama a `fit` solo con `X_train`, para que el test set no se filtre en las medias.
 
@@ -291,7 +295,7 @@ Habría que reconsiderarlo si aparece una feature como el precio medio por códi
 
 ## La prueba de paridad habría fallado en las 4.128 filas
 
-Importar en el API el código del entrenamiento no basta. También hay que cargar lo que ese código aprendió, y esa es la mitad que deja fuera el mantra «Si no puedes importarlo, no puedes confiar en él». Las dos cosas se comprueban con una sola igualdad. Las predicciones servidas tienen que ser las del entrenamiento:
+Importar en la API el código del entrenamiento no basta. También hay que cargar lo que ese código aprendió, y esa es la mitad que deja fuera el mantra «Si no puedes importarlo, no puedes confiar en él». Las dos cosas se comprueban con una sola igualdad. Las predicciones servidas tienen que ser las del entrenamiento:
 
 ```python
 import joblib
@@ -317,14 +321,14 @@ E
 E       Mismatched elements: 4128 / 4128 (100%)
 ```
 
-Fallan todas. Y la prueba no necesitó que nadie decidiera cuánto error es aceptable, porque no juzga al modelo; solo comprueba que el API da las mismas respuestas que el modelo que evaluaste.
+Fallan todas. Y la prueba no necesitó que nadie decidiera cuánto error es aceptable, porque no juzga al modelo; solo comprueba que la API da las mismas respuestas que el modelo que evaluaste.
 
-Por eso va primero. Mientras falle, las métricas del entrenamiento describen predicciones que el API no hace, y nadie sabe cuánto quedaría de esos 3,4 puntos cuando el API prepare los datos a su manera.
+Por eso va primero. Mientras falle, las métricas del entrenamiento describen predicciones que la API no hace, y nadie sabe cuánto quedaría de esos 3,4 puntos cuando la API prepare los datos a su manera.
 
-Para que proteja de verdad, tiene que entrar por la misma puerta que un request. Aquí `served` sale de cargar el archivo, así que solo prueba el archivo; en el repo tendría que salir de la función con la que el API predice, porque ahí está el error. Tampoco se entera de todo: un modelo mediocre pasa la prueba si se sirve tal cual, y los datos de producción pueden alejarse de los del entrenamiento sin que falle una sola fila.
+Para que proteja de verdad, tiene que entrar por la misma puerta que un request. Aquí `served` sale de cargar el archivo, así que solo prueba el archivo; en el repo tendría que salir de la función con la que la API predice, porque ahí está el error. Tampoco se entera de todo: un modelo mediocre pasa la prueba si se sirve tal cual, y los datos de producción pueden alejarse de los del entrenamiento sin que falle una sola fila.
 
 <a name="testing"></a>
-## El 80 % de cobertura era un solo step
+## El 80 % de cobertura era un solo step
 
 ¿Y los tests que ya había? Esta es la suite del repo, corrida sobre una copia limpia, sin credenciales de nube y sin red. Las variables son de relleno: sin `GCS_BUCKET_NAME`, la configuración del Step 01 falla al importarse y pytest ni siquiera recolecta los tests.
 
@@ -350,13 +354,13 @@ TOTAL                                       299     61    80%
 
 Los dos fallos vienen del entorno. Un test necesita Docker instalado y el otro espera el modelo entrenado, que no está en git. El que se salta descarga el dataset de GitHub.
 
-El 80 % engaña, y se ve al mirar qué archivos incluye. En la tabla solo aparece el Step 01, porque coverage, por defecto, deja fuera los archivos que ningún test importa cuando están en carpetas sin `__init__.py`, y aquí esos son los Steps 02 a 07. Con `include_namespace_packages = true` en la sección `[report]` de su configuración, la misma suite da:
+El 80 % engaña, y se ve al mirar qué archivos incluye. En la tabla solo aparece el Step 01, porque coverage, por defecto, deja fuera los archivos que ningún test importa cuando están en carpetas sin `__init__.py`, y aquí esos son los Steps 02 a 07. Con `include_namespace_packages = true` en la sección `[report]` de su configuración, la misma suite da:
 
 ```
 TOTAL                                                              2661   2423     9%
 ```
 
-Es un **9 %**, con los Steps 02 a 07 en cero. Varios tests de la suite sí hablan de imputación o de feature engineering, pero ejercitan pandas y scikit-learn directamente, no las clases del pipeline. El API tiene sus propios tests, y no arrancan desde un clon limpio, porque una regla `models/` en `.gitignore` dejó `app/models/schemas.py` fuera de git. Ninguna de las dos versiones del preprocesamiento pasaba por un test que se pudiera correr desde ahí.
+Es un **9 %**, con los Steps 02 a 07 en cero. Varios tests de la suite sí hablan de imputación o de feature engineering, pero ejercitan pandas y scikit-learn directamente, no las clases del pipeline. La API tiene sus propios tests, y no arrancan desde un clon limpio, porque una regla `models/` en `.gitignore` dejó `app/models/schemas.py` fuera de git. Ninguna de las dos versiones del preprocesamiento pasaba por un test que se pudiera correr desde ahí.
 
 ### Qué se le puede exigir a un modelo en un test
 
@@ -535,7 +539,7 @@ def test_step_02_from_bucket_to_bucket(monkeypatch, sample_housing_data):
     assert output["total_bedrooms"].isnull().sum() == 0
 ```
 
-Estos tres tests no forman parte de la suite del repo. Corridos contra su código, en un solo archivo dentro de `tests/`, dan:
+Estos tres tests no estaban en la suite del repo en febrero. Corridos contra su código, en un solo archivo dentro de `tests/`, dan:
 
 ```
 tests/test_step02_post.py::test_imputer_fills_the_gaps_and_nothing_else PASSED [ 33%]
@@ -548,7 +552,7 @@ tests/test_step02_post.py::test_step_02_from_bucket_to_bucket PASSED     [100%]
 <a name="model-strategies"></a>
 ## Con la paridad resuelta, los 3,4 puntos cuentan
 
-Cuando el API sirve lo mismo que se evaluó, una mejora del modelo sí puede llegarle a quien lo usa, y entonces vale la pena buscarla. Este pipeline la busca en tres pasos:
+Cuando la API sirve lo mismo que se evaluó, una mejora del modelo sí puede llegarle a quien lo usa, y entonces vale la pena buscarla. Este pipeline la busca en tres pasos:
 
 ```
 Step 05: Model Selection
@@ -715,7 +719,7 @@ cv=5
 n_jobs=-1
 ```
 
-Con 5 folds, cada vuelta entrena con el 80 % y valida con el 20 %. Con 10 habría menos sesgo y el doble de fits, algo que conviene cuando tienes pocos datos (menos de 1.000 filas); aquí hay 16.512. Y `n_jobs=-1` reparte los fits entre todos los núcleos. Si cada uno tardara 2 segundos, un valor hipotético, los 900 de RandomForest pasarían de 30 minutos a unos 4 con 8 núcleos y un reparto perfecto.
+Con 5 folds, cada vuelta entrena con el 80 % y valida con el 20 %. Con 10 habría menos sesgo y el doble de fits, algo que conviene cuando tienes pocos datos (menos de 1.000 filas); aquí hay 16.512. Y `n_jobs=-1` reparte los fits entre todos los núcleos. Si cada uno tardara 2 segundos, un valor hipotético, los 900 de RandomForest pasarían de 30 minutos a unos 4 con 8 núcleos y un reparto perfecto.
 
 El último argumento guarda también el error en los datos de entrenamiento, y con los dos se mide la brecha:
 
@@ -778,7 +782,7 @@ def evaluate_model(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dict[
     }
 ```
 
-Predecir 500.000 dólares cuando son 510.000 es un error del 2 %. Predecir 100.000 cuando son 110.000 es uno del 9 %. Los dos fallan por 10.000, y al MAPE le duele más el segundo, así que los distritos baratos pesan más en el promedio. De las otras tres medidas, solo el wMAPE cuenta igual esos dos errores:
+Predecir 500.000 dólares cuando son 510.000 es un error del 2 %. Predecir 100.000 cuando son 110.000 es uno del 9 %. Los dos fallan por 10.000, y al MAPE le duele más el segundo, así que los distritos baratos pesan más en el promedio. De las otras tres medidas, solo el wMAPE cuenta igual esos dos errores:
 
 ```python
 mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100
@@ -796,11 +800,11 @@ wmape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100
 median_ape = np.median(np.abs((y_true - y_pred) / y_true)) * 100
 ```
 
-SMAPE divide entre el promedio del valor real y el predicho. Va de 0 a 200 %, mientras que el MAPE no tiene techo, así que una sola predicción desorbitada no dispara el resultado. A pesar del nombre no es perfectamente simétrico: con el mismo error en dólares, castiga un poco más predecir de menos.
+SMAPE divide entre el promedio del valor real y el predicho. Va de 0 a 200 %, mientras que el MAPE no tiene techo, así que una sola predicción desorbitada no dispara el resultado. A pesar del nombre no es perfectamente simétrico: con el mismo error en dólares, castiga un poco más predecir de menos.
 
 wMAPE suma todos los errores y los divide entre la suma de los valores reales, de modo que 10.000 dólares pesan lo mismo en un distrito barato que en uno caro. Es la métrica que optimiza el Step 06, porque es más estable cuando los precios varían mucho. (El RandomForest registrado viene de un sweep anterior, `f73ao31m`, que todavía minimizaba el MAPE a secas.)
 
-La mediana no se deja mover por los extremos. Si el 95 % de las predicciones falla por un 4 % y el otro 5 % falla por un 60 %, el MAPE es de 6,8 % y la mediana, de 4 %.
+La mediana no se deja mover por los extremos. Si el 95 % de las predicciones falla por un 4 % y el otro 5 % falla por un 60 %, el MAPE es de 6,8 % y la mediana, de 4 %.
 
 Para contárselo a alguien fuera del equipo hay una medida más fácil:
 
@@ -809,7 +813,7 @@ within_5pct = predictions_within_threshold(y_true, y_pred, 0.05)
 # Porcentaje de predicciones con error <5%
 ```
 
-El ganador del Step 05 deja el 24,7 % de sus predicciones dentro de ese 5 %. Si subes el umbral al 10 %, son el 45,3 %. A los stakeholders eso les resulta más fácil de leer que un MAPE de 16,98 %.
+El ganador del Step 05 deja el 24,7 % de sus predicciones dentro de ese 5 %. Si subes el umbral al 10 %, son el 45,3 %. A los stakeholders eso les resulta más fácil de leer que un MAPE de 16,98 %.
 
 ### En enero, el ganador no llegó al Step 06
 
@@ -847,43 +851,45 @@ all_model_names:
 - Ridge
 ```
 
-Ganó GradientBoosting. El archivo solo conserva las métricas del ganador, así que no puedo darte los números de los otros cuatro modelos.
+Ganó GradientBoosting. El archivo solo conserva las métricas del ganador. La corrida de diciembre repitió la comparación con los mismos datos y guardó las de los cinco: el random forest quedó segundo, con 17,59 % ([tabla en la Parte 2](/es/post/anatomia-pipeline-mlops-parte-2/#model-choice)).
 
 En enero, el Step 05 todavía no escribía ese archivo, y su ganador se quedó en el bucket. `main.py` no se lo pasaba al Step 06, que siempre afinaba un random forest, y ese es el modelo que se registró y que sigue la serie:
 
 | Métrica en test | GradientBoosting (Step 05) | RandomForest (Step 06, registrado) | GradientBoosting (sweep posterior) |
 |---|---:|---:|---:|
-| MAPE | 16,98 % | 20,40 % | 16,55 % |
+| MAPE | 16,98 % | 20,40 % | 16,55 % |
 | RMSE | 46.096,55 | 53.277,02 | 45.076,44 |
 | MAE | 30.165,95 | 36.119,02 | 29.325,18 |
 | R² | 0,8378 | 0,7834 | 0,8449 |
 
-GradientBoosting salió mejor las dos veces, en el Step 05 y en el sweep posterior. El repo no registra por qué la corrida de enero se quedó con RandomForest, y no me voy a inventar una razón. Si había un motivo, una línea en `config.yaml` habría bastado para dejarlo escrito.
+GradientBoosting salió mejor las dos veces, en el Step 05 y en el sweep posterior. Pero los 3,4 puntos entre las dos primeras columnas no son lo que separa a los algoritmos, porque cada uno se ajustó de una manera distinta. Con la misma búsqueda para los dos, la de diciembre, la distancia es de 0,6 puntos. El repo no registra por qué la corrida de enero se quedó con RandomForest, y no me voy a inventar una razón. Si había un motivo, una línea en `config.yaml` habría bastado para dejarlo escrito.
 
-En febrero el repo corrigió esa entrega. `main.py` ahora lee al ganador en `best_model_summary.yaml` y se lo pasa al Step 06, y el `RandomForest` de `config.yaml` solo se usa cuando ese archivo no se puede leer. Al preprocesamiento le hace falta lo mismo: que el paso que lo ajusta lo guarde y que el API lo cargue.
+En febrero el repo corrigió esa entrega. `main.py` ahora lee al ganador en `best_model_summary.yaml` y se lo pasa al Step 06, y el `RandomForest` de `config.yaml` solo se usa cuando ese archivo no se puede leer. Al preprocesamiento le hace falta lo mismo: que el paso que lo ajusta lo guarde y que la API lo cargue. Eso llegó en diciembre.
 
 <a name="conclusions"></a>
 <a name="conclusiones"></a>
 ## Primero correcto, después mejor
 
-Este proyecto cumple con casi todo lo que uno revisaría en una lista. Los datos están en GCS, el código y la configuración en git, los seeds son fijos y `uv.lock` fija las versiones del entorno de entrenamiento. Cada modelo del registry conserva sus parámetros y sus métricas. Los pull requests corren lint y tests, y para promover un modelo a Production se exige un R² mínimo y un MAPE máximo. El servicio valida las entradas con Pydantic y puede registrar en W&B unas métricas de cada request.
+En febrero, este proyecto cumplía con casi todo lo que uno revisaría en una lista. Los datos están en GCS, el código y la configuración en git, los seeds son fijos y `uv.lock` fija las versiones del entorno de entrenamiento. Cada modelo del registry conserva sus parámetros y sus métricas. Los pull requests corren lint y tests, y para promover un modelo a Production se exige un R² mínimo y un MAPE máximo. El servicio valida las entradas con Pydantic y puede registrar en W&B unas métricas de cada request.
 
-Y aun así, el API multiplica por cinco el error del modelo.
+Y aun así, la API multiplicaba por cinco el error del modelo.
 
-Todo ese orden no evitó el bug, pero permitió encontrarlo. El modelo, sus parámetros y sus métricas estaban guardados; los mismos datos y el mismo seed dieron el mismo modelo; había una cifra, 20,40 %, contra la cual comparar. Ser MLOps engineer es construir sistemas donde los modelos son una pieza más, y aquí lo que falló fue la pieza de al lado, donde no había tests.
+Todo ese orden no evitó el bug, pero permitió encontrarlo. El modelo, sus parámetros y sus métricas estaban guardados; los mismos datos y el mismo seed dieron el mismo modelo; había una cifra, 20,40 %, contra la cual comparar. Lo que falló fue la pieza de al lado del modelo, y no tenía tests.
 
 ### En qué orden arreglarlo
 
+Esta es la lista de febrero. La primera fila se hizo en diciembre, y también se subió `schemas.py` a git.
+
 | Qué | Por qué | Costo | Cuándo |
 |---|---|---|---|
-| Un solo preprocesamiento, sin `HousingPreprocessor`, y la prueba de paridad en el CI | 107,01 % de MAPE tal como se sirve, frente a 20,40 % | Bajo | Antes de servir una sola predicción |
-| Tests para los Steps 02 a 07 y para el API, con `app/models/schemas.py` en git | La cobertura de `src/` es del 9 % | Medio | Ya, empezando por el preprocesamiento |
+| Un solo preprocesamiento, sin `HousingPreprocessor`, y la prueba de paridad en el CI | 107,01 % de MAPE tal como se sirve, frente a 20,40 % | Bajo | Antes de servir una sola predicción |
+| Tests para los Steps 02 a 07 y para la API, con `app/models/schemas.py` en git | La cobertura de `src/` es del 9 % | Medio | Ya, empezando por el preprocesamiento |
 | Drift y error sobre requests reales ([Parte 4](/es/post/anatomia-pipeline-mlops-parte-4/)) | El modelo falla sin avisar | Medio | Guardar cada request con su predicción desde el día 1; las alertas, con tráfico |
 | Deployment y rollback automáticos | Los dos se corren a mano | Medio | Cuando despliegues tan seguido que duela |
 | Canary deployments | Poco impacto a esta escala | Alto | Si despliegas varias veces por semana |
 | Feature store | Ninguno: las features son ligeras | Alto | Nunca, a menos que agregues features pesadas |
 
-Redis para guardar predicciones en caché solo hace falta si la latencia llega a ser un problema. Hasta que escales 10 veces, deja fuera Kafka, Kubernetes y servir varios modelos a la vez, porque Cloud Run con HTTP es suficiente y autoescala solo.
+Redis para guardar predicciones en caché solo hace falta si la latencia llega a ser un problema. Yo dejaría fuera también Kafka, Kubernetes y servir varios modelos a la vez: un solo servicio HTTP en Cloud Run, que agrega instancias por su cuenta, es un comienzo más simple. Este proyecto no tiene prueba de carga, así que no puedo decir hasta dónde aguantaría.
 
 ### Con otro dataset, algunas decisiones cambiarían
 
@@ -895,11 +901,11 @@ El MAPE funciona con estos precios, que van de unos 15.000 a 500.000 dólares y 
 
 ### Lo que cuesta la prueba de paridad
 
-La prueba cabe en pocas líneas, pero pide algo a cambio. Cada entrenamiento tiene que dejar guardadas unas filas crudas con sus predicciones, y el API tiene que cargar el mismo módulo y la misma versión de scikit-learn que las produjeron.
+La prueba cabe en pocas líneas, pero pide algo a cambio. Cada entrenamiento tiene que dejar guardadas unas filas crudas con sus predicciones, y la API tiene que cargar el mismo módulo y la misma versión de scikit-learn que las produjeron.
 
 Casi todo lo demás puede esperar. Este proyecto tardó meses en llegar a este estado, y no necesitas implementarlo entero el primer día. Empieza por versionar con git y un `requirements.txt`, y escribe unos cuantos smoke tests, con esta prueba entre los primeros. Después vienen Docker, el CI, MLflow y el [monitoreo](/es/post/anatomia-pipeline-mlops-parte-4/), en ese orden. Mi regla es el sistema más simple que cumpla los requisitos, pero comprobando primero que los cumple.
 
-Con la prueba puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a poder decirle si esos puntos llegan al API.
+Con la prueba puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a poder decirle si esos puntos llegan a la API.
 
 ## Referencias y recursos
 
@@ -908,27 +914,15 @@ Con la prueba puesta, cuando alguien te traiga un modelo 3,4 puntos mejor, vas a
 - Huyen, C. (2022). *Designing Machine Learning Systems*. O'Reilly. El capítulo 7 trata del deployment y del peligro de mantener dos pipelines; el 10, de la infraestructura, incluidos los feature stores. Si solo lees un libro sobre MLOps, que sea este.
 - Lakshmanan, V., Robinson, S. y Munn, M. (2020). *Machine Learning Design Patterns*. O'Reilly. El capítulo 6 reúne los patrones de reproducibilidad, incluido Transform.
 
-**Herramientas:** [MLflow](https://mlflow.org/) para el registry y los experimentos, [Weights & Biases](https://wandb.ai/) para los sweeps, [Hydra](https://hydra.cc/) para la configuración, [FastAPI](https://fastapi.tiangolo.com/) para el API, [Streamlit](https://streamlit.io/) para el frontend, [Google Cloud Storage](https://cloud.google.com/storage) para los artifacts y [Docker](https://www.docker.com/) para los contenedores.
+**Herramientas:** [MLflow](https://mlflow.org/) para el registry y los experimentos, [Weights & Biases](https://wandb.ai/) para los sweeps, [Hydra](https://hydra.cc/) para la configuración, [FastAPI](https://fastapi.tiangolo.com/) para la API, [Streamlit](https://streamlit.io/) para el frontend, [Google Cloud Storage](https://cloud.google.com/storage) para los artifacts y [Docker](https://www.docker.com/) para los contenedores.
 
 **Repositorio:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)
-- `/api`: FastAPI con fallback en cascada, y el preprocesamiento que hay que reemplazar
+- `/api`: FastAPI, que busca el modelo en varios lugares. La rama ya tiene el preprocesamiento corregido; [la versión de febrero](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/api) tiene el error que se describe aquí
 - `/src`: el pipeline modular (01-07) con MLflow tracking
-- `/tests`: tests del Step 01 y fixtures compartidas
+- `/tests`: en febrero, tests del Step 01 y fixtures compartidas; en diciembre se agregaron pruebas de paridad
 - `/.github/workflows` (en la raíz del repositorio): CI, entrenamiento, promoción y drift
 
-**Autor:** Carlos Daniel Jiménez
-**Email:** danieljimenez88m@gmail.com
-**LinkedIn:** [linkedin.com/in/djimenezm](https://www.linkedin.com/in/djimenezm)
-**Fecha:** Enero 2026
+---
 
-## Navegación
+**[← Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/)** | **[Parte 4: un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)**
 
-**[← Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/)** | **[Parte 4: Un chequeo de drift que nunca ve producción →](/es/post/anatomia-pipeline-mlops-parte-4/)**
-
-**Serie completa:**
-1. [Parte 1: Pipeline y Orquestación](/es/post/anatomia-pipeline-mlops-parte-1/)
-2. [Parte 2: del precio a los datos con MLflow](/es/post/anatomia-pipeline-mlops-parte-2/)
-3. Parte 3: Testing, Training/Serving Skew y Preparación para Producción (actual)
-4. [Parte 4: Un chequeo de drift que nunca ve producción](/es/post/anatomia-pipeline-mlops-parte-4/)
-
-**Repositorio:** [github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end)

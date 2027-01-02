@@ -1,13 +1,13 @@
-# Carlos Daniel Jiménez
+# Reading Distance
 
-Personal site and blog of Carlos Daniel Jiménez, AI engineer. Essays, talks, and
-data on where AI loses the thread, tested with songs and with his own code. Until
-December 2026 it was called The Probability Engine.
+Blog of Carlos Daniel Jiménez, AI engineer: essays, code, and data on the ideas that
+carry songs and novels, and whether AI can find them. Until December 2026 it was
+called The Probability Engine. `publication` in `hugo.toml` sets the name.
 
 **Live:** https://carlosdanieljimenez.com/
 
-The menu has two sections of essays, **Engineering** and **Music & Text**, plus
-**Speaking** and **About**. Edge AI keeps its own page inside Engineering.
+The menu has two sections of essays, **Music & Literature** and **AI
+Engineering**, plus **About** and **Work with me**. Speaking is linked from the footer.
 
 Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
 theme, deployed to GitHub Pages.
@@ -25,11 +25,10 @@ theme, deployed to GitHub Pages.
 │   ├── work-with-me.md     # Scoped consulting offer
 │   ├── experiments.md      # Designs, outputs, and evidence status
 │   ├── research-notes.md   # Methods and dated correction log
-│   ├── narrative-arcs.md   # Line pages (layout: hub), one per line
-│   ├── ai-engineering.md
-│   └── edge-ai.md
+│   ├── narrative-arcs.md   # Line pages (layout: hub); `groups` orders their essays
+│   └── ai-engineering.md
 ├── data/lines.yaml         # The sections and the section of each earlier essay
-├── data/talks.yaml         # Talks with open slides or code, for the home page and /speaking/
+├── data/talks.yaml         # Talks with open slides or code, for /speaking/
 ├── layouts/                # Theme overrides
 │   ├── post/list.html      # Complete archive, with a filter by line
 │   ├── _default/           # front (home page of both languages), single, hub, work, and the image hook
@@ -88,7 +87,7 @@ date: 2026-06-16
 title: "..."
 categories: ["Music Analysis", "LLMs"]
 tags: ["nlp", "embeddings", "..."]
-primary_line: narrative-arcs   # or ai-engineering, edge-ai, archive
+primary_line: narrative-arcs   # or ai-engineering, archive
 bridge_line: ai-engineering    # optional: also relevant to this line
 ---
 ```

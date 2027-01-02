@@ -111,7 +111,7 @@ z
     <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="26.856" y="32.532071" transform="rotate(-0 26.856 32.532071)">LangGraph: fijar el par de pasajes antes de interpretar el retorno</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="26.856" y="56.22768" transform="rotate(-0 26.856 56.22768)">Flujo v2, tal como se ejecutó · cada rama registra los identificadores de su evidencia · tope de 1.000 tokens por respuesta</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="26.856" y="56.22768" transform="rotate(-0 26.856 56.22768)">Flujo v2, tal como se ejecutó · cada rama registra qué pasajes entregó · tope de 1.000 tokens por respuesta</text>
    </g>
    <g id="text_3">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="43.5636" y="131.045705" transform="rotate(-0 43.5636 131.045705)">1 · Recuperar candidatos</text>
@@ -119,23 +119,23 @@ z
    <g id="text_4">
     <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(43.5636 156.709454)">Descripción del motivo → embedding (small)</text>
     <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(43.5636 169.129454)">Dos primeros bloques de la letra original</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(43.5636 182.781329)">Sin índice de fichas anotadas</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(43.5636 182.781329)">Se busca en la letra, no en nuestras notas</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="382.6296" y="131.485705" transform="rotate(-0 382.6296 131.485705)">2 · Aplicar la política de evidencia</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="382.6296" y="131.485705" transform="rotate(-0 382.6296 131.485705)">2 · Elegir el contexto</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 156.529454)">Dos bloques densos / extremos seleccionados /</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 169.129454)">todos los bloques conservados</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 181.729454)">Presupuestos de entrada desiguales</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 156.529454)">Búsqueda densa / el par /</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 169.129454)">todos los bloques</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 181.729454)">No tienen la misma extensión</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="721.6956" y="131.045705" transform="rotate(-0 721.6956 131.045705)">3 · Vincular el par</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="721.6956" y="131.045705" transform="rotate(-0 721.6956 131.045705)">3 · Nombrar el par</text>
    </g>
    <g id="text_8">
     <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 156.529454)">Se indican los ID de ambos pasajes</text>
     <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 169.129454)">Se mantiene el orden original</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 181.729454)">Si falta un objetivo, puede abstenerse</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 181.729454)">Si falta uno, puede abstenerse</text>
    </g>
    <g id="patch_8">
     <path d="M 289.300911 157.0068 
@@ -160,8 +160,8 @@ L 687.59308 159.0068
    </g>
    <g id="text_10">
     <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 319.955054)">OpenAI y Anthropic</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 332.735054)">Función + continuidad de la voz objetivo</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 346.206929)">Razón contextual + contralectura</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 332.735054)">Qué hace el motivo y si la voz es la misma</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(721.6956 346.206929)">Por qué, y otra lectura posible</text>
    </g>
    <g id="patch_10">
     <path d="M 837.666 205.310483 
@@ -176,8 +176,8 @@ L 835.666 258.389397
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="382.6296" y="294.471305" transform="rotate(-0 382.6296 294.471305)">5 · Comprobar el registro</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 319.955054)">Esquema, ID citados entre los expuestos</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 332.735054)">y vinculación de los objetivos</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 319.955054)">Formato, ID citados entre los entregados</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 332.735054)">y los dos pasajes atendidos</text>
     <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(382.6296 346.206929)">Sin veredicto literario automático</text>
    </g>
    <g id="patch_11">
@@ -210,7 +210,7 @@ L 309.60692 326.60368
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="36.684" y="464.79168" transform="rotate(-0 36.684 464.79168)">Qué garantiza el grafo</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(36.684 479.75304)">Un recorrido auditable de la pregunta a la evidencia expuesta y a la respuesta. Que dos políticas conserven los extremos es una decisión de diseño.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(36.684 479.75304)">Cada respuesta se puede seguir hasta los pasajes que recibió el modelo. En dos de los tres contextos, el par llega por diseño.</text>
     <text style="font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #617184" transform="translate(36.684 494.75304)">La cronología del mundo narrado, la identidad de la voz y que el texto respalde la interpretación siguen pidiendo una lectura crítica.</text>
    </g>
   </g>

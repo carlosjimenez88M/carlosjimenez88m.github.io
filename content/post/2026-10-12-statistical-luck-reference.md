@@ -2,9 +2,9 @@
 author: Carlos Daniel Jiménez
 date: 2026-10-05T09:00:00-05:00
 publishDate: 2026-10-05T09:00:00-05:00
-lastmod: 2026-10-05T10:29:17-05:00
+lastmod: 2027-01-01
 title: "What Can Statistics Mean by Luck?"
-description: "Being surprised and being fortunate are different judgments. A statistical account of luck must examine the reference distribution, the opportunities observed, and the boundary around control."
+description: "Fifteen right out of twenty is a 2% event if the usual rate is one half, and a 42% event if it is seven in ten. Luck depends on which you pick."
 categories: ["Applied Statistics"]
 tags: ["statistics", "luck", "uncertainty", "evaluation"]
 series: ["A Statistical Account of Luck"]
@@ -16,7 +16,7 @@ images: ["/img/luck/reference-distributions.png"]
 socialImageAlt: "Three reference distributions assign different upper-tail probabilities to fifteen successes in twenty attempts"
 readerGuide:
   summary: "Fifteen out of twenty can be a rarity or nothing special, depending on what you compare it with. This essay works out how far that choice moves a probability and, in a real case, even the sign of a difference, and asks what you'd have to declare before calling a result luck."
-  scope: "Exact probability calculations, primary-source reading, and a reproducible analysis of the public Berkeley admissions counts from 1973. Nobody's luck gets measured here."
+  scope: "Exact probability calculations, primary-source reading, and a reproducible analysis of the public Berkeley admissions counts from 1973. Nobody's luck gets measured here. The argument was reviewed by AI coding agents, not by another person."
   resources:
     - label: "Download code, results, and research notes"
       url: "/examples/luck-study.zip"
@@ -126,7 +126,7 @@ When higher isn't always better, define the utility or the loss first. The same 
 
 ## Not knowing the probability widens the forecast
 
-Up to here we knew $p$. Now suppose all we have is some earlier data, twelve successes in twenty trials, and that $p$ is fixed but unknown; given $p$, the earlier and later trials are independent Bernoulli draws. With a uniform prior, $p\sim\operatorname{Beta}(1,1)$, the posterior is $p\mid\text{earlier data}\sim\operatorname{Beta}(13,9)$. To predict a *new* batch of twenty trials, we integrate over it:
+Up to here we knew $p$. Now suppose all we have is some earlier data, twelve successes in twenty trials, and that $p$ is fixed but unknown; given $p$, the earlier and later trials are independent Bernoulli draws. Start from a uniform prior, $p\sim\operatorname{Beta}(1,1)$, which before the data treats every value of $p$ as equally plausible. After the data, what we believe about $p$, the posterior, is $p\mid\text{earlier data}\sim\operatorname{Beta}(13,9)$. To predict a *new* batch of twenty trials, we integrate over it:
 
 $$\Pr(K=k\mid\text{earlier data})={20\choose k}\frac{B(k+13,20-k+9)}{B(13,9)}.$$
 
@@ -174,7 +174,7 @@ $$\operatorname{Var}(K_b)=n\mu(1-\mu)+n(n-1)\tau^2.$$
 
 The first term is ordinary Bernoulli variation, and the second is the excess that trials in the same batch share. Under this model, with a common beta and conditional independence, many independent batches of at least two trials let you estimate the mean and also that excess, and report **between-batch heterogeneity** separately from **uncertainty about the population mean**. Collecting more batches gets us closer to the mean, but it doesn't make different environments alike. If every batch had a single trial, there would be nothing inside it to identify the second term with.
 
-With enough batches, this design can tell apart the two models we've described, a fixed probability and one that changes with the environment. Blaming the variation on an outage, on task difficulty, or on drift requires having recorded those things, and crossing the same tasks with several environments helps separate them. So when you evaluate AI, save the task and session ids, the timestamps, the tool versions, and the occasion of every repetition. Those fields decide which comparisons you'll be able to make later.
+With enough batches, this design can tell apart the two models we've described, a fixed probability and one that changes with the environment. Blaming the variation on an outage, on task difficulty, or on drift (a system that changes over time) requires having recorded those things, and crossing the same tasks with several environments helps separate them. So when you evaluate AI, save the task and session ids, the timestamps, the tool versions, and the occasion of every repetition. Those fields decide which comparisons you'll be able to make later.
 
 ## From control to intervention
 
@@ -186,7 +186,7 @@ $$Y(a)=g(a,X,U),\qquad
 
 Setting an action is different from selecting the cases that happened to take it, and [Pearl](https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf) gives that difference a formal language in structural causal models. Before estimating the contrast, define which policies are feasible, with what budget, for which outcome, and in which population. Random assignment gives you evidence about a policy's effect. An observational comparison has to give a defensible account of confounding and of the overlap in prior conditions.
 
-For an agent, the change could be its retry policy. Try several on independently sampled environments, with paired runs when a controlled test harness allows it; inject a specific failure into a tool, and measure whether recovery depends on the policy. That shows you which failures an action changes and what environmental variation remains under each one. What you get is the causal effect of a feasible intervention. How much of what happened was a person's own doing is another matter, and the experiment doesn't answer it. The replay protocol, with its assumptions, is in the third essay.
+For an agent, the change could be its retry policy. Try several on independently sampled environments, with paired runs when a controlled test setup allows it; inject a specific failure into a tool, and measure whether recovery depends on the policy. That shows you which failures an action changes and what environmental variation remains under each one. What you get is the causal effect of a feasible intervention. How much of what happened was a person's own doing is another matter, and the experiment doesn't answer it. The protocol for re-running a recorded case, with its assumptions, is in the third essay.
 
 ## The reference has to be checked too
 
@@ -204,4 +204,4 @@ That tells us how surprising it was, and nothing yet about its causes. For the r
 
 All of this costs more than admiring a number. We have to commit to a reference before we know the answer, and accept that sometimes the result we were about to celebrate was ordinary.
 
-The [study package](/examples/luck-study.zip) has the calculations, the public admissions table and where it came from, the notes on sources, and the record of the critical review. The next essay asks how much of what we see in a winner is performance that repeats, and how much it owes to the occasion.
+The [study package](/examples/luck-study.zip) has the calculations, the public admissions table and where it came from, the notes on sources, and the record of the critical review, done by AI agents. The next essay asks how much of what we see in a winner is performance that repeats, and how much it owes to the occasion.

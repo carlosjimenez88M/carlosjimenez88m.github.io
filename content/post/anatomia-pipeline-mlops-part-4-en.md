@@ -2,6 +2,7 @@
 translationKey: "mlops-anatomy-4"
 title: "Anatomy of an MLOps Pipeline - Part 4: A Drift Check That Never Sees Production"
 date: 2026-12-29T08:00:00-06:00
+lastmod: 2027-01-01
 draft: false
 tags: ["mlops", "production", "data-drift", "monitoring"]
 categories: ["MLOps", "Engineering"]
@@ -13,18 +14,22 @@ socialImageAlt: "A drift check that never sees production."
 editorialNote:
   date: "December 29, 2026"
   text: "This article describes the project in February 2026, when the API logged its figures to Weights & Biases. The bug in the API has since been fixed ([pull request 1](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)), and those figures now go to MLflow, with the model's version number when it's loaded from the registry. What this part proposes was still missing on December 29, 2026: the drift check compares the same two files, and the API doesn't store the requests. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the move to MLflow, with a new run."
+gist:
+  holds: "As it ships, the drift check compares two parts of the same dataset, so it can't say anything about production. With a simulated 40% rise in income, PSI goes from 0.003 to 0.468."
+  fails: "That the 0.2 threshold suits your case, or that the alerts work in production. The drift is simulated and the API has no traffic."
+  who: "The project is mine. Some January commits and several of the December ones were written with Claude, and those commits say so. The commit that fixes the API's preprocessing doesn't mention Claude. The figures were measured locally in December 2026, with the corrected pipeline from Part 3. The January 1, 2027 corrections were made by an AI agent (Claude)."
 readerGuide:
   summary: "This project's API can log its average prediction, and nothing compares it with the test set's. The weekly drift check isn't active, and what it would compare are two parts of the same dataset. To find out whether a deployed model still works, you need the requests it received, each with its prediction and the exact version that answered."
   scope: "One project, on the California Housing dataset, with no real traffic: the drift is simulated and the dashboard is a sketch. The figures are local measurements on the test set. The repository is described as of February 2026 (commit 22f75b5), and the alert thresholds are starting points that depend on your application."
 ---
 
-> **Complete MLOps Series:** [← Part 1: Pipeline](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | [← Part 3: Testing and Serving Skew](/post/anatomia-pipeline-mlops-part-3-en/) | **Part 4 (current)**
+> **The series:** [← Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/) | [← Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-en/) | [← Part 3: Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/) | **Part 4 (current)**
 
 On average, this project's model values the districts in its test set at $205,502. Prepare those same districts the way its API did and the average comes out at $313,737. [Part 3](/post/anatomia-pipeline-mlops-part-3-en/) measures that bug and fixes it.
 
 If it happened in production, who would notice?
 
-Until December 29, 2026, these sections were the end of Part 3, which asks whether the model that answers is the one you evaluated. The question here is whether it still works once real requests come in.
+Part 3 asks whether the model that answers is the one you evaluated. Here the question is whether it still works once real requests come in.
 
 ## The API can log the clue, but nothing compares it
 
@@ -38,10 +43,13 @@ wandb.log({
     "prediction/max": max(predictions),
     "performance/response_time_ms": response_time_ms,
     "model/version": model_version,
+    # ...
 })
 ```
 
 The bug would show up there. Across all those districts, the average prediction would be $313,737, and nothing in the repo compares it with the test set's $205,502.
+
+For requests of up to 100 districts, the logger also saves each predicted price with two of the district's nine fields, income and housing age. That isn't enough to run the row through the model again.
 
 ## The drift check compares the dataset with itself {#drift}
 
@@ -51,7 +59,7 @@ In Chapter 8 of *Designing Machine Learning Systems*, Huyen distinguishes three 
 
 ```python
 # Training data (1990 census), median_income in tens of thousands of dollars
-#   mean = 3.87
+#   mean = 3.88
 
 # Hypothetical production data, after years of rising wages
 #   mean = 5.50
@@ -63,7 +71,7 @@ If the prices themselves go up, what moves is the distribution of what you're pr
 
 ```python
 # Training data (1990 census)
-#   mean median_house_value = 206,856
+#   mean median_house_value = 207,195
 
 # Hypothetical production data, after a real estate boom
 #   mean median_house_value = 400,000
@@ -122,7 +130,7 @@ simulated +10% income  PSI=0.0325  KS p-value=1.2e-19
 simulated +40% income  PSI=0.4680  KS p-value=8.7e-249
 ```
 
-Look at the second row. With a 10% increase, KS shouts (p = 1.2e-19) and PSI doesn't flinch (0.03). With thousands of rows, KS detects differences that are real but small, and a `p < 0.05` alert would go off all the time. That's why I'd use PSI for the alert and KS to investigate.
+Look at the second row. With a 10% increase, KS gives p = 1.2e-19, as clear a signal as you could ask for, and PSI stays at 0.03, well below its lowest threshold. With thousands of rows, KS detects differences that are real but small, and a `p < 0.05` alert would go off all the time. That's why I'd use PSI for the alert and KS to investigate.
 
 If you don't want to write each test, Evidently picks one per column and builds the report (this is its API from version 0.7 on):
 
@@ -213,9 +221,9 @@ NEAR BAY         22.10     436
 NEAR OCEAN       20.57     572
 ```
 
-The overall average, 20.40%, hides that the model misses more in the inland districts than near the coast. And look at `ISLAND`: 50.45% is alarming until you see that it's a single row. Always publish the count next to the error.
+The overall average, 20.40%, hides a range. In the districts less than an hour from the ocean (`<1H OCEAN`) the error is 17.94%, and inland it's 23.08%. By the bay it's almost as high, 22.10%. And look at `ISLAND`: 50.45% is alarming until you see that it's a single row. Always publish the count next to the error.
 
-Some faults can be caught before the actual prices arrive. If the predictions hardly vary, the model may be broken or the features may be arriving wrong. An input far above the training maximum deserves a warning too. Latency calls for percentiles, because the slowest requests get lost in an average.
+Some faults can be caught before the actual prices arrive. If the predictions hardly vary, the model may be broken or the features may be arriving wrong. An input far above the training maximum deserves a warning too. Latency, the time each request takes, calls for percentiles, because the slowest requests get lost in an average. The 99th percentile (p99) is the time that 99 of every 100 requests stay under. Half stay under the p50.
 
 ```python
 # Is the model always predicting the same value?
@@ -295,7 +303,7 @@ All of that fits on a W&B or Grafana dashboard. This is an illustrative layout, 
 
 ## The API starts even when MLflow is down {#fallback}
 
-This resilience pattern is well solved. When it starts, the API looks for the model in several places, in order, until it finds one. This is how the `ModelLoader` in `api/app/core/model_loader.py` does it (simplified):
+This part of the API does work. When it starts, the API looks for the model in several places, in order, until it finds one. This is how the `ModelLoader` in `api/app/core/model_loader.py` does it (simplified):
 
 ```python
 def load_model(self) -> Any:
@@ -349,7 +357,7 @@ docker run -v $(pwd)/models:/app/models \
            housing-api
 ```
 
-The cost looks a lot like the problem in Part 3. The three sources may hold different versions, and the API would start with an old model without complaining. That's why each response should be logged with an exact version. The `model_version` the API logs doesn't always have one: when the model comes from GCS or from disk, it's just the file name.
+The cost looks a lot like the problem in Part 3. The three sources may hold different versions, and the API would start with an old model without complaining. That's why each response should be logged with an exact version. The `model_version` the February API logs often isn't exact. With the production setup above it's the alias, `models:/housing_price_model@production`, which can move to another version. When the model comes from GCS or from disk, it's just the file name.
 
 ### When the network fails, starting up can take minutes
 
@@ -473,4 +481,4 @@ It does ask for two things up front: an exact version in every answer, which the
 
 ---
 
-**[← Part 3: Testing, Serving Skew, and Production Readiness](/post/anatomia-pipeline-mlops-part-3-en/)** | **[Part 1: Pipeline and Orchestration](/post/anatomia-pipeline-mlops-part-1-en/)**
+**[← Part 3: The Same Model at Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/)** | **[Part 1: The Model That Won Wasn't the One Registered](/post/anatomia-pipeline-mlops-part-1-en/)**

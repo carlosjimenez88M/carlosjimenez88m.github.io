@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 352" role="img" lang="es" aria-labelledby="title description">
+<title id="title">El orden real se confunde con órdenes al azar</title>
+<desc id="description">Parecido medio entre canciones vecinas, medido con ocho notas temáticas que puso un modelo. Describe esas notas, no la intención de nadie.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="352" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">El orden real se confunde con órdenes al azar</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Parecido medio entre canciones vecinas, medido con ocho notas temáticas que puso un modelo. Describe esas notas, no la intención de nadie.</text>
+<rect x="30.0" y="85.5" width="12.0" height="12.0" fill="#008f83"/>
+<text x="48.0" y="96.0" font-size="12.5" fill="#24343a">Orden del álbum</text>
+<rect x="167.1" y="85.5" width="12.0" height="12.0" fill="#cfd8d5"/>
+<text x="185.1" y="96.0" font-size="12.5" fill="#24343a">95 % central de 10.000 órdenes barajados; la raya es su media</text>
+<line x1="230.0" y1="121.5" x2="230.0" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="230.0" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0,5</text>
+<line x1="427.5" y1="121.5" x2="427.5" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="427.5" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0,6</text>
+<line x1="625.0" y1="121.5" x2="625.0" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="625.0" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0,7</text>
+<line x1="822.5" y1="121.5" x2="822.5" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="822.5" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0,8</text>
+<line x1="1020.0" y1="121.5" x2="1020.0" y2="321.5" stroke="#dfe5e2" stroke-width="1"/>
+<text x="1020.0" y="336.5" font-size="12" fill="#52666e" text-anchor="middle">0,9</text>
+<text x="30.0" y="151.5" font-size="14" fill="#24343a" font-weight="700">Californication</text>
+<line x1="734.8" y1="146.5" x2="891.2" y2="146.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="811.8" y1="139.5" x2="811.8" y2="153.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="881.2" cy="146.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="881.2" y="134.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0,830</text>
+<text x="30.0" y="201.5" font-size="14" fill="#24343a" font-weight="700">Infest</text>
+<line x1="812.8" y1="196.5" x2="960.8" y2="196.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="884.7" y1="189.5" x2="884.7" y2="203.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="922.5" cy="196.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="922.5" y="184.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0,851</text>
+<text x="30.0" y="251.5" font-size="14" fill="#24343a" font-weight="700">Abbey Road</text>
+<line x1="348.7" y1="246.5" x2="644.2" y2="246.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="493.3" y1="239.5" x2="493.3" y2="253.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="472.7" cy="246.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="472.7" y="234.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0,623</text>
+<text x="30.0" y="301.5" font-size="14" fill="#24343a" font-weight="700">De todas las flores</text>
+<line x1="626.4" y1="296.5" x2="851.2" y2="296.5" stroke="#cfd8d5" stroke-width="10" stroke-linecap="round"/>
+<line x1="735.2" y1="289.5" x2="735.2" y2="303.5" stroke="#52666e" stroke-width="2"/>
+<circle cx="785.3" cy="296.5" r="6.5" fill="#008f83" fill-opacity="1" stroke="#fbfaf6" stroke-width="1.2"/>
+<text x="785.3" y="284.5" font-size="12" fill="#008f83" font-weight="700" text-anchor="middle">0,781</text>
+</g>
+</svg>

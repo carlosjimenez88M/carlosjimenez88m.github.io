@@ -1,216 +1,56 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="995.904pt" height="442.62pt" viewBox="0 0 995.904 442.62" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-16T10:24:16.314204</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Motif arcs study</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 442.62 
-L 995.904 442.62 
-L 995.904 0 
-L 0 0 
-z
-" style="fill: #ffffff"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 23.885568 175.49046 
-L 325.207296 175.49046 
-Q 333.059328 175.49046 333.059328 172.0647 
-L 333.059328 73.5741 
-Q 333.059328 70.14834 325.207296 70.14834 
-L 23.885568 70.14834 
-Q 16.033536 70.14834 16.033536 73.5741 
-L 16.033536 172.0647 
-Q 16.033536 175.49046 23.885568 175.49046 
-z
-" clip-path="url(#p2df8e2fb75)" style="fill: #f5f7fa; stroke: #e4eaf0; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 352.689408 175.49046 
-L 654.011136 175.49046 
-Q 661.863168 175.49046 661.863168 172.0647 
-L 661.863168 73.5741 
-Q 661.863168 70.14834 654.011136 70.14834 
-L 352.689408 70.14834 
-Q 344.837376 70.14834 344.837376 73.5741 
-L 344.837376 172.0647 
-Q 344.837376 175.49046 352.689408 175.49046 
-z
-" clip-path="url(#p2df8e2fb75)" style="fill: #f5f7fa; stroke: #e4eaf0; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 681.493248 175.49046 
-L 982.814976 175.49046 
-Q 990.667008 175.49046 990.667008 172.0647 
-L 990.667008 73.5741 
-Q 990.667008 70.14834 982.814976 70.14834 
-L 681.493248 70.14834 
-Q 673.641216 70.14834 673.641216 73.5741 
-L 673.641216 172.0647 
-Q 673.641216 175.49046 681.493248 175.49046 
-z
-" clip-path="url(#p2df8e2fb75)" style="fill: #f5f7fa; stroke: #e4eaf0; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 23.885568 346.77846 
-L 325.207296 346.77846 
-Q 333.059328 346.77846 333.059328 343.3527 
-L 333.059328 244.8621 
-Q 333.059328 241.43634 325.207296 241.43634 
-L 23.885568 241.43634 
-Q 16.033536 241.43634 16.033536 244.8621 
-L 16.033536 343.3527 
-Q 16.033536 346.77846 23.885568 346.77846 
-z
-" clip-path="url(#p2df8e2fb75)" style="fill: #f5f7fa; stroke: #e4eaf0; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 352.689408 346.77846 
-L 654.011136 346.77846 
-Q 661.863168 346.77846 661.863168 343.3527 
-L 661.863168 244.8621 
-Q 661.863168 241.43634 654.011136 241.43634 
-L 352.689408 241.43634 
-Q 344.837376 241.43634 344.837376 244.8621 
-L 344.837376 343.3527 
-Q 344.837376 346.77846 352.689408 346.77846 
-z
-" clip-path="url(#p2df8e2fb75)" style="fill: #f5f7fa; stroke: #e4eaf0; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 681.493248 346.77846 
-L 982.814976 346.77846 
-Q 990.667008 346.77846 990.667008 343.3527 
-L 990.667008 244.8621 
-Q 990.667008 241.43634 982.814976 241.43634 
-L 681.493248 241.43634 
-Q 673.641216 241.43634 673.641216 244.8621 
-L 673.641216 343.3527 
-Q 673.641216 346.77846 681.493248 346.77846 
-z
-" clip-path="url(#p2df8e2fb75)" style="fill: #f5f7fa; stroke: #e4eaf0; stroke-width: 0.8; stroke-linejoin: miter"/>
-   </g>
-   <g id="line2d_1">
-    <path d="M 331.09632 122.8194 
-L 350.7264 122.8194 
-" clip-path="url(#p2df8e2fb75)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #6859a5; stroke-width: 1.1"/>
-   </g>
-   <g id="line2d_2">
-    <path d="M 659.90016 122.8194 
-L 679.53024 122.8194 
-" clip-path="url(#p2df8e2fb75)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #6859a5; stroke-width: 1.1"/>
-   </g>
-   <g id="line2d_3">
-    <path d="M 331.09632 294.1074 
-L 350.7264 294.1074 
-" clip-path="url(#p2df8e2fb75)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #6859a5; stroke-width: 1.1"/>
-   </g>
-   <g id="line2d_4">
-    <path d="M 659.90016 294.1074 
-L 679.53024 294.1074 
-" clip-path="url(#p2df8e2fb75)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #6859a5; stroke-width: 1.1"/>
-   </g>
-   <g id="text_1">
-    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="21.92256" y="23.738287" transform="rotate(-0 21.92256 23.738287)">Metallica: el mandato vuelve después del reclamo</text>
-   </g>
-   <g id="text_2">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="21.92256" y="33.268572" transform="rotate(-0 21.92256 33.268572)">Primera aparición · contexto pertinente · retorno elegido. El contexto puede estar dentro del retorno; no son tres sucesos consecutivos.</text>
-   </g>
-   <g id="text_3">
-    <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #6859a5" x="21.92256" y="67.248619" transform="rotate(-0 21.92256 67.248619)">Master of Puppets  ·  Una postura cuestionada</text>
-   </g>
-   <g id="text_4">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="33.700608" y="85.454738" transform="rotate(-0 33.700608 85.454738)">Habla el control</text>
-   </g>
-   <g id="text_5">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(33.700608 99.261338)">Una fuerza dominante se atribuye poder</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(33.700608 111.411338)">sobre quien depende de ella.</text>
-   </g>
-   <g id="text_6">
-    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="33.700608" y="165.932695" transform="rotate(-0 33.700608 165.932695)">S032:B003</text>
-   </g>
-   <g id="text_7">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="362.504448" y="85.454738" transform="rotate(-0 362.504448 85.454738)">La dependencia protesta</text>
-   </g>
-   <g id="text_8">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(362.504448 99.261338)">Una voz reclama promesas incumplidas y</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(362.504448 111.591338)">pide reparación.</text>
-   </g>
-   <g id="text_9">
-    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="362.504448" y="165.932695" transform="rotate(-0 362.504448 165.932695)">S032:B007 · S032:B008 · S032:B009</text>
-   </g>
-   <g id="text_10">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="691.308288" y="85.454738" transform="rotate(-0 691.308288 85.454738)">Vuelve el mandato</text>
-   </g>
-   <g id="text_11">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(691.308288 100.313213)">La afirmación de control vuelve</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(691.308288 111.591338)">después del reclamo; no se narra una</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(691.308288 124.433212)">salida.</text>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="691.308288" y="165.932695" transform="rotate(-0 691.308288 165.932695)">S032:B010</text>
-   </g>
-   <g id="text_13">
-    <text style="font-size: 9.1px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="26.83008" y="190.540511" transform="rotate(-0 26.83008 190.540511)">La postura del controlador persiste, mientras el reclamo permite otra lectura de su retorno.</text>
-   </g>
-   <g id="text_14">
-    <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #6859a5" x="21.92256" y="238.536619" transform="rotate(-0 21.92256 238.536619)">Welcome Home (Sanitarium)  ·  Conflicto sin salida probada</text>
-   </g>
-   <g id="text_15">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="33.700608" y="257.142738" transform="rotate(-0 33.700608 257.142738)">Una petición de distancia</text>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(33.700608 270.549337)">Una voz confinada pide que cese el</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(33.700608 283.571213)">control intrusivo.</text>
-   </g>
-   <g id="text_17">
-    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="33.700608" y="337.220695" transform="rotate(-0 33.700608 337.220695)">S034:B003</text>
-   </g>
-   <g id="text_18">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="362.504448" y="257.142738" transform="rotate(-0 362.504448 257.142738)">Cuidado y coerción</text>
-   </g>
-   <g id="text_19">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(362.504448 270.729337)">La justificación institucional aparece</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(362.504448 282.699337)">junto a resistencia colectiva.</text>
-   </g>
-   <g id="text_20">
-    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="362.504448" y="337.220695" transform="rotate(-0 362.504448 337.220695)">S034:B004</text>
-   </g>
-   <g id="text_21">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="691.308288" y="257.142738" transform="rotate(-0 691.308288 257.142738)">La petición se repite</text>
-   </g>
-   <g id="text_22">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(691.308288 270.729337)">La petición vuelve al lado de una</text>
-    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #17212b" transform="translate(691.308288 282.879338)">explicación discutida del encierro.</text>
-   </g>
-   <g id="text_23">
-    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #617184" x="691.308288" y="337.220695" transform="rotate(-0 691.308288 337.220695)">S034:B005</text>
-   </g>
-   <g id="text_24">
-    <text style="font-size: 9.1px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #17212b" x="26.83008" y="362.010511" transform="rotate(-0 26.83008 362.010511)">La violencia posterior pertenece al contexto que viene después; no a un hecho anterior que cause este retorno.</text>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="p2df8e2fb75">
-   <rect x="7.2" y="7.2" width="981.504" height="428.22"/>
-  </clipPath>
- </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title description" xml:lang="es">
+<title id="title">Metallica: el mandato vuelve después del reclamo</title>
+<desc id="description">Tres tarjetas por canción: primera aparición, contexto y retorno.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="900" height="440" fill="#fcfcfb"/>
+<text x="16.0" y="35.2" font-size="19" fill="#0b0b0b" font-weight="700">Metallica: el mandato vuelve después del reclamo</text>
+<text x="16.0" y="56.7" font-size="13" fill="#52514e">Cada canción: primera aparición, contexto pertinente, retorno elegido. El contexto puede estar dentro del retorno; no son tres sucesos consecutivos.</text>
+<text x="16.0" y="95.7" font-size="15.5" fill="#6b55a0" font-weight="700">Master of Puppets · Una postura cuestionada</text>
+<rect x="16.0" y="103.7" width="280.0" height="115.0" fill="#f4f5f7" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<rect x="16.0" y="103.7" width="4.0" height="115.0" fill="#6b55a0"/>
+<text x="32.0" y="124.7" font-size="12.5" fill="#52514e">Primera aparición</text>
+<text x="284.0" y="124.7" font-size="12.5" fill="#52514e" text-anchor="end">B003</text>
+<text x="32.0" y="144.7" font-size="14.5" fill="#0b0b0b" font-weight="700">Habla el control</text>
+<text x="32.0" y="164.7" font-size="14" fill="#0b0b0b">Una fuerza dominante se atribuye</text>
+<text x="32.0" y="183.7" font-size="14" fill="#0b0b0b">poder sobre quien depende de ella.</text>
+<rect x="310.0" y="103.7" width="280.0" height="115.0" fill="#f4f5f7" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<rect x="310.0" y="103.7" width="4.0" height="115.0" fill="#6b55a0"/>
+<text x="326.0" y="124.7" font-size="12.5" fill="#52514e">Contexto</text>
+<text x="578.0" y="124.7" font-size="12.5" fill="#52514e" text-anchor="end">B007 · B008 · B009</text>
+<text x="326.0" y="144.7" font-size="14.5" fill="#0b0b0b" font-weight="700">La dependencia protesta</text>
+<text x="326.0" y="164.7" font-size="14" fill="#0b0b0b">Una voz reclama promesas</text>
+<text x="326.0" y="183.7" font-size="14" fill="#0b0b0b">incumplidas y pide reparación.</text>
+<rect x="604.0" y="103.7" width="280.0" height="115.0" fill="#f4f5f7" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<rect x="604.0" y="103.7" width="4.0" height="115.0" fill="#6b55a0"/>
+<text x="620.0" y="124.7" font-size="12.5" fill="#52514e">Retorno</text>
+<text x="872.0" y="124.7" font-size="12.5" fill="#52514e" text-anchor="end">B010</text>
+<text x="620.0" y="144.7" font-size="14.5" fill="#0b0b0b" font-weight="700">Vuelve el mandato</text>
+<text x="620.0" y="164.7" font-size="14" fill="#0b0b0b">La afirmación de control vuelve</text>
+<text x="620.0" y="183.7" font-size="14" fill="#0b0b0b">después del reclamo; no se narra una</text>
+<text x="620.0" y="202.7" font-size="14" fill="#0b0b0b">salida.</text>
+<text x="16.0" y="240.9" font-size="13.5" fill="#52514e">La postura del controlador persiste, mientras el reclamo permite otra lectura de su retorno.</text>
+<text x="16.0" y="283.8" font-size="15.5" fill="#6b55a0" font-weight="700">Welcome Home (Sanitarium) · Conflicto sin salida probada</text>
+<rect x="16.0" y="291.8" width="280.0" height="96.0" fill="#f4f5f7" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<rect x="16.0" y="291.8" width="4.0" height="96.0" fill="#6b55a0"/>
+<text x="32.0" y="312.8" font-size="12.5" fill="#52514e">Primera aparición</text>
+<text x="284.0" y="312.8" font-size="12.5" fill="#52514e" text-anchor="end">B003</text>
+<text x="32.0" y="332.8" font-size="14.5" fill="#0b0b0b" font-weight="700">Una petición de distancia</text>
+<text x="32.0" y="352.8" font-size="14" fill="#0b0b0b">Una voz confinada pide que cese el</text>
+<text x="32.0" y="371.8" font-size="14" fill="#0b0b0b">control intrusivo.</text>
+<rect x="310.0" y="291.8" width="280.0" height="96.0" fill="#f4f5f7" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<rect x="310.0" y="291.8" width="4.0" height="96.0" fill="#6b55a0"/>
+<text x="326.0" y="312.8" font-size="12.5" fill="#52514e">Contexto</text>
+<text x="578.0" y="312.8" font-size="12.5" fill="#52514e" text-anchor="end">B004</text>
+<text x="326.0" y="332.8" font-size="14.5" fill="#0b0b0b" font-weight="700">Cuidado y coerción</text>
+<text x="326.0" y="352.8" font-size="14" fill="#0b0b0b">La justificación institucional aparece</text>
+<text x="326.0" y="371.8" font-size="14" fill="#0b0b0b">junto a resistencia colectiva.</text>
+<rect x="604.0" y="291.8" width="280.0" height="96.0" fill="#f4f5f7" stroke="#e1e0d9" stroke-width="1" rx="6"/>
+<rect x="604.0" y="291.8" width="4.0" height="96.0" fill="#6b55a0"/>
+<text x="620.0" y="312.8" font-size="12.5" fill="#52514e">Retorno</text>
+<text x="872.0" y="312.8" font-size="12.5" fill="#52514e" text-anchor="end">B005</text>
+<text x="620.0" y="332.8" font-size="14.5" fill="#0b0b0b" font-weight="700">La petición se repite</text>
+<text x="620.0" y="352.8" font-size="14" fill="#0b0b0b">La petición vuelve al lado de una</text>
+<text x="620.0" y="371.8" font-size="14" fill="#0b0b0b">explicación discutida del encierro.</text>
+<text x="16.0" y="410.0" font-size="13.5" fill="#52514e">La violencia posterior pertenece al contexto que viene después; no a un hecho anterior que cause este retorno.</text>
+</g>
 </svg>

@@ -19,7 +19,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from matplotlib.text import Text
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import Formatter, FuncFormatter
 
 pd.set_option('future.infer_string', False)
 
@@ -67,6 +67,13 @@ def style():
 
 
 OUT_LANG = 'es'
+
+
+def pct(v: float) -> str:
+    """Porcentaje a la española, con espacio fino; tr() quita el espacio en inglés."""
+    return f'{v:.0%}'.replace('%', '\u202f%')
+
+
 # Traducción de las figuras al inglés: coincidencia exacta (ignorando saltos de línea) y patrones para textos con cifras.
 EN = {
     'Del afuera al adentro: dónde sitúa cada canción la amenaza': 'From outside to inside: where each song places the threat',
@@ -96,7 +103,7 @@ EN = {
     'Media por período: ¿afuera o adentro?': 'Mean by period: outside or inside?',
     'Media por período: ¿huir o enfrentar?': 'Mean by period: flee or confront?',
     '−1 afuera': '−1\noutside', '+1 adentro': '+1\ninside', '−1 huir': '−1\nflee', '+1 enfrentar': '+1\nconfront',
-    'Media, IC 90 %': 'Mean, 90% CI', 'Inglés': 'English', 'Español': 'Spanish',
+    'Media, IC 90\u202f%': 'Mean, 90% CI', 'Inglés': 'English', 'Español': 'Spanish',
     'Lo primero que un embedding ve en una letra es el idioma': 'The first thing an embedding sees in a lyric is its language',
     'UMAP de los 1.137 bloques, coloreados por idioma. Retirar la media de cada idioma libera la geometría para el contenido.':
         "UMAP of the 1,137 blocks, colored by language. Removing each language's mean frees the geometry for content.",
@@ -125,10 +132,11 @@ EN = {
     'Cómo se mueve una canción: el estado de la voz, bloque a bloque': 'How a song moves: the state of the voice, block by block',
     'Cada fila son dos tiras, una por lectura anonimizada, en el orden de la letra (estribillos repetidos incluidos). Derecha: forma del arco.':
         'Each row holds two strips, one per anonymized reading, in lyric order (repeated choruses included). Right: arc shape.',
-    'Estados de los lectores sin textos de la letra. El ancho de cada bloque es proporcional a su posición, no a su duración en el audio.':
-        "Readers' states, without lyric text. Each block's width reflects its position, not its duration in the audio.",
+    'Estados de los lectores sin textos de la letra. Los bloques de una canción tienen todos el mismo ancho: no mide su duración en el audio.':
+        "Readers' states, without lyric text. All blocks of a song have the same width: it does not measure duration in the audio.",
     'amenaza, miedo': 'threat, fear', 'evitación': 'avoidance', 'súplica, pérdida, confesión': 'plea, loss, confession',
-    'reflexión': 'reflection', 'deseo, cuidado': 'desire, care', 'desafío': 'defiance', 'agencia': 'agency',
+    'reflexión': 'reflection', 'deseo': 'desire', 'cuidado, celebración': 'care, celebration',
+    'desafío, agencia': 'defiance, agency', 'sin estado (relleno)': 'no state (filler)',
     'inicio de la letra': 'start of lyric', 'mitad': 'middle',
     'Los subtemas del miedo: de la guerra y la calle a la salud mental': "Fear's subtopics: from war and the street to mental health",
     'Porcentaje de canciones con miedo cuyo contexto incluye el subtema (lectores; multietiqueta). Filas agrupadas: afuera, cerca, adentro.':
@@ -161,8 +169,6 @@ EN_PATTERNS = [
      r'The axis separates "inside" from "outside" songs with AUC \3.'),
     (r'^UMAP de (\d+) pasajes de miedo \(color: lectores\)$', r'UMAP of \1 fear passages (color: readers)'),
     (r'^mediana ', 'median '),
-    (r'^(\d+) %$', r'\1%'),
-    (r'\n(\d+) lecturas$', r'\n\1 readings'),
     (r'^(.*) \((\d+)\)$', None),  # etiqueta de leyenda con recuento: se traduce la parte de texto
 ]
 
@@ -179,7 +185,10 @@ def tr(text: str) -> str:
         return out
     if ' / ' in text and all(p in EN for p in text.split(' / ')):
         return ' / '.join(EN[p] for p in text.split(' / '))
-    out = text
+    m = re.match(r'^(.+)\n(\d+) lecturas$', text)
+    if m:
+        return f'{EN.get(m.group(1), m.group(1))}\n{m.group(2)} readings'
+    out = re.sub(r'(\d)[ \u202f]%', r'\1%', text)
     for pattern, repl in EN_PATTERNS:
         m = re.match(pattern, out, flags=re.S)
         if repl is None and m and m.group(1) in EN:
@@ -190,11 +199,24 @@ def tr(text: str) -> str:
     return out
 
 
+class TranslatedFormatter(Formatter):
+    """Traduce las marcas de un eje. Pasa las posiciones al formateador original: sin ellas,
+    el numérico de matplotlib devuelve etiquetas vacías."""
+
+    def __init__(self, base):
+        self.base = base
+
+    def set_locs(self, locs):
+        self.base.set_locs(locs)
+
+    def __call__(self, x, pos=None):
+        return tr(self.base(x, pos))
+
+
 def translate_figure(fig):
     for ax in fig.axes:
         for axis in (ax.xaxis, ax.yaxis):
-            fmt = axis.get_major_formatter()
-            axis.set_major_formatter(FuncFormatter(lambda x, pos, f=fmt: tr(f(x, pos))))
+            axis.set_major_formatter(TranslatedFormatter(axis.get_major_formatter()))
     for text in fig.findobj(Text):
         text.set_text(tr(text.get_text()))
 
@@ -281,11 +303,11 @@ def stacked_rows(ax, data: pd.DataFrame, spec, min_label=.09, fontsize=8.5):
             if v >= min_label:
                 r, g, b = matplotlib.colors.to_rgb(color)
                 ink = INK if (.299 * r + .587 * g + .114 * b) > .55 else 'white'
-                ax.text(left + v / 2, i, f'{v:.0%}', ha='center', va='center', fontsize=fontsize, color=ink)
+                ax.text(left + v / 2, i, pct(v), ha='center', va='center', fontsize=fontsize, color=ink)
             left += v
     ax.set_xlim(0, 1)
     ax.set_xticks([0, .25, .5, .75, 1])
-    ax.set_xticklabels(['0', '25 %', '50 %', '75 %', '100 %'], fontsize=8.5)
+    ax.set_xticklabels(['0', '25\u202f%', '50\u202f%', '75\u202f%', '100\u202f%'], fontsize=8.5)
     ax.spines['left'].set_visible(False)
     ax.tick_params(axis='y', length=0)
 
@@ -423,13 +445,14 @@ def fig_compass(table: pd.DataFrame, means: pd.DataFrame):
     place_labels(ax, lab.interiorizacion_fear.values, lab.agencia_all.values,
                  [f'{t} ’{str(y)[2:]}' for t, y in zip(lab.title, lab.year)])
     ax.set_xlabel('la amenaza está afuera   ·   ·   ·   la amenaza está adentro', fontsize=9.5)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:.1f}'.replace('.', ',').replace('-', '−')))
     ax.set_ylabel('huir, suplicar, rendirse   ·   ·   ·   enfrentar, decidir', fontsize=9.5)
     ax.legend(loc='upper left', bbox_to_anchor=(0, -.09), ncol=2, fontsize=8.5, handletextpad=.3)
     ax.set_title('Cada canción con miedo; color = lugar de la amenaza según los lectores', fontsize=10)
     dot_whisker(fig.add_subplot(gs[0, 1]), means, 'interiorizacion_fear', 'Media por período: ¿afuera o adentro?', 'afuera', 'adentro')
     ax2 = fig.add_subplot(gs[1, 1])
     dot_whisker(ax2, means, 'agencia_all', 'Media por período: ¿huir o enfrentar?', 'huir', 'enfrentar')
-    ax2.legend(handles=[Line2D([], [], marker='o', ls='', color=PCOL[2000], markersize=7, label='Media, IC 90 %'),
+    ax2.legend(handles=[Line2D([], [], marker='o', ls='', color=PCOL[2000], markersize=7, label='Media, IC 90\u202f%'),
                         Line2D([], [], marker='o', ls='', markerfacecolor=SURFACE, markeredgecolor=INK2, markersize=5, label='Inglés'),
                         Line2D([], [], marker='s', ls='', markerfacecolor=SURFACE, markeredgecolor=INK2, markersize=5, label='Español')],
                loc='upper left', bbox_to_anchor=(0, -.42), ncol=3, fontsize=8.5, handletextpad=.3)
@@ -458,7 +481,7 @@ def fig_language(maps: pd.DataFrame, neighbors: pd.DataFrame):
             sp.set_visible(False)
         purity = neighbors[(neighbors.encoder == enc) & (neighbors.variant == var)].same_language_neighbors.iloc[0]
         ax.set_title(title, fontsize=10)
-        ax.text(0, -.03, f'{purity:.0%} de los vecinos\ncomparten idioma', transform=ax.transAxes, fontsize=9, color=INK, va='top')
+        ax.text(0, -.03, f'{pct(purity)} de los vecinos\ncomparten idioma', transform=ax.transAxes, fontsize=9, color=INK, va='top')
     fig.legend(handles=[Line2D([], [], marker='o', ls='', color=LANG[l][1], markersize=6, label=LANG[l][0]) for l in LANG],
                loc='lower left', bbox_to_anchor=(.2 / 13.5, .38 / 5.6), ncol=2, fontsize=9)
     ax = fig.add_subplot(gs[0, 3])
@@ -471,9 +494,9 @@ def fig_language(maps: pd.DataFrame, neighbors: pd.DataFrame):
     ax.axvline(.5, color=INK2, lw=1)
     ax.text(.52, -.62, 'azar', fontsize=8.5, color=INK2, va='bottom')
     for yi, v in zip(y, vals):
-        ax.text(v + .02, yi, f'{v:.0%}', va='center', fontsize=8.5, color=INK)
+        ax.text(v + .02, yi, pct(v), va='center', fontsize=8.5, color=INK)
     ax.set_yticks(y); ax.set_yticklabels([l for _, _, l in order], fontsize=8.5)
-    ax.set_ylim(len(order) - .5, -.75); ax.set_xlim(0, 1.18); ax.set_xticks([0, .5, 1]); ax.set_xticklabels(['0', '50 %', '100 %'], fontsize=8.5)
+    ax.set_ylim(len(order) - .5, -.75); ax.set_xlim(0, 1.18); ax.set_xticks([0, .5, 1]); ax.set_xticklabels(['0', '50\u202f%', '100\u202f%'], fontsize=8.5)
     ax.set_title('Vecinos del mismo idioma', fontsize=10)
     ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0)
     save(fig, 'fear-language-geometry')
@@ -490,8 +513,8 @@ def fig_map_vs_question(maps: pd.DataFrame, table: pd.DataFrame, knn: pd.DataFra
     k = knn[(knn.encoder == 'e5_large_fear') & (knn.variant == 'centered')].iloc[0]
     frame(fig, 'El mapa libre no responde la pregunta; un eje sí',
           'Los mismos pasajes de miedo, sin la señal de idioma. Izquierda: UMAP, vecindarios sin pregunta. Derecha: proyección sobre el eje afuera–adentro.',
-          f'kNN (k = 10, validación agrupada por canción) acierta la zona en {k.knn10_zone_accuracy:.0%} de los pasajes, '
-          f'por debajo de asignar siempre «afuera» ({k.majority_baseline:.0%}). El eje separa canciones «adentro» de «afuera» '
+          f'kNN (k = 10, validación agrupada por canción) acierta la zona en {pct(k.knn10_zone_accuracy)} de los pasajes, '
+          f'por debajo de asignar siempre «afuera» ({pct(k.majority_baseline)}). El eje separa canciones «adentro» de «afuera» '
           f'con AUC {axis_auc:.2f}'.replace('AUC 0.', 'AUC 0,') + '.',
           top=1.15, bottom=1.0, left=.3, right=.3)
     ax = fig.add_subplot(gs[0, 0])
@@ -571,7 +594,7 @@ def fig_story_strips(table: pd.DataFrame, states: pd.DataFrame, readings: pd.Dat
     fig, ax = plt.subplots(figsize=(13, .62 * n + 2.2))
     frame(fig, 'Cómo se mueve una canción: el estado de la voz, bloque a bloque',
           'Cada fila son dos tiras, una por lectura anonimizada, en el orden de la letra (estribillos repetidos incluidos). Derecha: forma del arco.',
-          'Estados de los lectores sin textos de la letra. El ancho de cada bloque es proporcional a su posición, no a su duración en el audio.',
+          'Estados de los lectores sin textos de la letra. Los bloques de una canción tienen todos el mismo ancho: no mide su duración en el audio.',
           top=1.05, bottom=1.05, left=2.6, right=1.5)
     for row, sid in enumerate(picks):
         s = table.loc[sid]
@@ -595,9 +618,10 @@ def fig_story_strips(table: pd.DataFrame, states: pd.DataFrame, readings: pd.Dat
     for sp in ['left', 'bottom']:
         ax.spines[sp].set_visible(False)
     keys = [('amenaza, miedo', DIVERGING[0]), ('evitación', DIVERGING[1]), ('súplica, pérdida, confesión', DIVERGING[2]),
-            ('reflexión', DIVERGING[3]), ('deseo, cuidado', DIVERGING[4]), ('desafío', DIVERGING[5]), ('agencia', DIVERGING[6])]
-    fig.legend(handles=[Patch(color=c, label=l) for l, c in keys], ncol=7, loc='lower left',
-               bbox_to_anchor=(2.6 / 13, .42 / (.62 * n + 2.2)), fontsize=8.5, handlelength=1.2)
+            ('reflexión', DIVERGING[3]), ('deseo', DIVERGING[4]), ('cuidado, celebración', DIVERGING[5]), ('desafío, agencia', DIVERGING[6]),
+            ('sin estado (relleno)', SURFACE)]
+    fig.legend(handles=[Patch(facecolor=c, edgecolor=AXIS if c == SURFACE else c, label=l) for l, c in keys], ncol=8, loc='lower left',
+               bbox_to_anchor=(2.6 / 13, .42 / (.62 * n + 2.2)), fontsize=8.5, handlelength=1.2, columnspacing=1.4)
     save(fig, 'fear-story-strips')
 
 
@@ -631,7 +655,7 @@ def fig_context(markers: pd.DataFrame, concept_auc: pd.DataFrame):
     for i in range(data.shape[0]):
         for j in range(data.shape[1]):
             v = data[i, j]
-            ax.text(j, i, '·' if v == 0 else f'{v:.0%}', ha='center', va='center', fontsize=9,
+            ax.text(j, i, '·' if v == 0 else pct(v), ha='center', va='center', fontsize=9,
                     color='white' if v > .33 else (MUTED if v == 0 else INK))
     ax.set_xticks(range(5)); ax.set_xticklabels([PLAB[p] for p in PERIODS], fontsize=9.5)
     ax.set_yticks(range(len(rows))); ax.set_yticklabels([m[1] for m in rows], fontsize=9.5)
@@ -670,11 +694,11 @@ def fig_values(values: pd.DataFrame):
         v = values.loc[name, [str(p) for p in PERIODS]].values.astype(float)
         ax.bar(range(5), v, width=.62, color=[PCOL[p] for p in PERIODS])
         for i, x in enumerate(v):
-            ax.text(i, x + .015, f'{x:.0%}' if x > 0 else '0', ha='center', fontsize=8, color=INK2)
+            ax.text(i, x + .015, pct(x) if x > 0 else '0', ha='center', fontsize=8, color=INK2)
         ax.set_xticks(range(5)); ax.set_xticklabels(['80s', '90s', '00s', '10s', '20s'], fontsize=8.5)
         ax.set_title('\n'.join(textwrap.wrap(name, 18)), fontsize=9.5)
         ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0)
-    axes[0].set_yticks([0, .25, .5, .75]); axes[0].set_yticklabels(['0', '25 %', '50 %', '75 %'], fontsize=8.5)
+    axes[0].set_yticks([0, .25, .5, .75]); axes[0].set_yticklabels(['0', '25\u202f%', '50\u202f%', '75\u202f%'], fontsize=8.5)
     save(fig, 'fear-values')
 
 

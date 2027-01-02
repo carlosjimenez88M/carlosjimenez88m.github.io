@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2024-11-21
+lastmod: 2027-01-01
 title: "Artefactos y pipelines en MLOps con MLflow Projects"
 description: "Una introducción a los artefactos, el archivo MLproject y la forma en que se conectan los pasos de un pipeline de ML."
 categories: ["MLOps"]
@@ -9,29 +10,32 @@ series:
   - mlops
 images: ["/img/social/mlflow-projects.png"]
 socialImageAlt: "Artefactos y pipelines en MLOps con MLflow Projects"
+readerGuide:
+  summary: "Una introducción de 2024 que todavía sirve como primer ejercicio: un script, sus parámetros y el archivo que le dice a MLflow cómo ejecutarlo."
+  scope: "Una introducción de noviembre de 2024, con las salidas corridas de nuevo en diciembre de 2026. Todavía sirve para escribir tu primer `MLproject` y ver qué le promete un paso al siguiente. Iris es un dataset de práctica, así que la accuracy no dice nada de un problema real. Para un pipeline completo, ve a la [serie](/es/post/anatomia-pipeline-mlops-parte-1/)."
 ---
 
 El script de este post entrena un clasificador con el dataset Iris y acierta las 45 flores de prueba. Para repetir esa corrida tal cual hay que saber tres números: qué fracción de los datos se apartó para probar, con qué semilla se repartieron y cuántas iteraciones se le permitieron al modelo. También hay que saber con qué librerías corrió. ¿Dónde queda escrito todo eso?
 
-En MLOps, la mayor parte del trabajo se concentra en la etapa de inferencia, en concreto en el desarrollo de microservicios. Pero un **Machine Learning DevOps Engineer** también se ocupa de cómo se programa y de cómo se usan los recursos. Aquí quiero mirar ese oficio desde el diseño de un modelo, donde cada paso le promete algo al siguiente.
+En MLOps, el trabajo de llevar modelos a producción, buena parte de la atención va a la inferencia: servir el modelo, casi siempre desde un microservicio. Pero un **Machine Learning DevOps Engineer** también se ocupa de cómo se programa y de cómo se usan los recursos. Aquí quiero mirar ese oficio desde el diseño de un modelo, donde cada paso le promete algo al siguiente.
 
 ## Un artefacto es un contrato entre dos pasos
 
 En Data Science, un pipeline suele dibujarse así:
 
-![Pipeline de ML: desde obtener y limpiar los datos hasta las comprobaciones de datos, la división en train y test, el entrenamiento, la prueba y el model registry](/img/legacy/artifacts-pipeline.png)
+{{< figure class="wide" src="/img/legacy/artifacts-pipeline.png" alt="Pipeline de ML: desde obtener y limpiar los datos hasta las comprobaciones de datos, la división en train y test, el entrenamiento, la prueba y el model registry" caption="Las cajas redondeadas son pasos y las rectangulares, artefactos. Los nombres están en inglés." >}}
 
-Las cajas redondeadas hacen algo; las rectangulares son lo que queda hecho. Eso que queda son los **artefactos**, en esencia contratos definidos por código. En un proceso ETL, por ejemplo, el artefacto podría ser una base de datos nueva: el paso que la produce se compromete a entregarla, y el que viene después trabaja a partir de ella. El segundo diagrama lo muestra de cerca, con los componentes en amarillo y los artefactos en verde:
+Las cajas redondeadas hacen algo; las rectangulares son lo que queda hecho. Eso que queda son los **artefactos**, en esencia contratos definidos por código. En un proceso ETL (extraer, transformar y cargar datos), por ejemplo, el artefacto podría ser una base de datos nueva: el paso que la produce se compromete a entregarla, y el que viene después trabaja a partir de ella. El segundo diagrama lo muestra de cerca, con los componentes en amarillo y los artefactos en verde:
 
 ![Componentes y los artefactos que producen: dataset crudo, dataset v1 y dataset limpio](/img/legacy/artifacts.png)
 
-Entre quitar los caracteres especiales y quitar los duplicados hay un dataset v1, con nombre propio. Si mañana cambia la forma de limpiar los caracteres, el segundo componente sigue esperando lo mismo. Con esos acuerdos el pipeline se mantiene modular, y se hace más fácil experimentar y reentrenar, porque puedes fijar de antemano qué reglas de entrenamiento valen cuando llega una versión nueva de los datos o cuando hay un data drift significativo.
+Entre quitar los caracteres especiales y quitar los duplicados hay un dataset v1, con nombre propio. Si mañana cambia la forma de limpiar los caracteres, el segundo componente sigue esperando lo mismo. Con esos acuerdos el pipeline se mantiene modular, y se hace más fácil experimentar y reentrenar, porque puedes fijar de antemano qué reglas de entrenamiento valen cuando llega una versión nueva de los datos o cuando los datos cambiaron tanto que ya no se parecen a los que vio el modelo (*data drift*).
 
-Es trabajo extra, como el de escribir pruebas unitarias para cada función o clase del código.
+Es trabajo extra, como el de escribir pruebas unitarias.
 
 ## `parse_args()` sella el contrato
 
-Antes trabajábamos con código inmutable, muchas veces sacado de un notebook o de un script experimental. Cuando los datos empezaron a tener versiones, el mismo script tenía que correr con cada una, con otros parámetros y sin reescribirlo, y para eso sirve **argparse**. Este script, que puedes guardar como `train_iris.py`, declara los suyos al final:
+Antes trabajábamos con scripts que llevaban los valores escritos adentro, muchas veces sacados de un notebook o de un experimento. Cuando los datos empezaron a tener versiones, el mismo script tenía que correr con cada una, con otros parámetros y sin reescribirlo, y para eso sirve **argparse**. Este script, que puedes guardar como `train_iris.py`, declara los suyos al final:
 
 ```python
 #====================#
@@ -277,7 +281,7 @@ mlflow run . \
   -P artifact_description="California housing, raw"
 ```
 
-W&B necesita una cuenta para subir el artefacto. Si solo quieres probar el componente, pon `WANDB_MODE=offline` antes del comando y el run se queda en tu computadora. Entre los mensajes de MLflow y W&B, el script imprime:
+El script guarda el artefacto en Weights & Biases (W&B), un servicio alojado que pide una cuenta. Si solo quieres probar el componente, pon `WANDB_MODE=offline` antes del comando y el run se queda en tu computadora. Entre los mensajes de MLflow y W&B, el script imprime:
 
 ```
 INFO: Dataset loaded: 20640 rows, 10 columns

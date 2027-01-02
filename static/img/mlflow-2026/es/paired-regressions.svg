@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 276" role="img" lang="es" aria-labelledby="title description">
+<title id="title">El promedio sube dos puntos y ocho casos empeoran</title>
+<desc id="description">Ejemplo inventado: 100 casos, los mismos para las dos versiones. De 80 aciertos a 82.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52666e"/></marker></defs>
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="276" fill="#fbfaf6"/>
+<text x="30.0" y="41.3" font-size="24" fill="#24343a" font-weight="700">El promedio sube dos puntos y ocho casos empeoran</text>
+<text x="30.0" y="63.5" font-size="13.5" fill="#52666e">Ejemplo inventado: 100 casos, los mismos para las dos versiones. De 80 aciertos a 82.</text>
+<text x="30.0" y="105.5" font-size="14" fill="#24343a">Bien en las dos</text>
+<rect x="260.0" y="85.5" width="740.0" height="28.0" fill="#8a979b"/>
+<text x="1008.0" y="105.5" font-size="15" fill="#24343a" font-weight="700">72</text>
+<text x="30.0" y="151.5" font-size="14" fill="#24343a">Los arregla el candidato</text>
+<rect x="260.0" y="131.5" width="102.8" height="28.0" fill="#008f83"/>
+<text x="370.8" y="151.5" font-size="15" fill="#24343a" font-weight="700">10</text>
+<text x="30.0" y="197.5" font-size="14" fill="#24343a">Los rompe el candidato</text>
+<rect x="260.0" y="177.5" width="82.2" height="28.0" fill="#c25e22"/>
+<text x="350.2" y="197.5" font-size="15" fill="#24343a" font-weight="700">8</text>
+<text x="30.0" y="243.5" font-size="14" fill="#24343a">Mal en las dos</text>
+<rect x="260.0" y="223.5" width="102.8" height="28.0" fill="#c9d2cf"/>
+<text x="370.8" y="243.5" font-size="15" fill="#24343a" font-weight="700">10</text>
+</g>
+</svg>

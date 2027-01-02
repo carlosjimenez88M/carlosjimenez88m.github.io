@@ -1,15 +1,19 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-09-08T18:00:00-05:00
-title: "MLflow for AI Engineering: Prompts Are Release Artifacts"
-description: "Prompt versioning, evaluation, GEPA, AI Gateway, and a GCP architecture for operating AI applications with MLflow 3.16.0."
-lastmod: 2026-12-29
+title: "A Perfect Score, One Wrong Answer in Three: Releasing Prompts with MLflow"
+description: "Three replies I wrote by hand scored 1.0 on every automated check, and one said 90 seconds instead of 30. What to read before a prompt ships."
+lastmod: 2027-01-01
 categories: ["Engineering", "LLMOps"]
 tags: ["mlflow", "prompts", "evaluation", "tracing", "genai", "production", "testing", "gcp", "gemini", "cloud-run"]
 series: ["genai"]
 draft: false
 images: ["/img/social/prompts-release-artifacts.png"]
-socialImageAlt: "A prompt change can alter an application just as a code change can"
+socialImageAlt: "A perfect score, one wrong answer in three."
+gist:
+  holds: "Automated checks see only what they look at. Three of them gave a perfect score to a set of replies in which one of three was wrong."
+  fails: "That one prompt is better than the other: I wrote the replies by hand. No real model, judge, or optimizer was measured."
+  who: "I wrote the replies, and a local stub in place of the model returned them. The code ran on MLflow 3.16.0."
 readerGuide:
   summary: "A candidate prompt got a perfect score on three automated checks, and one of its three answers was wrong. Starting from that example, this walkthrough proposes what to record, what to read, and who decides before a prompt change reaches production."
   scope: "A workflow for MLflow 3.16.0, with synthetic support documentation and replies written by hand in place of a real model. It doesn't measure the quality of any prompt, and the Google Cloud architecture is a reference that wasn't deployed."
@@ -24,13 +28,13 @@ The candidate prompt scored 1.0 on all three checks. Its three replies had been 
 
 The idea was to see how the checks behave without paying for a model. None of them looked at the number. They asked whether the assistant abstained when it should, whether it cited the right document, and whether an answer came with text and a source, and an abstention with neither. "90 seconds," properly cited, satisfied all three.
 
-A prompt can be three paragraphs long and still change the behavior of an entire application. It can decide whether an assistant answers or abstains, and it's often reviewed less carefully than a configuration file. If editing a sentence can change what your software does, that sentence belongs in your release process.
+A prompt can be three paragraphs long and still change the behavior of an entire application. It can decide whether an assistant answers or abstains, and it's often reviewed less carefully than a configuration file. So I'd put it through the same release process as the code.
 
-In my [earlier post on MLflow for Generative AI Systems](/post/mlflow_genai/), I focused on tracing, evaluation, and packaging. Here I want to connect those pieces through a more specific question: **what evidence should we require before a new prompt reaches production?** The workflow I propose has six steps, and the difficult part is defining what crosses each arrow.
+MLflow is an open-source tool that records a system's prompts, runs, and evaluations. In my [earlier post on MLflow for Generative AI Systems](/post/mlflow_genai/), I focused on tracing, evaluation, and packaging. Here I want to connect those pieces through a more specific question: **what evidence should we require before a new prompt reaches production?** The workflow I propose has six steps, and the difficult part is defining what crosses each arrow.
 
-{{< figure src="/img/mlflow-2026/prompt-release-loop.svg" alt="Six-step prompt release loop: observe a failure, review the case, register a candidate, evaluate, release, and monitor. Monitoring returns new failures to review." caption="Figure 1. A proposed release workflow. Evaluation and human review connect a prompt change to an operational decision." >}}
+{{< figure class="wide" link="/img/mlflow-2026/prompt-release-loop.svg" src="/img/mlflow-2026/prompt-release-loop.svg" alt="Six-step prompt release loop: observe a failure, review the case, register a candidate, evaluate, release, and monitor. Monitoring returns new failures to review." caption="A proposed release workflow. Evaluation and human review connect a prompt change to an operational decision." >}}
 
-*Research cutoff: September 9, 2026. The latest release the MLflow project listed was [3.16.0, from September 3](https://mlflow.org/releases/3.16.0/), and the examples target it.*
+*Research cutoff: September 9, 2026. The latest release the MLflow project listed was [3.16.0, from September 3](https://mlflow.org/releases/3.16.0/), and the examples target it. By January 1, 2027, MLflow had reached [3.19.0](https://mlflow.org/releases/3.19.0/); the examples haven't been rerun on it, so check your version's documentation.*
 
 ## Explaining a change takes the whole release
 
@@ -155,7 +159,7 @@ def make_predict_fn(prompt_uri):
 
 The prompt is loaded inside the traced function, and that's what lets MLflow [link the prompt version to that trace](https://mlflow.org/docs/latest/genai/prompt-registry/use-prompts-in-apps/), and to the run if one is active. I'd avoid moving that step into some initialization nobody observes just to shorten the example.
 
-When something fails, the final paragraph can't tell us whether the system retrieved the wrong evidence or ignored the right evidence. Start with the supplied document, the rendered prompt, the model's response, and the validation error. A complete RAG system needs separate retrieval and reranking spans, and an agent needs the actual arguments and results of its tools. When an agent starts work in one request and continues it in another, you can record a link between those spans, and MLflow 3.16.0 shows it in the trace explorer. An operation that was never recorded won't show up there.
+When something fails, the final paragraph can't tell us whether the system retrieved the wrong evidence or ignored the right evidence. Start with the supplied document, the rendered prompt, the model's response, and the validation error. A system that looks up documents before answering (RAG) needs separate spans, the recorded steps of a trace, for retrieval and for reranking, and an agent needs the actual arguments and results of its tools. When an agent starts work in one request and continues it in another, you can record a link between those spans, and MLflow 3.16.0 shows it in the trace explorer. An operation that was never recorded won't show up there.
 
 In this experiment, malformed output fails visibly. If the code quietly replaced it with an abstention, a generation failure on the retries question would count as a correct reply. In production you can return a controlled error or a fallback, as long as it keeps its own failure category.
 
@@ -218,7 +222,7 @@ for label, uri in [("baseline", baseline_uri), ("candidate", candidate_uri)]:
         print(label, json.dumps(result.metrics, indent=2))
 ```
 
-The unchanged script ran against a **simulated provider**, a local HTTP stub that answers the Chat Completions request with these replies, written by hand:
+MLflow calls each of these checks a *scorer*. The unchanged script ran against a **simulated provider**, a small local server (a stub) that answers the Chat Completions request with these replies, written by hand:
 
 | Case | Scripted reply to the baseline prompt | Scripted reply to the candidate prompt |
 | --- | --- | --- |
@@ -299,7 +303,7 @@ An assistant that abstains on everything can look excellent on a narrowly define
 
 Then compare baseline and candidate on the same cases, one by one. In this made-up comparison, the candidate fixes ten and breaks eight:
 
-{{< figure src="/img/mlflow-2026/paired-regressions.svg" alt="Hypothetical comparison of 100 cases: 72 correct in both versions, 10 fixed, 8 newly broken, and 10 wrong in both. Accuracy rises from 80 percent to 82 percent while eight cases regress." caption="Figure 2. Synthetic teaching example, not measured model performance. The candidate improves the average by two percentage points, but introduces eight regressions that still need review." >}}
+{{< figure class="wide" link="/img/mlflow-2026/paired-regressions.svg" src="/img/mlflow-2026/paired-regressions.svg" alt="Hypothetical comparison of 100 cases: 72 correct in both versions, 10 fixed, 8 newly broken, and 10 wrong in both. Accuracy rises from 80 percent to 82 percent while eight cases regress." caption="Invented numbers, for illustration. They don't measure any model." >}}
 
 The average doesn't say whether one of those eight is a critical permission violation. You have to open them to find out.
 
@@ -397,7 +401,7 @@ The [gateway budget](https://mlflow.org/docs/latest/genai/governance/ai-gateway/
 
 The local example has one SQLite database and one developer. A shared service needs durable storage, identifiable callers, and a plan for who runs it and how. [MLflow's GCP guide](https://mlflow.org/docs/latest/self-hosting/deploy-to-cloud/gcp/) puts the server on Cloud Run and keeps outside it whatever has to survive when a container is replaced: a PostgreSQL backend on Cloud SQL and the artifacts in Cloud Storage, as in the figure:
 
-{{< figure src="/img/mlflow-2026/gcp-architecture.svg" alt="Reference GCP architecture: an agent calls Gemini for inference and sends SDK or OTLP telemetry to MLflow. CI records evaluations in MLflow. The MLflow server uses Cloud SQL for metadata and a private Cloud Storage bucket for configured artifacts and span storage." caption="Figure 3. Reference architecture, not a deployed environment. Direct model calls are shown; routing inference through AI Gateway is an alternative with its own availability and access requirements." >}}
+{{< figure class="wide" link="/img/mlflow-2026/gcp-architecture.svg" src="/img/mlflow-2026/gcp-architecture.svg" alt="Reference GCP architecture: an agent calls Gemini for inference and sends SDK or OTLP telemetry to MLflow. CI records evaluations in MLflow. The MLflow server uses Cloud SQL for metadata and a private Cloud Storage bucket for configured artifacts and span storage." caption="Reference architecture, not a deployed environment. Direct model calls are shown; routing inference through AI Gateway is an alternative with its own availability and access requirements." >}}
 
 Having a bucket doesn't mean every trace ends up in it: the path for artifacts and large spans has to be configured and verified. PostgreSQL is a sensible shared backend, though not every MLflow experiment requires it. The [ADK integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/google-adk/) does need a SQL store to receive spans over OTLP; files won't do.
 

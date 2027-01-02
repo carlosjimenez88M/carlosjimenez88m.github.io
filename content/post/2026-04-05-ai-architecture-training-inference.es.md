@@ -1,45 +1,47 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-04-05
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 editorialNote:
-  date: "22 de diciembre de 2026"
-  text: "Las cifras de Midjourney con TPU ahora se atribuyen a reportes de prensa en lugar de presentarse como hechos, se eliminaron los detalles que no se pudieron rastrear hasta una fuente primaria, y la afirmación sobre el precio de la H100 ahora cita sus fuentes y menciona el repunte de 2026."
+  date: "1 de enero de 2027"
+  text: "Se agregaron otros dos estudios sobre el acelerador de la Raspberry Pi, y uno contradice el primer ejemplo del ensayo. El 22 de diciembre de 2026, las cifras de Midjourney se atribuyeron a la prensa, se quitaron los detalles sin fuente primaria y los precios de la H100 recibieron sus fuentes."
 title: "Cómo elegir hardware para inferencia de IA: CPU, GPU, TPU o edge"
 draft: false
-description: "Un análisis técnico de las ventajas y los costos de CPU, GPU, TPU y hardware de Edge AI para cargas de entrenamiento e inferencia, con datos de costos reales y una mirada a fondo a la Raspberry Pi 5 + Hailo-10H."
+description: "En una Raspberry Pi 5, un acelerador de 40 TOPS escribió más despacio que la CPU en un estudio independiente y más rápido en otro. Cómo comparar chips si el límite es la memoria."
 categories: ["Engineering", "LLMOps"]
 tags: ["cpu", "gpu", "tpu", "edge-ai", "inference", "deep-learning", "nvidia", "hardware", "raspberry-pi", "gcp", "hailo", "edge-computing"]
 images: ["/img/social/inference-hardware.png"]
 socialImageAlt: "Cómo elegir hardware para inferencia de IA: CPU, GPU, TPU o edge"
 readerGuide:
   summary: "Un acelerador puede calcular mucho más que la CPU y aun así escribir más despacio, porque al generar texto el límite suele ponerlo la memoria. Este recorrido por CPU, GPU, TPU y dispositivos edge mira en qué se le van el tiempo y el dinero a cada uno."
-  scope: "Publicado en abril de 2026 y revisado en diciembre, con datos de fabricantes, prensa y estudios. Antes de comprar, verifica los precios y las fichas técnicas, y mide tu propia carga de trabajo."
+  scope: "Publicado en abril de 2026 y revisado en enero de 2027, con datos de fabricantes, prensa y estudios. Antes de comprar, verifica los precios y las fichas técnicas, y mide tu propia carga de trabajo. Todas las mediciones son de otros."
 ---
 
-Una Raspberry Pi 5 con un acelerador Hailo-10H encima dispone de 40 TOPS, cuarenta billones de operaciones por segundo, para correr un modelo de lenguaje pequeño. En la prueba del fabricante, con Qwen2.5-1.5B, el primer token llega en 320 milisegundos; la CPU de la placa, sola, tarda 2.039. Uno esperaría que el resto de la respuesta saliera con la misma prisa. Pero un estudio independiente puso a escribir a un modelo hermano, Qwen2-1.5B, y encontró lo contrario: 7,8 tokens por segundo en el acelerador y 12,7 en la CPU.
+Una Raspberry Pi 5 con un acelerador Hailo-10H encima dispone de 40 TOPS, cuarenta billones de operaciones por segundo, para correr un modelo de lenguaje pequeño. En la prueba del fabricante, con Qwen2.5-1.5B, el primer token (una palabra o un pedazo de palabra) llega en 320 milisegundos; la CPU de la placa, sola, tarda 2.039. Uno esperaría que el resto de la respuesta saliera con la misma prisa. Pero [un estudio independiente](https://dl.acm.org/doi/pdf/10.1145/3812836.3814998) puso a escribir a un modelo hermano, Qwen2-1.5B, y encontró lo contrario: 7,8 tokens por segundo en el acelerador y 12,7 en la CPU.
 
 Las dos cosas pueden ser ciertas a la vez. Son pruebas distintas, y cada una cronometra un momento del trabajo: la primera, cuánto tarda en empezar la respuesta; la segunda, a qué ritmo sale. En una placa tan pequeña se ve bien en qué se le va el tiempo al modelo, y eso es lo que hay que saber antes de elegir entre un rack de NVIDIA, un pod de Google y el servidor que ya tienes.
 
-## El acelerador empieza antes y escribe más despacio
+## <span id="el-acelerador-empieza-antes-y-escribe-más-despacio"></span>El acelerador empieza antes y, en un estudio, escribe más despacio
 
 Un modelo de lenguaje responde en dos tiempos. Primero lee el prompt, una fase que se llama *prefill* y en la que puede procesar muchos tokens en paralelo: es cálculo denso y predecible, justo lo que un acelerador sabe hacer. Después escribe (el *decode*), y ahí avanza de token en token, porque cada uno depende del anterior y para producirlo hay que pasar por casi todos los pesos del modelo. Imagina a un copista de mano velocísima que, antes de anotar cada palabra, tiene que repasar un libro entero. A partir de cierto punto, lo que lo frena es cuánto tarda en pasar las páginas.
 
-En la Raspberry Pi, las páginas pasan a la velocidad de la memoria. La placa que trae el Hailo, la AI HAT+ 2, llegó en el primer trimestre de 2026 con 40 TOPS en INT4 y 8 GB de LPDDR4X propia, donde se quedan los pesos y la KV-cache sin quitarle RAM a la Pi. Esa memoria entrega, como máximo teórico, unos 17 GB/s, parecido a la RAM de la propia Pi. El estudio hace la cuenta: un modelo de 1.500 millones de parámetros a 4 bits pesa unos 0,75 GB, y si hay que leerlo completo para cada token, a esa velocidad salen como mucho unos 22 por segundo. Con más TOPS, el techo sería el mismo.
+En la Raspberry Pi, las páginas pasan a la velocidad de la memoria. La placa que trae el Hailo, la AI HAT+ 2, llegó en el primer trimestre de 2026 con 40 TOPS en INT4 y 8 GB de LPDDR4X propia, donde se quedan los pesos y la KV-cache (lo que el modelo guarda del texto que lleva) sin quitarle RAM a la Pi. Esa memoria entrega, como máximo teórico, unos 17 GB/s, parecido a la RAM de la propia Pi. El estudio hace la cuenta: un modelo de 1.500 millones de parámetros a 4 bits pesa unos 0,75 GB, y si hay que leerlo completo para cada token, a esa velocidad salen como mucho unos 22 por segundo. Con más TOPS, el techo sería el mismo.
 
 | **Qué se mide** | **CPU de la Pi 5** | **Hailo-10H** | **Quién lo midió** |
 | --- | ---: | ---: | --- |
-| Primer token (TTFT), Qwen2.5-1.5B a 4 bits, 96 tokens de contexto | 2.039 ms | 320 ms (−84 %) | [Hailo, publicado por Raspberry Pi](https://www.raspberrypi.com/news/when-and-why-you-might-need-the-raspberry-pi-ai-hat-plus-2/) |
+| Primer token (TTFT), Qwen2.5-1.5B a 4 bits, 96 tokens de contexto | 2.039 ms | 320 ms (−84 %) | [Hailo, publicado por Raspberry Pi](https://www.raspberrypi.com/news/when-and-why-you-might-need-the-raspberry-pi-ai-hat-plus-2/) |
 | Escritura, Qwen2-1.5B | 12,7 tokens/s | 7,8 tokens/s | [Edge-LLM-Bench](https://dl.acm.org/doi/pdf/10.1145/3812836.3814998) |
 | Energía del sistema por token, promedio de los modelos probados | 1.101 mJ | 660 mJ | Edge-LLM-Bench |
 
 La primera fila es la medición del fabricante contra llama.cpp en la CPU, y ahí el Hailo llega al primer token 6,4 veces más rápido. El estudio no pudo confirmarla, porque el servidor de Hailo acumula la respuesta antes de entregarla y no deja ver cuándo salió el primer token. Las otras dos filas sí son suyas. Al escribir, la CPU fue más rápida en los cuatro modelos de 1.500 millones de parámetros que probaron; con uno de 1.000 millones no hubo una diferencia clara.
 
-Las dos velocidades quedan por debajo del techo. Ese techo ayuda a entender que los 40 TOPS no se noten al escribir, pero no dice por qué el Hailo va además detrás de la CPU. Los autores apuntan al costo de pasar datos entre la Pi y la placa, que no midieron por separado.
+Otro estudio encontró lo contrario. [Renney y colaboradores](https://arxiv.org/html/2604.24785) midieron entre 1,5 y 6,3 tokens por segundo en el Hailo con modelos de 1.500 millones de parámetros, y cerca de 0,3 en la CPU. Dividen por el tiempo total, espera incluida, pero la espera no explica una CPU unas cuarenta veces más lenta que la del primer estudio, y el artículo no lo explica. [Un tercero](https://arxiv.org/html/2603.23640v1) no probó la CPU y obtuvo 6,9 en el Hailo con Qwen2.5-1.5B. El Hailo llega a 7,8, 6,3 y 6,9 tokens por segundo en los tres; lo que decide quién gana es la cifra de la CPU, que cambia mucho de un montaje a otro. En tu placa, mide las dos cosas.
 
-Esos datos viajan por un solo carril. La Raspberry Pi 5 expuso hacia afuera un bus PCIe nativo, algo que la Pi 4 no hacía, y con él habla directamente con hardware especializado sin pasar por el puente USB. Por dentro tiene dos caminos. Uno de cuatro carriles, el dominio PCI 0002, va al chip RP1, del que cuelgan USB 3.0, Gigabit Ethernet y GPIO; el otro, el 0001, tiene un solo carril y llega al conector externo y a la HAT. Oficialmente es PCIe Gen 2.0. Raspberry Pi no certifica la Pi 5 para Gen 3.0, aunque la AI HAT+ 2 activa esa velocidad, 8,0 GT/s, con un máximo teórico de alrededor de 1 GB/s en cada dirección. El carril se nota cuando cargas un modelo o mueves imágenes y video. Al escribir debería pesar mucho menos, porque los pesos ya están en la HAT y no tienen que cruzarlo por cada token.
+Las dos velocidades quedan por debajo del techo. Ese techo ayuda a entender que los 40 TOPS no se noten al escribir, pero no dice por qué el Hailo va además detrás de la CPU. Los autores apuntan al costo de pasar datos entre la Pi y la placa, que no midieron por separado. El tercer estudio se lo atribuye, en cambio, a la memoria de la placa, y dice que el enlace no parece ser el límite. Ninguno de los dos aisló la causa.
 
-Por eso la HAT tiene sentido cuando el prompt es largo y la respuesta corta, o cuando la Pi tiene otras cosas que hacer mientras el modelo escribe: le deja la CPU libre y, en promedio, gasta bastante menos energía por token. También es candidata para embeddings de texto o audio y para detección visual, que son cálculo denso, aunque ninguna de estas dos pruebas los midió. Si lo único que quieres es que el texto salga más rápido, la CPU puede bastar.
+Esos datos viajan por un solo carril. La Raspberry Pi 5 expuso hacia afuera un bus PCIe nativo, algo que la Pi 4 no hacía, y con él habla directamente con hardware especializado sin pasar por el puente USB. Por dentro tiene dos caminos. Uno de cuatro carriles, el dominio PCI 0002, va al chip RP1, del que cuelgan USB 3.0, Gigabit Ethernet y GPIO; el otro, el 0001, tiene un solo carril y llega al conector externo y a la HAT. Oficialmente es PCIe Gen 2.0. Raspberry Pi no certifica la Pi 5 para Gen 3.0, aunque la AI HAT+ 2 activa esa velocidad, 8,0 GT/s, con un máximo teórico de alrededor de 1 GB/s en cada dirección. El carril se nota cuando cargas un modelo o mueves imágenes y video. Al escribir debería pesar mucho menos, porque los pesos ya están en la HAT y no tienen que cruzarlo por cada token. Eso es un razonamiento a partir del diseño, y concuerda mejor con el tercer estudio que con el primero.
+
+Por eso la HAT tiene sentido cuando el prompt es largo y la respuesta corta, o cuando la Pi tiene otras cosas que hacer mientras el modelo escribe: le deja la CPU libre y, en promedio, gasta bastante menos energía por token. También es candidata para embeddings de texto o audio (convertirlos en números que se puedan comparar) y para detección visual, que son cálculo denso, aunque ninguna de estas pruebas los midió. Si lo único que quieres es que el texto salga más rápido, prueba primero la CPU.
 
 En la próxima Raspberry Pi, lo que más ayudaría es la memoria: más cantidad (32 GB) y, sobre todo, más velocidad, que es lo que aceleraría la escritura cuando el modelo corre en la CPU. Una ranura M.2 con más carriles PCIe podría acortar la carga de los modelos y dejarle más ancho de banda al video. A la HAT, en cambio, esa RAM no le cambiaría el techo, porque trabaja con la suya.
 
@@ -57,7 +59,7 @@ En un centro de datos pasa algo parecido, con más ceros. En 2023, Nvidia public
 
 La cifra de FP8 es la densa. Las páginas de NVIDIA suelen mostrar la que aprovecha *sparsity*, que es el doble (3.958 para la H100 y la H200). Con cualquiera de las dos, las tarjetas empatan. Lo que las separa es la memoria, que pasa de 80 a 141 GB y de 3,35 a 4,8 TB/s, y es lo que más nota la inferencia con modelos grandes, por la misma razón que en la Raspberry Pi.
 
-La B200 pasa del doble de la H200 en FP8 densa y trae 180 GB de HBM3e tal como se vende en servidores HGX (NVIDIA anunció 192 GB). En el rack completo, el GB200 NVL72, 72 aceleradores funcionan como uno solo y concentran tanta potencia que la refrigeración líquida directa es un requisito mínimo. Un centro de datos pensado para enfriarse con aire tiene que adaptarse antes de recibirlo.
+La HBM es memoria apilada junto al chip, mucho más rápida que la RAM común de un servidor. La B200 pasa del doble de la H200 en FP8 densa y trae 180 GB de HBM3e tal como se vende en servidores HGX (NVIDIA anunció 192 GB). En el rack completo, el GB200 NVL72, 72 aceleradores funcionan como uno solo y concentran tanta potencia que la refrigeración líquida directa es un requisito mínimo. Un centro de datos pensado para enfriarse con aire tiene que adaptarse antes de recibirlo.
 
 ## Servir el modelo es la factura que no termina
 
@@ -65,7 +67,7 @@ Entrenar un modelo cuesta mucho, pero se paga una vez. Servirlo cuesta cada vez 
 
 Una estimación de Barclays Research, [reportada por Primitiva](https://primitiva.substack.com/p/all-you-need-to-know-about-inference), da una idea de la escala: el cómputo para entrenar la serie GPT-4 costó unos 150 millones de dólares, y se proyectaba que la factura acumulada de inferencia de GPT-4 llegaría a 2.300 millones a finales de 2024, unas **15 veces** ese costo. Es una sola estimación, para un modelo de uso muy intenso, y la proporción del tuyo dependerá de cuánto se use. Vale la pena hacer esa cuenta antes de elegir el hardware.
 
-Parte de la factura suele pagar máquinas quietas. Cast AI midió una [utilización promedio de GPU del 5 %](https://cast.ai/reports/kubernetes-optimization-report/) en los clústeres de Kubernetes que analizó: con un tráfico esporádico, la tarjeta pasa la mayor parte del tiempo ociosa mientras el reloj de facturación corre. Y el precio de cada hora también se mueve. Una H100 pasó de unos 8 dólares por hora en el pico a entre 2 y 3,50, una caída de entre el 56 % y el 75 % ([Introl](https://introl.com/blog/gpu-cloud-price-collapse-h100-64-percent-drop-2025), [Latent Space](https://latent.space/p/gpu-bubble)), y las tarifas repuntaron en parte a finales de 2025 y comienzos de 2026. Las empresas que firmaron contratos largos en el pico pagaron muy por encima del mercado que vino después.
+Parte de la factura suele pagar máquinas quietas. Cast AI midió una [utilización promedio de GPU del 5 %](https://cast.ai/reports/kubernetes-optimization-report/) en los clústeres de Kubernetes que analizó: con un tráfico esporádico, la tarjeta pasa la mayor parte del tiempo ociosa mientras el reloj de facturación corre. Y el precio de cada hora también se mueve. Una H100 pasó de unos 8 dólares por hora en el pico a entre 2 y 3,50, una caída de entre el 56 % y el 75 % ([Introl](https://introl.com/blog/gpu-cloud-price-collapse-h100-64-percent-drop-2025), [Latent Space](https://latent.space/p/gpu-bubble)), y las tarifas repuntaron en parte a finales de 2025 y comienzos de 2026. Las empresas que firmaron contratos largos en el pico pagaron muy por encima del mercado que vino después.
 
 ## Junto a los datos, la CPU se ahorra el viaje
 
@@ -79,7 +81,7 @@ También aquí el límite histórico es la memoria. Los módulos MRDIMM a 8.800 
 
 La gente se queda en NVIDIA por CUDA, veinte años de compiladores, bibliotecas y documentación que ningún competidor ha igualado. Para cambiar de tarjeta basta con comprar otra; para salir de CUDA, el equipo tiene que aprender otra manera de trabajar.
 
-Buena parte de ese software trabaja sobre los dos tiempos de la Raspberry Pi. TensorRT, además de fusionar capas y ajustar los kernels, permite usar formatos de baja precisión (INT8, FP4) que sacrifican poca exactitud y dejan menos bytes que leer por cada token. PagedAttention evita casi toda la fragmentación de la KV-cache. Y Triton Inference Server puede separar el prefill del decode, de modo que un prompt largo estorbe menos a quienes ya están recibiendo su respuesta.
+Buena parte de ese software trabaja sobre los dos tiempos de la Raspberry Pi. TensorRT, además de fusionar capas y ajustar los kernels, permite usar formatos de baja precisión (INT8, FP4) que sacrifican poca exactitud y dejan menos bytes que leer por cada token. PagedAttention, que viene del proyecto abierto vLLM, evita casi toda la fragmentación de la KV-cache. Y Triton Inference Server puede separar el prefill del decode, de modo que un prompt largo estorbe menos a quienes ya están recibiendo su respuesta.
 
 Todo eso sirve para modelos muy distintos entre sí, y por eso la GPU es la opción por defecto en investigación. Cuando la inferencia es masiva y siempre igual, parte de esa flexibilidad sobra: pesan la ramificación dinámica y las copias redundantes por PCIe entre el host y la tarjeta, y un chip especializado puede sacar más tokens de cada vatio.
 
@@ -87,7 +89,7 @@ Todo eso sirve para modelos muy distintos entre sí, y por eso la GPU es la opci
 
 Google construyó las TPU para sus propios sistemas, la búsqueda, la recomendación y la traducción, donde la inferencia no se detiene nunca, y ese origen explica el diseño. Las multiplicaciones de matrices pasan por arreglos sistólicos, mallas de unidades aritmético-lógicas por las que los datos avanzan sincronizados, de modo que los productos punto se calculan sin volver a la memoria externa en cada operación. La apuesta es que, con cargas continuas, cada operación gaste menos energía que en una GPU de propósito general.
 
-Se nota también en las últimas generaciones. Trillium (TPU v6) agrega SparseCore v3, un acelerador dedicado a las tablas de embeddings que mueven los sistemas de recomendación, e Ironwood, la v7, llega a pods de 9.216 chips unidos por una red óptica que puede reconfigurarse para esquivar algunas fallas, algo útil cuando el servicio no puede parar.
+Se nota también en las dos generaciones que se ofrecían cuando escribí esto, en abril de 2026. Trillium (TPU v6) agrega SparseCore v3, un acelerador dedicado a las tablas de embeddings que mueven los sistemas de recomendación, e Ironwood, la v7, llega a pods de 9.216 chips unidos por una red óptica que puede reconfigurarse para esquivar algunas fallas, algo útil cuando el servicio no puede parar. Ese mismo mes Google [anunció la octava](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/), dividida en un chip para entrenar, la TPU 8t, y otro para inferencia, la TPU 8i. Aquí no se comparan.
 
 El ejemplo más citado de una mudanza a TPU es el de Midjourney, y hay que leerlo despacio, porque con supuestos convenientes cualquier argumento de costo sale bien. Según información atribuida primero a [The Information](https://www.theinformation.com/articles/midjourney-profitable-chasing-hardware-dreams-can-survive-google) y repetida por fuentes secundarias como [36Kr](https://eu.36kr.com/en/p/3826038055932547), en 2025 la empresa trasladó su clúster principal de inferencia de GPU de NVIDIA a TPU v6e, y el gasto mensual en inferencia bajó de unos 2,1 millones de dólares a menos de 700.000, una reducción de cerca de dos tercios. Los números vienen de la prensa, no de Midjourney ni de Google. Con esa reserva, el caso sugiere que depender de un solo proveedor de GPU puede salir caro y que la alternativa es viable.
 
@@ -95,7 +97,7 @@ La duda histórica era el código escrito para CUDA, y esa barrera es hoy más b
 
 ## En el edge lo que falta es energía
 
-Hay aplicaciones que no pueden esperar a la nube, y no todas por lo mismo. A un vehículo autónomo o a un robot quirúrgico se lo impide la latencia; a una inspección industrial, la falta de conexión; a una cámara de vigilancia, que sus datos no pueden salir del sitio. El campo se ha ido alejando de la idea de meter modelos de cien mil millones de parámetros en dispositivos en miniatura, y trabaja con SLM y VLM especializados, que funcionan con unos pocos vatios o unas pocas decenas.
+Hay aplicaciones que no pueden esperar a la nube, y no todas por lo mismo. A un vehículo autónomo o a un robot quirúrgico se lo impide la latencia; a una inspección industrial, la falta de conexión; a una cámara de vigilancia, que sus datos no pueden salir del sitio. El campo se ha ido alejando de la idea de meter modelos de cien mil millones de parámetros en dispositivos en miniatura, y trabaja con modelos de lenguaje pequeños (SLM) y modelos que además leen imágenes (VLM), que funcionan con unos pocos vatios o unas pocas decenas.
 
 Esos vatios son todo lo que hay. Un dron de inspección vive de una batería, y cada vatio que gasta en calcular se lo quita al vuelo. Un chasis sin ventilador tiene que disipar el calor por sí solo; si bajo carga sostenida no lo logra, el chip baja su propia velocidad (*thermal throttling*), caen los cuadros por segundo y la latencia prometida queda en riesgo.
 
@@ -110,7 +112,7 @@ Quedan dos caminos, calcular menos o mover menos datos. Para lo primero, una red
 | **Hailo-10H** | 40 TOPS (INT4) | 2,5 W típico, 8 W TDP | SLM locales, prefill rápido, IA generativa privada |
 | **Hailo-8 / 8L** | 26 / 13 TOPS | 2,5 / 1,5 W típico | Visión siempre activa, cámaras inteligentes de bajo costo |
 
-SiMa.ai se destaca por la energía que gasta en cada inferencia: en MLPerf Inference v3.0, con ResNet-50 en Single Stream, usó [15,29 mJ frente a los 22,19 mJ del AGX Orin](https://sima.ai/blog/sima-ai-wins-mlperf-closed-edge-resnet50-benchmark-against-industry-ml-leader/). La familia Hailo aparece sobre todo en visión. Los robots cortacésped Automower 430X y 450X NERA de Husqvarna [usan un Hailo-8](https://hailo.ai/resources/industries/robotics/smarter-autonomy-at-the-edge-husqvarna-automower-with-hailo-8/) para procesarla en la propia máquina, y las cámaras inteligentes de B&R [usan otro](https://www.br-automation.com/en/about-us/press-room/ai-enhanced-machine-vision-09-11-2022/) para ejecutar deep learning dentro de la cámara, por ejemplo para leer texto en productos. En los dos casos el chip va montado en el hardware del fabricante, sin una Raspberry Pi de por medio.
+Los TOPS son el máximo que declara cada fabricante, no siempre con la misma precisión numérica, así que por sí solos no ordenan los chips. SiMa.ai se destaca por la energía que gasta en cada inferencia: en MLPerf Inference v3.0, con ResNet-50 en Single Stream, usó [15,29 mJ frente a los 22,19 mJ del AGX Orin](https://sima.ai/blog/sima-ai-wins-mlperf-closed-edge-resnet50-benchmark-against-industry-ml-leader/). La familia Hailo aparece sobre todo en visión. Los robots cortacésped Automower 430X y 450X NERA de Husqvarna [usan un Hailo-8](https://hailo.ai/resources/industries/robotics/smarter-autonomy-at-the-edge-husqvarna-automower-with-hailo-8/) para procesarla en la propia máquina, y las cámaras inteligentes de B&R [usan otro](https://www.br-automation.com/en/about-us/press-room/ai-enhanced-machine-vision-09-11-2022/) para ejecutar deep learning dentro de la cámara, por ejemplo para leer texto en productos. En los dos casos el chip va montado en el hardware del fabricante, sin una Raspberry Pi de por medio.
 
 ## Cuatro preguntas antes de comprar
 
@@ -124,7 +126,7 @@ Ninguna de estas arquitecturas gana siempre. Antes de comparar precios, contesta
 
 **¿Tiene que ocurrir en el dispositivo, sin nube y con la energía contada?** Un acelerador edge: una Pi 5 con Hailo-10H si el proyecto es de bajo costo y hay unos pocos vatios, un Jetson AGX Orin si CUDA es un requisito y puedes gastar hasta 60 W.
 
-Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus prompts y anota por separado cuánto tarda en leer, a qué ritmo escribe, cuánta energía gasta y cuántas horas pasa sin que nadie le pregunte nada. Da más trabajo que comparar TOPS. En aquella Raspberry Pi, comparar TOPS habría dado por ganador al que escribía más despacio.
+Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus prompts y anota por separado cuánto tarda en leer, a qué ritmo escribe, cuánta energía gasta y cuántas horas pasa sin que nadie le pregunte nada. Da más trabajo que comparar TOPS. En la Raspberry Pi del primer estudio, comparar TOPS habría dado por ganador al que escribía más despacio.
 
 ## Referencia rápida
 
@@ -135,4 +137,4 @@ Con eso tienes un candidato. Antes de pagarlo, pon a correr tu modelo con tus pr
 | Inferencia masiva, alto volumen, batch predecible | Google TPU v6/v7 | Puede bajar el costo por solicitud a escala; mídelo con tu propia carga de trabajo |
 | Visión en el edge, robótica pesada, CUDA obligatorio | NVIDIA Jetson AGX Orin | 275 TOPS, ecosistema JetPack completo |
 | Edge industrial eficiente, 10–15 W | SiMa.ai MLSoC | Baja energía por inferencia en visión (MLPerf v3.0) |
-| SLM local, privacidad, prefill rápido, bajo costo | Raspberry Pi 5 + Hailo-10H | 320 ms de TTFT (reportado por Hailo), 8 GB de memoria dedicada, 0 dólares en la nube |
+| SLM local, privacidad, prefill rápido, bajo costo | Raspberry Pi 5 + Hailo-10H | 320 ms de TTFT (reportado por Hailo), 8 GB de memoria dedicada, sin factura de nube |

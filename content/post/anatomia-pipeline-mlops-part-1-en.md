@@ -1,33 +1,37 @@
 ---
 translationKey: "mlops-anatomy-1"
-title: "Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration"
+title: "Anatomy of an MLOps Pipeline - Part 1: The Model That Won Wasn't the One Registered"
 date: 2026-01-13
-lastmod: 2026-12-29
+lastmod: 2027-01-01
 draft: false
 tags: ["mlops", "machine-learning", "python", "gcp", "mlflow", "wandb"]
 categories: ["MLOps", "Engineering"]
 author: "Carlos Daniel Jiménez"
-description: "Part 1: Philosophy, project architecture and orchestration with Hydra + MLflow. Steps for preprocessing, feature engineering, hyperparameter tuning and model registry."
+description: "In the saved comparison, gradient boosting won with a 16.98% error. The registered model was a random forest at 20.40%, because the tuning step never read which algorithm had won."
 series: ["Anatomy of an MLOps Pipeline"]
 aliases:
   - /mlops/anatomia-pipeline-mlops-part-1-en/
 editorialNote:
-  date: "December 29, 2026"
-  text: "This article describes the project in February 2026, with the hyperparameter search in Weights & Biases. Since then everything is recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
+  date: "January 1, 2027"
+  text: "An AI agent (Claude) corrected which run each figure comes from: the 16.98% was saved in February, not January, and the registered model's run isn't in the W&B chart. The article describes the project in February 2026, with the hyperparameter search in Weights & Biases. Since then everything is recorded in MLflow, and the search no longer chooses on the test data. [Part 2](/post/anatomia-pipeline-mlops-part-2-en/) covers the change, with a new run."
 images: ["/img/social/mlops-part-1.png"]
-socialImageAlt: "Anatomy of an MLOps Pipeline - Part 1: Pipeline and Orchestration"
+socialImageAlt: "Anatomy of an MLOps Pipeline - Part 1: The Model That Won Wasn't the One Registered"
+gist:
+  holds: "On the same 4,128 test districts, the winner of the saved comparison misses by 16.98% on average and the registered random forest by 20.40%. January's tuning step trained a random forest without reading which algorithm had won."
+  fails: "That 3.4 points separate the two algorithms. In the December comparison, with the same data, the random forest got 17.59%. January's own comparison left a model file but no error figure."
+  who: "The project is mine. Some January commits were written with Claude, and the commits say so. The January 1, 2027 corrections, the new clustering run behind one chart, and the fold-by-fold figures in Step 03 were done by an AI agent (Claude)."
 readerGuide:
-  summary: "A seven-step pipeline remembers the order a notebook forgets, and each step writes down what it decided. Gradient boosting won the comparison, with a MAPE of 16.98%, and in January a random forest was registered, at 20.40%, without the sweep ever reading the winner. In February the orchestrator started reading it, and the next sweep reached 16.55%."
-  scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in the other two parts."
+  summary: "A seven-step pipeline remembers the order a notebook forgets, and each step writes down what it decided. In the saved comparison gradient boosting won, with a MAPE of 16.98%, and the model registered in January was a random forest, at 20.40%, because the sweep never read a winner. In February the orchestrator started reading it, and the next sweep reached 16.55%."
+  scope: "One project, using the public California housing dataset and the repository as it was in February 2026 (commit 22f75b5). The sweeps' metrics are somewhat optimistic, because their hyperparameters were chosen by looking at the test set. The API and the tests are covered in Parts 2 and 3, and monitoring in Part 4."
 ---
 
-> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: From a Price Back to Its Data →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Production →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: Drift and Monitoring →](/post/anatomia-pipeline-mlops-part-4-en/)
+> **The series:** [Part 1 (current)](/post/anatomia-pipeline-mlops-part-1-en/) | [Part 2: From a Price Back to Its Data →](/post/anatomia-pipeline-mlops-part-2-en/) | [Part 3: Five Times the Error →](/post/anatomia-pipeline-mlops-part-3-en/) | [Part 4: A Drift Check That Never Sees Production →](/post/anatomia-pipeline-mlops-part-4-en/)
 
-This pipeline compared five algorithms for predicting the median house value in a district, and gradient boosting won, with a mean absolute percentage error (MAPE) of 16.98%. The model that ended up in the registry, in January, is a random forest, and its error is 20.40%.
+This pipeline compares five algorithms for predicting the median house value in a district. In the saved comparison gradient boosting won, with a mean absolute percentage error (MAPE) of 16.98%. The model that ended up in the registry, in January, is a random forest, and its error is 20.40%.
 
-We know this because both steps wrote down what they did. The winner of the comparison is sitting in a bucket with its date on it. The random forest is in a model registry, along with its hyperparameters and the ID of the search that chose them. What failed was the handoff: the winner was written down, and the next step didn't read it. In February it started to, and the next sweep got down to 16.55%.
+We know this because both steps left something behind. The comparison saves its winner. The random forest is in a model registry, along with its hyperparameters (the settings chosen before training) and the ID of the search that picked them. What was missing was the handoff: the search tuned a random forest without reading which algorithm had won. In February it started to read it, and the next search, this time over gradient boosting, got down to 16.55%.
 
-Most MLOps posts teach you to train a random forest in a notebook and then tell you "now put it in production." I'm assuming you already know how to train models. What I want to show you is the shape that work takes when someone else has to be able to repeat it, using the code of a real seven-step pipeline that goes from downloading the data to registering the model.
+Many MLOps posts teach you to train a random forest in a notebook and then tell you "now put it in production." I'm assuming you already know how to train models. What I want to show you is the shape that work takes when someone else has to be able to repeat it, using the code of a real seven-step pipeline that goes from downloading the data to registering the model.
 
 It's based on chapter 2 of Aurélien Géron's *Hands-On Machine Learning*, a classic we should all read. The book concentrates on the model: imputing data, building features, comparing algorithms, evaluating them. I'm after the system around it. This part uses Google Cloud Storage (GCS) to hold the data, Weights & Biases (W&B) to follow the experiments, and MLflow to register the model; FastAPI, Docker, and GitHub Actions come in the next two. All the code is in [the repository](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end). I describe it as it was in February 2026 (commit `22f75b5`); several of the code blocks are from January, and I say so where the difference matters. The longest ones are simplified excerpts, with `# ...` where something is left out, and the text links to the full files.
 
@@ -51,14 +55,14 @@ In [Part 2: From a Price Back to Its Data](/post/anatomia-pipeline-mlops-part-2-
 - [An MLflow server and a single `uv.lock`](/post/anatomia-pipeline-mlops-part-2-en/#docker-mlflow)
 - [The API that serves the model](/post/anatomia-pipeline-mlops-part-2-en/#api-architecture)
 
-In [Part 3: Production](/post/anatomia-pipeline-mlops-part-3-en/):
+In [Part 3: The Same Model at Five Times the Error](/post/anatomia-pipeline-mlops-part-3-en/):
 
 - [How the model and its parameters get chosen](/post/anatomia-pipeline-mlops-part-3-en/#model-strategies)
 - [The tests: fixtures, mocks, and coverage](/post/anatomia-pipeline-mlops-part-3-en/#testing)
 - [Production patterns](/post/anatomia-pipeline-mlops-part-3-en/#production-patterns)
 - [Conclusions for the series](/post/anatomia-pipeline-mlops-part-3-en/#conclusions)
 
-In [Part 4: Drift and Monitoring](/post/anatomia-pipeline-mlops-part-4-en/):
+In [Part 4: A Drift Check That Never Sees Production](/post/anatomia-pipeline-mlops-part-4-en/):
 
 - [What the drift check compares](/post/anatomia-pipeline-mlops-part-4-en/#drift)
 - [The error, segment by segment](/post/anatomia-pipeline-mlops-part-4-en/#segments)
@@ -67,7 +71,7 @@ In [Part 4: Drift and Monitoring](/post/anatomia-pipeline-mlops-part-4-en/):
 <a name="philosophy"></a>
 ## Being organized matters more than being smart
 
-Two things matter in an MLOps engineer's work. The first, and the one I feel is most important, is being organized. It sounds redundant, but everything has to go in its place. A notebook with 50 cells run in any old order works for as long as the person who wrote it has it fresh in their head. But when that model needs to be retrained at three in the morning, because data drift set off an alert, who remembers the right order of the cells?
+Two things matter in an MLOps engineer's work. The first, and the one I feel is most important, is being organized. It sounds redundant, but everything has to go in its place. A notebook with 50 cells run in any old order works for as long as the person who wrote it has it fresh in their head. But when that model needs to be retrained at three in the morning, because the incoming data stopped looking like the training data (*data drift*) and set off an alert, who remembers the right order of the cells?
 
 The second is that whatever isn't tested is still a mock or a prototype. Behind both of them, and beyond design patterns, is an idea I'll try to plant in this post: a pipeline is a product someone else is going to use, and building one is software design.
 
@@ -281,7 +285,7 @@ It's convenient, and this very example has a trap in it. Step 05 reads the train
 <a name="step-02"></a>
 ## Step 02: the median has nine times the error of the iterative imputer
 
-In California Housing each row is a district, and about 1% of them are missing `total_bedrooms`, the number of bedrooms. You could drop those rows and lose the data. You could fill them with the median, which is what everyone does, without having looked at how the values are distributed. KNN assumes that similar districts have similar numbers of bedrooms, and an `IterativeImputer` assumes the value can be predicted from the other columns. Which one is better? The wrong answer is "KNN always works." The right one comes with numbers: the median had an RMSE of 450.5 bedrooms, the mean 436.7, KNN 65.5, and the iterative imputer 48.8.
+In California Housing each row is a district, and about 1% of them are missing `total_bedrooms`, the number of bedrooms. You could drop those rows and lose the data. You could fill them with the median, which is what everyone does, without having looked at how the values are distributed. KNN fills the gap from the most similar districts, and assumes they have similar numbers of bedrooms. An `IterativeImputer` assumes the value can be predicted from the other columns. Which one is better? You can measure it, with the RMSE, an average error in which large misses weigh more. The median had an RMSE of 450.5 bedrooms, the mean 436.7, KNN 65.5, and the iterative imputer 48.8.
 
 You can't measure that on the incomplete rows, because nobody knows what value they had. The trick is to take the complete ones, split them into two groups, and hide the value in one of them:
 
@@ -371,7 +375,7 @@ IMPUTATION METHODS COMPARISON
 ======================================================================
 ```
 
-![Bar chart of reconstruction RMSE for total_bedrooms: median 450.53, mean 436.71, KNN 65.48 and iterative imputer with random forest 48.80, the lowest](/img/mlops-anatomy/imputation-comparison.png)
+![Bar chart of reconstruction RMSE for total_bedrooms: median 450.5, mean 436.7, KNN 65.5 and iterative imputer with random forest 48.8, the lowest](/img/mlops-anatomy/imputation-en.svg)
 
 The iterative imputer's error is 89% lower than the median's and 25% lower than KNN's. The measure is RMSE rather than MAE because it punishes large errors harder, and putting 100 bedrooms where there were 3 distorts the dataset more than a lot of small errors do.
 
@@ -590,7 +594,7 @@ Optimal K: 2
    Silhouette: 0.7562
 ```
 
-![Silhouette score for K from 2 to 20: highest at K=2 with 0.756, down to 0.483 at K=8, and between 0.46 and 0.52 from there on](/img/mlops-anatomy/silhouette-by-k.png)
+![Silhouette score for K from 2 to 20: highest at K=2 with 0.756, down to 0.483 at K=8, and between 0.46 and 0.52 from there on](/img/mlops-anatomy/silhouette-en.svg)
 
 The silhouette runs from −1 to 1. Near 1 the groups are well separated, at 0 they overlap, and below that some points are closer to another group than to their own. K=2 scored 0.7562, and K=3, in second place, 0.6472. The Davies-Bouldin index, which the code calculates but doesn't use for the decision, weighs the spread inside the groups against the separation between them. Lower is better, and it also prefers K=2 (0.3267). That's a better answer than "I used K=10 because I read that 10 clusters is good."
 
@@ -640,7 +644,7 @@ K=19  MAPE=17.79%
 K=20  MAPE=17.88%
 ```
 
-The curve is almost flat. From 17.75% to 17.93% is a smaller gap than the one between folds, which is around 0.4 points. The silhouette didn't choose badly. It was answering a question the model wasn't asking. Every one of these models has the cluster label, so the test can't say whether they'd do better without it. (These figures aren't comparable with the ones in Step 06, where the hyperparameters, the imputation, and the way of evaluating are all different.)
+The curve is almost flat. The best K, 15, gets 17.75%, and the worst is the one the silhouette picked, 2, with 17.93%. K=15 does better in all five folds, but the gap is small: the K=2 model alone goes from 17.39% to 18.53% depending on which fifth of the data it's tested on. The silhouette was answering another question, how far apart the groups are. Every one of these models has the cluster label, so the test can't say whether they'd do better without it. (These figures aren't comparable with the ones in Step 06, where the hyperparameters, the imputation, and the way of evaluating are all different.)
 
 The pipeline went with the quick search, and for this model it makes almost no difference. With a more complex dataset, run the full cross-validation before you decide.
 
@@ -658,7 +662,7 @@ There's an ordering problem too, this time between steps. `preprocessing_pipelin
 
 That split leaves 80% of the rows for training (16,512) and 20% for test (4,128), and the step draws both distributions so that a bad split can be caught. The screenshot comes from a short validation run with few rows, which is why the bars look so sparse:
 
-![Train and test histograms overlaid for six variables, including median_house_value, median_income and total_rooms, from a run with few rows](/mlops/img/imputation.png)
+{{< figure class="wide" src="/mlops/img/imputation.png" alt="Train and test histograms overlaid for six variables, including median_house_value, median_income and total_rooms, from a run with few rows" caption="Training rows in purple, test rows in orange, in a run with few rows." >}}
 
 <a name="step-06"></a>
 ## Step 06: gradient boosting won and a random forest got registered
@@ -667,15 +671,19 @@ It's easy to train a random forest in a notebook and adjust a few hyperparameter
 
 This pipeline breaks that decision in two. Step 05 compares five algorithms with GridSearch and 5-fold cross-validation. Step 06 tunes a single one in depth, with a Bayesian search (a *sweep*) configured for 60 runs. Doing that for all five would take time and compute that nobody has. W&B also keeps track of what each phase used. In this Step 05 run of about 25 minutes, the GPU sat nearly idle:
 
-![W&B system panel for a model selection run of about 25 minutes, with GPU nearly idle, system power between about 50 and 230 W, and growing network traffic](/mlops/img/hardware1.png)
+{{< figure class="wide" src="/mlops/img/hardware1.png" alt="W&B system panel for a model selection run of about 25 minutes, with GPU nearly idle, system power between about 50 and 230 W, and growing network traffic" caption="W&B system panel during Step 05. The GPU is at the bottom left." >}}
 
 ### The January sweep didn't read the winner
 
-In the saved run, Step 05 chose gradient boosting, with a MAPE of 16.98%, an RMSE of $46,096.55, and an R² of 0.8378. On January 13, the winner saved in the bucket was already a gradient boosting model:
+In [the comparison saved in the repository](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/22f75b5aa8745f2413b020ab8452cf6977b1623a/cap2-end_to_end/src/model/05_model_selection/best_model_summary.yaml), Step 05 chose gradient boosting, with a MAPE of 16.98%, an RMSE of $46,096.55, and an R² of 0.8378. That file dates from February 18. What's left from January is a winner in the bucket, also gradient boosting, with no error figure:
 
-![Google Cloud Storage bucket, folder models/05-selection, with a single file: gradientboosting_best.pkl, 313.8 KB, 13 January 2026](/mlops/img/gcp2.png)
+{{< figure class="wide" src="/img/mlops-anatomy/bucket-winner.png" alt="Google Cloud Storage bucket, folder models/05-selection, with a single file: gradientboosting_best.pkl, 313.8 KB, 13 January 2026" caption="The winner January left in the bucket, saved on the 13th at 10:28 PM." >}}
 
-The January sweep tuned something else. Its code called the random forest directly, without looking at what had won, and a random forest is what reached the registry, with a MAPE of 20.40%. The repository doesn't record why.
+It isn't the 16.98% model. At 313.8 KB it's too small: a gradient boosting model with the February winner's settings, 200 trees among them, takes up about 2.8 MB uncompressed when retrained on the same data (with a newer scikit-learn than the project's). It was saved at 10:28 that night, hours after the registered random forest was committed, and it probably comes from a test run: a commit from that same night describes a test mode with 100 rows.
+
+The January sweep wouldn't have read it anyway. Its code called the random forest directly, and a random forest is what reached the registry, with a MAPE of 20.40%. The repository doesn't record why.
+
+The 3.4 points between those two figures aren't the distance between the two algorithms. In the December run, with the same data and the same split, the random forest from the Step 05 comparison got 17.59% ([the table is in Part 2](/post/anatomia-pipeline-mlops-part-2-en/#model-choice)). The January sweep did worse than that simpler search. One thing that changed is that the sweep only let each split look at 3 of the 14 features, and the comparison let it look at all of them. How much of the gap comes from there wasn't measured.
 
 In February, Step 05 started writing the winner to `best_model_summary.yaml`, and `main.py` reads it from there and passes it to Step 06. The next sweep, now with gradient boosting, reached 16.55%.
 
@@ -724,7 +732,7 @@ early_terminate:
 
 That's 451 × 26 × 19 × 10 × 2 = 4,455,880 combinations. A grid search with just 5 values for each of the four numeric hyperparameters, and 2 for `max_features`, would already need 5 × 5 × 5 × 5 × 2 = 1,250. A random search tries as many as you ask for, but it learns nothing from the earlier ones. The Bayesian one builds a probabilistic model of the error and uses it to decide what to try next, so if deep trees keep giving a lower error, it explores more in that direction. With 60 attempts for a space that size, it matters that each one learns from the ones before.
 
-The error it minimizes is wMAPE. Plain MAPE punishes errors on cheap houses more. If a house is worth $50,000 and you predict $60,000, the error is 20%. If it's worth $500,000 and you predict $510,000, it's 2%, even though you were off by $10,000 both times. wMAPE weights by the actual value and leans less toward low prices. (Prices in this dataset run from about $15,000 to $500,000, so there are no zero-value houses, which is where MAPE stops working.) The saved sweep, `f73ao31m`, predates that change: it minimized `mape`, and the file it saved has no wMAPE. That's why the figure in this series is MAPE.
+The error it minimizes is wMAPE. Plain MAPE punishes errors on cheap houses more. If a house is worth $50,000 and you predict $60,000, the error is 20%. If it's worth $500,000 and you predict $510,000, it's 2%, even though you were off by $10,000 both times. wMAPE weights by the actual value and leans less toward low prices. (Prices in this dataset run from about $15,000 to $500,000, so there are no zero-value houses, which is where MAPE stops working.) The saved sweep, `f73ao31m`, predates that change: it minimized `mape`, and the file it saved that day has no wMAPE. That's why I compare models here by MAPE.
 
 This is the core of [the step](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/b9efc01caefe98fe0bdcc14fb4b290338c50ad52/cap2-end_to_end/src/model/06_sweep/main.py), in its January version. Two things to look for: `_data_cache`, which keeps the data in a global variable, and the call to `train_random_forest`, which doesn't ask anyone which model won:
 
@@ -810,9 +818,11 @@ def main():
 
 Global variables are usually dirty code, and here they're the right decision. `wandb.agent()` calls `train()` with no arguments, once per run. Without that cache, every run would download the data from GCS again: wasted seconds with some 20,000 rows, minutes or hours with a larger dataset. The clean alternative is to wrap the function in a closure or `functools.partial`. The cache, for its part, only lives as long as the sweep's process.
 
-This is how W&B draws the result. Each line is a run, and the color is its RMSE:
+W&B can draw the runs of a project like this. Each line is a run, and the color is its RMSE:
 
-![W&B parallel coordinates of the Random Forest sweep: max_depth, min_samples_leaf, max_features, MAE between about 33,000 and 43,000, and RMSE between about 50,000 and 74,000](/mlops/img/optimization.png)
+{{< figure class="wide" src="/img/mlops-anatomy/wandb-parallel-coordinates.png" alt="W&B parallel coordinates of random forest runs: max_depth, min_samples_leaf, max_features, MAE between about 33,000 and 43,000, and RMSE between about 50,000 and 74,000. The lowest errors come from leaves of 1" caption="Random forest runs from the project, in W&B. The repository doesn't record which sweep they belong to." >}}
+
+The run that got registered isn't in this chart. It has leaves of at least 9 districts and an MAE of 36,119, and here the lines that start from 9 end near 42,900. The chart also shows random forests with an RMSE close to 50,000, lower than the registered model's 53,277. They start from leaves of 1.
 
 ### Hyperband had nothing to stop
 
@@ -847,7 +857,9 @@ All of these metrics are somewhat optimistic. The sweep chose the configuration 
 
 The random forest also works out, at no extra cost, how much each feature weighed. The step logs ten of them, and the chart shows all fourteen for the registered model:
 
-![Feature importances of the registered Random Forest: median_income 0.4083, ocean_proximity_INLAND 0.1498, longitude 0.1284, latitude 0.1088, and near the end cluster_label 0.0048 and ocean_proximity_ISLAND 0.0000](/mlops/img/feature_selection.png)
+![Feature importances of the registered random forest: median_income 0.4083, INLAND 0.1498, longitude 0.1284, latitude 0.1088, and near the end cluster_label 0.0048 and ISLAND 0.0000](/img/mlops-anatomy/importance-en.svg)
+
+The names in capitals are the values of `ocean_proximity`, one column each.
 
 `median_income` has an importance of 0.4083. After it come `ocean_proximity_INLAND` (0.1498), `longitude` (0.1284), and `latitude` (0.1088). And `cluster_label`, the feature we worked so hard on in Step 03, sits at 0.0048, second to last out of 14. The trees already had the coordinates and could carve up the map on their own.
 
@@ -987,10 +999,10 @@ MlflowClient().set_registered_model_alias(
 
 ## Let each step read what the last one decided
 
-At three in the morning, nobody has to remember the order of the cells anymore, because it's in `main.py`. What got lost along the way is what one step decided or learned and another one needed later. In January, Step 05 chose gradient boosting and the sweep tuned a random forest. In February, `main.py` started reading the winner, and the next sweep reached 16.55%. The other handoff was still open in that version: Steps 02 and 03 fit an imputer and a preprocessing pipeline and don't save them, so the API rebuilds the preprocessing on its own, with the 14 columns copied by hand.
+At three in the morning, nobody has to remember the order of the cells anymore, because it's in `main.py`. What got lost along the way is what one step decided or learned and another one needed later. In January, the sweep tuned a random forest without asking which algorithm had won. In February, `main.py` started reading the winner, and the next sweep reached 16.55%. The other handoff was still open in that version: Steps 02 and 03 fit an imputer and a preprocessing pipeline and don't save them, so the API rebuilds the preprocessing on its own, with the 14 columns copied by hand.
 
 I'd do with every handoff what the repository has already done with the first one. The step that decides something writes it to a file, the next one reads it from there, and anything fitted on the data travels with the model. If one day you want to overrule a step, and tune a random forest even though something else won, you should be able to, but with the reason written next to it.
 
-That comes at a price. The steps are less independent: if Step 06 can't read the file from 05, it goes back to the random forest in `config.yaml`, and only a line in the console says so. And an old winner reads just like a new one: if you change the features and don't repeat the comparison, the sweep will follow a decision that has already expired. In exchange, when someone finds a random forest where another algorithm had won, they'll be able to read why.
+It also makes the steps less independent: if Step 06 can't read the file from 05, it goes back to the random forest in `config.yaml`, and only a line in the console says so. And an old winner reads just like a new one: if you change the features and don't repeat the comparison, the sweep will follow a decision that has already expired. In exchange, when someone finds a random forest where another algorithm had won, they'll be able to read why.
 
-[Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/) starts from an API response and goes back to the model, the search, and the data. For the rest of the posts, go back to the [home page](/post/).
+[Part 2: From a Price Back to Its Data with MLflow](/post/anatomia-pipeline-mlops-part-2-en/) starts from an API response and goes back to the model, the search, and the data. The other essays are in [the full list](/post/).
