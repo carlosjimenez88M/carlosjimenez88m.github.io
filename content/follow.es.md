@@ -14,7 +14,7 @@ Un correo por cada ensayo nuevo, en español: qué pregunté, qué encontré y q
 >
 > **Qué encontré:** otra cosa. Del principio al final de la letra, los verbos en pasado bajan, en promedio, del 27 % al 9 %, y la distancia entre embeddings no lo ve.
 >
-> **Qué falta:** que una persona revise los verbos. Hasta ahora los marcó un programa.
+> **Qué falta:** saber por qué. Las canciones que más cuentan al principio no son las que más piden al final.
 
 Si lo prefieres en inglés, suscríbete desde la [página en inglés](/follow/). Si ya los recibías en inglés, suscríbete aquí con el mismo correo para pasar al español. Cada correo trae un enlace para darte de baja.
 
