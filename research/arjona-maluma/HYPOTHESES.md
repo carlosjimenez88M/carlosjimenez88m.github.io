@@ -28,3 +28,12 @@ Una cola, Spearman, 10.000 permutaciones por lanzamiento, corregidas con Holm en
 - Mapa UMAP y temas de BERTopic por estrofa. UMAP sirve para mirar; las distancias se miden en el espacio original.
 - Si se mueve Arjona y no Maluma.
 - Qué Arjona: el de los noventa o el reciente.
+
+## Notas posteriores a la medición (1 de enero de 2027)
+
+El texto de arriba no se ha cambiado desde el commit `8e16d57f`. Estas son las diferencias con lo que se hizo:
+
+- **Las letras de Arjona son 199, no 187.** El conteo se hizo cuando la descarga no había terminado.
+- **P3** se calcula con la misma fórmula que el paquete tidylo 0.2.0 (igual hasta el decimal 14). Una primera versión en Python usaba otra; con las dos, P3 no se cumple.
+- **P2 tenía un defecto.** Al restar la media de tres artistas, alejarse de uno parece acercarse a los otros dos. `src/controls.py` lo mide sin esa resta, y ahí la pendiente hacia Arjona es plana.
+- **La versión sin interjecciones, inglés ni firmas de productores** se hizo después de ver las palabras características. Es exploratoria.

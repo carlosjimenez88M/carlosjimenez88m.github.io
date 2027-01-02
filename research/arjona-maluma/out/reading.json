@@ -1,0 +1,63 @@
+{
+ "pairs_es": [
+  "ma-2019-107-465 / ar-1994-109-336: comparten una voz que le habla a una persona ausente y la mantiene presente por deseo o recuerdo. No comparten escena: en Maluma domina el regreso sensual y la cama; en Arjona, la casa, los objetos y la memoria.",
+  "ma-2019-102-465 / ar-2017-112-106: comparten la figura de una mujer que intenta salir de una ruptura o de una realidad incómoda. No comparten acción central: una letra va por fiesta, gimnasio y despecho público; la otra por pantalla, redes e identidad inventada.",
+  "ma-2012-113-445 / ar-1994-112-336: comparten la tensión entre dos figuras femeninas y entre lo real y lo imaginado. No son el mismo conflicto: Maluma narra una doble relación amorosa; Arjona arma una consulta casi clínica sobre pareja real e idealización.",
+  "ma-2015-103-442 / ar-1998-106-560: comparten el habla dirigida a una mujer y la tensión de pedir una respuesta amorosa, con fórmulas de sí/no. No comparten fondo: Maluma trabaja ruptura, celos y rival; Arjona trabaja conquista y juego de negativa, así que la cercanía es bastante formularia.",
+  "ma-2026-113-065 / ar-2011-101-206: comparten noche, alcohol y exceso como marco de una relación. No comparten conflicto: una letra reprocha una vida de cantina y tequila; la otra propone un encuentro pasajero de hotel.",
+  "ma-2026-106-065 / ar-1998-103-560: comparten la dificultad de olvidar a una persona ausente y el regreso de los recuerdos. No comparten escena: Maluma usa botellas, fotos y aniversario; Arjona acumula comparaciones imposibles y espera poder seguir.",
+  "ma-2024-106-730 / ar-1996-105-126: comparten referencias sueltas a drogas, marcas, consumo y Estados Unidos. No comparten escena ni tema: una letra es sexual y ostentosa; la otra es una sátira política, así que la cercanía es de vocabulario aislado.",
+  "ma-2021-101-993 / ar-2017-103-106: comparten apenas léxico de estatus, lujo o zona VIP. No comparten tema: una letra se mueve en discoteca, playa, música y coqueteo; la otra contrasta vidas después de una ruptura, por lo que la cercanía es casi solo de palabra."
+ ],
+ "findings": [
+  {
+   "claim_es": "La coincidencia más fuerte aparece cuando las letras convierten la ausencia amorosa en presencia cotidiana mediante recuerdo, deseo u objetos.",
+   "song_ids": [
+    "ma-2019-107-465",
+    "ar-1994-109-336",
+    "ma-2026-106-065",
+    "ar-1998-103-560"
+   ],
+   "against_es": "ar-1996-105-126 encaja peor: su centro es la sátira Norte/Sur y no una ausencia amorosa íntima."
+  },
+  {
+   "claim_es": "Varias cercanías se apoyan en una voz que ordena el amor como elección, rivalidad o respuesta pendiente entre dos opciones.",
+   "song_ids": [
+    "ma-2012-113-445",
+    "ar-1994-112-336",
+    "ma-2015-103-442",
+    "ar-1998-106-560"
+   ],
+   "against_es": "ma-2021-101-993 encaja peor: la letra privilegia fiesta, coqueteo y ambiente, no una decisión amorosa sostenida."
+  },
+  {
+   "claim_es": "El alcohol, la noche, el lujo y el consumo pueden acercar letras muy distintas, pero a menudo solo como superficie de vocabulario.",
+   "song_ids": [
+    "ma-2026-113-065",
+    "ar-2011-101-206",
+    "ma-2024-106-730",
+    "ar-1996-105-126",
+    "ma-2021-101-993",
+    "ar-2017-103-106"
+   ],
+   "against_es": "ma-2026-106-065 encaja peor: aunque hay botellas, el eje no es el lujo ni la fiesta sino la memoria amorosa."
+  },
+  {
+   "claim_es": "Algunas parejas cercanas por embeddings no comparten una escena ni un argumento, sino frases comunes o referencias culturales sueltas.",
+   "song_ids": [
+    "ma-2015-103-442",
+    "ar-1998-106-560",
+    "ma-2024-106-730",
+    "ar-1996-105-126",
+    "ma-2021-101-993",
+    "ar-2017-103-106"
+   ],
+   "against_es": "ma-2019-107-465 encaja peor como contraejemplo: su cercanía con ar-1994-109-336 sí es temática, por ausencia y recuerdo, no solo verbal."
+  }
+ ],
+ "model": "gpt-5.5",
+ "usage_lead": {
+  "input_tokens": 20679,
+  "output_tokens": 3035
+ }
+}

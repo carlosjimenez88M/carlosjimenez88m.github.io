@@ -1,0 +1,74 @@
+{
+ "verdicts": [
+  {
+   "claim_es": "1. Las letras de Maluma se acercan con los años a las de Arjona.",
+   "verdict": "refuted",
+   "why_es": "La tendencia preregistrada hacia Arjona no pasa Holm: rho=0.145, p=0.1221, p_holm=0.2442. Además, el control sin invitados no sostiene el resultado en los dos modelos: bge p=0.2184 y minilm p=0.0485. El control de dos polos también deshace la lectura: bge clean da rho=-0.020, no acercamiento.",
+   "control": "measures(); control(name='no_guests'); control(name='two_poles')"
+  },
+  {
+   "claim_es": "2. Las letras de Maluma se alejan con los años de las de Maná.",
+   "verdict": "weak",
+   "why_es": "Hay una señal de alejamiento en el control de dos polos, sobre todo limpio: bge clean rho=-0.259 con p_down=0.0125 y minilm clean rho=-0.280 con p_down=0.007. Pero no aguanta la condición sin invitados: bge Maná p_down=0.2709 y minilm Maná p_down=0.2644. Para una afirmación de alejamiento había que mirar p_down, y ahí el control sin invitados no decide a favor.",
+   "control": "control(name='two_poles'); control(name='no_guests')"
+  },
+  {
+   "claim_es": "3. El vocabulario de Maluma cambia en 2020, con Papi Juancho, y no solo porque se buscara ese año.",
+   "verdict": "holds",
+   "why_es": "El corte que separa desde Papi Juancho tiene gap=0.442 y queda rank=1 entre 462 particiones; no es un corte cualquiera. Además, el control menos circular, aprendiendo las palabras sin una edición y puntuando esa edición aparte, conserva la tendencia: rho=0.772, p=0.003. La serie salta de 2019 11:11=-0.539 a 2020 Papi Juancho=-0.091.",
+   "control": "control(name='split2020'); control(name='unseen_release')"
+  },
+  {
+   "claim_es": "4. Desde 2020 hay más palabras de calle y cuerpo y más habla colombiana en las letras de Maluma.",
+   "verdict": "weak",
+   "why_es": "Las cifras suben: calle/cuerpo tiene rho=0.48, p_up=0.003, y pasa de 0.12 en 2019 a 0.65 en 2020; habla colombiana tiene rho=0.40, p_up=0.0045, y pasa de 0.00 en 2019 a 0.30 en 2020. Pero estos grupos de palabras fueron escogidos después de mirar qué ganaba Maluma, así que el p no puede leerse como si el grupo estuviera fijado antes.",
+   "control": "control(name='word_groups'); drop_words(words=[grupo calle/cuerpo]); drop_words(words=[grupo habla colombiana])"
+  },
+  {
+   "claim_es": "5. Desde 2020 las letras de Maluma se mueven hacia las de Arjona.",
+   "verdict": "weak",
+   "why_es": "Desde 2020 hay una pendiente positiva, pero no firme en ambos modelos después de elegir el corte: bge rho=0.212, p=0.0535 y p_after_choosing=0.0786; minilm rho=0.334, p=0.067 y p_after_choosing=0.035. Además, en bge la media 2023-26 es 0.084 frente a 0.094 en 2012-15, o sea no mejora frente al arranque. Como el corte fue elegido donde gira la curva, no alcanza para sostener la afirmación fuerte.",
+   "control": "control(name='since_2020')"
+  },
+  {
+   "claim_es": "6. El disco de 2026, Loco x volver, vuelve hacia el amor y la memoria, que es el terreno de Arjona.",
+   "verdict": "weak",
+   "why_es": "2026 sí es alto en esos grupos: amor romántico=0.92 y tiempo/memoria=0.83; Arjona también es alto, 0.71 y 0.79. Pero es una sola edición, y Maná también es muy alto en amor romántico, 0.85. Además, por embeddings 2026 no es el punto más cercano a Arjona: en full to_arjona=-0.128 frente a 2024=-0.115, y en clean 2026=-0.087 frente a 2024=-0.050 y 2023=-0.053.",
+   "control": "control(name='word_groups'); measures()"
+  },
+  {
+   "claim_es": "7. La coincidencia más fuerte aparece cuando las letras convierten la ausencia amorosa en presencia cotidiana mediante recuerdo, deseo u objetos. (lectura de canciones: ma-2019-107-465, ar-1994-109-336, ma-2026-106-065, ar-1998-103-560)",
+   "verdict": "weak",
+   "why_es": "Las dos parejas citadas sí encajan: Extrañándote y Realmente No Estoy Tan Solo trabajan ausencia, deseo y presencia diaria; De buena que sí y Olvídarte giran alrededor de memoria, imposibilidad de olvidar y regreso de recuerdos. Pero no es cierto como regla de la coincidencia más fuerte: el par más cercano de 2020-2026 es Con el corazón / Lo Que Está Bien Está Mal con score=0.39, y ahí pesa más cantina, noche y desborde que ausencia convertida en objetos cotidianos. También Goyard/GTA / Si El Norte Fuera el Sur, score=0.36, va por referencias y vocabulario, no por esa escena.",
+   "control": "closest_pairs(since=2012, until=2019, n=12); closest_pairs(since=2020, until=2026, n=12); read_song(ids citados y pares cercanos del periodo)"
+  },
+  {
+   "claim_es": "8. Varias cercanías se apoyan en una voz que ordena el amor como elección, rivalidad o respuesta pendiente entre dos opciones. (lectura de canciones: ma-2012-113-445, ar-1994-112-336, ma-2015-103-442, ar-1998-106-560)",
+   "verdict": "holds",
+   "why_es": "Las dos parejas citadas sostienen el enunciado limitado de “varias”. Dos Amores / Ayúdame Freud, score=0.35, organizan el conflicto entre dos figuras femeninas o dos modelos de pareja. El Perdedor / Dime Que No, score=0.34, se apoyan en una voz que busca una respuesta y ordena el vínculo como disputa: en Maluma con rival amoroso, en Arjona con el sí/no como estrategia. Otros pares cercanos del mismo periodo no obligan a que esta sea la única forma, pero no deshacen que varias cercanías funcionen así.",
+   "control": "closest_pairs(since=2012, until=2019, n=12); read_song(id='ma-2012-113-445'); read_song(id='ar-1994-112-336'); read_song(id='ma-2015-103-442'); read_song(id='ar-1998-106-560')"
+  },
+  {
+   "claim_es": "9. El alcohol, la noche, el lujo y el consumo pueden acercar letras muy distintas, pero a menudo solo como superficie de vocabulario. (lectura de canciones: ma-2026-113-065, ar-2011-101-206, ma-2024-106-730, ar-1996-105-126, ma-2021-101-993, ar-2017-103-106)",
+   "verdict": "holds",
+   "why_es": "Los pares leídos apoyan la cautela. Con el corazón / Lo Que Está Bien Está Mal, score=0.39, comparten bar, alcohol y vida nocturna, pero una letra defiende una identidad de cantina y la otra arma una escena moral de derroche. Goyard/GTA / Si El Norte Fuera el Sur, score=0.36, comparten marcas, consumo, droga o cultura pop, pero una acumula lujo y sexo mientras la otra hace sátira política. Tónika / El Que Olvida, score=0.36, toca fiesta, VIP y estatus, pero con argumentos distintos. La cercanía puede ser real para el modelo y superficial para la lectura.",
+   "control": "closest_pairs(since=2020, until=2026, n=12); read_song(ids citados)"
+  },
+  {
+   "claim_es": "10. Algunas parejas cercanas por embeddings no comparten una escena ni un argumento, sino frases comunes o referencias culturales sueltas. (lectura de canciones: ma-2015-103-442, ar-1998-106-560, ma-2024-106-730, ar-1996-105-126, ma-2021-101-993, ar-2017-103-106)",
+   "verdict": "holds",
+   "why_es": "Sí para “algunas”. Goyard/GTA / Si El Norte Fuera el Sur, score=0.36, no comparten escena ni argumento: una letra enumera lujo, sexo y calle; la otra discute norte/sur y dependencia cultural. La cercanía se entiende mejor por nombres, marcas, droga y referencias culturales. Tónika / El Que Olvida, score=0.36, también junta fiesta, VIP, estatus y salida nocturna sin contar la misma situación. El Perdedor / Dime Que No sí comparten más estructura amorosa, así que no todos los pares son de este tipo; pero el reclamo dice “algunas”, y eso queda sostenido.",
+   "control": "closest_pairs(since=2012, until=2019, n=12); closest_pairs(since=2020, until=2026, n=12); read_song(ids citados)"
+  }
+ ],
+ "missing_es": [
+  "Un control de significancia específico por edición, no solo por canciones, para evitar que un disco grande pese más que otro.",
+  "Una prueba externa con grupos de palabras fijados antes de mirar Maluma, especialmente para calle/cuerpo y habla colombiana.",
+  "Una anotación humana ciega de escenas y argumentos para saber cuándo la cercanía de embeddings es temática y cuándo es solo vocabulario compartido."
+ ],
+ "model": "gpt-5.5",
+ "usage": {
+  "input_tokens": 49617,
+  "output_tokens": 6008
+ }
+}

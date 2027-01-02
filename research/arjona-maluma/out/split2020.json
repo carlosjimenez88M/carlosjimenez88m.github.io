@@ -1,0 +1,93 @@
+{
+ "all": {
+  "what": "every Maluma song",
+  "gap": 0.442,
+  "splits": 462,
+  "rank": 1,
+  "median": 0.264,
+  "runner_up": [
+   0.421,
+   [
+    "11:11",
+    "Papi Juancho",
+    "#7DJ",
+    "The Love & Sex Tape",
+    "Don Juan",
+    "1 of 1"
+   ]
+  ],
+  "by_release": {
+   "2012 Magia": -0.632,
+   "2015 PB.DB. The Mixtape": -0.571,
+   "2015 Pretty Boy, Dirty Boy": -0.627,
+   "2018 F.A.M.E.": -0.56,
+   "2019 11:11": -0.539,
+   "2020 Papi Juancho": -0.091,
+   "2021 #7DJ": -0.223,
+   "2022 The Love & Sex Tape": -0.209,
+   "2023 Don Juan": -0.023,
+   "2024 1 of 1": -0.075,
+   "2026 Loco x volver": -0.244
+  }
+ },
+ "solo": {
+  "what": "without songs with guests",
+  "gap": 0.33,
+  "splits": 252,
+  "rank": 6,
+  "median": 0.272,
+  "runner_up": [
+   0.353,
+   [
+    "Magia",
+    "PB.DB. The Mixtape",
+    "Pretty Boy, Dirty Boy",
+    "F.A.M.E.",
+    "Loco x volver"
+   ]
+  ],
+  "by_release": {
+   "2012 Magia": -0.363,
+   "2015 PB.DB. The Mixtape": -0.166,
+   "2015 Pretty Boy, Dirty Boy": -0.209,
+   "2018 F.A.M.E.": -0.212,
+   "2019 11:11": -0.099,
+   "2020 Papi Juancho": 0.217,
+   "2021 #7DJ": 0.104,
+   "2022 The Love & Sex Tape": 0.042,
+   "2023 Don Juan": 0.258,
+   "2026 Loco x volver": -0.018
+  }
+ },
+ "shared words": {
+  "what": "only words Arjona or Mana also use, so that spellings like \"vamo\" do not count",
+  "gap": 0.317,
+  "splits": 462,
+  "rank": 1,
+  "median": 0.181,
+  "runner_up": [
+   0.311,
+   [
+    "Magia",
+    "PB.DB. The Mixtape",
+    "Pretty Boy, Dirty Boy",
+    "F.A.M.E.",
+    "11:11",
+    "Loco x volver"
+   ]
+  ],
+  "by_release": {
+   "2012 Magia": -0.359,
+   "2015 PB.DB. The Mixtape": -0.333,
+   "2015 Pretty Boy, Dirty Boy": -0.38,
+   "2018 F.A.M.E.": -0.332,
+   "2019 11:11": -0.271,
+   "2020 Papi Juancho": 0.029,
+   "2021 #7DJ": -0.087,
+   "2022 The Love & Sex Tape": -0.06,
+   "2023 Don Juan": 0.047,
+   "2024 1 of 1": 0.021,
+   "2026 Loco x volver": -0.063
+  }
+ }
+}

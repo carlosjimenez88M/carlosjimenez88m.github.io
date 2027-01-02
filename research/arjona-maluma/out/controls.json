@@ -1,0 +1,319 @@
+{
+ "two_poles": {
+  "bge clean Arjona": {
+   "rho": -0.02,
+   "p": 0.6107,
+   "p_down": 0.3898,
+   "per_decade": -0.0276,
+   "n": 148,
+   "releases": 11
+  },
+  "bge clean Mana": {
+   "rho": -0.259,
+   "p": 0.988,
+   "p_down": 0.0125,
+   "per_decade": -0.152,
+   "n": 148,
+   "releases": 11
+  },
+  "bge full Arjona": {
+   "rho": 0.039,
+   "p": 0.4053,
+   "p_down": 0.5952,
+   "per_decade": 0.0158,
+   "n": 148,
+   "releases": 11
+  },
+  "bge full Mana": {
+   "rho": -0.155,
+   "p": 0.8681,
+   "p_down": 0.1324,
+   "per_decade": -0.0771,
+   "n": 148,
+   "releases": 11
+  },
+  "minilm clean Arjona": {
+   "rho": 0.146,
+   "p": 0.1074,
+   "p_down": 0.8931,
+   "per_decade": 0.0793,
+   "n": 148,
+   "releases": 11
+  },
+  "minilm clean Mana": {
+   "rho": -0.28,
+   "p": 0.9935,
+   "p_down": 0.007,
+   "per_decade": -0.1914,
+   "n": 148,
+   "releases": 11
+  },
+  "minilm full Arjona": {
+   "rho": 0.107,
+   "p": 0.2034,
+   "p_down": 0.7971,
+   "per_decade": 0.0397,
+   "n": 148,
+   "releases": 11
+  },
+  "minilm full Mana": {
+   "rho": -0.165,
+   "p": 0.9485,
+   "p_down": 0.052,
+   "per_decade": -0.1168,
+   "n": 148,
+   "releases": 11
+  }
+ },
+ "no_guests": {
+  "bge Arjona": {
+   "rho": 0.103,
+   "p": 0.2184,
+   "p_down": 0.7821,
+   "per_decade": 0.0562,
+   "n": 86,
+   "releases": 10
+  },
+  "bge Mana": {
+   "rho": -0.114,
+   "p": 0.7296,
+   "p_down": 0.2709,
+   "per_decade": -0.0285,
+   "n": 86,
+   "releases": 10
+  },
+  "minilm Arjona": {
+   "rho": 0.225,
+   "p": 0.0485,
+   "p_down": 0.952,
+   "per_decade": 0.1367,
+   "n": 86,
+   "releases": 10
+  },
+  "minilm Mana": {
+   "rho": -0.103,
+   "p": 0.7361,
+   "p_down": 0.2644,
+   "per_decade": -0.0384,
+   "n": 86,
+   "releases": 10
+  }
+ },
+ "drop_one_release": {
+  "Arjona": {
+   "lowest": [
+    -0.095,
+    "Don Juan"
+   ],
+   "highest": [
+    0.049,
+    "Magia"
+   ]
+  },
+  "Mana": {
+   "lowest": [
+    -0.359,
+    "Loco x volver"
+   ],
+   "highest": [
+    -0.211,
+    "Don Juan"
+   ]
+  }
+ },
+ "length": {
+  "Arjona": {
+   "with_length": -0.276,
+   "trend_without_length": {
+    "rho": 0.043,
+    "p": 0.3028,
+    "p_down": 0.6977,
+    "per_decade": 0.0028,
+    "n": 148,
+    "releases": 11
+   }
+  },
+  "Mana": {
+   "with_length": -0.258,
+   "trend_without_length": {
+    "rho": -0.216,
+    "p": 0.9635,
+    "p_down": 0.037,
+    "per_decade": -0.1187,
+    "n": 148,
+    "releases": 11
+   }
+  }
+ },
+ "matched_years": {
+  "1993-2000": {
+   "rho": 0.003,
+   "p": 0.4938,
+   "p_down": 0.5067,
+   "per_decade": -0.0178,
+   "n": 148,
+   "releases": 11
+  },
+  "2002-2010": {
+   "rho": -0.014,
+   "p": 0.5632,
+   "p_down": 0.4373,
+   "per_decade": -0.0132,
+   "n": 148,
+   "releases": 11
+  },
+  "2011-2017": {
+   "rho": -0.042,
+   "p": 0.6807,
+   "p_down": 0.3198,
+   "per_decade": -0.0412,
+   "n": 148,
+   "releases": 11
+  },
+  "2020-2025": {
+   "rho": -0.041,
+   "p": 0.6777,
+   "p_down": 0.3228,
+   "per_decade": -0.0315,
+   "n": 148,
+   "releases": 11
+  }
+ },
+ "same_size_poles": {
+  "median_difference": 0.211,
+  "share_arjona_higher": 1.0
+ },
+ "word_groups": {
+  "street and body": {
+   "words": "culo culito puta hijueputa chimba mierda perreo bellaca bellaquita borracho tragos trago sudando cama",
+   "Arjona": 0.23,
+   "Mana": 0.1,
+   "rho": 0.48,
+   "p_up": 0.003,
+   "2012 Magia": 0.35,
+   "2015 PB.DB. The Mixtape": 0.22,
+   "2015 Pretty Boy, Dirty Boy": 0.27,
+   "2018 F.A.M.E.": 0.31,
+   "2019 11:11": 0.12,
+   "2020 Papi Juancho": 0.65,
+   "2021 #7DJ": 0.57,
+   "2022 The Love & Sex Tape": 1.0,
+   "2023 Don Juan": 0.88,
+   "2024 1 of 1": 1.0,
+   "2026 Loco x volver": 0.75
+  },
+  "Colombian speech": {
+   "words": "chimba hijueputa parce parcero gonorrea marica bacano guaro",
+   "Arjona": 0.0,
+   "Mana": 0.0,
+   "rho": 0.4,
+   "p_up": 0.0045,
+   "2012 Magia": 0.0,
+   "2015 PB.DB. The Mixtape": 0.0,
+   "2015 Pretty Boy, Dirty Boy": 0.07,
+   "2018 F.A.M.E.": 0.15,
+   "2019 11:11": 0.0,
+   "2020 Papi Juancho": 0.3,
+   "2021 #7DJ": 0.43,
+   "2022 The Love & Sex Tape": 0.38,
+   "2023 Don Juan": 0.56,
+   "2024 1 of 1": 0.5,
+   "2026 Loco x volver": 0.25
+  },
+  "romantic love": {
+   "words": "corazón amor beso besos alma ojos sueños sueño soñar",
+   "Arjona": 0.71,
+   "Mana": 0.85,
+   "rho": -0.13,
+   "p_up": 0.7156,
+   "2012 Magia": 0.59,
+   "2015 PB.DB. The Mixtape": 0.78,
+   "2015 Pretty Boy, Dirty Boy": 0.87,
+   "2018 F.A.M.E.": 0.77,
+   "2019 11:11": 0.62,
+   "2020 Papi Juancho": 0.7,
+   "2021 #7DJ": 0.29,
+   "2022 The Love & Sex Tape": 0.75,
+   "2023 Don Juan": 0.2,
+   "2024 1 of 1": 0.83,
+   "2026 Loco x volver": 0.92
+  },
+  "time and memory": {
+   "words": "historia futuro pasado recuerdo recuerdos nostalgia memoria reloj rutina tristeza soledad olvido vida morir vivir",
+   "Arjona": 0.79,
+   "Mana": 0.65,
+   "rho": -0.007,
+   "p_up": 0.5322,
+   "2012 Magia": 0.47,
+   "2015 PB.DB. The Mixtape": 0.67,
+   "2015 Pretty Boy, Dirty Boy": 0.6,
+   "2018 F.A.M.E.": 0.54,
+   "2019 11:11": 0.12,
+   "2020 Papi Juancho": 0.35,
+   "2021 #7DJ": 0.43,
+   "2022 The Love & Sex Tape": 0.5,
+   "2023 Don Juan": 0.24,
+   "2024 1 of 1": 0.67,
+   "2026 Loco x volver": 0.83
+  }
+ },
+ "unseen_release": {
+  "trend": {
+   "rho": 0.772,
+   "p": 0.003,
+   "p_down": 0.9975,
+   "per_decade": 0.4874,
+   "n": 148,
+   "releases": 11
+  },
+  "by_release": {
+   "2012 Magia": -0.632,
+   "2015 PB.DB. The Mixtape": -0.571,
+   "2015 Pretty Boy, Dirty Boy": -0.627,
+   "2018 F.A.M.E.": -0.56,
+   "2019 11:11": -0.539,
+   "2020 Papi Juancho": -0.091,
+   "2021 #7DJ": -0.223,
+   "2022 The Love & Sex Tape": -0.209,
+   "2023 Don Juan": -0.023,
+   "2024 1 of 1": -0.075,
+   "2026 Loco x volver": -0.244
+  }
+ },
+ "since_2020": {
+  "bge": {
+   "since_2020": {
+    "rho": 0.212,
+    "p": 0.0535,
+    "p_down": 0.948,
+    "per_decade": 0.2712,
+    "n": 78,
+    "releases": 6
+   },
+   "cut": {
+    "from_year": 2020,
+    "rho": 0.212,
+    "p_after_choosing": 0.0786
+   },
+   "mean_2012_15": 0.094,
+   "mean_2023_26": 0.084
+  },
+  "minilm": {
+   "since_2020": {
+    "rho": 0.334,
+    "p": 0.067,
+    "p_down": 0.9345,
+    "per_decade": 0.4926,
+    "n": 78,
+    "releases": 6
+   },
+   "cut": {
+    "from_year": 2020,
+    "rho": 0.334,
+    "p_after_choosing": 0.035
+   },
+   "mean_2012_15": 0.025,
+   "mean_2023_26": 0.156
+  }
+ }
+}
