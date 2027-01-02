@@ -12,6 +12,13 @@ socialImageAlt: "Cuando las letras cambian de idioma. Un estudio exploratorio de
 editorialNote:
   date: "27 de septiembre de 2026"
   text: "Esta revisión retira las afirmaciones anteriores de imposibilidad arquitectónica y de validación equivalente a la humana. Coteja las tablas descriptivas con las exportaciones guardadas y acota su interpretación. No se repitió ninguna llamada a los modelos de embeddings ni al juez, y no se recogieron nuevas valoraciones humanas."
+gist:
+  holds: "Las cinco configuraciones de embeddings marcan más rupturas donde la letra cambia de idioma."
+  fails: "Que el cambio de idioma sea la causa, o que los embeddings se equivoquen: un modelo juez también marca más rupturas ahí."
+  who: "El juez fue GPT-4o-mini. Ningún lector humano ha resuelto los casos en que no coinciden."
+  listen:
+    - { label: "Aquamosh", url: "https://music.apple.com/us/album/aquamosh/723460360?i=723460722" }
+    - { label: "Mr. P. Mosh", url: "https://music.apple.com/us/album/mr-p-mosh/723460360?i=723460842" }
 readerGuide:
   summary: "En Aquamosh, las cinco configuraciones de embeddings probadas marcan más rupturas donde la letra cambia de idioma. Un modelo juez, con la instrucción de no contar el idioma por sí solo como cambio de tema, también marca más. Lo que falta leer son los pares en que no coinciden."
   scope: "Un álbum, 382 pares de líneas consecutivas, un umbral para cada modelo y un juez automático, sin lectores humanos. Es una asociación descriptiva: no mide un efecto causal del idioma ni cuánto falla otra aplicación."

@@ -9,6 +9,10 @@ tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "A fluent account of an album can lose the evidence connecting its beginning and ending"
+gist:
+  holds: "With only the last three songs, the agent spent 74.4% less and the judge barely noticed, although it never cited the album's first half."
+  fails: "That the automated judge can tell what an agent remembers: it missed that absence."
+  who: "A model wrote the song cards and an automated judge gave the scores. No person validated them."
 readerGuide:
   summary: "Given only the last three songs of an album, an agent used 74.4% fewer input tokens per answer on average, and an automated judge gave it almost the same coverage score it earned with the whole album. None of its answers cited a song from the first half, though every question was built around a pair with one song from each half. The post proposes releasing each memory policy with a contract that says which evidence must survive."
   scope: "Four albums, twelve questions, lyric cards written by a model, and an automated judge. It doesn't measure sound or a listener's attention, and no person validated the cards. The design proposed at the end isn't measured here."

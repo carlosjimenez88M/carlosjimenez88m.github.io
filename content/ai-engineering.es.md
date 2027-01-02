@@ -15,4 +15,4 @@ groups:
 
 Aquí mido dónde fallan los sistemas de IA: un retriever que no entregó los pasajes que la respuesta necesitaba, un agente que no se abstuvo, una API que servía el mismo modelo con cinco veces el error.
 
-Varias de las pruebas nacieron de una canción. El código y las salidas guardadas están en [Experimentos y datos](/es/experiments/).
+Varias de las pruebas nacieron de una canción. El código y las salidas guardadas están en [Experimentos y datos](/es/experiments/), y el del pipeline de MLOps, en [su propio repositorio](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end).

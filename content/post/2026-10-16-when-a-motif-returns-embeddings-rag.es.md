@@ -8,6 +8,14 @@ tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evalua
 draft: false
 images: ["/img/social/motif-returns.png"]
 socialImageAlt: "Cuando vuelve el motivo, ¿vuelve también su significado? The Beatles, Metallica y Maluma con Farina."
+gist:
+  holds: "Que dos pasajes se parezcan no dice si el motivo conserva su sentido: una promesa y su rechazo son el par más parecido de los ocho."
+  fails: "Las cuentas como reglas generales: son ocho casos elegidos a mano, y las fallas son de esta configuración."
+  who: "Un modelo de OpenAI y otro de Anthropic leyeron los pasajes. Nadie más ha validado sus etiquetas."
+  listen:
+    - { label: "Puesto Pa' Ti", url: "https://music.apple.com/us/album/puesto-pa-ti-feat-farina/1461912465?i=1461912747" }
+    - { label: "And I Love Her", url: "https://music.apple.com/us/album/and-i-love-her/1441164416?i=1441164421" }
+    - { label: "Welcome Home (Sanitarium)", url: "https://music.apple.com/us/album/welcome-home-sanitarium/1275600311?i=1275600556" }
 readerGuide:
   summary: "En «Puesto Pa’ Ti», una promesa y su rechazo son el par de pasajes más parecido de los ocho que se compararon. Este ensayo lee ocho retornos en The Beatles, Metallica y Maluma para ver cuándo un motivo trae de vuelta su significado, y luego prueba qué puede ver de eso un sistema que recupera pasajes por similitud y se los entrega a un modelo."
   scope: "Ocho retornos elegidos a mano en cuatro álbumes (54 pistas, 53 con letra), dos tamaños de embeddings de OpenAI y un modelo lector de OpenAI y otro de Anthropic. Se lee la letra, no la música. Las tasas de fallo son de esta configuración, y las etiquetas de los modelos no son una medida de exactitud."

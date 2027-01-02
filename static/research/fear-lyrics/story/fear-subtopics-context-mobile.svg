@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 970" role="img" aria-labelledby="title description" xml:lang="es">
+<title id="title">Los subtemas del miedo: de la guerra y la calle a la salud mental</title>
+<desc id="description">Mapa de calor de once subtemas del miedo por período y, a la derecha de cada fila, una barra con el AUC de los embeddings para reconocer ese subtema.</desc>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="390" height="970" fill="#fcfcfb"/>
+<text x="16.0" y="35.6" font-size="19" fill="#0b0b0b" font-weight="700">Los subtemas del miedo: de la guerra y</text>
+<text x="16.0" y="59.1" font-size="19" fill="#0b0b0b" font-weight="700">la calle a la salud mental</text>
+<text x="16.0" y="81.5" font-size="13" fill="#52514e">Porcentaje de canciones con miedo cuyo contexto incluye el</text>
+<text x="16.0" y="99.0" font-size="13" fill="#52514e">subtema (lectores; multietiqueta). Filas agrupadas: afuera,</text>
+<text x="16.0" y="116.4" font-size="13" fill="#52514e">cerca, adentro.</text>
+<text x="271.0" y="142.4" font-size="12.5" fill="#0b0b0b" font-weight="700">¿Lo reconoce</text>
+<text x="271.0" y="158.4" font-size="12.5" fill="#0b0b0b" font-weight="700">una pregunta al</text>
+<text x="271.0" y="174.4" font-size="12.5" fill="#0b0b0b" font-weight="700">espacio de</text>
+<text x="271.0" y="190.4" font-size="12.5" fill="#0b0b0b" font-weight="700">embeddings?</text>
+<text x="16.0" y="142.4" font-size="12.5" fill="#0b0b0b" font-weight="700">Canciones con miedo de cada</text>
+<text x="16.0" y="158.4" font-size="12.5" fill="#0b0b0b" font-weight="700">período que incluyen el subtema</text>
+<text x="39.5" y="214.4" font-size="12" fill="#52514e" text-anchor="middle">1980–</text>
+<text x="39.5" y="228.4" font-size="12" fill="#52514e" text-anchor="middle">89</text>
+<text x="86.5" y="214.4" font-size="12" fill="#52514e" text-anchor="middle">1990–</text>
+<text x="86.5" y="228.4" font-size="12" fill="#52514e" text-anchor="middle">99</text>
+<text x="133.5" y="214.4" font-size="12" fill="#52514e" text-anchor="middle">2000–</text>
+<text x="133.5" y="228.4" font-size="12" fill="#52514e" text-anchor="middle">09</text>
+<text x="180.5" y="214.4" font-size="12" fill="#52514e" text-anchor="middle">2010–</text>
+<text x="180.5" y="228.4" font-size="12" fill="#52514e" text-anchor="middle">19</text>
+<text x="227.5" y="214.4" font-size="12" fill="#52514e" text-anchor="middle">2020–</text>
+<text x="227.5" y="228.4" font-size="12" fill="#52514e" text-anchor="middle">26</text>
+<text x="271.0" y="214.4" font-size="12" fill="#52514e">AUC · 0,5 = azar</text>
+<text x="16.0" y="246.4" font-size="12.5" fill="#6b6963" font-style="italic">Afuera</text>
+<line x1="60.2" y1="242.4" x2="374.0" y2="242.4" stroke="#e1e0d9" stroke-width="1.0"/>
+<text x="16.0" y="267.4" font-size="13" fill="#0b0b0b">Guerra y violencia política</text>
+<rect x="16.0" y="273.4" width="45.5" height="25.0" fill="#cee2f9"/>
+<text x="38.8" y="290.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">7 %</text>
+<rect x="63.0" y="273.4" width="45.5" height="25.0" fill="#7bafef"/>
+<text x="85.8" y="290.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">20 %</text>
+<rect x="110.0" y="273.4" width="45.5" height="25.0" fill="#cce0f9"/>
+<text x="132.8" y="290.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">7 %</text>
+<rect x="157.0" y="273.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="179.8" y="290.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="204.0" y="273.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="226.8" y="290.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="271.0" y="278.4" width="70.6" height="15.0" fill="#2a78d6"/>
+<line x1="271.0" y1="272.4" x2="271.0" y2="299.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="346.6" y="290.4" font-size="12.5" fill="#0b0b0b">0,99</text>
+<text x="16.0" y="319.4" font-size="13" fill="#0b0b0b">Policía y vigilancia</text>
+<rect x="16.0" y="325.4" width="45.5" height="25.0" fill="#cee2f9"/>
+<text x="38.8" y="342.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">7 %</text>
+<rect x="63.0" y="325.4" width="45.5" height="25.0" fill="#5b9cea"/>
+<text x="85.8" y="342.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">25 %</text>
+<rect x="110.0" y="325.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="132.8" y="342.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="157.0" y="325.4" width="45.5" height="25.0" fill="#84b5f0"/>
+<text x="179.8" y="342.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">19 %</text>
+<rect x="204.0" y="325.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="226.8" y="342.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="271.0" y="330.4" width="9.9" height="15.0" fill="#c3c2b7"/>
+<line x1="271.0" y1="324.4" x2="271.0" y2="351.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="285.9" y="342.4" font-size="12.5" fill="#0b0b0b">0,57</text>
+<text x="16.0" y="371.4" font-size="13" fill="#0b0b0b">Calle y crimen</text>
+<rect x="16.0" y="377.4" width="45.5" height="25.0" fill="#5b9cea"/>
+<text x="38.8" y="394.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">25 %</text>
+<rect x="63.0" y="377.4" width="45.5" height="25.0" fill="#c9def8"/>
+<text x="85.8" y="394.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">8 %</text>
+<rect x="110.0" y="377.4" width="45.5" height="25.0" fill="#e5effb"/>
+<text x="132.8" y="394.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">3 %</text>
+<rect x="157.0" y="377.4" width="45.5" height="25.0" fill="#b1d0f6"/>
+<text x="179.8" y="394.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">12 %</text>
+<rect x="204.0" y="377.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="226.8" y="394.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="271.0" y="382.4" width="45.1" height="15.0" fill="#2a78d6"/>
+<line x1="271.0" y1="376.4" x2="271.0" y2="403.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="321.1" y="394.4" font-size="12.5" fill="#0b0b0b">0,81</text>
+<text x="16.0" y="423.4" font-size="13" fill="#0b0b0b">Pobreza y clase</text>
+<rect x="16.0" y="429.4" width="45.5" height="25.0" fill="#5b9cea"/>
+<text x="38.8" y="446.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">25 %</text>
+<rect x="63.0" y="429.4" width="45.5" height="25.0" fill="#c9def8"/>
+<text x="85.8" y="446.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">8 %</text>
+<rect x="110.0" y="429.4" width="45.5" height="25.0" fill="#d5e6fa"/>
+<text x="132.8" y="446.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">6 %</text>
+<rect x="157.0" y="429.4" width="45.5" height="25.0" fill="#84b5f0"/>
+<text x="179.8" y="446.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">19 %</text>
+<rect x="204.0" y="429.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="226.8" y="446.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<line x1="271.0" y1="428.4" x2="271.0" y2="455.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="276.0" y="446.4" font-size="12.5" fill="#0b0b0b">0,50</text>
+<text x="16.0" y="475.4" font-size="13" fill="#0b0b0b">Terror y monstruos</text>
+<rect x="16.0" y="481.4" width="45.5" height="25.0" fill="#9ec5f4"/>
+<text x="38.8" y="498.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">15 %</text>
+<rect x="63.0" y="481.4" width="45.5" height="25.0" fill="#c9def8"/>
+<text x="85.8" y="498.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">8 %</text>
+<rect x="110.0" y="481.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="132.8" y="498.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="157.0" y="481.4" width="45.5" height="25.0" fill="#d2e4f9"/>
+<text x="179.8" y="498.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">6 %</text>
+<rect x="204.0" y="481.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="226.8" y="498.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="271.0" y="486.4" width="42.6" height="15.0" fill="#2a78d6"/>
+<line x1="271.0" y1="480.4" x2="271.0" y2="507.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="318.6" y="498.4" font-size="12.5" fill="#0b0b0b">0,80</text>
+<text x="16.0" y="530.4" font-size="12.5" fill="#6b6963" font-style="italic">Cerca</text>
+<line x1="55.7" y1="526.4" x2="374.0" y2="526.4" stroke="#e1e0d9" stroke-width="1.0"/>
+<text x="16.0" y="551.4" font-size="13" fill="#0b0b0b">Fe y plegaria</text>
+<rect x="16.0" y="557.4" width="45.5" height="25.0" fill="#cee2f9"/>
+<text x="38.8" y="574.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">7 %</text>
+<rect x="63.0" y="557.4" width="45.5" height="25.0" fill="#81b3f0"/>
+<text x="85.8" y="574.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">19 %</text>
+<rect x="110.0" y="557.4" width="45.5" height="25.0" fill="#cce0f9"/>
+<text x="132.8" y="574.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">7 %</text>
+<rect x="157.0" y="557.4" width="45.5" height="25.0" fill="#68a4ec"/>
+<text x="179.8" y="574.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">23 %</text>
+<rect x="204.0" y="557.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="226.8" y="574.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="271.0" y="562.4" width="24.8" height="15.0" fill="#c3c2b7"/>
+<line x1="271.0" y1="556.4" x2="271.0" y2="583.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="300.8" y="574.4" font-size="12.5" fill="#0b0b0b">0,67</text>
+<text x="16.0" y="603.4" font-size="13" fill="#0b0b0b">Familia y hogar</text>
+<rect x="16.0" y="609.4" width="45.5" height="25.0" fill="#66a3ec"/>
+<text x="38.8" y="626.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">23 %</text>
+<rect x="63.0" y="609.4" width="45.5" height="25.0" fill="#c9def8"/>
+<text x="85.8" y="626.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">8 %</text>
+<rect x="110.0" y="609.4" width="45.5" height="25.0" fill="#347ed8"/>
+<text x="132.8" y="626.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">33 %</text>
+<rect x="157.0" y="609.4" width="45.5" height="25.0" fill="#7bafef"/>
+<text x="179.8" y="626.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">20 %</text>
+<rect x="204.0" y="609.4" width="45.5" height="25.0" fill="#6ba6ec"/>
+<text x="226.8" y="626.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">22 %</text>
+<rect x="271.0" y="614.4" width="5.8" height="15.0" fill="#c3c2b7"/>
+<line x1="271.0" y1="608.4" x2="271.0" y2="635.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="281.8" y="626.4" font-size="12.5" fill="#0b0b0b">0,54</text>
+<text x="16.0" y="655.4" font-size="13" fill="#0b0b0b">Amor y deseo</text>
+<rect x="16.0" y="661.4" width="45.5" height="25.0" fill="#215eab"/>
+<text x="38.8" y="678.4" font-size="12.5" fill="#ffffff" text-anchor="middle">41 %</text>
+<rect x="63.0" y="661.4" width="45.5" height="25.0" fill="#2260ad"/>
+<text x="85.8" y="678.4" font-size="12.5" fill="#ffffff" text-anchor="middle">40 %</text>
+<rect x="110.0" y="661.4" width="45.5" height="25.0" fill="#2b6fc2"/>
+<text x="132.8" y="678.4" font-size="12.5" fill="#ffffff" text-anchor="middle">37 %</text>
+<rect x="157.0" y="661.4" width="45.5" height="25.0" fill="#1c559e"/>
+<text x="179.8" y="678.4" font-size="12.5" fill="#ffffff" text-anchor="middle">43 %</text>
+<rect x="204.0" y="661.4" width="45.5" height="25.0" fill="#2e74ca"/>
+<text x="226.8" y="678.4" font-size="12.5" fill="#ffffff" text-anchor="middle">35 %</text>
+<rect x="271.0" y="666.4" width="35.4" height="15.0" fill="#2a78d6"/>
+<line x1="271.0" y1="660.4" x2="271.0" y2="687.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="311.4" y="678.4" font-size="12.5" fill="#0b0b0b">0,75</text>
+<text x="16.0" y="707.4" font-size="13" fill="#0b0b0b">Violencia de género</text>
+<rect x="16.0" y="713.4" width="45.5" height="25.0" fill="#66a3ec"/>
+<text x="38.8" y="730.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">23 %</text>
+<rect x="63.0" y="713.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="85.8" y="730.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="110.0" y="713.4" width="45.5" height="25.0" fill="#7eb1ef"/>
+<text x="132.8" y="730.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">20 %</text>
+<rect x="157.0" y="713.4" width="45.5" height="25.0" fill="#a3c8f5"/>
+<text x="179.8" y="730.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">14 %</text>
+<rect x="204.0" y="713.4" width="45.5" height="25.0" fill="#347ed8"/>
+<text x="226.8" y="730.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">32 %</text>
+<rect x="271.0" y="718.4" width="45.8" height="15.0" fill="#2a78d6"/>
+<line x1="271.0" y1="712.4" x2="271.0" y2="739.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="321.8" y="730.4" font-size="12.5" fill="#0b0b0b">0,82</text>
+<text x="16.0" y="762.4" font-size="12.5" fill="#6b6963" font-style="italic">Adentro</text>
+<line x1="67.6" y1="758.4" x2="374.0" y2="758.4" stroke="#e1e0d9" stroke-width="1.0"/>
+<text x="16.0" y="783.4" font-size="13" fill="#0b0b0b">Fama y mirada ajena</text>
+<rect x="16.0" y="789.4" width="45.5" height="25.0" fill="#8ebbf2"/>
+<text x="38.8" y="806.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">18 %</text>
+<rect x="63.0" y="789.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="85.8" y="806.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="110.0" y="789.4" width="45.5" height="25.0" fill="#c5dcf8"/>
+<text x="132.8" y="806.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">8 %</text>
+<rect x="157.0" y="789.4" width="45.5" height="25.0" fill="#f4f8fd"/>
+<text x="179.8" y="806.4" font-size="12.5" fill="#6b6963" text-anchor="middle">·</text>
+<rect x="204.0" y="789.4" width="45.5" height="25.0" fill="#347ed8"/>
+<text x="226.8" y="806.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">32 %</text>
+<rect x="271.0" y="794.4" width="4.0" height="15.0" fill="#c3c2b7"/>
+<line x1="271.0" y1="788.4" x2="271.0" y2="815.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="280.0" y="806.4" font-size="12.5" fill="#0b0b0b">0,53</text>
+<text x="16.0" y="835.4" font-size="13" fill="#0b0b0b">Salud mental</text>
+<rect x="16.0" y="841.4" width="45.5" height="25.0" fill="#71aaed"/>
+<text x="38.8" y="858.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">22 %</text>
+<rect x="63.0" y="841.4" width="45.5" height="25.0" fill="#c9def8"/>
+<text x="85.8" y="858.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">8 %</text>
+<rect x="110.0" y="841.4" width="45.5" height="25.0" fill="#3885e2"/>
+<text x="132.8" y="858.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">31 %</text>
+<rect x="157.0" y="841.4" width="45.5" height="25.0" fill="#1b549c"/>
+<text x="179.8" y="858.4" font-size="12.5" fill="#ffffff" text-anchor="middle">44 %</text>
+<rect x="204.0" y="841.4" width="45.5" height="25.0" fill="#347ed8"/>
+<text x="226.8" y="858.4" font-size="12.5" fill="#0b0b0b" text-anchor="middle">32 %</text>
+<rect x="271.0" y="846.4" width="22.8" height="15.0" fill="#c3c2b7"/>
+<line x1="271.0" y1="840.4" x2="271.0" y2="867.4" stroke="#52514e" stroke-width="1.0"/>
+<text x="298.8" y="858.4" font-size="12.5" fill="#0b0b0b">0,66</text>
+<line x1="271.0" y1="874.4" x2="343.0" y2="874.4" stroke="#c3c2b7" stroke-width="1.0"/>
+<line x1="271.0" y1="874.4" x2="271.0" y2="878.4" stroke="#c3c2b7" stroke-width="1.0"/>
+<text x="271.0" y="891.4" font-size="12" fill="#52514e" text-anchor="middle">0,5</text>
+<line x1="307.0" y1="874.4" x2="307.0" y2="878.4" stroke="#c3c2b7" stroke-width="1.0"/>
+<text x="307.0" y="891.4" font-size="12" fill="#52514e" text-anchor="middle">0,75</text>
+<line x1="343.0" y1="874.4" x2="343.0" y2="878.4" stroke="#c3c2b7" stroke-width="1.0"/>
+<text x="343.0" y="891.4" font-size="12" fill="#52514e" text-anchor="middle">1</text>
+<text x="16.0" y="891.4" font-size="12" fill="#52514e">· = ninguna canción</text>
+<text x="16.0" y="921.5" font-size="12" fill="#6b6963">Igual peso por idioma; votos fraccionales. AUC: similitud de los</text>
+<text x="16.0" y="937.5" font-size="12" fill="#6b6963">pasajes de miedo con un concepto-ancla, frente a la etiqueta de</text>
+<text x="16.0" y="953.6" font-size="12" fill="#6b6963">los lectores; en azul, AUC ≥ 0,7.</text>
+</g>
+</svg>

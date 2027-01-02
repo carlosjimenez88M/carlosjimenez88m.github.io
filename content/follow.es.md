@@ -6,7 +6,17 @@ hideMeta: true
 ShowToc: false
 ---
 
-Un correo por cada ensayo nuevo, en español: qué pregunté, qué encontré y qué sigue sin resolver. [Aquí tienes un ejemplo](/es/post/2026-09-11-langgraph-mlflow-album-memory/). Si lo prefieres en inglés, suscríbete desde la [página en inglés](/follow/). Si ya los recibías en inglés, suscríbete aquí con el mismo correo para pasar al español. Cada correo trae un enlace para darte de baja.
+Un correo por cada ensayo nuevo, en español: qué pregunté, qué encontré y qué sigue sin resolver. Más o menos así:
+
+> **En las canciones de Maná, el pasado se retira**
+>
+> **Qué pregunté:** si algo cambia siempre entre el principio y el final de una letra.
+>
+> **Qué encontré:** los verbos en pasado bajan, en promedio, del 27 % al 9 %. La distancia entre embeddings no lo ve.
+>
+> **Qué falta:** que una persona revise los verbos. Hasta ahora los marcó un programa.
+
+ Si lo prefieres en inglés, suscríbete desde la [página en inglés](/follow/). Si ya los recibías en inglés, suscríbete aquí con el mismo correo para pasar al español. Cada correo trae un enlace para darte de baja.
 
 <form
   action="https://buttondown.com/api/emails/embed-subscribe/carlosjimenez88m"

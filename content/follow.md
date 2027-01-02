@@ -6,7 +6,7 @@ hideMeta: true
 ShowToc: false
 ---
 
-One email per new essay, in English: what I asked, what I found, and what is still unresolved. [Here is an example](/post/2026-09-11-langgraph-mlflow-album-memory/). For Spanish, subscribe from the [Spanish page](/es/follow/). Every email has an unsubscribe link.
+One email per new essay, in English: what I asked, what I found, and what is still unresolved. You can read [the ones already sent](https://buttondown.com/carlosjimenez88m/archive/). For Spanish, subscribe from the [Spanish page](/es/follow/). Every email has an unsubscribe link.
 
 <form
   action="https://buttondown.com/api/emails/embed-subscribe/carlosjimenez88m"

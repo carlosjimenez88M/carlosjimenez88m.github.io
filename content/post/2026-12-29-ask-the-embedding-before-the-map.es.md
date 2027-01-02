@@ -8,6 +8,10 @@ tags: ["embeddings", "multilingual", "semantic-axes", "UMAP", "BERTopic", "evalu
 draft: false
 images: ["/research/fear-lyrics/story/fear-language-geometry.png"]
 socialImageAlt: "Tres mapas de las mismas letras: dos islas, una por idioma, que se mezclan al retirar la media de cada idioma"
+gist:
+  holds: "El mapa ordenaba las canciones por idioma. Con frases de ejemplo sí se pudo preguntar si la amenaza estaba adentro o afuera."
+  fails: "Que el modelo siga lo que ocurre dentro de cada canción: de un bloque a otro casi no sigue a la voz."
+  who: "La lectura con la que se compara la hizo un modelo de lenguaje que reconoce casi todas las canciones. Ninguna persona la ha revisado."
 readerGuide:
   summary: "Con los dos modelos E5, las 120 canciones tenían a sus cinco vecinas más cercanas en su mismo idioma. Retirar la media de cada idioma baja esa proporción al azar en el más grande, y aun así el mapa no muestra dónde pone la amenaza cada canción. Un eje hecho con frases de ejemplo sí: entre una canción con la amenaza adentro y otra con la amenaza afuera, coincide con una lectura hecha aparte el 89 % de las veces. Dentro de una misma canción, el vector casi no sigue a la voz."
   scope: "Solo letras, en inglés y en español, de 120 canciones elegidas a mano; las pruebas sobre el lugar de la amenaza usan las 56 que tienen miedo, y la que va bloque a bloque, 116. La lectura de referencia la hizo un modelo de lenguaje que reconoce casi todas las canciones, sin lectores humanos. Con MiniLM el idioma pesó mucho menos."

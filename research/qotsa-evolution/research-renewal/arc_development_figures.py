@@ -350,7 +350,7 @@ def arc_swimlane(mobile):
     LANES = lanes()
     y = header(svg, pad, L('Qué hace el arco, disco por disco', 'What the arc does, album by album'),
                L('Las 14 letras en que ambos lectores ven un arco, ordenadas por subtema compartido. '
-                 'Predominan los arcos abiertos: algo se ofrece, se promete o se intenta, sin desenlace establecido.',
+                 'Seis son arcos abiertos: algo se ofrece, se promete o se intenta, sin desenlace establecido.',
                  'The 14 lyrics in which both readers see an arc, arranged by shared subtopic. '
                  'Open arcs dominate: something is offered, promised or attempted, with no established outcome.'), mobile)
     # Legend.

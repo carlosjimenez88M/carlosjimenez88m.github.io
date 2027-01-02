@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-12-29T00:00:00-06:00
+lastmod: 2027-01-01
 title: "In Maná's Songs, the Past Recedes"
 description: "Across 94 Maná lyrics, past-tense verbs fall on average from 27% at the start to 9% at the end. The distance between embeddings can't see it."
 categories: ["Music Analysis", "Engineering"]
@@ -10,6 +11,15 @@ primary_line: narrative-arcs
 bridge_line: ai-engineering
 images: ["/img/social/mana-tell-ask.png"]
 socialImageAlt: "In Maná's songs, the past recedes."
+gist:
+  holds: "On average, past-tense verbs fall from 27% to 9% between the start and the end of a lyric. It survives every correction."
+  fails: "That asking more toward the end is a rule for the band: it doesn't happen on the 2011 and 2015 albums. Leaving the past behind isn't unique to Maná either."
+  who: "The question and the listening are mine. AI agents ran the counts and other models reviewed them. No person has checked the verbs."
+  listen:
+    - { label: "Te lloré un río", url: "https://music.apple.com/us/album/te-llor%C3%A9-un-r%C3%ADo/358348982?i=358349038" }
+    - { label: "Selva negra", url: "https://music.apple.com/us/album/selva-negra/307806378?i=307806386" }
+    - { label: "El reloj cucú", url: "https://music.apple.com/us/album/el-reloj-cuc%C3%BA/307806378?i=307806390" }
+    - { label: "En el muelle de San Blas", url: "https://music.apple.com/us/album/en-el-muelle-de-san-bl%C3%A1s/306124292?i=306124419" }
 readerGuide:
   summary: "On average, past-tense verbs fall from 27% to 9% between the beginning and the end of a Maná lyric. Almost two in three songs don't open in the past, and the fall isn't the band's alone: it also shows up in pop and in Wikipedia biographies. Orders, pleas and futures rise toward the end on the albums from 1990 to 2006, but not on those from 2011 and 2015, a cut that was chosen after seeing the data. A word network and the distance between embeddings saw none of this, for reasons you can check on any text."
   scope: "Lyrics from eight studio albums (1990–2015): the pattern turned up in 35 songs and was tested on another 59. In those 59, without the last four distinct lines, what's left could be chance. They're compared with pop, rock, fables, letters, speeches and biographies in Spanish. A program tagged the verbs and two language models assigned the themes; no person has reviewed either. The audio covers five songs from the 1995 album."
@@ -30,7 +40,7 @@ I was looking for something else. Listening to *Cuando los ángeles lloran* (Whe
 
 ## The past falls on all eight albums; the request rises on the first six
 
-The count is simple. Each line goes in once, where it first appears, so the refrain doesn't get a new vote every time it returns. A program tags the tense and mood of every verb, and the lyric is cut into fifths. The pattern turned up in the first three of those albums, from 1990, 1992 and 1995. According to the study's files, before a single verb in the next five was counted, the prediction for them was written down: the past should fall and the requests should rise. Taken together, they do. The fall of the past survives every correction that was tried. The rise of the requests doesn't: with a two-sided test, or when correcting for more of the study's predictions, it could already be chance.
+The count is simple, and AI agents ran it with a program anyone can check. Each line goes in once, where it first appears, so the refrain doesn't get a new vote every time it returns. A program tags the tense and mood of every verb, and the lyric is cut into fifths. The pattern turned up in the first three of those albums, from 1990, 1992 and 1995. According to the study's files, before a single verb in the next five was counted, the prediction for them was written down: the past should fall and the requests should rise. Taken together, they do. The fall of the past survives every correction that was tried. The rise of the requests doesn't: with a two-sided test, or when correcting for more of the study's predictions, it could already be chance.
 
 {{< figure class="wide" link="/img/mana-tell-ask/tell-ask-profile.svg" src="/img/mana-tell-ask/tell-ask-profile.svg" alt="Three line charts. In the 35 songs from 1990 to 1995, past-tense verbs fall from 31 to 7 percent and orders, pleas and futures rise from 10 to 28. In the 36 from 1997 to 2006, the past falls from 29 to 12 and the requests rise from 14 to 34. In the 23 from 2011 and 2015, the past falls from 16 to 8 and the requests go from 15 to 17" caption="The cut after 2006 was chosen with the data already in view. Allowing for that choice, requests rise less in 2011 and 2015 than in 1997–2006 (p = 0.044); in the fall of the past, the difference could be chance (p = 0.59)." >}}
 
@@ -58,7 +68,7 @@ It's tempting to conclude that they tell *in order to* ask. That didn't hold up.
 
 ## The word network finds the song and loses the verb
 
-Before counting verbs I started with the simplest thing I know that works, a word network. [widyr](https://github.com/juliasilge/widyr), an R package, measures how often two words turn up in the same stanzas, and a statistical test decides which links go beyond chance. On the 1995 album 28 do, and once they're drawn they look like topics: the black jungle, the rain in the heart, the falling angels.
+Before counting verbs, the study started with the simplest thing I know that works, a word network. [widyr](https://github.com/juliasilge/widyr), an R package, measures how often two words turn up in the same stanzas, and a statistical test decides which links go beyond chance. On the 1995 album 28 do, and once they're drawn they look like topics: the black jungle, the rain in the heart, the falling angels.
 
 {{< figure class="wide" link="/img/mana-tell-ask/word-network-1995.svg" src="/img/mana-tell-ask/word-network-1995.svg" alt="Ten separate clusters of words, each labeled with its song. Only two, in red, cross songs: pasar, qué and decir, and vivir and casa" caption="66 words from 116 distinct stanzas; the test corrects for the 2,145 pairs compared. Once near-identical stanzas, which are variants of a refrain, are merged, six of the 28 links are left." >}}
 
@@ -112,7 +122,7 @@ What those songs don't say is who should answer. In the twelve social songs the 
 
 It's a small number of lyrics, and given how much the rock bands in the comparison vary, another band could produce a zero like that one time in ten. The question still seems a good one to me: whose job is it to look after the forest, in a song that gives orders to an ant?
 
-## Before you trust a measure, give it three texts
+## A copy, a reversal, and a neighbor
 
 The measures that failed along the way lead to a proposal, and it isn't only for songs. Before you trust a measure of text, whether the text is lyrics, contracts or an agent's memory, give it three where you already know what should come out.
 

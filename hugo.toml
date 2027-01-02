@@ -52,8 +52,8 @@ enableRobotsTXT = true
 
 [params]
   # Name of the blog, shown above the author's. Remove the line to use the author's name alone.
-  publication = "Arc & Vector"
-  tagline = "What AI understands of a song, and what it loses."
+  publication = "Reading Distance"
+  tagline = "Narrative arcs and embeddings, through interpretation"
   defaultTheme = "light"
   # GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics.
   goatcounter = "carlosjimenez-aiscientist"
@@ -147,7 +147,7 @@ defaultContentLanguageInSubdir = false
     weight = 2
     [languages.es.params]
       languageAltTitle = "Español"
-      tagline = "Qué entiende la IA de una canción y qué pierde."
+      tagline = "Arcos argumentales y embeddings, desde la interpretación"
       description = "Carlos Daniel Jiménez, ingeniero de software de IA, busca la idea que sostiene una canción y prueba si la IA la encuentra."
       socialImageAlt = "Carlos Daniel Jiménez. I look for the idea that carries a song, and test whether AI can find it. (texto en inglés)"
       DateFormat = "2 de January de 2006"

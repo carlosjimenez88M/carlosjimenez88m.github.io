@@ -8,6 +8,7 @@
 <div class="home">
   <section class="hero">
     <div>
+      <p class="hero-name"><strong>{{ site.Params.publication }}</strong> {{ site.Params.tagline }}</p>
       <h1>{{ $t.title }}</h1>
       <div class="hero-who">
         <img src="/img/perfil.jpg" alt="" width="72" height="72">
@@ -42,10 +43,12 @@
       <a class="link-quiet" href="{{ "post/" | relLangURL }}">{{ i18n "all_n_essays" (len (partialCached "lines/essays.html" . site.Language.Lang)) }}</a>
     </div>
     <div>
-      {{- $n := 0 }}
+      {{- /* Two per line, so that neither line fills the list. */ -}}
+      {{- $count := dict "narrative-arcs" 0 "ai-engineering" 0 }}
       {{- range partialCached "lines/essays.html" . site.Language.Lang }}
-      {{- if and (lt $n 4) (not (in $shown .page)) }}
-      {{- $n = add $n 1 }}
+      {{- $n := index $count .line }}
+      {{- if and (isset $count .line) (lt $n 2) (not (in $shown .page)) }}
+      {{- $count = merge $count (dict .line (add $n 1)) }}
       {{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}
       {{- end }}
       {{- end }}

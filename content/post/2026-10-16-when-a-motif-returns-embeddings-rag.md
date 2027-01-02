@@ -8,6 +8,14 @@ tags: ["embeddings", "music", "lyrics", "narrative", "RAG", "LangGraph", "evalua
 draft: false
 images: ["/img/social/motif-returns.png"]
 socialImageAlt: "When the motif returns, does its meaning return too? The Beatles, Metallica, and Maluma featuring Farina."
+gist:
+  holds: "Two passages being alike doesn't say whether the motif keeps its meaning: a promise and its refusal are the closest pair of the eight."
+  fails: "The counts as general rules: these are eight hand-picked cases, and the failures belong to this setup."
+  who: "One OpenAI model and one Anthropic model read the passages. No one else has validated their labels."
+  listen:
+    - { label: "Puesto Pa' Ti", url: "https://music.apple.com/us/album/puesto-pa-ti-feat-farina/1461912465?i=1461912747" }
+    - { label: "And I Love Her", url: "https://music.apple.com/us/album/and-i-love-her/1441164416?i=1441164421" }
+    - { label: "Welcome Home (Sanitarium)", url: "https://music.apple.com/us/album/welcome-home-sanitarium/1275600311?i=1275600556" }
 readerGuide:
   summary: "In \"Puesto Pa' Ti,\" a promise and its rejection are the most similar pair of passages of the eight compared here. This essay reads eight returns in The Beatles, Metallica, and Maluma to see when a motif brings its meaning back, then tests how much of that is visible to a system that retrieves passages by similarity and hands them to a model."
   scope: "Eight returns chosen by hand on four albums (54 tracks, 53 with lyrics), two sizes of OpenAI embeddings, and one reader model each from OpenAI and Anthropic. The lyrics are read, not the music. The failure rates belong to this setup, and the models' labels don't measure accuracy."

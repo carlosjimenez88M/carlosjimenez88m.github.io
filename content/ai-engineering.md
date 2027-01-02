@@ -15,4 +15,4 @@ groups:
 
 Here I measure where AI systems fail: a retriever that didn't deliver the passages an answer needed, an agent that didn't abstain, an API that served the same model at five times the error.
 
-Several of the tests began with a song. The code and recorded outputs are in [Experiments & data](/experiments/).
+Several of the tests began with a song. The code and recorded outputs are in [Experiments & data](/experiments/), and those of the MLOps pipeline are in [their own repository](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end).

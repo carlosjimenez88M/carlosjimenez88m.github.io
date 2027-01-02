@@ -12,6 +12,13 @@ socialImageAlt: "When lyrics change language. An exploratory embedding study of 
 editorialNote:
   date: "September 27, 2026"
   text: "This revision withdraws the earlier claims of architectural impossibility and human-equivalent validation. It checks descriptive tables against saved exports and narrows their interpretation. No embedding or judge calls were rerun, and no new human ratings were collected."
+gist:
+  holds: "All five embedding setups mark more breaks where the lyrics change language."
+  fails: "That the change of language is the cause, or that the embeddings are wrong: a model judge marks more breaks there too."
+  who: "The judge was GPT-4o-mini. No human reader has settled the cases where they disagree."
+  listen:
+    - { label: "Aquamosh", url: "https://music.apple.com/us/album/aquamosh/723460360?i=723460722" }
+    - { label: "Mr. P. Mosh", url: "https://music.apple.com/us/album/mr-p-mosh/723460360?i=723460842" }
 readerGuide:
   summary: "On Aquamosh, all five embedding configurations tested flag more breaks where the lyrics change language. So does a judge model that was told not to count language alone as a change of topic. The pairs still waiting to be read are the ones where the two disagree."
   scope: "One album, 382 pairs of consecutive lines, one threshold per model, and an automated judge, with no human readers. The association is descriptive: it doesn't measure a causal effect of language or how often another application would fail."

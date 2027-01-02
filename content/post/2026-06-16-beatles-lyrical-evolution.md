@@ -14,6 +14,14 @@ aliases:
   - /tidytuesday/2026-06-16-beatles-evolution/
 images: ["/img/social/beatles-detectable.png"]
 socialImageAlt: "Detectable, Not Separable: Four Beatles Albums in Embedding Space (1965–1969)"
+gist:
+  holds: "The lyrics carry a trace of their album, stronger than chance."
+  fails: "That the songs cluster by record: almost seven in ten links between similar songs cross from one to another."
+  who: "It all comes from programs and embedding models run on the written lyrics. The music wasn't measured."
+  listen:
+    - { label: "In My Life", url: "https://music.apple.com/us/album/in-my-life-2026-mix/6790866923?i=6790867218" }
+    - { label: "Eleanor Rigby", url: "https://music.apple.com/us/album/eleanor-rigby-2022-mix/1642995371?i=1642995456" }
+    - { label: "A Day in the Life", url: "https://music.apple.com/us/album/a-day-in-the-life/1441164604?i=1441165168" }
 readerGuide:
   summary: "The lyrics on four Beatles records carry a trace of the album they belong to, stronger than chance would give and too weak for the songs to group by record. Almost seven in ten links between similar songs cross from one album to another, and the songs that act as bridges change with the embedding model."
   scope: "58 songs from four albums, lyrics only. The figures, the communities, and the per-album geometry come from one embedding model; the conclusions about the albums were repeated with two more. None of this measures the music."

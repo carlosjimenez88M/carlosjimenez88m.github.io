@@ -1,6 +1,7 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-12-29T00:00:00-06:00
+lastmod: 2027-01-01
 title: "En las canciones de Maná, el pasado se retira"
 description: "En 94 letras de Maná, los verbos en pasado bajan en promedio del 27 % al principio al 9 % al final. La distancia entre embeddings no puede verlo."
 categories: ["Music Analysis", "Engineering"]
@@ -10,6 +11,15 @@ primary_line: narrative-arcs
 bridge_line: ai-engineering
 images: ["/img/social/mana-tell-ask.png"]
 socialImageAlt: "En las canciones de Maná, el pasado se retira."
+gist:
+  holds: "En promedio, los verbos en pasado bajan del 27 % al 9 % entre el principio y el final de la letra. Aguanta todas las correcciones."
+  fails: "Que pedir más hacia el final sea una regla de la banda: no ocurre en los discos de 2011 y 2015. Tampoco es exclusivo de Maná dejar el pasado."
+  who: "La pregunta y la escucha son mías. Las cuentas las corrieron agentes de IA y las revisaron otros modelos. Ninguna persona ha comprobado los verbos."
+  listen:
+    - { label: "Te lloré un río", url: "https://music.apple.com/us/album/te-llor%C3%A9-un-r%C3%ADo/358348982?i=358349038" }
+    - { label: "Selva negra", url: "https://music.apple.com/us/album/selva-negra/307806378?i=307806386" }
+    - { label: "El reloj cucú", url: "https://music.apple.com/us/album/el-reloj-cuc%C3%BA/307806378?i=307806390" }
+    - { label: "En el muelle de San Blas", url: "https://music.apple.com/us/album/en-el-muelle-de-san-bl%C3%A1s/306124292?i=306124419" }
 readerGuide:
   summary: "En promedio, los verbos en pasado bajan del 27 % al 9 % entre el principio y el final de una letra de Maná. Casi dos de cada tres canciones no abren en pasado, y la baja tampoco es exclusiva de la banda: se ve también en el pop y en las biografías de Wikipedia. Las órdenes, los ruegos y los futuros suben hacia el final en los discos de 1990 a 2006, pero no en los de 2011 y 2015, un corte que se eligió después de ver los datos. Una red de palabras y la distancia entre embeddings no veían nada de esto, por razones que se pueden comprobar en cualquier texto."
   scope: "Letras de ocho discos de estudio (1990–2015): el patrón apareció en 35 canciones y se probó en otras 59. En esas 59, sin los cuatro últimos versos distintos, lo que queda puede ser azar. Se comparan con pop, rock, fábulas, cartas, discursos y biografías en español. Los verbos los anotó un programa y los temas, dos modelos de lenguaje; ninguna persona los ha revisado. El audio cubre cinco canciones del disco de 1995."
@@ -30,7 +40,7 @@ Yo buscaba otra cosa. Al escuchar *Cuando los ángeles lloran*, el disco de 1995
 
 ## El pasado baja en los ocho discos; la petición sube en los seis primeros
 
-La cuenta es sencilla. Cada verso entra una sola vez, donde aparece por primera vez, para que el estribillo no vote cada vez que vuelve. Un programa anota el tiempo y el modo de cada verbo, y la letra se parte en cinco. El patrón apareció en los tres primeros de esos discos, los de 1990, 1992 y 1995. Según los archivos del estudio, antes de contar un solo verbo de los cinco siguientes quedó escrito qué tenía que pasar en ellos: el pasado debía bajar y las peticiones, subir. Tomados en conjunto, lo cumplen. La baja del pasado aguanta todas las correcciones que se probaron. La subida de las peticiones, no: con la prueba a dos colas, o al corregir por más predicciones del estudio, ya puede ser azar.
+La cuenta es sencilla, y la corrieron agentes de IA con un programa que se puede revisar. Cada verso entra una sola vez, donde aparece por primera vez, para que el estribillo no vote cada vez que vuelve. Un programa anota el tiempo y el modo de cada verbo, y la letra se parte en cinco. El patrón apareció en los tres primeros de esos discos, los de 1990, 1992 y 1995. Según los archivos del estudio, antes de contar un solo verbo de los cinco siguientes quedó escrito qué tenía que pasar en ellos: el pasado debía bajar y las peticiones, subir. Tomados en conjunto, lo cumplen. La baja del pasado aguanta todas las correcciones que se probaron. La subida de las peticiones, no: con la prueba a dos colas, o al corregir por más predicciones del estudio, ya puede ser azar.
 
 {{< figure class="wide" link="/img/mana-tell-ask/es/tell-ask-profile.svg" src="/img/mana-tell-ask/es/tell-ask-profile.svg" alt="Tres gráficos de líneas. En las 35 canciones de 1990 a 1995 los verbos en pasado bajan del 31 al 7 por ciento y las órdenes, ruegos y futuros suben del 10 al 28. En las 36 de 1997 a 2006 el pasado baja del 29 al 12 y las peticiones suben del 14 al 34. En las 23 de 2011 y 2015 el pasado baja del 16 al 8 y las peticiones pasan del 15 al 17" caption="El corte después de 2006 se eligió con los datos ya vistos. Descontada esa elección, la petición sube menos en 2011 y 2015 que en 1997–2006 (p = 0,044); en la baja del pasado, la diferencia puede ser azar (p = 0,59)." >}}
 
@@ -58,7 +68,7 @@ Dan ganas de concluir que cuentan *para* pedir. Eso no salió. Si el relato prep
 
 ## La red de palabras encuentra la canción y pierde el verbo
 
-Antes de contar verbos empecé por lo más simple que conozco que funciona, una red de palabras. [widyr](https://github.com/juliasilge/widyr), un paquete de R, mide cuánto coinciden dos palabras en las mismas estrofas, y una prueba estadística decide qué uniones superan el azar. En el disco de 1995 quedan 28, y dibujadas parecen temas: la selva negra, la lluvia en el corazón, los ángeles que caen.
+Antes de contar verbos, el estudio empezó por lo más simple que conozco que funciona, una red de palabras. [widyr](https://github.com/juliasilge/widyr), un paquete de R, mide cuánto coinciden dos palabras en las mismas estrofas, y una prueba estadística decide qué uniones superan el azar. En el disco de 1995 quedan 28, y dibujadas parecen temas: la selva negra, la lluvia en el corazón, los ángeles que caen.
 
 {{< figure class="wide" link="/img/mana-tell-ask/es/word-network-1995.svg" src="/img/mana-tell-ask/es/word-network-1995.svg" alt="Diez grupos de palabras separados, cada uno con el título de su canción. Solo dos, en rojo, cruzan canciones: pasar, qué y decir, y vivir y casa" caption="66 palabras de 116 estrofas distintas; la prueba descuenta que se compararon 2.145 parejas. Al juntar las estrofas casi iguales, que son variantes del estribillo, de las 28 uniones quedan seis." >}}
 
@@ -112,7 +122,7 @@ Lo que esas canciones no dicen es quién tendría que contestar. En las doce can
 
 Son pocas letras y, por lo que varían entre sí las bandas de rock comparadas, otra podría dar un cero así una de cada diez veces. La pregunta me sigue pareciendo buena: ¿a quién le toca cuidar el bosque en una canción que le da órdenes a una hormiga?
 
-## Antes de creerle a una medida, dale tres textos
+## Una copia, un revés y un vecino
 
 De las medidas que fallaron por el camino sale una propuesta, y no es solo para canciones. Antes de creerle a una medida sobre textos, sean letras, contratos o la memoria de un agente, dale tres en los que ya sepas qué debe salir.
 

@@ -1,14 +1,22 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
-lastmod: 2026-12-29
-title: "Cuando el estribillo desaparece: 25 años de letras de Queens of the Stone Age"
-description: "En 88 letras de Queens of the Stone Age, los embeddings registran que el estribillo se va. La medida que usé para saber si las canciones avanzan, en cambio, da el mismo número cuando se leen al revés."
+lastmod: 2027-01-01
+title: "El estribillo pierde terreno: 25 años de letras de Queens of the Stone Age"
+description: "En 88 letras de Queens of the Stone Age, las líneas repetidas bajan del 35 % al 21 %. La medida que usé para saber si las canciones avanzan, en cambio, da el mismo número cuando se leen al revés."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Queens of the Stone Age", "lyrics", "narrative", "embeddings", "evaluation"]
 draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
-socialImageAlt: "Cuando el estribillo desaparece: 25 años de letras de Queens of the Stone Age."
+socialImageAlt: "El estribillo pierde terreno: 25 años de letras de Queens of the Stone Age."
+gist:
+  holds: "Las letras repiten menos líneas: del 35 % en los tres primeros discos al 21 % en los tres últimos. Se ve contando, sin IA."
+  fails: "Que las canciones avancen hacia algo. La medida que usé da el mismo número con la letra al revés, y solo una canción pasa otra prueba, por muy poco."
+  who: "La impresión de partida es mía. Los arcos los marcaron dos modelos de lenguaje que coinciden poco. Ninguna persona los ha revisado."
+  listen:
+    - { label: "Feel Good Hit of the Summer", url: "https://music.apple.com/us/album/feel-good-hit-of-the-summer/1440751505?i=1440751510" }
+    - { label: "Fortress", url: "https://music.apple.com/us/album/fortress/1586488985?i=1586489514" }
+    - { label: "Villains of Circumstance", url: "https://music.apple.com/us/album/villains-of-circumstance/1586488985?i=1586489524" }
 readerGuide:
   summary: "En el primer disco, el 35 % de las líneas de una letra típica repite otra; en el último, el 17 %. Es el resultado más firme del estudio, y para verlo basta con contar: los embeddings registran lo mismo y añaden poco. Que además las canciones avancen hacia algo es una lectura, y todavía no está probada. La medida que se usó para averiguarlo da el mismo número cuando se leen al revés. Con otra que sí distingue los dos sentidos solo «Fortress» pasa la corrección, por muy poco, en un modelo de cuatro y sobre un eje escrito después de leerla. Dos lectores automáticos coinciden en pocos arcos antes de 2013."
   scope: "Ocho discos de estudio y 88 letras, cortadas cada seis líneas en 513 bloques que aquí se llaman estrofas: la letra escrita, sin las grabaciones y todavía sin anotación humana. Lo que dice del catálogo es exploratorio, porque los periodos y varias categorías se eligieron después de ver los datos, y cuando se comparan discos y no canciones lo que mejor se sostiene es el conteo de líneas repetidas. La prueba con pares de frases que salió de este estudio tiene su propio ensayo."
@@ -33,11 +41,13 @@ Quise comprobarlo en las 88 letras de sus ocho discos de estudio, de 1998 a 2023
 
 Un número que contradice lo que oyes puede venir de una fórmula mal elegida, de un modelo que no entiende o de un oído que se entusiasmó. Yo culpé al modelo sin haber revisado la fórmula.
 
-## Lo que se va es el estribillo
+<span id="lo-que-se-va-es-el-estribillo"></span>
+
+## El estribillo ocupa menos sitio
 
 El estudio trabaja con la letra escrita, tal como la transcribe LRCLIB, una base abierta de letras. Es texto mudo: no están las guitarras, ni el groove, ni la manera de cantar, ni quién canta, que en los primeros discos a veces es Nick Oliveri o Mark Lanegan y en los últimos es sobre todo Josh Homme. Sí queda cuántas veces se repite una línea, y para contar eso no hace falta ningún modelo.
 
-En los tres primeros discos, más de un tercio de las líneas de una letra típica repite otra línea. Es la herencia del desert rock, donde la voz es un instrumento rítmico más y el estribillo funciona como un mantra. Desde *Lullabies to Paralyze* (2005) la repetición baja y las estrofas cargan con la exposición. Ningún disco posterior repite tanto como aquellos tres, y en el último, *In Times New Roman...* (2023), se repite el 17 % de las líneas, la mitad que en el debut. *Villains* (2017), producido con Mark Ronson y construido sobre el groove, trae de regreso parte de la repetición y a la vez tiene las letras más largas: la música recupera el bucle y las palabras siguen argumentando.
+En los tres primeros discos, más de un tercio de las líneas de una letra típica repite otra línea. Yo lo oigo como herencia del desert rock, con la voz como un instrumento rítmico más y el estribillo como un mantra. Es mi oído, no algo que la letra pueda probar. Desde *Lullabies to Paralyze* (2005) la repetición baja y las estrofas cargan con la exposición. Ningún disco posterior repite tanto como aquellos tres, y en el último, *In Times New Roman...* (2023), se repite el 17 % de las líneas, la mitad que en el debut. *Villains* (2017), producido con Mark Ronson y construido sobre el groove, trae de regreso parte de la repetición y a la vez tiene las letras más largas: la música recupera el bucle y las palabras siguen argumentando.
 
 {{< figure class="wide" link="/img/qotsa-evolution/es/form-by-album.svg" src="/img/qotsa-evolution/es/form-by-album.svg" alt="Palabras por letra y fracción de líneas repetidas en cada disco; la mediana de palabras sube y la repetición baja, con un repunte en Villains" caption="Cada punto es una letra. La mediana de palabras sube de 132 en el debut a 243 en Villains; la repetición baja de 0,35 a 0,17, con un repunte en 2017." >}}
 
@@ -71,7 +81,7 @@ De la deriva había sacado también una afirmación más pequeña: que en todas 
 
 Para hablar de dirección hace falta una medida que distinga la ida de la vuelta. Una manera es fijar dos polos, descritos con frases propias y sin citar las letras, y mirar si las estrofas caminan de uno al otro. En una canción sintética, hecha de seis vectores que pasan poco a poco de un polo a otro, esa proyección da +1,000 al derecho y −1,000 al revés. La deriva da 0,973 en los dos sentidos.
 
-{{< figure class="wide" link="/img/qotsa-evolution/es/directional-axis-check.svg" src="/img/qotsa-evolution/es/directional-axis-check.svg" alt="El panel izquierdo muestra deriva idéntica hacia adelante y hacia atrás en canciones sintéticas mientras la proyección sobre un eje invierte el signo; el panel derecho muestra seis canciones de QOTSA, cada una sobre un eje escrito después de leerla, en cuatro encoders locales" caption="Izquierda: trayectorias sintéticas de polo a polo al derecho y al revés. Derecha: ρ de Spearman del orden de estrofas sobre el eje de cada canción, escrito después de leerla, en cuatro encoders locales. Puntos rellenos: p < 0,05, unilateral para los giros esperados y bilateral para los controles." >}}
+{{< figure class="wide" link="/img/qotsa-evolution/es/directional-axis-check.svg" src="/img/qotsa-evolution/es/directional-axis-check.svg" alt="El panel izquierdo muestra deriva idéntica hacia adelante y hacia atrás en canciones sintéticas mientras la proyección sobre un eje invierte el signo; el panel derecho muestra seis canciones de QOTSA, cada una sobre un eje escrito después de leerla, en cuatro encoders locales" caption="Con canciones sintéticas, la deriva da 0,973 al derecho y al revés, y el eje cambia de +1,00 a −1,00. Con las seis canciones de la banda: ρ de Spearman del orden de estrofas sobre el eje de cada canción, escrito después de leerla, en cuatro encoders locales. Puntos rellenos: p < 0,05, unilateral para los giros esperados y bilateral para los controles." >}}
 
 Se probó con seis canciones leídas de cerca, tres en las que se esperaba un giro y tres de control. Ninguna de las doce pruebas de control dio una falsa alarma, aunque cuatro no podían darla: son las de «Feel Good Hit of the Summer», que tiene solo cuatro estrofas. «Un-Reborn Again» se inclina hacia su giro y no resiste la corrección en ningún modelo. En «I Sat by the Ocean» no aparece un rumbo. Dos barcos se cruzan en silencio, la línea vuelve dos veces y enseguida llega el choque, que cabe en una sola línea y se diluye entre los regresos. La repetición que confunde a la medida es parte del sentido, porque el choque pesa por la distancia que lo precede.
 
@@ -89,7 +99,7 @@ Con esa reserva, los dos ven un arco en catorce letras: 2 de las 34 de 1998–20
 
 {{< figure class="wide" link="/img/qotsa-evolution/es/arcs-by-album.svg" src="/img/qotsa-evolution/es/arcs-by-album.svg" alt="Porcentaje de letras con arco por disco y lector, en aumento en los discos tardíos, con una comparación por tercios de longitud de la letra" caption="Un arco es un subtema definido a posteriori que se marca como intentado, cambiado o revalorado en lugar de mantenerse." >}}
 
-Sea lo que sea lo que cambió hacia 2013, dejar el estribillo no bastó para traerlo. Hay una explicación que la forma no ve: *...Like Clockwork* llegó después de una operación con complicaciones y de una depresión de Homme, las dos bien documentadas. Y hay una más aburrida, que las letras tardías son más largas. Al descontar a la vez la longitud y la repetición, el aumento deja de distinguirse del azar en los dos lectores. Con otra rúbrica, escrita antes, Mini ve subir los arcos y Haiku no. Los ejes del catálogo tampoco lo respaldan: en dos de los tres, las catorce letras avanzan menos que las demás, al revés de lo previsto, aunque casi todas esas diferencias pueden ser azar.
+Sea lo que sea lo que cambió hacia 2013, dejar el estribillo no bastó para traerlo. Hay una explicación que la forma no ve: *...Like Clockwork* llegó después de que Homme pasara por una operación de rodilla con complicaciones y por una depresión, [como él mismo contó entonces](https://www.rte.ie/entertainment/2013/0601/454022-qotsa-frontman-talks-depression-and-firing/). Y hay una más aburrida, que las letras tardías son más largas. Al descontar a la vez la longitud y la repetición, el aumento deja de distinguirse del azar en los dos lectores. Con otra rúbrica, escrita antes, Mini ve subir los arcos y Haiku no. Los ejes del catálogo tampoco lo respaldan: en dos de los tres, las catorce letras avanzan menos que las demás, al revés de lo previsto, aunque casi todas esas diferencias pueden ser azar.
 
 ## A una promesa no le falta nada
 
@@ -101,7 +111,7 @@ Ahí lo que está en disputa es una oferta. Haiku ve en «Fortress» tres intent
 
 Seis de esas catorce son intentos sin desenlace: tres prueban un remedio y tres ofrecen amparo, como «Villains of Circumstance», que promete volver y nunca vuelve. Yo las había llamado arcos abiertos, como si les faltara un final. A las que ofrecen algo ya no creo que les falte. Una promesa queda hecha en cuanto se dice, y cumplirla ocurre fuera de la canción. El trato de «Fortress» está entero en la letra, aunque la letra no diga qué contestó la otra persona.
 
-## Antes de creerle a un número, dale la vuelta al texto
+## Al revés, «Fortress» es otra canción
 
 Lee «Fortress» de la última estrofa a la primera. La voz empieza ofreciendo su fortaleza y termina contando que la otra persona se encierra en la suya. La canción empieza por proponer un trato y acaba describiendo un estado. Es otra canción, y la deriva no se entera. Da el mismo número en los dos sentidos, y lo daría con 256 dimensiones, con 3.072 o con un modelo perfecto, porque una distancia es la misma desde cualquiera de sus dos extremos. Un trato no. Hay quien ofrece y quien recibe, y hay un antes.
 

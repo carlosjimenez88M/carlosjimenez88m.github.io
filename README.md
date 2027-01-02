@@ -1,4 +1,4 @@
-# Arc & Vector
+# Reading Distance
 
 Blog of Carlos Daniel Jiménez, AI engineer: essays, code, and data on the ideas that
 carry songs and novels, and whether AI can find them. Until December 2026 it was

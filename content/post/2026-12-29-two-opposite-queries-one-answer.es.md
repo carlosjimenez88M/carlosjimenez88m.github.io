@@ -10,6 +10,10 @@ primary_line: ai-engineering
 bridge_line: narrative-arcs
 images: ["/img/social/two-opposite-queries.png"]
 socialImageAlt: "Dos consultas opuestas, la misma respuesta: una prueba para embeddings y rerankers."
+gist:
+  holds: "Cuatro modelos dieron a menudo la misma respuesta a dos búsquedas opuestas con las mismas palabras. Un reranker ayudó mucho; el otro, casi nada."
+  fails: "Una tasa que puedas aplicar a tus documentos. Hay que correr la prueba con tus frases."
+  who: "Las frases las escribió un modelo y las revisaron otros cinco. Ninguna persona las ha validado."
 readerGuide:
   summary: "En 210 pares de frases con las mismas palabras y la relación invertida, escritos por un modelo y sin validar todavía por ninguna persona, cuatro modelos de embeddings dieron a menudo la misma frase para las cuatro consultas de un par, aunque dos pedían una y dos la otra: en 71 a 166 pares, según el modelo, cuando una moneda lo haría en unos 26. En los 70 pares sobre el orden pasó en 36 a 59. En los 14 de ellos que confirmó un auditor automático pasó en 6 a 11; con tan pocos pares, el intervalo del 95 % de ese 6 va del 21 % al 67 %. Leer juntas la consulta y la frase ayudó mucho a un reranker, que acierta el 82,6 % de las 840 comparaciones, y casi nada al otro, que se queda en el 55,6 %."
   scope: "Habla de estos cuatro modelos de embeddings y de estos dos rerankers, que corren localmente, y no de los embeddings en general; los de OpenAI no entraron en la prueba. Las frases son sintéticas y en inglés, y en los pares de orden y de condición las consultas repiten siempre las mismas fórmulas. El recuento de respuestas repetidas se hizo después de ver los resultados. En tus documentos las tasas pueden ser otras, y para saberlas hay que correr la prueba con tus frases."

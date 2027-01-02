@@ -14,16 +14,14 @@ Trabajo para el Gobierno de El Salvador como forward deployed engineer (FDE) e i
 
 ## Lo que hago hoy
 
-Un FDE trabaja dentro de los equipos que son dueños del problema. Aprendo cómo deciden, convierto sus objetivos en arquitectura y evaluación, y me quedo hasta que la herramienta forma parte de su rutina.
-
-En El Salvador diseñé así la arquitectura de un asistente que guía a los ciudadanos en trámites, pagos e impuestos. Para las escuelas construí un motor que genera un grafo de conocimiento por cada materia. De esos grafos salen currículos, guías de enseñanza y rutas adaptadas a cada estudiante.
+Un FDE trabaja dentro de los equipos que son dueños del problema. En El Salvador diseñé así la arquitectura de un asistente que guía a los ciudadanos en trámites, pagos e impuestos. Está en una primera beta funcional, y la evaluamos con lo que nos dicen sus usuarios. No tengo autorización para publicar cifras de ese trabajo. Para las escuelas construí un motor que genera un grafo de conocimiento por cada materia. De esos grafos salen currículos, guías de enseñanza y rutas adaptadas a cada estudiante.
 
 ## El camino
 
-- **Globant** (2023–2026). Lideré la unidad de diseño e ingeniería de software con IA. Un equipo de cinco personas a mi cargo construyó una plataforma de agentes que redujo una migración de bases de datos de seis meses a una semana.
+- **Globant** (2023–2026). Lideré la unidad de diseño e ingeniería de software con IA. Con un equipo de cinco personas (bases de datos, ciencia de datos, DevOps y seguridad) construimos Decomposer, un sistema multiagente para migrar bases de datos. El preprocesamiento, que tomaba unos seis meses, pasó a tomar semanas.
 - **Escuela de Medicina de Yale** (2022–2023). Construí un sistema que transcribía las consultas médicas en un dispositivo local, para que el audio no saliera del consultorio.
 - **Banco Interamericano de Desarrollo** (2020–2023). Como consultor, construí un sistema de evaluación de riesgo para su cartera de desarrollo social.
-- **Mercado Libre** (2020–2021). Lideré los sistemas de precios, pronóstico de demanda y detección de fraude.
+- **Mercado Libre** (2020–2021). Fui Machine Learning Tech Lead, desde Colombia. Lideré sistemas de precios, pronóstico de demanda y detección de fraude para Argentina, Brasil, México y Colombia, con modelos bayesianos de precios dinámicos y detección de cuentas robadas.
 - **Antes.** Chiper, la Secretaría de Educación de Bogotá, donde desarrollé modelos para medir la calidad de la educación, y Naciones Unidas, donde empecé en 2013.
 
 Estudié Economía y Filosofía, y curso una maestría en inteligencia artificial. He sido docente en la Universidad Nacional de Colombia y en Henry.
@@ -36,7 +34,7 @@ En este blog busco la idea que sostiene una canción, un álbum o una novela, y 
 - **El orden se pierde con facilidad.** Tres de los cuatro encoders locales que probé perdieron exactitud cuando la consulta contaba las cosas en el orden contrario al de la respuesta correcta: entre 25 y 49 puntos en los 70 pares de frases que confirmó un auditor automático, y entre 16 y 29 en los 210. [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/).
 - **El miedo se mudó adentro.** En una muestra de 120 canciones de 1980 a 2026, la amenaza tiende a pasar de la calle a la propia mente. [De la calle a la mente](/es/post/2026-10-11-fear-songs-embeddings/).
 
-Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/). Hasta diciembre de 2026 este blog se llamó The Probability Engine. Ahora se llama Arc & Vector.
+Cada estudio dice hasta dónde llega. Cuando me equivoco, lo corrijo a la vista, [con fecha](/es/research-notes/). Hasta diciembre de 2026 este blog se llamó The Probability Engine. Ahora se llama Reading Distance: la distancia que el modelo calcula entre dos textos, y la distancia desde la que uno los lee.
 
 ## Café, vinilos e historias
 

@@ -8,6 +8,10 @@ tags: ["embeddings", "multilingual", "semantic-axes", "UMAP", "BERTopic", "evalu
 draft: false
 images: ["/research/fear-lyrics/story/en/fear-language-geometry.png"]
 socialImageAlt: "Three maps of the same lyrics: two islands, one per language, that mix once each language's mean is removed"
+gist:
+  holds: "The map sorted the songs by language. Example sentences did make it possible to ask whether the threat was inside or outside."
+  fails: "That the model follows what happens inside each song: from block to block it barely follows the voice."
+  who: "The reading it's compared with came from a language model that recognizes nearly all the songs. No person has reviewed it."
 readerGuide:
   summary: "With both E5 models, all 120 songs had their five nearest neighbors in their own language. Removing each language's mean brings that down to chance in the larger one, and the map still doesn't show where a song puts the threat. An axis built from example sentences does: given one song with the threat inside and one with it outside, it agrees with a separate reading 89% of the time. Inside a single song, the vector barely follows the voice."
   scope: "Lyrics only, in English and Spanish, from 120 songs chosen by hand; the tests on where the threat is use the 56 that carry fear, and the one that goes block by block uses 116. The reading used as a reference comes from a language model that recognizes almost every song, with no human readers. With MiniLM the language weighed much less."

@@ -92,13 +92,21 @@ En los 210 pares, los cuatro modelos de embeddings eligen la misma frase para la
 
 [Lee el estudio de Aquamosh](/es/post/2026-05-20-aquamosh-quadrilingual-anatomy/) · [Tabla agregada entre modelos](/examples/editorial-review-2026/cross_model_invariance.csv) · [Tabla de comparación con el juez](/examples/editorial-review-2026/llm_judge_stratified.csv)
 
-## ¿Qué miden las «ventanas de atención»?
+## ¿Qué disco sostiene más una idea, según la similitud?
 
-**Pregunta:** ¿mantenerse por encima de un umbral de similitud de embeddings describe continuidad narrativa?
+**Pregunta:** ¿cuántos versos seguidos se parecen en *Abbey Road* y en *The Dark Side of the Moon*, y qué canciones deciden la respuesta?
 
-**Estado:** estudio exploratorio. El problema de procedencia numérica está resuelto: los dos conjuntos de medias vienen de dos configuraciones de modelo y umbral. El artículo actual retira la inferencia principal anterior y separa la inspección de un CSV existente de un experimento reproducido.
+**Estado:** medido desde cero el 1 de enero de 2027 con dos modelos locales y un protocolo escrito antes. Con todas las líneas la media es mayor en *Abbey Road*; sin las repetidas, en *The Dark Side of the Moon*; sin *Eclipse*, otra vez en *Abbey Road*. Entre canciones, la diferencia no se distingue del azar. Las cifras de 2026 quedan como historia, y su conclusión sigue retirada.
 
-[Lee la nota revisada: El umbral pone el número](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Lee el registro de correcciones](/es/research-notes/)
+[Lee el ensayo](/es/post/2026-02-10-attention-windows-beatles-floyd/) · [Código y resultados](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/attention-windows) · [Registro de correcciones](/es/research-notes/)
+
+## ¿Por qué el mismo modelo se equivocaba cinco veces más en la API?
+
+**Pregunta:** ¿qué se rompe entre un notebook que funciona y un servicio que responde, y qué prueba lo habría avisado?
+
+**Estado:** proyecto educativo con los precios de vivienda de California del capítulo 2 del libro de Aurélien Géron; no son datos de un cliente. En febrero de 2026 la API preparaba los datos de otra forma que el entrenamiento, y el error medio del mismo modelo era del 107,01 %, frente al 20,40 % con la preparación correcta. Ya está corregido, con una prueba de paridad que lo vigila. El código está en la rama `cap2-end_to_end`; la rama principal solo tiene la presentación.
+
+[Lee la serie desde la Parte 1](/es/post/anatomia-pipeline-mlops-parte-1/) · [El error, en la Parte 3](/es/post/anatomia-pipeline-mlops-parte-3/) · [Código del pipeline](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end) · [La prueba de paridad](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/cap2-end_to_end/cap2-end_to_end/api/tests/test_serving_parity.py) · [La corrección](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)
 
 ## ¿Cómo debería llegar a producción un cambio de prompt?
 

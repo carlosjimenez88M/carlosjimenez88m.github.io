@@ -2,7 +2,8 @@
 math: true
 author: Carlos Daniel Jiménez
 date: 2026-01-07
-title: "Novelas navideñas en el espacio de los embeddings: un mapa que dice dónde leer"
+lastmod: 2027-01-01
+title: "Novelas navideñas en un mapa de embeddings: el par más cercano parece publicidad"
 description: "Puse en un mapa fragmentos de novelas navideñas para ver qué autores se parecían más. El primer lugar parece publicidad de editorial, no literatura."
 categories: ["Literary Analysis", "LLMs"]
 tags: ["llms", "nlp", "literary-analysis", "semantic-mapping"]
@@ -11,7 +12,11 @@ series:
   - LLMs
   - Embeddings
 images: ["/img/social/literary-mapping.png"]
-socialImageAlt: "Novelas navideñas en el espacio de los embeddings: un mapa que dice dónde leer"
+socialImageAlt: "Novelas navideñas en un mapa de embeddings: el par más cercano parece publicidad"
+gist:
+  holds: "El mapa reconoce libros, y a veces restos de la edición. Señala pares de pasajes que conviene abrir y leer."
+  fails: "Que mida emociones, temas o inspiración entre autores. Nada de eso se midió. Tampoco separa géneros."
+  who: "Un ejercicio mío de enero de 2026, con un modelo de Google y novelas en inglés de dominio público. Nadie más ha leído ni anotado los pasajes."
 readerGuide:
   summary: "Un mapa de embeddings hecho con 39 textos navideños, algunos repetidos. Lo que se reconoce en él son libros concretos antes que temas, y el parecido más alto entre los cinco autores con más fragmentos parece material de editorial. Sirve para saber qué pasajes vale la pena abrir."
   scope: "Análisis exploratorio de un corpus pequeño y con libros repetidos, ejecutado en enero de 2026 con un modelo que la API de Gemini ya no ofrece. La distancia y la varianza proyectada piden interpretación; no miden la emoción ni la trama."
@@ -31,19 +36,19 @@ Un embedding convierte un fragmento de texto en un punto de un espacio de alta d
 
 $$v = f(w) \in \mathbb{R}^d$$
 
-donde $d$ es la dimensión del modelo, 768 en `text-embedding-004`. Cuando los vectores son buenos, algunas relaciones entre palabras aparecen como **direcciones** en ese espacio. El ejemplo clásico es el de word2vec:
+donde $d$ es la dimensión del modelo, 768 en `text-embedding-004`.
 
-$$\text{Vector}(\text{Rey}) - \text{Vector}(\text{Hombre}) + \text{Vector}(\text{Mujer}) \approx \text{Vector}(\text{Reina})$$
+Lo que uso es el ángulo. Para el modelo, dos textos se parecen cuando sus vectores, $A$ y $B$, apuntan hacia el mismo lado, y eso lo mide el coseno.
 
-Es una aproximación, no una ley, y aquí no la pongo a prueba. Lo que sí voy a usar es el ángulo. Para el modelo, dos textos se parecen cuando sus vectores, $A$ y $B$, apuntan hacia el mismo lado, y eso lo mide el coseno:
-
-$$\text{similitud}(A, B) = \cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \sqrt{\sum_{i=1}^{n} B_i^2}}$$
 
 Un **1** quiere decir que apuntan en la misma dirección: son gemelos semánticos para el modelo. Un **0**, que son ortogonales y el modelo no les encuentra parecido. Y un **−1**, que apuntan en direcciones opuestas, lo que no equivale a significados opuestos: los antónimos como *caliente* y *frío* suelen quedar cerca, porque aparecen en contextos parecidos.
 
 ## De 39 filas a 1.867 fragmentos
 
 El corpus sale de un **tidytuesday**, el ejercicio de datos que la comunidad de R propone cada semana. Las librerías y los estándares de visualización son estos:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 import pandas as pd
@@ -69,9 +74,14 @@ plt.rcParams['font.size'] = 10
 genai.configure(api_key=os.environ['GEMINI_API_KEY'])
 ```
 
+</details>
+
 Ejecuté esto en enero de 2026, y desde entonces la API de Gemini retiró `text-embedding-004`. Para repetir el ejercicio tendrás que cambiar de modelo, y los números cambiarán con él. Todas las salidas de este post vienen de la ejecución original.
 
 El corpus viene en tres tablas. Al unirlas calculo también la edad de cada autor al morir, por una curiosidad que pruebo más abajo:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 BASE = ('https://raw.githubusercontent.com/rfordatascience/tidytuesday/'
@@ -97,7 +107,12 @@ full_dataset['deathdate'] = full_dataset['deathdate'].astype('Int64')
 full_dataset['author_age_at_death'] = full_dataset['deathdate'] - full_dataset['birthdate']
 ```
 
+</details>
+
 La limpieza es una función con expresiones regulares, muy específica de los textos que tenemos entre manos. Quita los separadores y lo que viene entre corchetes, como las ilustraciones o las notas del transcriptor, para que los embeddings salgan más limpios:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 def clean_gutenberg_keep_punctuation(text):
@@ -113,7 +128,12 @@ def clean_gutenberg_keep_punctuation(text):
     return text.strip()
 ```
 
+</details>
+
 Después reúno el texto en una fila por cada libro y autor, lo limpio y cuento sus palabras:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 grp_novel_text = (
@@ -130,6 +150,8 @@ grp_novel_text['word_count'] = grp_novel_text['text'].apply(lambda x: len(x.spli
 grp_novel_text
 ```
 
+</details>
+
 Estas son las primeras filas:
 
 ![Primeras 11 filas de la tabla limpia, con id, título, autor, edad del autor al morir, texto y número de palabras: A Christmas Carol tiene 28.546 palabras y The Christmas Books of Mr. M.A. Titmarsh tiene 71.611](/tidytuesday/img1.png)
@@ -138,9 +160,17 @@ La tabla tiene 39 filas, pero no 39 novelas distintas. *Rosemary* y *Angel Unawa
 
 Lo de la edad venía de un estudio de Rablen y Oswald, que sugiere que los ganadores del Premio Nobel viven un poco más que los nominados. Quería ver si en esta colección la longevidad de los autores se notaba en la extensión de sus textos:
 
+<details>
+<summary>Ver el código</summary>
+
 ```python
 grp_novel_text[['author_age_at_death','word_count']].corr()
 ```
+
+</details>
+
+<details>
+<summary>Ver la salida</summary>
 
 ```
                      author_age_at_death  word_count
@@ -148,11 +178,16 @@ author_age_at_death             1.000000   -0.070052
 word_count                     -0.070052    1.000000
 ```
 
+</details>
+
 No se ve nada: −0,07 en 39 filas, con pocos autores y algunos libros repetidos. Lo dejo escrito porque también fue parte del ejercicio.
 
 Falta transformar el texto en embeddings, y para eso trabajaré con `models/text-embedding-004`. Como los modelos tienen un límite de cuánto leen de una vez, dividí cada novela en bloques de hasta 3.000 caracteres, cada uno con los últimos 100 del anterior. Así puedo seguir, además, cómo se mueve una historia de un bloque al siguiente.
 
 Elegí este modelo por dos razones, ninguna romántica. La primera es que es elástico: son embeddings «Matryoshka», entrenados para que las primeras dimensiones del vector concentren la información más útil, y puedes acortarlo sin perderlo todo. La segunda es que iba a comparar fragmentos entre sí, y quería un modelo con buenos resultados en similitud semántica, una de las cosas que mide el benchmark **MTEB**.
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 def get_embedding_safe(text):
@@ -194,16 +229,26 @@ df_chunks['embedding'] = df_chunks['text_chunk'].apply(get_embedding_safe)
 df_chunks
 ```
 
+</details>
+
+<details>
+<summary>Ver la salida</summary>
+
 ```
 Processing books...
 Done! From 39 books we created 1867 analyzable fragments.
 ```
+
+</details>
 
 ![Tabla con una fila por fragmento: título, autor, número de fragmento, texto y los primeros valores de su embedding, empezando por A Christmas Carol](/tidytuesday/img2.png)
 
 ## Cuatro grupos, para poder leerlos
 
 Los embeddings son mapas de conceptos, y se supone que moverse en ellos significa algo. Mi hipótesis era que la novela navideña abarca géneros que van del terror a la representación religiosa de la unidad, que dentro de cada libro hay momentos y que cada momento podría corresponder a un subgénero. Si era así, los fragmentos tendrían que formar grupos:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 matrix = np.vstack(df_chunks['embedding'].values)
@@ -240,6 +285,8 @@ plt.grid(True)
 plt.show()
 ```
 
+</details>
+
 ![Inercia y silhouette para k de 2 a 12, con rótulos en español: la inercia baja sin un codo claro, y el silhouette va de 0,027 en k=2 a un mínimo de 0,019 en k=3 y sube hasta 0,057 en k=12](/img/literary-mapping/clusters-elbow-silhouette.png)
 
 La respuesta es menos ordenada que la hipótesis. Ninguna de las particiones que probé, de dos a doce grupos, separa bien los fragmentos en promedio: la inercia baja sin un codo claro, y el silhouette, que podría llegar a 1, no pasa de 0,057. El puntaje más alto es el de k=12, justo donde dejé de probar, y el más bajo el de k=3. Los datos no me estaban pidiendo cuatro clusters.
@@ -249,6 +296,9 @@ Usaré `k=4` de todos modos, sabiendo que es una decisión mía y no un hallazgo
 ## Las islas más claras son libros
 
 El mapa sale de un t-SNE, que intenta mantener cerca los fragmentos parecidos:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 K_OPTIMO = 4  # An editorial choice, not the optimum
@@ -279,9 +329,14 @@ plt.ylabel('t-SNE Dimension 2')
 plt.show()
 ```
 
+</details>
+
 ![Mapa t-SNE de los 1.867 fragmentos coloreados por cluster, con rótulos en español: el cluster 3 forma una isla con las etiquetas de A Christmas Carol, el cluster 1 agrupa a Rosemary y Angel Unawares, entre otros, y los clusters 0 y 2 se reparten en muchas islas](/img/literary-mapping/tsne-four-clusters.png)
 
 Para ver qué había en cada grupo, imprimí el comienzo de tres fragmentos al azar por cluster:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 for k in range(K_OPTIMO):
@@ -290,6 +345,11 @@ for k in range(K_OPTIMO):
     for text in samples['text_chunk']:
         print(f"- {text[:150]}...")
 ```
+
+</details>
+
+<details>
+<summary>Ver la salida</summary>
 
 ```
 --- CLUSTER 0 ---
@@ -313,6 +373,8 @@ for k in range(K_OPTIMO):
 - hould like to have given him something: that's all. the ghost smiled thoughtfully, and waved its hand: saying as it did so, let us see another christm...
 ```
 
+</details>
+
 Dan ganas de bautizar cada territorio, y la primera vez lo hice: el continente de lo sobrenatural, el valle de lágrimas, la colina del deber, el jardín del romance. Pero tres fragmentos al azar no alcanzan para poner un nombre, y el mapa sugiere algo más mundano.
 
 El cluster 3 es, ante todo, *A Christmas Carol*. Los fantasmas están ahí, pero también está el hecho de que el corpus trae la misma novela en dos ediciones, y es fácil que un texto que aparece dos veces arme su propia isla. En el cluster 1 están, entre otros, *Rosemary* y *Angel Unawares*, dos libros de la misma pareja de autores que también aparecen dos veces cada uno. Mira, además, el primer fragmento que salió de ese grupo: «you mustn't try to hide your feelings from me, dear» está escrito dos veces seguidas. En el archivo del tidytuesday, las líneas de esos dos libros vienen duplicadas, de modo que la repetición también está dentro de los fragmentos y borrar las filas que sobran no bastaría para corregirla. Los clusters 0 y 2 reúnen casi todo lo demás, repartido en muchas islas pequeñas.
@@ -322,6 +384,9 @@ Lo que se reconoce en este mapa, entonces, son libros. Es razonable: en 3.000 ca
 ## Parte de la redención de Scrooge es relleno de ceros
 
 ¿Y la forma de las historias? Para dibujarla, proyecto todos los fragmentos sobre una sola dirección, la primera componente principal, y sigo por ella dos libros de principio a fin:
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 from sklearn.decomposition import PCA
@@ -346,24 +411,26 @@ def smooth(y, box_pts):
 
 plt.figure(figsize=(14, 6))
 
-plt.plot(smooth(y1, 5), label='A Christmas Carol (Dynamic Arc)', color='#E63946', linewidth=3)
-plt.plot(smooth(y2, 5), label="Mr. Blake's Walking-Stick (Flat Arc)", color='#457B9D', linestyle='--', linewidth=2)
+plt.plot(smooth(y1, 5), label='A Christmas Carol', color='#E63946', linewidth=3)
+plt.plot(smooth(y2, 5), label="Mr. Blake's Walking-Stick", color='#457B9D', linestyle='--', linewidth=2)
 
-plt.title('The Shape of Stories (Vonnegut Vectorial Analysis)', fontsize=16)
+plt.title('Two novels along one direction of the map', fontsize=16)
 plt.xlabel('Narrative Time (Book Progress)', fontsize=12)
-plt.ylabel('Emotional State (Principal Component 1)', fontsize=12)
+plt.ylabel('First principal component (not emotion)', fontsize=12)
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.show()
 ```
 
-![Primera componente principal a lo largo de dos libros, con la leyenda en español: A Christmas Carol oscila entre cerca de -0,28 y -0,14 en 54 fragmentos, y Mr. Blake's Walking-Stick entre cerca de -0,15 y -0,09 en 17](/img/literary-mapping/narrative-arcs.png)
+</details>
+
+![Primera componente principal a lo largo de dos libros, con los dos últimos puntos marcados como relleno: A Christmas Carol oscila entre cerca de -0,28 y -0,14 en 54 fragmentos, y Mr. Blake's Walking-Stick entre cerca de -0,15 y -0,09 en 17](/img/literary-mapping/narrative-arcs-es.png)
 
 A esta imagen la llamé **dinamismo narrativo**. La línea roja, la de *A Christmas Carol*, recorre un rango amplio a lo largo del libro; la azul, la de *Mr. Blake's Walking-Stick*, se mueve en una banda más estrecha. Y al final la roja sube, algo que encajaría muy bien con la redención de Scrooge.
 
 La explicación es más prosaica. Para suavizar las curvas, cada punto se promedia con sus vecinos, de cinco en cinco, y en los bordes no hay vecinos suficientes. `np.convolve` con `mode='same'` trata esos huecos como ceros, y la suma se divide entre cinco de todos modos. Como aquí las sumas son negativas, los ceros tiran hacia arriba de los dos primeros y los dos últimos puntos de cada línea. Si se divide solo entre los fragmentos que de verdad hay, los tres últimos puntos de *A Christmas Carol* quedan cerca de −0,28, −0,28 y −0,27; el gráfico, leído a ojo, muestra −0,28, −0,22 y −0,16. Casi toda la subida es relleno.
 
-El eje vertical también promete de más. Dice «Emotional State», pero la primera componente principal es la dirección en la que más difieren los 1.867 fragmentos, y nadie le dijo qué es la alegría o el miedo. Podría ser el tono, la época, el diálogo frente a la descripción o, simplemente, de qué libro se trata. De las 768 direcciones me quedo con una, que es cómoda para dibujar pero deja fuera la mayor parte de lo que el modelo representa. La comparación, además, es dispareja: un libro tiene 54 fragmentos y el otro 17, así que la línea roja tiene más oportunidades de moverse.
+El eje vertical tampoco mide lo que yo quería. En la primera versión de este ensayo decía «Emotional State», y el rótulo estaba mal: la primera componente principal es la dirección en la que más difieren los 1.867 fragmentos, y nadie le dijo qué es la alegría o el miedo. Podría ser el tono, la época, el diálogo frente a la descripción o, simplemente, de qué libro se trata. De las 768 direcciones me quedo con una, que es cómoda para dibujar pero deja fuera la mayor parte de lo que el modelo representa. La comparación, además, es dispareja: un libro tiene 54 fragmentos y el otro 17, así que la línea roja tiene más oportunidades de moverse.
 
 Con esta curva no sabría decir qué vale la pena leer ni qué libro es aburrido. Me sirve para ubicar los pasajes donde el texto cambia, e ir a leerlos.
 
@@ -374,6 +441,9 @@ Con el coseno se puede tejer una red en la que cada fragmento es un nodo y una a
 $$E_{ij} = \begin{cases} \text{similitud}(V_i, V_j) & \text{si similitud}(V_i, V_j) > \text{umbral} \\ 0 & \text{si similitud}(V_i, V_j) \leq \text{umbral} \end{cases}$$
 
 Aquí uso una versión más sencilla. Tomo los cinco autores con más fragmentos y uno a cada pareja por los dos pasajes cuyos vectores quedan más cerca. El embedding no cuenta palabras compartidas, así que la cercanía puede venir de una idea, de un estilo o, en este caso, de un catálogo de precios. Y siempre habrá un par más parecido, incluso entre autores que nunca se leyeron.
+
+<details>
+<summary>Ver el código</summary>
 
 ```python
 import networkx as nx
@@ -442,7 +512,7 @@ nx.draw_networkx_labels(G, pos, labels, font_size=10, font_weight='bold')
 edge_labels = {(u, v): f"{d['weight']:.2f}" for u, v, d in G.edges(data=True)}
 nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_size=8)
 
-plt.title("Maximum Inter-Author Inspiration Map (Top Matches)", fontsize=15)
+plt.title("Closest pair of fragments between every two authors", fontsize=15)
 plt.axis('off')
 plt.show()
 
@@ -452,13 +522,25 @@ for c in connections_found:
     print(f"    {c['Auth2']}: {c['Text2']}...")
 ```
 
+</details>
+
+<details>
+<summary>Ver la salida</summary>
+
 ```
 Analyzing connections between: ['McIntosh, Maria J. (Maria Jane)', 'Thackeray, William Makepeace', 'Finley, Martha', 'Allen, James Lane', 'Hale, Edward Everett']
 ```
 
-![Grafo de los diez pares de autores unidos por sus fragmentos más parecidos, con similitudes entre 0,75 (Thackeray y Finley) y 0,81 (McIntosh y Hale)](/img/literary-mapping/author-connections.png)
+</details>
 
-Estos son los diez pares, con los primeros 100 caracteres de cada fragmento:
+![Los diez pares de autores ordenados por el parecido de sus dos fragmentos más cercanos, de 0,81 (McIntosh y Hale, que parecen listas de editorial) a 0,75 (Thackeray y Finley)](/img/literary-mapping/author-connections-es.png)
+
+*La primera versión de este gráfico se titulaba «mapa de inspiración». Nada aquí mide si un autor inspiró a otro.*
+
+Los fragmentos están en inglés, el idioma de las novelas. El comienzo de cada uno, para quien quiera leerlos:
+
+<details>
+<summary>Ver la salida</summary>
 
 ```
  McIntosh, Maria J. (Maria Jane) <--> Thackeray, William Makepeace (Similarity: 0.7623)
@@ -502,6 +584,8 @@ Estos son los diez pares, con los primeros 100 caracteres de cada fragmento:
     Hale, Edward Everett: n those virgins arose and trimmed their lamps. and i will light them, said she aloud. that will save...
 ```
 
+</details>
+
 El más alto, con 0,8113, junta a McIntosh con Hale. Leídos como prosa no se parecen: un fragmento habla de dinero y encuadernación («cloth», «gilt leaves») y el otro es una lista de nombres que empieza con Harriet Beecher Stowe. Para el modelo, ningún otro par de estos autores queda tan cerca.
 
 Los dos parecen material de la editorial que sobrevivió a la limpieza: uno enumera ediciones y precios, el otro, colaboradores. Ninguno tiene la prosa fluida de una novela, y quizá fue eso, el formato, lo que el modelo juntó. El número no está mal, porque respondió a la pregunta de la similitud. El error sería mío si lo llamara inspiración.
@@ -522,7 +606,7 @@ Para usarlo así faltan tres correcciones: quitar los duplicados, los de las fil
 
 Después me gustaría probar otras cosas, y cada una necesitaría su propia validación. Recomendar libros por la manera en que recorren el espacio semántico, más allá del género. Señalar en un manuscrito los puntos donde cambia de región de golpe, para que alguien decida si es un buen giro o un hilo perdido. Seguir de una década a otra cómo cambia la forma de hablar de la Navidad, con un corpus diseñado para eso.
 
-Toda historia tiene una forma, decía Vonnegut, y todavía lo creo. Dibujar una línea no basta para encontrarla. Si un día la curva coincide con lo que anotaron esas personas, volveré a escribir «estado emocional» en el eje.
+Toda historia tiene una forma, decía Vonnegut, y todavía lo creo. Dibujar una línea no basta para encontrarla. Si un día la curva coincide con lo que anotaron esas personas, podré escribir «estado emocional» en el eje.
 
 ## Recursos
 

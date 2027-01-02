@@ -14,16 +14,14 @@ I work for the Government of El Salvador as a forward deployed engineer (FDE) an
 
 ## What I do today
 
-An FDE works inside the teams that own the problem. I learn how they decide, turn their goals into architecture and evaluation, and stay until the tool is part of their routine.
-
-That's how, in El Salvador, I designed the architecture of an assistant that guides citizens through public procedures, payments, and taxes. For schools, I built an engine that generates a knowledge graph for each subject. Curricula, teaching guides, and learning paths adapted to each student come out of those graphs.
+An FDE works inside the teams that own the problem. That's how, in El Salvador, I designed the architecture of an assistant that guides citizens through public procedures, payments, and taxes. It's in a first working beta, and we evaluate it with what its users tell us. I'm not authorized to publish figures from that work. For schools, I built an engine that generates a knowledge graph for each subject. Curricula, teaching guides, and learning paths adapted to each student come out of those graphs.
 
 ## The road here
 
-- **Globant** (2023–2026). I led the AI-powered software design and engineering unit. A team of five under my lead built an agent platform that cut a database migration from six months to one week.
+- **Globant** (2023–2026). I led the AI-powered software design and engineering unit. With a team of five (databases, data science, DevOps, and security) we built Decomposer, a multi-agent system for database migrations. The preprocessing, which used to take about six months, came down to weeks.
 - **Yale School of Medicine** (2022–2023). I built a system that transcribed medical consultations on a local device, so the audio didn't leave the consulting room.
 - **Inter-American Development Bank** (2020–2023). As a consultant, I built a risk-assessment system for its social-development portfolio.
-- **Mercado Libre** (2020–2021). I led the pricing, demand-forecasting, and fraud-detection systems.
+- **Mercado Libre** (2020–2021). I was Machine Learning Tech Lead, based in Colombia. I led pricing, demand-forecasting, and fraud-detection systems for Argentina, Brazil, Mexico, and Colombia, including Bayesian dynamic pricing and account-takeover detection.
 - **Before that.** Chiper; Bogotá's Department of Education, where I developed models to measure the quality of education; and the United Nations, where I started in 2013.
 
 I studied economics and philosophy, and I'm working on a master's in artificial intelligence. I've taught at Universidad Nacional de Colombia and at Henry.
@@ -36,7 +34,7 @@ On this blog I look for the idea that carries a song, an album, or a novel, and 
 - **Order gets lost easily.** Three of the four local encoders I tested lost accuracy when the query told things in the opposite order from the right answer: 25 to 49 points on the 70 sentence pairs an automated auditor confirmed, and 16 to 29 on all 210. [Two opposite queries, one answer](/post/2026-12-29-two-opposite-queries-one-answer/).
 - **Fear moved indoors.** In a sample of 120 songs from 1980 to 2026, the threat tends to move from the street into one's own mind. [From the street to the mind](/post/2026-10-11-fear-songs-embeddings/).
 
-Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine. It is now Arc & Vector.
+Each study says how far it goes. When I get something wrong, I correct it in the open, [with a date](/research-notes/). Until December 2026 this blog was called The Probability Engine. It is now called Reading Distance: the distance a model computes between two texts, and the distance from which a person reads them.
 
 ## Coffee, vinyl, and stories
 

@@ -10,6 +10,10 @@ primary_line: ai-engineering
 bridge_line: narrative-arcs
 images: ["/img/social/two-opposite-queries.png"]
 socialImageAlt: "Two opposite queries, one answer: a test for embeddings and rerankers."
+gist:
+  holds: "Four models often gave the same answer to two opposite searches made of the same words. One reranker helped a lot; the other, hardly at all."
+  fails: "A rate you can apply to your documents. You have to run the test on your own sentences."
+  who: "A model wrote the sentences and five others reviewed them. No person has validated them."
 readerGuide:
   summary: "On 210 pairs of sentences with the same words and the relation reversed, written by a model and not yet validated by any person, four embedding models often picked the same sentence for all four queries of a pair, even though two asked for one and two for the other: in 71 to 166 pairs, depending on the model, when a coin would in about 26. On the 70 pairs about order it happened in 36 to 59. On the 14 of those that an automated auditor confirmed it happened in 6 to 11; with so few pairs, the 95% interval for that 6 runs from 21% to 67%. Reading the query and the sentence together helped one reranker a lot, to 82.6% of the 840 comparisons, and the other hardly at all, at 55.6%."
   scope: "This is about these four embedding models and these two rerankers, all running locally, and not about embeddings in general; OpenAI's weren't tested. The sentences are synthetic and in English, and the queries for the order and condition pairs always use the same few templates. The count of repeated answers was made after seeing the results. Your documents may give other rates, and finding them takes running the test on your own sentences."

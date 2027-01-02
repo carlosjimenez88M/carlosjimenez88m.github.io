@@ -1,3 +1,4 @@
+{{- partial "gist.html" . }}
 {{- with .Params.editorialNote }}
 <aside class="editorial-note" aria-label="{{ i18n "editorial_update" }}">
   <p><strong>{{ i18n "editorial_update" }} · {{ .date }}</strong></p>
@@ -7,7 +8,7 @@
 {{- end }}
 {{- with .Params.readerGuide }}
 {{- if or .scope .resources }}
-<details class="dossier" open>
+<details class="dossier"{{ if not $.Params.gist }} open{{ end }}>
   <summary class="dossier-label">{{ i18n "at_a_glance" }}</summary>
   {{- with .scope }}<p class="dossier-scope">{{ . | markdownify }}</p>{{ end }}
   {{- with .resources }}

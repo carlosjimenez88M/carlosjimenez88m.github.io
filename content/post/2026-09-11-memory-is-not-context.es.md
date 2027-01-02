@@ -38,7 +38,7 @@ La última columna es el promedio, en las 24 preguntas, de los tokens de todas l
 
 La memoria adaptativa llegó al mismo 18, y sus trayectorias gastaron en promedio unas **3,8 veces los tokens**. Y el empate la favorece. Los embeddings presentaban el examen una sola vez; la adaptativa, si el verificador la reprobaba, podía ampliar su contexto y volver a presentarlo ante el mismo profesor. Su 18 mide cuántas veces logró convencerlo con un número limitado de intentos.
 
-Los embeddings también tuvieron su ventaja. El tope de 1.600 tokens se eligió después de ver los resultados de todos los presupuestos, así que es el mejor punto observado, no un óptimo validado.
+Los embeddings también tuvieron su ventaja. El tope de 1.600 tokens se eligió después de ver los resultados de todos los presupuestos, así que es el mejor punto observado, no un óptimo validado. Tampoco hacía falta un embedding para llegar ahí: escoger fichas por sus palabras (TF-IDF), con un tope de 2.400, también sacó 18 de 20, con un promedio de 2.892 tokens por trayectoria frente a 2.713.
 
 {{< figure src="/img/album-memory-v2/pareto-frontier.svg" alt="Aceptación en línea observada frente a los tokens de la trayectoria completa. Los embeddings a 1.600 y la política adaptativa llegan ambos a 18 de 20, con un uso de recursos sustancialmente distinto." caption="Aceptación del verificador frente a los tokens de la trayectoria completa. La frontera describe a este evaluador y estas observaciones, y no mide qué respuestas interpretan bien un disco." >}}
 

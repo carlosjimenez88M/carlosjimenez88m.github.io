@@ -18,6 +18,15 @@ When I get something wrong, I correct it here with a date and link the essay it 
 
 [Experiments & data](/experiments/) links the available materials and current evidence status. When a numerical claim cannot be reconciled with its artifacts, it should remain unresolved rather than be promoted as a result.
 
+## January 1, 2027: a new measurement, three titles, and several figures
+
+- **The Beatles and Pink Floyd, measured again.** [The essay](/post/2026-02-10-attention-windows-beatles-floyd/) relied on saved figures from 2026 and warned of an earlier draft with invented ones. That draft can't be reconstructed, so the measurement was made from scratch, with two other models and a [protocol written beforehand](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/attention-windows/protocol.md). The album with the longer mean changes when repeated lines are removed, and again when *Eclipse* is. It isn't a replication of 2026, and the conclusion about thematic coherence is still withdrawn.
+- **Queens of the Stone Age.** [The title](/post/2026-11-03-qotsa-from-loop-to-arc/) said the refrain disappears. On average it falls from 35% to 21% of the lyric, and the title now says it loses ground. One figure said open arcs predominate; there are six, and now it says so.
+- **Christmas novels.** [Two charts](/post/2026-01-07-literary_mapping/) had false labels: one said "emotional state" and the other, "inspiration map." Neither measured that. The labels were corrected and the data didn't change.
+- **Lyrics about fear.** [A legend](/post/2026-10-11-fear-songs-embeddings/) had two colors wrong, and several labels in the English version were still in Spanish or missing. The data didn't change.
+- **Memory is not context.** [The essay](/post/2026-09-11-memory-is-not-context/) didn't say that a word-based search also got 18 of 20 right, at a similar cost. Now it does.
+- **Who did what.** The essays on lyrics and novels open with what holds, what doesn't, and who did each part. The Maná essay didn't say clearly that AI agents ran the counts.
+
 ## December 29, 2026 — The Sentence Pairs, Reviewed by Four Models
 
 Four language models from different families (Gemini, Grok, Muse, and Claude) reviewed blind the 210 pairs in [Two Opposite Queries, One Answer](/post/2026-12-29-two-opposite-queries-one-answer/). That isn't human validation, which is still pending. The sheets, the answers, and the recount are in [the repository](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review). No published figure changes.

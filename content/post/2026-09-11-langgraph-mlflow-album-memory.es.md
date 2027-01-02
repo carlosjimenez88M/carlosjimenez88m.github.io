@@ -9,6 +9,10 @@ tags: ["LangGraph", "mlflow", "memory", "narrative", "music", "evaluation"]
 draft: false
 images: ["/img/social/album-memory.png"]
 socialImageAlt: "Un relato fluido sobre un álbum puede perder la evidencia que conecta su comienzo con su final"
+gist:
+  holds: "Con solo las tres últimas canciones, el agente gastó un 74,4 % menos y el juez casi no notó la diferencia, aunque nunca citó la primera mitad del álbum."
+  fails: "Que el juez automático sirva para saber qué recuerda un agente: no vio esa ausencia."
+  who: "Las fichas de las canciones las escribió un modelo y las notas las puso otro juez automático. Ninguna persona las validó."
 readerGuide:
   summary: "Con solo las tres últimas canciones de un álbum, un agente gastó en promedio un 74,4 % menos de tokens de entrada por respuesta, y un juez automático le puso casi la misma cobertura que con el álbum entero. Ninguna de sus respuestas citó una canción de la primera mitad, aunque cada pregunta se construyó sobre un par con una canción de cada mitad. De ahí sale una propuesta: publicar cada política de memoria con un contrato que diga qué evidencia tiene que sobrevivir."
   scope: "Cuatro álbumes, doce preguntas, fichas de las letras hechas por un modelo y un juez automático. No mide el sonido ni la atención de quien escucha, y ninguna persona validó las fichas. El diseño que se propone al final no está medido aquí."

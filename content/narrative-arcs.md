@@ -14,6 +14,8 @@ groups:
     essays: [2026-12-29-ask-the-embedding-before-the-map, 2026-10-11-fear-songs-embeddings, 2026-01-07-literary_mapping, 2026-06-16-beatles-lyrical-evolution, 2026-05-20-aquamosh-quadrilingual-anatomy, 2026-02-10-attention-windows-beatles-floyd]
 ---
 
-What makes two passages close may not be the idea that governs them. In my essays it has often been the language, the book, or a repeated line. Can we ask an embedding for that idea, and how would we know the answer is right?
+An embedding turns a text into a point on a map where similar things sit close together. What makes two passages close may not be the idea that governs them. In my essays it has often been the language, the book, or a repeated line. Can we ask an embedding for that idea, and how would we know the answer is right?
 
-I read the lyrics, measure them, and test the measure with a copy, with the same text backwards, and with a neighbor that should say no. Almost all of it is about the words, not the sound, and no person has checked most of the readings yet. The [data and code](/experiments/) are open, and so are [my corrections](/research-notes/).
+I start from a reading, measure it, and test the measure with a copy, with the same text backwards, and with a neighbor that should say no. In several studies AI agents ran the counts and models did the readings; the start of each essay says who did what. Almost all of it is about the words, not the sound, and no person has checked most of the readings yet. The [data and code](/experiments/) are open, and so are [my corrections](/research-notes/).
+
+Songs are the center. Literature starts with a single essay, on Christmas novels, and historical texts will come next.

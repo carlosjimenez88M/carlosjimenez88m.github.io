@@ -12,6 +12,14 @@ series:
   - Musicología computacional
 images: ["/img/social/beatles-detectable.png"]
 socialImageAlt: "Detectables, pero no separables: cuatro álbumes de los Beatles en el espacio de los embeddings (1965–1969)"
+gist:
+  holds: "Las letras guardan una huella de su álbum, más fuerte que el azar."
+  fails: "Que las canciones se agrupen por disco: casi siete de cada diez enlaces entre canciones parecidas cruzan de uno a otro."
+  who: "Todo sale de programas y modelos de embeddings sobre la letra escrita. No se midió la música."
+  listen:
+    - { label: "In My Life", url: "https://music.apple.com/us/album/in-my-life-2026-mix/6790866923?i=6790867218" }
+    - { label: "Eleanor Rigby", url: "https://music.apple.com/us/album/eleanor-rigby-2022-mix/1642995371?i=1642995456" }
+    - { label: "A Day in the Life", url: "https://music.apple.com/us/album/a-day-in-the-life/1441164604?i=1441165168" }
 readerGuide:
   summary: "Las letras de cuatro discos de los Beatles guardan una huella del álbum al que pertenecen, más fuerte de lo que daría el azar y demasiado débil para que las canciones se agrupen por disco. Casi siete de cada diez enlaces entre canciones parecidas cruzan de un álbum a otro, y las canciones que hacen de puente cambian con el modelo de embeddings."
   scope: "58 canciones de cuatro álbumes, solo las letras. Las figuras, las comunidades y la geometría por disco salen de un modelo de embeddings; las conclusiones sobre los álbumes se repitieron con otros dos. Nada de esto mide la música."

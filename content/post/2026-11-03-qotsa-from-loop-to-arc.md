@@ -1,14 +1,22 @@
 ---
 author: Carlos Daniel Jiménez
 date: 2026-11-03T00:00:00-06:00
-lastmod: 2026-12-29
-title: "When the Refrain Drops Out: 25 Years of Queens of the Stone Age Lyrics"
-description: "Across 88 Queens of the Stone Age lyrics, embeddings do register the refrain dropping out. But the score I used to ask whether the songs move forward gives the same number when they're read backwards."
+lastmod: 2027-01-01
+title: "The Refrain Loses Ground: 25 Years of Queens of the Stone Age Lyrics"
+description: "Across 88 Queens of the Stone Age lyrics, repeated lines fall from 35% to 21%. But the score I used to ask whether the songs move forward gives the same number when they're read backwards."
 categories: ["Music Analysis", "Engineering"]
 tags: ["Queens of the Stone Age", "lyrics", "narrative", "embeddings", "evaluation"]
 draft: false
 images: ["/img/social/qotsa-loop-to-arc.png"]
-socialImageAlt: "When the refrain drops out: 25 years of Queens of the Stone Age lyrics."
+socialImageAlt: "The refrain loses ground: 25 years of Queens of the Stone Age lyrics."
+gist:
+  holds: "The lyrics repeat fewer lines: from 35% on the first three albums to 21% on the last three. You can see it by counting, without AI."
+  fails: "That the songs move toward something. The measure I used gives the same number with the lyric reversed, and only one song passes another test, barely."
+  who: "The starting impression is mine. Two language models that rarely agree marked the arcs. No person has reviewed them."
+  listen:
+    - { label: "Feel Good Hit of the Summer", url: "https://music.apple.com/us/album/feel-good-hit-of-the-summer/1440751505?i=1440751510" }
+    - { label: "Fortress", url: "https://music.apple.com/us/album/fortress/1586488985?i=1586489514" }
+    - { label: "Villains of Circumstance", url: "https://music.apple.com/us/album/villains-of-circumstance/1586488985?i=1586489524" }
 readerGuide:
   summary: "On the first album, 35% of the lines in a typical lyric repeat another line; on the last, 17%. That's the study's firmest result, and counting is enough to see it: embeddings register the same thing and add little. That the songs also move toward something is a reading, and it hasn't been proven yet. The measure used to find out gives the same number when they're read backwards. With another one that can tell the two directions apart, only “Fortress” passes correction, by a hair, in one model out of four and on an axis written after reading it. Two automated readers agree on few arcs before 2013."
   scope: "Eight studio albums and 88 lyrics, cut every six lines into 513 blocks that the essay calls stanzas: the written words, without the recordings and with no human annotation yet. What it says about the catalog is exploratory, because the periods and several categories were chosen after seeing the data, and when albums rather than songs are compared, the count of repeated lines is what holds up best. The test with pairs of sentences that came out of this study has its own essay."
@@ -33,11 +41,13 @@ I wanted to check it against the 88 lyrics on their eight studio albums, from 19
 
 A number that contradicts what you hear can come from the wrong formula, from a model that doesn't understand, or from an ear that got carried away. I blamed the model before I'd checked the formula.
 
-## What drops out is the refrain
+<span id="what-drops-out-is-the-refrain"></span>
+
+## The refrain takes up less room
 
 The study works from the written lyric, as transcribed by LRCLIB, an open lyrics database. The text is mute. It has no guitars, no groove, and no delivery, and it doesn't name the singer, who is sometimes Nick Oliveri or Mark Lanegan on the early albums and mostly Josh Homme on the later ones. What it does keep is how often a line comes back, and you don't need a model to count that.
 
-On the first three albums, more than a third of the lines in a typical lyric repeat another line. That's the desert-rock inheritance: the voice is another rhythm instrument, and the refrain behaves like a mantra. From *Lullabies to Paralyze* (2005) on, repetition drops and the verses carry the exposition. No later album repeats as much as any of those three, and on the last one, *In Times New Roman...* (2023), 17% of the lines repeat, half as many as on the debut. *Villains* (2017), produced with Mark Ronson and built on groove, brings some of the repetition back and also has the longest lyrics: the music recovers the loop while the words keep arguing.
+On the first three albums, more than a third of the lines in a typical lyric repeat another line. I hear it as a desert-rock inheritance, with the voice as another rhythm instrument and the refrain as a mantra. That's my ear, not something the lyrics can prove. From *Lullabies to Paralyze* (2005) on, repetition drops and the verses carry the exposition. No later album repeats as much as any of those three, and on the last one, *In Times New Roman...* (2023), 17% of the lines repeat, half as many as on the debut. *Villains* (2017), produced with Mark Ronson and built on groove, brings some of the repetition back and also has the longest lyrics: the music recovers the loop while the words keep arguing.
 
 {{< figure class="wide" link="/img/qotsa-evolution/form-by-album.svg" src="/img/qotsa-evolution/form-by-album.svg" alt="Words per lyric and share of repeated lines for each album; median words rise and repetition falls, with a rebound on Villains" caption="Each dot is a lyric. Median words rise from 132 on the debut to 243 on Villains; repetition falls from 0.35 to 0.17, with a rebound in 2017." >}}
 
@@ -71,7 +81,7 @@ I'd also drawn a smaller claim from drift: that in every era, neighboring stanza
 
 To talk about direction you need a measure that can tell going from coming back. One way is to set two poles, each described in original sentences rather than lyrics, and see whether the stanzas walk from one to the other. On a synthetic song, made of six vectors that go step by step from one pole to the other, that projection gives +1.000 forwards and −1.000 backwards. Drift gives 0.973 both ways.
 
-{{< figure class="wide" link="/img/qotsa-evolution/directional-axis-check.svg" src="/img/qotsa-evolution/directional-axis-check.svg" alt="Left panel shows identical drift forward and reversed on synthetic songs while projection onto an axis flips sign; right panel shows six QOTSA close-reading songs, each on an axis written after reading it, across four local encoders" caption="Left: synthetic pole-to-pole trajectories played forward and backward. Right: Spearman ρ of stanza order along each song's axis, written after reading it, in four local encoders. Filled dots mark p < 0.05: one-sided for the expected turns, two-sided for the controls." >}}
+{{< figure class="wide" link="/img/qotsa-evolution/directional-axis-check.svg" src="/img/qotsa-evolution/directional-axis-check.svg" alt="Left panel shows identical drift forward and reversed on synthetic songs while projection onto an axis flips sign; right panel shows six QOTSA close-reading songs, each on an axis written after reading it, across four local encoders" caption="On synthetic songs, drift gives 0.973 forward and backward, and the axis flips from +1.00 to −1.00. On the band's six songs: Spearman ρ of stanza order along each song's axis, written after reading it, in four local encoders. Filled dots mark p < 0.05: one-sided for the expected turns, two-sided for the controls." >}}
 
 It was tried on six closely read songs, three that were expected to turn and three controls. None of the twelve control tests raised a false alarm, although four of them couldn't have: they belong to "Feel Good Hit of the Summer," which has only four stanzas. "Un-Reborn Again" leans toward its turn and doesn't survive correction in any model. "I Sat by the Ocean" shows no heading. Two ships pass in silence, the line returns twice, and right after it comes the collision, which fits in a single line and gets lost among the returns. The repetition that confuses the measure is part of the meaning, because the collision carries weight from the distance that comes before it.
 
@@ -89,7 +99,7 @@ With that reservation, both of them see an arc in fourteen lyrics: 2 of the 34 f
 
 {{< figure class="wide" link="/img/qotsa-evolution/arcs-by-album.svg" src="/img/qotsa-evolution/arcs-by-album.svg" alt="Share of lyrics with an arc by album and reader, rising on the later albums, with a comparison by thirds of lyric length" caption="An arc is a post-hoc subtopic marked as attempted, changed, or revalued rather than sustained." >}}
 
-Whatever changed around 2013, dropping the refrain wasn't enough to bring it about. There's one explanation that form can't see: *...Like Clockwork* came after Homme went through an operation with complications and a depression, both well documented. And there's a duller one, which is that the later lyrics are longer. Once length and repetition are both controlled for, the rise can't be told apart from chance in either reader. Under another rubric, written earlier, Mini sees arcs rise and Haiku doesn't. The catalog axes don't back it up either: on two of the three, the fourteen lyrics move less than the rest, the opposite of what was predicted, though almost all of those differences may be chance.
+Whatever changed around 2013, dropping the refrain wasn't enough to bring it about. There's one explanation that form can't see: *...Like Clockwork* came after Homme went through knee surgery with complications and a depression, [as he said himself at the time](https://www.rte.ie/entertainment/2013/0601/454022-qotsa-frontman-talks-depression-and-firing/). And there's a duller one, which is that the later lyrics are longer. Once length and repetition are both controlled for, the rise can't be told apart from chance in either reader. Under another rubric, written earlier, Mini sees arcs rise and Haiku doesn't. The catalog axes don't back it up either: on two of the three, the fourteen lyrics move less than the rest, the opposite of what was predicted, though almost all of those differences may be chance.
 
 ## A promise isn't missing anything
 
@@ -101,7 +111,7 @@ What's in dispute there is an offer. Haiku sees three attempts in "Fortress" (th
 
 Six of those fourteen are attempts with no outcome: three try a remedy and three offer shelter, like "Villains of Circumstance," which promises to come back and never does. I had called them open arcs, as if they were missing an ending. For the ones that offer something, I no longer think anything is missing. A promise is made the moment it's spoken, and keeping it happens outside the song. The deal in "Fortress" is all there in the lyric, even though the lyric never says what the other person answered.
 
-## Before you trust a number, turn the text around
+## Backwards, "Fortress" is another song
 
 Read "Fortress" from the last stanza to the first. The voice starts by offering its fortress and ends by telling us the other person is shut away in theirs. The song begins by proposing a deal and winds up describing a state. It's a different song, and drift can't tell. It gives the same number both ways, and it would with 256 dimensions, with 3,072, or with a perfect model, because a distance is the same from either end. A deal isn't. Someone offers and someone receives, and there's a before.
 

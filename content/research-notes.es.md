@@ -18,6 +18,15 @@ Cuando me equivoco, lo corrijo aquí con fecha y enlazo el ensayo que cambia. Pr
 
 [Experimentos y datos](/es/experiments/) enlaza los materiales disponibles y el estado actual de la evidencia. Cuando una afirmación numérica no se puede conciliar con sus artefactos, debe quedar sin resolver en lugar de presentarse como resultado.
 
+## 1 de enero de 2027: una medición nueva, tres títulos y varias figuras
+
+- **Beatles y Pink Floyd, medidos de nuevo.** [El ensayo](/es/post/2026-02-10-attention-windows-beatles-floyd/) se apoyaba en cifras guardadas de 2026 y avisaba de un borrador anterior con cifras inventadas. Ese borrador no se puede reconstruir, así que la medición se hizo desde cero, con otros dos modelos y un [protocolo escrito antes](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/blob/master/research/attention-windows/protocol.md). El disco con la media mayor cambia al quitar los versos repetidos, y otra vez al quitar *Eclipse*. No es una réplica de 2026, y la conclusión sobre coherencia temática sigue retirada.
+- **Queens of the Stone Age.** [El título](/es/post/2026-11-03-qotsa-from-loop-to-arc/) decía que el estribillo desaparece. Baja, en promedio, del 35 % al 21 % de la letra, y ahora dice que pierde terreno. Una figura decía que predominan los arcos abiertos; son seis, y ahora lo cuenta.
+- **Novelas navideñas.** [Dos gráficos](/es/post/2026-01-07-literary_mapping/) tenían rótulos falsos: uno decía «estado emocional» y el otro, «mapa de inspiración». Ninguno medía eso. Los rótulos se corrigieron y los datos no cambiaron.
+- **Letras sobre el miedo.** [Una leyenda](/es/post/2026-10-11-fear-songs-embeddings/) asignaba mal dos colores, y varios rótulos de la versión inglesa seguían en español o no aparecían. Los datos no cambiaron.
+- **La memoria no es contexto.** [El ensayo](/es/post/2026-09-11-memory-is-not-context/) no decía que una búsqueda por palabras también llegó a 18 de 20 aciertos, con un gasto parecido. Ahora lo dice.
+- **Quién hizo qué.** Los ensayos sobre letras y novelas abren con lo que se sostiene, lo que no y quién hizo cada parte. El de Maná no decía con claridad que las cuentas las corrieron agentes de IA.
+
 ## 29 de diciembre de 2026: los pares de frases, revisados por cuatro modelos
 
 Cuatro modelos de lenguaje de familias distintas (Gemini, Grok, Muse y Claude) revisaron a ciegas los 210 pares de [Dos consultas opuestas, la misma respuesta](/es/post/2026-12-29-two-opposite-queries-one-answer/). No es validación humana, que sigue pendiente. Las hojas, las respuestas y el recuento están en [el repositorio](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/qotsa-evolution/synthetic-relational-benchmark/blind-review). Ninguna cifra publicada cambia.

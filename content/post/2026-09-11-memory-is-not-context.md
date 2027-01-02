@@ -38,7 +38,7 @@ The last column is the average, over all 24 questions, of the tokens used by eve
 
 Adaptive memory got to the same 18, and its trajectories averaged about **3.8 times the tokens**. And the tie flatters it. Embeddings sat the exam once. When the verifier failed the adaptive agent, it could expand its context and sit the exam again, with the same teacher grading. Its 18 measures how often it managed to win that teacher over in a limited number of tries.
 
-Embeddings had an advantage of their own. The 1,600-token cap was picked after seeing the results for every budget, so it's the best point observed, not a validated optimum.
+Embeddings had an advantage of their own. The 1,600-token cap was picked after seeing the results for every budget, so it's the best point observed, not a validated optimum. Nor did it take an embedding to get there: choosing cards by their words (TF-IDF), with a cap of 2,400, also scored 18 of 20, at an average of 2,892 tokens per trajectory against 2,713.
 
 {{< figure src="/img/album-memory-v2/pareto-frontier.svg" alt="Observed online acceptance versus complete trajectory tokens. Embeddings at 1600 and adaptive both reach 18 of 20, at substantially different resource use." caption="Verifier acceptance against tokens for the whole trajectory. The frontier describes this evaluator and these observations; it doesn't measure which answers read an album well." >}}
 

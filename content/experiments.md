@@ -92,13 +92,21 @@ On all 210 pairs, the four embedding models pick the same sentence for all four 
 
 [Read the Aquamosh study](/post/2026-05-20-aquamosh-quadrilingual-anatomy/) · [Cross-model aggregate table](/examples/editorial-review-2026/cross_model_invariance.csv) · [Judge comparison table](/examples/editorial-review-2026/llm_judge_stratified.csv)
 
-## What do “attention windows” measure?
+## Which album holds an idea longer, according to similarity?
 
-**Question:** Does persistence above an embedding-similarity threshold describe narrative continuity?
+**Question:** How many lines in a row stay alike on *Abbey Road* and *The Dark Side of the Moon*, and which songs decide the answer?
 
-**Status:** Exploratory study. The numerical provenance issue is resolved: the two sets of means come from two model and threshold configurations. The current article withdraws the earlier headline inference and separates an inspection of an existing CSV from a reproduced experiment.
+**Status:** Measured from scratch on January 1, 2027 with two local models and a protocol written beforehand. With all lines the mean is longer on *Abbey Road*; without the repeated ones, on *The Dark Side of the Moon*; without *Eclipse*, on *Abbey Road* again. Between songs, the difference can't be told from chance. The 2026 figures remain as history, and their conclusion is still withdrawn.
 
-[Read the revised note: The Threshold Sets the Number](/post/2026-02-10-attention-windows-beatles-floyd/) · [Read the correction log](/research-notes/)
+[Read the essay](/post/2026-02-10-attention-windows-beatles-floyd/) · [Code and results](https://github.com/carlosjimenez88M/carlosjimenez88m.github.io/tree/master/research/attention-windows) · [Correction log](/research-notes/)
+
+## Why was the same model five times more wrong in the API?
+
+**Question:** What breaks between a notebook that works and a service that answers, and which test would have warned us?
+
+**Status:** An educational project on the California housing prices from chapter 2 of Aurélien Géron's book; not client data. In February 2026 the API prepared the data differently from training, and the same model's mean error was 107.01%, against 20.40% with the right preparation. It's fixed now, with a parity test watching it. The code is on the `cap2-end_to_end` branch; the main branch only holds the introduction.
+
+[Read the series from Part 1](/post/anatomia-pipeline-mlops-part-1-en/) · [The error, in Part 3](/post/anatomia-pipeline-mlops-part-3-en/) · [Pipeline code](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/tree/cap2-end_to_end/cap2-end_to_end) · [The parity test](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/blob/cap2-end_to_end/cap2-end_to_end/api/tests/test_serving_parity.py) · [The fix](https://github.com/carlosjimenez88M/mlops-hand-on-ML-and-pytorch/pull/1)
 
 ## How should a prompt change reach production?
 
