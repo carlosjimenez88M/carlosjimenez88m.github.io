@@ -28,19 +28,34 @@
         <ul>
           {{ range .deliverables }}<li>{{ . }}</li>{{ end }}
         </ul>
-        <p class="consulting-scope">{{ .scope }}</p>
+        <p class="consulting-scope">{{ .scope | markdownify }}</p>
       </article>
       {{ end }}
     </div>
     <div class="consulting-after">{{ .Content }}</div>
   </section>
 
+  {{- with .Params.proof }}
+  <section class="consulting-section" aria-labelledby="proof-title">
+    <h2 id="proof-title">{{ $.Params.proofTitle }}</h2>
+    <div class="consulting-proof">
+      {{- range . }}
+      <div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text | markdownify }}</p>
+        <a href="{{ .link }}">{{ .link_label }} <span aria-hidden="true">→</span></a>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
   <section class="consulting-section consulting-faq" aria-labelledby="faq-title">
     <h2 id="faq-title">{{ i18n "work_before" }}</h2>
     {{ range .Params.faq }}
     <details>
       <summary>{{ .question }}</summary>
-      <p>{{ .answer }}</p>
+      <p>{{ .answer | markdownify }}</p>
     </details>
     {{ end }}
   </section>

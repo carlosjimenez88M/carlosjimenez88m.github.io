@@ -355,3 +355,8 @@ body:has(.newsletter-signup-form) .newsletter-band { display: none; }
 .brand-author { font: 400 .8rem/1.3 var(--sans); letter-spacing: 0; color: var(--secondary); }
 .section-label, .figure-bar { font-family: var(--sans); letter-spacing: 0; }
 .hub-group > h2 { font-size: 1.5rem; margin: 44px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+.consulting-proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 48px; }
+.consulting-proof h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.consulting-proof p { margin: 0 0 10px; line-height: 1.6; }
+.consulting-proof a { text-decoration: underline; text-underline-offset: 3px; }
