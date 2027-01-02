@@ -2,7 +2,8 @@
 
     corpus ─┬─ embeddings ── predictions ─┐
             ├─ words ─────────────────────┼─ controls ── reader ── skeptic ── check ── [person] ── report
-            └─ topics ────────────────────┘
+            ├─ topics ────────────────────┤
+            └─ context ───────────────────┘
 
 python src/graph.py run            until the person's turn
 python src/graph.py approve "..."  continue, with an optional note
@@ -72,6 +73,11 @@ def topics(state):
     if not (OUT / 'topics.json').exists():
         import topics as tp; quiet(tp.main, '7')
     return {'done': ['topics']}
+
+
+def context(state):
+    """Context cards by a model that sees no artist, title or year; the cards are saved and reused."""
+    import context as X; quiet(X.main); return {'done': ['context']}
 
 
 def controls(state):
@@ -244,8 +250,8 @@ def report(state):
 def build(saver):
     from langgraph.graph import END, START, StateGraph
     g = StateGraph(State)
-    for f in (corpus, embeddings, predictions, words, topics, controls, reader, skeptic, check, person, report): g.add_node(f.__name__, f)
-    for a, b in ((START, 'corpus'), ('corpus', 'embeddings'), ('corpus', 'words'), ('corpus', 'topics'), ('embeddings', 'predictions'), (['predictions', 'words', 'topics'], 'controls'),
+    for f in (corpus, embeddings, predictions, words, topics, context, controls, reader, skeptic, check, person, report): g.add_node(f.__name__, f)
+    for a, b in ((START, 'corpus'), ('corpus', 'embeddings'), ('corpus', 'words'), ('corpus', 'topics'), ('corpus', 'context'), ('embeddings', 'predictions'), (['predictions', 'words', 'topics', 'context'], 'controls'),
                  ('controls', 'reader'), ('reader', 'skeptic'), ('skeptic', 'check'), ('check', 'person'), ('person', 'report'), ('report', END)): g.add_edge(a, b)
     return g.compile(checkpointer=saver)
 

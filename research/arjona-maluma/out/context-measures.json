@@ -1,0 +1,509 @@
+{
+ "preregistered": {
+  "C1": {
+   "rho": -0.094,
+   "p": 0.7719,
+   "p_down": 0.2282,
+   "per_decade": -0.0109,
+   "n": 148,
+   "releases": 11,
+   "p_holm": 1.0
+  },
+  "C2": {
+   "rho": -0.015,
+   "p": 0.5546,
+   "p_down": 0.4455,
+   "per_decade": -0.0028,
+   "n": 148,
+   "releases": 11,
+   "p_holm": 1.0
+  },
+  "C3": {
+   "late": 0.065,
+   "early": 0.043,
+   "p": 0.1964,
+   "splits": 56,
+   "p_holm": 0.5892
+  }
+ },
+ "no_guests": {
+  "C1": {
+   "rho": 0.046,
+   "p": 0.3798,
+   "p_down": 0.6207,
+   "per_decade": 0.0228,
+   "n": 86,
+   "releases": 10
+  },
+  "C2": {
+   "rho": 0.048,
+   "p": 0.3778,
+   "p_down": 0.6227,
+   "per_decade": 0.0034,
+   "n": 86,
+   "releases": 10
+  }
+ },
+ "toward_mana": {
+  "rho": -0.075,
+  "p": 0.7536,
+  "p_down": 0.2469,
+  "per_decade": -0.0081,
+  "n": 148,
+  "releases": 11
+ },
+ "toward_own": {
+  "rho": 0.018,
+  "p": 0.4168,
+  "p_down": 0.5837,
+  "per_decade": -0.0018,
+  "n": 148,
+  "releases": 11
+ },
+ "agreement": {
+  "addressee": {
+   "same": 0.82,
+   "kappa": 0.74
+  },
+  "situation": {
+   "same": 0.79,
+   "kappa": 0.76
+  },
+  "woman": {
+   "same": 0.81,
+   "kappa": 0.77
+  },
+  "voice": {
+   "same": 0.5,
+   "kappa": 0.4
+  },
+  "register_": {
+   "same": 0.71,
+   "kappa": 0.57
+  }
+ },
+ "mujeres": {
+  "addressee": "women in general",
+  "situation": "portrait of a person or a life",
+  "woman": "admired or idealised",
+  "voice": "boasts",
+  "register_": "figurative or literary"
+ },
+ "by_release": [
+  {
+   "year": 2012,
+   "album": "Magia",
+   "to_arjona": 0.144,
+   "to_mana": 0.183,
+   "mujeres": 0.082
+  },
+  {
+   "year": 2015,
+   "album": "PB.DB. The Mixtape",
+   "to_arjona": 0.157,
+   "to_mana": 0.202,
+   "mujeres": 0.044
+  },
+  {
+   "year": 2015,
+   "album": "Pretty Boy, Dirty Boy",
+   "to_arjona": 0.192,
+   "to_mana": 0.229,
+   "mujeres": 0.053
+  },
+  {
+   "year": 2018,
+   "album": "F.A.M.E.",
+   "to_arjona": 0.158,
+   "to_mana": 0.176,
+   "mujeres": 0.015
+  },
+  {
+   "year": 2019,
+   "album": "11:11",
+   "to_arjona": 0.146,
+   "to_mana": 0.184,
+   "mujeres": 0.013
+  },
+  {
+   "year": 2020,
+   "album": "Papi Juancho",
+   "to_arjona": 0.141,
+   "to_mana": 0.181,
+   "mujeres": 0.05
+  },
+  {
+   "year": 2021,
+   "album": "#7DJ",
+   "to_arjona": 0.135,
+   "to_mana": 0.174,
+   "mujeres": 0.029
+  },
+  {
+   "year": 2022,
+   "album": "The Love & Sex Tape",
+   "to_arjona": 0.127,
+   "to_mana": 0.173,
+   "mujeres": 0.0
+  },
+  {
+   "year": 2023,
+   "album": "Don Juan",
+   "to_arjona": 0.138,
+   "to_mana": 0.186,
+   "mujeres": 0.064
+  },
+  {
+   "year": 2024,
+   "album": "1 of 1",
+   "to_arjona": 0.112,
+   "to_mana": 0.162,
+   "mujeres": 0.133
+  },
+  {
+   "year": 2026,
+   "album": "Loco x volver",
+   "to_arjona": 0.182,
+   "to_mana": 0.212,
+   "mujeres": 0.033
+  }
+ ],
+ "arjona_self": 0.339,
+ "mana_to_arjona": 0.297,
+ "closest_to_mujeres": [
+  [
+   0.4,
+   "Junio",
+   2023
+  ],
+  [
+   0.4,
+   "ADMV",
+   2020
+  ],
+  [
+   0.4,
+   "Tengo un Amor (feat. Leslie Grace)",
+   2015
+  ],
+  [
+   0.2,
+   "Loco x Volver",
+   2026
+  ],
+  [
+   0.2,
+   "BOTERO",
+   2026
+  ],
+  [
+   0.2,
+   "1 of 1",
+   2024
+  ],
+  [
+   0.2,
+   "Manrique",
+   2024
+  ],
+  [
+   0.2,
+   "Sisas Nada (feat. Hades66)",
+   2024
+  ],
+  [
+   0.2,
+   "Goyard/GTA",
+   2024
+  ],
+  [
+   0.2,
+   "Don Juan",
+   2023
+  ],
+  [
+   0.2,
+   "Nómina",
+   2023
+  ],
+  [
+   0.2,
+   "Luna Llena",
+   2023
+  ],
+  [
+   0.2,
+   "Hace Un Mes",
+   2023
+  ],
+  [
+   0.2,
+   "Gafas Negras",
+   2023
+  ]
+ ],
+ "shares": {
+  "addressee": {
+   "absent or former partner": {
+    "Arjona": 0.3,
+    "Mana": 0.3,
+    "Maluma 2012-19": 0.24,
+    "Maluma 2020-22": 0.23,
+    "Maluma 2023-26": 0.3
+   },
+   "crowd or party": {
+    "Arjona": 0.01,
+    "Mana": 0.02,
+    "Maluma 2012-19": 0.01,
+    "Maluma 2020-22": 0.06,
+    "Maluma 2023-26": 0.05
+   },
+   "other": {
+    "Arjona": 0.13,
+    "Mana": 0.11,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.02
+   },
+   "present partner or desired person": {
+    "Arjona": 0.36,
+    "Mana": 0.38,
+    "Maluma 2012-19": 0.71,
+    "Maluma 2020-22": 0.71,
+    "Maluma 2023-26": 0.63
+   },
+   "rival or friend": {
+    "Arjona": 0.01,
+    "Mana": 0.0,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   },
+   "self or nobody": {
+    "Arjona": 0.08,
+    "Mana": 0.07,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   },
+   "society or God": {
+    "Arjona": 0.1,
+    "Mana": 0.11,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   },
+   "women in general": {
+    "Arjona": 0.01,
+    "Mana": 0.01,
+    "Maluma 2012-19": 0.03,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   }
+  },
+  "situation": {
+   "boasting about success": {
+    "Arjona": 0.0,
+    "Mana": 0.0,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.03,
+    "Maluma 2023-26": 0.05
+   },
+   "breakup or spite": {
+    "Arjona": 0.12,
+    "Mana": 0.13,
+    "Maluma 2012-19": 0.17,
+    "Maluma 2020-22": 0.11,
+    "Maluma 2023-26": 0.07
+   },
+   "courtship or seduction": {
+    "Arjona": 0.17,
+    "Mana": 0.26,
+    "Maluma 2012-19": 0.33,
+    "Maluma 2020-22": 0.29,
+    "Maluma 2023-26": 0.28
+   },
+   "infidelity or triangle": {
+    "Arjona": 0.03,
+    "Mana": 0.04,
+    "Maluma 2012-19": 0.2,
+    "Maluma 2020-22": 0.2,
+    "Maluma 2023-26": 0.09
+   },
+   "love in an ongoing relationship": {
+    "Arjona": 0.15,
+    "Mana": 0.06,
+    "Maluma 2012-19": 0.06,
+    "Maluma 2020-22": 0.03,
+    "Maluma 2023-26": 0.02
+   },
+   "missing someone": {
+    "Arjona": 0.2,
+    "Mana": 0.26,
+    "Maluma 2012-19": 0.04,
+    "Maluma 2020-22": 0.11,
+    "Maluma 2023-26": 0.28
+   },
+   "other": {
+    "Arjona": 0.0,
+    "Mana": 0.02,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   },
+   "party": {
+    "Arjona": 0.01,
+    "Mana": 0.01,
+    "Maluma 2012-19": 0.03,
+    "Maluma 2020-22": 0.03,
+    "Maluma 2023-26": 0.02
+   },
+   "portrait of a person or a life": {
+    "Arjona": 0.17,
+    "Mana": 0.06,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   },
+   "sexual encounter": {
+    "Arjona": 0.03,
+    "Mana": 0.02,
+    "Maluma 2012-19": 0.16,
+    "Maluma 2020-22": 0.2,
+    "Maluma 2023-26": 0.19
+   },
+   "social criticism": {
+    "Arjona": 0.14,
+    "Mana": 0.14,
+    "Maluma 2012-19": 0.01,
+    "Maluma 2020-22": 0.0,
+    "Maluma 2023-26": 0.0
+   }
+  },
+  "woman": {
+   "absent and missed": {
+    "Arjona": 0.27,
+    "Mana": 0.37,
+    "Maluma 2012-19": 0.16,
+    "Maluma 2020-22": 0.14,
+    "Maluma 2023-26": 0.3
+   },
+   "acts and decides": {
+    "Arjona": 0.18,
+    "Mana": 0.07,
+    "Maluma 2012-19": 0.2,
+    "Maluma 2020-22": 0.09,
+    "Maluma 2023-26": 0.02
+   },
+   "admired or idealised": {
+    "Arjona": 0.23,
+    "Mana": 0.15,
+    "Maluma 2012-19": 0.03,
+    "Maluma 2020-22": 0.06,
+    "Maluma 2023-26": 0.07
+   },
+   "blamed or reproached": {
+    "Arjona": 0.06,
+    "Mana": 0.09,
+    "Maluma 2012-19": 0.11,
+    "Maluma 2020-22": 0.17,
+    "Maluma 2023-26": 0.07
+   },
+   "desired for her body": {
+    "Arjona": 0.07,
+    "Mana": 0.15,
+    "Maluma 2012-19": 0.5,
+    "Maluma 2020-22": 0.51,
+    "Maluma 2023-26": 0.51
+   },
+   "no woman": {
+    "Arjona": 0.2,
+    "Mana": 0.17,
+    "Maluma 2012-19": 0.0,
+    "Maluma 2020-22": 0.03,
+    "Maluma 2023-26": 0.02
+   }
+  },
+  "voice": {
+   "asks or begs": {
+    "Arjona": 0.12,
+    "Mana": 0.34,
+    "Maluma 2012-19": 0.27,
+    "Maluma 2020-22": 0.23,
+    "Maluma 2023-26": 0.16
+   },
+   "boasts": {
+    "Arjona": 0.01,
+    "Mana": 0.05,
+    "Maluma 2012-19": 0.07,
+    "Maluma 2020-22": 0.09,
+    "Maluma 2023-26": 0.21
+   },
+   "invites or orders": {
+    "Arjona": 0.02,
+    "Mana": 0.02,
+    "Maluma 2012-19": 0.13,
+    "Maluma 2020-22": 0.26,
+    "Maluma 2023-26": 0.28
+   },
+   "promises or offers": {
+    "Arjona": 0.02,
+    "Mana": 0.03,
+    "Maluma 2012-19": 0.16,
+    "Maluma 2020-22": 0.09,
+    "Maluma 2023-26": 0.02
+   },
+   "reflects": {
+    "Arjona": 0.49,
+    "Mana": 0.24,
+    "Maluma 2012-19": 0.09,
+    "Maluma 2020-22": 0.06,
+    "Maluma 2023-26": 0.05
+   },
+   "remembers": {
+    "Arjona": 0.08,
+    "Mana": 0.06,
+    "Maluma 2012-19": 0.04,
+    "Maluma 2020-22": 0.03,
+    "Maluma 2023-26": 0.19
+   },
+   "reproaches": {
+    "Arjona": 0.11,
+    "Mana": 0.11,
+    "Maluma 2012-19": 0.17,
+    "Maluma 2020-22": 0.2,
+    "Maluma 2023-26": 0.07
+   },
+   "tells a story": {
+    "Arjona": 0.17,
+    "Mana": 0.14,
+    "Maluma 2012-19": 0.07,
+    "Maluma 2020-22": 0.06,
+    "Maluma 2023-26": 0.02
+   }
+  },
+  "register_": {
+   "figurative or literary": {
+    "Arjona": 0.89,
+    "Mana": 0.74,
+    "Maluma 2012-19": 0.09,
+    "Maluma 2020-22": 0.03,
+    "Maluma 2023-26": 0.05
+   },
+   "plain conversational": {
+    "Arjona": 0.11,
+    "Mana": 0.17,
+    "Maluma 2012-19": 0.37,
+    "Maluma 2020-22": 0.11,
+    "Maluma 2023-26": 0.23
+   },
+   "street or explicit": {
+    "Arjona": 0.01,
+    "Mana": 0.09,
+    "Maluma 2012-19": 0.54,
+    "Maluma 2020-22": 0.86,
+    "Maluma 2023-26": 0.72
+   }
+  }
+ }
+}

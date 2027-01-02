@@ -15,12 +15,24 @@ Adelanto del próximo ensayo de Reading Distance (1 de enero de 2027). Nada de e
 - **Una pista a favor de la hipótesis (exploratoria).** Desde 2020 la línea hacia Arjona sube. Descontando que el año se eligió mirando, p = 0,08 con BGE-M3 y 0,035 con MiniLM.
 - **Qué hay en las parejas más cercanas.** Un modelo leyó ocho parejas de canciones. Algunas comparten tema, como «Extrañándote» y «Realmente no estoy tan solo», que hablan de alguien ausente. Otras solo comparten palabras: «Goyard/GTA» y «Si el norte fuera el sur» coinciden en marcas, drogas y Estados Unidos. Falta que las lea una persona.
 
+## Segunda ronda: el contexto
+
+La primera ronda comparó letras completas: cada verso distinto una vez, por estrofas, con su significado general y sus palabras. No miraba a quién le habla la voz ni qué pasa. Para eso, `gpt-5.4-mini` leyó las 441 letras sin artista, título ni año y llenó una ficha con cinco campos (`src/context.py`). Las predicciones se escribieron antes (`HYPOTHESES.md`).
+
+- **El contexto en conjunto tampoco se acerca a Arjona.** Ninguna de las tres predicciones se cumple (p = 0,77, 0,55 y 0,20 antes de corregir).
+- **Una situación sí: extrañar a alguien.** Es lo que pasa en el 4 % de las canciones de Maluma de 2012 a 2019, el 11 % de 2020 a 2022 y el 28 % de 2023 a 2026; en *Loco x volver*, en 6 de 12. En Arjona es el 20 %. Es la única opción de las fichas que cambia con claridad al descontar todas las demás (p = 0,02; 0,03 sin invitados; `src/longing.py`). Es exploratoria, y en Maná es el 26 %, así que no es un rasgo propio de Arjona.
+- **Lo dice de otra manera.** El lenguaje es figurado en el 89 % de las letras de Arjona y en el 5 % de las últimas de Maluma.
+- **«Mujeres»** es, en su ficha, un retrato de las mujeres en general. Ninguna canción de Maluma tiene esa situación. Las que más se le parecen coinciden en dos campos de cinco: «Junio», «ADMV» y «Tengo un amor».
+- **Cuánto fiarse.** `gpt-5.5` repitió 80 letras: coincide bien en destinatario, situación y mujer (κ de 0,74 a 0,77), regular en registro (0,57) y poco en lo que hace la voz (0,40). Ninguna persona ha revisado las fichas.
+- **El sonido no se mide.** Si el parecido está en el pop, está fuera de estas letras.
+
 ## Arquitectura
 
 ```
 corpus ─┬─ embeddings ── predictions ─┐
         ├─ words ─────────────────────┼─ controls ── reader ── skeptic ── check ── [persona] ── report
-        └─ topics ────────────────────┘
+        ├─ topics ────────────────────┤
+        └─ context ───────────────────┘
 ```
 
 Es un grafo de LangGraph (`src/graph.py`) con puntos de control en SQLite: si algo falla, sigue donde se quedó.
