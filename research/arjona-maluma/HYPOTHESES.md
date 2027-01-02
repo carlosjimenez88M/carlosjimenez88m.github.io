@@ -37,3 +37,19 @@ El texto de arriba no se ha cambiado desde el commit `8e16d57f`. Estas son las d
 - **P3** se calcula con la misma fórmula que el paquete tidylo 0.2.0 (igual hasta el decimal 14). Una primera versión en Python usaba otra; con las dos, P3 no se cumple.
 - **P2 tenía un defecto.** Al restar la media de tres artistas, alejarse de uno parece acercarse a los otros dos. `src/controls.py` lo mide sin esa resta, y ahí la pendiente hacia Arjona es plana.
 - **La versión sin interjecciones, inglés ni firmas de productores** se hizo después de ver las palabras características. Es exploratoria.
+
+# Segunda ronda: el contexto, escrita antes de medirlo
+
+1 de enero de 2027. Carlos Daniel precisa su idea: Maluma evolucionó hacia un pop que se parece al de Arjona, y entre «Mujeres» (1993) y **lo último** de Maluma no hay tanta diferencia. La primera ronda comparó la letra completa por su significado general y por sus palabras. No miró el contexto: a quién le habla la voz, qué pasa, cómo aparece la mujer, en qué tono.
+
+**Lo que ya se había visto al escribir esto:** todo lo de la primera ronda, y el parecido de «Mujeres» con cada canción de Maluma por embeddings (sube poco, p = 0,08 con BGE-M3 y 0,15 con MiniLM; las más cercanas son de 2012, 2023 y 2024). Las fichas de contexto no existían.
+
+**Medida.** Un modelo (`gpt-5.4-mini`) lee las 441 letras de una en una, sin artista, título ni año, y llena una ficha con opciones cerradas: destinatario, situación, cómo aparece la mujer, qué hace la voz y registro. El parecido de una canción con un artista es la proporción media de canciones de ese artista que tienen la misma opción en cada campo. `gpt-5.5` repite 80 letras al azar para medir el acuerdo entre modelos (no es validación humana).
+
+| | Predicción | Se cumple si |
+| --- | --- | --- |
+| **C1** | El contexto de Maluma se parece más al de Arjona con los años | la pendiente sube |
+| **C2** | Sube más hacia Arjona que hacia Maná | la diferencia sube |
+| **C3** | «Mujeres» coincide en más campos con lo último de Maluma (2023–2026) que con lo de 2012–2019 | la diferencia es mayor que cero |
+
+Una cola, 10.000 permutaciones por lanzamiento, Holm entre las tres. **La idea se sostiene si se cumplen C1 y C2.** C3 es sobre una sola canción y no alcanza sola. El sonido no se mide: «un pop que se parece» puede estar en la música, y estas letras no lo dirían.
