@@ -43,13 +43,15 @@
       <a class="link-quiet" href="{{ "post/" | relLangURL }}">{{ i18n "all_n_essays" (len (partialCached "lines/essays.html" . site.Language.Lang)) }}</a>
     </div>
     <div>
-      {{- /* Two per line, so that neither line fills the list. */ -}}
-      {{- $count := dict "narrative-arcs" 0 "ai-engineering" 0 }}
-      {{- range partialCached "lines/essays.html" . site.Language.Lang }}
-      {{- $n := index $count .line }}
-      {{- if and (isset $count .line) (lt $n 2) (not (in $shown .page)) }}
-      {{- $count = merge $count (dict .line (add $n 1)) }}
+      {{- /* Two per line, music and literature first. */ -}}
+      {{- $essays := partialCached "lines/essays.html" . site.Language.Lang }}
+      {{- range $line := slice "narrative-arcs" "ai-engineering" }}
+      {{- $n := 0 }}
+      {{- range $essays }}
+      {{- if and (eq .line $line) (lt $n 2) (not (in $shown .page)) }}
+      {{- $n = add $n 1 }}
       {{ partial "essay_row.html" (dict "page" .page "line" .line "summary" false) }}
+      {{- end }}
       {{- end }}
       {{- end }}
     </div>

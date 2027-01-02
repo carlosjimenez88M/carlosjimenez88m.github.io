@@ -19,3 +19,5 @@ Un embedding convierte un texto en un punto de un mapa donde lo parecido queda c
 Parto de una lectura, la mido y pruebo la medida con una copia, con el mismo texto al revés y con un vecino que debería decir que no. En varios estudios, las cuentas las corrieron agentes de IA y las lecturas las hicieron modelos; al comienzo de cada ensayo se dice quién hizo qué. Casi todo trata de las palabras, no del sonido, y la mayoría de las lecturas aún no las ha revisado nadie. Los [datos y el código](/es/experiments/) están abiertos, y [mis correcciones](/es/research-notes/) también.
 
 Las canciones son el centro. La literatura empieza con un solo ensayo, sobre novelas navideñas, y después vendrán textos de historia.
+
+Si llegas por primera vez, empieza por [Beatles contra Pink Floyd](/es/post/2026-02-10-attention-windows-beatles-floyd/): son cuatro minutos.

@@ -28,7 +28,7 @@ home:
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 of 70"
       origin: "70 pairs of sentences about what came first"
-      text: "times, a search model gave the same answer to two opposite questions, like “A before B” and “B before A.” Chance gives about 9. The sentences were written for the test, and no person has validated them yet."
+      text: "times, a search model returned the same sentence for four questions, although two asked for “A before B” and two for “B before A.” A coin would repeat itself about 9 times. The sentences were written for the test, and no person has validated them yet."
       link: "Two opposite queries, one answer"
       essay: 2026-12-29-two-opposite-queries-one-answer
     - value: "8 of 16"

@@ -1,6 +1,6 @@
 ---
 title: "Sigue este blog"
-description: "Un correo por cada ensayo nuevo, en español o en inglés."
+description: "Ensayos sobre canciones, novelas y lo que la IA entiende de ellas."
 layout: "page"
 hideMeta: true
 ShowToc: false
@@ -10,13 +10,13 @@ Un correo por cada ensayo nuevo, en español: qué pregunté, qué encontré y q
 
 > **En las canciones de Maná, el pasado se retira**
 >
-> **Qué pregunté:** si algo cambia siempre entre el principio y el final de una letra.
+> **Qué pregunté:** si sus canciones sobre la naturaleza y las de amor hablan el mismo idioma.
 >
-> **Qué encontré:** los verbos en pasado bajan, en promedio, del 27 % al 9 %. La distancia entre embeddings no lo ve.
+> **Qué encontré:** otra cosa. Del principio al final de la letra, los verbos en pasado bajan, en promedio, del 27 % al 9 %, y la distancia entre embeddings no lo ve.
 >
 > **Qué falta:** que una persona revise los verbos. Hasta ahora los marcó un programa.
 
- Si lo prefieres en inglés, suscríbete desde la [página en inglés](/follow/). Si ya los recibías en inglés, suscríbete aquí con el mismo correo para pasar al español. Cada correo trae un enlace para darte de baja.
+Si lo prefieres en inglés, suscríbete desde la [página en inglés](/follow/). Si ya los recibías en inglés, suscríbete aquí con el mismo correo para pasar al español. Cada correo trae un enlace para darte de baja.
 
 <form
   action="https://buttondown.com/api/emails/embed-subscribe/carlosjimenez88m"

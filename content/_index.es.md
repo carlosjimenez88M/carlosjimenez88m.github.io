@@ -28,7 +28,7 @@ home:
       essay: 2026-12-29-ask-the-embedding-before-the-map
     - value: "36 de 70"
       origin: "70 pares de frases sobre qué pasó primero"
-      text: "veces, un modelo de búsqueda dio la misma respuesta a dos preguntas opuestas, como «A antes que B» y «B antes que A». Por azar serían unas 9. Son frases en inglés escritas para la prueba, y nadie las ha validado todavía."
+      text: "veces, un modelo de búsqueda dio la misma frase a cuatro preguntas, aunque dos pedían «A antes que B» y dos, «B antes que A». Una moneda repetiría unas 9. Son frases en inglés escritas para la prueba, y ninguna persona las ha validado todavía."
       link: "Dos consultas opuestas, la misma respuesta"
       essay: 2026-12-29-two-opposite-queries-one-answer
     - value: "8 de 16"

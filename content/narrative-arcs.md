@@ -19,3 +19,5 @@ An embedding turns a text into a point on a map where similar things sit close t
 I start from a reading, measure it, and test the measure with a copy, with the same text backwards, and with a neighbor that should say no. In several studies AI agents ran the counts and models did the readings; the start of each essay says who did what. Almost all of it is about the words, not the sound, and no person has checked most of the readings yet. The [data and code](/experiments/) are open, and so are [my corrections](/research-notes/).
 
 Songs are the center. Literature starts with a single essay, on Christmas novels, and historical texts will come next.
+
+If this is your first visit, start with [The Beatles vs. Pink Floyd](/post/2026-02-10-attention-windows-beatles-floyd/): it takes four minutes.

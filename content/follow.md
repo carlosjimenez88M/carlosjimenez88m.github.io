@@ -1,6 +1,6 @@
 ---
 title: "Follow this blog"
-description: "One email per new essay, in English or Spanish."
+description: "Essays on songs, novels, and what AI understands of them."
 layout: "page"
 hideMeta: true
 ShowToc: false
